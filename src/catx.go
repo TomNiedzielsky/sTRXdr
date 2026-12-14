@@ -111,6 +111,7 @@ var exAllowed = map[string]*regexp.Regexp{
 	"020201": regexp.MustCompile(`^[0-5]$`),               // KEYER TYPE
 	"020203": regexp.MustCompile(`^(2[5-9]|3\d|4[0-5])$`), // CW WEIGHT
 	"020210": regexp.MustCompile(`^[01]$`),                // CW MEMORY 5: 0 TEXT, 1 MESSAGE
+	"020115": regexp.MustCompile(`^[0-3]$`),               // 3.0.2: PC KEYING (101D/FTDX10: 3 = DTR) – CW przez DTR
 	"020116": regexp.MustCompile(`^[01]$`),                // CW BK-IN TYPE 0 SEMI 1 FULL
 	"030301": regexp.MustCompile(`^[0-2]$`),               // AMC RELEASE TIME
 	"030302": regexp.MustCompile(`^0[0-7]$`),              // PRMTRC EQ1 FREQ

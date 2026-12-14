@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package main
 
-// FTDX101D przez prawdziwe Cat + socat: radio odrzuca pierwsze KY5 („?;”) jak w logach testerów, odpowiada na KM5;.
+// 3.0.2: FTDX101D przez prawdziwe Cat + socat – CW kluczowane DTR portu CW (atrapa portu), bez KM5/KY5.
 
 import (
 	"os"
@@ -47,6 +47,7 @@ func TestSim101DCW(t *testing.T) {
 	}
 	defer radio.Close()
 	radio.SetReadTimeout(20 * time.Millisecond)
+	pck := "0"
 	ans := map[string]string{"ID;": "ID0681;", "FA;": "FA014074000;", "FB;": "FB007074000;", "MD0;": "MD03;", "SM0;": "SM0050;",
 		"TX;": "TX0;", "PC;": "PC050;", "PL;": "PL060;", "SH0;": "SH0010;", "RI0;": "RI00;", "IF;": "IF001014074000+000000200000;",
 		"RM1;": "RM1050000;", "AC;": "AC000;", "KS;": "KS022;", "BI;": "BI1;", "ST;": "ST0;", "FN;": "FN0;", "FT;": "FT0;"}
@@ -75,6 +76,10 @@ func TestSim101DCW(t *testing.T) {
 				got = append(got, c)
 				mu.Unlock()
 				switch {
+				case c == "EX020115;":
+					radio.Write([]byte("EX020115" + pck + ";"))
+				case strings.HasPrefix(c, "EX020115") && len(c) == 10:
+					pck = c[8:9]
 				case strings.HasPrefix(c, "KM5") && len(c) > 4:
 					km = strings.TrimSuffix(strings.TrimPrefix(c, "KM5"), ";") // zapis: bez odpowiedzi
 				case c == "KM5;":
@@ -105,24 +110,51 @@ func TestSim101DCW(t *testing.T) {
 	}
 	defer cat.Disconnect()
 	time.Sleep(9 * time.Second)
+	fl := &fakeLine{}
+	oldOpen := cwPortOpen
+	cwPortOpen = func(string) (cwLine, error) { return fl, nil }
+	defer func() { cwPortOpen = oldOpen }()
+	oldPort := getConfig().CW.Port
+	setConfig(func(c *Config) { c.CW.Port = "TESTCW" })
+	defer setConfig(func(c *Config) { c.CW.Port = oldPort })
+	if err := ModeEnter("cw"); err != nil {
+		t.Fatal(err)
+	}
+	defer ModeExit()
+	if !cwPortReady() {
+		t.Fatalf("port CW nieprzygotowany: %q", cwPort.err)
+	}
 	if _, err := CWSend("TEST", 22); err != nil {
 		t.Fatal(err)
 	}
 	time.Sleep(3 * time.Second)
 	cwStop()
-	time.Sleep(300 * time.Millisecond)
+	ModeExit()
+	time.Sleep(1500 * time.Millisecond)
+	if cwPortReady() {
+		t.Error("po wyłączeniu modułu port CW powinien być zamknięty")
+	}
 	mu.Lock()
 	defer mu.Unlock()
 	all := strings.Join(got, "")
-	for _, w := range []string{"KM5 TEST};", "KM5;", "KY5;"} {
-		if !strings.Contains(all, w) {
-			t.Errorf("radio nie dostało %s: %s", w, all)
+	if !strings.Contains(all, "EX020115;") || !strings.Contains(all, "EX0201153;") || !strings.Contains(all[strings.LastIndex(all, "EX0201153;"):], "EX0201150;") {
+		t.Errorf("brak odczytu/ustawienia PC KEYING = DTR (EX020115): %s", all)
+	}
+	for _, w := range []string{"KM5", "KY5", "TX1;"} {
+		if strings.Contains(all, w) {
+			t.Errorf("w CW przez DTR radio nie powinno dostać %s: %s", w, all)
 		}
 	}
-	if kyN != 2 {
-		t.Errorf("KY5 po odrzuceniu powinno być ponowione raz (łącznie 2), jest %d", kyN)
+	fl.mu.Lock()
+	on := 0
+	for _, e := range fl.ev {
+		if e.on {
+			on++
+		}
 	}
-	if strings.Contains(all, "TX1;") {
-		t.Error("w CW nie wolno TX1")
+	last := len(fl.ev) > 0 && fl.ev[len(fl.ev)-1].on
+	fl.mu.Unlock()
+	if on < 5 || last {
+		t.Errorf("DTR: %d włączeń, stan końcowy ON=%v", on, last)
 	}
 }

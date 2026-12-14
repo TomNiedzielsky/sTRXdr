@@ -43,6 +43,7 @@ var exMapFTDX = map[string][]string{
 	"020201": {"020201", "020203"},                                   // F KEYER TYPE + R KEYER TYPE (ta sama wartość)
 	"020203": {"020205"},                                             // CW WEIGHT
 	"020210": {"020212"},                                             // CW MEMORY 5 (TEXT/MESSAGE)
+	"020115": {"020115"},                                             // 3.0.2: PC KEYING (0 OFF 1 DAKY 2 RTS 3 DTR) – CW przez DTR
 	"030301": {"030302"},                                             // AMC RELEASE TIME
 	"030302": {"030303"}, "030303": {"030304"}, "030304": {"030305"}, // PRMTRC EQ1 FREQ/LEVEL/BWTH
 	"030305": {"030306"}, "030306": {"030307"}, "030307": {"030308"}, // EQ2
@@ -70,6 +71,7 @@ var exMapFTDX10 = map[string][]string{
 	"020201": {"020201"},                                             // KEYER TYPE
 	"020203": {"020203"},                                             // CW WEIGHT
 	"020210": {"020210"},                                             // CW MEMORY 5
+	"020115": {"020116"},                                             // 3.0.2: PC KEYING FTDX10 = EX020116 (0 OFF 1 DAKY 2 RTS 3 DTR) – CW przez DTR
 	"030301": {"030301"},                                             // AMC RELEASE TIME
 	"030302": {"030302"}, "030303": {"030303"}, "030304": {"030304"}, // PRMTRC EQ1 (numery jak FT-710)
 	"030305": {"030305"}, "030306": {"030306"}, "030307": {"030307"},

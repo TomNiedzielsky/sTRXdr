@@ -338,6 +338,20 @@ func ModeEnter(mode string) error {
 	}
 	if mode == "cw" {
 		cwRxStart()
+		if cwDTRRadio() { // 3.0.2: FTDX101D/FTDX10 – PC KEYING = DTR i port CW
+			if saved := cwPortSetup(); saved != nil {
+				setConfig(func(c *Config) {
+					if c.Modes.Saved == nil {
+						c.Modes.Saved = map[string]string{}
+					}
+					for k, v := range saved {
+						if _, ok := c.Modes.Saved[k]; !ok {
+							c.Modes.Saved[k] = v
+						}
+					}
+				})
+			}
+		}
 	}
 	if mode == "sstv" {
 		sstvRxStart()
@@ -424,6 +438,7 @@ func modeExitLocked() {
 	if c.Modes.Active == "cw" {
 		cwStop()
 		cwRxStop()
+		cwPortClose() // 3.0.2: 101D/FTDX10 – DTR wyłączony, port CW zamknięty (PC KEYING wraca z saved niżej)
 	}
 	if c.Modes.Active == "psk31" {
 		pskTxStop("wyjście z trybu PSK31")
@@ -470,6 +485,7 @@ func modeRecoverOnConnect() {
 	c := getConfig()
 	if c.Modes.Active != "" && len(c.Modes.Saved) > 0 {
 		log.Printf("poprzednio program zakończył się w trybie %s – przywracam ustawienia radia", c.Modes.Active)
+		cwPortClose()
 		restoreAfterMode(exitSaved(c.Modes.Active, c.Modes.Saved, 0))
 		setConfig(func(cc *Config) { cc.Modes.Active, cc.Modes.Saved = "", nil })
 		modeExitRestore.Store(false)
@@ -823,6 +839,13 @@ func CWSend(text string, wpm int) (time.Duration, error) {
 	if r == nil {
 		return 0, errNoRig
 	}
+	dtr := cwDTRRadio()
+	if dtr {
+		if err := cwDTRCheck(); err != nil {
+			return 0, err
+		}
+		chunks = []string{strings.Repeat(" ", lead) + text} // bez podziału na pamięć keyera
+	}
 	if s := ptt.State(); s.On {
 		return 0, errTXBusyPTT
 	}
@@ -844,15 +867,20 @@ func CWSend(text string, wpm int) (time.Duration, error) {
 	// watchdog: po przewidzianym czasie + zapas zawsze STOP (KY00)
 	cwTimer = time.AfterFunc(d+3*time.Second, func() { cwStop() })
 	cwMu.Unlock()
-	if wpm >= 4 && wpm <= 60 {
-		r.Set(fmt.Sprintf("KS%03d;", wpm))
+	if dtr {
+		go cwRunDTR(chunks[0], wpm)
+	} else {
+		if wpm >= 4 && wpm <= 60 {
+			r.Set(fmt.Sprintf("KS%03d;", wpm))
+		}
+		go cwRun(r, chunks, wpm)
 	}
-	go cwRun(r, chunks, wpm)
 	log.Printf("CW: %q (%d WPM, %d wiadomości, %d spacji na początku, ~%.1f s, bez TX1)", text, wpm, len(chunks), lead, d.Seconds())
 	return d, nil
 }
 
 func cwStop() {
+	defer cwDTROff() // 3.0.2: DTR zawsze puszczony (port CW otwarty tylko na 101D/FTDX10)
 	cwMu.Lock()
 	left := time.Until(cwUntil)
 	wasActive := cwActive && left > 0
@@ -864,7 +892,7 @@ func cwStop() {
 		cwTimer = nil
 	}
 	cwMu.Unlock()
-	if r := curRig(); r != nil {
+	if r := curRig(); r != nil && !cwDTRRadio() {
 		if curDriver().Supports("KY00;") {
 			r.Set("KY00;") // KY CW KEYING P2=0 STOP (CAT OM s. 14); IC-7300: 17 FF (s. 19-13)
 		} else if wasActive {

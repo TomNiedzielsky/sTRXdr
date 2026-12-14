@@ -100,13 +100,14 @@ type Config struct {
 		ReturnCQ bool `json:"returnCq,omitempty"` // 2.0.1: po zakończonym QSO wróć do CQ (domyślnie wył.)
 	} `json:"ft8"`
 	CW struct {
-		WPM        int  `json:"wpm"`
-		Hints      bool `json:"hints"`
-		Abbr       bool `json:"abbr"`
-		Match      bool `json:"match"`                // dopasuj prędkość do korespondenta
-		LeadSpaces *int `json:"leadSpaces,omitempty"` // spacje na początku wiadomości CW (0–3); brak = 1
-		PlanQRG    bool `json:"planQRG"`              // 2.2.0: wejście w moduł CW przestraja na QRG z bandplanu (domyślnie nie)
-		Weak       bool `json:"weak"`                 // 2.2.0: dekoder CW – tryb słabych sygnałów
+		WPM        int    `json:"wpm"`
+		Hints      bool   `json:"hints"`
+		Abbr       bool   `json:"abbr"`
+		Match      bool   `json:"match"`                // dopasuj prędkość do korespondenta
+		LeadSpaces *int   `json:"leadSpaces,omitempty"` // spacje na początku wiadomości CW (0–3); brak = 1
+		PlanQRG    bool   `json:"planQRG"`              // 2.2.0: wejście w moduł CW przestraja na QRG z bandplanu (domyślnie nie)
+		Weak       bool   `json:"weak"`                 // 2.2.0: dekoder CW – tryb słabych sygnałów
+		Port       string `json:"port,omitempty"`       // 3.0.2: FTDX101D/FTDX10 – port CW (Standard COM Port) do kluczowania DTR
 	} `json:"cw"`
 	Contest struct {
 		ID     string `json:"id"`

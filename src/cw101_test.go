@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package main
 
-// FTDX101D: nadawanie CW z pamięci keyera – KM5 z „}”, odczyt KM5;, ponowienie KY05 po „?” (atrapa radia).
+// CW: FT-710 bez zmian (KM5/KY05); FTDX101D/FTDX10 od 3.0.2 przez DTR portu CW.
 
 import (
 	"strings"
@@ -91,76 +91,22 @@ func cwRunFake(t *testing.T, radio string, f *cwFake) []string {
 	return f.frames()
 }
 
-func TestCW101DBraceAndRetry(t *testing.T) {
-	f := &cwFake{rejectKY: 2}
-	fr := cwRunFake(t, "ftdx101d", f)
-	if f.count("KM5 ") != 1 || !contains(fr, "KM5 TEST};") {
-		t.Fatalf("oczekiwałem jednego KM5 z „}”: %v", fr)
-	}
-	if f.count("KY05;") != 3 || f.count("TX") != 0 {
-		t.Fatalf("2 odrzucenia → 3 próby KY05, jest %d: %v", f.count("KY05;"), fr)
-	}
-	if !contains(fr, "KM5;") {
-		t.Fatalf("brak odczytu KM5; przed KY: %v", fr)
-	}
-	for i, c := range fr { // odczyt KM5; przed pierwszym KY05
-		if c == "KY05;" {
-			if !contains(fr[:i], "KM5;") {
-				t.Fatalf("KY05 przed odczytem KM5;: %v", fr)
-			}
-			break
+// 3.0.2: FTDX101D i FTDX10 nadają CW przez DTR portu CW (cwdtr_test.go); przez CAT nie idzie KM5/KY05 ani BI.
+func TestCW101DUsesDTR(t *testing.T) {
+	for _, radio := range []string{"ftdx101d", "ftdx10"} {
+		f, fl := dtrSetup(t, radio)
+		if _, err := CWSend("TEST", 30); err != nil {
+			t.Fatalf("%s: CWSend: %v", radio, err)
 		}
-	}
-}
-
-func TestCW101DFallbackWithoutBrace(t *testing.T) {
-	f := &cwFake{rejectKY: 3} // wszystkie 3 próby z „}” odrzucone, potem sam tekst przechodzi
-	fr := cwRunFake(t, "ftdx101d", f)
-	if !contains(fr, "KM5 TEST};") || !contains(fr, "KM5 TEST;") {
-		t.Fatalf("oczekiwałem zapisu z „}” i bez: %v", fr)
-	}
-	if f.count("KY05;") != 4 {
-		t.Fatalf("3 próby + 1 po zapisie bez „}”, jest %d: %v", f.count("KY05;"), fr)
-	}
-}
-
-func TestCW101DAllRejected(t *testing.T) {
-	f := &cwFake{rejectKY: 100}
-	fr := cwRunFake(t, "ftdx101d", f)
-	if f.count("KY05;") != 6 || f.count("KM5 ") != 2 {
-		t.Fatalf("2 warianty × 3 próby: %v", fr)
-	}
-}
-
-func TestCW101DReadBackMismatch(t *testing.T) {
-	old := "STARY"
-	f := &cwFake{readAs: &old}
-	fr := cwRunFake(t, "ftdx101d", f)
-	// odczyt zawsze STARY: jeden ponowny zapis, potem i tak KY05 (nie blokujemy nadawania z powodu odczytu)
-	if f.count("KM5 TEST};") != 2 || f.count("KY05;") != 1 {
-		t.Fatalf("niezgodny odczyt: 2 zapisy, 1 KY05: %v", fr)
-	}
-}
-
-// FTDX10 (ta sama pamięć keyera wg CAT): jak FTDX101D – „}” od razu, odczyt KM5;, ponowienie KY po „?”, sam tekst jako zapas.
-func TestCWFTDX10RetryAndFallback(t *testing.T) {
-	f := &cwFake{rejectKY: 1}
-	fr := cwRunFake(t, "ftdx10", f)
-	if f.count("KM5 ") != 1 || !contains(fr, "KM5 TEST};") || !contains(fr, "KM5;") || f.count("KY05;") != 2 {
-		t.Fatalf("FTDX10: jedno KM5 z „}”, odczyt KM5;, 2×KY05: %v", fr)
-	}
-	f = &cwFake{rejectKY: 3}
-	fr = cwRunFake(t, "ftdx10", f)
-	if !contains(fr, "KM5 TEST};") || !contains(fr, "KM5 TEST;") || f.count("KY05;") != 4 {
-		t.Fatalf("FTDX10: po 3 odrzuceniach wariant bez „}”: %v", fr)
-	}
-}
-
-func TestCW101DNoAnswerAndTX(t *testing.T) {
-	f := &cwFake{noAnswer: true, rejectKY: 5, tx: true}
-	fr := cwRunFake(t, "ftdx101d", f)
-	if f.count("KY05;") != 1 || f.count("KM5 ") != 1 {
-		t.Fatalf("brak odpowiedzi KM5; nie blokuje, radio w TX = przyjęte (bez ponowień): %v", fr)
+		waitCWDone(t)
+		for _, c := range f.frames() {
+			if strings.HasPrefix(c, "KM") || strings.HasPrefix(c, "KY") || strings.HasPrefix(c, "BI") {
+				t.Errorf("%s: ramka %s przy CW przez DTR", radio, c)
+			}
+		}
+		if fl.last() {
+			t.Errorf("%s: DTR włączony po nadawaniu", radio)
+		}
 	}
 }
 

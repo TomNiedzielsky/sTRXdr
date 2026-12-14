@@ -571,7 +571,7 @@ function fillDisp(){$("pkDecay").value=P.pkDecay;$("optPass").checked=P.pass;$("
 for(const [id,key,typ] of [["pkDecay","pkDecay","n"],["optPass","pass","c"],["optPlan","plan","c"],["optCenter","center","c"],["optGlow","glow","c"]] ){
   $(id).addEventListener("change",e=>{P[key]=typ==="c"?e.target.checked:typ==="n"?(+e.target.value||0):e.target.value;save();$("lgPeak").style.background=P.pkCol})}
 let serverCfg=null;
-function applyConfig(c){serverCfg=c;
+function applyConfig(c){serverCfg=c;fillCWPort();
   $("catBaud").value=String((c.cat&&c.cat.baud)||38400);$("catStop").value=String((c.cat&&c.cat.stopBits)||2);$("catRts").checked=!!(c.cat&&c.cat.rts);$("catAuto").checked=!!(c.cat&&c.cat.autoConnect);
   if(c.cat&&c.cat.port)selectPort(c.cat.port);
   // ustawienia z pliku json (np. po zmianie przeglądarki) – zapis lokalny i jednorazowe przeładowanie, bez pętli
@@ -597,7 +597,14 @@ function audioRestoreFromServer(ui){
   return ch;
 }
 function selectPort(p){const s=$("catPort");if(![...s.options].some(o=>o.value===p)){const o=document.createElement("option");o.value=p;o.textContent=p;s.appendChild(o)}s.value=p}
-function fillPorts(list){const s=$("catPort"),keep=s.value||(serverCfg&&serverCfg.cat.port)||"";s.innerHTML="";
+let cwPortList=null;
+function fillCWPort(list){if(list)cwPortList=list;else list=cwPortList;const s=$("cwPort");if(!s)return;const m=(serverCfg&&serverCfg.radio&&serverCfg.radio.model)||"",keep=(serverCfg&&serverCfg.cw&&serverCfg.cw.port)||"";
+  $("cwPortL").hidden=!(m==="ftdx101d"||m==="ftdx10");s.innerHTML="";const z=document.createElement("option");z.value="";z.textContent="—";s.appendChild(z);
+  for(const p of list||[]){const o=document.createElement("option");o.value=p.name;o.textContent=p.name+(p.desc?" — "+p.desc:"");s.appendChild(o)}
+  if(keep&&![...s.options].some(o=>o.value===keep)){const o=document.createElement("option");o.value=keep;o.textContent=keep;s.appendChild(o)}
+  s.value=keep}
+$("cwPort").onchange=()=>send({cmd:"cwPort",value:$("cwPort").value});
+function fillPorts(list){fillCWPort(list);const s=$("catPort"),keep=s.value||(serverCfg&&serverCfg.cat.port)||"";s.innerHTML="";
   let pick=keep; for(const p of list||[]){const o=document.createElement("option");o.value=p.name;o.textContent=p.name+(p.desc?" — "+p.desc:"");s.appendChild(o);if(!pick&&/enhanced/i.test(p.desc))pick=p.name}
   if(pick)selectPort(pick)}
 
@@ -697,7 +704,7 @@ function connect(){
       case "spots":spots=m.spots||[];spotNow=m.now||Date.now();renderDX();break;
       case "ports":fillPorts(m.ports);break;
       case "config":applyConfig(m.config);break;
-      case "toast":{const Lx=L();const err=/err|needed|only|lost|confirm/.test(m.code);let tt=Lx[m.code]||m.code;tt=tt.includes("{l}")?tt.replace("{l}",m.detail||"4"):tt+(m.detail?" "+m.detail:"");showToast(tt,err);if(m.code==="cat_ok")modal.classList.remove("on");break}
+      case "toast":{const Lx=L();const err=/err|needed|only|lost|confirm/.test(m.code);let tt=Lx[m.code]||m.code;tt=tt.includes("{l}")?tt.replace("{l}",m.detail||"4"):tt.includes("{p}")?tt.split("{p}").join(m.detail||"?"):tt+(m.detail?" "+m.detail:"");showToast(tt,err);if(m.code==="cat_ok")modal.classList.remove("on");break}
     }};
   ws.onclose=()=>{connected=false;ws=null;renderStatus();window.onWsClose&&window.onWsClose();setTimeout(connect,1500)};
 }

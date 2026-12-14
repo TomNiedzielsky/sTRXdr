@@ -547,6 +547,13 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		}
 	case "cwWeak": // 2.2.0: dekoder CW – tryb słabych sygnałów
 		cwSetWeak(m.On)
+	case "cwPort": // 3.0.2: FTDX101D/FTDX10 – port CW (Standard COM Port)
+		if !c.Local {
+			return true
+		}
+		setConfig(func(cc *Config) { cc.CW.Port = strings.TrimSpace(m.Value) })
+		go cwPortChanged()
+		clients.Broadcast(jsonMsg(map[string]any{"type": "config", "config": PublicConfig(c.Local)}))
 	case "cwPlanQRG": // 2.2.0: moduł CW – przestrajaj na QRG z bandplanu przy włączeniu (domyślnie nie)
 		setConfig(func(cc *Config) { cc.CW.PlanQRG = m.On })
 	case "uiPerf": // 2.2.0 (t607): telemetria wątku UI przeglądarki (lag WS, longtask, fps, DOM, pamięć)

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="v1.css">
 <link rel="stylesheet" href="supporters.css">
-<link rel="icon" href="/m/icon-192.png?v=3.0.1">
+<link rel="icon" href="/m/icon-192.png?v=3.0.2">
 <script>window.__errs=[];window.addEventListener("error",e=>__errs.push(e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno));window.addEventListener("unhandledrejection",e=>__errs.push("promise: "+(e.reason&&e.reason.message||e.reason)));</script>
 </head>
 <body>
@@ -565,6 +565,7 @@
   <div class="spane" id="sp-modes">
     <div class="form">
       <label><span data-i="cwLead">Spacje na początku CW (0–3)</span><span class="ctl"><input id="cwLeadIn" type="number" min="0" max="3" step="1" value="1" class="mono" size="3"></span></label>
+      <label id="cwPortL" hidden><span>Port CW</span><span class="ctl"><select id="cwPort" class="ell"></select></span></label>
       <label class="chk"><input type="checkbox" id="cwPlanQ"> <span data-i="cwPlanL">Moduł CW: przy włączeniu ustaw QRG z planu pasma</span></label>
       <p class="hint" data-i="cwPlanH">Domyślnie wyłączone – moduł CW pracuje na bieżącej częstotliwości i przy wyłączeniu jej nie cofa.</p>
       <p class="hint" data-i="cwLeadH">Spacja na początku wiadomości to przerwa bez nośnej – chroni początek (SP1ABC, nie 1ABC). Przerwy między kawałkami długiego tekstu zamyka CW BK-IN DELAY (SD) z „CW conf”.</p>

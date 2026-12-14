@@ -884,3 +884,7 @@ langHooks.push(()=>{renderMacros();renderFt8Macros()},()=>{if(typeof contests!==
   ()=>document.querySelectorAll("#cwChat .cwsep").forEach(d=>{if(d._e)d.textContent=cwSepText(d._e,P.lang==="pl"?"pl":"en")}),
   ()=>document.querySelectorAll("#cwChat .cwmsg").forEach(d=>{if(d._t==null)return;const sm=d.querySelector("small");d.innerHTML=cwFmt(d._t)+(sm?sm.outerHTML:"")}),
   ()=>cwTitles(),()=>cwQsoRender(),()=>{if(lkCur)renderLk(lkCur)},()=>{const c=($("lgCall").value||"").trim();if(c&&window.v1Lookup)v1Lookup(c)});
+
+// 3.0.2: CW na FTDX101D/FTDX10 przez DTR drugiego portu – komunikaty z instrukcją (polecenie Tomasza)
+Object.assign(T.pl,{cw_port_none:"Port CW: — Wybierz w ustawieniach Port CW – drugi port radia (Standard COM)",cw_port_open:"Port CW: {p} Nie można otworzyć portu {p} – zamknij inne programy używające tego portu",cw_pckey:"PC KEYING: DTR Radio nie przyjęło PC KEYING = DTR – ustaw ręcznie: CW SETTING → MODE CW → PC KEYING → DTR"});
+Object.assign(T.en,{cw_port_none:"CW port: — Select the CW port in Settings – the radio's second port (Standard COM)",cw_port_open:"CW port: {p} Cannot open port {p} – close other programs using this port",cw_pckey:"PC KEYING: DTR The radio did not accept PC KEYING = DTR – set it manually: CW SETTING → MODE CW → PC KEYING → DTR"});
