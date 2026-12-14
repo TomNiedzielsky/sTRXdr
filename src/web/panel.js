@@ -112,9 +112,14 @@ let widthMd="";
 function fillWidth(md){const s=$("widthSel"),t=widthTable(md);if(widthMd===md)return;widthMd=md;s.innerHTML="";
   if(!t){s.disabled=true;const o=document.createElement("option");o.textContent=md==="4"||md==="A"?"16 kHz":md==="B"||md==="F"?"9 kHz":"6/9 kHz";s.appendChild(o);return}
   s.disabled=false;t.forEach((w,i)=>{const o=document.createElement("option");o.value=i;o.textContent=typeof w==="number"?(w>=1000?(w/1000)+" kHz":w+" Hz"):lx("wDef");s.appendChild(o)})}
-$("widthSel").onchange=e=>send({cmd:"width",n:+e.target.value});
+let widthSent=0;$("widthSel").onchange=e=>{widthSent=Date.now();send({cmd:"width",n:+e.target.value})};
+// odczyt SH z radia (gałka WIDTH): lista i opis Hz z tej samej wartości; pomijane tylko tuż po wyborze w programie (lista po wyborze zostaje w fokusie, więc sam fokus nie może blokować)
+function syncWidth(rig,md){if(!(rig.width>=0))return;const sel=$("widthSel");if(document.activeElement===sel&&Date.now()-widthSent<2500)return;
+  sel.value=rig.width;const t=widthTable(md);$("widthHz").textContent=t&&typeof t[rig.width]==="number"?t[rig.width]+" Hz":(rig.width===0?lx("wDef"):"")}
 function fmtIS(hz){hz=Math.round((+hz||0)/20)*20;hz=Math.max(-1200,Math.min(1200,hz));const s=hz<0?"-":"+";return "IS00"+s+String(Math.abs(hz)).padStart(4,"0")+";"}
-if($("ifShift"))$("ifShift").addEventListener("change",e=>{const v=+e.target.value||0;e.target.value=v;if(typeof catSet==="function")catSet(fmtIS(v))});
+// 3.0.1: IF SHIFT jak WIDTH – odczyt IS z radia (gałka) pomijany tylko ~2,5 s po własnej zmianie w polu (fokus zostaje po wpisaniu)
+let isSent=0;if($("ifShift")){$("ifShift").addEventListener("input",()=>{isSent=Date.now()});$("ifShift").addEventListener("change",e=>{isSent=Date.now();const v=+e.target.value||0;e.target.value=v;if(typeof catSet==="function")catSet(fmtIS(v))})}
+function syncIS(rig){const el=$("ifShift");if(!el||rig.ifShift==null)return;if(document.activeElement===el&&Date.now()-isSent<2500)return;el.value=rig.ifShift}
 $("modeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(!canTune()){showToast(L().cat_needed,true);return}
   let v=b.dataset.v; if(v==="3"&&rig&&rig.md==="3")v="7"; else if(v==="C"&&rig&&rig.md==="C")v="8"; else if(v==="9"&&rig&&rig.md==="9")v="6"; // drugi klik: CW-L / DATA-L / RTTY-L
   send({cmd:"mode",value:v})});
@@ -144,8 +149,8 @@ window.onStatus=s=>{
   {const ht=!!host.tx,nw=Date.now();if(ht!==window.__hostTx||(s.audio&&s.audio.hostTx!==ht&&nw-(window.__hostTxAt||0)>3000)){window.__hostTx=ht;window.__hostTxAt=nw;send({cmd:"hostTx",on:ht})}} // 2.0.0: telefon wie, czy PC ma wyjście do radia
   const md=rig.md||""; if(md)fillWidth(md);
   $("modeSeg").querySelectorAll("button").forEach(b=>{const v=b.dataset.v;b.classList.toggle("on",v===md||(v==="3"&&md==="7")||(v==="C"&&md==="8")||(v==="9"&&md==="6"));b.disabled=!canTune()});
-  if(rig.width>=0&&document.activeElement!==$("widthSel")){$("widthSel").value=rig.width;const t=widthTable(md);$("widthHz").textContent=t&&typeof t[rig.width]==="number"?t[rig.width]+" Hz":(rig.width===0?lx("wDef"):"")}
-  if($("ifShift")&&document.activeElement!==$("ifShift")&&rig.ifShift!=null)$("ifShift").value=rig.ifShift
+  syncWidth(rig,md)
+  syncIS(rig)
   if(rig.power>0&&document.activeElement!==$("pwr")&&Date.now()-pwrSent>1500){$("pwr").value=rig.power;$("pwrV").textContent=rig.power+" W"}
   $("vfob").textContent=rig.fb?`B ${fmtVFO(rig.fb)}`:"";
   setMeter("mt-po",rig.po,tx);setMeter("mt-swr",rig.swr,tx);setMeter("mt-alc",rig.alc,tx);setMeter("mt-comp",rig.comp,tx);

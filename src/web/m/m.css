@@ -91,7 +91,7 @@ body.txon{padding-top:calc(env(safe-area-inset-top) + 26px)}
 .menu-sl .lbl{min-width:120px}
 .sscale span:last-child{transform:translateX(-100%)}
 
-.pwrw{display:flex;align-items:center;justify-content:center;gap:6px}.cup{display:inline-flex;color:var(--amber);opacity:.8;line-height:0}
+.pwrw{display:flex;align-items:center;justify-content:center;gap:8px}.cup.fbl{color:#1877f2}.cup{display:inline-flex;color:var(--amber);opacity:.8;line-height:0}
 
 /* YAE-25: pasek SPAN na telefonie (przyciski jak na komputerze + − / +) */
 .spanbar{display:flex;align-items:center;gap:4px;min-width:0}
@@ -111,7 +111,6 @@ body.txon{padding-top:calc(env(safe-area-inset-top) + 26px)}
 #p-spots>.dxf{flex:none;display:flex;gap:6px;align-items:center}#p-spots>.dxf>.seg{min-width:0}#p-spots #fMode{flex:1.25}#p-spots #dxRange{flex:1} /* YAE-29: długa lista spotów nie może ściskać przełączników emisji/zakresu do 2 px */
 .supbox{display:flex;flex-direction:column;gap:3px;margin:6px 0}
 .supJoin{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;font-size:12px;color:var(--mut,inherit)}.supJoin .cup{opacity:.9}
-.supList{scrollbar-width:thin;scrollbar-color:var(--line) transparent;height:5.4em;overflow-y:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:3px 10px;font:13px/1.35 ui-monospace,monospace;color:var(--txt)}
 
 
 /* 2.3.0-test5: zakładka „Poziom” – duże suwaki poziomu i zakresu widma pod widocznym widmem/wodospadem */

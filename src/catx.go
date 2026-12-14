@@ -71,7 +71,8 @@ var catRulesX = []catRule{
 	{regexp.MustCompile(`^SD;$`), "SD read"},
 	{regexp.MustCompile(`^KP([0-6]\d|7[0-5]);$`), "KP KEY PITCH 00–75"},
 	{regexp.MustCompile(`^KP;$`), "KP read"},
-	{regexp.MustCompile(`^KM5[A-Z0-9 /?.,=+\-]{1,50};$`), "KM KEYER MEMORY 5 (tekst do 50 znaków)"},
+	{regexp.MustCompile(`^KM5[A-Z0-9 /?.,=+\-}]{1,50};$`), "KM KEYER MEMORY 5 (tekst do 50 znaków; „}” kończy tekst – instrukcja CAT FTDX101 JPN 2308-J, komenda KM; instrukcja obsługi FTDX101D s. 59)"},
+	{regexp.MustCompile(`^KM5;$`), "KM read"},
 	{regexp.MustCompile(`^KY0[0-5];$`), "KY CW KEYING: P1 0 TEXT memory, P2 0 STOP / 1–5 playback"},
 	{regexp.MustCompile(`^PR[01][12];$`), "PR SPEECH PROCESSOR / PARAMETRIC EQ: 1 OFF 2 ON"},
 	{regexp.MustCompile(`^PR[01];$`), "PR read"},
@@ -188,6 +189,10 @@ func ansKey(s string) string {
 		if len(s) > 4 {
 			return s[:4]
 		}
+	case "KM": // odpowiedź na KM5; (tekst pamięci keyera) – tylko do weryfikacji zapisu w CW
+		if len(s) > 3 {
+			return s[:3]
+		}
 	case "ST", "FT", "FN", "AC", "KS", "KR", "BI", "SD", "KP", "PL", "MG", "AO":
 		if len(s) > 2 {
 			return s[:2]
@@ -293,6 +298,15 @@ func setFAHz(cmd string) (uint32, bool) {
 	}
 	hz, err := strconv.ParseUint(cmd[2:11], 10, 32)
 	return uint32(hz), err == nil && hz > 0
+}
+
+// Rejects: liczba odpowiedzi „?” od połączenia (cwRig).
+func (c *Cat) Rejects() int64 { return c.rejects.Load() }
+
+// ReadKM: odczyt pamięci keyera KM5; (tekst bez „KM5”); ok=false – radio nie odpowiedziało w czasie (cwRig).
+func (c *Cat) ReadKM(timeout time.Duration) (string, bool) {
+	v, ok := c.ReadNow([]string{"KM5;"}, timeout)["KM5"]
+	return strings.TrimPrefix(v, "KM5"), ok
 }
 
 // ReadNow: wyślij odczyty i poczekaj na odpowiedzi (max timeout). Zwraca klucz->odpowiedź.

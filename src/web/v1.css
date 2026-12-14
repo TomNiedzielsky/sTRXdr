@@ -227,8 +227,8 @@ table.conf td{padding:2px 6px}table.conf input{width:100%}
 .verbox .vernum{font-size:15px;color:var(--dim)}.verbox .vernum b{font-size:20px;color:var(--amber)}
 .verbox .pwr{position:static;font-size:13px}
 .supbox{display:flex;flex-direction:column;gap:3px}
+.verbox .pwrw.s{gap:8px}.cup.fbl{color:#1877f2}
 .supJoin{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}.supJoin .cup{opacity:.9}.supJoin .cup:hover{opacity:1}
-.supList{scrollbar-width:thin;scrollbar-color:var(--line) transparent;height:5.6em;min-width:10em;overflow-y:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel2);padding:3px 10px;font-size:13px;line-height:1.35;color:var(--txt)}
 
 .coffeebox{align-items:flex-start;gap:12px;max-width:36em;padding:10px 2px 6px}
 .coffeebox .coffeeIco{font-size:40px;line-height:1;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--amber) 45%,transparent))}

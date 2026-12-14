@@ -194,6 +194,21 @@ func diagVFOCmd(cmd string) bool {
 	return false
 }
 
+// diagCWCmd: ramki nadawania CW (KS/BI – ustawienia, KM, KY) – logowane zawsze, żeby błąd CW był widoczny w dzienniku
+// także po upływie okna szczegółowego.
+func diagCWCmd(cmd string) bool {
+	if len(cmd) < 3 {
+		return false
+	}
+	switch cmd[:2] {
+	case "KM", "KY":
+		return true
+	case "KS", "BI":
+		return len(cmd) > 3
+	}
+	return false
+}
+
 // cmdHz: częstotliwość z polecenia FA/FB (9 cyfr), inaczej 0.
 func cmdHz(cmd string) int64 {
 	var v int64
@@ -224,7 +239,7 @@ func diagTX(cmd string, raw []byte, src string) {
 			diag.stat() // kolejne kroki VFO w tej samej sekundzie: nie zaśmiecamy pliku (okno szczegółowe zapisuje wszystko)
 			return
 		}
-	} else if !diag.inWindow() {
+	} else if !diag.inWindow() && !diagCWCmd(cmd) {
 		diag.stat()
 		return
 	}
@@ -275,7 +290,7 @@ func diagRX(s string) {
 			return
 		}
 	}
-	if diag.inWindow() {
+	if diag.inWindow() || strings.HasPrefix(s, "KM") {
 		diag.line("RX   %s", s)
 	}
 	diag.stat()

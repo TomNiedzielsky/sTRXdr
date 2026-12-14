@@ -541,12 +541,13 @@ func cwLatin(s string) string {
 	return strings.NewReplacer("Ą", "A", "Ć", "C", "Ę", "E", "Ł", "L", "Ń", "N", "Ó", "O", "Ś", "S", "Ź", "Z", "Ż", "Z").Replace(s)
 }
 
-func cwChunks(text string) []string { return cwChunksMax(text, 50) }
+func cwChunks(text string) []string { return cwChunksMax(text, 50, 50) }
 
-func cwChunksMax(text string, max0 int) []string {
+// cwChunksMax: kawałki do 50 znaków (KM); first – limit pierwszego (minus spacje na początku), rest – kolejnych.
+func cwChunksMax(text string, first, rest int) []string {
 	var parts []string
 	cur := ""
-	max := max0
+	max := first
 	for _, w := range strings.Fields(text) {
 		if len(w) > max {
 			w = w[:max]
@@ -557,7 +558,7 @@ func cwChunksMax(text string, max0 int) []string {
 		}
 		if len(next) > max {
 			parts = append(parts, cur)
-			max = 50
+			max = rest
 			cur = w
 		} else {
 			cur = next
@@ -641,33 +642,151 @@ func cwSleep(d time.Duration) bool {
 	return !cwAborted()
 }
 
+// cwRig: radio CAT (Cat) – liczy odpowiedzi „?” i odczytuje pamięć KM5; bez tego (radia testowe) KY idzie jednorazowo.
+type cwRig interface {
+	Rejects() int64
+	ReadKM(timeout time.Duration) (string, bool)
+}
+
+var (
+	cwKYGaps    = []time.Duration{0, 300 * time.Millisecond, 700 * time.Millisecond} // odstęp przed kolejną próbą KY
+	cwKYWatch   = 250 * time.Millisecond                                             // tyle czekamy na „?” po KY
+	cwReadKM    = 800 * time.Millisecond                                             // czas na odpowiedź radia na KM5;
+	errCWReject = errors.New("radio odrzuciło KY")
+)
+
+// cwPicky: FTDX101D i FTDX10 – w logach dwóch egzemplarzy FTDX101D radio odpowiada „?” na KY5; po KM5 bez „}”.
+// Źródło: japońska instrukcja CAT FTDX101 (FTDX101_CAT_OM_JPN_2308-J.pdf, komenda KM): „※テキストの最後には“｝”を入力してください”
+// = na końcu tekstu trzeba wpisać „}” (angielska wersja instrukcji CAT tego nie podaje); też instrukcja obsługi FTDX101D,
+// Text Memory, s. 59. FTDX10 ma tę samą pamięć keyera (KM/KY). Zapisujemy tekst z „}” (wariant bez „}” jako zapasowy),
+// a zapis sprawdzamy odczytem KM5;.
+func cwPicky(drv string) bool { return drv == "ftdx101d" || drv == "ftdx10" }
+
+// cwRetry: radia z ponowieniem KY po „?” i komunikatem błędu: FTDX101D oraz FTDX10 (ta sama pamięć keyera wg CAT).
+// FT-710, IC-7300 i reszta – bez zmian (jedno KM5, jedno KY05).
+func cwRetry(drv string) bool { return cwPicky(drv) }
+
+func cwTerm(drv string) string {
+	if cwPicky(drv) {
+		return "}"
+	}
+	return ""
+}
+
+// cwTexts: warianty zapisu pamięci po kolei. FTDX101D i FTDX10: z „}”, potem (zapas) sam tekst. Pozostałe: sam tekst.
+func cwTexts(drv, ch string) []string {
+	if cwPicky(drv) {
+		return []string{ch + "}", ch}
+	}
+	return []string{ch}
+}
+
 // cwRun: kawałki idą jeden po drugim; kolejny startuje zaraz po końcu poprzedniego (przerwę zamyka BK-IN DELAY).
 func cwRun(r Rig, chunks []string, wpm int) {
 	defer cwStop()
 	drv := curDriver().ID()
+	cr, _ := r.(cwRig)
+	if !cwRetry(drv) {
+		cr = nil // pozostałe radia: jak dotąd – jedno KM5, jedno KY05, bez odczytu i ponowień
+	}
 	for i, ch := range chunks {
-		if err := r.Set("KM5" + ch + ";"); err != nil {
-			log.Printf("CW: kawałek %d KM5: %v", i+1, err)
+		if !cwSendChunk(r, cr, drv, ch, fmt.Sprintf("%d/%d", i+1, len(chunks)), wpm) || !cwSleep(cwMsgDur(ch, wpm)) {
 			return
+		}
+	}
+	cwSleep(cwTail)
+}
+
+// cwSendChunk: KM5 (zapis pamięci) → KY05 (odtworzenie), warianty z cwTexts, KY z ponowieniem po „?”. Zwraca false
+// przy błędzie albo przerwaniu (błąd radia trafia do okna jako toast).
+func cwSendChunk(r Rig, cr cwRig, drv, ch, nr string, wpm int) bool {
+	for _, txt := range cwTexts(drv, ch) {
+		if err := cwStoreKM(r, cr, drv, txt); err != nil {
+			log.Printf("CW: kawałek %s KM5: %v", nr, err)
+			if cr != nil {
+				cwToast("ptt_err", err.Error())
+			}
+			return false
+		}
+		if cwAborted() {
+			return false
+		}
+		log.Printf("CW-TX %s: kawałek %s KM5 (%d zn.) → KY05, %d WPM", drv, nr, len(txt), wpm)
+		if cwPlay(r, cr) {
+			return !cwAborted()
+		}
+	}
+	log.Printf("CW: radio odrzuca nadawanie z pamięci keyera (KM5/KY05, \"?\") – kawałek %s", nr)
+	if cr != nil {
+		cwToast("cw_err", "")
+	}
+	return false
+}
+
+// cwToast: komunikat dla okna PC (CW nadaje się tylko z PC; telefon i aplikacja nie mają dla niego tekstu).
+func cwToast(code, detail string) {
+	for _, c := range clients.List() {
+		if c.Local {
+			c.SendText(toast(code, detail))
+		}
+	}
+}
+
+// cwStoreKM: zapis KM5<txt>; i czekanie, aż radio go przyjmie. FTDX101D: odczyt KM5; powinien oddać ten sam tekst
+// (inny – jeden ponowny zapis; dalej inny albo brak odpowiedzi – zapisujemy w dzienniku i idziemy dalej, KY rozstrzygnie).
+func cwStoreKM(r Rig, cr cwRig, drv, txt string) error {
+	for try := 0; try < 2; try++ {
+		if err := r.Set("KM5" + txt + ";"); err != nil {
+			return err
 		}
 		waitCatIdle(r, 400*time.Millisecond)
 		// 2.2.0: radio musi zapisać pamięć keyera przed odtworzeniem (FTDX101D: KM5 → KY5, instrukcja CAT 2308-L s. 14/15)
 		if !cwTestQuick {
 			time.Sleep(cwKMGap(drv))
 		}
-		log.Printf("CW-TX %s: kawałek %d/%d KM5 (%d zn.) → KY05, %d WPM", drv, i+1, len(chunks), len(ch), wpm)
-		if cwAborted() {
-			return
+		if cr == nil || !cwPicky(drv) {
+			return nil
+		}
+		got, ok := cr.ReadKM(cwReadKM)
+		log.Printf("CW-KM odczyt: %q (odpowiedź radia: %v)", got, ok)
+		if !ok || cwSameKM(got, txt) {
+			return nil
+		}
+		log.Printf("CW-KM: radio ma inny tekst niż zapisany (próba %d/2)", try+1)
+	}
+	return nil
+}
+
+// cwSameKM: odpowiedź KM5 radia vs wysłany tekst – bez spacji i „}”, radio może dopełnić pamięć spacjami.
+func cwSameKM(got, sent string) bool {
+	n := strings.NewReplacer(" ", "", "}", "")
+	return strings.HasPrefix(n.Replace(got), n.Replace(sent))
+}
+
+// cwPlay: KY05 z ponowieniem, gdy radio odpowie „?” (zajęte/odrzucone): odstępy cwKYGaps. Radio, które już nadaje,
+// uznajemy za przyjęte (drugie KY przerwałoby odtwarzanie). true = przyjęte albo przerwane przez operatora.
+func cwPlay(r Rig, cr cwRig) bool {
+	for i, gap := range cwKYGaps {
+		if !cwSleep(gap) {
+			return true
+		}
+		var n int64
+		if cr != nil {
+			n = cr.Rejects()
 		}
 		if err := r.Set("KY05;"); err != nil {
-			log.Printf("CW: kawałek %d KY05: %v", i+1, err)
-			return
+			log.Printf("CW: KY05: %v", err)
+			return true
 		}
-		if !cwSleep(cwMsgDur(ch, wpm)) {
-			return
+		if cr == nil {
+			return true
 		}
+		if !cwSleep(cwKYWatch) || cr.Rejects() == n || r.State().RadioTX {
+			return true
+		}
+		log.Printf("CW: radio odrzuciło KY05 (?) – próba %d/%d", i+1, len(cwKYGaps))
 	}
-	cwSleep(cwTail)
+	return false
 }
 
 // cwKMGap: odstęp między zapisem pamięci (KM5) a jej odtworzeniem (KY).
@@ -694,7 +813,8 @@ func CWSend(text string, wpm int) (time.Duration, error) {
 		return 0, errors.New("tekst CW za długi (max 400 znaków)")
 	}
 	lead := cwLeadSpaces()
-	chunks := cwChunksMax(text, curDriver().Caps().CWMax-lead) // FT-710/FTDX101D: 50 znaków (KM), IC-7300: 30 (CI-V 17)
+	lim := curDriver().Caps().CWMax - len(cwTerm(curDriver().ID())) // FT-710/FTDX101D: 50 znaków (KM, w tym „}”), IC-7300: 30 (CI-V 17)
+	chunks := cwChunksMax(text, lim-lead, lim)
 	if len(chunks) == 0 {
 		return 0, errors.New("pusty tekst")
 	}

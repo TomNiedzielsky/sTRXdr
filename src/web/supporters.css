@@ -1,0 +1,5 @@
+/* Wspierający projekt – wspólny wygląd (okno PC: Ustawienia → Wersja, telefon /m/; strona www ma te same reguły). */
+.supbox{width:min(42em,100%)}
+.supList{display:grid;grid-template-columns:repeat(auto-fill,minmax(11em,1fr));column-gap:18px;align-content:start;max-height:8.8em;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:5px 12px;font:15px/1.4 ui-monospace,monospace;color:var(--txt)}
+.supList div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-i="supL"]::after,[data-t="supL"]::after{content:" \2764\FE0F"}

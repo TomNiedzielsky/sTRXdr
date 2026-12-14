@@ -16,9 +16,11 @@ import (
 	"io"
 	"log"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"go.bug.st/serial"
@@ -79,11 +81,12 @@ type Cat struct {
 	lastRx   time.Time
 	pending  uint32 // ostatnia żądana częstotliwość (koalescencja strojenia)
 	tuneAt   time.Time
-	queue    []string // polecenia ustawień (MD/SH/PC/BS/MC/CF)
-	midIdx   int      // 2.2.0: indeks pollMid
-	queueSrc []string // 1.0.3: kto dodał polecenie do kolejki (diag.go)
-	pendSrc  string   // 1.0.3: kto zażądał strojenia (diag.go)
-	keyReq   int      // -1 brak, 0 TX0, 1 TX1
+	queue    []string     // polecenia ustawień (MD/SH/PC/BS/MC/CF)
+	midIdx   int          // 2.2.0: indeks pollMid
+	rejects  atomic.Int64 // odpowiedzi „?” od połączenia (CW: czy radio przyjęło KY)
+	queueSrc []string     // 1.0.3: kto dodał polecenie do kolejki (diag.go)
+	pendSrc  string       // 1.0.3: kto zażądał strojenia (diag.go)
+	keyReq   int          // -1 brak, 0 TX0, 1 TX1
 	keyOn    bool
 	keyOffAt time.Time
 	wake     chan struct{}
@@ -570,12 +573,49 @@ func (c *Cat) Key(on bool) error {
 var pollRX = []string{"FA;", "SM0;", "MD0;", "SM0;", "FA;", "TX;", "SM0;", "IF;", "FA;", "SM0;", "SH0;", "PC;", "FA;", "SM0;", "RI0;", "FB;"}
 var pollRXMulti = []string{"FA;", "SM0;", "MD0;", "RM1;", "FA;", "TX;", "SM0;", "IF;", "FA;", "RM1;", "SH0;", "PC;", "FA;", "SM0;", "RI0;", "FB;", "VS;", "SM1;"}
 
-func pollRXFor(d Driver) []string {
-	if d == nil || d.ID() == "ft710" {
-		return pollRX
-	}
-	return pollRXMulti
+// 3.0.1: WIDTH (SH0) i IF SHIFT (IS0) z gałek radia co ~1 s na każdym sterowniku, który ma tę funkcję (Caps.Has
+// "width"/"shift") i obsługuje odczyt: odczyt jest w liście odpytywania i nigdy nie jest podmieniany na pollMid/pollSlow
+// (wcześniej SH0 na pozycji 10 zawsze wypadało na podmianę – pollIdx%6 = 5 – a IS0 było tylko w pollSlow, ~co 9 s).
+// Funkcja wyłączona w sterowniku (np. SHIFT na IC-7300, WIDTH/SHIFT na FTDX3000 i Hamlib) – odpytywanie bez zmian.
+type pollPlan struct {
+	list []string
+	keep map[string]bool
 }
+
+var pollPlans sync.Map // ID sterownika → pollPlan
+
+var pollKnobs = [][2]string{{"SH0;", "width"}, {"IS0;", "shift"}}
+
+func pollPlanFor(d Driver) pollPlan {
+	if d == nil {
+		d = &ft710Drv{} // domyślny sterownik
+	}
+	id := d.ID()
+	if p, ok := pollPlans.Load(id); ok {
+		return p.(pollPlan)
+	}
+	p := pollPlan{list: pollRXMulti, keep: map[string]bool{}}
+	if id == "ft710" {
+		p.list = pollRX
+	}
+	has := capsOf(id).Has
+	for _, k := range pollKnobs {
+		if !has[k[1]] || !d.Supports(k[0]) {
+			continue
+		}
+		p.keep[k[0]] = true
+		if !slices.Contains(p.list, k[0]) {
+			p.list = append(append([]string{}, p.list...), k[0])
+		}
+	}
+	pollPlans.Store(id, p)
+	return p
+}
+
+func pollRXFor(d Driver) []string { return pollPlanFor(d).list }
+
+// pollKeep: odczyt gałki WIDTH/IF SHIFT – nie podmieniamy go na pollMid/pollSlow.
+func pollKeep(d Driver, cmd string) bool { return pollPlanFor(d).keep[cmd] }
 
 // pollMid: 2.2.0 – PROC LEVEL, PROC ON/OFF i MIC GAIN co ~1 s (SH0 i PC są już w pollRX ~1/s).
 var pollMid = []string{"PL;", "PR0;", "MG;"}
@@ -638,7 +678,8 @@ func (c *Cat) poller(stop chan struct{}) {
 			c.mu.Lock()
 			cmd := list[c.pollIdx%len(list)]
 			c.pollIdx = (c.pollIdx + 1) % len(list)
-			if !keyOn && !offRecent && c.pollIdx%6 == 2 { // 2.2.0 (t607): PROC/MIC co ~1 s (wcześniej ~10 s) – kosztem SM/FA
+			keep := pollKeep(c.drv, cmd)
+			if !keyOn && !offRecent && !keep && c.pollIdx%6 == 2 { // 2.2.0 (t607): PROC/MIC co ~1 s (wcześniej ~10 s) – kosztem SM/FA
 				for i := 0; i < len(pollMid); i++ {
 					cmd = pollMid[c.midIdx%len(pollMid)]
 					c.midIdx++
@@ -647,7 +688,7 @@ func (c *Cat) poller(stop chan struct{}) {
 					}
 				}
 			}
-			if !keyOn && !offRecent && c.pollIdx%6 == 5 {
+			if !keyOn && !offRecent && !keep && c.pollIdx%6 == 5 {
 				for i := 0; i < len(pollSlow); i++ { // pomiń odczyty funkcji, których radio nie ma
 					cmd = pollSlow[c.slowIdx%len(pollSlow)]
 					c.slowIdx++
@@ -850,6 +891,7 @@ func (c *Cat) handle(s string) {
 	case s == "?CIV-LINK":
 		c.st.Err = "IC-7300: CI-V USB Port = Link to [REMOTE] – widmo przez USB wymaga „Unlink from [REMOTE]” i 115200 bd (MENU > SET > Connectors > CI-V)"
 	case s == "?":
+		c.rejects.Add(1)
 		c.st.Err = "radio odrzuciło komendę (?)"
 	}
 }
