@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu">القائمة</string>
+    <string name="step">الخطوة</string>
+    <string name="band">النطاق</string>
+    <string name="mode">النمط</string>
+    <string name="audio">صوت الاستقبال</string>
+    <string name="no_phone">لا يوجد هاتف مع sTRXdr</string>
+    <string name="open_phone">افتح sTRXdr على الهاتف واتصل</string>
+    <string name="connecting">جارٍ الاتصال…</string>
+    <string name="link_down">لا اتصال بـ sTRXdr</string>
+    <string name="on_air">إرسال</string>
+    <string name="hold">اضغط مطولاً</string>
+    <string name="tx_off">الإرسال معطل على الحاسوب</string>
+    <string name="tx_remote_off">الإرسال من الهاتف معطل</string>
+    <string name="tx_no_cat">لا يوجد راديو (CAT)</string>
+    <string name="tx_no_host">نافذة sTRXdr مغلقة على الحاسوب</string>
+    <string name="tx_no_host_tx">لا مخرج إلى الراديو</string>
+    <string name="mic">اسمح بالميكروفون على الهاتف</string>
+    <string name="cut">توقف الإرسال</string>
+</resources>

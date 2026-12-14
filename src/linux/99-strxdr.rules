@@ -1,0 +1,4 @@
+# sTRXdr: dostęp do układu FT4222 w Yaesu FT-710 (widmo przez USB) bez uprawnień roota.
+# sudo cp 99-strxdr.rules /etc/udev/rules.d/ && sudo udevadm control --reload-rules && sudo udevadm trigger
+# Port CAT (/dev/ttyUSB*, /dev/ttyACM*): sudo usermod -aG dialout $USER (Arch: uucp), potem ponowne logowanie.
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="601c", MODE="0660", GROUP="plugdev", TAG+="uaccess"

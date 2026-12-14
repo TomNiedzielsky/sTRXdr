@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#ece7de</color><color name="panel">#faf7f1</color><color name="panel2">#f1ebe0</color>
+    <color name="line">#cfc3b0</color><color name="txt">#2a2117</color><color name="dim">#776a57</color>
+    <color name="amber">#b86200</color><color name="red">#c62a1c</color><color name="green">#2a8a35</color>
+    <color name="btn">#ede5d7</color><color name="btnon">#f6d9a8</color>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu">MENU</string>
+    <string name="step">Passo</string>
+    <string name="band">Banda</string>
+    <string name="mode">Modo</string>
+    <string name="audio">Áudio de recepção</string>
+    <string name="no_phone">Sem telefone com sTRXdr</string>
+    <string name="open_phone">Abra o sTRXdr no telefone e conecte</string>
+    <string name="connecting">Conectando…</string>
+    <string name="link_down">Sem conexão com o sTRXdr</string>
+    <string name="on_air">NO AR</string>
+    <string name="hold">segure</string>
+    <string name="tx_off">TX desativada no computador</string>
+    <string name="tx_remote_off">TX pelo telefone desativada</string>
+    <string name="tx_no_cat">Sem rádio (CAT)</string>
+    <string name="tx_no_host">Janela do sTRXdr fechada no computador</string>
+    <string name="tx_no_host_tx">Sem saída para o rádio</string>
+    <string name="mic">Permita o microfone no telefone</string>
+    <string name="cut">TX interrompida</string>
+</resources>

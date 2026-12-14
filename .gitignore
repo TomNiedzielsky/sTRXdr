@@ -1,0 +1,29 @@
+# build outputs
+sTRXdr.exe
+/strxdr
+/src/strxdr
+*.syso
+*.apk
+*.aab
+*.AppImage
+*.zip
+*.pdf
+paczka/
+build/
+.gradle/
+.kotlin/
+
+# secrets - never commit
+android-keys/
+*.jks
+*.keystore
+keystore.properties
+local.properties
+*.pem
+.env
+
+# build tools and caches
+mac-work/tools/
+mac-work/cc/
+mac-work/stub/
+linux-work/

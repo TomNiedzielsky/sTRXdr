@@ -1,0 +1,79 @@
+# sTRXdr 3.0
+
+**Panel sterowania transceiverami krótkofalarskimi: CAT / CI-V po USB, audio z karty USB, duże widmo z wodospadem i Peak Hold, wirtualne pokrętło VFO, emisje cyfrowe i praca zdalna z telefonu.**
+
+Wersja 3.0.0 · autor: Tomasz Niedzielski, SQ9TN · licencja GPL-3.0-only
+
+**Gotowe programy i instrukcje (PL / EN) do pobrania: <https://strxdr.netlify.app>**
+
+## Czym jest sTRXdr
+
+sTRXdr to jeden program uruchamiany na komputerze przy transceiverze. Otwiera się we własnym oknie Chrome / Chromium / Edge / Brave (tryb `--app`, bez pasków przeglądarki) i rozmawia z transceiverem przez kabel USB. Interfejs jest domyślnie ciemny, ma motyw jasny i 9 języków (PL, EN, DE, AR, RU, IT, FR, ES, PT).
+
+- Duże **widmo i wodospad** z Peak Hold i paletami kolorów (z transceivera, z odbiornika RTL-SDR / SDRplay albo przemiatanie S-metrem).
+- Pełne sterowanie **CAT / CI-V**: VFO A/B, pasma, emisje, filtry, funkcje odbiornika i nadajnika, pamięci, kopie ustawień transceivera.
+- **Audio** z karty USB z DSP (sieć neuronowa do redukcji szumu, NB, notch, equalizer, bramka VAD), nagrywanie, opcjonalny tłumacz mowy.
+- **Nadawanie z mikrofonu komputera** z zabezpieczeniami: PTT tylko przy przytrzymaniu, watchdog, limit czasu TX i ochrona SWR.
+- Moduły: **CW** (keyer, dekoder, czat), automat QSO **FT8**, **PSK31**, **RTTY**, **SSTV**, **FM 10 m**, **Winlink** (Pat + ardopcf), klaster DX, mapa DX, log z zawodami, ADIF / Cabrillo, QRZ / HamQTH i wysyłanie do QRZ Logbook.
+- **Praca zdalna**: program na komputerze przy transceiverze jest serwerem; klientem jest drugi komputer albo telefon (przeglądarka lub aplikacja) przez Tailscale lub sieć domową, z PIN-em i osobnymi zgodami na nadawanie.
+
+## Obsługiwane transceivery
+
+| Transceiver | Stan |
+|---|---|
+| Yaesu FT-710 (także widmo przez FT4222) | obsługiwany |
+| Yaesu FTDX101D (MAIN/SUB, VC Tune) | obsługiwany |
+| Icom IC-7300 | obsługiwany |
+| Yaesu FTDX10, Yaesu FTDX3000, Icom IC-7300MK2, Icom IC-7610 | beta (czekają na logi od testerów) |
+| Inne transceivery przez Hamlib (`rigctld`) | beta |
+
+Używamy wyłącznie komend z oficjalnych instrukcji CAT / CI-V producentów.
+
+## Platformy
+
+| Platforma | Stan | Uwagi |
+|---|---|---|
+| Windows 10 / 11 (64-bit) | wydanie | instalator `sTRXdr-3.0.0-setup.exe` |
+| Linux x86_64 | **beta** | jeden plik AppImage, glibc 2.34+ |
+| macOS 13+ (Intel i Apple M) | **beta** | `sTRXdr.app` w zip, bez płatnego podpisu Apple Developer ID; jeszcze nie sprawdzona na prawdziwym Macu |
+| Telefon z Androidem | wydanie | panel w WebView, odsłuch w tle, PTT pod przyciskiem głośności, Android Auto (aplikacja multimedialna, bez nadawania) |
+| Zegarek Wear OS | wydanie | koronka / bezel jako pokrętło VFO, S-metr, PTT przytrzymaniem; działa przez aplikację na telefonie |
+
+Gotowe pliki są na <https://strxdr.netlify.app>. To repozytorium zawiera tylko kod źródłowy.
+
+## Układ repozytorium
+
+```
+src/          program w Go, interfejs (src/web), skrypty budowy (build.sh, build-linux.sh, build-mac.sh, pakuj.sh)
+android/      aplikacja na telefon, Android Auto i Wear OS (Gradle, Kotlin)
+instalator/   skrypt NSIS instalatora dla Windows
+mac-work/     notatki o wydaniu na macOS (beta)
+docs/         źródła instrukcji obsługi (Markdown, PL i EN; PDF-y są na stronie)
+licencje/     teksty licencji składników;  THIRD-PARTY.md to zestawienie
+```
+
+## Budowanie
+
+Wszystkie skrypty uruchamia się z folderu `src/`. Program jest napisany w Go (wersja w `src/go.mod`) i wymaga cgo (moduł FT8 ma kod w C).
+
+- **Testy:** `cd src && CGO_ENABLED=1 go test ./...`
+- **Windows** (budowa krzyżowa na Linuksie; potrzebne `gcc-mingw-w64-x86-64`, `makensis`, `7z`): `./build.sh` buduje `sTRXdr.exe`, instalator NSIS w `../paczka/`, AppImage dla Linuksa i zip dla macOS oraz sprawdza wersję wewnątrz każdego z nich.
+- **Linux AppImage:** `./build-linux.sh` (potrzebne gcc i curl; `LABEL=3.0.0-beta` zmienia tylko nazwę pliku).
+- **macOS (beta):** `./build-mac.sh` buduje na Linuksie uniwersalną (Intel + Apple M) aplikację `sTRXdr.app` przez `zig cc` (zig pobiera się raz do `../mac-work/tools`; nie trzeba Maca ani Xcode).
+- **Android:** `cd android` i `./gradlew :app:assembleRelease :wear:assembleRelease` (plik jar Gradle Wrapper jest w repozytorium). Podpis wydania czyta `../android-keys/keystore.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). Tego pliku i klucza **nie ma** w repozytorium; bez nich powstają niepodpisane pliki APK.
+
+Numer wersji jest zapisany w jednym miejscu — `const Version` w `src/main.go`; skrypty budowy przepisują go do zasobów Windows, instalatora i nazw plików.
+
+## Składniki zewnętrzne i biblioteki FTDI
+
+Patrz [THIRD-PARTY.md](THIRD-PARTY.md). Bibliotek FTDI (`ftd2xx`, `LibFT4222`) **nie rozpowszechniamy** razem z sTRXdr; każdy użytkownik pobiera je ze strony FTDI i wskazuje programowi (patrz [FTDI-LICENCJA.txt](FTDI-LICENCJA.txt)).
+
+## Licencja
+
+sTRXdr jest wolnym oprogramowaniem na licencji **GNU General Public License v3.0 only** — patrz [LICENSE](LICENSE). Program działa bez żadnej gwarancji. Za nadawanie odpowiadasz Ty: sprawdź antenę i SWR oraz ustaw w transceiverze timer TOT.
+
+Wersja angielska tego pliku: [README.md](README.md).
+
+---
+
+<a href="https://www.qrz.com/db/SQ9TN">powered by <b>SQ9TN</b></a> — https://www.qrz.com/db/SQ9TN

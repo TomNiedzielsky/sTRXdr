@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=sTRXdr
+GenericName=Transceiver control panel
+GenericName[pl]=Panel sterowania transceiverem
+Comment=CAT, audio, spectrum and waterfall for Yaesu and Icom transceivers
+Comment[pl]=CAT, audio, widmo i wodospad dla transceiverów Yaesu i Icom
+Exec=sTRXdr
+Icon=strxdr
+Terminal=false
+Categories=HamRadio;Network;
+Keywords=ham;radio;CAT;FT-710;Yaesu;Icom;SDR;
+StartupNotify=false

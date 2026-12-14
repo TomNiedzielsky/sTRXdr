@@ -1,0 +1,28 @@
+UWAGA / NOTE: W repozytorium GitHub NIE ma żadnych bibliotek FTDI; poniżej opis plików, które użytkownik pobiera sam. / No FTDI libraries are in the GitHub repository; below is a description of the files each user downloads separately.
+
+Biblioteki FTDI w tej paczce / FTDI libraries in this package
+==============================================================
+
+LibFT4222-64.dll  - FTDI LibFT4222 DLL, wersja 1.4.8.0, 64-bit,
+                    podpis cyfrowy: Future Technology Devices International Ltd (DigiCert)
+ftd2xx.dll        - FTD2XX Dynamic Library 3.2.16.1 (FTDIChip CDM Drivers 2.12.36.4), 64-bit,
+                    podpis: Microsoft Windows Hardware Compatibility Publisher (WHQL)
+
+Copyright (C) Future Technology Devices International Ltd. Wszelkie prawa zastrzeżone.
+
+Te pliki NIE są częścią programu s710dr i NIE są objęte licencją GPL.
+Obowiązuje licencja FTDI na sterowniki i biblioteki:
+  https://ftdichip.com/driver-licence-terms-details/
+W skrócie: użytkownik urządzenia z oryginalnym układem FTDI (tu: FT4222H wbudowany
+w Yaesu FT-710) może je zainstalować i używać na swoim komputerze, wyłącznie z tym
+urządzeniem, bez modyfikacji i bez gwarancji. Licencja NIE pozwala przekazywać tych
+plików dalej innym osobom ani publikować ich. Nie udostępniaj tej paczki z DLL-ami
+publicznie; innym podaj link do strony FTDI.
+
+Oficjalne źródło LibFT4222: https://ftdichip.com/wp-content/uploads/2025/06/LibFT4222-v1.4.8.zip
+(lista: https://ftdichip.com/products/ft4222h/#tab-downloads_tab)
+i D2XX: https://ftdichip.com/drivers/d2xx-drivers/
+Pliki pobrano z pakietu PyPI "ft4222" 1.14.0 (MSR Electronics), który zawiera
+niezmienione binaria FTDI. Sumy SHA-256:
+  9b9e381e87b44084e03eb9d22d1c87a5f9edbaaeed897e749031506307c390b5  LibFT4222-64.dll
+  774af8b12c85d03562742acdf222af5e0432167bf107ba4b260757e4a5e36866  ftd2xx.dll

@@ -1,0 +1,314 @@
+/* sTRXdr v1.0 – układ: górny panel (VFO A/B z pasmami, S-metr, emisja, odbiornik, nadajnik), widmo + panel boczny, log na dole */
+body{padding:5px 5px 12px;gap:5px}
+.info.top{display:grid;grid-template-columns:minmax(210px,1.25fr) minmax(190px,1.1fr) minmax(250px,1.35fr) minmax(250px,1.3fr) minmax(190px,1fr) minmax(170px,.9fr);gap:10px;align-items:start;padding:6px 10px}
+.vcol,.mcol,.kcol{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lcd .lbl{display:flex;align-items:center;gap:6px}
+.lcd .opm{color:var(--amber);font-size:12px;letter-spacing:.06em}
+.lcd.b .freq{font-size:24px;color:var(--cyan);text-shadow:0 0 10px rgba(56,232,255,.35)}
+.lcd .freq{cursor:ew-resize;user-select:none}
+.seg.bands{display:grid;grid-template-columns:repeat(6,1fr);border-radius:5px}
+.seg.bands button{padding:2px 0;font-size:11px;border-left:0!important;border-top:1px solid var(--line)}
+.seg.bands button:nth-child(-n+6){border-top:0}
+.seg.bands button:not(:nth-child(6n+1)){border-left:1px solid var(--line)!important}
+.vrow{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.seg.sm button{padding:3px 7px;font-size:11px}
+.smeter2{display:flex;flex-direction:column;gap:2px;align-items:stretch}
+#smNeedle{width:100%;height:auto;aspect-ratio:2.6/1;max-width:330px;max-height:112px;align-self:center;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
+.sbar{position:relative;padding-top:12px}
+.sscale{position:absolute;top:0;left:0;right:0;height:11px;font-size:9.5px;color:var(--dim)}
+.sscale span{position:absolute;transform:translateX(-50%)}
+.strack{position:relative;height:8px;background:var(--panel2);border:1px solid var(--line);border-radius:3px}
+.strack i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--green) 0%,var(--green) 50%,var(--amber) 51%,var(--red));border-radius:2px;transition:width .12s}
+.strack b{position:absolute;top:-2px;width:8px;height:10px;margin-left:-4px;border-radius:50%;background:var(--amber);box-shadow:0 0 6px var(--amber)}
+.mcol .meters{grid-template-columns:1fr 1fr;min-width:0;margin:0;gap:3px 10px}
+.mtr{grid-template-columns:34px 1fr 28px;opacity:.7}
+.mtr .mbar{position:relative}
+.mtr .mbar u{position:absolute;top:0;bottom:0;width:2px;background:#fff;opacity:.8;left:0}
+/* 1.0.6: bez surowych liczb (0–255) przy PO/SWR/ALC/COMP – pasek zajmuje całą szerokość */
+#meters .mtr{grid-template-columns:44px 1fr;opacity:.85}
+#meters .mtr.act{opacity:1}
+/* 1.0.6: wyraźne podpisy – nazwy mierników i skale większe, z wysokim kontrastem (oba motywy) */
+#meters .mtr .lbl{font-size:12px;color:var(--txt);letter-spacing:.06em}
+#meters .mtr .mm{font-size:10.5px;color:var(--txt);opacity:.8;margin-top:0;font-weight:600}
+#meters .mbar{height:11px}
+.mtr .mm{grid-column:2;display:flex;justify-content:space-between;font-size:8.5px;color:var(--dim);margin-top:-3px}
+.kcol .kv{gap:1px}
+.kcol .kv #stepSeg,.kcol .kv #fnSeg{align-self:flex-start}
+.kcol .modes button{padding:4px 7px}
+.kcol.rx input[type=range].sm,.kcol input[type=range].sm{width:58px}
+#pwr,.kcol.txc input[type=range]{width:100px}
+.kcol.txc .vrow .lbl{min-width:6.6em;font-size:11px}
+.kcol.txc .vrow b{min-width:2.2em;text-align:right}
+/* suwaki: większe, wyraźna pozycja */
+input[type=range]{height:18px}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--amber),var(--line))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:15px;height:15px;border-radius:50%;background:var(--amber);border:2px solid var(--bg);margin-top:-5px;box-shadow:0 0 4px rgba(0,0,0,.6)}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent}
+/* widmo / wodospad – ruchoma linia podziału */
+#specWrap{flex:none;height:calc(var(--specfr,45) * 1%)}
+#wfWrap{flex:1}
+.splitH{height:6px;margin:-2px 0;cursor:ns-resize;border-radius:3px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 10px);opacity:.6;flex:none}
+.splitH:hover{opacity:1;background:var(--amber)}
+.fmform{padding:6px 8px}.fmform>label:not(.chk){grid-template-columns:1fr;gap:3px;margin-bottom:6px}.fmform select{min-width:14em}.fmform .row{display:flex;gap:6px;margin:4px 0 10px}
+.confh{width:100%;margin-bottom:8px;border-collapse:collapse}.confh th{text-align:left;color:var(--dim);font-weight:normal;font-size:11px;padding:2px 6px}.confh td{padding:3px 6px;border-top:1px solid var(--line);vertical-align:top}.confh .d{color:var(--dim);font-size:11px}
+#splitL{margin:0}
+.logbar{height:var(--logh,auto);overflow:auto}
+#sideTabs{flex-wrap:wrap}
+#sideTabs .subtabs{display:none;flex-basis:100%;gap:2px;padding-top:2px;border-top:1px solid var(--line)}
+#sideTabs.em .subtabs{display:flex}
+#sideTabs .subtabs button{flex:1}
+.mcol .meters{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sideH{width:6px;margin:0 -3px;cursor:ew-resize;flex:none;border-radius:3px}
+.sideH:hover{background:var(--amber);opacity:.6}
+aside{width:var(--sidew,340px)}
+.wide-side aside{width:max(var(--sidew,340px),520px)}
+.tabs button{letter-spacing:.04em;padding:7px 2px;font-size:10.5px}
+.bar{row-gap:4px}
+/* dolny pasek: log zawsze widoczny + szybki dostęp + PTT */
+.logbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px;align-items:stretch}
+.lgmain{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lgrow{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
+.lgrow label{display:flex;flex-direction:column;gap:1px}
+.lcall input{width:130px}
+.lkinfo{flex:1 1 220px;min-width:180px;font-size:11.5px;line-height:1.25;color:var(--txt);align-self:center;overflow:hidden}
+.lkinfo b{color:var(--amber)}.lkinfo .d{color:var(--dim)}
+.lgbtns{display:flex;gap:4px}
+.logmini{display:grid;grid-template-columns:118px 90px 70px 46px 52px 52px minmax(0,1fr);font-size:11px;gap:0 8px;color:var(--dim);max-height:44px;overflow:hidden}
+.logmini b{color:var(--txt)}
+.logbar .dock{display:flex;flex-direction:column;gap:3px;border:0;padding:0 6px;background:none;border-left:1px solid var(--line);border-radius:0}
+.drow{display:flex;gap:4px;align-items:center}
+.drow .lbl{width:64px}
+.pttbox{display:flex;gap:6px;align-items:stretch;border-left:1px solid var(--line);padding-left:8px}
+.pttside{display:flex;flex-direction:column;gap:4px}
+.pttside .btn{flex:1;min-width:64px}
+.pttbox .ptt{min-width:150px;min-height:64px;flex-direction:column;display:flex;align-items:center;justify-content:center;font-size:20px}
+/* moduły CW / FT8 */
+.mhd{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.cwchat{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px;min-height:0}
+.cwmsg{max-width:85%;padding:5px 9px;border-radius:12px;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:14px;line-height:1.35;word-break:break-word}
+.cwmsg.rx{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:3px}
+.cwmsg.tx{display:block;align-self:flex-end;background:var(--btnon);color:var(--amber);border:1px solid var(--amber);border-bottom-right-radius:3px}
+.cwmsg.tx.pending{opacity:.7}
+.cwmsg.tx.err{opacity:.55;border-color:var(--red)}
+.cwmsg.live{opacity:.85;border-style:dashed}
+.cwmsg small{display:block;font-size:9.5px;color:var(--dim);font-family:inherit}
+.cwmsg .call{color:var(--cyan);cursor:pointer;text-decoration:underline dotted}
+.cwmsg abbr{text-decoration:underline dotted var(--dim);cursor:help}
+.cwhint{padding:0 8px;min-height:14px}
+.cwhint button{margin:2px 3px 0 0}
+.cwin{flex:1;font-size:15px;text-transform:uppercase}
+.macros{display:flex;flex-wrap:wrap;gap:4px;padding:4px 8px 8px}
+.macros .btn{font-size:11px}
+#ft8Wf,#pskWf,#rttyWf{width:100%;height:130px;border-radius:4px;background:#000;cursor:crosshair}
+#pane-psk31>*,#pane-rtty>*{flex-shrink:0}#pane-psk31>.cwchat,#pane-rtty>.cwchat{flex:1 1 auto;min-height:90px}
+.pskrx{color:var(--fg);white-space:pre-wrap;word-break:break-word}.psktx{color:var(--amber);white-space:pre-wrap}
+.ft8cols,.ft8row{display:grid;grid-template-columns:52px 34px 34px 42px minmax(0,1fr);gap:4px;padding:2px 8px;font-size:12px}
+.ft8cols{color:var(--dim);font-size:10px}
+.ft8list{flex:1;overflow-y:auto;min-height:0}
+.ft8row{cursor:pointer;border-top:1px solid rgba(128,128,128,.1)}
+.ft8row:hover{background:rgba(255,178,63,.12)}
+.ft8row.cq .m{color:var(--green)}.ft8row.me{background:rgba(255,77,61,.22)}.ft8row.me .m{color:#fff;font-weight:700}
+.ft8row.dupe .m{opacity:.55}.ft8row.sep{border-top:1px solid var(--amber)}
+.ft8row .cty{color:var(--dim);font-size:10px;margin-left:6px}
+.ft8st{padding:5px 8px;border-top:1px solid var(--line);font-size:12px;min-height:44px}
+.ft8st .tx{display:inline-block;background:var(--red)}
+.ft8st b{color:var(--amber)}
+/* QMB */
+.qmb{display:grid;grid-template-columns:28px 1fr auto auto;gap:4px;align-items:center;padding:3px 0;border-top:1px solid rgba(128,128,128,.12)}
+.qmb .f{color:var(--amber);font-family:Consolas,monospace;cursor:pointer}
+.qmb input{width:100%;min-width:0}
+/* TX: modulacja / EQ / SWR */
+.tbox{border:1px solid var(--line);border-radius:6px;padding:6px 8px;display:flex;flex-direction:column;gap:5px}
+#txEqCv,#swrCv{width:100%;background:rgba(0,0,0,.25);border-radius:4px}
+.eq3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11px}
+.eq3 .b{display:flex;flex-direction:column;gap:2px}
+.eq3 select{font-size:11px}
+/* dymki po 2 s */
+.tip{position:fixed;z-index:60;max-width:320px;background:rgba(18,16,12,.97);color:#f2e6d2;border:1px solid var(--amber);border-radius:6px;padding:5px 8px;font-size:12px;pointer-events:none;display:none;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+[data-theme=light] .tip{background:#fffaf0;color:var(--txt)}
+.diaggrid{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;align-items:center}
+table.conf td{padding:2px 6px}table.conf input{width:100%}
+.loc{color:var(--dim);font-weight:600;margin-left:6px}
+.chip.station{border-color:var(--amber);color:var(--amber)}
+#bkList .bk{display:flex;gap:8px;align-items:center;padding:3px 0;border-top:1px solid var(--line);font-size:12px}
+#wzBody{min-height:180px;font-size:13px}
+#wzBody select{width:100%}
+@media (max-width:1500px){.info.top{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){.logbar{grid-template-columns:1fr}.logbar .dock,.pttbox{border-left:0;padding-left:0}}
+/* 1.0.3: druga linia paska widma – wszystkie kontrolki widma ZAWSZE w jednej linii (bez zawijania),
+   każda kontrolka z etykietą tuż obok, grupy rozdzielone separatorem; przy wąskim oknie kontrolki się zagęszczają. */
+.bar.bar2{flex:none;flex-wrap:nowrap;gap:0;min-width:0;overflow:hidden;container-type:inline-size;container-name:sbar}
+.bar2 .grp{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;padding:0 9px;border-left:1px solid var(--line);white-space:nowrap}
+.bar2 .grp:first-child{padding-left:0;border-left:0}
+.bar2 .grp.rng{flex:1 1 auto;max-width:170px}
+.bar2 .grp .lbl{flex:none}
+.bar2 input[type=range]{flex:1 1 auto;width:30px;min-width:30px;max-width:100px}
+.bar2 select{width:auto;max-width:96px}
+.bar2 #gColSel{max-width:70px}
+.bar2 .sp{flex:1 1 0;min-width:0}
+.bar2 .legend{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;gap:8px}
+@container sbar (max-width:900px){
+  .bar2 .legend{display:none}
+  .bar2 .grp{padding:0 5px;gap:3px}
+  .bar2 .seg.sm button{padding:2px 4px}
+  .bar2 .lbl{letter-spacing:.02em}
+  .bar2 select{padding:2px 3px}
+  .bar2 #palSel{max-width:68px}
+  .bar2 #gColSel{max-width:52px}
+}
+@container sbar (max-width:620px){
+  .bar2 .grp{padding:0 3px;gap:2px}
+  .bar2 .lbl{letter-spacing:0;font-size:8.5px}
+  .bar2 .seg.sm button{padding:1px 2px;font-size:9.5px}
+  .bar2 select{font-size:9.5px;padding:1px 1px}
+  .bar2 #palSel{max-width:46px}
+  .bar2 #gColSel{max-width:36px}
+  .bar2 input[type=range]{min-width:22px;width:22px}
+}
+@container sbar (max-width:470px){
+  .bar2 .lbl{font-size:8px}
+  .bar2 .seg.sm button{padding:1px 1.5px;font-size:9px}
+  .bar2 #palSel{max-width:40px}
+  .bar2 #gColSel{max-width:30px}
+  .bar2 input[type=range]{min-width:18px;width:18px}
+  .bar2 .grp:first-child>.lbl,.bar2 .grp.gr>.lbl{display:none} /* najwęższe okno: bez etykiet przycisków (suwaki zawsze z etykietą) */
+}
+/* SSTV (1.0.3) */
+#pane-sstv{overflow:auto}
+.sstvBox{border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:6px 8px;background:var(--panel2)}
+.sstvHd{display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap}
+#sstvCv,#sstvTxCv{display:block;width:100%;max-width:300px;aspect-ratio:320/256;height:auto;margin:0 auto;background:#05080c;border:1px solid var(--line);border-radius:4px;image-rendering:auto}
+.sstvGal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;max-height:320px;overflow:auto}
+.sstvIt{position:relative;display:flex;flex-direction:column;gap:1px;border:1px solid var(--line);border-radius:5px;padding:3px;font-size:10px;color:var(--dim);cursor:pointer}
+.sstvIt.on{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
+.sstvIt img{width:100%;aspect-ratio:320/256;object-fit:cover;border-radius:3px;background:#000}
+.sstvIt input{position:absolute;top:5px;left:5px;margin:0}
+
+/* 1.0.7: „Połącz CAT” na górnym pasku (gdy brak połączenia) */
+.btn.catgo{border-color:var(--green);color:var(--green);font-weight:700;padding:2px 7px;border-radius:999px;flex:none;white-space:nowrap}
+.btn.catgo:hover{background:color-mix(in srgb,var(--green) 18%,transparent)}
+.btn.catgo.err{border-color:var(--red);color:var(--red)}
+.btn.catgo.busy{opacity:.7;cursor:progress}
+
+/* 1.0.9: asystent QSO CW */
+.cwqso{margin:4px 8px 2px;padding:6px 9px;border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:6px;background:var(--panel2);font-size:12.5px;line-height:1.4}
+.cwqx b{font-weight:700}.cwqx .q-call{color:var(--cyan)}.cwqx .q-rst{color:var(--green)}.cwqx .q-name,.cwqx .q-qth{color:var(--amber)}.cwqx .q-ps{color:var(--red)}
+.cwqg{color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cwqr{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}.cwqr .mono{font-size:12.5px;color:var(--txt);flex:1;min-width:0;word-break:break-word}
+.cwqn a{color:var(--amber)}
+/* 1.0.9: konsola CW – pasek partnera, kolory tekstu, separator QSO, szybki log */
+.cwbar{gap:5px;flex-wrap:wrap;align-items:flex-end;padding:0 8px}
+.cwdx{display:flex;flex-direction:column;gap:1px}.cwdx .lbl,.cwlog .lbl{font-size:9.5px}
+#cwDxCall.on{border-color:var(--cyan);color:var(--cyan);font-weight:700;box-shadow:0 0 0 1px var(--cyan) inset}
+.cwmsg .call{color:var(--cyan);font-weight:700;cursor:pointer}
+.cwmsg .w-name{color:var(--amber);font-weight:700}
+.cwmsg .w-rst{color:var(--green);font-weight:700}
+.cwmsg .w-ps{color:var(--red);font-weight:700}
+.cwmsg .w-q{color:#c79bff;font-weight:700}
+[data-theme=light] .cwmsg .w-q{color:#7a3fc4}
+.cwsep{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:11px;font-family:Consolas,"DejaVu Sans Mono",monospace;margin:4px 0}
+.cwsep::before,.cwsep::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.cwlog{gap:5px;flex-wrap:wrap;align-items:flex-end;padding:2px 8px}
+.cwlog label{display:flex;flex-direction:column;gap:1px}
+.cwlogi{display:flex;flex-direction:column;font-size:11px;color:var(--dim);line-height:1.3}
+#pane-cw>*{flex-shrink:0}#pane-cw>.cwchat{flex:1 1 auto;min-height:90px}
+.cwbar{flex-wrap:nowrap;align-items:center}.cwbar input.cwdx{min-width:0;padding:3px 5px}
+.cwbar .btn.ico{padding:3px 7px}
+.cwlog{flex-wrap:nowrap;align-items:center}.cwlog input{min-width:0;padding:3px 5px}
+.cwqr .mono{font-size:12.5px;line-height:1.35}
+.cwbar,.cwlog{gap:4px}.cwbar .btn,.cwlog .btn{white-space:nowrap}
+.cwbar .seg button{padding:3px 6px;font-size:10.5px}
+.cwbar input.cwdx,.cwlog input{font-size:12px;width:auto}
+#cwDxCall{width:8.5ch}#cwDxName{width:7ch}#cqCall{width:8.5ch}#cqName{width:7ch}#cqRr,#cqRs{width:4.5ch}
+#pane-cw{overflow-y:auto}
+/* 1.0.10: Ustawienia → Wersja */
+.verbox{align-items:flex-start;gap:6px}
+.verbox .vername{font-size:22px;font-weight:700;letter-spacing:.04em;color:var(--txt)}
+.verbox .vernum{font-size:15px;color:var(--dim)}.verbox .vernum b{font-size:20px;color:var(--amber)}
+.verbox .pwr{position:static;font-size:13px}
+.supbox{display:flex;flex-direction:column;gap:3px}
+.supJoin{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}.supJoin .cup{opacity:.9}.supJoin .cup:hover{opacity:1}
+.supList{scrollbar-width:thin;scrollbar-color:var(--line) transparent;height:5.6em;min-width:10em;overflow-y:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel2);padding:3px 10px;font-size:13px;line-height:1.35;color:var(--txt)}
+
+.coffeebox{align-items:flex-start;gap:12px;max-width:36em;padding:10px 2px 6px}
+.coffeebox .coffeeIco{font-size:40px;line-height:1;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--amber) 45%,transparent))}
+.coffeebox .coffeeLead{font-size:14px;line-height:1.5;color:var(--txt);margin:0}
+.coffeebox #coffeeBtn{font-size:15px;padding:8px 18px;font-weight:700}
+header{padding:9px 12px;min-height:56px;align-items:center} /* 2.0.0 p.8: wyższy górny pasek */
+
+/* 2.0.1: PO/SWR/ALC/COMP w jednej linii, paski 2× dłuższe, całość wyśrodkowana (może wystawać poza S-metr); wartość za paskiem */
+.mcol{position:relative}
+.mcol .meters{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:0 14px;width:max-content;min-width:0;margin:0;position:relative;left:50%;transform:translateX(-50%);z-index:3}
+#meters .mtr{display:flex;align-items:center;gap:4px;grid-template-columns:none}
+#meters .mtr .lbl{width:34px;flex:none}
+#meters .mtr .mbar{width:84px;flex:none}
+#meters .mtr .mv{width:40px;flex:none;font-size:11px;color:var(--txt);font-weight:600;text-align:left}
+.kcol .kv.ws{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;justify-content:start;column-gap:14px;row-gap:1px}
+
+/* 2.0.1: PSK31 – dymki; „śmieci” ukryte albo szare (pokaż wszystko) */
+#pskChat .cwmsg .pskt,#rttyChat .cwmsg .pskt{white-space:pre-wrap}
+#pskChat .pskfrom{color:var(--amber);font-weight:700;margin:-2px 0 2px;letter-spacing:.04em}
+#pskChat .cwmsg.junk{display:none}
+#pskChat.all .cwmsg.junk{display:block;opacity:.4;filter:grayscale(1)}
+#pane-fm .mhd b{white-space:nowrap}#pane-fm .mhd .mini{font-size:10px;line-height:1.2}
+
+/* 2.0.5: kolor IMD stacji na znaczniku PSK31 */
+#pskLvlV .pskImd.ok{color:#3c3}
+#pskLvlV .pskImd.warn{color:#c9a406}
+#pskLvlV .pskImd.bad{color:#e44}
+
+/* 2.2.0: ! przy „Wyjście do radia”, wybór kolorów (Wygląd, Peak Hold), tłumacz */
+.warnI{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--dim);color:var(--dim);font-size:11px;cursor:help;vertical-align:middle}
+.warnI.bad{border-color:var(--red);color:#fff;background:var(--red);box-shadow:0 0 6px var(--red)}
+.swrow{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center}
+.sw{width:20px;height:20px;padding:0;border-radius:5px;border:1px solid var(--line);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.sw.def{background:repeating-linear-gradient(45deg,var(--panel2) 0 4px,var(--line) 4px 6px)!important}
+.sw.on{outline:2px solid var(--amber);outline-offset:1px}
+.swc{width:24px;height:22px;padding:0;border:1px solid var(--line);border-radius:5px;background:none;cursor:pointer}
+.pkpick{display:inline-flex;align-items:center;gap:6px;margin-left:8px}
+.pkpick .sw{width:12px;height:12px;border-radius:3px}
+#trChat{height:240px;flex:none;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+#trChat .pskt{white-space:pre-wrap}
+
+/* 2.2.0: Winlink */
+#pane-winlink{overflow-y:auto}#pane-winlink>*{flex-shrink:0}
+#pane-winlink .wllist{flex:1 1 auto;min-height:110px;max-height:300px;margin:0 8px;border:1px solid var(--line);border-radius:6px}
+.wlmsg{cursor:pointer}.wlmsg.unread .pskt{font-weight:700}.wlmsg .wlbody{white-space:pre-wrap;margin-top:4px;padding-top:4px;border-top:1px dashed var(--line);font-size:12.5px}
+.wlcmp{display:flex;flex-direction:column;gap:5px}.wlcmp input,.wlcmp textarea{width:100%;box-sizing:border-box;resize:vertical}
+.wlset summary{cursor:pointer;font-weight:600}.wlset .form{gap:6px;margin-top:6px}
+.wlset .form>label:not(.chk){grid-template-columns:minmax(0,1fr) 128px;gap:6px}.wlset .ctl input,.wlset .ctl select{width:100%;box-sizing:border-box}.wlloghd{margin:6px 8px 0}
+.wllog{min-height:70px;max-height:160px;overflow:auto;margin:4px 8px 8px;padding:5px 7px;font-size:10.5px;line-height:1.35;white-space:pre-wrap;color:var(--dim);background:var(--panel2);border:1px solid var(--line);border-radius:6px}
+#wlSt.txon{color:var(--red);font-weight:700}
+
+/* 2.2.0: Ustawienia – jeden stały rozmiar (zakładki nie zmieniają wielkości okna), treść przewija się w środku, rozciąganie za narożnik */
+#modal>.mbox{display:flex;flex-direction:column;width:min(1100px,96vw);height:min(760px,88vh);min-width:min(560px,96vw);min-height:min(360px,88vh);max-width:96vw;max-height:92vh;resize:both;overflow:hidden}
+#modal>.mbox>*{flex:none}
+#modal>.mbox>.spane.on{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:4px}
+#modal>.mbox::-webkit-resizer,.fwin::-webkit-resizer{background:linear-gradient(135deg,transparent 55%,var(--amber) 55%,var(--amber) 62%,transparent 62%,transparent 76%,var(--amber) 76%,var(--amber) 83%,transparent 83%)}
+/* 2.2.0: pływające okno (tłumacz) – bez zaciemnienia, panel pod spodem działa normalnie */
+.fwin{position:fixed;z-index:25;left:calc(100vw - 470px);top:90px;width:440px;height:460px;min-width:300px;min-height:220px;max-width:96vw;max-height:92vh;resize:both;overflow:hidden;
+  display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--amber);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.fwin[hidden]{display:none}
+.fwhead{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;border-bottom:1px solid var(--line);cursor:move;user-select:none;touch-action:none}
+.fwhead b{color:var(--amber)}
+.fwbody{flex:1;display:flex;flex-direction:column;gap:6px;padding:8px 10px;min-height:0}
+.fwbody .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fwbody .cwchat{border:1px solid var(--line);border-radius:8px;min-height:80px}
+.trcfg{border:1px dashed var(--line);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;gap:5px}
+.fwbody [hidden]{display:none!important}
+.trcfg[hidden]{display:none}
+.cwmsg small.tro{margin-top:3px;font-style:italic;opacity:.85}
+#d-sp>b{color:var(--amber)}
+/* 2.2.0 (t632): plakietka stylu S-metra + Problemy i rozwiązania */
+.smeter2{position:relative}
+.smbadge{position:absolute;top:4px;left:50%;transform:translateX(-50%);padding:2px 9px;border-radius:9px;background:rgba(0,0,0,.72);color:#f2f2f2;font:600 11px "Segoe UI",Arial,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s;z-index:2}
+.smbadge.on{opacity:1}
+.probs details{border:1px solid var(--line);border-radius:7px;padding:6px 10px;margin:6px 0;background:var(--panel2)}
+.probs summary{cursor:pointer;font-weight:600;color:var(--amber)}
+.probs details p{white-space:pre-line;margin:6px 0 2px;line-height:1.45}
+/* 2.2.1: aktualizacja (zakładka Wersja) – [hidden] wygrywa z .row (display:flex) */
+.updbox{margin:10px 0 6px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.updbox [hidden]{display:none!important}
+.updbox .row{gap:8px;width:100%;max-width:420px}
+#updSt.bad{color:var(--red)}
+#updNotes{max-width:420px;white-space:pre-wrap;opacity:.85}

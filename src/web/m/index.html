@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>sTRXdr</title>
+<link rel="manifest" href="/m/manifest.webmanifest">
+<meta name="theme-color" content="#07080a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="/m/icon-192.png?v=3.0.0">
+<link rel="icon" href="/m/icon-192.png?v=3.0.0">
+<link rel="stylesheet" href="/m/m.css">
+<script>window.__errs=[];window.addEventListener("error",e=>__errs.push(e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno));</script>
+</head>
+<body>
+<div id="onair"><span data-t="onair">NADAJESZ</span> <b id="onairT"></b></div>
+<header>
+  <span class="brand">sTRXdr</span><span class="dot" id="dot"></span>
+  <span class="chip" id="srcChip">—</span>
+  <span class="sp"></span>
+  <span class="clock" id="utc">--:--</span>
+  <button class="ib" id="menuBtn">☰</button>
+</header>
+<section class="vfo">
+  <div class="freq" id="vfo">—.———.———</div>
+  <div class="vinfo"><b id="mode">—</b><span id="span"></span></div>
+  <div class="smeter"><span class="lbl" id="mLbl">S</span><div class="sbw"><div class="sscale" id="sscale"><span>1</span><span>3</span><span>5</span><span>7</span><span>9</span><span>+10</span><span>+20</span><span>+60</span></div><div class="mbar sbar"><i id="sm"></i><u id="smPk"></u></div></div><b id="smV">—</b></div>
+</section>
+<section class="scope">
+  <canvas id="spec"></canvas>
+  <canvas id="wf"></canvas>
+  <div id="banner"></div>
+</section>
+<div class="spanbar" id="spanBar"><button class="spn" id="spanMinus" aria-label="SPAN −">−</button><div class="seg sm spanseg" id="spanSeg"></div><button class="spn" id="spanPlus" aria-label="SPAN +">+</button></div>
+<section class="ctl">
+  <div class="knobwrap">
+    <div class="knob" id="knob"><div class="kdot" id="kdot"></div><span id="kstep">100 Hz</span></div>
+  </div>
+  <div class="ctlr">
+    <div class="seg" id="stepSeg"><button data-v="10">10</button><button data-v="100">100</button><button data-v="1000">1k</button><button data-v="5000">5k</button></div>
+    <div class="seg modes" id="modeSeg"><button data-v="1">LSB</button><button data-v="2">USB</button><button data-v="3">CW</button><button data-v="5">AM</button><button data-v="4">FM</button><button data-v="C">DATA</button></div>
+    <div class="bands" id="bands"></div>
+  </div>
+</section>
+<nav class="tabs" id="tabs"><button data-v="spots">DX</button><button data-v="audio">AUDIO</button><button data-v="meters" data-t="tMeters">MIERNIKI</button><button data-v="log">LOG</button><button data-v="level" id="tabLevel">POZIOM</button></nav>
+<section class="pane" id="p-spots"><div class="dxf"><div class="seg sm" id="fMode"><button data-v="ALL" data-t="fAll">WSZ.</button><button data-v="CW">CW</button><button data-v="PHONE" data-t="fPh">FON.</button><button data-v="DIGI">DIGI</button></div><div class="seg sm" id="dxRange"><button data-v="view" data-t="inView">w widoku</button><button data-v="band" data-t="inBand">pasmo</button><button data-v="all" data-t="allF">wszystko</button></div></div><div id="spots"></div></section>
+<section class="pane" id="p-audio">
+  <button class="big" id="aBtn">🔊 Włącz odbiór audio</button>
+  <div class="row"><span class="lbl" data-t="volL">GŁOŚN.</span><input type="range" id="vol" min="0" max="500" step="5" value="200"><b id="volV" class="mono"></b></div>
+  <div class="row"><span class="lbl" id="aInfoL" data-t="bufL">BUFOR</span><span id="aInfo" class="mono">—</span></div>
+  <div class="row"><label><input type="checkbox" id="u8"> <span id="u8L">oszczędny dźwięk (μ-law 8 kHz)</span></label></div>
+  <p class="hint" id="aHint" data-t="aHint">Dźwięk po filtrach DSP z komputera (NR AI, ANF…). Na iPhonie dotknij przycisk, żeby włączyć dźwięk.</p>
+</section>
+<section class="pane" id="p-meters"><div id="meters"></div></section>
+<section class="pane" id="p-level"><div class="lvrow"><span class="lbl" id="lvlL">poziom widma</span><b id="lvlV" class="mono"></b></div><input type="range" class="lvsl" id="lvl" min="-30" max="30"><div class="lvrow"><span class="lbl" id="rngL">zakres</span><b id="rngV" class="mono"></b></div><input type="range" class="lvsl" id="rng" min="50" max="200" step="5"></section>
+<section class="pane" id="p-log"><div class="row"><input id="lCall" placeholder="ZNAK" data-tp="callPh" autocomplete="off" spellcheck="false"><input id="lEx" placeholder="nr" data-tp="exPh" size="5"><button class="btn" id="lAdd">LOG</button></div><div id="lDupe" class="hint"></div><div id="log"></div></section>
+<footer>
+  <div class="txinfo" id="txInfo"></div>
+  <button class="ptt" id="ptt"><span id="pttL">PTT</span><small id="pttS"></small><div class="miclvl"><i id="micLvl"></i></div></button>
+</footer>
+<div id="menu" class="sheet"><div class="sbox">
+  <div class="row"><select class="btn" id="langSel" aria-label="Język / Language"></select><button class="btn" id="themeBtn">☀/☾</button></div>
+  <div class="row"><label><input type="checkbox" id="keepOn"> <span id="keepOnL">nie wygaszaj ekranu</span></label></div>
+  <div class="row"><span class="lbl" id="smoL" data-t="smo">wygładzanie widma</span><input type="range" id="smo" min="0" max="90" step="5"></div>
+  <div class="row"><button class="btn" id="specRst">↺ <span id="specRstL">widmo domyślnie</span></button></div>
+  <div class="row"><button class="btn" id="micPerm">🎙 <span id="micPermL">Zezwól na mikrofon (do PTT)</span></button></div>
+  <div class="row"><button class="btn" id="logout">⎋ <span id="logoutL">Wyloguj</span></button><button class="btn" id="closeMenu">✕</button></div>
+  <p class="hint" id="ver"></p>
+  <div class="supbox"><span class="lbl" data-t="supL">Wspierający projekt</span><div class="supList"></div><div class="supJoin"><span data-t="supJoin">Chcesz być na tej liście? Kliknij</span><a class="cup" data-coffee target="_blank" rel="noopener" data-tl="supBuy" title="buy coffee" aria-label="buy coffee"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-1.6h1.5a.9.9 0 0 0 0-1.8H17V9zM7 2.5c.8.8.8 1.7 0 2.5M10.5 2.5c.8.8.8 1.7 0 2.5M14 2.5c.8.8.8 1.7 0 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect x="3" y="20.3" width="15" height="1.7" rx=".8" fill="currentColor"/></svg></a></div></div>
+  <div class="pwrw"><a class="cup" data-coffee target="_blank" rel="noopener" title="Buy me a coffee" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-1.6h1.5a.9.9 0 0 0 0-1.8H17V9zM7 2.5c.8.8.8 1.7 0 2.5M10.5 2.5c.8.8.8 1.7 0 2.5M14 2.5c.8.8.8 1.7 0 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect x="3" y="20.3" width="15" height="1.7" rx=".8" fill="currentColor"/></svg></a><a class="pwr" href="https://www.qrz.com/db/SQ9TN" target="_blank" rel="noopener">powered by <b>SQ9TN</b></a></div>
+</div></div>
+<div id="toast"></div>
+<script src="/audio.js"></script>
+<script src="/m/i18n.js"></script>
+<script src="/m/m.js"></script>
+<script src="/m/mapp.js"></script>
+<script src="/supporters.js"></script>
+</body>
+</html>

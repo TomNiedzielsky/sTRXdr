@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="@color/bg">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="vertical" android:padding="20dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+      <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+          android:text="@string/app_name" android:textColor="@color/amber" android:textSize="30sp"
+          android:textStyle="bold" android:letterSpacing="0.14" android:fontFamily="monospace"
+          android:shadowColor="#73ffa028" android:shadowRadius="12" />
+      <Spinner android:id="@+id/langSel" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+      <Button android:id="@+id/themeBtn" style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="☀/☾"
+          android:textColor="@color/txt" android:minWidth="0dp" />
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/line"
+        android:layout_marginTop="10dp" android:layout_marginBottom="14dp" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/profiles"
+        android:textColor="@color/dim" android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.12" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:gravity="center_vertical">
+      <Spinner android:id="@+id/profSel" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" />
+      <Button android:id="@+id/profNew" style="@style/Widget.MaterialComponents.Button.TextButton"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/profile_new" />
+      <Button android:id="@+id/profDel" style="@style/Widget.MaterialComponents.Button.TextButton"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/profile_delete"
+          android:textColor="@color/red" />
+    </LinearLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+        android:hint="@string/name" app:boxStrokeColor="@color/amber" app:hintTextColor="@color/amber">
+      <com.google.android.material.textfield.TextInputEditText android:id="@+id/name"
+          android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+        android:hint="@string/address" app:placeholderText="@string/address_hint"
+        app:boxStrokeColor="@color/amber" app:hintTextColor="@color/amber">
+      <com.google.android.material.textfield.TextInputEditText android:id="@+id/addr"
+          android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textUri"
+          android:maxLines="1" android:fontFamily="monospace" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+        android:hint="@string/pin" app:endIconMode="password_toggle"
+        app:boxStrokeColor="@color/amber" app:hintTextColor="@color/amber">
+      <com.google.android.material.textfield.TextInputEditText android:id="@+id/pin"
+          android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword"
+          android:maxLines="1" android:fontFamily="monospace" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <Button android:id="@+id/connect" android:layout_width="match_parent" android:layout_height="64dp"
+        android:layout_marginTop="18dp" android:text="@string/connect" android:textSize="18sp" android:textStyle="bold"
+        android:letterSpacing="0.14" android:textColor="#000000" app:backgroundTint="@color/amber" app:cornerRadius="12dp" />
+
+    <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal" android:indeterminate="true"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+
+    <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:textColor="@color/red" android:textSize="14sp" />
+
+    <Button android:id="@+id/openTs" style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/open_tailscale"
+        android:textColor="@color/amber" android:visibility="gone" />
+
+    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:minHeight="32dp" />
+
+    <TextView android:id="@+id/powered" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:padding="8dp" android:textColor="@color/dim" android:textSize="12sp" />
+    <TextView android:id="@+id/ver" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:textColor="@color/dim" android:textSize="10sp" />
+  </LinearLayout>
+</ScrollView>

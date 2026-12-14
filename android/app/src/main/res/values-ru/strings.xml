@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profiles">Профили</string>
+    <string name="profile_new">+ Новый</string>
+    <string name="profile_delete">Удалить</string>
+    <string name="name">Имя профиля</string>
+    <string name="address">Адрес (Tailscale / LAN)</string>
+    <string name="address_hint">100.x.y.z · pc.tailnet.ts.net · 192.168.1.10</string>
+    <string name="pin">PIN</string>
+    <string name="connect">ПОДКЛЮЧИТЬ</string>
+    <string name="connecting">Подключение…</string>
+    <string name="err_dns">Адрес не найден. Проверьте имя и включён ли Tailscale (MagicDNS).</string>
+    <string name="err_noconn">Нет связи с компьютером. Проверьте, что sTRXdr запущен, а телефон в той же сети Wi-Fi или в Tailscale.</string>
+    <string name="err_timeout">Компьютер не отвечает (тайм-аут).</string>
+    <string name="err_not_strx">По этому адресу не отвечает sTRXdr.</string>
+    <string name="err_remote_off">Доступ с телефона выключен на компьютере (sTRXdr → Настройки → Телефон / Интернет).</string>
+    <string name="err_bad_pin">Неверный PIN.</string>
+    <string name="err_locked">Слишком много неверных PIN – подождите.</string>
+    <string name="err_auth">Сеанс истёк – войдите снова.</string>
+    <string name="err_other">Ошибка подключения</string>
+    <string name="err_ts_off">Tailscale на этом телефоне выключен. Включите его и повторите.</string>
+    <string name="open_tailscale">Открыть Tailscale</string>
+    <string name="err_empty">Введите адрес и PIN.</string>
+    <string name="retry">Повторить</string>
+    <string name="disconnect">Отключить</string>
+    <string name="notif_channel">Связь с радио</string>
+    <string name="link_down">Нет связи с sTRXdr</string>
+    <string name="on_air">ПЕРЕДАЧА</string>
+    <string name="step">шаг</string>
+    <string name="rx_audio">Звук приёма</string>
+    <string name="steps">Шаг настройки</string>
+    <string name="bands">Диапазоны</string>
+    <string name="modes">Виды излучения</string>
+    <string name="step_dn">Шаг −</string>
+    <string name="step_up">Шаг +</string>
+    <string name="band_dn">Диапазон −</string>
+    <string name="band_up">Диапазон +</string>
+    <string name="tx_off">Передача из программы отключена на компьютере.</string>
+    <string name="tx_remote_off">Передача с телефона отключена (включите на компьютере).</string>
+    <string name="tx_no_cat">Нет трансивера (CAT) на компьютере.</string>
+    <string name="tx_no_host">Окно sTRXdr на компьютере должно быть открыто (звук).</string>
+    <string name="tx_no_host_tx">На компьютере не выбран выход на трансивер (Настройки → Передача).</string>
+    <string name="tx_cut">Передача остановлена: %1$s</string>
+    <string name="mic_needed">Для передачи нужно разрешение на микрофон.</string>
+    <string name="no_profile">Откройте sTRXdr на телефоне и подключитесь.</string>
+    <string name="page_err">Панель не загрузилась.</string>
+</resources>

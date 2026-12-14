@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu">МЕНЮ</string>
+    <string name="step">Шаг</string>
+    <string name="band">Диапазон</string>
+    <string name="mode">Вид</string>
+    <string name="audio">Звук приёма</string>
+    <string name="no_phone">Нет телефона с sTRXdr</string>
+    <string name="open_phone">Откройте sTRXdr на телефоне и подключитесь</string>
+    <string name="connecting">Подключение…</string>
+    <string name="link_down">Нет связи с sTRXdr</string>
+    <string name="on_air">ПЕРЕДАЧА</string>
+    <string name="hold">держите</string>
+    <string name="tx_off">Передача выключена на компьютере</string>
+    <string name="tx_remote_off">Передача с телефона выключена</string>
+    <string name="tx_no_cat">Нет трансивера (CAT)</string>
+    <string name="tx_no_host">Окно sTRXdr на компьютере закрыто</string>
+    <string name="tx_no_host_tx">Нет выхода на трансивер</string>
+    <string name="mic">Разрешите микрофон на телефоне</string>
+    <string name="cut">Передача остановлена</string>
+</resources>

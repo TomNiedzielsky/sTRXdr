@@ -1,0 +1,4 @@
+#!/bin/sh
+# sTRXdr AppImage: uruchomienie programu z wnętrza obrazu (dane: ~/.config/sTRXdr).
+HERE="$(dirname "$(readlink -f "$0")")"
+exec "$HERE/usr/bin/sTRXdr" "$@"

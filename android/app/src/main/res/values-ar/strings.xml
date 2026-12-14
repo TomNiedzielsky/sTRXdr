@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profiles">الملفات</string>
+    <string name="profile_new">+ جديد</string>
+    <string name="profile_delete">حذف</string>
+    <string name="name">اسم الملف</string>
+    <string name="address">العنوان (Tailscale / LAN)</string>
+    <string name="address_hint">100.x.y.z · pc.tailnet.ts.net · 192.168.1.10</string>
+    <string name="pin">PIN</string>
+    <string name="connect">اتصال</string>
+    <string name="connecting">جارٍ الاتصال…</string>
+    <string name="err_dns">العنوان غير موجود. تحقق من الاسم ومن تشغيل Tailscale (MagicDNS).</string>
+    <string name="err_noconn">لا اتصال بالحاسوب. تحقق من تشغيل sTRXdr ومن أن الهاتف على نفس شبكة Wi-Fi أو على Tailscale.</string>
+    <string name="err_timeout">الحاسوب لا يستجيب (انتهت المهلة).</string>
+    <string name="err_not_strx">هذا العنوان لا يستجيب كـ sTRXdr.</string>
+    <string name="err_remote_off">الوصول من الهاتف معطل على الحاسوب (sTRXdr ← الإعدادات ← الهاتف / الإنترنت).</string>
+    <string name="err_bad_pin">PIN خاطئ.</string>
+    <string name="err_locked">محاولات PIN خاطئة كثيرة – انتظر قليلاً.</string>
+    <string name="err_auth">انتهت الجلسة – سجّل الدخول مجدداً.</string>
+    <string name="err_other">خطأ في الاتصال</string>
+    <string name="err_ts_off">Tailscale متوقف على هذا الهاتف. شغّله وحاول مجدداً.</string>
+    <string name="open_tailscale">فتح Tailscale</string>
+    <string name="err_empty">أدخل العنوان و PIN.</string>
+    <string name="retry">إعادة</string>
+    <string name="disconnect">قطع الاتصال</string>
+    <string name="notif_channel">اتصال الراديو</string>
+    <string name="link_down">لا اتصال بـ sTRXdr</string>
+    <string name="on_air">إرسال</string>
+    <string name="step">الخطوة</string>
+    <string name="rx_audio">صوت الاستقبال</string>
+    <string name="steps">خطوة الضبط</string>
+    <string name="bands">النطاقات</string>
+    <string name="modes">الأنماط</string>
+    <string name="step_dn">خطوة −</string>
+    <string name="step_up">خطوة +</string>
+    <string name="band_dn">نطاق −</string>
+    <string name="band_up">نطاق +</string>
+    <string name="tx_off">الإرسال من البرنامج معطل على الحاسوب.</string>
+    <string name="tx_remote_off">الإرسال من الهاتف معطل (اضبطه على الحاسوب).</string>
+    <string name="tx_no_cat">لا يوجد راديو (CAT) على الحاسوب.</string>
+    <string name="tx_no_host">يجب أن تكون نافذة sTRXdr مفتوحة على الحاسوب (الصوت).</string>
+    <string name="tx_no_host_tx">لم يتم اختيار مخرج إلى الراديو على الحاسوب (الإعدادات ← الإرسال).</string>
+    <string name="tx_cut">توقف الإرسال: %1$s</string>
+    <string name="mic_needed">يلزم إذن الميكروفون للإرسال.</string>
+    <string name="no_profile">افتح sTRXdr على الهاتف واتصل.</string>
+    <string name="page_err">لم يتم تحميل اللوحة.</string>
+</resources>

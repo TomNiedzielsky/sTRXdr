@@ -1,0 +1,214 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Package ft8: dekoder i koder FT8 na bazie ft8_lib (Kārlis Goba, MIT – lib/LICENSE).
+package ft8
+
+/*
+#cgo CFLAGS: -I${SRCDIR}/lib -O2 -std=gnu99
+#cgo LDFLAGS: -lm
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <ft8/decode.h>
+#include <ft8/encode.h>
+#include <ft8/message.h>
+#include <common/monitor.h>
+
+#define HT 1024
+static struct { char cs[12]; uint32_t hash; } ht[HT];
+static void ht_add(const char* cs, uint32_t hash){
+  uint16_t h10=(hash>>12)&0x3FF; int i=(h10*23)%HT, n=0, old=i; uint32_t oa=0;
+  while(ht[i].cs[0]){ if(((ht[i].hash&0x3FFFFF)==hash)&&!strcmp(ht[i].cs,cs)){ht[i].hash&=0x3FFFFF;return;}
+    if((ht[i].hash>>24)>=oa){oa=ht[i].hash>>24;old=i;} i=(i+1)%HT; if(++n>=HT){i=old;break;} }
+  strncpy(ht[i].cs,cs,11); ht[i].cs[11]=0; ht[i].hash=hash;
+}
+static bool ht_lookup(ftx_callsign_hash_type_t t, uint32_t hash, char* cs){
+  uint8_t sh=(t==FTX_CALLSIGN_HASH_10_BITS)?12:(t==FTX_CALLSIGN_HASH_12_BITS?10:0);
+  uint16_t h10=(hash>>(12-sh))&0x3FF; int i=(h10*23)%HT, n=0;
+  while(ht[i].cs[0]&&n<HT){ if(((ht[i].hash&0x3FFFFF)>>sh)==hash){strcpy(cs,ht[i].cs);return true;} i=(i+1)%HT; n++; }
+  cs[0]=0; return false;
+}
+static void ht_age(void){
+  for(int i=0;i<HT;i++) if(ht[i].cs[0]){ uint8_t a=ht[i].hash>>24; if(a>20){ht[i].cs[0]=0;ht[i].hash=0;} else ht[i].hash=(((uint32_t)a+1)<<24)|(ht[i].hash&0x3FFFFF);}
+}
+static ftx_callsign_hash_interface_t hif={ .lookup_hash=ht_lookup, .save_hash=ht_add };
+
+typedef struct { char text[40]; float snr, dt, freq; } ft8w_res;
+
+static int ft8w_decode(const float* sig, int n, ft8w_res* out, int maxOut, float fmin, float fmax){
+  monitor_config_t cfg={ .f_min=fmin, .f_max=fmax, .sample_rate=12000, .time_osr=2, .freq_osr=2, .protocol=FTX_PROTOCOL_FT8 };
+  monitor_t mon; monitor_init(&mon,&cfg);
+  for(int p=0;p+mon.block_size<=n;p+=mon.block_size) monitor_process(&mon,sig+p);
+  enum{MAXC=200, MAXD=60};
+  ftx_candidate_t cl[MAXC];
+  int nc=ftx_find_candidates(&mon.wf,MAXC,cl,10);
+  ftx_message_t dec[MAXD]; ftx_message_t* tab[MAXD]; memset(tab,0,sizeof(tab));
+  int nd=0;
+  for(int k=0;k<nc && nd<maxOut;k++){
+    const ftx_candidate_t* c=&cl[k];
+    float fr=(mon.min_bin+c->freq_offset+(float)c->freq_sub/mon.wf.freq_osr)/mon.symbol_period;
+    float ts=(c->time_offset+(float)c->time_sub/mon.wf.time_osr)*mon.symbol_period;
+    ftx_message_t msg; ftx_decode_status_t st;
+    if(!ftx_decode_candidate(&mon.wf,c,25,&msg,&st)) continue;
+    int ih=msg.hash%MAXD; bool dup=false; int guard=0;
+    while(tab[ih] && guard<MAXD){ if(tab[ih]->hash==msg.hash && !memcmp(tab[ih]->payload,msg.payload,sizeof(msg.payload))){dup=true;break;} ih=(ih+1)%MAXD; guard++; }
+    if(dup||guard>=MAXD) continue;
+    dec[ih]=msg; tab[ih]=&dec[ih];
+    char text[FTX_MAX_MESSAGE_LENGTH]; ftx_message_offsets_t off;
+    if(ftx_message_decode(&msg,&hif,text,&off)!=FTX_MESSAGE_RC_OK) continue;
+    strncpy(out[nd].text,text,39); out[nd].text[39]=0;
+    out[nd].snr=c->score*0.5f-24.0f; out[nd].dt=ts-0.5f; out[nd].freq=fr; nd++;
+  }
+  monitor_free(&mon); ht_age();
+  return nd;
+}
+static int ft8w_encode(const char* text, uint8_t* tones){
+  ftx_message_t msg; ftx_message_init(&msg);
+  ftx_message_rc_t rc=ftx_message_encode(&msg,&hif,text);
+  if(rc!=FTX_MESSAGE_RC_OK) return -(int)rc-1;
+  ft8_encode(msg.payload,tones); return 0;
+}
+static void ft8w_remember(const char* cs){ // zapamietaj wlasny znak w tablicy hash
+  ftx_message_t msg; ftx_message_init(&msg); char t[40]; snprintf(t,sizeof t,"CQ %s",cs); ftx_message_encode(&msg,&hif,t);
+}
+*/
+import "C"
+
+import (
+	"errors"
+	"math"
+	"strings"
+	"sync"
+	"unsafe"
+)
+
+// Decode: wynik jednego dekodu.
+type Decode struct {
+	Text string  `json:"text"`
+	SNR  float64 `json:"snr"`
+	DT   float64 `json:"dt"`
+	Freq float64 `json:"f"`
+}
+
+var mu sync.Mutex // ft8_lib używa wspólnej tablicy hash – jedno wywołanie naraz
+
+const SampleRate = 12000
+
+// DecodeSlot: dekoduje ~15 s audio 12 kHz (mono float, zakres ±1). Pasmo 100–3000 Hz.
+func DecodeSlot(sig []float32) []Decode {
+	if len(sig) < SampleRate*5 {
+		return nil
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	const max = 60
+	res := make([]C.ft8w_res, max)
+	n := int(C.ft8w_decode((*C.float)(unsafe.Pointer(&sig[0])), C.int(len(sig)), &res[0], max, 100, 3000))
+	out := make([]Decode, 0, n)
+	for i := 0; i < n; i++ {
+		r := res[i]
+		out = append(out, Decode{Text: C.GoString(&r.text[0]), SNR: math.Round(float64(r.snr)), DT: math.Round(float64(r.dt)*10) / 10, Freq: math.Round(float64(r.freq))})
+	}
+	return out
+}
+
+var ErrEncode = errors.New("nie da się zakodować wiadomości FT8")
+
+// Tones: 79 symboli (0–7) dla wiadomości tekstowej.
+func Tones(text string) ([]byte, error) {
+	text = strings.ToUpper(strings.TrimSpace(text))
+	if text == "" || len(text) > 37 {
+		return nil, ErrEncode
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	cs := C.CString(text)
+	defer C.free(unsafe.Pointer(cs))
+	t := make([]byte, 79)
+	if rc := C.ft8w_encode(cs, (*C.uint8_t)(unsafe.Pointer(&t[0]))); rc != 0 {
+		return nil, ErrEncode
+	}
+	return t, nil
+}
+
+// Remember: dodaj znak do tablicy hash (dekodowanie skróconych <znaków>).
+func Remember(call string) {
+	if call == "" {
+		return
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	cs := C.CString(strings.ToUpper(call))
+	defer C.free(unsafe.Pointer(cs))
+	C.ft8w_remember(cs)
+}
+
+// Synth: sygnał GFSK (BT=2, 6,25 Hz odstęp tonów, 0,16 s/symbol) z narastaniem/opadaniem, jak w ft8_lib gen_ft8.
+func Synth(tones []byte, f0 float64, rate int) []float32 {
+	const symT, bt = 0.16, 2.0
+	nspsym := int(0.5 + float64(rate)*symT)
+	nsym := len(tones)
+	nwave := nsym * nspsym
+	pulse := make([]float64, 3*nspsym)
+	for i := range pulse {
+		t := float64(i)/float64(nspsym) - 1.5
+		k := math.Pi * math.Sqrt(2/math.Log(2)) * bt
+		pulse[i] = (math.Erf(k*(t+0.5)) - math.Erf(k*(t-0.5))) / 2
+	}
+	dphiPeak := 2 * math.Pi / float64(nspsym) // h=1
+	dphi := make([]float64, nwave+2*nspsym)
+	for i := range dphi {
+		dphi[i] = 2 * math.Pi * f0 / float64(rate)
+	}
+	for i := 0; i < nsym; i++ {
+		ib := i * nspsym
+		for j := 0; j < 3*nspsym; j++ {
+			dphi[j+ib] += dphiPeak * float64(tones[i]) * pulse[j]
+		}
+	}
+	for j := 0; j < 2*nspsym; j++ {
+		dphi[j] += dphiPeak * pulse[j+nspsym] * float64(tones[0])
+		dphi[j+nsym*nspsym] += dphiPeak * pulse[j] * float64(tones[nsym-1])
+	}
+	out := make([]float32, nwave)
+	phi := 0.0
+	for k := 0; k < nwave; k++ {
+		out[k] = float32(math.Sin(phi))
+		phi = math.Mod(phi+dphi[k+nspsym], 2*math.Pi)
+	}
+	nramp := nspsym / 8
+	for i := 0; i < nramp; i++ {
+		env := (1 - math.Cos(2*math.Pi*float64(i)/float64(2*nramp))) / 2
+		out[i] *= float32(env)
+		out[nwave-1-i] *= float32(env)
+	}
+	return out
+}
+
+// Resample: prosta interpolacja liniowa z filtrem uśredniającym przy zmniejszaniu (np. 16 kHz -> 12 kHz).
+func Resample(in []float32, from, to int) []float32 {
+	if from == to || len(in) == 0 {
+		return in
+	}
+	src := in
+	if to < from { // proste FIR 3-tap przeciw aliasingowi
+		src = make([]float32, len(in))
+		for i := range in {
+			a, c := in[max(i-1, 0)], in[min(i+1, len(in)-1)]
+			src[i] = 0.25*a + 0.5*in[i] + 0.25*c
+		}
+	}
+	n := int(int64(len(in)) * int64(to) / int64(from))
+	out := make([]float32, n)
+	r := float64(from) / float64(to)
+	for i := range out {
+		x := float64(i) * r
+		j := int(x)
+		f := float32(x - float64(j))
+		if j+1 < len(src) {
+			out[i] = src[j]*(1-f) + src[j+1]*f
+		} else {
+			out[i] = src[len(src)-1]
+		}
+	}
+	return out
+}

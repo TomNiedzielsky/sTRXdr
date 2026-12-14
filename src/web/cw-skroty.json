@@ -1,0 +1,3740 @@
+[
+  {
+    "abbr": "161",
+    "pl": "pozdrowienia dla ciebie i małżonki",
+    "en": "best regards to you and spouse",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "2NITE",
+    "pl": "dziś wieczorem",
+    "en": "tonight",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "30",
+    "pl": "nie mam nic więcej",
+    "en": "I have no more to send",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "55",
+    "pl": "powodzenia (żargon CB)",
+    "en": "good luck (CB slang)",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "72",
+    "pl": "pozdrowienia przy QRP",
+    "en": "best regards (QRP)",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "73",
+    "pl": "pozdrowienia, najlepsze życzenia",
+    "en": "best regards",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "75",
+    "pl": "kiepski operator (żargon USA)",
+    "en": "disliked operator (USA slang)",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "77",
+    "pl": "niech żyje CW",
+    "en": "long live CW",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "88",
+    "pl": "ucałowania",
+    "en": "love and kisses",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "99",
+    "pl": "zgiń, przepadnij",
+    "en": "get lost",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "AA",
+    "pl": "wszystko po…",
+    "en": "all after",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "AB",
+    "pl": "wszystko przed…",
+    "en": "all before",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "ABT",
+    "pl": "około",
+    "en": "about",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "AC",
+    "pl": "prąd przemienny",
+    "en": "alternating current",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "ADDR",
+    "pl": "adres",
+    "en": "address",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "ADR",
+    "pl": "adres",
+    "en": "address",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "ADRS",
+    "pl": "adres",
+    "en": "address",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "ADS",
+    "pl": "adres",
+    "en": "address",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "AER",
+    "pl": "antena",
+    "en": "aerial, antenna",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "AF",
+    "pl": "częstotliwość akustyczna",
+    "en": "audio frequency",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "AGN",
+    "pl": "znów, powtórz",
+    "en": "again",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "AHD",
+    "pl": "naprzód",
+    "en": "ahead",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "ALNG",
+    "pl": "wzdłuż",
+    "en": "along",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "AM",
+    "pl": "modulacja AM / przed południem",
+    "en": "amplitude modulation / morning",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "AMP",
+    "pl": "amper",
+    "en": "ampere",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "ANI",
+    "pl": "dowolny, każdy",
+    "en": "any",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "ANS",
+    "pl": "odpowiedź",
+    "en": "answer",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "ANT",
+    "pl": "antena",
+    "en": "antenna",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "AUD",
+    "pl": "słyszalność",
+    "en": "audibility",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "AVC",
+    "pl": "automatyczna regulacja wzmocnienia",
+    "en": "automatic volume control",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "AWH",
+    "pl": "do usłyszenia",
+    "en": "goodbye (Ger. Auf Wiederhören)",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "AWS",
+    "pl": "do widzenia",
+    "en": "goodbye (Ger. Auf Wiedersehen)",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "B4",
+    "pl": "przed",
+    "en": "before",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BA",
+    "pl": "separator, wzmacniacz izolujący",
+    "en": "buffer amplifier",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BCI",
+    "pl": "zakłócenia od radiofonii",
+    "en": "broadcast interference",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BCL",
+    "pl": "radiosłuchacz",
+    "en": "broadcast listener",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BCNU",
+    "pl": "do zobaczenia",
+    "en": "be seeing you",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BCUS",
+    "pl": "ponieważ",
+    "en": "because",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BD",
+    "pl": "zły, źle",
+    "en": "bad",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BEAM",
+    "pl": "antena kierunkowa",
+    "en": "beam antenna",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BECUS",
+    "pl": "ponieważ",
+    "en": "because",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BFO",
+    "pl": "generator do CW i SSB",
+    "en": "beat frequency oscillator",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BK",
+    "pl": "przerwa, wracam do ciebie",
+    "en": "break, back to you",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BLV",
+    "pl": "sądzę, przypuszczam",
+    "en": "believe",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BN",
+    "pl": "wszystko pomiędzy / byłem",
+    "en": "all between / been",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BND",
+    "pl": "pasmo",
+    "en": "band",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BRGDS",
+    "pl": "serdeczne pozdrowienia",
+    "en": "best regards",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BTH",
+    "pl": "oba",
+    "en": "both",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BTN",
+    "pl": "wracam do sieci",
+    "en": "back to net",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BTR",
+    "pl": "lepiej, lepszy",
+    "en": "better",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BTU",
+    "pl": "z powrotem do ciebie",
+    "en": "back to you",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BTW",
+    "pl": "przy okazji",
+    "en": "by the way",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BTWN",
+    "pl": "pomiędzy",
+    "en": "between",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BUG",
+    "pl": "klucz półautomatyczny",
+    "en": "semi-automatic key",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BUK",
+    "pl": "książka",
+    "en": "book",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BUREAU",
+    "pl": "biuro QSL",
+    "en": "QSL bureau",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BURO",
+    "pl": "biuro QSL",
+    "en": "QSL bureau",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "BUX",
+    "pl": "dolary",
+    "en": "bucks, dollars",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "C",
+    "pl": "tak, potwierdzam",
+    "en": "yes, correct, affirmative",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CB",
+    "pl": "callbook / oddzwoń",
+    "en": "callbook / call back",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CBA",
+    "pl": "adres w callbooku",
+    "en": "callbook address",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CC",
+    "pl": "sterowany kwarcem",
+    "en": "crystal controlled",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CFM",
+    "pl": "potwierdzam",
+    "en": "confirm, I confirm",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CK",
+    "pl": "sprawdź",
+    "en": "check",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CKT",
+    "pl": "obwód, układ",
+    "en": "circuit",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CL",
+    "pl": "wyłączam stację / znak",
+    "en": "closing down / call",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CLBK",
+    "pl": "callbook",
+    "en": "callbook",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CLD",
+    "pl": "wołana, wołał",
+    "en": "called",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CLDY",
+    "pl": "pochmurno",
+    "en": "cloudy",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CLG",
+    "pl": "wywołuję, wołający",
+    "en": "calling",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CLR",
+    "pl": "czysty, wolny",
+    "en": "clear",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CMG",
+    "pl": "nadchodzi",
+    "en": "coming",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CN",
+    "pl": "móc, może",
+    "en": "can",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CNT",
+    "pl": "nie mogę",
+    "en": "can't",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CNX",
+    "pl": "anulować, anulowanie",
+    "en": "cancel, cancellation",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "COL",
+    "pl": "porównuję, zestawiam",
+    "en": "collate",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CONDX",
+    "pl": "warunki propagacji",
+    "en": "conditions, propagation",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CONGRATS",
+    "pl": "gratulacje",
+    "en": "congratulations",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CORRN",
+    "pl": "poprawka",
+    "en": "correction",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CP",
+    "pl": "wywołanie kilku stacji / przeciwwaga",
+    "en": "calling several stations / counterpoise",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CPI",
+    "pl": "odbiór, kopiuję",
+    "en": "copy",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CPY",
+    "pl": "odbiór, kopiuję",
+    "en": "copy",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CQ",
+    "pl": "wywołanie ogólne",
+    "en": "calling any station",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CQD",
+    "pl": "dawny sygnał niebezpieczeństwa",
+    "en": "obsolete distress call",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CRD",
+    "pl": "karta",
+    "en": "card",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CS",
+    "pl": "znak wywoławczy",
+    "en": "call sign",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CS?",
+    "pl": "jaki znak wywoławczy?",
+    "en": "what call sign?",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CTS",
+    "pl": "kraje",
+    "en": "countries",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CU",
+    "pl": "do usłyszenia, do zobaczenia",
+    "en": "see you",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CUA",
+    "pl": "do usłyszenia ponownie",
+    "en": "see you again",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CUAGN",
+    "pl": "do usłyszenia ponownie",
+    "en": "see you again",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CUD",
+    "pl": "mógłbym, mogłem",
+    "en": "could",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CUDNT",
+    "pl": "nie mogłem",
+    "en": "couldn't",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CUL",
+    "pl": "do usłyszenia później",
+    "en": "see you later",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CUM",
+    "pl": "przyjść, przychodzić",
+    "en": "come",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CUZ",
+    "pl": "ponieważ",
+    "en": "because",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CW",
+    "pl": "telegrafia, fala ciągła",
+    "en": "continuous wave, Morse",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "CX",
+    "pl": "warunki",
+    "en": "conditions",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "D",
+    "pl": "w dół, niżej",
+    "en": "down",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "DBL",
+    "pl": "podwójny",
+    "en": "double",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "DC",
+    "pl": "prąd stały",
+    "en": "direct current",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "DCN",
+    "pl": "kierunek",
+    "en": "direction",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "DCT",
+    "pl": "bezpośrednio, karta bezpośrednio",
+    "en": "direct",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "DE",
+    "pl": "od, tu (przed znakiem)",
+    "en": "from, this is",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "DIFF",
+    "pl": "różnica",
+    "en": "difference",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "DLVD",
+    "pl": "doręczono",
+    "en": "delivered",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "DN",
+    "pl": "w dół, niżej",
+    "en": "down",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "DNT",
+    "pl": "nie rób tego",
+    "en": "don't",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "DP",
+    "pl": "dipol",
+    "en": "dipole",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "DR",
+    "pl": "drogi (zwrot)",
+    "en": "dear",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "DUNNO",
+    "pl": "nie wiem",
+    "en": "don't know",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "DWN",
+    "pl": "w dół, niżej",
+    "en": "down",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "DX",
+    "pl": "daleka łączność, rzadka stacja",
+    "en": "long distance, rare station",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "EE",
+    "pl": "to wszystko, żegnaj (na końcu)",
+    "en": "that's all, goodbye",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "EL",
+    "pl": "element anteny",
+    "en": "element",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "ELS",
+    "pl": "elementy anteny",
+    "en": "elements",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "EM",
+    "pl": "ich",
+    "en": "them",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "ENAF",
+    "pl": "dosyć, dość",
+    "en": "enough",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "ES",
+    "pl": "i, oraz",
+    "en": "and",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "EU",
+    "pl": "Europa",
+    "en": "Europe",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "EVE",
+    "pl": "wieczór",
+    "en": "evening",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "EX",
+    "pl": "były, dawny",
+    "en": "ex, former",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "FB",
+    "pl": "świetnie, super",
+    "en": "fine business, excellent",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "FD",
+    "pl": "podwajacz częstotliwości",
+    "en": "frequency doubler",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "FER",
+    "pl": "dla, za",
+    "en": "for",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "FM",
+    "pl": "od / modulacja FM",
+    "en": "from / frequency modulation",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "FONE",
+    "pl": "fonia, telefon",
+    "en": "phone, radiotelephone",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "FQ",
+    "pl": "częstotliwość",
+    "en": "frequency",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "FR",
+    "pl": "dla, za",
+    "en": "for",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "FRD",
+    "pl": "kolega, przyjaciel",
+    "en": "friend",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "FREQ",
+    "pl": "częstotliwość",
+    "en": "frequency",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "FRM",
+    "pl": "od",
+    "en": "from",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "FT",
+    "pl": "stopy (miara)",
+    "en": "feet",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "FU",
+    "pl": "nie zgadzam się",
+    "en": "I don't agree",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "FWD",
+    "pl": "w przód, dalej",
+    "en": "forward",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "FYI",
+    "pl": "do twojej wiadomości",
+    "en": "for your information",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GA",
+    "pl": "dzień dobry / nadawaj",
+    "en": "good afternoon / go ahead",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GB",
+    "pl": "żegnaj / Bóg zapłać",
+    "en": "goodbye / God bless",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GD",
+    "pl": "dzień dobry / dobry",
+    "en": "good day / good",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GE",
+    "pl": "dobry wieczór",
+    "en": "good evening",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GEN",
+    "pl": "generator",
+    "en": "generator",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GESS",
+    "pl": "zgaduję, przypuszczam",
+    "en": "guess",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GG",
+    "pl": "idzie, idę",
+    "en": "going",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GL",
+    "pl": "powodzenia",
+    "en": "good luck",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GLD",
+    "pl": "zadowolony, rad",
+    "en": "glad",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GM",
+    "pl": "dzień dobry (rano)",
+    "en": "good morning",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GMT",
+    "pl": "czas Greenwich",
+    "en": "Greenwich Mean Time",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GN",
+    "pl": "dobranoc",
+    "en": "good night",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GND",
+    "pl": "ziemia, uziemienie",
+    "en": "ground",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GNG",
+    "pl": "idzie, idę",
+    "en": "going",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GP",
+    "pl": "antena ground plane",
+    "en": "ground plane antenna",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GUD",
+    "pl": "dobry",
+    "en": "good",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GV",
+    "pl": "daj, dawać",
+    "en": "give",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "GVG",
+    "pl": "daję, dając",
+    "en": "giving",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HAM",
+    "pl": "krótkofalowiec",
+    "en": "amateur radio operator",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HEE",
+    "pl": "śmiech telegraficzny",
+    "en": "telegraphic laugh",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HF",
+    "pl": "fale krótkie, wysoka częstotliwość",
+    "en": "high frequency",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HI",
+    "pl": "śmiech / wysoko",
+    "en": "laughter / high",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HLO",
+    "pl": "witam, cześć",
+    "en": "hello",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HNY",
+    "pl": "Szczęśliwego Nowego Roku",
+    "en": "Happy New Year",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HP",
+    "pl": "duża moc",
+    "en": "high power",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HPE",
+    "pl": "mam nadzieję",
+    "en": "hope",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HPI",
+    "pl": "szczęśliwy",
+    "en": "happy",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HQ",
+    "pl": "kwatera główna",
+    "en": "headquarters",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HR",
+    "pl": "tu, tutaj / słuchać",
+    "en": "here / hear",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HRD",
+    "pl": "słyszałem, odebrane",
+    "en": "heard",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HT",
+    "pl": "wysokie napięcie",
+    "en": "high tension",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HV",
+    "pl": "mam, mieć",
+    "en": "have",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HVE",
+    "pl": "mam, mieć",
+    "en": "have",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HVI",
+    "pl": "ciężki",
+    "en": "heavy",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HVNT",
+    "pl": "nie mam",
+    "en": "haven't",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HW",
+    "pl": "jak, jak odbierasz?",
+    "en": "how, how copy?",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HW?",
+    "pl": "jak mnie odbierasz?",
+    "en": "how do you copy?",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HWS",
+    "pl": "jak jest?",
+    "en": "how is?",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "HWSAT",
+    "pl": "co ty na to?",
+    "en": "how is about that?",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "I I",
+    "pl": "powtarzam / koniec (Europa)",
+    "en": "I say again / out (Europe)",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "INFO",
+    "pl": "informacja",
+    "en": "information",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "INPT",
+    "pl": "wejście, moc wejściowa",
+    "en": "input",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "INV",
+    "pl": "odwrócony",
+    "en": "inverted",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "IRPT",
+    "pl": "powtarzam",
+    "en": "I repeat",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "K",
+    "pl": "przechodzę na odbiór",
+    "en": "invitation to transmit, over",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "KC",
+    "pl": "kiloherc",
+    "en": "kilocycle, kilohertz",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "KHZ",
+    "pl": "kiloherc",
+    "en": "kilohertz",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "KN",
+    "pl": "odbiór tylko dla ciebie",
+    "en": "over to named station only",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "KNW",
+    "pl": "wiedzieć, znam",
+    "en": "know",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "KW",
+    "pl": "kilowat",
+    "en": "kilowatt",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "KY",
+    "pl": "klucz telegraficzny",
+    "en": "key",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LAT",
+    "pl": "szerokość geograficzna",
+    "en": "latitude",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LF",
+    "pl": "niska częstotliwość",
+    "en": "low frequency",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LFT",
+    "pl": "opuściłem",
+    "en": "left",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LIC",
+    "pl": "pozwolenie, licencja",
+    "en": "license",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LID",
+    "pl": "kiepski operator",
+    "en": "poor operator",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LIS",
+    "pl": "pozwolenie, licencja",
+    "en": "license",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LKG",
+    "pl": "szukam, patrzę",
+    "en": "looking",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LNG",
+    "pl": "długi, długo",
+    "en": "long",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LOG",
+    "pl": "dziennik stacji",
+    "en": "logbook",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LONG",
+    "pl": "długi / długość geograficzna",
+    "en": "long / longitude",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LOTSA",
+    "pl": "dużo",
+    "en": "lots of",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LP",
+    "pl": "droga długa (propagacja)",
+    "en": "long path",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LR",
+    "pl": "ostatnio odebrane",
+    "en": "last received",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LS",
+    "pl": "ostatnio nadane / głośnik",
+    "en": "last sent / loudspeaker",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LSN",
+    "pl": "słuchaj",
+    "en": "listen",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LSTN",
+    "pl": "słuchaj",
+    "en": "listen",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LT",
+    "pl": "niskie napięcie",
+    "en": "low tension",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LTR",
+    "pl": "list / później",
+    "en": "letter / later",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LV",
+    "pl": "opuścić, wyjechać",
+    "en": "leave",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LVG",
+    "pl": "wyjeżdżam",
+    "en": "leaving",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "LW",
+    "pl": "antena long wire",
+    "en": "long wire antenna",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MA",
+    "pl": "miliampery",
+    "en": "milliamperes",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MAG",
+    "pl": "czasopismo",
+    "en": "magazine",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MC",
+    "pl": "megaherc",
+    "en": "megacycle, megahertz",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MHZ",
+    "pl": "megaherc",
+    "en": "megahertz",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MI",
+    "pl": "mój, moje",
+    "en": "my, mine",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MIKE",
+    "pl": "mikrofon",
+    "en": "microphone",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MILL",
+    "pl": "maszyna do pisania",
+    "en": "typewriter",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MILS",
+    "pl": "miliampery",
+    "en": "milliamperes",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MIN",
+    "pl": "minuta",
+    "en": "minute",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MISD",
+    "pl": "przegapiłem",
+    "en": "missed",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MNI",
+    "pl": "dużo, wiele",
+    "en": "many",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MNL",
+    "pl": "ręczny",
+    "en": "manual",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MOD",
+    "pl": "modulacja",
+    "en": "modulation",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MORN",
+    "pl": "ranek",
+    "en": "morning",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MSG",
+    "pl": "wiadomość, komunikat",
+    "en": "message",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MST",
+    "pl": "muszę, musieć",
+    "en": "must",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MTR",
+    "pl": "metr",
+    "en": "meter",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "MX",
+    "pl": "Wesołych Świąt",
+    "en": "Merry Christmas",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "N",
+    "pl": "nie",
+    "en": "no, negative",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "NA",
+    "pl": "Ameryka Północna",
+    "en": "North America",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "NAME",
+    "pl": "imię",
+    "en": "name",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "NCS",
+    "pl": "stacja kierująca siecią",
+    "en": "net control station",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "NG",
+    "pl": "niedobrze",
+    "en": "no good",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "NIL",
+    "pl": "nic, nie mam nic",
+    "en": "nothing, I have nothing",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "NITE",
+    "pl": "noc",
+    "en": "night",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "NM",
+    "pl": "imię / nic więcej",
+    "en": "name / no more",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "NN",
+    "pl": "południe (pora dnia)",
+    "en": "noon",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "NR",
+    "pl": "numer / blisko",
+    "en": "number / near",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "NVR",
+    "pl": "nigdy",
+    "en": "never",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "NW",
+    "pl": "teraz",
+    "en": "now",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "OB",
+    "pl": "stary przyjaciel",
+    "en": "old boy",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "OC",
+    "pl": "stary kolega / Oceania",
+    "en": "old chap / Oceania",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "ODX",
+    "pl": "najdalszy DX",
+    "en": "farthest DX",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "OFT",
+    "pl": "często",
+    "en": "often",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "OK",
+    "pl": "w porządku, zgoda",
+    "en": "okay, all correct",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "OM",
+    "pl": "kolega operator, old man",
+    "en": "old man, male operator",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "ONLI",
+    "pl": "tylko",
+    "en": "only",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "OO",
+    "pl": "oficjalny obserwator",
+    "en": "official observer",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "OOTC",
+    "pl": "klub najstarszych operatorów",
+    "en": "Old Old Timers Club",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "OP",
+    "pl": "operator, imię operatora",
+    "en": "operator",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "OPR",
+    "pl": "operator",
+    "en": "operator",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "OPS",
+    "pl": "operatorzy",
+    "en": "operators",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "OSC",
+    "pl": "oscylator",
+    "en": "oscillator",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "OT",
+    "pl": "stary, doświadczony operator",
+    "en": "old timer",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "OTC",
+    "pl": "klub weteranów",
+    "en": "Old Timers Club",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "OVR",
+    "pl": "przez, ponad",
+    "en": "over",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "PA",
+    "pl": "wzmacniacz mocy",
+    "en": "power amplifier",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "PAC",
+    "pl": "Pacyfik",
+    "en": "Pacific",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "PDC",
+    "pl": "czysty prąd stały",
+    "en": "pure DC",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "PIRATE",
+    "pl": "nadawca bez pozwolenia",
+    "en": "unlicensed operator",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "PIX",
+    "pl": "zdjęcia",
+    "en": "pictures",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "PKG",
+    "pl": "paczka",
+    "en": "package",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "PLS",
+    "pl": "proszę",
+    "en": "please",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "PM",
+    "pl": "po południu",
+    "en": "afternoon, evening",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "POB",
+    "pl": "skrytka pocztowa",
+    "en": "post office box",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "PPR",
+    "pl": "papier",
+    "en": "paper",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "PROB",
+    "pl": "problem",
+    "en": "problem",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "PSE",
+    "pl": "proszę",
+    "en": "please",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "PSED",
+    "pl": "zadowolony",
+    "en": "pleased",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "PT",
+    "pl": "punkt",
+    "en": "point",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "PWR",
+    "pl": "moc",
+    "en": "power",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "PX",
+    "pl": "przedrostek znaku",
+    "en": "prefix",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "QSL VIA",
+    "pl": "karta QSL przez",
+    "en": "QSL via",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "QSL VIA BURO",
+    "pl": "karta QSL przez biuro",
+    "en": "QSL via bureau",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "R",
+    "pl": "odebrano, tak, potwierdzam",
+    "en": "received, roger, yes",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "RCD",
+    "pl": "odebrane, odebrałem",
+    "en": "received",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "RCV",
+    "pl": "odbiór, odbierać",
+    "en": "receive",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "RCVR",
+    "pl": "odbiornik",
+    "en": "receiver",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "RDI",
+    "pl": "gotów",
+    "en": "ready",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "RE",
+    "pl": "w sprawie, odnośnie",
+    "en": "regarding, concerning",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "REF",
+    "pl": "odnośnie, odniesienie",
+    "en": "refer, reference",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "RFI",
+    "pl": "zakłócenia wielkiej częstotliwości",
+    "en": "radio frequency interference",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "RGR",
+    "pl": "zrozumiałem, tak",
+    "en": "roger",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "RIG",
+    "pl": "sprzęt, radiostacja",
+    "en": "station equipment, radio",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "RITE",
+    "pl": "napisz, pisać",
+    "en": "write",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "RMKS",
+    "pl": "uwagi",
+    "en": "remarks",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "ROK",
+    "pl": "odebrałem bezbłędnie",
+    "en": "received all correct",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "RPRT",
+    "pl": "raport",
+    "en": "report",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "RPT",
+    "pl": "powtórz / raport",
+    "en": "repeat / report",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "RSN",
+    "pl": "raport czytelność-siła-szum",
+    "en": "readability, strength, noise",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "RST",
+    "pl": "raport czytelność-siła-ton",
+    "en": "readability, strength, tone",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "RTTY",
+    "pl": "radioteletyp",
+    "en": "radioteletype",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "RX",
+    "pl": "odbiornik, odbiór",
+    "en": "receiver, receive",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SA",
+    "pl": "Ameryka Południowa / powiedz",
+    "en": "South America / say",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SAE",
+    "pl": "zaadresowana koperta",
+    "en": "self-addressed envelope",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SASE",
+    "pl": "zaadresowana koperta ze znaczkiem",
+    "en": "self-addressed stamped envelope",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SEC",
+    "pl": "sekunda / drugi",
+    "en": "second",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SED",
+    "pl": "powiedział, powiedziane",
+    "en": "said",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SEZ",
+    "pl": "mówi",
+    "en": "says",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SFR",
+    "pl": "jak dotąd",
+    "en": "so far",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SGD",
+    "pl": "podpisano",
+    "en": "signed",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SIG",
+    "pl": "sygnał / podpis",
+    "en": "signal / signature",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SIGS",
+    "pl": "sygnały",
+    "en": "signals",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SINE",
+    "pl": "inicjały lub przezwisko operatora",
+    "en": "operator's initials or nickname",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SK",
+    "pl": "zmarły krótkofalowiec",
+    "en": "silent key, deceased amateur",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SKED",
+    "pl": "umówiona łączność, harmonogram",
+    "en": "schedule",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SN",
+    "pl": "wkrótce",
+    "en": "soon",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SP",
+    "pl": "droga krótka (propagacja)",
+    "en": "short path",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SPK",
+    "pl": "mówić",
+    "en": "speak",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SRI",
+    "pl": "przepraszam, przykro mi",
+    "en": "sorry",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SSB",
+    "pl": "modulacja jednowstęgowa",
+    "en": "single sideband",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "STDI",
+    "pl": "stały, stabilny",
+    "en": "steady",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "STN",
+    "pl": "stacja",
+    "en": "station",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SU",
+    "pl": "do zobaczenia",
+    "en": "see you",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SUM",
+    "pl": "trochę, niektóre",
+    "en": "some",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SURE",
+    "pl": "na pewno, pewny",
+    "en": "sure, certainly",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SVC",
+    "pl": "służba, depesza służbowa",
+    "en": "service",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SVP",
+    "pl": "proszę",
+    "en": "please (Fr. s'il vous plaît)",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SW",
+    "pl": "fale krótkie / wyłącznik",
+    "en": "shortwave / switch",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SWL",
+    "pl": "nasłuchowiec",
+    "en": "short wave listener",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SWR",
+    "pl": "współczynnik fali stojącej",
+    "en": "standing wave ratio",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "SX",
+    "pl": "dolary",
+    "en": "dollars",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "T/R",
+    "pl": "nadawanie i odbiór",
+    "en": "transmit/receive",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TEMP",
+    "pl": "temperatura",
+    "en": "temperature",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TFC",
+    "pl": "ruch korespondencyjny",
+    "en": "traffic",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "THRU",
+    "pl": "przez",
+    "en": "through",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "THX",
+    "pl": "dzięki",
+    "en": "thanks",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TIL",
+    "pl": "aż do",
+    "en": "until",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TILL",
+    "pl": "aż do",
+    "en": "until",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TK",
+    "pl": "wziąć, brać",
+    "en": "take",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TKS",
+    "pl": "dzięki",
+    "en": "thanks",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TKU",
+    "pl": "dziękuję",
+    "en": "thank you",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TMRW",
+    "pl": "jutro",
+    "en": "tomorrow",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TMW",
+    "pl": "jutro",
+    "en": "tomorrow",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TNX",
+    "pl": "dzięki",
+    "en": "thanks",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TONITE",
+    "pl": "dziś wieczorem",
+    "en": "tonight",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TR",
+    "pl": "nadawać / tam",
+    "en": "transmit / there",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TRBL",
+    "pl": "kłopot, usterka",
+    "en": "trouble",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TRIX",
+    "pl": "sztuczki",
+    "en": "tricks",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TRUB",
+    "pl": "kłopot, problem",
+    "en": "trouble",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TRX",
+    "pl": "transceiver",
+    "en": "transceiver",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TT",
+    "pl": "to, ten, że",
+    "en": "that",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TU",
+    "pl": "dziękuję",
+    "en": "thank you",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TVI",
+    "pl": "zakłócenia telewizyjne",
+    "en": "television interference",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TX",
+    "pl": "nadajnik, nadawać",
+    "en": "transmitter, transmit",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "TXT",
+    "pl": "tekst",
+    "en": "text",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "U",
+    "pl": "ty / w górę",
+    "en": "you / up",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "UFB",
+    "pl": "wyśmienicie, znakomicie",
+    "en": "ultra fine business",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "UHF",
+    "pl": "fale ultrakrótkie",
+    "en": "ultra high frequency",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "UL",
+    "pl": "będziesz",
+    "en": "you will",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "UNLIS",
+    "pl": "bez pozwolenia",
+    "en": "unlicensed",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "UNSTDI",
+    "pl": "niestabilny",
+    "en": "unsteady",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "UP",
+    "pl": "w górę, wyżej",
+    "en": "up",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "UR",
+    "pl": "twój, jesteś",
+    "en": "your, you're",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "URS",
+    "pl": "twój, wasz",
+    "en": "yours",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "UT",
+    "pl": "czas uniwersalny",
+    "en": "universal time",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "VERT",
+    "pl": "antena pionowa",
+    "en": "vertical antenna",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "VFB",
+    "pl": "bardzo świetnie",
+    "en": "very fine business",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "VFO",
+    "pl": "generator przestrajany",
+    "en": "variable frequency oscillator",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "VIA",
+    "pl": "przez, poprzez",
+    "en": "via, by way of",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "VIA BURO",
+    "pl": "przez biuro QSL",
+    "en": "via QSL bureau",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "VVV",
+    "pl": "uwaga, sygnał wywoławczy",
+    "en": "attention, preparatory signal",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "VY",
+    "pl": "bardzo",
+    "en": "very",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "W",
+    "pl": "wat / słowo",
+    "en": "watt / word",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WA",
+    "pl": "słowo po…",
+    "en": "word after",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WAT",
+    "pl": "co?",
+    "en": "what",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WATSA",
+    "pl": "co mówisz?",
+    "en": "what do you say?",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WB",
+    "pl": "słowo przed…",
+    "en": "word before",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WC",
+    "pl": "wykonam, zgoda",
+    "en": "wilco, will comply",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WD",
+    "pl": "słowo",
+    "en": "word",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WDS",
+    "pl": "słowa",
+    "en": "words",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WEN",
+    "pl": "kiedy",
+    "en": "when",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WID",
+    "pl": "z, wraz z",
+    "en": "with",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WILCO",
+    "pl": "wykonam, zgoda",
+    "en": "will comply",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WK",
+    "pl": "praca, pracować",
+    "en": "work",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WKD",
+    "pl": "pracowałem, miałem łączność",
+    "en": "worked",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WKG",
+    "pl": "pracuję, pracujący",
+    "en": "working",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WKND",
+    "pl": "weekend",
+    "en": "weekend",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WL",
+    "pl": "będę / dobrze",
+    "en": "will / well",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WPM",
+    "pl": "słów na minutę",
+    "en": "words per minute",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WRD",
+    "pl": "słowo",
+    "en": "word",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WRK",
+    "pl": "praca, pracować",
+    "en": "work",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WT",
+    "pl": "wat",
+    "en": "watt",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WUD",
+    "pl": "by, chciałbym",
+    "en": "would",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WW",
+    "pl": "ogólnoświatowy",
+    "en": "worldwide",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "WX",
+    "pl": "pogoda",
+    "en": "weather",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "XCUS",
+    "pl": "przepraszam",
+    "en": "excuse",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "XCUSE",
+    "pl": "przepraszam",
+    "en": "excuse",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "XCVR",
+    "pl": "transceiver",
+    "en": "transceiver",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "XMAS",
+    "pl": "Boże Narodzenie",
+    "en": "Christmas",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "XMIT",
+    "pl": "nadawać",
+    "en": "transmit",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "XMTR",
+    "pl": "nadajnik",
+    "en": "transmitter",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "XTAL",
+    "pl": "kwarc",
+    "en": "crystal",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "XTL",
+    "pl": "kwarc",
+    "en": "crystal",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "XYL",
+    "pl": "żona, małżonka",
+    "en": "wife, ex young lady",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "YDAY",
+    "pl": "wczoraj",
+    "en": "yesterday",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "YDY",
+    "pl": "wczoraj",
+    "en": "yesterday",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "YF",
+    "pl": "żona",
+    "en": "wife",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "YL",
+    "pl": "operatorka, młoda dama",
+    "en": "young lady, female operator",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "YR",
+    "pl": "rok / twój",
+    "en": "year / your",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "YRS",
+    "pl": "lata / twoje",
+    "en": "years / yours",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "YSTN",
+    "pl": "twoja stacja",
+    "en": "your station",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "Z",
+    "pl": "czas UTC, czas Zulu",
+    "en": "Zulu time, UTC",
+    "kategoria": "skrot"
+  },
+  {
+    "abbr": "AA",
+    "pl": "nowa linia (w depeszy)",
+    "en": "new line (in message address)",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "AAA",
+    "pl": "kropka, koniec zdania",
+    "en": "period, full stop",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "AC",
+    "pl": "znak @ w adresie e-mail",
+    "en": "@ sign (run-together AC)",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "AR",
+    "pl": "koniec przekazu",
+    "en": "end of message, end of transmission",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "AS",
+    "pl": "poczekaj, przerwa",
+    "en": "wait, stand by",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "AS AR",
+    "pl": "dłuższa przerwa, czekaj",
+    "en": "wait out, longer pause",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "BT",
+    "pl": "separator, zmiana tematu",
+    "en": "break, separator between parts",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "CL",
+    "pl": "wyłączam stację (zbitka)",
+    "en": "closing down (prosign)",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "CQD",
+    "pl": "dawny sygnał niebezpieczeństwa",
+    "en": "obsolete distress call",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "CT",
+    "pl": "początek depeszy, uwaga",
+    "en": "start of message, attention",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "DDD",
+    "pl": "przekaże SOS od innej stacji",
+    "en": "relaying a distress message",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "DN",
+    "pl": "ukośnik / (krecha)",
+    "en": "slash, fraction bar",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "HH",
+    "pl": "błąd, teraz poprawka",
+    "en": "error, correction follows",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "HH AR",
+    "pl": "anuluj całą depeszę",
+    "en": "disregard this transmission",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "II",
+    "pl": "koniec (nieoficjalnie, Europa)",
+    "en": "out (unofficial, Europe)",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "IMI",
+    "pl": "znak zapytania / powtórz",
+    "en": "question mark / please repeat",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "KA",
+    "pl": "uwaga, początek pracy",
+    "en": "attention, start of work",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "KN",
+    "pl": "odbiór tylko dla wywołanej",
+    "en": "go ahead, named station only",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "MIM",
+    "pl": "przecinek",
+    "en": "comma",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "SK",
+    "pl": "koniec łączności",
+    "en": "end of contact, end of work",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "SN",
+    "pl": "zrozumiano",
+    "en": "understood",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "SOS",
+    "pl": "sygnał niebezpieczeństwa",
+    "en": "distress, immediate assistance needed",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "VA",
+    "pl": "koniec łączności (to samo co SK)",
+    "en": "end of contact (same as SK)",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "VE",
+    "pl": "zrozumiano (to samo co SN)",
+    "en": "understood (same as SN)",
+    "kategoria": "prosign"
+  },
+  {
+    "abbr": "QAZ",
+    "pl": "burza, wyłączam stację",
+    "en": "thunderstorm, I am closing the station",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QBL",
+    "pl": "przestań być lidem (żart)",
+    "en": "quit being a lid (humorous)",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QHL",
+    "pl": "przeszukuję pasmo od góry",
+    "en": "scanning the band from the high end",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QHM",
+    "pl": "przeszukuję od góry do środka",
+    "en": "scanning from high end to mid-band",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QLF",
+    "pl": "nadajesz lewą nogą? (żart)",
+    "en": "sending with left foot? (joke about poor CW)",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QLH",
+    "pl": "przeszukuję pasmo od dołu",
+    "en": "scanning the band from the low end",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QLM",
+    "pl": "przeszukuję od dołu do środka",
+    "en": "scanning from low end to mid-band",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QMH",
+    "pl": "przeszukuję od środka w górę",
+    "en": "scanning from mid-band upward",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QML",
+    "pl": "przeszukuję od środka w dół",
+    "en": "scanning from mid-band downward",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QQQ",
+    "pl": "muszę przerwać, wyjaśnię później",
+    "en": "I must break off, explanation later",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRA",
+    "pl": "Jaka nazwa stacji? / Nazywa się…",
+    "en": "Station name? / Name is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRAR",
+    "pl": "adres w callbooku jest aktualny",
+    "en": "my callbook address is correct",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRB",
+    "pl": "Jaka odległość? / Odległość wynosi…",
+    "en": "How far? / Distance is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRC",
+    "pl": "Kto rozlicza opłaty? / Rozlicza…",
+    "en": "Who settles charges? / Settled by…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRD",
+    "pl": "Dokąd i skąd? / Idę do… z…",
+    "en": "Bound where from where? / Bound for… from…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRE",
+    "pl": "Kiedy przybędziecie? / Przybędę o…",
+    "en": "ETA? / ETA is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRF",
+    "pl": "Wracacie do…? / Wracam do…",
+    "en": "Returning to…? / I am returning to…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRG",
+    "pl": "Jaka dokładna częstotliwość? / Wynosi…",
+    "en": "Exact frequency? / Frequency is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRH",
+    "pl": "Częstotliwość się waha? / Tak, waha się",
+    "en": "Does frequency vary? / It varies",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRI",
+    "pl": "Jaki ton? / 1 dobry, 2 zmienny, 3 zły",
+    "en": "How is my tone? / 1 good, 2 variable, 3 bad",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRJ",
+    "pl": "Ile rozmów do zapisu? / Mam … rozmów",
+    "en": "How many phone calls to book? / I have…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRK",
+    "pl": "Jaka czytelność (1–5)? / Czytelność…",
+    "en": "Readability (1–5)? / Readability is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRL",
+    "pl": "Zajęty? Częstotliwość wolna? / Zajęty",
+    "en": "Are you busy? / I am busy, do not interfere",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRL?",
+    "pl": "czy częstotliwość jest zajęta?",
+    "en": "is this frequency in use?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRM",
+    "pl": "Zakłócenia od stacji? / Mam QRM",
+    "en": "Interfered with? / Man-made interference",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRM?",
+    "pl": "masz zakłócenia od stacji?",
+    "en": "are you being interfered with?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRN",
+    "pl": "Zakłócenia atmosferyczne? / Mam QRN",
+    "en": "Troubled by static? / Atmospheric noise",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRN?",
+    "pl": "masz zakłócenia atmosferyczne?",
+    "en": "are you troubled by static?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRO",
+    "pl": "Zwiększyć moc? / Zwiększ moc, duża moc",
+    "en": "Increase power? / Increase power; high power",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRO?",
+    "pl": "mam zwiększyć moc?",
+    "en": "shall I increase power?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRP",
+    "pl": "Zmniejszyć moc? / Zmniejsz moc, mała moc",
+    "en": "Decrease power? / Decrease power; low power",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRP?",
+    "pl": "mam zmniejszyć moc?",
+    "en": "shall I decrease power?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRQ",
+    "pl": "Nadawać szybciej? / Nadawaj szybciej",
+    "en": "Send faster? / Send faster",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRQ?",
+    "pl": "mam nadawać szybciej?",
+    "en": "shall I send faster?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRR",
+    "pl": "Gotów automatycznie? / Jestem gotów",
+    "en": "Ready for automatic op? / I am ready",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRRR",
+    "pl": "amatorski lądowy sygnał niebezpieczeństwa",
+    "en": "amateur land distress (historical)",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRS",
+    "pl": "Nadawać wolniej? / Nadawaj wolniej",
+    "en": "Send slower? / Send more slowly",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRS?",
+    "pl": "mam nadawać wolniej?",
+    "en": "shall I send more slowly?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRT",
+    "pl": "Zakończyć nadawanie? / Kończę, wyłączam",
+    "en": "Stop sending? / Stop sending; I close down",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRT?",
+    "pl": "mam zakończyć nadawanie?",
+    "en": "shall I stop sending?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRU",
+    "pl": "Masz coś dla mnie? / Nie mam nic",
+    "en": "Anything for me? / I have nothing for you",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRU?",
+    "pl": "masz coś dla mnie?",
+    "en": "have you anything for me?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRV",
+    "pl": "Jesteś gotów? / Jestem gotów",
+    "en": "Are you ready? / I am ready",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRV?",
+    "pl": "jesteś gotów?",
+    "en": "are you ready?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRW",
+    "pl": "Powiadomić, że wołasz? / Powiadom…",
+    "en": "Shall I tell him you're calling? / Please inform…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRX",
+    "pl": "Kiedy znów zawołasz? / Zawołam o…",
+    "en": "When will you call again? / I will call at…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRY",
+    "pl": "Która moja kolej? / Twoja kolej to…",
+    "en": "What is my turn? / Your turn is number…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRZ",
+    "pl": "Kto mnie woła? / Woła cię…",
+    "en": "Who is calling me? / You are called by…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QRZ?",
+    "pl": "kto mnie woła?",
+    "en": "who is calling me?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSA",
+    "pl": "Jaka siła sygnału (1–5)? / Siła…",
+    "en": "Signal strength (1–5)? / Strength is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSB",
+    "pl": "Sygnał zanika? / Twój sygnał zanika",
+    "en": "Are my signals fading? / Your signals are fading",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSB?",
+    "pl": "mój sygnał zanika?",
+    "en": "are my signals fading?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSC",
+    "pl": "Statek towarowy / mały ruch? / Tak",
+    "en": "Cargo or low-traffic ship? / I am",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSD",
+    "pl": "Wadliwe kluczowanie? / Kluczowanie wadliwe",
+    "en": "Is my keying defective? / Your keying is defective",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSE",
+    "pl": "Jaki dryf tratwy? / Dryf wynosi…",
+    "en": "Estimated drift of survival craft? / Drift is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSF",
+    "pl": "Czy uratowano? / Uratowałem, idę do…",
+    "en": "Have you effected rescue? / Rescue effected",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSG",
+    "pl": "Wysyłać po … depesz? / Wysyłaj po…",
+    "en": "Send … telegrams at a time? / Send … at a time",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSH",
+    "pl": "Możesz namierzać radiowo? / Mogę namierzać",
+    "en": "Able to home on D/F? / I can home on D/F",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSI",
+    "pl": "przeszkodziłem? / przeszkodziłeś",
+    "en": "Have I interfered? / You have interfered",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSJ",
+    "pl": "Jaka opłata? / Opłata wynosi…",
+    "en": "What is the charge? / The charge is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSK",
+    "pl": "Słyszysz między znakami? / Słyszę, wtrącaj",
+    "en": "Hear me between signals? / Break-in, I can hear you",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSK?",
+    "pl": "słyszysz między znakami?",
+    "en": "can you hear me between signals?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSL",
+    "pl": "Potwierdzasz odbiór? / Potwierdzam, karta QSL",
+    "en": "Acknowledge receipt? / I acknowledge; QSL card",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSL?",
+    "pl": "potwierdzasz odbiór? przyślesz kartę?",
+    "en": "can you acknowledge receipt? QSL card?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSLL",
+    "pl": "wymieńmy karty QSL wzajemnie",
+    "en": "let us exchange QSL cards",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSLN",
+    "pl": "karty QSL nie trzeba",
+    "en": "no QSL card needed",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSM",
+    "pl": "Powtórzyć ostatnią depeszę? / Powtórz",
+    "en": "Repeat last telegram? / Repeat the last telegram",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSN",
+    "pl": "Słyszałeś mnie na…? / Słyszałem na…",
+    "en": "Did you hear me on…? / I heard you on…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSO",
+    "pl": "Możesz się połączyć? / Łączność, łączę się",
+    "en": "Can you communicate? / I can; a radio contact",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSP",
+    "pl": "Przekażesz do…? / Przekażę do…",
+    "en": "Will you relay to…? / I will relay to…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSQ",
+    "pl": "Masz lekarza na pokładzie? / Mam lekarza",
+    "en": "Doctor on board? / I have a doctor on board",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSR",
+    "pl": "Powtórzyć wywołanie? / Powtórz wywołanie",
+    "en": "Repeat the call? / Repeat your call",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSS",
+    "pl": "Jaka częstotliwość robocza? / Użyję…",
+    "en": "What working frequency? / I will use…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QST",
+    "pl": "komunikat / wywołanie do wszystkich",
+    "en": "general call to all stations, announcement",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSU",
+    "pl": "Nadawać na tej częstotliwości? / Nadawaj na…",
+    "en": "Send on this frequency? / Send on…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSUF",
+    "pl": "proszę o łączność telefoniczną",
+    "en": "please call me by landline telephone",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSV",
+    "pl": "Nadać serie V? / Nadaję V do strojenia",
+    "en": "Send Vs for tuning? / I will send Vs",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSW",
+    "pl": "Będziesz nadawał na…? / Nadaję na…",
+    "en": "Will you send on this frequency? / I will send on…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSX",
+    "pl": "Posłuchasz na…? / Słucham na…",
+    "en": "Will you listen on…? / I am listening on…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSY",
+    "pl": "Zmienić częstotliwość? / Przejdź na…",
+    "en": "Change frequency? / Change to frequency…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSY?",
+    "pl": "mam zmienić częstotliwość?",
+    "en": "shall I change frequency?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QSZ",
+    "pl": "Nadawać słowa wielokrotnie? / Nadawaj dwa razy",
+    "en": "Send each word more than once? / Send twice",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTA",
+    "pl": "Anulować depeszę nr…? / Anuluj depeszę",
+    "en": "Cancel message number…? / Cancel message number…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTB",
+    "pl": "Zgadzasz się z liczbą słów? / Nie zgadzam się",
+    "en": "Agree with word count? / I do not agree",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTC",
+    "pl": "Ile wiadomości? / Mam … wiadomości",
+    "en": "How many messages? / I have … messages",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTC?",
+    "pl": "ile masz wiadomości?",
+    "en": "how many messages have you?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTD",
+    "pl": "Co odzyskano? / Odzyskano…",
+    "en": "What has been recovered? / Recovered…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTE",
+    "pl": "Jaki namiar prawdziwy? / Namiar wynosi…",
+    "en": "What is my true bearing? / True bearing is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTF",
+    "pl": "Podasz pozycję z namiarów? / Pozycja to…",
+    "en": "Position from D/F bearings? / Your position is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTG",
+    "pl": "Nadasz dwie kreski i znak? / Nadaję kreski i znak",
+    "en": "Send two dashes and call? / I will send dashes and call",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTH",
+    "pl": "Jaka lokalizacja? / Jestem w…",
+    "en": "What is your location? / My location is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTH?",
+    "pl": "jaka twoja lokalizacja?",
+    "en": "what is your location?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTHR",
+    "pl": "lokalizacja jak w rejestrze/callbooku",
+    "en": "location as in the callbook or licence record",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTI",
+    "pl": "Jaki kurs/tor prawdziwy? / Kurs wynosi…",
+    "en": "What is your true track/course? / True track/course is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTJ",
+    "pl": "Jaka prędkość? / Prędkość wynosi…",
+    "en": "What is your speed? / Speed is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTK",
+    "pl": "Jaka prędkość względem ziemi? / Wynosi…",
+    "en": "Speed over the ground? / Speed is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTL",
+    "pl": "Jaki kurs prawdziwy (heading)? / Kurs…",
+    "en": "What is your true heading? / True heading is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTM",
+    "pl": "Jaki kurs magnetyczny? / Kurs magnetyczny…",
+    "en": "What is your magnetic heading? / Magnetic heading is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTN",
+    "pl": "Kiedy wypłynąłeś? / Wypłynąłem o…",
+    "en": "When did you depart? / I departed at…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTO",
+    "pl": "Opuściłeś port / w powietrzu? / Tak",
+    "en": "Left port or airborne? / I have left / I am airborne",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTP",
+    "pl": "Wchodzisz do portu / lądujesz? / Tak",
+    "en": "Entering port or landing? / I am entering / landing",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTQ",
+    "pl": "Komunikujesz kodem INTERCO? / Tak, komunikuję",
+    "en": "Communicate by INTERCO? / I will use INTERCO",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTR",
+    "pl": "Jaki dokładny czas? / Czas wynosi…",
+    "en": "What is the correct time? / The time is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTR?",
+    "pl": "jaki jest dokładny czas?",
+    "en": "what is the correct time?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTS",
+    "pl": "Nadasz znak do pomiaru? / Nadaję znak",
+    "en": "Send call for measurement? / I will send my call",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTT",
+    "pl": "sygnał rozpoznawczy jest nałożony",
+    "en": "identifying signal is superimposed",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTU",
+    "pl": "W jakich godzinach pracujesz? / Od … do …",
+    "en": "Hours of operation? / Open from … to …",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTV",
+    "pl": "Mam dyżurować na…? / Dyżuruj na…",
+    "en": "Stand guard on frequency? / Stand guard for me on…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTW",
+    "pl": "Jaki stan rozbitków? / Stan jest…",
+    "en": "Condition of survivors? / Survivors are in … condition",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTX",
+    "pl": "Zostawisz stację otwartą? / Zostawiam otwartą",
+    "en": "Keep station open? / I will keep the station open",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTY",
+    "pl": "Idziesz na miejsce zdarzenia? / Idę, będę o…",
+    "en": "Proceeding to incident? / I am proceeding, ETA…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QTZ",
+    "pl": "Kontynuujesz poszukiwania? / Kontynuuję poszukiwania",
+    "en": "Are you continuing the search? / I am continuing the search",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUA",
+    "pl": "Masz wiadomości o…? / Mam wiadomości o…",
+    "en": "Have you news of…? / Here is news of…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUB",
+    "pl": "Dasz dane pogodowe? / Oto żądane dane…",
+    "en": "Give weather information? / Here is the information…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUC",
+    "pl": "Numer ostatniej wiadomości? / Numer to…",
+    "en": "Number of last message received? / Last message number is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUD",
+    "pl": "Odebrałeś sygnał naglący? / Odebrałem o…",
+    "en": "Received urgency signal? / I received the urgency signal",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUE",
+    "pl": "Mówisz w języku…? / Mówię w…",
+    "en": "Can you speak … language? / I can speak …",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUF",
+    "pl": "Odebrałeś sygnał niebezpieczeństwa? / Odebrałem",
+    "en": "Received distress signal? / I received the distress signal",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUG",
+    "pl": "Będziesz zmuszony lądować? / Ląduję natychmiast",
+    "en": "Forced to land? / I am forced to land immediately",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUH",
+    "pl": "Jakie ciśnienie barometryczne? / Ciśnienie wynosi…",
+    "en": "Barometric pressure? / Pressure is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUI",
+    "pl": "Działają światła nawigacyjne? / Działają",
+    "en": "Navigation lights working? / My navigation lights are working",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUJ",
+    "pl": "Jaki kurs prawdziwy do ciebie? / Kurs wynosi…",
+    "en": "True track to reach you? / True track is… degrees",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUK",
+    "pl": "Jaki stan morza? / Morze jest…",
+    "en": "Condition of the sea? / The sea is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUL",
+    "pl": "Jaka fala / zafalowanie? / Zafalowanie jest…",
+    "en": "What is the swell? / The swell is…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUM",
+    "pl": "Wznowić normalną pracę? / Można wznowić",
+    "en": "Resume normal working? / Normal working may be resumed",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUN",
+    "pl": "Podaj pozycję, kurs i prędkość",
+    "en": "Indicate position, true course and speed",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUO",
+    "pl": "Mam szukać statku/samolotu/tratwy? / Szukaj w rejonie…",
+    "en": "Shall I search for…? / Please search for…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUP",
+    "pl": "Wskażesz pozycję światłem/dymem? / Wskazuję przez…",
+    "en": "Indicate position by light or smoke? / Indicated by…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUQ",
+    "pl": "Skierować reflektor w chmury? / Skieruj reflektor",
+    "en": "Train searchlight on a cloud? / Please train your searchlight",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUR",
+    "pl": "Czy rozbitkowie dozbrojeni/podjęci?",
+    "en": "Have survivors received equipment or been picked up?",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUS",
+    "pl": "Widziałeś rozbitków lub wrak? / Widziałem w…",
+    "en": "Sighted survivors or wreckage? / Sighted at…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUT",
+    "pl": "Miejsce zdarzenia oznaczone? / Oznaczone przez…",
+    "en": "Is incident position marked? / Marked by…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUU",
+    "pl": "Naprowadzić statek/samolot do mnie? / Naprowadź",
+    "en": "Home ship or aircraft to me? / Home to my position",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUW",
+    "pl": "Jesteś w rejonie poszukiwań…? / Jestem w rejonie…",
+    "en": "Are you in search area…? / I am in the search area",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUX",
+    "pl": "Są ostrzeżenia nawigacyjne lub sztormowe? / Są…",
+    "en": "Any navigation or gale warnings? / Warnings in force…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUY",
+    "pl": "Pozycja tratwy oznaczona? / Oznaczona o…",
+    "en": "Survival craft position marked? / Marked at … by…",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QUZ",
+    "pl": "Wznowić pracę ograniczoną? / Można wznowić ograniczoną",
+    "en": "Resume restricted working? / Restricted working may resume",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "QWX",
+    "pl": "stan pogody",
+    "en": "weather conditions",
+    "kategoria": "q-kod"
+  },
+  {
+    "abbr": "59",
+    "pl": "raport foniczny: 5 i 9",
+    "en": "phone report: perfectly readable, very strong",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "599",
+    "pl": "raport 5-9-9, sygnał wzorowy",
+    "en": "RST 599, excellent CW signal",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "599A",
+    "pl": "599, zniekształcony zorzą",
+    "en": "599, distorted by aurora",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "599C",
+    "pl": "599 ze świstem (chirp)",
+    "en": "599 with chirp",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "599D",
+    "pl": "599 z dryfem częstotliwości",
+    "en": "599 with frequency drift",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "599K",
+    "pl": "599 ze stukami klucza",
+    "en": "599 with key clicks",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "599M",
+    "pl": "599, zniekształcony wielodrogowo",
+    "en": "599, multipath distortion",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "599S",
+    "pl": "599, zniekształcony rozproszeniem",
+    "en": "599, scatter distortion",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "599X",
+    "pl": "599, wyjątkowo stabilna częstotliwość",
+    "en": "599, exceptionally stable (crystal)",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "5NN",
+    "pl": "599 (N to skrócone 9)",
+    "en": "599 (N is cut number 9)",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "ENN",
+    "pl": "599 (E=5, N=9)",
+    "en": "599 (cut numbers E and N)",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "R1",
+    "pl": "nieczytelny",
+    "en": "unreadable",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "R2",
+    "pl": "ledwo czytelny",
+    "en": "barely readable",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "R3",
+    "pl": "czytelny z trudnością",
+    "en": "readable with considerable difficulty",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "R4",
+    "pl": "czytelny niemal bez trudu",
+    "en": "readable with practically no difficulty",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "R5",
+    "pl": "doskonale czytelny",
+    "en": "perfectly readable",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "RSQ",
+    "pl": "raport cyfrowy: jakość zamiast tonu",
+    "en": "digital report: quality instead of tone",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "RST",
+    "pl": "raport czytelność-siła-ton",
+    "en": "readability, strength, tone report",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "S1",
+    "pl": "ledwo wyczuwalny",
+    "en": "faint, barely perceptible",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "S2",
+    "pl": "bardzo słaby",
+    "en": "very weak signals",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "S3",
+    "pl": "słaby",
+    "en": "weak signals",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "S4",
+    "pl": "przeciętny",
+    "en": "fair signals",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "S5",
+    "pl": "dość dobry",
+    "en": "fairly good signals",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "S6",
+    "pl": "dobry",
+    "en": "good signals",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "S7",
+    "pl": "dość silny",
+    "en": "moderately strong signals",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "S8",
+    "pl": "silny",
+    "en": "strong signals",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "S9",
+    "pl": "bardzo silny",
+    "en": "extremely strong signals",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "T1",
+    "pl": "ton bardzo chropowaty, 60 Hz",
+    "en": "extremely rough 60 Hz note",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "T2",
+    "pl": "ton bardzo chropowaty",
+    "en": "very rough AC note",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "T3",
+    "pl": "ton chropowaty, bez filtracji",
+    "en": "rough AC, unfiltered",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "T4",
+    "pl": "ton dość chropowaty",
+    "en": "rather rough, some filtering",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "T5",
+    "pl": "ton muzyczny, silna pulsacja",
+    "en": "musical, strongly ripple-modulated",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "T6",
+    "pl": "ton filtrowany, ślad pulsacji",
+    "en": "filtered, definite ripple",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "T7",
+    "pl": "niemal czysty, ślad pulsacji",
+    "en": "near pure tone, trace of ripple",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "T8",
+    "pl": "prawie czysty ton",
+    "en": "near perfect tone, slight ripple",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "T9",
+    "pl": "czysty, idealny ton",
+    "en": "perfect tone, no ripple",
+    "kategoria": "raport"
+  },
+  {
+    "abbr": "5NNA4",
+    "pl": "599 i strefa 14",
+    "en": "599 and CQ zone 14",
+    "kategoria": "zawody"
+  },
+  {
+    "abbr": "CQ SS",
+    "pl": "wywołanie w Sweepstakes",
+    "en": "ARRL Sweepstakes contest call",
+    "kategoria": "zawody"
+  },
+  {
+    "abbr": "CQ TEST",
+    "pl": "wywołanie w zawodach",
+    "en": "contest call, calling contest stations",
+    "kategoria": "zawody"
+  },
+  {
+    "abbr": "CQ WW",
+    "pl": "zawody CQ World Wide",
+    "en": "CQ World Wide contest",
+    "kategoria": "zawody"
+  },
+  {
+    "abbr": "DWN",
+    "pl": "nasłuch niżej (split)",
+    "en": "listening down (split)",
+    "kategoria": "zawody"
+  },
+  {
+    "abbr": "ENNA4",
+    "pl": "599 i strefa 14 (skrócone)",
+    "en": "599 and CQ zone 14, cut",
+    "kategoria": "zawody"
+  },
+  {
+    "abbr": "NR",
+    "pl": "numer kolejny łączności",
+    "en": "serial number in exchange",
+    "kategoria": "zawody"
+  },
+  {
+    "abbr": "TEST",
+    "pl": "zawody",
+    "en": "contest",
+    "kategoria": "zawody"
+  },
+  {
+    "abbr": "TU",
+    "pl": "dziękuję, następna stacja",
+    "en": "thank you, next (run station)",
+    "kategoria": "zawody"
+  },
+  {
+    "abbr": "UP",
+    "pl": "nasłuch wyżej (split)",
+    "en": "listening up (split)",
+    "kategoria": "zawody"
+  },
+  {
+    "abbr": "5NN",
+    "pl": "599 (N = 9)",
+    "en": "599 (N is cut 9)",
+    "kategoria": "cut-number"
+  },
+  {
+    "abbr": "A",
+    "pl": "1 (liczba skrócona)",
+    "en": "cut number 1",
+    "kategoria": "cut-number"
+  },
+  {
+    "abbr": "B",
+    "pl": "6 (inny wariant skrótu)",
+    "en": "cut number 6 (alternate, AC6V)",
+    "kategoria": "cut-number"
+  },
+  {
+    "abbr": "D",
+    "pl": "8 (liczba skrócona)",
+    "en": "cut number 8",
+    "kategoria": "cut-number"
+  },
+  {
+    "abbr": "E",
+    "pl": "5 (liczba skrócona)",
+    "en": "cut number 5",
+    "kategoria": "cut-number"
+  },
+  {
+    "abbr": "ENN",
+    "pl": "599 (E=5, N=9)",
+    "en": "599 (E=5, N=9)",
+    "kategoria": "cut-number"
+  },
+  {
+    "abbr": "G",
+    "pl": "7 (liczba skrócona)",
+    "en": "cut number 7",
+    "kategoria": "cut-number"
+  },
+  {
+    "abbr": "N",
+    "pl": "9 (liczba skrócona)",
+    "en": "cut number 9",
+    "kategoria": "cut-number"
+  },
+  {
+    "abbr": "S",
+    "pl": "5 (inny wariant skrótu)",
+    "en": "cut number 5 (alternate, AC6V)",
+    "kategoria": "cut-number"
+  },
+  {
+    "abbr": "T",
+    "pl": "0 (liczba skrócona)",
+    "en": "cut number 0",
+    "kategoria": "cut-number"
+  },
+  {
+    "abbr": "TT",
+    "pl": "00 (dwa zera)",
+    "en": "cut numbers 00",
+    "kategoria": "cut-number"
+  },
+  {
+    "abbr": "U",
+    "pl": "2 (liczba skrócona)",
+    "en": "cut number 2",
+    "kategoria": "cut-number"
+  },
+  {
+    "abbr": "V",
+    "pl": "3 (liczba skrócona)",
+    "en": "cut number 3",
+    "kategoria": "cut-number"
+  },
+  {
+    "abbr": "W",
+    "pl": "3 (inny wariant skrótu)",
+    "en": "cut number 3 (alternate, AC6V)",
+    "kategoria": "cut-number"
+  }
+]

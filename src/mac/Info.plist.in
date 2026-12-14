@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key><string>sTRXdr</string>
+	<key>CFBundleDisplayName</key><string>sTRXdr</string>
+	<key>CFBundleIdentifier</key><string>pl.sq9tn.strxdr</string>
+	<key>CFBundleExecutable</key><string>sTRXdr</string>
+	<key>CFBundleIconFile</key><string>sTRXdr</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+	<key>CFBundleShortVersionString</key><string>@VN@</string>
+	<key>CFBundleVersion</key><string>@VN@</string>
+	<key>LSMinimumSystemVersion</key><string>13.0</string>
+	<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+	<key>LSBackgroundOnly</key><true/>
+	<key>NSHighResolutionCapable</key><true/>
+	<key>NSHumanReadableCopyright</key><string>© SQ9TN · GPLv3 · powered by SQ9TN</string>
+</dict>
+</plist>

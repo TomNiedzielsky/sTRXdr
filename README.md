@@ -1,1 +1,79 @@
-# sTRXdr
+# sTRXdr 3.0
+
+**A control panel for amateur radio transceivers: CAT / CI-V over USB, USB audio, a large spectrum with waterfall and Peak Hold, a virtual VFO knob, digital modes and remote operation from a phone.**
+
+Version 3.0.0 · by Tomasz Niedzielski, SQ9TN · licence GPL-3.0-only
+
+**Download ready-made programs and manuals (PL / EN): <https://strxdr.netlify.app>**
+
+## What it is
+
+sTRXdr is a single program that runs on the computer next to the transceiver. It opens in its own Chrome / Chromium / Edge / Brave window (`--app` mode, no browser bars) and talks to the transceiver through the USB cable. The interface is dark by default, with a light theme and 9 languages (PL, EN, DE, AR, RU, IT, FR, ES, PT).
+
+- Large **spectrum and waterfall** with Peak Hold and colour palettes (from the transceiver, an RTL-SDR / SDRplay receiver, or an S-meter sweep).
+- Full **CAT / CI-V control**: VFO A/B, bands, modes, filters, receiver and transmitter functions, memories, backups of the transceiver settings.
+- **Audio** from the USB sound card with DSP (neural noise reduction, noise blanker, notch, equaliser, VAD gate), recording, optional speech translator.
+- **Transmitting from the PC microphone** with safety rules: PTT only while held, a watchdog, a TX time limit and SWR protection.
+- Modules: **CW** (keyer, decoder, chat), **FT8 / FT4-style QSO automation**, **PSK31**, **RTTY**, **SSTV**, **FM 10 m**, **Winlink** (Pat + ardopcf), DX cluster, DX map, a log with contest support, ADIF / Cabrillo, QRZ / HamQTH lookups and QRZ Logbook upload.
+- **Remote operation**: the program on the PC next to the transceiver is the server; clients are another computer or a phone (browser or app) over Tailscale or the home network, protected by a PIN and separate transmit consents.
+
+## Supported transceivers
+
+| Transceiver | Status |
+|---|---|
+| Yaesu FT-710 (including the FT4222 spectrum) | supported |
+| Yaesu FTDX101D (MAIN/SUB, VC Tune) | supported |
+| Icom IC-7300 | supported |
+| Yaesu FTDX10, Yaesu FTDX3000, Icom IC-7300MK2, Icom IC-7610 | beta (waiting for tester logs) |
+| Other transceivers through Hamlib (`rigctld`) | beta |
+
+Only commands taken from the official manufacturers' CAT / CI-V manuals are used.
+
+## Platforms
+
+| Platform | Status | Notes |
+|---|---|---|
+| Windows 10 / 11 (64-bit) | release | installer `sTRXdr-3.0.0-setup.exe` |
+| Linux x86_64 | **beta** | one AppImage, glibc 2.34+ |
+| macOS 13+ (Intel and Apple M) | **beta** | `sTRXdr.app` in a zip, not signed with a paid Apple Developer ID; not yet tested on a real Mac |
+| Android phone | release | WebView panel, listening in the background, PTT on the volume button, Android Auto (media app, no transmitting) |
+| Wear OS watch | release | crown / bezel as the VFO knob, S-meter, PTT by holding; works through the phone app |
+
+Binary downloads are on <https://strxdr.netlify.app>. This repository contains the source only.
+
+## Repository layout
+
+```
+src/          Go program, web interface (src/web), build scripts (build.sh, build-linux.sh, build-mac.sh, pakuj.sh)
+android/      Android phone app, Android Auto and Wear OS (Gradle, Kotlin)
+instalator/   NSIS script of the Windows installer
+mac-work/     notes on the macOS (beta) release
+docs/         user manual sources (Markdown, PL and EN; the PDFs are on the website)
+licencje/     texts of third-party licences;  THIRD-PARTY.md is the summary
+```
+
+## Building
+
+All scripts are run from `src/`. The program is written in Go (see `src/go.mod`) and needs cgo (the FT8 module uses C).
+
+- **Tests:** `cd src && CGO_ENABLED=1 go test ./...`
+- **Windows** (cross-built on Linux; needs `gcc-mingw-w64-x86-64`, `makensis`, `7z`): `./build.sh` builds `sTRXdr.exe`, the NSIS installer in `../paczka/`, the Linux AppImage and the macOS zip, and checks the version inside each of them.
+- **Linux AppImage:** `./build-linux.sh` (needs gcc, curl; `LABEL=3.0.0-beta` changes only the file name).
+- **macOS (beta):** `./build-mac.sh` cross-builds a universal Intel + Apple M `sTRXdr.app` on Linux with `zig cc` (zig is downloaded once into `../mac-work/tools`; no Mac or Xcode is needed).
+- **Android:** `cd android` and `./gradlew :app:assembleRelease :wear:assembleRelease` (the Gradle wrapper jar is included). Release signing reads `../android-keys/keystore.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). That file and the key are **not** part of the repository; without them the build produces unsigned APKs.
+
+The version is defined in one place, `const Version` in `src/main.go`; the build scripts copy it into the Windows resources, the installer and the file names.
+
+## Third-party components and the FTDI libraries
+
+See [THIRD-PARTY.md](THIRD-PARTY.md). The FTDI libraries (`ftd2xx`, `LibFT4222`) are **not** distributed with sTRXdr; each user downloads them from FTDI and points the program to them (see [FTDI-LICENCJA.txt](FTDI-LICENCJA.txt)).
+
+## Licence
+
+sTRXdr is free software under the **GNU General Public Licence v3.0 only** — see [LICENSE](LICENSE). The program comes without any warranty. Transmitting is your responsibility: check the antenna and the SWR, and set the TOT timer in the transceiver.
+
+Polish version of this file: [README-PL.md](README-PL.md).
+
+---
+
+<a href="https://www.qrz.com/db/SQ9TN">powered by <b>SQ9TN</b></a> — https://www.qrz.com/db/SQ9TN

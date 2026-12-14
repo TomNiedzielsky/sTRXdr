@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">sTRXdr</string>
+    <string name="powered" translatable="false">powered by <b>SQ9TN</b></string>
+    <string name="profiles">Profiles</string>
+    <string name="profile_new">+ New</string>
+    <string name="profile_delete">Delete</string>
+    <string name="name">Profile name</string>
+    <string name="address">Address (Tailscale / LAN)</string>
+    <string name="address_hint">100.x.y.z · pc.tailnet.ts.net · 192.168.1.10</string>
+    <string name="pin">PIN</string>
+    <string name="connect">CONNECT</string>
+    <string name="connecting">Connecting…</string>
+    <string name="err_dns">Address not found. Check the name and that Tailscale (MagicDNS) is on.</string>
+    <string name="err_noconn">No connection to the computer. Check that sTRXdr is running and that the phone is on the same Wi-Fi or on Tailscale.</string>
+    <string name="err_timeout">The computer is not responding (timeout).</string>
+    <string name="err_not_strx">This address does not answer as sTRXdr.</string>
+    <string name="err_remote_off">Phone access is off on the computer (sTRXdr → Settings → Phone / Internet).</string>
+    <string name="err_bad_pin">Wrong PIN.</string>
+    <string name="err_locked">Too many wrong PINs – wait a moment.</string>
+    <string name="err_auth">Session expired – log in again.</string>
+    <string name="err_other">Connection error</string>
+    <string name="err_ts_off">Tailscale is off on this phone. Turn it on and try again.</string>
+    <string name="open_tailscale">Open Tailscale</string>
+    <string name="err_empty">Enter the address and the PIN.</string>
+    <string name="retry">Retry</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="notif_channel">Radio connection</string>
+    <string name="link_down">No connection to sTRXdr</string>
+    <string name="on_air">ON AIR</string>
+    <string name="step">step</string>
+    <string name="rx_audio">Receive audio</string>
+    <string name="steps">Tuning step</string>
+    <string name="bands">Bands</string>
+    <string name="modes">Modes</string>
+    <string name="step_dn">Step −</string>
+    <string name="step_up">Step +</string>
+    <string name="band_dn">Band −</string>
+    <string name="band_up">Band +</string>
+    <string name="tx_off">Transmitting from the program is disabled on the computer.</string>
+    <string name="tx_remote_off">Phone TX is disabled (set it on the computer).</string>
+    <string name="tx_no_cat">No radio (CAT) on the computer.</string>
+    <string name="tx_no_host">The sTRXdr window on the computer must be open (audio).</string>
+    <string name="tx_no_host_tx">No output to the radio selected on the computer (Settings → Transmit).</string>
+    <string name="tx_cut">TX stopped: %1$s</string>
+    <string name="mic_needed">Microphone permission is needed to transmit.</string>
+    <string name="no_profile">Open sTRXdr on the phone and connect.</string>
+    <string name="page_err">The panel did not load.</string>
+</resources>

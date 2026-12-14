@@ -1,0 +1,33 @@
+sTRXdr — licencje składników / third-party licences
+====================================================
+
+sTRXdr (program i interfejs w folderze web/) — GPL-3.0-only, plik LICENSE.
+  Układ ramki widma FT4222 i sekwencja inicjalizacji przeniesione z wfview (GPLv3, W6EL, M0VSE)
+  i n1mm-scope-bridge (GPLv3, N0RC). Pliki testdata/ (w źródłach) z n1mm-scope-bridge (GPLv3).
+
+Wbudowane w sTRXdr.exe / embedded in sTRXdr.exe:
+  - RNNoise (redukcja szumu, sieć neuronowa) — BSD-3-Clause,
+    Copyright (c) 2017 Mozilla, 2007-2017 Jean-Marc Valin, 2005-2017 Xiph.Org Foundation,
+    2003-2004 Mark Borgerding. Tekst: RNNoise-BSD-3-Clause.txt
+  - @jitsi/rnnoise-wasm 0.2.1 (kompilacja RNNoise do WebAssembly, plik web/rnnoise-sync.js)
+    — Apache License 2.0, 8x8 / Jitsi. Tekst: jitsi-rnnoise-wasm-Apache-2.0.txt
+    Plik użyty bez zmian (NOTICE: brak pliku NOTICE w pakiecie).
+  - gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4 (poprawka GO-2026-6278) — BSD-2-Clause. Tekst: gorilla-websocket-BSD-2-Clause.txt
+  - go.bug.st/serial v1.8.0 — BSD-3-Clause. Tekst: go-serial-BSD-3-Clause.txt
+  - golang.org/x/net, golang.org/x/sys oraz biblioteka standardowa Go — BSD-3-Clause.
+    Tekst: golang-x-sys-and-Go-BSD-3-Clause.txt
+  - ft8_lib (dekoder/koder FT8, K. Goba, YL3JG) z KISS FFT — MIT License,
+    Copyright (c) 2018 Kārlis Goba. Tekst: ft8_lib-MIT.txt (KISS FFT: BSD-3-Clause, M. Borgerding)
+  - cty.dat (prefiksy krajów DXCC) — AD1C, Country Files, https://www.country-files.com/
+  - Mapa lądów w oknie mapy DX (web/land.json) — Natural Earth, domena publiczna / public domain,
+    https://www.naturalearthdata.com/
+
+Sterowniki FTDI — NIE są dołączone (od 2.0.0) / FTDI drivers — NOT included (since 2.0.0):
+  - ftd2xx.dll (sterownik D2XX) i LibFT4222-64.dll — FTDI (Future Technology Devices International Ltd),
+    licencja FTDI. Pobierz ze strony producenta / download from the vendor:
+    https://ftdichip.com/drivers/d2xx-drivers/
+    LibFT4222 (zip): https://ftdichip.com/wp-content/uploads/2025/06/LibFT4222-v1.4.8.zip
+    lista: https://ftdichip.com/products/ft4222h/#tab-downloads_tab
+    Instalator sTRXdr sprawdza, czy są w systemie (System32) albo w folderze programu.
+
+Apache-2.0 i GPL-3.0 są zgodne (Apache-2.0 → GPL-3.0). BSD-2/BSD-3 są zgodne z GPL-3.0.

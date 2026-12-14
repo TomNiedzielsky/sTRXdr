@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profiles">Profils</string>
+    <string name="profile_new">+ Nouveau</string>
+    <string name="profile_delete">Supprimer</string>
+    <string name="name">Nom du profil</string>
+    <string name="address">Adresse (Tailscale / LAN)</string>
+    <string name="address_hint">100.x.y.z · pc.tailnet.ts.net · 192.168.1.10</string>
+    <string name="pin">PIN</string>
+    <string name="connect">CONNEXION</string>
+    <string name="connecting">Connexion…</string>
+    <string name="err_dns">Adresse introuvable. Vérifiez le nom et que Tailscale (MagicDNS) est activé.</string>
+    <string name="err_noconn">Pas de connexion à l\'ordinateur. Vérifiez que sTRXdr tourne et que le téléphone est sur le même Wi-Fi ou sur Tailscale.</string>
+    <string name="err_timeout">L\'ordinateur ne répond pas (délai dépassé).</string>
+    <string name="err_not_strx">Cette adresse ne répond pas comme sTRXdr.</string>
+    <string name="err_remote_off">L\'accès téléphone est désactivé sur l\'ordinateur (sTRXdr → Paramètres → Téléphone / Internet).</string>
+    <string name="err_bad_pin">PIN incorrect.</string>
+    <string name="err_locked">Trop de PIN incorrects – patientez un instant.</string>
+    <string name="err_auth">Session expirée – reconnectez-vous.</string>
+    <string name="err_other">Erreur de connexion</string>
+    <string name="err_ts_off">Tailscale est désactivé sur ce téléphone. Activez-le et réessayez.</string>
+    <string name="open_tailscale">Ouvrir Tailscale</string>
+    <string name="err_empty">Saisissez l\'adresse et le PIN.</string>
+    <string name="retry">Réessayer</string>
+    <string name="disconnect">Déconnecter</string>
+    <string name="notif_channel">Liaison radio</string>
+    <string name="link_down">Pas de connexion à sTRXdr</string>
+    <string name="on_air">ÉMISSION</string>
+    <string name="step">pas</string>
+    <string name="rx_audio">Audio réception</string>
+    <string name="steps">Pas d\'accord</string>
+    <string name="bands">Bandes</string>
+    <string name="modes">Modes</string>
+    <string name="step_dn">Pas −</string>
+    <string name="step_up">Pas +</string>
+    <string name="band_dn">Bande −</string>
+    <string name="band_up">Bande +</string>
+    <string name="tx_off">L\'émission depuis le programme est désactivée sur l\'ordinateur.</string>
+    <string name="tx_remote_off">L\'émission depuis le téléphone est désactivée (réglez-la sur l\'ordinateur).</string>
+    <string name="tx_no_cat">Pas de radio (CAT) sur l\'ordinateur.</string>
+    <string name="tx_no_host">La fenêtre sTRXdr de l\'ordinateur doit être ouverte (audio).</string>
+    <string name="tx_no_host_tx">Aucune sortie vers la radio choisie sur l\'ordinateur (Paramètres → Émission).</string>
+    <string name="tx_cut">Émission arrêtée : %1$s</string>
+    <string name="mic_needed">L\'autorisation du micro est nécessaire pour émettre.</string>
+    <string name="no_profile">Ouvrez sTRXdr sur le téléphone et connectez-vous.</string>
+    <string name="page_err">Le panneau ne s\'est pas chargé.</string>
+</resources>

@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="pl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sTRXdr</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="v1.css">
+<link rel="icon" href="/m/icon-192.png?v=3.0.0">
+<script>window.__errs=[];window.addEventListener("error",e=>__errs.push(e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno));window.addEventListener("unhandledrejection",e=>__errs.push("promise: "+(e.reason&&e.reason.message||e.reason)));</script>
+</head>
+<body>
+<div id="onair"><span data-i="onAir">NADAJESZ</span> <b id="onairT">0:00</b> <small id="onairW"></small></div>
+<header>
+  <span class="brand">sTRXdr</span>
+  <span class="sub" id="rigName">FT-710</span>
+  <span id="srcBadge" class="badge">—</span>
+  <span class="tx" id="tx">TX</span>
+  <span class="chip" id="catChip">CAT</span><button class="btn sm catgo" id="catGo" style="display:none" data-i="catGo">Połącz CAT</button>
+  <span class="chip" id="clChip">DX</span>
+  <span class="chip" id="audChip">AUDIO</span>
+  <span class="chip" id="remChip">📱 0</span>
+  <span class="chip" id="modeChip" style="display:none"></span>
+  <span class="sp"></span>
+  <span class="clock mono"><span id="utc">--:--:--</span> UTC <small id="loc" class="loc"></small></span>
+  <button class="btn sm" id="audEnable" data-i="audEnable">Włącz audio</button>
+  <span class="seg" id="srcSeg"><button data-v="radio">RADIO</button><button data-v="replay" id="replayBtn" style="display:none" data-i="replayB">ZRZUT</button></span>
+  <select id="langSel" class="langsel" data-ti="langT" title="Język / Language"></select>
+  <span class="seg" id="themeSeg"><button data-v="dark" data-i="dark">Ciemny</button><button data-v="light" data-i="light">Jasny</button></span>
+  <span class="chip station" id="stChip"></span>
+  <button class="btn" id="setBtn">⚙ <span data-i="settings">Ustawienia</span></button>
+  <button class="btn" id="helpBtn">?</button>
+  <button class="btn" id="quit" data-i="quit">Zakończ</button>
+</header>
+
+<section class="info top">
+  <div class="vcol">
+    <div class="lcd" id="lcd">
+      <div class="lbl">VFO-A <span id="vfoSrc" class="vsrc"></span> <span class="seg sm" id="rxSelSeg" data-radio="ftdx101d" data-ti="rxSelTip" style="display:none"><button data-v="main" class="on">MAIN</button><button data-v="sub">SUB</button></span><span class="sp"></span><b id="opmode" class="opm">—</b></div>
+      <div class="freq mono" id="vfo">—.———.———<small>MHz</small></div>
+    </div>
+    <div class="seg bands" id="bandSeg"></div>
+    <div class="vrow"><span class="seg sm" id="paSeg"><button data-v="0">IPO</button><button data-v="1">AMP1</button><button data-v="2">AMP2</button></span><span class="lbl">ATT</span><span class="seg sm" id="raSeg"><button data-v="0" data-i="off">WYŁ</button><button data-v="1">6</button><button data-v="2">12</button><button data-v="3">18</button></span></div>
+  </div>
+  <div class="vcol">
+    <div class="lcd b" id="lcdB">
+      <div class="lbl">VFO-B <span class="sp"></span><b id="splitInd" class="opm"></b></div>
+      <div class="freq b mono" id="vfob">—.———.———</div>
+    </div>
+    <div class="seg bands" id="bandSegB"></div>
+    <div class="vrow"><button class="btn sm" id="xSV">A⇄B</button><button class="btn sm" id="xAB">A→B</button><button class="btn sm tog" id="xST">SPLIT</button></div>
+  </div>
+  <div class="mcol">
+    <div class="smeter2"><canvas id="smNeedle" width="200" height="92"></canvas>
+      <div class="sbar"><div class="sscale mono"><span>1</span><span>3</span><span>5</span><span>7</span><span>9</span><span>+10</span><span>+20</span><span>+60</span></div><div class="strack"><i id="sbarFill"></i><b id="sbarPeak"></b></div></div>
+    </div>
+    <div class="meters" id="meters"></div>
+  </div>
+  <div class="kcol">
+    <div class="kv"><span class="lbl" data-i="mode">Emisja</span>
+      <span class="seg modes" id="modeSeg"><button data-v="1">LSB</button><button data-v="2">USB</button><button data-v="3">CW</button><button data-v="5">AM</button><button data-v="4">FM</button><button data-v="C">DATA</button><button data-v="9">RTTY</button></span></div>
+    <div class="kv ws"><span class="lbl">WIDTH</span><span class="row"><select id="widthSel"></select><span class="mini" id="widthHz"></span></span>
+      <span class="lbl">SHIFT</span><span class="row"><input id="ifShift" class="mono" type="number" min="-1200" max="1200" step="20" value="0" data-ti="ifShiftTip"><span class="mini">Hz</span></span></div>
+    <div class="kv"><span class="lbl" data-i="step">Krok</span><span class="row" style="display:flex;flex-wrap:wrap;gap:4px;align-items:center"><span class="seg sm" id="stepSeg"><button data-v="10">10</button><button data-v="50">50</button><button data-v="100">100</button><button data-v="500">500</button><button data-v="1000">1k</button></span><span class="seg sm" id="fnSeg"><button data-v="1">FINE</button><button data-v="0">STD</button><button data-v="2">FAST</button></span></span></div>
+  </div>
+  <div class="kcol rx">
+    <div class="lbl" data-i="rxRadio">Odbiornik (radio)</div>
+    <div class="vrow"><span class="lbl">AGC</span><span class="seg sm" id="gtSeg"><button data-v="4">AUTO</button><button data-v="1">FAST</button><button data-v="2">MID</button><button data-v="3">SLOW</button><button data-v="0" data-i="off">WYŁ</button></span></div>
+    <div class="vrow"><button class="btn sm tog" id="xNB">NB</button><input type="range" id="xNL" min="0" max="10" class="sm"><button class="btn sm tog" id="xNR">DNR</button><input type="range" id="xRL" min="1" max="15" class="sm"></div>
+    <div class="vrow"><button class="btn sm tog" id="xBC">DNF</button><button class="btn sm tog" id="xNA">NAR</button><span class="mini mono" id="rxInfo"></span></div>
+    <div class="vrow"><button class="btn sm tog" id="trOpen" data-ti="trOpenT">🗣 <span data-i="trOpenL">Tłumacz</span></button></div>
+  </div>
+  <div class="kcol txc">
+    <div class="lbl" data-i="txRadio">Nadajnik</div>
+    <div class="vrow"><span class="lbl" data-i="power">Moc</span><input type="range" id="pwr" min="5" max="100" step="1"><b id="pwrV" class="mono">—</b></div>
+    <div class="vrow"><span class="lbl" data-i="mgL">MIC GAIN</span><input type="range" id="xMg2" min="0" max="100" step="1" data-ti="mgT"><b id="xMg2V" class="mono">—</b></div>
+    <div class="vrow"><span class="lbl" data-i="plL">PROC LEVEL</span><input type="range" id="xPl2" min="0" max="100" step="1" data-ti="plT"><b id="xPl2V" class="mono">—</b></div>
+    <div class="vrow"><span class="lbl" data-i="amcL">AMC LEVEL</span><input type="range" id="xAo2" min="0" max="100" step="1" data-ti="amcT"><b id="xAo2V" class="mono">—</b></div>
+  </div>
+</section>
+
+<div class="work" id="work">
+<main>
+  <div class="bar">
+    <span class="seg sm" id="scopeSeg"><button data-v="4">CENTER</button><button data-v="A">FIX</button></span>
+    <span class="seg sm" id="spanSeg"><button data-v="3">10k</button><button data-v="4">20k</button><button data-v="5">50k</button><button data-v="6">100k</button><button data-v="7">200k</button><button data-v="8c" data-i="spanCrop">wycinek</button><button data-v="8">500k</button><button data-v="9">1M</button></span>
+    <label id="cropWrap" class="row" style="display:inline-flex;align-items:center;gap:4px"><input id="cropKhz" class="mono" type="number" min="50" max="500" step="10" value="300" data-ti="cropKhzTip" style="width:4.2em"><span class="mini">kHz</span></label>
+    <span class="lbl" data-ti="spanRoTip">SPAN <b id="spanRO" class="mono">—</b></span>
+    <span class="seg sm" id="zoomSeg" data-ti="zoomTip"><button data-v="out" title="−">−</button><button data-v="1">×1</button><button data-v="2">×2</button><button data-v="4">×4</button><button data-v="8">×8</button><button data-v="in" title="+">+</button></span>
+    <span class="lbl">Peak</span>
+    <span class="seg sm" id="peakSeg"><button data-v="off" data-i="off">WYŁ</button><button data-v="2">2 s</button><button data-v="5">5 s</button><button data-v="10">10 s</button><button data-v="inf">∞</button></span>
+    <button class="btn sm" id="peakReset" data-i="reset">Reset</button>
+    <span class="lbl" data-i="avg">Uśrednianie</span>
+    <span class="seg sm" id="avgSeg"><button data-v="1" data-i="off">WYŁ</button><button data-v="2">2</button><button data-v="4">4</button><button data-v="8">8</button><button data-v="16">16</button><button data-v="32">32</button></span>
+  </div>
+  <div class="bar bar2" id="specBar2">
+    <span class="grp"><span class="lbl" data-i="levels">Poziomy</span><span class="seg sm" id="autoSeg"><button data-v="1">AUTO</button><button data-v="0" data-i="manual">Ręcznie</button></span></span>
+    <span class="grp rng"><span class="lbl" data-i="lvLo">Poziom</span><input type="range" id="lo" min="0" max="250" value="60"></span>
+    <span class="grp rng"><span class="lbl" data-i="lvHi">Zakres</span><input type="range" id="hi" min="5" max="255" value="200"></span>
+    <span class="grp gr"><span class="lbl" data-i="graph">Wykres</span><span class="seg sm" id="gStyleSeg"><button data-v="line" data-i="gLine">linia</button><button data-v="bars" data-i="gBars">słupki</button></span><select id="gColSel"><option value="auto" data-i="gAuto">auto</option><option value="#ffe2a6" data-i="cCream">krem</option><option value="#38e8ff" data-i="cCyan">cyjan</option><option value="#7dff5a" data-i="cGreen">zielony</option><option value="#ffffff" data-i="cWhite">biały</option><option value="#ff9a3c" data-i="cAmber">bursztyn</option></select></span>
+    <span class="grp"><span class="lbl" data-i="palette">Paleta</span><select id="palSel"></select></span>
+    <span class="grp"><span class="lbl" data-i="wfspeed">Wodospad</span><span class="seg sm" id="wfSeg"><button data-v="1">×1</button><button data-v="2">×2</button><button data-v="3">×3</button></span></span>
+    <span class="sp"></span>
+    <span class="legend"><span><i class="lg-live"></i><span data-i="live">widmo</span></span><span><i class="lg-peak" id="lgPeak"></i><span data-i="lgPk">szczyty</span></span><span><i class="lg-vfo"></i>VFO</span></span>
+  </div>
+  <div id="banner"></div>
+  <div id="specWrap"><canvas id="spec"></canvas></div>
+  <div id="splitH" class="splitH"></div>
+  <div id="wfWrap"><canvas id="wf"></canvas><div id="wfTime" class="mono"></div></div>
+  <div id="help"><div class="box" id="helpBox"></div></div>
+</main>
+<div id="sideH" class="sideH"></div>
+<aside id="side">
+  <div class="tabs" id="sideTabs"><button data-v="dx">DX</button><button data-v="audio">AUDIO</button><button data-v="tx">TX</button><button data-v="cw" id="emTab" data-i="emTab">EMISJE</button><button data-v="qmb">QMB</button><button data-v="log">LOG</button><div class="subtabs" id="emTabs"><button data-v="cw">CW</button><button data-v="ft8">FT8</button><button data-v="psk31">PSK31</button><button data-v="rtty">RTTY</button><button data-v="sstv">SSTV</button><button data-v="fm">FM 10 m</button><button data-v="winlink">WINLINK</button></div></div>
+  <!-- DX -->
+  <div class="pane" id="pane-dx">
+    <div class="fbar">
+      <div class="frow"><span class="lbl" data-i="sources">Źródła</span><span class="chips" id="srcChips"></span><button class="btn sm" id="dxMapBtn" data-i="dxMapB" data-ti="dxMapT">Mapa</button></div>
+      <div class="frow"><span class="lbl" data-i="modeF">Emisja</span><span class="seg sm" id="fModeSeg"><button data-v="ALL" data-i="all">Wszystkie</button><button data-v="CW">CW</button><button data-v="PHONE" data-i="phoneF">Fonia</button><button data-v="DIGI">Digi</button></span></div>
+      <div class="frow"><span class="lbl" data-i="bandF">Pasmo</span><select id="fBand"></select><span class="seg sm" id="dxRangeSeg"><button data-v="view" data-i="inView">w widoku</button><button data-v="band" data-i="inBand">pasmo</button><button data-v="all" data-i="allF">wszystko</button></span></div>
+      <div class="frow"><label class="chk"><input type="checkbox" id="fNeeded"> <span data-i="needed">tylko nowe (nie w logu)</span></label><span class="lbl" data-i="age">Wiek</span><select id="fAge"><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select></div>
+    </div>
+    <div class="dxCols mono"><span>kHz</span><span data-i="call">Znak</span><span>UTC</span></div>
+    <div id="dxList"></div>
+    <div class="dxFoot" id="dxFoot"></div>
+  </div>
+  <!-- AUDIO -->
+  <div class="pane" id="pane-audio">
+    <div class="abox">
+      <div class="arow"><button class="btn" id="aStart" data-i="aStart">▶ Start odbioru</button><button class="btn" id="aMute" data-i="mute">Wycisz</button><span class="sp"></span><span class="mini" id="aState"></span></div>
+      <div class="arow"><span class="lbl" data-i="vol">Głośność</span><input type="range" id="aVol" min="0" max="100" class="wide"><b id="aVolV" class="mono"></b></div>
+      <div class="arow"><span class="lbl" data-i="boost">Podbicie głośności</span><input type="range" data-k="boostDb" min="0" max="12" step="1" class="wide"><b class="mono" data-v="boostDb"></b></div>
+      <div class="ameters"><div><span class="lbl" data-i="ioIn">WE</span><div class="mbar"><i id="amIn"></i></div></div><div><span class="lbl" data-i="ioOut">WY</span><div class="mbar"><i id="amOut"></i></div></div><div><span class="lbl">NR</span><b id="amNr" class="mono">—</b></div><div><span class="lbl">AGC</span><b id="amAgc" class="mono">—</b></div><div><span class="lbl">VAD</span><div class="mbar vad"><i id="amVad"></i></div></div></div>
+      <canvas id="aScope" height="110"></canvas>
+      <div class="dspgrid">
+        <div class="dsp" id="d-rnn"><label class="chk"><input type="checkbox" data-k="rnn"> <b>NR AI</b> <span class="mini" data-i="rnnD">RNNoise (sieć neuronowa)</span></label>
+          <label><span data-i="mix">Siła / mieszanie</span><input type="range" data-k="rnnMix" min="0" max="100"><b class="mono" data-v="rnnMix"></b></label>
+          <label><span data-i="passes">Przejścia</span><span class="seg sm" data-seg="rnnPasses"><button data-v="1">1×</button><button data-v="2">2×</button></span></label>
+          <label><span data-i="vadGate">Bramka VAD</span><input type="range" data-k="rnnVad" min="0" max="100"><b class="mono" data-v="rnnVad"></b></label>
+          <label><span data-i="vadHang">Podtrzymanie VAD</span><input type="range" data-k="rnnHang" min="0" max="1000" step="50"><b class="mono" data-v="rnnHang"></b></label>
+          <label><span data-i="vadLA">Wyprzedzenie VAD</span><input type="range" data-k="rnnLA" min="0" max="30" step="1"><b class="mono" data-v="rnnLA"></b></label></div>
+        <div class="dsp" id="d-sp"><b data-i="spT">Dźwięk przestrzenny (mono → stereo)</b>
+          <label class="chk"><input type="checkbox" data-k="haas"> <span data-i="haasL">Efekt Haasa (opóźnienie kanału P)</span></label>
+          <label><span data-i="haasD">Opóźnienie</span><input type="range" data-k="haasMs" min="1" max="50"><b class="mono" data-v="haasMs"></b></label>
+          <label class="chk"><input type="checkbox" data-k="xo"> <span data-i="xoL">Crossover (niskie → L, wysokie → P)</span></label>
+          <label><span data-i="xoD">Podział</span><input type="range" data-k="xoHz" min="300" max="1200" step="10"><b class="mono" data-v="xoHz"></b></label>
+          <label class="chk"><input type="checkbox" data-k="phInv"> <span data-i="phInvL">Odwrócenie fazy P (pseudo-binauralne)</span></label></div>
+        <div class="dsp" id="d-snr"><label class="chk"><input type="checkbox" data-k="snr"> <b>NR</b> <span class="mini" data-i="snrD">spektralny (Wiener)</span></label>
+          <label><span data-i="strength">Siła</span><input type="range" data-k="snrStr" min="0" max="100"><b class="mono" data-v="snrStr"></b></label></div>
+        <div class="dsp"><label class="chk"><input type="checkbox" data-k="bp"> <b>BPF</b> <span class="mini" data-i="bpD">pasmowy 48 dB/okt</span></label>
+          <label><span data-i="lowcut">Dół (Hz)</span><input type="range" data-k="lo" min="50" max="1500" step="10"><b class="mono" data-v="lo"></b></label>
+          <label><span data-i="highcut">Góra (Hz)</span><input type="range" data-k="hi" min="1000" max="4500" step="50"><b class="mono" data-v="hi"></b></label>
+          <span class="seg sm" id="bpPresets"><button data-v="200-2900">SSB</button><button data-v="300-2400">SSB-N</button><button data-v="400-1000">CW</button><button data-v="100-4000">AM</button><button data-v="200-3500">DATA</button></span></div>
+        <div class="dsp"><label class="chk"><input type="checkbox" data-k="nb"> <b>NB</b> <span class="mini" data-i="nbD">wygaszanie impulsów</span></label>
+          <label><span data-i="thr">Próg</span><input type="range" data-k="nbThr" min="3" max="20"><b class="mono" data-v="nbThr"></b></label></div>
+        <div class="dsp"><label class="chk"><input type="checkbox" data-k="anf"> <b>ANF</b> <span class="mini" data-i="anfD">auto-notch (LMS)</span></label>
+          <label class="chk"><input type="checkbox" data-k="notch"> <b>NOTCH</b> <span class="mini" data-i="notchD">ręczny</span></label>
+          <label><span>Hz</span><input type="range" data-k="notchF" min="100" max="3500" step="10"><b class="mono" data-v="notchF"></b></label>
+          <label><span data-i="width">Szer.</span><input type="range" data-k="notchQ" min="2" max="30"><b class="mono" data-v="notchQ"></b></label></div>
+        <div class="dsp" id="d-co"><label class="chk"><input type="checkbox" id="coOn"> <b>CONTOUR</b> <span class="mini" data-i="coD">radio (CAT CO)</span></label>
+          <label><span>Hz</span><input type="range" id="coF" min="10" max="3200" step="10" value="1000"><b class="mono" id="coFV"></b></label></div>
+        <div class="dsp"><label class="chk"><input type="checkbox" data-k="agc"> <b>AGC</b></label>
+          <span class="seg sm" data-seg="agcSpeed"><button data-v="fast">FAST</button><button data-v="med">MID</button><button data-v="slow">SLOW</button></span>
+          <label><span data-i="maxgain">Maks. wzmocnienie</span><input type="range" data-k="agcMax" min="0" max="50"><b class="mono" data-v="agcMax"></b></label>
+          <label><span data-i="ingain">Wzmocnienie wejścia</span><input type="range" data-k="inGainDb" min="-20" max="30"><b class="mono" data-v="inGainDb"></b></label></div>
+        <div class="dsp" id="d-dnr"><label class="chk"><input type="checkbox" id="xDnr"> <b>DNR</b> <span class="mini" data-i="dnrD">w radiu</span></label>
+          <label><span data-i="level">Poziom</span><input type="range" id="xDnrL" min="1" max="15"><b class="mono" id="xDnrV"></b></label></div>
+        <div class="dsp" id="d-mix"><label><b data-i="mixT">Mikser</b> <span class="mini" data-i="mixD">bez filtrów ↔ z filtrami</span></label>
+          <label><span data-i="wet">Udział filtrów</span><input type="range" data-k="dsMix" min="0" max="100"><b class="mono" data-v="dsMix"></b></label></div>
+        <div class="dsp eqbox"><label class="chk"><input type="checkbox" data-k="eq"> <b>EQ</b> <span class="mini" data-i="eqD">korektor 10 pasm (±12 dB)</span></label><div class="eq" id="eq"></div><button class="btn sm" id="eqFlat" data-i="eqFlat">zeruj</button></div>
+      </div>
+      <div class="arow"><button class="btn" id="recBtn">⏺ <span data-i="recRx">Nagraj odbiór</span></button><span class="mini mono" id="recInfo"></span></div>
+    </div>
+  </div>
+  <!-- TX -->
+  <div class="pane" id="pane-tx">
+    <div class="abox">
+      <div id="txState" class="txstate"></div>
+      <div class="arow"><span class="lbl" data-i="mic">Mikrofon</span><span class="mini" id="micName">—</span></div>
+      <div class="arow"><span class="lbl" data-i="micLvl">Poziom</span><div class="mbar wide"><i id="micLvl"></i></div><b class="mono" id="micDb"></b></div>
+      <div class="arow"><span class="lbl" data-i="micGain">Wzmocnienie</span><input type="range" id="micGain" min="-20" max="20" class="wide"><b class="mono" id="micGainV"></b></div>
+      <div class="arow"><label class="chk"><input type="checkbox" id="txComp"> <span data-i="txComp">Kompresor TX (programowy)</span></label></div>
+      <div class="arow"><button class="ptt" id="pttBtn"><span data-i="pttHold">PTT — przytrzymaj</span><small id="pttKeyName"></small></button></div>
+      <div class="txmeters" id="txMeters"></div>
+      <div class="tbox"><div class="lbl" data-i="modT">Modulacja TX</div>
+        <div class="arow"><span class="lbl" data-i="mgL">MIC GAIN</span><input type="range" id="xMg" min="0" max="100" class="wide" data-ti="mgT"><b class="mono" id="xMgV">—</b></div>
+        <div class="arow"><span class="lbl" data-i="plL">PROC LEVEL</span><input type="range" id="xPl" min="0" max="100" class="wide" data-ti="plT"><b class="mono" id="xPlV">—</b></div>
+        <div class="arow"><span class="lbl" data-i="amcL">AMC LEVEL</span><input type="range" id="xAo" min="0" max="100" class="wide" data-ti="amcT"><b class="mono" id="xAoV">—</b></div>
+        <div class="arow"><button class="btn sm tog" id="xEqOn">P-EQ</button><span class="seg sm" id="xEqSet"><button data-v="0" data-i="eqNorm">bez PROC</button><button data-v="1" data-i="eqProc">z PROC</button></span></div>
+        <canvas id="txEqCv" height="120"></canvas>
+        <div class="eq3" id="txEq"></div>
+        <div class="arow"><button class="btn sm" id="xEqRead" data-i="readRadio">Odczytaj z radia</button><button class="btn sm warn" id="xEqSend" data-i="sendRadio">Zapisz w radiu</button></div>
+      </div>
+      <div class="tbox"><div class="lbl" data-i="swrSweep">Pomiar SWR w paśmie</div>
+        <div class="arow"><button class="btn warn" id="swrBtn" data-i="swrHold">Trzymaj – pomiar SWR pasma</button><button class="btn sm" id="swrPng" data-i="swrPngL" disabled>Zapisz PNG</button></div>
+        <div class="mini" data-i="swrHint">Przytrzymaj, aż wykres dojdzie do końca pasma.</div><div class="mini mono" id="swrInfo"></div>
+        <canvas id="swrCv" height="110"></canvas>
+      </div>
+      <div class="kbox"><div class="lbl" data-i="vKeyer">Komunikaty głosowe</div>
+        <div class="keyer" id="keyer"></div>
+        <div class="arow"><label class="chk"><input type="checkbox" id="kRep"> <span data-i="kRep">Powtarzaj F1 co</span></label><input id="kRepS" size="3" value="6"> s <button class="btn" id="kStop" data-i="kStop">STOP ■</button></div>
+      </div>
+    </div>
+  </div>
+  <!-- CW -->
+  <div class="pane" id="pane-cw">
+    <div class="mhd"><b>CW</b><span class="mini mono" id="cwInfo"></span><span class="sp"></span><button class="btn sm tog" id="cwOn" data-i="modOn">Włącz moduł</button><button class="btn sm" id="cwConfBtn" data-i="cwConfL">Ustawienia CW</button></div>
+    <div class="arow cwbar"><span class="seg sm" id="cwModeSeg"><button data-v="auto">AUTO</button><button data-v="manual" data-i="cwManual">RĘCZNIE</button><button data-v="macro" data-i="cwMacro">MAKRA</button></span>
+      <input id="cwDxCall" class="mono cwdx" size="8" placeholder="Znak" title="Znak korespondenta" data-ph="dxCallPh" data-ti="dxCallT" autocomplete="off" spellcheck="false"><input id="cwDxName" class="mono cwdx" size="6" placeholder="Imię" title="Imię korespondenta" data-ph="dxNamePh" data-ti="dxNameT" autocomplete="off" spellcheck="false"><button class="btn sm" id="cwQrz">QRZ</button>
+      <span class="sp"></span><button class="btn sm warn" id="cwEnd" data-i="cwEnd">Koniec QSO</button><button class="btn sm ico" id="cwExp" data-it="cwExp">⤓ TXT</button><button class="btn sm ico" id="cwClrChat" data-it="cwClrChat">✕</button></div>
+    <div class="cwchat" id="cwChat"></div>
+    <div class="cwqso" id="cwQso" style="display:none"><div class="cwqx" id="cwQx"></div><div class="cwqg mini" id="cwQg"></div>
+      <div class="cwqr"><span class="lbl" data-i="cwSug">Propozycja</span><span class="mono" id="cwQr"></span><button class="btn sm" id="cwQUse" data-i="cwUse">do pola ⤵</button></div>
+      <div class="mini cwqn" id="cwQNeed"></div></div>
+    <div class="cwhint mini" id="cwHint"></div>
+    <div class="arow"><input id="cwIn" class="mono cwin" autocomplete="off" spellcheck="false" placeholder="tekst → Enter = nadaj" data-ph="cwSendHint"><button class="btn warn" id="cwSendB" data-i="cwSendL">NADAJ ⏎</button><button class="btn" id="cwStopB" data-i="cwStopL">STOP TX ■</button><button class="btn" id="cwContB" data-i="cwContL">WZNÓW</button></div>
+    <div class="arow"><span class="lbl">WPM</span><input type="range" id="cwWpm" min="8" max="40"><b class="mono" id="cwWpmV"></b><button class="btn sm tog" id="cwMatch" data-i="cwMatch">dopasuj</button><button class="btn sm tog" id="cwRaw" data-i="cwRaw">przed filtrami</button><button class="btn sm tog" id="cwWeak" data-i="cwWeak" data-ti="cwWeakT">słabe</button><button class="btn sm tog" id="cwAbbr" data-i="cwAbbr">skróty</button><button class="btn sm tog" id="cwHints" data-i="cwHints">podpowiedzi</button></div>
+    <div class="arow cwlog"><input id="cqCall" class="mono" size="8" placeholder="Znak" title="Znak" data-ph="lgCallPh" data-ti="lgCallPh" autocomplete="off" spellcheck="false"><input id="cqName" class="mono" size="6" placeholder="Imię" title="Imię" data-ph="lgNamePh" data-ti="lgNamePh" autocomplete="off">
+      <input id="cqRr" class="mono" size="3" placeholder="Otrz." title="RST otrzymany" data-ph="rrPh" data-ti="rrT"><input id="cqRs" class="mono" size="3" placeholder="Nad." title="RST nadany" data-ph="rsPh" data-ti="rsT">
+      <span class="cwlogi mono"><span id="cqMhz">—</span><span id="cqUtc">—</span></span><span class="sp"></span><button class="btn sm warn" id="cqSave" data-i="cqSave">ZAPISZ</button><button class="btn sm" id="cqNew" data-i="cqNew">NOWE</button></div>
+    <div class="macros" id="cwMacros"></div>
+  </div>
+  <!-- 2.0.0 FM 10 m (CAT: MD04, FA, OS, CT, CN, EX010318) -->
+  <div class="pane" id="pane-fm">
+    <div class="mhd"><b>FM 10 m</b><span class="mini mono" id="fmInfo"></span><span class="sp"></span><button class="btn sm tog" id="fmOn" data-i="modOn">Włącz moduł</button></div>
+    <div class="form fmform">
+      <label><span data-i="fmCh">Kanał</span><span class="ctl"><select id="fmCh"></select></span></label>
+      <label><span data-i="fmFreq">Częstotliwość (MHz)</span><span class="ctl"><input id="fmFreq" class="mono" type="number" min="28" max="29.7" step="0.005" style="width:96px"></span></label>
+      <label><span data-i="fmDirL">Przesunięcie</span><span class="ctl"><select id="fmDir"></select> <input id="fmShiftK" class="mono" type="number" min="0" max="1000" step="10" style="width:70px"> <span class="mini" data-i="fmShiftK">Odstęp (kHz)</span></span></label>
+      <label><span data-i="fmTone">Ton CTCSS (nadawanie)</span><span class="ctl"><select id="fmTone"></select> <label class="chk"><input type="checkbox" id="fmEnc"> ENC</label></span></label>
+      <div class="row"><button class="btn warn" id="fmSet" data-i="fmSet">Ustaw radio</button><button class="btn" id="fmRead" data-i="fmRead">Odczytaj</button></div>
+      <p class="hint" data-i="fmHint">Przemienniki 10 m (IARU R1).</p>
+    </div>
+  </div>
+  <!-- FT8 -->
+  <div class="pane" id="pane-ft8">
+    <div class="mhd"><b>FT8</b><span class="mini mono" id="ft8Clock"></span><span class="sp"></span><button class="btn sm tog" id="ft8On" data-i="modOn">Włącz moduł</button><button class="btn sm" id="ft8MapBtn" data-ti="ft8MapT">🗺 <span data-i="dxMapB">Mapa</span> <b class="mono" id="ft8MapN"></b></button><button class="btn sm" id="ft8ConfBtn" data-i="ft8ConfL">Ustawienia FT8</button></div>
+    <canvas id="ft8Wf" height="90"></canvas>
+    <div class="ft8cols mono"><span>UTC</span><span>dB</span><span>DT</span><span>Hz</span><span data-i="msg">Komunikat</span></div>
+    <div class="ft8list mono" id="ft8List"></div>
+    <div class="ft8st" id="ft8St"></div>
+    <div class="arow"><button class="btn warn" id="ft8CQ">CQ</button><button class="btn tog" id="ft8Auto" data-i="ft8Auto">Auto TX</button><button class="btn tog" id="ft8Ret" data-i="ft8Ret" data-ti="ft8RetT">Wróć do CQ</button><button class="btn" id="ft8Halt" data-i="halt">Stop TX</button><span class="sp"></span><span class="lbl">TX Hz</span><input id="ft8Hz" size="4" class="mono"><span class="seg sm" id="ft8Odd"><button data-v="0" data-i="even">parz.</button><button data-v="1" data-i="odd">nieparz.</button></span></div>
+    <div class="macros" id="ft8Macros"></div>
+  </div>
+  <!-- SSTV (1.0.3) -->
+  <div class="pane" id="pane-sstv">
+    <div class="mhd"><b>SSTV</b><span class="mini mono" id="sstvSt"></span><span class="sp"></span><button class="btn sm tog" id="sstvOn" data-i="modOn">Włącz moduł</button><button class="btn sm" id="sstvConfBtn" data-i="sstvConfL">Ustawienia SSTV</button></div>
+    <div class="sstvBox">
+      <div class="sstvHd"><span class="lbl" data-i="sstvRx">Odbiór</span><span class="mini mono" id="sstvRxInfo"></span><span class="sp"></span><button class="btn sm" id="sstvRxReset" data-i="sstvAbort">Przerwij odbiór</button><button class="btn sm" id="sstvClear" data-i="sstvClearL">Wyczyść ekran</button></div>
+      <canvas id="sstvCv" width="320" height="256"></canvas>
+    </div>
+    <div class="sstvBox">
+      <div class="sstvHd"><span class="lbl" data-i="sstvTxH">Nadawanie</span><span class="sp"></span><label class="btn sm"><span data-i="sstvPick">Wybierz obraz…</span><input type="file" id="sstvFile" accept="image/*" hidden></label></div>
+      <div class="sstvHd"><span class="lbl" data-i="sstvModeL">Tryb</span><select id="sstvMode"></select><label class="chk"><input type="checkbox" id="sstvOv"> <span data-i="sstvOv">znak na obrazie</span></label></div>
+      <canvas id="sstvTxCv" width="320" height="256"></canvas>
+      <div class="arow"><button class="btn warn" id="sstvSend" data-i="sstvSend">Nadaj</button><button class="btn" id="sstvStop" data-i="halt">Stop TX</button><span class="mini" id="sstvTxInfo"></span></div>
+    </div>
+    <div class="sstvBox">
+      <div class="sstvHd"><span class="lbl" data-i="sstvGal">Galeria</span><span class="sp"></span><button class="btn sm" id="sstvAll" data-i="sstvAll">Zaznacz wszystkie</button><button class="btn sm" id="sstvExport" data-i="sstvExport">Eksportuj PNG</button><button class="btn sm warn" id="sstvDel" data-i="sstvDelL">Usuń zaznaczone</button></div>
+      <div class="sstvGal" id="sstvGal"></div>
+    </div>
+  </div>
+  <!-- PSK31 (2.0.0) -->
+  <div class="pane" id="pane-psk31">
+    <div class="mhd"><b>PSK31</b><span class="mini mono" id="pskSt"></span><span class="sp"></span><span class="seg sm" id="pskBaud"><button data-v="31.25">BPSK31</button><button data-v="62.5">BPSK63</button></span><button class="btn sm tog" id="pskOn" data-i="modOn">Włącz moduł</button><button class="btn sm" id="pskConfBtn" data-i="pskConfL">Ustawienia PSK31</button></div>
+    <canvas id="pskWf" height="90"></canvas>
+    <div class="arow mini"><span data-i="pskFreqL">Częstotliwość audio</span> <b class="mono" id="pskHz">1000 Hz</b><span class="sp"></span><b class="mono" id="pskLvlV">SNR --  IMD --</b><button class="btn sm" id="pskImdBtn" data-i="pskImdIns" data-ti="pskImdInsT" disabled>UR IMD</button></div>
+    <div class="arow mini"><span data-i="pskSqL" data-ti="pskSqT">Squelch SNR</span><input id="pskSq" type="range" min="0" max="30" step="1" value="6" data-ti="pskSqT"><b class="mono" id="pskSqV">6 dB</b><span class="sp"></span><button class="btn sm tog" id="pskAll" data-i="pskAll" data-ti="pskAllT">pokaż wszystko</button></div>
+    <div class="cwchat mono" id="pskChat"></div>
+    <div class="arow"><input id="pskDx" class="mono cwdx" size="8" placeholder="Znak" data-ph="dxCallPh" autocomplete="off" spellcheck="false"><span class="macros" id="pskMacros"></span></div>
+    <div class="arow"><input id="pskIn" class="mono cwin" autocomplete="off" spellcheck="false" placeholder="tekst → Enter = nadaj" data-ph="cwSendHint"><button class="btn warn" id="pskSend" data-i="cwSendL">NADAJ ⏎</button><button class="btn" id="pskStop" data-i="halt">Stop TX</button></div>
+  </div>
+  <!-- RTTY (2.2.0, PLAN-T607 E7): 45,45 Bd / 170 Hz, własny modem (rttyx.go, rtty.js) -->
+  <div class="pane" id="pane-rtty">
+    <div class="mhd"><b>RTTY</b><span class="mini mono" id="rttySt"></span><span class="sp"></span><button class="btn sm tog" id="rttyRev" data-ti="rttyRevT">REV</button><button class="btn sm tog" id="rttyUsos" data-ti="rttyUsosT">USOS</button><button class="btn sm tog" id="rttyOn" data-i="modOn">Włącz moduł</button><button class="btn sm" id="rttyConfBtn" data-i="rttyConfL" data-ti="rttyConfT">Ustawienia radia</button></div>
+    <canvas id="rttyWf" height="90"></canvas>
+    <div class="arow mini"><span data-i="rttyTones">Tony</span> <b class="mono" id="rttyHz">M 2295 · S 2125 Hz</b><span class="sp"></span><span data-i="rttyQ">Jakość</span> <b class="mono" id="rttyQV">0 %</b><button class="btn sm" id="rttyTest" data-i="rttyTest" data-ti="rttyTestT">Autotest</button></div>
+    <div class="arow mini"><span data-i="rttySqL" data-ti="rttySqT">Squelch</span><input id="rttySq" type="range" min="0" max="60" step="1" value="20" data-ti="rttySqT"><b class="mono" id="rttySqV">20 %</b><span class="sp"></span><button class="btn sm" id="rttyClr" data-i="rttyClr">Wyczyść</button></div>
+    <div class="cwchat mono" id="rttyChat"></div>
+    <div class="arow"><input id="rttyDx" class="mono cwdx" size="8" placeholder="Znak" data-ph="dxCallPh" autocomplete="off" spellcheck="false"><span class="macros" id="rttyMacros"></span><span class="sp"></span><button class="btn sm" id="rttyLog" data-i="rttyLog" data-ti="rttyLogT">Do logu</button></div>
+    <div class="arow"><input id="rttyIn" class="mono cwin" autocomplete="off" spellcheck="false" placeholder="tekst → Enter = nadaj" data-ph="cwSendHint"><button class="btn warn" id="rttySend" data-i="cwSendL">NADAJ ⏎</button><button class="btn" id="rttyStop" data-i="halt">Stop TX</button></div>
+  </div>
+  <!-- Winlink (2.2.0): Pat + ardopcf pobierane na żądanie -->
+  <div class="pane" id="pane-winlink">
+    <div class="mhd"><b>WINLINK</b><span class="mini mono" id="wlSt"></span><span class="sp"></span><button class="btn sm tog" id="wlOn" data-i="modOn">Włącz moduł</button></div>
+    <div class="sstvBox">
+      <div class="sstvHd"><span class="lbl" data-i="wlProg">Programy</span><span class="mini mono" id="wlBins"></span><span class="sp"></span><button class="btn sm warn" id="wlDl" data-i="trDl">Pobierz</button></div>
+      <div id="wlProgBar" class="row" hidden><div class="mbar wide"><i id="wlProgI"></i></div><span class="mini mono" id="wlProgT"></span></div>
+      <div class="mini" id="wlErr" style="color:var(--red)"></div>
+    </div>
+    <details class="sstvBox wlset"><summary data-i="wlSetup">Ustawienia Winlink</summary>
+      <div class="form">
+        <label><span data-i="myCall">Mój znak</span><span class="ctl"><input id="wlCall" size="9" class="mono" autocomplete="off" spellcheck="false"></span></label>
+        <label><span data-i="wlPass">Hasło Winlink</span><span class="ctl"><input id="wlPass" type="password" size="12" autocomplete="new-password"></span></label>
+        <label><span data-i="wlGrid">Lokator</span><span class="ctl"><input id="wlGrid" size="6" class="mono" spellcheck="false"></span></label>
+        <label><span data-i="wlGw">Bramka RMS (znak)</span><span class="ctl"><input id="wlGw" size="10" class="mono" placeholder="SR9XXX-10" spellcheck="false"></span></label>
+        <label><span data-i="wlFreq">Częstotliwość bramki (kHz)</span><span class="ctl"><input id="wlFreq" size="9" class="mono" placeholder="3585.0"></span></label>
+        <label><span data-i="wlGwName">Nazwa własna</span><span class="ctl"><input id="wlGwName" size="14" maxlength="40" spellcheck="false"></span></label>
+        <div class="row"><button class="btn sm" id="wlGwAdd" data-i="wlGwAdd">Dodaj / Zapisz bramkę</button><button class="btn sm" id="wlGwDel" data-i="wlGwDel">Usuń bramkę</button></div>
+        <label><span data-i="wlBw">Pasmo ARDOP</span><span class="ctl"><select id="wlBw"><option value="200">200 Hz</option><option value="500">500 Hz</option><option value="1000">1000 Hz</option><option value="2000">2000 Hz</option></select></span></label>
+        <label><span data-i="wlAudio">Karta dźwiękowa radia</span><span class="ctl"><input id="wlAudio" size="14" spellcheck="false"></span></label>
+        <div class="row"><button class="btn sm" id="wlSave" data-i="wlSave">Zapisz</button></div>
+        <p class="hint" data-i="wlHint"></p>
+      </div>
+    </details>
+    <div class="arow"><span class="mini" data-i="wlVia">Połączenie</span><span class="seg sm" id="wlVia"><button data-v="ardop" data-i="wlArdop">ARDOP (radio)</button><button data-v="telnet" data-i="wlTelnet">Telnet (Internet)</button></span><span class="sp"></span><select id="wlGwSel" class="mono" data-ti="wlGwSelT" title="Zapisane bramki RMS" style="max-width:13em"><option value="" data-i="wlGwSel">Zapisane bramki</option></select><button class="btn warn" id="wlGo" data-i="wlGo">Połącz</button></div>
+    <div class="arow"><span class="seg sm" id="wlBox"><button data-v="in" data-i="wlIn">Odebrane</button><button data-v="out" data-i="wlOut">Do wysłania</button><button data-v="sent" data-i="wlSent">Wysłane</button></span><span class="sp"></span><button class="btn sm" id="wlNew" data-i="wlNew">Napisz</button></div>
+    <div class="sstvBox wlcmp" id="wlCompose" hidden>
+      <input id="wlTo" class="mono" data-ph="wlTo" placeholder="Do (znak lub e-mail)" autocomplete="off" spellcheck="false">
+      <input id="wlSubj" data-ph="wlSubj" placeholder="Temat" autocomplete="off">
+      <textarea id="wlBody" rows="5" data-ph="wlBody" placeholder="Treść"></textarea>
+      <div class="row"><button class="btn warn sm" id="wlQueue" data-i="wlToOut">Do wysłania ⤵</button><button class="btn sm" id="wlCancel" data-i="wlCancel">Anuluj</button></div>
+    </div>
+    <div class="cwchat wllist" id="wlList"></div>
+    <div class="sstvHd wlloghd"><span class="lbl" data-i="wlLogL">Dziennik sesji</span><span class="sp"></span><button class="btn sm" id="wlPatUi" data-i="wlPatUi" disabled>Pełny Pat ↗</button></div>
+    <pre class="wllog mono" id="wlLog"></pre>
+  </div>
+  <!-- QMB -->
+  <div class="pane" id="pane-qmb">
+    <div class="abox">
+      <div class="lbl">QMB</div>
+      <div id="qmbList"></div>
+      <div class="arow"><span class="lbl" data-i="mem">Pamięć radia</span><select id="memSel"></select><button class="btn sm" id="memGo">MR</button></div>
+    </div>
+  </div>
+  <!-- LOG -->
+  <div class="pane" id="pane-log">
+    <div class="abox">
+      <div class="arow"><span class="mini" id="lgCount"></span><span class="sp"></span><a class="btn sm" href="/api/log.adi" download data-i="adif">ADIF</a><button class="btn sm" id="cabBtn">Cabrillo</button><button class="btn sm" id="logImpBtn" data-i="logImp" data-ti="logImpT">Import</button><button class="btn sm" id="logBkBtn" data-i="logBk" data-ti="logBkT">Kopia</button><button class="btn sm" id="logClear" data-i="logClear">Wyczyść log</button><input type="file" id="logImpFile" accept=".adi,.adif,.cbr,.log,.txt" style="display:none"></div>
+      <div class="arow"><input id="logFind" class="mono" size="12" placeholder="Szukaj…" data-ph="logFindPh" data-ti="logFindT" autocomplete="off" spellcheck="false"><select id="logFBand"></select><select id="logFMode"></select></div>
+      <div id="logList"></div>
+    </div>
+  </div>
+</aside>
+</div>
+<div id="splitL" class="splitH" data-ti="splitLTip"></div>
+<section class="logbar" id="logbar">
+  <div class="lgmain">
+    <div class="lgrow">
+      <label class="lcall"><span class="lbl" data-i="call">Znak</span><input id="lgCall" class="mono big" autocomplete="off" spellcheck="false"></label>
+      <div class="lkinfo" id="lkInfo"></div>
+      <label><span class="lbl">RST S</span><input id="lgRs" class="mono" size="3" value="59"></label>
+      <label><span class="lbl">RST R</span><input id="lgRr" class="mono" size="3" value="59"></label>
+      <label><span class="lbl" data-i="lgNameL">Imię</span><input id="lgName" class="mono" size="7" autocomplete="off" spellcheck="false"></label>
+      <label><span class="lbl">QTH</span><input id="lgQth" class="mono" size="9" autocomplete="off" spellcheck="false"></label>
+      <label><span class="lbl" data-i="exS">Nr S</span><input id="lgEs" class="mono" size="5"></label>
+      <label><span class="lbl" data-i="exR">Nr R</span><input id="lgEr" class="mono" size="6"></label>
+      <label><span class="lbl" data-i="lgNoteL">Komentarz</span><input id="lgNote" class="mono" size="14" maxlength="60" autocomplete="off" spellcheck="false"></label>
+      <label><span class="lbl" data-i="contest">Zawody</span><select id="ctSel"></select></label>
+      <div class="lgbtns"><button class="btn warn" id="lgAdd" data-i="logIt">Zapisz QSO (Enter)</button><button class="btn" id="lgExp" data-i="export">Eksport</button><button class="btn" id="lgClr" data-i="clear">Wyczyść (Esc)</button><a class="btn" id="lgQrz" target="_blank" rel="noopener">QRZ</a></div>
+    </div>
+    <div class="mini lgdupw"><span class="lbl" data-i="dupL">Duplikaty</span><span class="seg sm" id="lgDupSeg" data-ti="dupSegT"><button data-v="day" data-i="dupDay">ten sam dzień (UTC)</button><button data-v="all" data-i="dupAll">cały log</button></span><span id="lgDupe"></span></div>
+    <div class="logmini mono" id="logMini"></div>
+  </div>
+  <div class="dock">
+    <div class="drow"><span class="lbl">RX</span><input type="range" id="dVol" min="0" max="100"><button class="btn sm" id="dMute">🔇</button>
+      <button class="btn sm tog" id="dRnn">NR AI</button><button class="btn sm tog" id="dAnf">ANF</button><button class="btn sm tog" id="dNb">NB</button></div>
+    <div class="drow"><span class="lbl" data-i="bbL">Czarna skrzynka</span><button class="btn sm" id="bbBack">⏪ 10 s</button><button class="btn sm" id="bbBack30">⏪ 30 s</button><button class="btn sm" id="bbSave">💾 60 s</button></div>
+    <div class="drow"><span class="lbl">CQ</span><span class="kdock" id="kDock"></span></div>
+  </div>
+  <div class="pttbox">
+    <div class="pttside"><button class="btn tog" id="atuBtn">ATU</button><button class="btn warn" id="tuneBtn">TUNE</button></div>
+    <button class="ptt" id="pttDock"><span>PTT</span><small id="pttDockKey"></small></button>
+  </div>
+</section>
+<span class="pwrw"><a class="gpl" href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener" data-ti="gplT" title="GNU GPL v3 – bez gwarancji">sTRXdr · GPL-3.0</a><a class="cup" data-coffee target="_blank" rel="noopener" title="Buy me a coffee" data-ti="coffeeT" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-1.6h1.5a.9.9 0 0 0 0-1.8H17V9zM7 2.5c.8.8.8 1.7 0 2.5M10.5 2.5c.8.8.8 1.7 0 2.5M14 2.5c.8.8.8 1.7 0 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect x="3" y="20.3" width="15" height="1.7" rx=".8" fill="currentColor"/></svg></a><a class="pwr" href="https://www.qrz.com/db/SQ9TN" target="_blank" rel="noopener">powered by <b>SQ9TN</b></a></span>
+
+<div id="modal" class="modal"><div class="mbox">
+  <div class="mhead"><b data-i="settings">Ustawienia</b><span class="sp"></span><button class="btn sm" id="mClose">✕</button></div>
+  <div class="tabs mtabs" id="setTabs"><button data-v="radio" data-i="tRadio">Radio</button><button data-v="cat">CAT</button><button data-v="aud" data-i="tAudio">Audio</button><button data-v="tx" data-i="tTx">Nadawanie</button><button data-v="keys" data-i="tKeys">PTT i skróty</button><button data-v="cl" data-i="tCl">Klaster</button><button data-v="rem" data-i="tRem">Telefon / Internet</button><button data-v="disp" data-i="display">Wyświetlanie</button><button data-v="look" data-i="tLook">Wygląd</button><button data-v="st" data-i="tSt">Stacja i QRZ</button><button data-v="modes" data-i="tModes">CW / FT8 conf</button><button data-v="bk" data-i="tBk">Kopie radia</button><button data-v="diag" data-i="tDiag">Diagnostyka</button><button data-v="prob" data-i="tProb">Problemy i rozwiązania</button><button data-v="about" data-i="tAbout">Kontakt / zgłoś błąd</button><button data-v="coffee" data-i="tCoffee">Kup kawę</button><button data-v="ver" data-i="tVer">Wersja</button></div>
+
+  <div class="spane" id="sp-radio">
+    <div class="form">
+      <label><span data-i="rdModel">Radio</span><span class="ctl"><select id="rdModel"><option value="ft710">Yaesu FT-710</option><option value="ftdx101d">Yaesu FTDX101D</option><option value="ftdx10">Yaesu FTDX10 (beta)</option><option value="ftdx3000">Yaesu FTDX3000 (beta)</option><option value="ic7300">Icom IC-7300</option><option value="ic7300mk2">Icom IC-7300MK2 (beta)</option><option value="ic7610">Icom IC-7610 (beta)</option><option value="hamlib" data-i="rdHamlib">Inne radio (Hamlib)</option></select></span></label>
+      <div data-radio="hamlib" id="hlBox" class="subform">
+        <label><span data-i="hlMode">Połączenie z rigctld</span><span class="ctl"><select id="hlMode"><option value="local" data-i="hlLocal">własny rigctld (uruchamia sTRXdr)</option><option value="external" data-i="hlExt">zewnętrzny rigctld (host:port)</option></select></span></label>
+        <div id="hlLocalBox">
+          <div class="row"><span class="mini mono" id="hlBin"></span><button class="btn sm warn" id="hlDl" data-i="hlDl">Pobierz Hamlib</button></div>
+          <div id="hlProg" class="row" style="display:none"><div class="mbar wide"><i id="hlProgI"></i></div><span class="mini mono" id="hlProgT"></span></div>
+          <label><span data-i="hlModel">Model radia (Hamlib)</span><span class="ctl"><input id="hlFind" size="12" placeholder="szukaj…" data-ph="hlFindPh"> <select id="hlList" class="ell"></select> <span class="mini">#</span> <input id="hlNum" class="mono" size="5" value="0"></span></label>
+          <label><span data-i="hlPort">Port COM / prędkość</span><span class="ctl"><input id="hlPort" class="mono" size="10" list="hlPorts" placeholder="COM3" data-ph="hlPortPh"><datalist id="hlPorts"></datalist> <select id="hlBaud"><option value="0" data-i="hlBaudDef">domyślna modelu</option><option>4800</option><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select></span></label>
+          <label><span data-i="hlDir">Folder z rigctld (opcjonalnie)</span><span class="ctl"><input id="hlDir" size="26" placeholder="C:\Hamlib\bin" data-ph="hlDirPh"></span></label>
+        </div>
+        <label id="hlExtBox"><span data-i="hlHost">Serwer rigctld</span><span class="ctl"><input id="hlHost" size="16" value="127.0.0.1"> : <input id="hlTcp" class="mono" size="6" value="4532"></span></label>
+        <p class="hint" data-i="hlH">Hamlib obsługuje kilkaset transceiverów: częstotliwość VFO A, emisja, PTT, moc i S-metr. Widma z radia przez Hamlib nie ma – wodospad z SDR, sweep albo bez widma. rigctld działa tylko przy tym profilu i jest zamykany razem z połączeniem.</p>
+      </div>
+      <label data-radio="ic7300,ic7300mk2,ic7610"><span data-i="rdCiv">Adres CI-V (hex)</span><span class="ctl"><input id="rdCiv" class="mono" size="4" maxlength="2" value="94"> <span class="mini" data-i="rdCivH">IC-7300: 94h, IC-7300MK2: B6h, IC-7610: 98h (MENU &gt; SET &gt; Connectors &gt; CI-V &gt; CI-V Address)</span></span></label>
+      <div data-radio="ftdx101d">
+        <label class="chk"><input type="checkbox" id="rdVct"> <span data-i="rdVct">Ustaw VC TUNE przy połączeniu (komenda VT – eksperymentalne, do sprawdzenia na radiu)</span></label>
+        <label class="chk"><input type="checkbox" id="rdVctMain"> <span data-i="rdVctMain">VC TUNE MAIN włączony</span></label>
+        <label class="chk"><input type="checkbox" id="rdVctSub"> <span data-i="rdVctSub">VC TUNE SUB włączony</span></label>
+      </div>
+      <label><span data-i="rdScope">Widmo i wodospad</span><span class="ctl"><select id="rdScope"><option value="builtin" data-i="rdScB">Wbudowane w radiu</option><option value="sdr" data-i="rdScS">Zewnętrzny SDR (rtl_tcp)</option><option value="sweep" data-i="rdScW">Sweep S-metrem</option><option value="none" data-i="rdScN">Bez widma</option></select></span></label>
+      <p class="hint" id="rdScopeInfo"></p>
+      <div id="rdSdr" class="subform">
+        <label class="chk"><input type="checkbox" id="rdExt"> <span data-i="rdExt">Zewnętrzny serwer rtl_tcp (zamiast dołączonego do sTRXdr)</span></label>
+        <label><span data-i="rdHost">Serwer rtl_tcp</span><span class="ctl"><input id="rdHost" size="16" value="127.0.0.1"> : <input id="rdPort" size="6" value="1234"></span></label>
+        <label><span data-i="rdFeed">Sygnał do SDR</span><span class="ctl"><select id="rdFeed"><option value="rf" data-i="rdFeedRF">w.cz. (antena / RX OUT) – SDR stroi się za VFO</option><option value="if" data-i="rdFeedIF">wyjście IF radia</option></select></span></label>
+        <label id="rdIfRow"><span data-i="rdIf">Częstotliwość IF (Hz)</span><span class="ctl"><input id="rdIf" class="mono" size="9" value="9005000"> <label class="chk"><input type="checkbox" id="rdInv"> <span data-i="rdInv">widmo odwrócone</span></label></span></label>
+        <label><span data-i="rdOff">Korekta (Hz) / ppm</span><span class="ctl"><input id="rdOffHz" class="mono" size="7" value="0"> <input id="rdPpm" class="mono" size="4" value="0"></span></label>
+        <label><span data-i="rdGain">Wzmocnienie (dB, 0 = auto)</span><span class="ctl"><input id="rdGain" class="mono" size="5" value="0"></span></label>
+        <label><span data-i="rdDirect">Direct sampling</span><span class="ctl"><select id="rdDirect"><option value="0" data-i="off">WYŁ</option><option value="1">I</option><option value="2" data-i="rdDirQ">Q (RTL-SDR V3 &lt; 24 MHz)</option></select></span></label>
+        <label><span data-i="rdRate">Próbkowanie / szerokość widma</span><span class="ctl"><select id="rdRate"><option>1024000</option><option>1536000</option><option selected>2048000</option><option>2400000</option></select> <select id="rdSpan"><option value="20000">20 kHz</option><option value="50000">50 kHz</option><option value="100000" selected>100 kHz</option><option value="200000">200 kHz</option><option value="500000">500 kHz</option></select></span></label>
+        <div class="row"><span class="lbl" data-i="rdDrv">Sterowniki i serwery</span><button class="btn sm" data-url="https://www.rtl-sdr.com/qsg">RTL-SDR Quick Start</button><button class="btn sm" data-url="https://zadig.akeo.ie/">Zadig</button><button class="btn sm" data-url="https://osmocom.org/projects/rtl-sdr/wiki">rtl_tcp (Osmocom)</button><button class="btn sm" data-url="https://www.sdrplay.com/downloads/">SDRplay API</button><button class="btn sm" data-url="https://github.com/SDRplay/RSPTCPServer">rsp_tcp (RSP1B)</button></div>
+        <p class="hint" data-i="rdSdrH">RTL-SDR: sTRXdr sam uruchamia dołączony rtl_tcp.</p>
+        <p class="hint warnh" id="rdIoInfo"></p>
+      </div>
+      <div id="rdSweep" class="subform">
+        <label><span data-i="rdSwSpan">Zakres sweepu</span><span class="ctl"><select id="rdSwSpan"><option value="20000">20 kHz</option><option value="50000" selected>50 kHz</option><option value="100000">100 kHz</option><option value="200000">200 kHz</option></select> <span data-i="rdSwStep">krok</span> <select id="rdSwStep"><option value="250">250 Hz</option><option value="500">500 Hz</option><option value="1000" selected>1 kHz</option><option value="2500">2,5 kHz</option><option value="5000">5 kHz</option></select></span></label>
+        <p class="hint" data-i="rdSwH">Sweep przestraja radio po kolei i czyta S-metr – działa z każdym radiem, ale na czas przebiegu przerywa odsłuch. Nie działa podczas nadawania, CW i modułów FT8/PSK31/SSTV/FM. Obraz odświeża się co kilka sekund.</p>
+      </div>
+      <ul class="hint" id="rdNotes"></ul>
+      <div class="row"><button class="btn warn" id="rdSave" data-i="rdSave">Zapisz i zastosuj</button><span class="mini" id="rdInfo"></span></div>
+      <p class="hint" data-i="rdH">Zmiana radia nie wymaga ponownej instalacji. Ustawienia modułów (FT8, PSK31, SSTV, CW) są zapamiętywane osobno dla każdego radia. Funkcje, których wybrane radio nie ma, są ukryte.</p>
+    </div>
+  </div>
+
+  <div class="spane" id="sp-cat">
+    <div class="form">
+      <label><span data-i="port">Port</span><span class="ctl"><select id="catPort" class="ell"></select><button class="btn sm" id="catRefresh" title="odśwież" data-ti="refresh">↻</button></span></label>
+      <label><span data-i="baud">Prędkość</span><span class="ctl"><select id="catBaud"><option>4800</option><option>9600</option><option>19200</option><option selected>38400</option><option data-radio="ic7300,ic7300mk2,ic7610">57600</option><option data-radio="ic7300,ic7300mk2,ic7610">115200</option></select></span></label>
+      <label><span data-i="stop">Bity stopu</span><span class="ctl"><select id="catStop"><option value="1">1</option><option value="2" selected>2</option></select></span></label>
+      <label class="chk" data-radio="ft710,ftdx101d"><input type="checkbox" id="catRts"> <span data-i="rts">RTS włączone (tylko jeśli w menu CAT-1 RTS = ENABLE)</span></label>
+      <label class="chk"><input type="checkbox" id="catAuto"> <span data-i="auto">Łącz automatycznie przy starcie</span></label>
+      <div class="row"><button class="btn warn" id="catConn" data-i="connect">Połącz CAT</button> <button class="btn" id="catDisc" data-i="disconnect">Rozłącz</button></div>
+      <div class="row" data-radio="ic7300,ftdx101d"><span class="lbl" data-i="drvCP">Sterownik USB (CP210x)</span><button class="btn sm" data-url="https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers">Silicon Labs CP210x</button></div>
+      <div class="row" data-radio="ft710"><span class="lbl" data-i="drvL">Sterowniki widma (FTDI)</span><button class="btn sm" data-url="https://ftdichip.com/drivers/d2xx-drivers/">D2XX</button><button class="btn sm" data-url="https://ftdichip.com/products/ft4222h/">LibFT4222</button></div>
+      <div class="row" data-radio="ft710"><button class="btn sm warn" id="ftdiPick" data-i="ftdiPick">Wskaż folder z bibliotekami FTDI</button><input type="file" id="ftdiDir" webkitdirectory multiple style="display:none"><span class="mini" id="ftdiSt"></span></div>
+      <p class="hint" data-radio="ft710" data-i="ftdiH">Wskaż rozpakowany folder LibFT4222 (np. LibFT4222-v1.4.8) – program sam znajdzie LibFT4222-64.dll i ftd2xx.dll (64-bit), sprawdzi je i skopiuje do swojego folderu ustawień.</p>
+      <p class="hint" data-i="catHintIC" data-radio="ic7300,ic7300mk2,ic7610">CI-V: w radiu MENU &gt; SET &gt; Connectors &gt; CI-V: CI-V USB Baud Rate taki jak w programie (do widma 115200), CI-V Address 94h (lub jak w Ustawienia → Radio). Bity stopu: 1. Kabel USB: CP2102 (sterownik Silicon Labs CP210x).</p>
+      <p class="hint" data-i="catHintY2" data-radio="ftdx10,ftdx3000">FTDX10 / FTDX3000: port „Enhanced COM Port”; w radiu CAT RATE taki jak w programie (38400), CAT RTS = ENABLE. Bity stopu: 1. DTR zawsze wyłączone.</p>
+      <p class="hint" data-i="catHintDX" data-radio="ftdx101d">FTDX101D: port „Enhanced COM Port” z pary CP210x; w radiu CAT RATE (EX030111) taki jak w programie (38400). Bity stopu: 2 (wg instrukcji CAT). DTR zawsze wyłączone.</p>
+      <p class="hint" data-radio="hamlib" data-i="catHintHL">Hamlib: model radia, port COM i prędkość ustawiasz w Ustawienia → Radio (pola portu powyżej są dla transceiverów natywnych). Połącz CAT uruchamia rigctld albo łączy z zewnętrznym rigctld.</p>
+      <p class="hint" data-radio="ft710" data-i="catHint">Port „Enhanced COM Port” z pary CP210x. Program używa wyłącznie udokumentowanych poleceń CAT FT-710 (lista w INSTRUKCJI). DTR zawsze wyłączone.</p>
+    </div>
+  </div>
+
+  <div class="spane" id="sp-aud">
+    <div class="form">
+      <label><span data-i="rxIn">Wejście odbioru (z radia)</span><span class="ctl"><select id="aIn" class="ell"></select></span></label>
+      <label><span data-i="rxOut">Wyjście (głośnik / słuchawki PC)</span><span class="ctl"><select id="aOut" class="ell"></select></span></label>
+      <label><span data-i="txOut">Wyjście do radia (modulacja)</span><span class="ctl"><select id="aTxOut" class="ell"></select> <b class="warnI" id="aTxOutW">!</b></span></label>
+      <label class="chk"><input type="checkbox" id="aAuto"> <span data-i="aAuto">Uruchamiaj odbiór audio przy starcie programu</span></label>
+      <label class="chk"><input type="checkbox" id="aMuteTx"> <span data-i="aMuteTx">Wycisz odbiór podczas nadawania</span></label>
+      <div class="row"><button class="btn" id="aRefresh" data-i="aRefresh">↻ Wykryj urządzenia</button><button class="btn warn" id="aApply" data-i="apply">Zastosuj</button></div>
+      <p class="hint" data-i="audHint">Wejście: „Mikrofon (USB Audio CODEC)” = odbiór z radia (menu USB OUT LEVEL). Program sam podpowiada kodek radia.</p>
+    </div>
+  </div>
+
+  <div class="spane" id="sp-tx">
+    <div class="form">
+      <label class="chk big"><input type="checkbox" id="txEn"> <b data-i="txEn">Zezwól na nadawanie z programu</b></label>
+      <label><span data-i="txMax">Limit jednego nadawania (s)</span><span class="ctl"><input id="txMax" size="5" class="mono"> <span class="mini" data-i="txMaxH">10–900, domyślnie 180</span></span></label>
+      <label><span data-i="txSwr">Ochrona SWR: przerwij nadawanie, gdy SWR &gt;</span><span class="ctl"><input id="txSwr" size="5" class="mono"> <span class="mini" data-i="txSwrH">1,5–9,9, domyślnie 4,0 (odczyt miernika przybliżony)</span></span></label>
+      <label><span data-i="txMic">Mikrofon PC</span><span class="ctl"><select id="txMic" class="ell"></select></span></label>
+      <label><span data-i="txOut">Wyjście do radia (modulacja)</span><span class="ctl"><select id="txOut" class="ell"></select> <b class="warnI" id="txOutW">!</b></span></label>
+      <label class="chk"><input type="checkbox" id="txOutAny"> <span data-i="txOutAnyL">Pozwól nadawać FT8/PSK przez inne wyjście niż karta radia (zaawansowane)</span></label>
+      <div class="row"><button class="btn" id="micTest" data-i="micTest">🎙 Test mikrofonu</button><div class="mbar wide"><i id="micTestLvl"></i></div></div>
+      <label><span data-i="txBand">Pasmo audio TX (Hz)</span><span class="ctl"><input id="txHP" size="4" class="mono"> – <input id="txLP" size="5" class="mono"></span></label>
+      <div class="row"><button class="btn warn" id="txApply" data-i="apply">Zastosuj</button></div>
+      <p class="hint" data-i="txHelp">Wymagane w radiu: RADIO SETTING → MODE SSB → MOD SOURCE = AUTO (fabrycznie). Wtedy nadawanie z programu (CAT TX) bierze dźwięk z USB, a PTT gruszki – z mikrofonu radia. Pierwszy test zawsze na sztucznym obciążeniu, małą mocą.</p>
+    </div>
+  </div>
+
+  <div class="spane" id="sp-keys">
+    <div class="form">
+      <label><span data-i="pttKey">Klawisz PTT</span><span class="ctl"><button class="btn warn" id="pttAssign" data-i="assign">Naciśnij, aby przypisać…</button> <b id="pttKeyCur" class="mono"></b> <button class="btn sm" id="pttKeyDef" data-i="default">Spacja</button></span></label>
+      <label class="chk"><input type="checkbox" id="pttInInput"> <span data-i="pttInInput">PTT działa także podczas pisania w polach (tylko dla klawiszy niedrukowalnych, np. F12, pedał)</span></label>
+      <p class="hint" data-i="keysHint">Przypisać można klawisz, boczny przycisk myszy albo pedał USB (pedały działają jako klawisz, przycisk myszy albo gamepad). PTT działa tylko przy trzymaniu; puszczenie lub utrata fokusu okna = TX0.</p>
+      <table class="keys mono" id="keysTable"></table>
+    </div>
+  </div>
+
+  <div class="spane" id="sp-cl">
+    <div class="form">
+      <label class="chk"><input type="checkbox" id="clTelnet"> <b>Telnet</b> <span class="mini">DXSpider / CC Cluster / AR-Cluster</span></label>
+      <label><span data-i="host">Węzeł</span><span class="ctl"><select id="clNode" class="ell"></select></span></label>
+      <label><span data-i="addNode">Dodaj węzeł (host:port)</span><span class="ctl"><input id="clNodeNew" class="mono" placeholder="np. sp9kat.pl:7300" data-ph="nodePh"><button class="btn sm" id="clNodeAdd">+</button></span></label>
+      <label><span data-i="call">Znak</span><span class="ctl"><input id="clCall" size="10" class="mono" readonly> <button class="btn sm" id="clCallGo" data-i="clCallGo">zmień w „Stacja i QRZ”</button></span></label>
+      <label class="chk"><input type="checkbox" id="clSummit"> <b>DX Summit</b> <span class="mini">HTTPS JSON</span></label>
+      <label class="chk"><input type="checkbox" id="clHamqth"> <b>HamQTH</b> <span class="mini">HTTPS CSV</span></label>
+      <label class="chk"><input type="checkbox" id="clSpothole"> <b>Spothole</b> <span class="mini" data-i="spotholeD">HTTPS JSON (POTA/SOTA/WWFF i in.)</span></label>
+      <label><span data-i="maxage">Pokazuj spoty z ostatnich (min)</span><span class="ctl"><input id="clAge" size="4" class="mono"></span></label>
+      <div class="row"><button class="btn warn" id="clSave" data-i="saveCl">Zapisz i połącz</button></div>
+      <p class="hint" data-i="clHint">Włączone źródła są łączone: ten sam znak na tej samej częstotliwości = jeden spot z listą źródeł. Program tylko odbiera spoty, nic nie wysyła do klastra.</p>
+    </div>
+  </div>
+
+  <div class="spane" id="sp-rem">
+    <div class="form">
+      <label class="chk big"><input type="checkbox" id="remEn"> <b data-i="remEn">Zezwól na dostęp z telefonu / Internetu</b></label>
+      <label><span>PIN</span><span class="ctl"><input id="remPin" type="password" class="mono" placeholder="4–64 znaki" data-ph="pinPh" autocomplete="new-password"><button class="btn sm warn" id="remPinSet" data-i="setPin">Ustaw PIN</button> <span class="mini" id="remPinState"></span></span></label>
+      <label class="chk"><input type="checkbox" id="remTx"> <b data-i="remTx">Zezwól na nadawanie z telefonu</b> <span class="mini" data-i="remTxD">(osobna zgoda)</span></label>
+      <label class="chk"><input type="checkbox" id="remU8"> <span data-i="remU8">Oszczędny dźwięk dla zdalnych klientów (domyślnie μ-law 8 kHz, 64 kb/s; telefon może wybrać ADPCM 32 kb/s)</span></label>
+      <label class="chk"><input type="checkbox" id="remLan"> <span data-i="remLan">Także w sieci lokalnej (Wi-Fi), port</span> <input id="remLanPort" size="5" class="mono"></label>
+      <div class="row"><button class="btn warn" id="remApply" data-i="apply">Zastosuj</button><button class="btn" id="remLogout" data-i="logoutAll">Wyloguj wszystkie telefony</button></div>
+      <div class="remInfo mono" id="remInfo"></div>
+      <h4 data-i="secH">Bezpieczeństwo i sieć</h4>
+      <label><span data-i="secMode">Ten komputer</span><span class="ctl"><select id="secMode"><option value="" data-i="secSrv">przy radiu (serwer)</option><option value="client" data-i="secCli">zdalny (klient)</option></select> <input id="secUrl" class="mono" placeholder="http://100.x.y.z:8713" data-ph="secUrlPh" size="28"></span></label>
+      <label><span data-i="secProxy">Zaufane proxy (X-Forwarded-For)</span><span class="ctl"><input id="secProxy" class="mono" placeholder="127.0.0.1" data-ph="secProxyPh" size="28"></span></label>
+      <label><span data-i="secDays">Ważność sesji telefonu (dni)</span><span class="ctl"><input id="secDays" type="number" min="1" max="365" class="mono" style="width:5em"></span></label>
+      <label class="chk"><input type="checkbox" id="secOff"> <b data-i="secOff">Bez połączeń z internetem</b> <span class="mini" data-i="secOffD">(klaster, QRZ, HamQTH, NTP)</span></label>
+      <div class="row"><button class="btn warn" id="secApply" data-i="apply">Zastosuj</button></div>
+      <div class="mini mono" id="secServers"></div>
+      <p class="hint" data-i="secHint">Tryb klienta: ten sTRXdr nie łączy się z radiem, tylko otwiera pełne okno programu na komputerze przy radiu (Tailscale/LAN, z PIN-em). Nadawanie zgodnie z ustawieniami serwera. Zmiana trybu działa po ponownym uruchomieniu.</p>
+      <p class="hint" data-i="remHint">Połączenie przez Internet: Tailscale na komputerze i telefonie, potem w konsoli Windows: tailscale serve --bg 8712 — telefon otwiera https://NAZWA-KOMPUTERA.TWOJA-SIEC.ts.net/ (szczegóły w README). Bez otwierania portów w routerze.</p>
+      <div class="tsbox"><div class="row" style="gap:6px;align-items:center"><span class="lbl" data-i="tsCmdL">Komenda do CMD</span><code id="tsCmd" class="mono tscmd">tailscale serve --bg 8712</code><button class="btn sm warn" id="tsCopy" data-i="tsCopy">Kopiuj</button><button class="btn sm" id="tsCheck" data-i="tsCheck">Sprawdź adres</button></div>
+      <div class="row" style="gap:6px;align-items:center"><span id="tsAddr" class="mini mono"></span><button class="btn sm" id="tsAddrCopy" data-i="copyB" hidden>Kopiuj</button></div><ol id="tsSteps" class="hint tssteps"></ol></div>
+    </div>
+  </div>
+
+  <div class="spane" id="sp-disp">
+    <div class="form">
+      <label><span data-i="decay">Opada</span><span class="ctl"><input id="pkDecay" size="4"> <span data-i="perSec">jedn./s</span></span></label>
+      <label class="chk"><input type="checkbox" id="optPass"> <span data-i="passband">Pokaż pasmo filtra</span></label>
+      <label class="chk"><input type="checkbox" id="optPlan"> <span data-i="bandplan">Pokaż plan pasma IARU R1</span></label>
+      <label class="chk"><input type="checkbox" id="optCenter"> <span data-i="clickCenter">Kliknięcie ustawia środek filtra (SSB)</span></label>
+      <label class="chk"><input type="checkbox" id="optGlow"> <span data-i="glow">Poświata</span></label>
+      <label class="chk"><input type="checkbox" id="optSpotMode"> <span data-i="spotMode">Kliknięcie spotu ustawia też emisję</span></label>
+      <label><span data-i="timeFmtL">Format godziny</span><span class="ctl"><span class="seg" id="timeFmtSeg"><button data-v="24">24 h</button><button data-v="12">AM/PM</button></span></span></label>
+    </div>
+  </div>
+
+  <div class="spane" id="sp-look">
+    <div class="form">
+      <label><span data-i="lkMix">Jasność (ciemny ↔ jasny)</span><span class="ctl"><input type="range" id="lookMix" min="0" max="100" step="1" style="width:200px"></span></label>
+      <label><span data-i="lkBase">Kolor bazowy tła</span><span class="ctl swrow" id="lookBaseSw"></span></label>
+      <label><span data-i="lkAcc">Kolor akcentu</span><span class="ctl swrow" id="lookAccSw"></span></label>
+      <label><span data-i="lkBg">Tło widma i wodospadu</span><span class="ctl swrow" id="lookBgSw"></span></label>
+      <label><span data-i="lkTxt">Kolor czcionki</span><span class="ctl swrow" id="lookTxtSw"></span></label>
+      <div class="row"><button class="btn warn" id="lookReset" data-i="lkReset">Zeruj wygląd</button></div>
+      <p class="hint" data-i="lkHint"></p>
+    </div>
+  </div>
+  <div class="spane" id="sp-prob">
+    <div class="form probs">
+      <p class="hint" data-i="pbIntro"></p>
+      <details><summary data-i="pb1q"></summary><p data-i="pb1a"></p></details>
+      <details><summary data-i="pb2q"></summary><p data-i="pb2a"></p></details>
+      <details><summary data-i="pb3q"></summary><p data-i="pb3a"></p></details>
+      <details><summary data-i="pb4q"></summary><p data-i="pb4a"></p></details>
+      <details><summary data-i="pb5q"></summary><p data-i="pb5a"></p></details>
+      <details><summary data-i="pb6q"></summary><p data-i="pb6a"></p></details>
+      <details><summary data-i="pb7q"></summary><p data-i="pb7a"></p></details>
+      <details><summary data-i="pb8q"></summary><p data-i="pb8a"></p></details>
+      <details><summary data-i="pb9q"></summary><p data-i="pb9a"></p></details>
+    </div>
+  </div>
+  <div class="spane" id="sp-st">
+    <div class="form">
+      <label><span data-i="myCall">Mój znak</span><span class="ctl"><input id="stCall" size="10" class="mono"></span></label>
+      <label><span data-i="myGrid">Lokator</span><span class="ctl"><input id="stGrid" size="6" class="mono"></span></label>
+      <label><span data-i="myName">Imię</span><span class="ctl"><input id="stName" size="16"></span></label>
+      <label><span data-i="myQth">QTH (miejscowość)</span><span class="ctl"><input id="stQth" size="16"></span></label>
+      <label><span data-i="myRig">Radio / antena / moc (CW QSO)</span><span class="ctl"><input id="stRig" size="9" placeholder="TRX"> <input id="stAnt" size="9" placeholder="DIPOLE"> <input id="stPwr" size="3" placeholder="100"> W</span></label>
+      <label><span data-i="myWx">Pogoda (CW QSO)</span><span class="ctl"><input id="stWx" size="16" placeholder="SUNNY 5C"></span></label>
+      <label><span>QRZ.com XML – login</span><span class="ctl"><input id="lkQrzU" size="12"><input id="lkQrzP" type="password" size="12" autocomplete="new-password"><button class="btn sm" id="lkQrzT" data-i="lkTest">Sprawdź</button><span class="mini" id="lkQrzS"></span></span></label>
+      <label><span>HamQTH – login</span><span class="ctl"><input id="lkHqU" size="12"><input id="lkHqP" type="password" size="12" autocomplete="new-password"><button class="btn sm" id="lkHqT" data-i="lkTest">Sprawdź</button><span class="mini" id="lkHqS"></span></span></label>
+      <label><span data-i="lkKeyL">Klucz API QRZ Logbook</span><span class="ctl"><input id="lkKey" size="24" class="mono" autocomplete="off"><span class="mini" id="lkKeyS"></span></span></label>
+      <div class="row"><button class="btn warn" id="lkSave" data-i="save">Zapisz</button></div>
+      <p class="hint" data-i="lkHint">Dane korespondenta: cty.dat (kraj, strefy) zawsze; QRZ XML / HamQTH (imię, QTH, lokator), gdy podasz login; historia z Twojego logu. Eksport: plik ADIF na Pulpit zawsze, a z kluczem API także wysyłka do QRZ Logbook.</p>
+    </div>
+  </div>
+  <div class="spane" id="sp-modes">
+    <div class="form">
+      <label><span data-i="cwLead">Spacje na początku CW (0–3)</span><span class="ctl"><input id="cwLeadIn" type="number" min="0" max="3" step="1" value="1" class="mono" size="3"></span></label>
+      <label class="chk"><input type="checkbox" id="cwPlanQ"> <span data-i="cwPlanL">Moduł CW: przy włączeniu ustaw QRG z planu pasma</span></label>
+      <p class="hint" data-i="cwPlanH">Domyślnie wyłączone – moduł CW pracuje na bieżącej częstotliwości i przy wyłączeniu jej nie cofa.</p>
+      <p class="hint" data-i="cwLeadH">Spacja na początku wiadomości to przerwa bez nośnej – chroni początek (SP1ABC, nie 1ABC). Przerwy między kawałkami długiego tekstu zamyka CW BK-IN DELAY (SD) z „CW conf”.</p>
+      <div class="row"><span class="seg" id="confSel"><button data-v="cw" data-i="cwConfL">Ustawienia CW</button><button data-v="ft8" data-i="ft8ConfL">Ustawienia FT8</button><button data-v="sstv" data-i="sstvConfL">Ustawienia SSTV</button><button data-v="psk31" data-i="pskConfL">Ustawienia PSK31</button></span></div>
+      <table class="conf confh" id="confHuman"></table>
+      <table class="conf mono" id="confTable"></table>
+      <div class="row"><button class="btn sm" id="confAdd">+</button><button class="btn warn" id="confSave" data-i="save">Zapisz</button><button class="btn" id="confDef" data-i="defaults">Przywróć domyślne</button></div>
+      <p class="hint" data-i="confHint">Te ustawienia radio dostaje po włączeniu modułu CW/FT8. Przed zmianą program zapisuje bieżący stan radia i przywraca go po wyłączeniu modułu.</p>
+    </div>
+  </div>
+  <div class="spane" id="sp-bk">
+    <div class="form">
+      <div class="row"><button class="btn" id="bkNow" data-i="bkNow">Zrób kopię teraz</button></div>
+      <div id="bkList"></div>
+      <p class="hint" data-i="bkHint">Kopia ustawień radia powstaje przy każdym uruchomieniu (folder kopie-ustawien-radia). Pierwsza kopia to stan z pierwszego uruchomienia programu.</p>
+    </div>
+  </div>
+  <div class="spane" id="sp-diag">
+    <div class="form">
+      <div class="diaggrid mono"><span class="dot" id="dot"></span><span id="stText">—</span>
+        <span><span data-i="fps">ramek/s</span>: <b id="fps">0</b></span><span><span data-i="frames">ramki</span>: <b id="frames">0</b></span><span><span data-i="sync">utraty synchr.</span>: <b id="sync">0</b></span>
+        <span><span data-i="reopens">ponowne otwarcia</span>: <b id="reopens">0</b></span><span><span data-i="readerr">błędy odczytu</span>: <b id="readerr">0</b></span><span><span data-i="short">niepełne odczyty</span>: <b id="short">0</b></span>
+        <span id="axisDiag"></span><span><b id="span">—</b> · <span id="smode">—</span> · <span id="edges">—</span> · <span id="preatt">—</span></span>
+        <span>v<span id="ver"></span> <span id="lib"></span></span></div>
+      <div class="row"><button class="btn warn sm" id="dump" data-i="dump">Zapisz surowe ramki (300)</button><span class="mini mono" id="dumpInfo"></span></div>
+      <div class="row"><button class="btn sm" id="packLogs" data-i="packLogs">Spakuj dziennik do wysłania</button><button class="btn sm" id="openLogs" data-i="openLogs">Otwórz folder dziennika</button><span class="mini mono" id="packLogsInfo"></span></div>
+      <div class="row"><button class="btn sm warn" id="openDiag" data-i="openDiag">Otwórz log (txt)</button><button class="btn sm" id="diagPathCopy" data-i="diagDirCopy">Kopiuj folder</button><span class="mini mono" id="diagPathInfo"></span></div>
+      <p class="hint" data-i="diagH">Dziennik diagnostyczny CAT (ramki wysłane do radia i odpowiedzi, stan RTS/DTR). W razie kłopotów z radiem wyślij ten plik autorowi.</p>
+      <pre id="diagRaw" class="diag"></pre>
+    </div>
+  </div>
+  <div class="spane" id="sp-coffee">
+    <div class="form coffeebox">
+      <div class="coffeeIco" aria-hidden="true">☕</div>
+      <p class="coffeeLead" data-i="coffeeD">sTRXdr jest darmowy. Jeśli program jest Ci pomocny, możesz postawić autorowi kawę – to nic obowiązkowego, a bardzo miłe.</p>
+      <div class="row"><button class="btn warn" id="coffeeBtn" data-i="coffeeBtn">Kup kawę autorowi</button></div>
+    </div>
+  </div>
+  <div class="spane" id="sp-ver">
+    <div class="form verbox">
+      <div class="vername">sTRXdr</div>
+      <div class="vernum mono"><span data-i="verL">Wersja</span> <b id="verV">—</b></div>
+      <p class="mini"><span data-i="verBuild">Data zbudowania</span>: <span class="mono" id="verB">—</span></p>
+      <div class="updbox"><div class="row"><button class="btn warn sm" id="updBtn" data-i="updBtn" data-ti="updT">Sprawdź aktualizacje</button><span class="mini" id="updSt"></span></div>
+        <div class="row" id="updProg" hidden><div class="mbar wide"><i id="updProgI"></i></div><span class="mini mono" id="updProgT"></span></div>
+        <p class="mini" id="updNotes" hidden></p></div>
+      <p class="mini">Yaesu FT-710 · Yaesu FTDX101D · Icom IC-7300</p>
+      <p class="mini"><span data-i="testersL">Testerzy:</span> SP7GRV, 161ML5442, <a class="thxLink" href="https://www.facebook.com/profile.php?id=61573345329126" target="_blank" rel="noopener">SQ8MSM</a>, SP9AGB, SQ5MGD, SQ9IKM – <span data-i="testersThx">dziękuję!</span></p>
+      <div class="supbox"><span class="mini" data-i="supL">Wspierający projekt</span><div class="supList mono"></div><div class="supJoin mini"><span data-i="supJoin">Chcesz być na tej liście? Kliknij</span><a class="cup" data-coffee target="_blank" rel="noopener" data-ti="supBuy" title="buy coffee" aria-label="buy coffee"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-1.6h1.5a.9.9 0 0 0 0-1.8H17V9zM7 2.5c.8.8.8 1.7 0 2.5M10.5 2.5c.8.8.8 1.7 0 2.5M14 2.5c.8.8.8 1.7 0 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect x="3" y="20.3" width="15" height="1.7" rx=".8" fill="currentColor"/></svg></a></div></div>
+      <p class="pwrw s"><a class="cup" data-coffee target="_blank" rel="noopener" title="Buy me a coffee" data-ti="coffeeT" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-1.6h1.5a.9.9 0 0 0 0-1.8H17V9zM7 2.5c.8.8.8 1.7 0 2.5M10.5 2.5c.8.8.8 1.7 0 2.5M14 2.5c.8.8.8 1.7 0 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect x="3" y="20.3" width="15" height="1.7" rx=".8" fill="currentColor"/></svg></a><a class="pwr" href="https://www.qrz.com/db/SQ9TN" target="_blank" rel="noopener">powered by <b>SQ9TN</b></a></p>
+    </div>
+  </div>
+  <div class="spane" id="sp-about">
+    <div class="form">
+      <p><b>sTRXdr</b> v<span id="ver2"></span> – <span data-i="aboutD">panel SDR dla Yaesu FT-710, FTDX101D i Icom IC-7300</span> · <a href="https://www.qrz.com/db/SQ9TN" target="_blank" rel="noopener">SQ9TN</a></p>
+      <p data-i="contactD">Uwagi, błędy, pomysły – napisz do autora:</p>
+      <p class="mono">sq9tn.cq@gmail.com</p>
+      <label><span data-i="cSubj">Temat</span><span class="ctl"><input id="ctSubj" size="40"></span></label>
+      <label><span data-i="cMsg">Wiadomość</span><span class="ctl"><textarea id="ctMsg" rows="5" cols="60"></textarea></span></label>
+      <div class="row"><button class="btn warn" id="ctMail" data-i="cMail">Otwórz w programie pocztowym</button><button class="btn" id="ctDiag" data-i="cDiag">Kopiuj diagnostykę</button><span class="mini" id="ctInfo"></span></div>
+      <p class="hint" data-i="contactH">Przycisk otwiera Twój program pocztowy z gotową wiadomością (adres i temat wpisane). Diagnostykę możesz wkleić do treści (Ctrl+V).</p>
+    </div>
+  </div>
+</div></div>
+
+<div id="wizard" class="modal"><div class="mbox small"><div class="mhead"><b data-i="wizT">Pierwsze uruchomienie</b><span class="sp"></span><button class="btn sm" id="wzClose">✕</button></div><div id="wzBody"></div><div class="row"><button class="btn" id="wzPrev">←</button><span class="sp"></span><button class="btn warn" id="wzNext">→</button></div></div></div>
+<div id="qsoEdit" class="modal"><div class="mbox small"><div class="mhead"><b data-i="qeT">Edycja QSO</b><span class="sp"></span><button class="btn sm" id="qeX">✕</button></div>
+  <div class="form qeform">
+    <label><span data-i="call">Znak</span><span class="ctl"><input id="qeCall" class="mono" size="12"></span></label>
+    <label><span data-i="qeDate">Data i czas UTC</span><span class="ctl"><input id="qeDate" type="date"> <input id="qeTime" type="time" step="60"></span></label>
+    <label><span>MHz</span><span class="ctl"><input id="qeFreq" class="mono" size="10"></span></label>
+    <label><span data-i="mode">Emisja</span><span class="ctl"><input id="qeMode" class="mono" size="6"></span></label>
+    <label><span>RST S / R</span><span class="ctl"><input id="qeRs" class="mono" size="4"> <input id="qeRr" class="mono" size="4"></span></label>
+    <label><span data-i="qeEx">Nr S / R</span><span class="ctl"><input id="qeEs" class="mono" size="6"> <input id="qeEr" class="mono" size="6"></span></label>
+    <label><span data-i="lgNameL">Imię</span><span class="ctl"><input id="qeName" size="14"></span></label>
+    <label><span>QTH</span><span class="ctl"><input id="qeQth" size="14"></span></label>
+    <label><span data-i="myGrid">Lokator</span><span class="ctl"><input id="qeGrid" class="mono" size="6"></span></label>
+    <label><span data-i="lgNoteL">Komentarz</span><span class="ctl"><input id="qeNote" size="30" maxlength="60"></span></label>
+  </div>
+  <div class="row"><button class="btn warn" id="qeSave" data-i="save">Zapisz</button><button class="btn" id="qeDel" data-i="qeDel">Usuń QSO</button><button class="btn" id="qeCancel" data-i="cancel">Anuluj</button></div></div></div>
+<div id="logImp" class="modal"><div class="mbox"><div class="mhead"><b data-i="liT">Import logu</b><span class="sp"></span><button class="btn sm" id="liX">✕</button></div>
+  <p id="liSum"></p><div class="row mini"><button class="btn sm" id="liAll" data-i="liAll">zaznacz wszystkie</button><button class="btn sm" id="liNone" data-i="liNone">odznacz wszystkie</button></div>
+  <div id="liList" class="lilist mono"></div>
+  <div class="row"><button class="btn warn" id="liGo" data-i="liGo">Importuj</button><button class="btn" id="liCancel" data-i="cancel">Anuluj</button></div></div></div>
+<div id="tip" class="tip"></div>
+<div id="assignOv" class="modal"><div class="mbox small"><h3 data-i="assignT">Naciśnij klawisz, przycisk myszy lub pedał…</h3><p class="mini" data-i="assignD">Esc = anuluj</p></div></div>
+<div id="confirmOv" class="modal"><div class="mbox small"><h3 id="cfT"></h3><p id="cfD"></p><div class="row"><button class="btn warn" id="cfYes"></button><button class="btn" id="cfNo"></button></div></div></div>
+<div id="kbHelp" class="modal"><div class="mbox"><div class="mhead"><b data-i="shortcuts">Skróty klawiszowe</b><span class="sp"></span><button class="btn sm" onclick="this.closest('.modal').classList.remove('on')">✕</button></div><table class="keys mono" id="kbTable"></table></div></div>
+<div id="trWin" class="fwin" hidden>
+  <div class="fwhead"><b data-i="tTr">Tłumacz mowy (Beta)</b><span class="sp"></span><button class="btn sm" id="trCfgB" data-ti="trCfgT">⚙</button><button class="btn sm" id="trX">✕</button></div>
+  <div class="fwbody">
+    <div class="trcfg" id="trCfg" hidden>
+      <p class="mini mono" id="trSt">…</p>
+      <div class="row"><span data-i="trModel">Model</span><select id="trModel"><option value="tiny" data-i="trTiny">tiny</option><option value="base" data-i="trBase">base</option><option value="small" data-i="trSmall">small</option></select><button class="btn sm warn" id="trDl" data-i="trDl">Pobierz</button></div>
+      <div id="trProg" class="row" hidden><div class="mbar wide"><i id="trProgI"></i></div><span class="mini mono" id="trProgT"></span></div>
+      <div class="row"><span data-i="trLang">Język mowy</span><select id="trLang"><option value="auto" data-i="trAuto">wykryj sam</option><option value="pl">polski</option><option value="en">English</option><option value="de">Deutsch</option><option value="uk">українська</option><option value="ru">русский</option><option value="it">italiano</option><option value="fr">français</option><option value="es">español</option><option value="pt">português</option><option value="cs">čeština</option></select></div>
+      <p class="hint" data-i="trHint"></p>
+    </div>
+    <div class="row"><button class="btn tog" id="trGo" data-i="trOn">Włącz tłumacza</button><span data-i="trTo">Tłumacz na</span><select id="trTo"><option value="pl">Polski (PL)</option><option value="en">English (EN)</option><option value="de">Deutsch (DE)</option><option value="ar">العربية (AR)</option><option value="ru">Русский (RU)</option><option value="it">Italiano (IT)</option><option value="fr">Français (FR)</option><option value="es">Español (ES)</option><option value="pt">Português (PT)</option><option value="uk">Українська (UK)</option><option value="cs">Čeština (CS)</option><option value="ja">日本語 (JA)</option><option value="" data-i="trToNo">Tylko transkrypcja</option></select><span class="sp"></span><button class="btn sm" id="trClr" data-i="trClear">Wyczyść</button></div>
+    <span class="mini" id="trErr" style="color:var(--red)"></span>
+    <div class="cwchat" id="trChat"></div>
+  </div>
+</div>
+<div id="toast"></div>
+<script src="audio.js"></script>
+<script src="viewwin.js"></script>
+<script src="cwtip.js"></script>
+<script src="cwqso.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+<script src="panel.js"></script>
+<script src="v1.js"></script>
+<script src="radio.js"></script>
+<script src="sdrwiz.js"></script>
+<script src="sstv.js"></script>
+<script src="pskclean.js"></script>
+<script src="lkfill.js"></script>
+<script src="psk.js"></script>
+<script src="rtty.js"></script>
+<script src="prob.js"></script>
+<script src="v210.js"></script>
+<script src="look.js"></script>
+<script src="smeter.js"></script>
+<script src="tlumacz.js"></script>
+<script src="winlink.js"></script>
+<script src="update.js"></script>
+<script src="uiperf.js"></script>
+<script src="supporters.js"></script>
+</body>
+</html>
