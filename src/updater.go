@@ -36,6 +36,10 @@ type updManifest struct {
 	Mac struct {
 		URL string `json:"url"` // sTRXdr.app w zip (jedna wersja uniwersalna: Intel + Apple M)
 	} `json:"mac"`
+	Android struct { // 3.0.3 (t995u): APK telefonu ma własny numer wersji
+		URL     string `json:"url"`
+		Version string `json:"version"`
+	} `json:"android"`
 }
 
 // pkgURL: plik aktualizacji dla tego systemu (Linux: AppImage, macOS: zip z aplikacją, Windows: instalator).

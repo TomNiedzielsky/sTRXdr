@@ -168,7 +168,7 @@ class RxProcessor extends AudioWorkletProcessor {
     super();
     this.p = { inGain: 1, nb: false, nbThr: 6, bp: true, lo: 200, hi: 2900, rnn: true, rnnMix: 1, rnnPasses: 1, rnnVad: 0,
       snr: false, snrStr: 0.6, anf: false, notch: false, notchF: 1000, notchQ: 8, eq: false, eqG: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      agc: true, agcSpeed: "med", agcTarget: -20, agcMax: 30, vol: 0.8, boost: 1, mute: false, send16: false, txMute: false, dsMix: 1, raw16: false,
+      agc: true, agcSpeed: "med", agcTarget: -20, agcMax: 30, vol: 0.8, boost: 1, mute: false, send16: false, txMute: false, swMute: false, dsMix: 1, raw16: false,
       haas: false, haasMs: 12, xo: false, xoHz: 600, phInv: false }; // 2.2.0: dźwięk przestrzenny (mono → stereo), domyślnie wyłączony
     this.sdQ = new Float32Array(4096); this.sdW = 0; this.xoLp = 0; this.xoA = 0.07; this.sdN = 576;
     this.dryQ = new Float32Array(4096); this.dryW = 0;
@@ -315,6 +315,7 @@ class RxProcessor extends AudioWorkletProcessor {
       } else this.agcGain = 1;
       // ogranicznik
       if (v > 0.95) v = 0.95 + Math.tanh(v - 0.95) * 0.05; else if (v < -0.95) v = -0.95 + Math.tanh(v + 0.95) * 0.05;
+      this.swG = (this.swG ?? 1) + ((p.swMute ? 0 : 1) - (this.swG ?? 1)) * 0.01; v *= this.swG; // 3.0.3: sweep – wyciszenie łagodne (~2 ms), także do telefonu
       // 16 kHz do telefonu / nagrania (po DSP, przed głośnością)
       if (p.send16 && !p.raw16 && this.dec.push(v, this.tmp)) {
         this.out16[this.n16++] = Math.max(-32768, Math.min(32767, this.tmp.v * 32767));

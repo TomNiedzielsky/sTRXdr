@@ -63,6 +63,7 @@ $MT lipo "$APP/Contents/MacOS/sTRXdr" "$T/sTRXdr-arm64" "$T/sTRXdr-amd64"
 sed "s/@VN@/$VN/g" mac/Info.plist.in > "$APP/Contents/Info.plist"
 $MT icns "$APP/Contents/Resources/sTRXdr.icns" winres/icon-256.png
 cp LICENSE "$APP/Contents/Resources/"
+cp PRZECZYTAJ-READ-ME.txt "$APP/Contents/Resources/" # 3.0.3: emisje cyfrowe, nadzór operatora
 printf 'APPL????' > "$APP/Contents/PkgInfo"
 
 # kontrola: dwie architektury, wersja w binarce, podpis arm64, wymagane biblioteki

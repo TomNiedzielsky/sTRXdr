@@ -1,0 +1,17 @@
+sTRXdr – emisje cyfrowe (FT8, PSK31, SSTV) / digital modes
+
+PL
+- Karta dźwiękowa radia (USB Audio CODEC) bez efektów i bez przepróbkowania: w PulseAudio/PipeWire
+  wyłącz efekty dla tego urządzenia (np. EasyEffects, redukcja szumów, echo-cancel), ustaw 48000 Hz
+  (PipeWire: default.clock.rate = 48000); macOS: Audio MIDI Setup → USB Audio CODEC (wejście i wyjście)
+  48000 Hz, 16 bit.
+- W programie jako wyjście nadawania (TX) wybierz wprost urządzenie karty radia.
+- Nie zostawiaj stacji na automatycznym nadawaniu (FT8 i inne emisje cyfrowe) bez nadzoru operatora.
+
+ENG
+- Radio sound card (USB Audio CODEC) without effects and without resampling: in PulseAudio/PipeWire
+  disable effects for this device (e.g. EasyEffects, noise reduction, echo-cancel), set 48000 Hz
+  (PipeWire: default.clock.rate = 48000); macOS: Audio MIDI Setup → USB Audio CODEC (input and output)
+  48000 Hz, 16 bit.
+- In the program pick the radio sound card device itself as the TX output.
+- Do not leave the station transmitting automatically (FT8 and other digital modes) without operator supervision.

@@ -2,7 +2,7 @@
 ; Budowanie: makensis sTRXdr.nsi  (pliki z ../paczka/sTRXdr-inst). Bez wersji przenośnej i bez DLL FTDI.
 Unicode true
 !define APP "sTRXdr"
-!define VER "3.0.0"
+!define VER "3.0.3"
 !define PUB "SQ9TN"
 !define SRC "..\paczka\sTRXdr-inst"  ; bez DLL FTDI, bez PDF; z rtl\ (rtl_tcp, Zadig) i rsp\ (rsp_tcp)
 !define UNK "Software\Microsoft\Windows\CurrentVersion\Uninstall\sTRXdr"
@@ -13,7 +13,7 @@ InstallDirRegKey HKLM "Software\sTRXdr" "InstallDir"
 RequestExecutionLevel admin
 SetCompressor /SOLID lzma
 BrandingText "sTRXdr ${VER} – SQ9TN"
-VIProductVersion "3.0.0.0"
+VIProductVersion "3.0.3.0"
 VIAddVersionKey /LANG=1033 "ProductName" "sTRXdr"
 VIAddVersionKey /LANG=1033 "CompanyName" "SQ9TN"
 VIAddVersionKey /LANG=1033 "FileDescription" "sTRXdr – FT-710 / FTDX101D / IC-7300 console installer (SQ9TN)"
@@ -52,6 +52,7 @@ Var ChkSwr
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
 Page custom SafePage SafeLeave
+Page custom DigiPage
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_RUN "$INSTDIR\sTRXdr.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "$(RunText)"
@@ -69,7 +70,7 @@ Page custom SafePage SafeLeave
 
 LangString WelTitle ${LANG_POLISH} "Instalacja sTRXdr ${VER}"
 LangString WelTitle ${LANG_ENGLISH} "sTRXdr ${VER} setup"
-LangString WelText ${LANG_POLISH} "sTRXdr – konsola do radiów Yaesu FT-710, Yaesu FTDX101D i Icom IC-7300: widmo i wodospad, audio z filtrami DSP (NR AI), CAT, CW (czat), FT8, PSK31, SSTV, log i zawody, praca zdalna z telefonu i drugiego komputera.$\r$\n$\r$\nProgram SQ9TN (Tomasz Niedzielski).$\r$\nKontakt: sq9tn.cq@gmail.com$\r$\n$\r$\nRadio wybierasz w programie: przy pierwszym uruchomieniu otworzą się Ustawienia → Radio. Aktualizacja nadpisuje poprzednią wersję i zachowuje ustawienia. Dołączone są rtl_tcp (RTL-SDR Blog, obsługa V4), Zadig i rsp_tcp (SDRplay RSP; SDRplay API instalujesz osobno). Biblioteki FTDI (tylko widmo FT-710) wskazujesz w programie. Windows 10 / 11, 64-bit.$\r$\n$\r$\nZamknij sTRXdr przed instalacją."
+LangString WelText ${LANG_POLISH} "sTRXdr – konsola do transceiverów Yaesu FT-710, Yaesu FTDX101D i Icom IC-7300: widmo i wodospad, audio z filtrami DSP (NR AI), CAT, CW (czat), FT8, PSK31, SSTV, log i zawody, praca zdalna z telefonu i drugiego komputera.$\r$\n$\r$\nProgram SQ9TN (Tomasz Niedzielski).$\r$\nKontakt: sq9tn.cq@gmail.com$\r$\n$\r$\nRadio wybierasz w programie: przy pierwszym uruchomieniu otworzą się Ustawienia → Radio. Aktualizacja nadpisuje poprzednią wersję i zachowuje ustawienia. Dołączone są rtl_tcp (RTL-SDR Blog, obsługa V4), Zadig i rsp_tcp (SDRplay RSP; SDRplay API instalujesz osobno). Biblioteki FTDI (tylko widmo FT-710) wskazujesz w programie. Windows 10 / 11, 64-bit.$\r$\n$\r$\nZamknij sTRXdr przed instalacją."
 LangString WelText ${LANG_ENGLISH} "sTRXdr – a console for the Yaesu FT-710, Yaesu FTDX101D and Icom IC-7300: spectrum and waterfall, audio with DSP filters (AI NR), CAT, CW (chat), FT8, PSK31, SSTV, log and contests, remote operation from a phone and a second computer.$\r$\n$\r$\nA program by SQ9TN (Tomasz Niedzielski).$\r$\nContact: sq9tn.cq@gmail.com$\r$\n$\r$\nYou choose the radio in the program: Settings → Radio opens on the first start. An update replaces the previous version and keeps the settings. rtl_tcp (RTL-SDR Blog, V4 support), Zadig and rsp_tcp (SDRplay RSP; install the SDRplay API separately) are bundled. FTDI libraries (FT-710 spectrum only) are picked in the program. Windows 10 / 11, 64-bit.$\r$\n$\r$\nClose sTRXdr before installing."
 LangString DllTitle ${LANG_POLISH} "Sterowniki FTDI (widmo FT-710)"
 LangString DllTitle ${LANG_ENGLISH} "FTDI drivers (FT-710 spectrum)"
@@ -113,6 +114,14 @@ LangString SafeTot ${LANG_POLISH} "Ustawię w radiu TOT (Time-Out Timer, menu ra
 LangString SafeTot ${LANG_ENGLISH} "I will set the TOT (Time-Out Timer, radio menu) – the radio itself stops too long transmissions, independent of the program."
 LangString SafeSwr ${LANG_POLISH} "Przed nadawaniem z programu sprawdzę antenę i SWR. Program przerywa TX przy wysokim SWR, ale nie zastępuje mojej kontroli."
 LangString SafeSwr ${LANG_ENGLISH} "Before transmitting from the program I will check the antenna and SWR. The program stops TX on high SWR but does not replace my own checks."
+LangString DigiTitle ${LANG_POLISH} "Emisje cyfrowe i nadzór operatora"
+LangString DigiTitle ${LANG_ENGLISH} "Digital modes and operator supervision"
+LangString DigiSub ${LANG_POLISH} "FT8, PSK31, SSTV"
+LangString DigiSub ${LANG_ENGLISH} "FT8, PSK31, SSTV"
+LangString DigiAud ${LANG_POLISH} "Karta dźwiękowa radia (USB Audio CODEC) – Panel sterowania → Dźwięk, dla wejścia i wyjścia:$\r$\n• Właściwości → Ulepszenia: wyłącz wszystkie ulepszenia dźwięku,$\r$\n• Zaawansowane: 16 bitów, 48000 Hz,$\r$\n• zakładka Komunikacja: „Nic nie rób”.$\r$\nW programie jako wyjście nadawania (TX) wybierz wprost urządzenie karty radia, nie „Komunikacja – …”."
+LangString DigiAud ${LANG_ENGLISH} "Radio sound card (USB Audio CODEC) – Control Panel → Sound, for input and output:$\r$\n• Properties → Enhancements: disable all sound enhancements,$\r$\n• Advanced: 16 bit, 48000 Hz,$\r$\n• Communications tab: “Do nothing”.$\r$\nIn the program pick the radio sound card device itself as the TX output, not “Communications – …”."
+LangString DigiOp ${LANG_POLISH} "Nie zostawiaj stacji na automatycznym nadawaniu (FT8 i inne emisje cyfrowe) bez nadzoru operatora."
+LangString DigiOp ${LANG_ENGLISH} "Do not leave the station transmitting automatically (FT8 and other digital modes) without operator supervision."
 LangString Upg ${LANG_POLISH} "Znaleziono sTRXdr $OldVer – zostanie zaktualizowany do ${VER}. Ustawienia zostaną zachowane, a ich kopia zapisana w %APPDATA%\sTRXdr\backup."
 LangString Upg ${LANG_ENGLISH} "sTRXdr $OldVer found – it will be updated to ${VER}. Settings are kept and a copy is saved in %APPDATA%\sTRXdr\backup."
 LangString RunText ${LANG_POLISH} "Uruchom sTRXdr (kreator pierwszego uruchomienia)"
@@ -171,6 +180,19 @@ Function SafePage
   ${NSD_OnClick} $ChkSwr SafeUpd
   GetDlgItem $0 $HWNDPARENT 1
   EnableWindow $0 0
+  nsDialogs::Show
+FunctionEnd
+; ---------- 3.0.3 (t993u, t1029u/t1030u): informacja – ustawienia dźwięku dla emisji cyfrowych, nadzór operatora ----------
+Function DigiPage
+  !insertmacro MUI_HEADER_TEXT "$(DigiTitle)" "$(DigiSub)"
+  nsDialogs::Create 1018
+  Pop $0
+  ${NSD_CreateLabel} 0 0 100% 84u "$(DigiAud)"
+  Pop $0
+  ${NSD_CreateLabel} 0 94u 100% 24u "$(DigiOp)"
+  Pop $0
+  CreateFont $1 "$(^Font)" "$(^FontSize)" 700
+  SendMessage $0 ${WM_SETFONT} $1 0
   nsDialogs::Show
 FunctionEnd
 Function SafeUpd

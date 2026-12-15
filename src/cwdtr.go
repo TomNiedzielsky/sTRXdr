@@ -6,6 +6,9 @@
 // PC KEYING: FTDX101D EX020115, FTDX10 EX020116 (obie instrukcje CAT, Table 2 MENU Chart, CW SETTING → MODE CW):
 // 0 OFF, 1 DAKY, 2 RTS, 3 DTR. W programie numer kanoniczny FT-710 EX020115 (sterownik tłumaczy go dla FTDX10).
 // Przy włączeniu modułu CW program zapamiętuje PC KEYING i ustawia DTR, przy wyłączeniu przywraca (Modes.Saved).
+// 3.0.3: FTDX101D odrzuca zapis PC KEYING („?”), gdy radio stoi na emisji CW (log testera 15.12.2026: zapis w CW – „?”,
+// zapis po powrocie na USB – przyjęty). Dlatego PC KEYING ustawiamy przed MD03, a przywracamy po zmianie emisji;
+// gdy radio i tak jest na CW, na czas zapisu przełączamy na USB i wracamy (cwPCKeyWrite).
 // FT-710 i pozostałe radia: bez zmian (KM5/KY05).
 package main
 
@@ -110,8 +113,9 @@ func cwPortMsg(code, detail string) {
 }
 
 // cwPortSetup: włączenie modułu CW na 101D/FTDX10 – sprawdza Port CW, ustawia PC KEYING = DTR (z kontrolą odczytu)
-// i otwiera port. Zwraca zapamiętane PC KEYING do przywrócenia przy wyłączeniu (nil = brak odczytu).
-func cwPortSetup() map[string]string {
+// i otwiera port. md – bieżąca emisja radia (odpowiedź MD0, np. "MD02"). Zwraca zapamiętane PC KEYING do przywrócenia
+// przy wyłączeniu (nil = brak odczytu).
+func cwPortSetup(md string) map[string]string {
 	cwPortClose()
 	name := strings.TrimSpace(getConfig().CW.Port)
 	if name == "" {
@@ -125,13 +129,11 @@ func cwPortSetup() map[string]string {
 	var saved map[string]string
 	if cat.State().Connected {
 		if _, had := getConfig().Modes.Saved[cwPCKey]; !had { // ponowne przygotowanie w module: zostaje wartość sprzed modułu
-			if v := cat.ReadNow([]string{cwPCKey + ";"}, 2*time.Second)[cwPCKey]; len(v) == len(cwPCKey)+1 {
+			if v := cwPCKeyRead(); len(v) == len(cwPCKey)+1 {
 				saved = map[string]string{cwPCKey: v}
 			}
 		}
-		_ = cat.Set(cwPCKey + "3;")
-		waitCatIdle(cat, 600*time.Millisecond)
-		if v := cat.ReadNow([]string{cwPCKey + ";"}, 2*time.Second)[cwPCKey]; v != cwPCKey+"3" {
+		if !cwPCKeyWrite('3', md) {
 			cwPortMsg("cw_pckey", "")
 			return saved
 		}
@@ -149,11 +151,60 @@ func cwPortSetup() map[string]string {
 	return saved
 }
 
+// cwPCKeyRead: odczyt PC KEYING z radia. Pomija ochronę przed „starym odczytem” (setguard, 2,5 s): inaczej odpowiedź
+// radia z poprzednią wartością była odrzucana, a w pamięci zostawała wartość ustawiona przez program.
+func cwPCKeyRead() string {
+	cat.mu.Lock()
+	delete(cat.setAt, cwPCKey)
+	cat.mu.Unlock()
+	return cat.ReadNow([]string{cwPCKey + ";"}, 2*time.Second)[cwPCKey]
+}
+
+// cwInCW: emisja CW-U/CW-L (odpowiedź MD0).
+func cwInCW(md string) bool { return md == "MD03" || md == "MD07" }
+
+// cwPCKeyWrite: ustawia PC KEYING = v ('0'…'3') i sprawdza odczytem; gdy radio nie przyjęło – jedno ponowienie.
+// Wartość już ustawiona – bez zapisu. Radio na CW (md) – zapis na USB (MD02), potem powrót do md.
+func cwPCKeyWrite(v byte, md string) bool {
+	want := cwPCKey + string(v)
+	if cwPCKeyRead() == want {
+		return true
+	}
+	if cwInCW(md) {
+		_ = cat.Set("MD02;")
+		waitCatIdle(cat, 600*time.Millisecond)
+		time.Sleep(300 * time.Millisecond) // radio kończy zmianę emisji (zapis 63 ms po MD02 – „?”, 96 ms – przyjęty)
+		defer cat.Set(md + ";")
+	}
+	for try := 0; try < 2; try++ {
+		_ = cat.Set(want + ";")
+		waitCatIdle(cat, 600*time.Millisecond)
+		if cwPCKeyRead() == want {
+			return true
+		}
+		log.Printf("CW: radio nie potwierdziło PC KEYING = %c (próba %d)", v, try+1)
+		time.Sleep(200 * time.Millisecond)
+	}
+	return false
+}
+
+// cwPCKeyRestore: przy wyjściu z modułu – PC KEYING sprzed modułu (saved) po przywróceniu emisji md.
+func cwPCKeyRestore(saved, md string) bool {
+	if len(saved) != len(cwPCKey)+1 || !strings.HasPrefix(saved, cwPCKey) {
+		return false
+	}
+	if !cwPCKeyWrite(saved[len(cwPCKey)], md) {
+		log.Printf("CW: radio nie przyjęło przywrócenia %s", saved)
+		return false
+	}
+	return true
+}
+
 // cwPortChanged: zmiana Portu CW przy włączonym module – przygotowanie od nowa.
 func cwPortChanged() {
 	if cwDTRRadio() && getConfig().Modes.Active == "cw" {
 		cwStop()
-		cwPortSetup()
+		cwPortSetup(cat.ReadNow([]string{"MD0;"}, time.Second)["MD0"])
 	}
 }
 

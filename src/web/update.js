@@ -10,6 +10,8 @@ Object.assign(T.en,{updBtn:"Check for updates",updChk:"Checking…",updLatest:"Y
   updDl:"Downloading",updRun:"Starting the installer… the program will close in a moment.",updGone:"Program closed – finish the installation in the installer window.",
   updE_tx:"The radio is transmitting – stop transmitting and try again.",updE_net:"No connection to the program website (strxdr.netlify.app).",updE_bad:"Invalid version file on the program website.",updE_trust:"Untrusted installer address – update stopped.",updE_busy:"Download already in progress.",updE_dl:"Could not download the installer.",updE_run:"Could not start the installer – the program keeps running.",updErr:"Update failed:",updLocal:"The update can only be started on the computer running the program.",updNotes:"Changes:",
   updT:"Checks strxdr.netlify.app; when a newer version exists it downloads the installer, starts it and closes the program (not while transmitting)."});
+Object.assign(T.pl,{updAutoL:"Sprawdzaj przy starcie",updAsk:"Jest wersja {v} – zainstalować?",updYes:"Tak",updLater:"Później",updSkip:"Pomiń tę wersję"});
+Object.assign(T.en,{updAutoL:"Check at startup",updAsk:"Version {v} is available – install?",updYes:"Yes",updLater:"Later",updSkip:"Skip this version"});
 const U={poll:0,launching:false};
 const say=(t,bad)=>{$("updSt").textContent=t;$("updSt").classList.toggle("bad",!!bad)};
 function show(s){$("updBtn").disabled=!!s.busy;
@@ -28,5 +30,11 @@ $("updBtn").onclick=async()=>{say(lx("updChk"));$("updNotes").hidden=true;
   if(s.err){show(s);return}
   if(!s.newer){say(lx("updLatest").replace("{v}",s.current||""));return}
   say(lx("updNew").replace("{v}",s.latest));show(s);poll()};
+// 3.0.3 (t994u/t995u): ciche sprawdzenie kilka sekund po starcie (offline / zdalnie = bez komunikatu); „Tak” = ta sama
+// ścieżka co „Sprawdź aktualizacje” (pobranie, instalator, zamknięcie; nadawanie blokuje)
+$("updAuto").checked=P.updAuto!==false;$("updAuto").onchange=()=>{P.updAuto=$("updAuto").checked;save()};
+setTimeout(async()=>{if(P.updAuto===false)return;let s;try{const r=await fetch("/api/update/check",{method:"POST"});if(!r.ok)return;s=await r.json()}catch(e){return}
+  if(s.err||!s.newer)return;
+  UpdAsk.ask(s.latest,{ask:lx("updAsk"),yes:lx("updYes"),later:lx("updLater"),skip:lx("updSkip")},()=>{$("modal").classList.add("on");const b=document.querySelector('#setTabs [data-v="ver"]');if(b)b.click();$("updBtn").click()})},5000);
 })();
 if(typeof applyLang==="function")applyLang();

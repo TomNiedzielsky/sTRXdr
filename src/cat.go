@@ -101,6 +101,8 @@ type Cat struct {
 	mdAt     time.Time            // ostatni odczyt MD0 (IF nie nadpisuje innego trybu)
 	drv      Driver               // sTRXdr: sterownik wybranego radia (radio.go)
 	swrN     int                  // 2.2.0 (E5): liczba odczytów RM6 (świeżość pomiaru w sweepie SWR)
+	userGen  uint64               // 3.0.3: licznik strojeń programu/użytkownika (sweep S-metrem nie nadpisuje nowej częstotliwości)
+	smAt     time.Time            // 3.0.3: ostatni odczyt S-metru MAIN (sweep czeka na świeży)
 }
 
 var cat = &Cat{wake: make(chan struct{}, 1), keyReq: -1, st: RigState{Src: "cat", SM: -1, SMSub: -1, VS: -1, PO: -1, SWR: -1, ALC: -1, COMP: -1, VDD: -1, IDD: -1, Width: -1, Power: -1}}
@@ -470,6 +472,7 @@ func (c *Cat) tune(hz uint32, inTX bool) error {
 		c.pending = hz
 		c.pendSrc = diagCaller()
 		c.st.FA = hz // od razu pokaż w oknie
+		c.userGen++
 	}
 	c.mu.Unlock()
 	if !ok {
@@ -478,6 +481,64 @@ func (c *Cat) tune(hz uint32, inTX bool) error {
 	c.kick()
 	ensureDigitalPL0()
 	return nil
+}
+
+// sweepTune: 3.0.3 – strojenie punktu sweepu S-metrem: bez zmiany częstotliwości pokazywanej w oknie, odmowa gdy
+// po rozpoczęciu porcji użytkownik/program przestroił radio (gen) albo trwa nadawanie. Zwraca chwilę zlecenia.
+func (c *Cat) sweepTune(hz uint32, gen uint64) (time.Time, bool) {
+	if _, err := FormatFA(hz); err != nil {
+		return time.Time{}, false
+	}
+	now := time.Now()
+	c.mu.Lock()
+	ok := c.port != nil && !c.keyOn && c.userGen == gen
+	if ok {
+		c.pending, c.pendSrc = hz, "sweep"
+	}
+	c.mu.Unlock()
+	if ok {
+		c.kick()
+	}
+	return now, ok
+}
+
+// waitTuned: czeka, aż poller wyśle strojenie zlecone po chwili t.
+func (c *Cat) waitTuned(t time.Time, timeout time.Duration) bool {
+	end := time.Now().Add(timeout)
+	for time.Now().Before(end) {
+		c.mu.Lock()
+		ok := c.pending == 0 && c.tuneAt.After(t)
+		c.mu.Unlock()
+		if ok {
+			return true
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
+	return false
+}
+
+// sweepSM: odczyt S-metru MAIN świeższy niż t (dodatkowy SM0; w kolejce za poleceniami użytkownika).
+func (c *Cat) sweepSM(t time.Time, timeout time.Duration) (int, bool) {
+	c.enqueue("SM0;")
+	end := time.Now().Add(timeout)
+	for time.Now().Before(end) {
+		c.mu.Lock()
+		at, v := c.smAt, c.st.SM
+		c.mu.Unlock()
+		if at.After(t) && v >= 0 {
+			return v, true
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
+	return 0, false
+}
+
+// userTune: częstotliwość VFO A w oknie i licznik strojeń programu. Sweep nie zmienia st.FA, a odczyt FA z radia
+// przychodzi dopiero ≥ 300 ms po ostatnim strojeniu (po powrocie na częstotliwość użytkownika) – różnica = gałka radia.
+func (c *Cat) userTune() (uint32, uint64) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.st.FA, c.userGen
 }
 
 func (c *Cat) SetMode(code string) error {
@@ -791,6 +852,7 @@ func (c *Cat) handle(s string) {
 		if v, err := strconv.Atoi(s[3:]); err == nil && v >= 0 && v <= 255 {
 			if s[2] == '0' {
 				c.st.SM = v // MAIN
+				c.smAt = time.Now()
 			} else {
 				c.st.SMSub = v // SUB – nie trafia do wskaźnika S (1.0.6)
 			}
@@ -817,6 +879,7 @@ func (c *Cat) handle(s string) {
 			c.st.VDD = v
 		case '1':
 			c.st.SM = v // S MAIN (FTDX101 CAT s. 19)
+			c.smAt = time.Now()
 		case '2':
 			c.st.SMSub = v // S SUB (FTDX101 CAT s. 19)
 		}

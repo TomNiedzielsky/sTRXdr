@@ -93,7 +93,7 @@ $("paSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)
 $("raSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)catSet("RA0"+b.dataset.v+";")});
 $("gtSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)catSet("GT0"+b.dataset.v+";")});
 $("fnSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)catSet("FN"+b.dataset.v+";")});
-$("scopeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)catSet("SS06"+b.dataset.v+"0000;")});
+$("scopeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!isSweep())catSet("SS06"+b.dataset.v+"0000;")});
 // 1.0.3: „300k (z 500k)” – radio dostaje oficjalny span 500k (SS05 8), program przycina widok do 300 kHz (viewwin.js)
 $("spanSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v,c=v==="8c";P.crop300=c;cropSt.abs=null;save();catSet("SS05"+(c?"8":v)+"0000;");segOn("spanSeg",v)});
 function applyCropKhz(){const el=$("cropKhz");if(!el)return;let k=Math.max(50,Math.min(500,+el.value||300));el.value=k;P.cropKhz=k;if(typeof setCropHz==="function")setCropHz(k*1000);save()}
@@ -129,7 +129,7 @@ $("tuneBtn").onclick=doTune;
 // Surowe RM1 0–255: S9 ≈ 130, +60 dB = 255 (skala przybliżona, do potwierdzenia na radiu – TESTY.md)
 const smPos=raw=>Math.max(0,Math.min(1,raw/255));
 {const lab=document.querySelectorAll(".sscale span"),pos=[1,3,5,7,9].map(s=>130*s/9/255).concat([10,20,60].map(d=>(130+125*d/60)/255));lab.forEach((e,i)=>e.style.left=(pos[i]*100)+"%")}
-let smAvg=0,smPk=0,smPkT=0;
+let smAvg=0,smPk=0;
 // 1.0.4: S-metr w stylu szerokiego wskaźnika z klasycznego wzmacniacza hi-fi (własna interpretacja):
 // kremowo-żółta podświetlana tarcza z delikatną fakturą kropek i poświatą, gruby czarny łuk główny z czerwonym
 // odcinkiem powyżej S9, czarne kreski z kropkami, cieńszy drugi łuk, napis w środku, oś pod ciemną półkopułą,
@@ -211,17 +211,16 @@ function smAnim(t){const dt=Math.min(.05,nT?(t-nT)/1000:.016);nT=t;const tg=smPo
   nV+=(k*(tg-nP)-dmp*nV)*dt;nP+=nV*dt;if(Math.abs(nP-nDrawn)>2e-4||!smDial){nDrawn=nP;drawNeedle()}requestAnimationFrame(smAnim)}
 requestAnimationFrame(smAnim);
 function sLabel(raw){if(raw==null)return "";if(raw<=130){const s=Math.round(raw/130*9);return "S"+s}return "S9+"+Math.round((raw-130)/125*60)+" dB"}
-function smTick(){
-  const tx=rig&&rig.tx>0, v=rig&&rig.sm>=0&&!tx?rig.sm:0;
-  smAvg+=(v-smAvg)*(v>smAvg?0.35:0.12); // uśrednianie: szybszy wzrost, wolniejszy opad
-  const now=Date.now();if(smAvg>=smPk||now-smPkT>2000){if(smAvg>=smPk){smPk=smAvg;smPkT=now}else smPk=Math.max(smAvg,smPk-3)}
-  $("sbarFill").style.width=(smPos(smAvg)*100)+"%";$("sbarPeak").style.left=(smPos(smPk)*100)+"%";
-}
-setInterval(smTick,80);
+// 3.0.3 (t1039u–t1042u): wspólna balistyka S-metru (smval.js) – płynnie w requestAnimationFrame, odczyty co 100 ms
+SMV.meter(r=>r.tx?0:r.sm,(a,pk)=>{smAvg=a;smPk=pk;$("sbarFill").style.width=(smPos(a)*100)+"%";$("sbarPeak").style.left=(smPos(pk)*100)+"%"});
 
 // ---------------- Stan z serwera ----------------
+// 3.0.3 (t985u): przy źródle sweep tylko FIX (CENTER wyszarzony, nic nie idzie do radia)
+function isSweep(){return !!(window.RADIO&&RADIO.conf&&RADIO.conf.scope==="sweep")}
+// 3.0.3: sweep S-metrem – przyciski nad widmem i okienko ustawień (sweepui.js)
+window.swUI=SweepUI({host:$("specWrap"),tab:$("swTab"),send,lang:()=>P.lang});
 const onStatus0=window.onStatus;
-window.onStatus=s=>{onStatus0(s);const r=s.rig||{},x=r.x||{};
+window.onStatus=s=>{onStatus0(s);swUI.update(s.sweep);const r=s.rig||{},x=r.x||{};
   $("vfob").textContent=r.fb?fmtVFO(r.fb):"—.———.———";bandHL("bandSegB",r.fb);bandHL("bandSeg",r.fa||(F&&F.vfoA));
 
   const split=(x.ST||"").slice(-1)==="1";tgl("xST",split);$("splitInd").textContent=split?"SPLIT TX":"";window.splitMark.on=split;
@@ -586,13 +585,18 @@ $("ft8List").addEventListener("click",e=>{const r=e.target.closest(".ft8row");if
   if(!d.from||d.from===myCall())return;send({cmd:"ft8Call",msg:d});$("lgCall").value=d.from;dupeCheck();v1Lookup(d.from)});
 function ft8St(st){ft8.st=st||{};const s=ft8.st,L2=P.lang==="pl";const ntp=s.ntp||{};
   $("ft8Clock").textContent=(ntp.ok?"NTP ✓ ":"NTP ✗ ")+(ntp.offset!=null?(ntp.offset>0?"+":"")+(+ntp.offset).toFixed(2)+" s":"");
-  tgl("ft8Auto",serverCfg&&serverCfg.ft8&&serverCfg.ft8.autoTx);tgl("ft8Ret",serverCfg&&serverCfg.ft8&&serverCfg.ft8.returnCq);
+  tgl("ft8Auto",serverCfg&&serverCfg.ft8&&serverCfg.ft8.autoTx);tgl("ft8Ret",serverCfg&&serverCfg.ft8&&serverCfg.ft8.returnCq);tgl("ft8Next",s.next);
   if(document.activeElement!==$("ft8Hz"))$("ft8Hz").value=s.txHz||((serverCfg&&serverCfg.ft8&&serverCfg.ft8.txHz)||1500);segOn("ft8Odd",s.txOdd?"1":"0");
   $("ft8St").innerHTML=(s.dx?`DX <b>${esc(s.dx)}</b> ${esc(s.dxGrid||"")} · ${esc(s.step||"")} · ${L2?"raport":"rpt"} ${esc(s.rptS||"—")}/${esc(s.rptR||"—")}<br>`:"")+
     (s.txMsg?`TX: <b>${esc(s.txMsg)}</b> ${s.sending?`<span class="tx on">${lx("ft8Sending")}</span>`:s.txOn?`<span class="mini">${lx("ft8Wait")} (${s.txOdd?lx("odd"):lx("even")})</span>`:""}`:"")+
     (s.why?`<br><span class="mini">${lx("ft8NoTx")} ${esc(s.why)}</span>`:"")+(s.logged&&s.logged.length?`<br><span class="mini">LOG: ${s.logged.slice(-3).map(esc).join(", ")}</span>`:"")}
 $("ft8CQ").onclick=()=>{if(v1.active!=="ft8"){showToast(lx("needFt8"),true);return}send({cmd:"ft8CQ",odd:ft8.st.txOdd||false})};
 $("ft8Halt").onclick=()=>send({cmd:"ft8Halt"});
+// 3.0.3 (t991u–t993u): „Dalej” po zakończonym QSO; akcja operatora (mysz, klawiatura, dotyk) kasuje watchdog obecności
+$("ft8Next").onclick=()=>send({cmd:"ft8Next"});
+{let at=0;const alive=()=>{const n=Date.now();if(v1.active==="ft8"&&n-at>15000){at=n;send({cmd:"ft8Alive"})}};["pointerdown","keydown","wheel"].forEach(e=>document.addEventListener(e,alive,{passive:true,capture:true}))}
+$("ft8Pres").onchange=()=>{const n=Math.max(1,Math.min(30,Math.round(+$("ft8Pres").value)||6));$("ft8Pres").value=n;send({cmd:"ft8Cfg",ft8:{Presence:n}})};
+$("rigClock").onclick=()=>send({cmd:"rigClock"});
 $("ft8Ret").onclick=()=>{const v=!(serverCfg&&serverCfg.ft8&&serverCfg.ft8.returnCq);send({cmd:"ft8Cfg",ft8:{ReturnCQ:v}});if(serverCfg&&serverCfg.ft8)serverCfg.ft8.returnCq=v;tgl("ft8Ret",v)};
 $("ft8Auto").onclick=()=>{const v=!(serverCfg&&serverCfg.ft8&&serverCfg.ft8.autoTx);send({cmd:"ft8Cfg",ft8:{AutoTX:v}});if(serverCfg&&serverCfg.ft8)serverCfg.ft8.autoTx=v;tgl("ft8Auto",v)};
 $("ft8Hz").onchange=e=>{const v=Math.max(200,Math.min(2900,+e.target.value||1500));send({cmd:"ft8Tx",n:v});send({cmd:"ft8Cfg",ft8:{TxHz:v}})};
@@ -716,6 +720,7 @@ function fillV1Cfg(c){if(!c)return;const st=c.station||{},lk=c.lookup||{};
   $("stChip").textContent=(st.call||"—")+(st.grid?" · "+st.grid:"");
   if(c.cw){if(document.activeElement!==$("cwWpm")){$("cwWpm").value=c.cw.wpm||22;$("cwWpmV").textContent=c.cw.wpm||22}
     const el=$("cwLeadIn");if(el&&document.activeElement!==el)el.value=c.cw.leadSpaces==null?1:c.cw.leadSpaces}
+  {const el=$("ft8Pres");if(el&&c.ft8&&document.activeElement!==el)el.value=c.ft8.presence||6}
   if(c.contest)ctCur=c.contest;if(contests.length)renderContests();
   setActive(c.modes&&c.modes.active);if(P.side==="qmb")renderQMB();
   if(c.firstRunDone===false&&!wz.shown)setTimeout(()=>wzOpen(),800);
@@ -737,9 +742,9 @@ $("setTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(
 // 2.0.0: panel FM 10 m – tylko polecenia z instrukcji CAT FT-710 (MD04, FA, OS0, CT0, CN00, EX010318)
 const CTCSS=[67.0,69.3,71.9,74.4,77.0,79.7,82.5,85.4,88.5,91.5,94.8,97.4,100.0,103.5,107.2,110.9,114.8,118.8,123.0,127.3,131.8,136.5,141.3,146.2,151.4,156.7,159.8,162.2,165.5,167.9,171.3,173.8,177.3,179.9,183.5,186.2,189.9,192.8,196.6,199.5,203.5,206.5,210.7,218.1,225.7,229.1,233.6,241.8,250.3,254.1];
 const FMCH=[{n:"SIMPLEX 29.600",f:29600000,os:0}].concat([1,2,3,4,5,6,7].map(i=>({n:`RH${i} ${(29.61+i*0.01).toFixed(3)} (−100 kHz)`,f:29610000+i*10000,os:2})));
-Object.assign(T.pl,{fbT:"Facebook",coffeeT:"Postaw kawę autorowi (buycoffee.to)",ft8Ret:"Wróć do CQ",ft8RetT:"Przy wyłączonym Auto TX: po zakończonym QSO (RR73/73) program wraca do CQ. Przy włączonym Auto TX zawsze wraca do CQ (ten przełącznik nie ma wtedy znaczenia).",cdn_PL:"Poziom procesora (PROC LEVEL)",cdd_PL:"W modułach cyfrowych 1 (radio nie przyjmuje PL000); po wyłączeniu wraca Twoja wartość.",fmFreq:"Częstotliwość (MHz)",fmDirL:"Przesunięcie",fmShiftK:"Odstęp (kHz)",fmManual:"Ręcznie",fmNeed:"Najpierw włącz moduł FM 10 m.",fmBad:"Nieprawidłowa wartość: częstotliwość 28,000–29,700 MHz, odstęp 0–1000 kHz co 10.",fmDir0:"brak (simplex)",modeOnFm:"Moduł FM 10 m włączony – ustawienia radia zapamiętane, wrócą po wyłączeniu.",
+Object.assign(T.pl,{ft8Next:"Dalej",ft8PresL:"Watchdog operatora FT8 (min)",rigClockB:"Ustaw zegar radia",clock_ok:"Zegar radia ustawiony:",clock_err:"Zegar radia nieustawiony:",fbT:"Facebook",coffeeT:"Postaw kawę autorowi (buycoffee.to)",ft8Ret:"Wróć do CQ",ft8RetT:"Przy wyłączonym Auto TX: po zakończonym QSO (RR73/73) program wraca do CQ. Przy włączonym Auto TX zawsze wraca do CQ (ten przełącznik nie ma wtedy znaczenia).",cdn_PL:"Poziom procesora (PROC LEVEL)",cdd_PL:"W modułach cyfrowych 1 (radio nie przyjmuje PL000); po wyłączeniu wraca Twoja wartość.",fmFreq:"Częstotliwość (MHz)",fmDirL:"Przesunięcie",fmShiftK:"Odstęp (kHz)",fmManual:"Ręcznie",fmNeed:"Najpierw włącz moduł FM 10 m.",fmBad:"Nieprawidłowa wartość: częstotliwość 28,000–29,700 MHz, odstęp 0–1000 kHz co 10.",fmDir0:"brak (simplex)",modeOnFm:"Moduł FM 10 m włączony – ustawienia radia zapamiętane, wrócą po wyłączeniu.",
  fmHint:"Przemienniki 10 m (IARU R1): wyjście 29,620–29,680 MHz, wejście 100 kHz niżej. Włączenie modułu zapamiętuje ustawienia radia (tryb, częstotliwość, kierunek, odstęp, ton), wyłączenie lub wyjście z zakładki przywraca je. Odstęp zapisywany jest do menu radia RPT SHIFT 28 MHz (EX010318) w krokach 10 kHz – sprawdź w menu radia, czy pokazuje tę samą wartość (np. 100 kHz), bo jednostka nie jest w instrukcji jednoznaczna. Nic nie jest nadawane – nadajesz sam z radia."});
-Object.assign(T.en,{fbT:"Facebook",coffeeT:"Buy the author a coffee (buycoffee.to)",ft8Ret:"Back to CQ",ft8RetT:"When Auto TX is off: after a finished QSO (RR73/73) the program returns to CQ. When Auto TX is on it always returns to CQ (this toggle then has no effect).",cdn_PL:"Processor level (PROC LEVEL)",cdd_PL:"1 in digital modules (the radio rejects PL000); your value returns when the module is switched off.",fmFreq:"Frequency (MHz)",fmDirL:"Shift",fmShiftK:"Offset (kHz)",fmManual:"Manual",fmNeed:"Enable the FM 10 m module first.",fmBad:"Invalid value: frequency 28.000–29.700 MHz, offset 0–1000 kHz in steps of 10.",fmDir0:"none (simplex)",modeOnFm:"FM 10 m module on – radio settings saved, they return when you switch it off.",
+Object.assign(T.en,{ft8Next:"Next",ft8PresL:"FT8 operator watchdog (min)",rigClockB:"Set radio clock",clock_ok:"Radio clock set:",clock_err:"Radio clock not set:",fbT:"Facebook",coffeeT:"Buy the author a coffee (buycoffee.to)",ft8Ret:"Back to CQ",ft8RetT:"When Auto TX is off: after a finished QSO (RR73/73) the program returns to CQ. When Auto TX is on it always returns to CQ (this toggle then has no effect).",cdn_PL:"Processor level (PROC LEVEL)",cdd_PL:"1 in digital modules (the radio rejects PL000); your value returns when the module is switched off.",fmFreq:"Frequency (MHz)",fmDirL:"Shift",fmShiftK:"Offset (kHz)",fmManual:"Manual",fmNeed:"Enable the FM 10 m module first.",fmBad:"Invalid value: frequency 28.000–29.700 MHz, offset 0–1000 kHz in steps of 10.",fmDir0:"none (simplex)",modeOnFm:"FM 10 m module on – radio settings saved, they return when you switch it off.",
  fmHint:"10 m repeaters (IARU R1): output 29.620–29.680 MHz, input 100 kHz lower. Enabling the module saves the radio settings (mode, frequency, direction, offset, tone); disabling it or leaving the tab restores them. The offset is written to the radio menu RPT SHIFT 28 MHz (EX010318) in 10 kHz steps – check in the radio menu that it shows the same value (e.g. 100 kHz), because the unit is not unambiguous in the manual. Nothing is transmitted – you transmit from the radio yourself."});
 if($("fmCh")){
   const fmK=()=>+$("fmShiftK").value;

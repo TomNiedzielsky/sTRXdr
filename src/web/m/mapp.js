@@ -11,7 +11,9 @@ const AT={pl:{pttVol:"PTT pod przyciskiem głośności",prof:"Profile",disc:"Roz
  ru:{pttVol:"PTT кнопкой громкости",prof:"Профили",disc:"Отключить"},it:{pttVol:"PTT con il tasto volume",prof:"Profili",disc:"Disconnetti"},
  fr:{pttVol:"PTT avec la touche volume",prof:"Profils",disc:"Déconnecter"},es:{pttVol:"PTT con el botón de volumen",prof:"Perfiles",disc:"Desconectar"},
  pt:{pttVol:"PTT no botão de volume",prof:"Perfis",disc:"Desconectar"}};
-const at=k=>(AT[S.lang]||AT.en)[k];
+const at=k=>(AT[S.lang]||AT.en)[k]||AT.en[k];
+Object.assign(AT.pl,{updAuto:"Sprawdzaj przy starcie",updAsk:"Jest wersja {v} – zainstalować?",updYes:"Tak",updLater:"Później",updSkip:"Pomiń tę wersję"});
+Object.assign(AT.en,{updAuto:"Check at startup",updAsk:"Version {v} is available – install?",updYes:"Yes",updLater:"Later",updSkip:"Skip this version"});
 // język i motyw z aplikacji (aplikacja = źródło prawdy, zmiany z panelu wracają do aplikacji)
 {const q=new URLSearchParams(location.search);const l=q.get("lang"),th=q.get("theme");
  if(l&&l!==S.lang&&MLANGS.some(x=>x[0]===l)){S.lang=l;save();$("langSel").value=l;texts()}
@@ -19,7 +21,11 @@ const at=k=>(AT[S.lang]||AT.en)[k];
 $("langSel").addEventListener("change",()=>{A.lang(S.lang);appTexts()});
 $("themeBtn").addEventListener("click",()=>A.theme(S.theme));
 // połączenie panelu: bez dźwięku (dźwięk odbiera usługa natywna), pauza w tle (oszczędność danych)
-hello=function(){send({cmd:"hello",role:"phone",audio:false,codec:1,lite:true,maxFps:15,name:"sTRXdr Android – panel"})};
+let updAsked=false;
+hello=function(){send({cmd:"hello",role:"phone",audio:false,codec:1,lite:true,maxFps:15,name:"sTRXdr Android – panel"});
+  if(!updAsked&&S.updAuto!==false){updAsked=true;setTimeout(()=>send({cmd:"updInfo"}),5000)}}; // 3.0.3 (t995u): nowy APK z latest.json
+window.onUpdInfo=function(m){const a=m.android||{};if(S.updAuto===false||!a.url||!UpdAsk.newer(a.version,A.version()))return;
+  UpdAsk.ask(a.version,{ask:at("updAsk"),yes:at("updYes"),later:at("updLater"),skip:at("updSkip")},()=>{location.href=a.url})};
 const _connect=connect;let paused=false;connect=function(){if(!paused)_connect()};
 window.__appVis=function(v){paused=!v;if(!v){try{ws&&ws.close()}catch(e){}}else if(!ws||ws.readyState>1)_connect()};
 // odsłuch
@@ -44,9 +50,11 @@ $("stepSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(
 $("keepOn").checked=A.getKeepOn();$("keepOn").onchange=e=>{S.keepOn=false;save();A.keepOn(e.target.checked)};
 {const r=document.createElement("div");r.className="row";r.innerHTML='<label><input type="checkbox" id="pttVol"> <span id="pttVolL"></span></label>';
  $("keepOn").closest(".row").after(r);$("pttVol").checked=A.getPttVol();$("pttVol").onchange=e=>A.pttVol(e.target.checked)}
+{const r=document.createElement("div");r.className="row";r.innerHTML='<label><input type="checkbox" id="updAutoA"> <span id="updAutoAL"></span></label>';
+ $("pttVol").closest(".row").after(r);$("updAutoA").checked=S.updAuto!==false;$("updAutoA").onchange=e=>{S.updAuto=e.target.checked;save()}}
 $("logout").onclick=()=>{release("logout");A.disconnect()};
 {const b=document.createElement("button");b.className="btn";b.id="profB";$("logout").before(b);b.onclick=()=>{release("prof");A.profiles()}}
-function appTexts(){$("pttVolL").textContent=at("pttVol");$("profB").textContent="☰ "+at("prof");$("logoutL").textContent=at("disc")}
+function appTexts(){$("pttVolL").textContent=at("pttVol");$("updAutoAL").textContent=at("updAuto");$("profB").textContent="☰ "+at("prof");$("logoutL").textContent=at("disc")}
 const _tx=texts;texts=function(){_tx();appTexts()};appTexts();
 $("ver").textContent="sTRXdr Android "+A.version();
 const _os=onStatus;onStatus=function(){_os();$("ver").textContent="sTRXdr "+(status&&status.version||"")+" · Android "+A.version()};

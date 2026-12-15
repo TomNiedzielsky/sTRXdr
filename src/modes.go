@@ -296,6 +296,7 @@ func ModeEnter(mode string) error {
 	}
 	conf := stripPRKeys(modeConf(mode))
 	at := currentFA()
+	dtrDone := false
 	if cat.State().Connected {
 		saved := stripPRKeys(cat.ReadNow(snapshotKeys(conf), 4*time.Second))
 		if len(saved) == 0 {
@@ -304,6 +305,10 @@ func ModeEnter(mode string) error {
 		putFA(saved, at)
 		keepRealPL(saved)
 		setConfig(func(c *Config) { c.Modes.Active, c.Modes.Saved = mode, saved })
+		if mode == "cw" && cwDTRRadio() { // 3.0.3: PC KEYING = DTR jeszcze przed MD03 (101D odrzuca zapis w emisji CW)
+			cwEnterDTR(saved["MD0"])
+			dtrDone = true
+		}
 		n := cat.Restore(conf)
 		markPlan(applyPlan(mode, at))
 		if mode == "fm" { // OS/CN/CT/EX010318 odczytujemy już w FM (OS działa tylko w FM), przed ustawieniem z panelu
@@ -338,19 +343,8 @@ func ModeEnter(mode string) error {
 	}
 	if mode == "cw" {
 		cwRxStart()
-		if cwDTRRadio() { // 3.0.2: FTDX101D/FTDX10 – PC KEYING = DTR i port CW
-			if saved := cwPortSetup(); saved != nil {
-				setConfig(func(c *Config) {
-					if c.Modes.Saved == nil {
-						c.Modes.Saved = map[string]string{}
-					}
-					for k, v := range saved {
-						if _, ok := c.Modes.Saved[k]; !ok {
-							c.Modes.Saved[k] = v
-						}
-					}
-				})
-			}
+		if cwDTRRadio() && !dtrDone { // 3.0.2: FTDX101D/FTDX10 – port CW (bez połączenia CAT)
+			cwEnterDTR("")
 		}
 	}
 	if mode == "sstv" {
@@ -363,6 +357,25 @@ func ModeEnter(mode string) error {
 		rttyRxStart()
 	}
 	return nil
+}
+
+// cwEnterDTR: 3.0.2/3.0.3 – FTDX101D/FTDX10: PC KEYING = DTR (md – emisja radia przed modułem) i port CW;
+// PC KEYING sprzed modułu trafia do Modes.Saved (przywracane przy wyjściu).
+func cwEnterDTR(md string) {
+	saved := cwPortSetup(md)
+	if saved == nil {
+		return
+	}
+	setConfig(func(c *Config) {
+		if c.Modes.Saved == nil {
+			c.Modes.Saved = map[string]string{}
+		}
+		for k, v := range saved {
+			if _, ok := c.Modes.Saved[k]; !ok {
+				c.Modes.Saved[k] = v
+			}
+		}
+	})
 }
 
 // markPlan: zapamiętaj QRG ustawioną z bandplanu (0 = wejście nie zmieniło QRG).
@@ -413,8 +426,22 @@ func restoreAfterMode(saved map[string]string) int {
 	if !cat.WaitIdle(6 * time.Second) {
 		log.Printf("tryb: radio nadal nadaje – przywracam mimo to (część ustawień może zostać odrzucona)")
 	}
+	pk, hasPK := saved[cwPCKey]
+	if hasPK && cwDTRRadio() { // 3.0.3: PC KEYING osobno, po zmianie emisji (101D odrzuca zapis w emisji CW)
+		rest := make(map[string]string, len(saved))
+		for k, v := range saved {
+			rest[k] = v
+		}
+		delete(rest, cwPCKey)
+		saved = rest
+	} else {
+		hasPK = false
+	}
 	n := cat.Restore(saved)
 	cat.WaitIdle(time.Duration(n*60)*time.Millisecond + 2*time.Second)
+	if hasPK && cwPCKeyRestore(pk, saved["MD0"]) {
+		n++
+	}
 	return n
 }
 

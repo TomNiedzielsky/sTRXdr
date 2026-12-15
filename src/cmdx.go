@@ -33,9 +33,12 @@ type cmdX struct {
 	} `json:"lk"`
 	FT8 *struct {
 		AutoSeq, AutoLog, AutoTX, ReturnCQ *bool
-		Power, TxHz                        *int
+		Power, TxHz, Presence              *int
 	} `json:"ft8"`
-	Sec *struct {
+	Sweep *SweepConf `json:"sweep"` // 3.0.3: okienko sweepu
+	Lo    uint32     `json:"lo"`
+	Hi    uint32     `json:"hi"`
+	Sec   *struct {
 		TrustedProxies *string `json:"trustedProxies"`
 		SessionDays    *int    `json:"sessionDays"`
 		Offline        *bool   `json:"offline"`
@@ -284,6 +287,51 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 	case "ft8Tx":
 		ft8e.SetTx(x.Text, m.N, x.Odd)
 		clients.Broadcast(jsonMsg(map[string]any{"type": "ft8st", "st": ft8e.State()}))
+	case "ft8Next": // 3.0.3 (t991u): „Dalej” po zakończonym QSO
+		ft8e.Next()
+		clients.Broadcast(jsonMsg(map[string]any{"type": "ft8st", "st": ft8e.State()}))
+	case "ft8Alive": // 3.0.3 (t992u): akcja operatora w oknie
+		ft8e.Alive()
+	case "sweepPause": // 3.0.3: sweep S-metrem – stop/wznów
+		sweep.Pause(m.On)
+	case "sweepRun": // 3.0.3 (t1045u): zakładka Sweep (telefon, www): stop = pauza (obraz zamrożony); start = wznów
+		// albo włącz źródło sweep na tę sesję (jak świadomy wybór w Ustawienia → Radio). W TX/modułach sweep i tak stoi (sweepBusy).
+		if !m.On {
+			sweep.Pause(true)
+			break
+		}
+		sweep.Pause(false)
+		if sweep.State() == nil && h.SourceName() != "replay" {
+			setConfig(func(cc *Config) { cc.Radio.Scope, cc.Radio.SweepOK = "sweep", true })
+			go h.StartSource(SweepSource{})
+		}
+	case "sweepCfg":
+		if x.Sweep != nil {
+			sc := *x.Sweep
+			sc.norm()
+			setConfig(func(cc *Config) { cc.Radio.Sweep = sc })
+		}
+	case "sweepView":
+		sweep.View(x.Lo, x.Hi)
+	case "rigClock": // 3.0.3 (t1037u/t1038u): Ustaw zegar radia
+		go func() {
+			t, err := rigClockSet()
+			if err != nil {
+				reply(toast("clock_err", err.Error()))
+				return
+			}
+			reply(toast("clock_ok", t))
+		}()
+	case "updInfo": // 3.0.3 (t994u/t995u): wersja z latest.json dla aplikacji Android (przy starcie; offline = brak odpowiedzi)
+		go func() {
+			updMu.Lock()
+			um, _, err := updCheck()
+			updMu.Unlock()
+			if err != nil || !updTrusted(um.Android.URL) {
+				return
+			}
+			reply(jsonMsg(map[string]any{"type": "updInfo", "version": um.Version, "android": um.Android}))
+		}()
 	case "ft8State":
 		reply(jsonMsg(map[string]any{"type": "ft8", "decodes": ft8e.Recent(), "st": ft8e.State()}))
 	case "ft8Cfg":
@@ -301,6 +349,9 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 				}
 				if f.TxHz != nil && *f.TxHz >= 200 && *f.TxHz <= 2900 {
 					cc.FT8.TxHz = *f.TxHz
+				}
+				if f.Presence != nil && *f.Presence >= 1 && *f.Presence <= 30 {
+					cc.FT8.Presence = *f.Presence
 				}
 			})
 			if x.FT8.AutoTX != nil && *x.FT8.AutoTX {

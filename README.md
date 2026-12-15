@@ -2,7 +2,7 @@
 
 **A control panel for amateur radio transceivers: CAT / CI-V over USB, USB audio, a large spectrum with waterfall and Peak Hold, a virtual VFO knob, digital modes and remote operation from a phone.**
 
-Version 3.0.0 · by Tomasz Niedzielski, SQ9TN · licence GPL-3.0-only
+Version 3.0.3 · by Tomasz Niedzielski, SQ9TN · licence GPL-3.0-only
 
 **Download ready-made programs and manuals (PL / EN): <https://strxdr.netlify.app>**
 
@@ -33,7 +33,7 @@ Only commands taken from the official manufacturers' CAT / CI-V manuals are used
 
 | Platform | Status | Notes |
 |---|---|---|
-| Windows 10 / 11 (64-bit) | release | installer `sTRXdr-3.0.0-setup.exe` |
+| Windows 10 / 11 (64-bit) | release | installer `sTRXdr-3.0.3-setup.exe` |
 | Linux x86_64 | **beta** | one AppImage, glibc 2.34+ |
 | macOS 13+ (Intel and Apple M) | **beta** | `sTRXdr.app` in a zip, not signed with a paid Apple Developer ID; not yet tested on a real Mac |
 | Android phone | release | WebView panel, listening in the background, PTT on the volume button, Android Auto (media app, no transmitting) |

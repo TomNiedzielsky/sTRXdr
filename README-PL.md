@@ -2,7 +2,7 @@
 
 **Panel sterowania transceiverami krótkofalarskimi: CAT / CI-V po USB, audio z karty USB, duże widmo z wodospadem i Peak Hold, wirtualne pokrętło VFO, emisje cyfrowe i praca zdalna z telefonu.**
 
-Wersja 3.0.0 · autor: Tomasz Niedzielski, SQ9TN · licencja GPL-3.0-only
+Wersja 3.0.3 · autor: Tomasz Niedzielski, SQ9TN · licencja GPL-3.0-only
 
 **Gotowe programy i instrukcje (PL / EN) do pobrania: <https://strxdr.netlify.app>**
 
@@ -33,7 +33,7 @@ Używamy wyłącznie komend z oficjalnych instrukcji CAT / CI-V producentów.
 
 | Platforma | Stan | Uwagi |
 |---|---|---|
-| Windows 10 / 11 (64-bit) | wydanie | instalator `sTRXdr-3.0.0-setup.exe` |
+| Windows 10 / 11 (64-bit) | wydanie | instalator `sTRXdr-3.0.3-setup.exe` |
 | Linux x86_64 | **beta** | jeden plik AppImage, glibc 2.34+ |
 | macOS 13+ (Intel i Apple M) | **beta** | `sTRXdr.app` w zip, bez płatnego podpisu Apple Developer ID; jeszcze nie sprawdzona na prawdziwym Macu |
 | Telefon z Androidem | wydanie | panel w WebView, odsłuch w tle, PTT pod przyciskiem głośności, Android Auto (aplikacja multimedialna, bez nadawania) |

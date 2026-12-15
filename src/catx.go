@@ -90,6 +90,9 @@ var catRulesX = []catRule{
 	{regexp.MustCompile(`^VT[01];$`), "VT VC TUNE read (FTDX101D, 2308-L s. 24)"},
 	{regexp.MustCompile(`^VT[01][012][+-]\d;$`), "VT VC TUNE set P1 MAIN/SUB, P2 0 OFF 1 ON 2 Default (FTDX101D)"},
 	{regexp.MustCompile(`^EX0[1-6]0[1-6][0-2]\d;$`), "EX MENU read"},
+	// 3.0.3: DT DATE AND TIME - CAT FT-710 (ref ft710cat.txt), FTDX101 (docs/FTDX101_CAT.txt), FTDX10 (docs/FTDX10_CAT.txt)
+	{regexp.MustCompile(`^DT0\d{8};$`), "DT P1=0 Date yyyymmdd"},
+	{regexp.MustCompile(`^DT1([01]\d|2[0-3])[0-5]\d[0-5]\d;$`), "DT P1=1 Time UTC hhmmss (24 h)"},
 }
 
 var ssSetRe = regexp.MustCompile(`^SS0(5[0-9]|6[0-9A])0000;$`)

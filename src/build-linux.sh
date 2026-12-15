@@ -32,6 +32,7 @@ chmod +x "$APPDIR/AppRun"
 cp LICENSE "$APPDIR/usr/share/doc/sTRXdr/"
 cp -r licencje "$APPDIR/usr/share/doc/sTRXdr/"
 cp linux/99-strxdr.rules "$APPDIR/usr/share/doc/sTRXdr/"
+cp PRZECZYTAJ-READ-ME.txt "$APPDIR/usr/share/doc/sTRXdr/" # 3.0.3: emisje cyfrowe, nadzór operatora
 # glibc: binarka wymaga wersji z hosta budowania – wypisz najwyższą (zgodność dystrybucji)
 GL=$(objdump -T "$APPDIR/usr/bin/sTRXdr" 2>/dev/null | grep -o 'GLIBC_[0-9.]*' | sort -t. -k2,2n -k3,3n -u | tail -1)
 AI=$OUT/sTRXdr-$LABEL-x86_64.AppImage

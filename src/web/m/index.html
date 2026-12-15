@@ -7,8 +7,8 @@
 <link rel="manifest" href="/m/manifest.webmanifest">
 <meta name="theme-color" content="#07080a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="apple-touch-icon" href="/m/icon-192.png?v=3.0.2">
-<link rel="icon" href="/m/icon-192.png?v=3.0.2">
+<link rel="apple-touch-icon" href="/m/icon-192.png?v=3.0.3">
+<link rel="icon" href="/m/icon-192.png?v=3.0.3">
 <link rel="stylesheet" href="/m/m.css"><link rel="stylesheet" href="/supporters.css">
 <script>window.__errs=[];window.addEventListener("error",e=>__errs.push(e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno));</script>
 </head>
@@ -42,7 +42,7 @@
     <div class="bands" id="bands"></div>
   </div>
 </section>
-<nav class="tabs" id="tabs"><button data-v="spots">DX</button><button data-v="audio">AUDIO</button><button data-v="meters" data-t="tMeters">MIERNIKI</button><button data-v="log">LOG</button><button data-v="level" id="tabLevel">POZIOM</button></nav>
+<nav class="tabs" id="tabs"><button data-v="spots">DX</button><button data-v="audio">AUDIO</button><button data-v="meters" data-t="tMeters">MIERNIKI</button><button data-v="log">LOG</button><button data-v="level" id="tabLevel">POZIOM</button><button data-v="sweep">SWEEP</button></nav>
 <section class="pane" id="p-spots"><div class="dxf"><div class="seg sm" id="fMode"><button data-v="ALL" data-t="fAll">WSZ.</button><button data-v="CW">CW</button><button data-v="PHONE" data-t="fPh">FON.</button><button data-v="DIGI">DIGI</button></div><div class="seg sm" id="dxRange"><button data-v="view" data-t="inView">w widoku</button><button data-v="band" data-t="inBand">pasmo</button><button data-v="all" data-t="allF">wszystko</button></div></div><div id="spots"></div></section>
 <section class="pane" id="p-audio">
   <button class="big" id="aBtn">🔊 Włącz odbiór audio</button>
@@ -53,6 +53,7 @@
 </section>
 <section class="pane" id="p-meters"><div id="meters"></div></section>
 <section class="pane" id="p-level"><div class="lvrow"><span class="lbl" id="lvlL">poziom widma</span><b id="lvlV" class="mono"></b></div><input type="range" class="lvsl" id="lvl" min="-30" max="30"><div class="lvrow"><span class="lbl" id="rngL">zakres</span><b id="rngV" class="mono"></b></div><input type="range" class="lvsl" id="rng" min="50" max="200" step="5"></section>
+<section class="pane" id="p-sweep"><div class="row" id="swTab"></div></section>
 <section class="pane" id="p-log"><div class="row"><input id="lCall" placeholder="ZNAK" data-tp="callPh" autocomplete="off" spellcheck="false"><input id="lEx" placeholder="nr" data-tp="exPh" size="5"><button class="btn" id="lAdd">LOG</button></div><div id="lDupe" class="hint"></div><div id="log"></div></section>
 <footer>
   <div class="txinfo" id="txInfo"></div>
@@ -72,7 +73,10 @@
 <div id="toast"></div>
 <script src="/audio.js"></script>
 <script src="/m/i18n.js"></script>
+<script src="/smval.js"></script>
+<script src="/sweepui.js"></script>
 <script src="/m/m.js"></script>
+<script src="/updask.js"></script>
 <script src="/m/mapp.js"></script>
 <script src="/supporters.js"></script>
 </body>

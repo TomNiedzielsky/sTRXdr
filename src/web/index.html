@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="v1.css">
 <link rel="stylesheet" href="supporters.css">
-<link rel="icon" href="/m/icon-192.png?v=3.0.2">
+<link rel="icon" href="/m/icon-192.png?v=3.0.3">
 <script>window.__errs=[];window.addEventListener("error",e=>__errs.push(e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno));window.addEventListener("unhandledrejection",e=>__errs.push("promise: "+(e.reason&&e.reason.message||e.reason)));</script>
 </head>
 <body>
@@ -112,7 +112,7 @@
 </main>
 <div id="sideH" class="sideH"></div>
 <aside id="side">
-  <div class="tabs" id="sideTabs"><button data-v="dx">DX</button><button data-v="audio">AUDIO</button><button data-v="tx">TX</button><button data-v="cw" id="emTab" data-i="emTab">EMISJE</button><button data-v="qmb">QMB</button><button data-v="log">LOG</button><div class="subtabs" id="emTabs"><button data-v="cw">CW</button><button data-v="ft8">FT8</button><button data-v="psk31">PSK31</button><button data-v="rtty">RTTY</button><button data-v="sstv">SSTV</button><button data-v="fm">FM 10 m</button><button data-v="winlink">WINLINK</button></div></div>
+  <div class="tabs" id="sideTabs"><button data-v="dx">DX</button><button data-v="audio">AUDIO</button><button data-v="tx">TX</button><button data-v="cw" id="emTab" data-i="emTab">EMISJE</button><button data-v="qmb">QMB</button><button data-v="log">LOG</button><button data-v="sweep">SWEEP</button><div class="subtabs" id="emTabs"><button data-v="cw">CW</button><button data-v="ft8">FT8</button><button data-v="psk31">PSK31</button><button data-v="rtty">RTTY</button><button data-v="sstv">SSTV</button><button data-v="fm">FM 10 m</button><button data-v="winlink">WINLINK</button></div></div>
   <!-- DX -->
   <div class="pane" id="pane-dx">
     <div class="fbar">
@@ -240,7 +240,7 @@
     <div class="ft8cols mono"><span>UTC</span><span>dB</span><span>DT</span><span>Hz</span><span data-i="msg">Komunikat</span></div>
     <div class="ft8list mono" id="ft8List"></div>
     <div class="ft8st" id="ft8St"></div>
-    <div class="arow"><button class="btn warn" id="ft8CQ">CQ</button><button class="btn tog" id="ft8Auto" data-i="ft8Auto">Auto TX</button><button class="btn tog" id="ft8Ret" data-i="ft8Ret" data-ti="ft8RetT">Wróć do CQ</button><button class="btn" id="ft8Halt" data-i="halt">Stop TX</button><span class="sp"></span><span class="lbl">TX Hz</span><input id="ft8Hz" size="4" class="mono"><span class="seg sm" id="ft8Odd"><button data-v="0" data-i="even">parz.</button><button data-v="1" data-i="odd">nieparz.</button></span></div>
+    <div class="arow"><button class="btn warn" id="ft8CQ">CQ</button><button class="btn tog" id="ft8Auto" data-i="ft8Auto">Auto TX</button><button class="btn tog" id="ft8Ret" data-i="ft8Ret" data-ti="ft8RetT">Wróć do CQ</button><button class="btn tog" id="ft8Next" data-i="ft8Next">Dalej</button><button class="btn" id="ft8Halt" data-i="halt">Stop TX</button><span class="sp"></span><span class="lbl">TX Hz</span><input id="ft8Hz" size="4" class="mono"><span class="seg sm" id="ft8Odd"><button data-v="0" data-i="even">parz.</button><button data-v="1" data-i="odd">nieparz.</button></span></div>
     <div class="macros" id="ft8Macros"></div>
   </div>
   <!-- SSTV (1.0.3) -->
@@ -325,6 +325,7 @@
     </div>
   </div>
   <!-- LOG -->
+  <div class="pane" id="pane-sweep"><div class="abox"><div class="arow" id="swTab"></div></div></div>
   <div class="pane" id="pane-log">
     <div class="abox">
       <div class="arow"><span class="mini" id="lgCount"></span><span class="sp"></span><a class="btn sm" href="/api/log.adi" download data-i="adif">ADIF</a><button class="btn sm" id="cabBtn">Cabrillo</button><button class="btn sm" id="logImpBtn" data-i="logImp" data-ti="logImpT">Import</button><button class="btn sm" id="logBkBtn" data-i="logBk" data-ti="logBkT">Kopia</button><button class="btn sm" id="logClear" data-i="logClear">Wyczyść log</button><input type="file" id="logImpFile" accept=".adi,.adif,.cbr,.log,.txt" style="display:none"></div>
@@ -407,8 +408,8 @@
         <p class="hint warnh" id="rdIoInfo"></p>
       </div>
       <div id="rdSweep" class="subform">
-        <label><span data-i="rdSwSpan">Zakres sweepu</span><span class="ctl"><select id="rdSwSpan"><option value="20000">20 kHz</option><option value="50000" selected>50 kHz</option><option value="100000">100 kHz</option><option value="200000">200 kHz</option></select> <span data-i="rdSwStep">krok</span> <select id="rdSwStep"><option value="250">250 Hz</option><option value="500">500 Hz</option><option value="1000" selected>1 kHz</option><option value="2500">2,5 kHz</option><option value="5000">5 kHz</option></select></span></label>
-        <p class="hint" data-i="rdSwH">Sweep przestraja radio po kolei i czyta S-metr – działa z każdym radiem, ale na czas przebiegu przerywa odsłuch. Nie działa podczas nadawania, CW i modułów FT8/PSK31/SSTV/FM. Obraz odświeża się co kilka sekund.</p>
+        <label style="display:none"><span data-i="rdSwSpan">Zakres sweepu</span><span class="ctl"><select id="rdSwSpan"><option value="20000">20 kHz</option><option value="50000" selected>50 kHz</option><option value="100000">100 kHz</option><option value="200000">200 kHz</option></select> <span data-i="rdSwStep">krok</span> <select id="rdSwStep"><option value="250">250 Hz</option><option value="500">500 Hz</option><option value="1000" selected>1 kHz</option><option value="2500">2,5 kHz</option><option value="5000">5 kHz</option></select></span></label>
+        <p class="hint" data-i="rdSwH">Sweep przestraja radio po kolei w widocznym zakresie widma i czyta S-metr. Stop, bramka i ustawienia – przyciski nad widmem. Nie działa podczas nadawania, CW i modułów FT8/PSK31/SSTV/FM.</p>
       </div>
       <ul class="hint" id="rdNotes"></ul>
       <div class="row"><button class="btn warn" id="rdSave" data-i="rdSave">Zapisz i zastosuj</button><span class="mini" id="rdInfo"></span></div>
@@ -424,6 +425,7 @@
       <label class="chk" data-radio="ft710,ftdx101d"><input type="checkbox" id="catRts"> <span data-i="rts">RTS włączone (tylko jeśli w menu CAT-1 RTS = ENABLE)</span></label>
       <label class="chk"><input type="checkbox" id="catAuto"> <span data-i="auto">Łącz automatycznie przy starcie</span></label>
       <div class="row"><button class="btn warn" id="catConn" data-i="connect">Połącz CAT</button> <button class="btn" id="catDisc" data-i="disconnect">Rozłącz</button></div>
+      <div class="row" id="rigClockRow" style="display:none"><button class="btn" id="rigClock" data-i="rigClockB">Ustaw zegar radia</button></div>
       <div class="row" data-radio="ic7300,ftdx101d"><span class="lbl" data-i="drvCP">Sterownik USB (CP210x)</span><button class="btn sm" data-url="https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers">Silicon Labs CP210x</button></div>
       <div class="row" data-radio="ft710"><span class="lbl" data-i="drvL">Sterowniki widma (FTDI)</span><button class="btn sm" data-url="https://ftdichip.com/drivers/d2xx-drivers/">D2XX</button><button class="btn sm" data-url="https://ftdichip.com/products/ft4222h/">LibFT4222</button></div>
       <div class="row" data-radio="ft710"><button class="btn sm warn" id="ftdiPick" data-i="ftdiPick">Wskaż folder z bibliotekami FTDI</button><input type="file" id="ftdiDir" webkitdirectory multiple style="display:none"><span class="mini" id="ftdiSt"></span></div>
@@ -566,6 +568,7 @@
     <div class="form">
       <label><span data-i="cwLead">Spacje na początku CW (0–3)</span><span class="ctl"><input id="cwLeadIn" type="number" min="0" max="3" step="1" value="1" class="mono" size="3"></span></label>
       <label id="cwPortL" hidden><span>Port CW</span><span class="ctl"><select id="cwPort" class="ell"></select></span></label>
+      <label><span data-i="ft8PresL">Watchdog operatora FT8 (min)</span><span class="ctl"><input id="ft8Pres" type="number" min="1" max="30" step="1" value="6" class="mono" size="3"></span></label>
       <label class="chk"><input type="checkbox" id="cwPlanQ"> <span data-i="cwPlanL">Moduł CW: przy włączeniu ustaw QRG z planu pasma</span></label>
       <p class="hint" data-i="cwPlanH">Domyślnie wyłączone – moduł CW pracuje na bieżącej częstotliwości i przy wyłączeniu jej nie cofa.</p>
       <p class="hint" data-i="cwLeadH">Spacja na początku wiadomości to przerwa bez nośnej – chroni początek (SP1ABC, nie 1ABC). Przerwy między kawałkami długiego tekstu zamyka CW BK-IN DELAY (SD) z „CW conf”.</p>
@@ -609,7 +612,7 @@
       <div class="vername">sTRXdr</div>
       <div class="vernum mono"><span data-i="verL">Wersja</span> <b id="verV">—</b></div>
       <p class="mini"><span data-i="verBuild">Data zbudowania</span>: <span class="mono" id="verB">—</span></p>
-      <div class="updbox"><div class="row"><button class="btn warn sm" id="updBtn" data-i="updBtn" data-ti="updT">Sprawdź aktualizacje</button><span class="mini" id="updSt"></span></div>
+      <div class="updbox"><div class="row"><button class="btn warn sm" id="updBtn" data-i="updBtn" data-ti="updT">Sprawdź aktualizacje</button><label class="chk"><input type="checkbox" id="updAuto"> <span data-i="updAutoL">Sprawdzaj przy starcie</span></label><span class="mini" id="updSt"></span></div>
         <div class="row" id="updProg" hidden><div class="mbar wide"><i id="updProgI"></i></div><span class="mini mono" id="updProgT"></span></div>
         <p class="mini" id="updNotes" hidden></p></div>
       <p class="mini">Yaesu FT-710 · Yaesu FTDX101D · Icom IC-7300</p>
@@ -675,8 +678,10 @@
 <script src="cwtip.js"></script>
 <script src="cwqso.js"></script>
 <script src="i18n.js"></script>
+<script src="smval.js"></script>
 <script src="app.js"></script>
 <script src="panel.js"></script>
+<script src="sweepui.js"></script>
 <script src="v1.js"></script>
 <script src="radio.js"></script>
 <script src="sdrwiz.js"></script>
@@ -691,6 +696,7 @@
 <script src="smeter.js"></script>
 <script src="tlumacz.js"></script>
 <script src="winlink.js"></script>
+<script src="updask.js"></script>
 <script src="update.js"></script>
 <script src="uiperf.js"></script>
 <script src="supporters.js"></script>

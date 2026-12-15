@@ -124,8 +124,9 @@ func TestFT8TimelineReturnToCQ(t *testing.T) {
 		t.Fatalf("slot 4: %q", m)
 	}
 	ft8e.afterSend(s.slotUnix(4))
-	if m, ok := s.decide(6); !ok || m != "CQ SQ9TN JO90" {
-		t.Fatalf("powrót do CQ: %q %v", m, ok)
+	// 3.0.3 (t991u): po RR73 automat staje, „Dalej” podświetlone (CQ dopiero po naciśnięciu)
+	if m, ok := s.decide(6); ok || !ft8e.State().Next {
+		t.Fatalf("po RR73 ma stanąć z „Dalej”: %q %v", m, ok)
 	}
 	// ponowny R-raport od DL1ABC (nie usłyszał RR73) dostaje znów RR73, bez drugiego wpisu w logu
 	s.feed(7, slotAudio([]string{"SQ9TN DL1ABC R-08"}, []float64{1200}, []float64{0.3}), 14.6)
@@ -226,8 +227,8 @@ func TestFT8GridNotRR73(t *testing.T) {
 	}
 }
 
-// 2.0.2: przy Auto TX watchdog nie zatrzymuje – po 5 emisjach wraca do ostatniego CQ i nadaje dalej.
-func TestFT8WatchdogAutoTXGoesToCQ(t *testing.T) {
+// 3.0.3 (t991u): przy Auto TX watchdog też zatrzymuje (wcześniej powrót do CQ) – ostatnie CQ po „Dalej”.
+func TestFT8WatchdogAutoTXStopsUntilNext(t *testing.T) {
 	s := newFT8Sim(t, "SQ9TN")
 	setConfig(func(c *Config) { c.FT8.AutoTX, c.FT8.ReturnCQ = true, false })
 	odd := false
@@ -241,28 +242,25 @@ func TestFT8WatchdogAutoTXGoesToCQ(t *testing.T) {
 	for i := 1; i < 40; i += 2 {
 		ft8e.sequence(nil)
 		m, ok := s.decide(i)
-		if !ok {
-			t.Fatalf("Auto TX przerwał nadawanie po %d emisjach (%q)", sent, m)
-		}
 		if sent < ft8MaxTx {
-			if m != "K1ABC SQ9TN JO90" {
-				t.Fatalf("emisja %d: %q (chcę wywołanie K1ABC)", sent, m)
+			if !ok || m != "K1ABC SQ9TN JO90" {
+				t.Fatalf("emisja %d: %q %v (chcę wywołanie K1ABC)", sent, m, ok)
 			}
 			ft8e.afterSend(s.slotUnix(i))
 			sent++
 			continue
 		}
-		if m != "CQ DX SQ9TN JO90" {
-			t.Fatalf("po watchdogu chcę ostatnie CQ DX, jest %q", m)
+		if ok || !ft8e.State().Next {
+			t.Fatalf("po watchdogu ma stanąć z „Dalej”: %q %v", m, ok)
 		}
-		ft8e.afterSend(s.slotUnix(i))
+		ft8e.Next()
 		m2, ok2 := s.decide(i + 2)
 		if !ok2 || m2 != "CQ DX SQ9TN JO90" {
-			t.Fatalf("kolejne CQ DX: %q %v", m2, ok2)
+			t.Fatalf("po „Dalej” ostatnie CQ DX: %q %v", m2, ok2)
 		}
 		return
 	}
-	t.Fatal("nie doszedł do powrotu do CQ")
+	t.Fatal("nie doszedł do watchdoga")
 }
 
 // 2.0.2: po zatrzymaniu watchdoga (Auto TX wył.) kliknięcie CQ DX kasuje stan i znów nadaje.
@@ -292,8 +290,8 @@ func TestFT8CQDXAfterWatchdogStop(t *testing.T) {
 	}
 }
 
-// 2.0.2: przy Auto TX po zakończonym QSO wraca do CQ nawet gdy „Wróć do CQ” jest wyłączone.
-func TestFT8AutoTXReturnsToCQAfterQSO(t *testing.T) {
+// 3.0.3 (t991u): przy Auto TX po zakończonym QSO automat staje; CQ dopiero po „Dalej”.
+func TestFT8AutoTXNextAfterQSO(t *testing.T) {
 	s := newFT8Sim(t, "SQ9TN")
 	setConfig(func(c *Config) { c.FT8.AutoTX, c.FT8.ReturnCQ = true, false })
 	ft8e.CQ(false)
@@ -305,8 +303,35 @@ func TestFT8AutoTXReturnsToCQAfterQSO(t *testing.T) {
 		t.Fatalf("slot 4: %q", m)
 	}
 	ft8e.afterSend(s.slotUnix(4))
-	if m, ok := s.decide(6); !ok || m != "CQ SQ9TN JO90" {
-		t.Fatalf("Auto TX ma wrócić do CQ: %q %v", m, ok)
+	if m, ok := s.decide(6); ok || !ft8e.State().Next {
+		t.Fatalf("po QSO ma stanąć z „Dalej”: %q %v", m, ok)
+	}
+	ft8e.Next()
+	if m, ok := s.decide(8); !ok || m != "CQ SQ9TN JO90" {
+		t.Fatalf("po „Dalej” → CQ: %q %v", m, ok)
+	}
+}
+
+// 3.0.3 (t992u): watchdog obecności operatora – brak akcji dłużej niż ustawiony czas wyłącza nadawanie (CQ w kółko).
+func TestFT8PresenceWatchdog(t *testing.T) {
+	s := newFT8Sim(t, "SQ9TN")
+	setConfig(func(c *Config) { c.FT8.AutoTX, c.FT8.Presence = true, 6 })
+	ft8e.CQ(false)
+	if m, ok := s.decide(0); !ok || m != "CQ SQ9TN JO90" {
+		t.Fatalf("CQ: %q %v", m, ok)
+	}
+	ft8e.mu.Lock()
+	ft8e.alive = time.Now().Add(-7 * time.Minute)
+	ft8e.mu.Unlock()
+	if m, ok := s.decide(2); ok {
+		t.Fatalf("po 7 min bez akcji nie może nadawać: %q", m)
+	}
+	if st := ft8e.State(); st.TxOn || !strings.Contains(st.Why, "6 min") {
+		t.Fatalf("stan po watchdogu: %+v", st)
+	}
+	ft8e.CQ(false) // akcja operatora
+	if m, ok := s.decide(4); !ok || m != "CQ SQ9TN JO90" {
+		t.Fatalf("po akcji operatora: %q %v", m, ok)
 	}
 }
 

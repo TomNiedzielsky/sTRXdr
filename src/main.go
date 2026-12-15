@@ -31,7 +31,7 @@ import (
 	"github.com/gorilla/websocket"
 )
 
-const Version = "3.0.2" // jedyne źródło wersji: build.sh przepisuje ją do winres, instalatora i pakuj.py
+const Version = "3.0.3" // jedyne źródło wersji: build.sh przepisuje ją do winres, instalatora i pakuj.py
 
 // BuildDate: data budowania (UTC), ustawiana przez build.sh (-ldflags -X main.BuildDate=…);
 // bez tego – data pliku programu.
@@ -381,6 +381,16 @@ type cmdMsg struct {
 
 func jsonMsg(v any) []byte { b, _ := json.Marshal(v); return b }
 
+// meterNow: S-metr, PO i nadawanie z bieżącego stanu (wiadomość „m”).
+func meterNow() [3]int {
+	st := rigState()
+	tx := 0
+	if st.TX > 0 || st.RadioTX {
+		tx = 1
+	}
+	return [3]int{st.SM, st.PO, tx}
+}
+
 func toast(code, detail string) []byte {
 	return jsonMsg(map[string]string{"type": "toast", "code": code, "detail": detail})
 }
@@ -521,6 +531,10 @@ func serveWS(h *Hub, w http.ResponseWriter, r *http.Request) {
 	write(websocket.TextMessage, jsonMsg(map[string]any{"type": "config", "config": PublicConfig(c.Local)}))
 	tk := time.NewTicker(250 * time.Millisecond)
 	defer tk.Stop()
+	// 3.0.3 (t1039u–t1042u): S-metr/PO co 100 ms (mała wiadomość „m”, tylko przy zmianie; bez dodatkowych komend CAT)
+	mt := time.NewTicker(100 * time.Millisecond)
+	defer mt.Stop()
+	var lastM [3]int
 	lastPing := time.Now()
 	var spotVer uint64 = ^uint64(0)
 	lastSpots := time.Time{}
@@ -563,6 +577,13 @@ func serveWS(h *Hub, w http.ResponseWriter, r *http.Request) {
 		case b := <-c.frame:
 			if !write(websocket.BinaryMessage, b) {
 				return
+			}
+		case <-mt.C:
+			if m := meterNow(); m != lastM {
+				lastM = m
+				if !write(websocket.TextMessage, jsonMsg(map[string]any{"type": "m", "sm": m[0], "po": m[1], "tx": m[2] == 1})) {
+					return
+				}
 			}
 		case <-tk.C:
 			if !c.Local && !authorized(r) { // zdalny dostęp wyłączony / sesja usunięta

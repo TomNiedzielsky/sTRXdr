@@ -7,7 +7,7 @@ Object.assign(T.pl,{rxSelTip:"FTDX101D: którym odbiornikiem steruje program (MA
  rdHost:"Serwer rtl_tcp",rdFeed:"Sygnał do SDR",rdFeedRF:"w.cz. (antena / RX OUT) – SDR stroi się za VFO",rdFeedIF:"wyjście IF radia",rdIf:"Częstotliwość IF (Hz)",rdInv:"widmo odwrócone",
  rdOff:"Korekta (Hz) / ppm",rdGain:"Wzmocnienie (dB, 0 = auto)",rdDirect:"Direct sampling",rdDirQ:"Q (RTL-SDR V3 < 24 MHz)",rdRate:"Próbkowanie / szerokość widma",rdDrv:"Sterowniki i serwery",
  rdSdrH:"sTRXdr sam szuka i uruchamia serwer SDR (rtl_tcp dla RTL-SDR, rsp_tcp dla SDRplay) – nic nie uruchamiasz w CMD. Wybierz model SDR na górze, procedura krok po kroku pokaże się pod listą. „Zewnętrzny serwer” zaznacz tylko, gdy serwer działa na innym komputerze.",
- rdSwSpan:"Zakres sweepu",rdSwStep:"krok",rdSwConfirm:"Sweep S-metrem będzie PRZESTRAJAĆ częstotliwość VFO A radia (jak sam kręcił się w prawo i wracał) co kilka sekund. Włączyć tylko na czas tej sesji programu (po restarcie sweep jest znów wyłączony). Kontynuować?",rdSwH:"UWAGA: sweep PRZESTRAJA VFO radia (częstotliwość sama idzie w prawo i wraca) i czyta S-metr – działa z każdym radiem, ale na czas przebiegu przerywa odsłuch. Nie działa podczas nadawania, CW i modułów FT8/PSK31/SSTV/FM. Obraz odświeża się co kilka sekund.",
+ rdSwSpan:"Zakres sweepu",rdSwStep:"krok",rdSwConfirm:"Sweep S-metrem będzie PRZESTRAJAĆ VFO A radia w krótkich przerwach (zawsze wraca na Twoją częstotliwość). Włączony tylko na czas tej sesji programu (po restarcie sweep jest znów wyłączony). Kontynuować?",rdSwH:"Sweep przestraja radio po kolei w widocznym zakresie widma (tryb FIX) i czyta S-metr; zawsze wraca na Twoją częstotliwość. Stop, bramka i ustawienia – przyciski nad widmem. Nie działa podczas nadawania, CW i modułów FT8/PSK31/SSTV/FM.",
  rdSave:"Zapisz i zastosuj",rdH:"Zmiana radia nie wymaga ponownej instalacji. Ustawienia modułów (FT8, PSK31, SSTV, CW) są zapamiętywane osobno dla każdego radia. Funkcje, których wybrane radio nie ma, są ukryte.",
  rdSaved:"Zapisano – radio: ",rdBadCiv:"Adres CI-V: 02–DF (hex)",drvCP:"Sterownik USB (CP210x)",
  catHintIC:"CI-V: w radiu MENU > SET > Connectors > CI-V: CI-V USB Baud Rate taki jak w programie (do widma 115200), CI-V Address 94h (lub jak w Ustawienia → Radio). Bity stopu: 1. Kabel USB: CP2102 (sterownik Silicon Labs CP210x).",
@@ -16,7 +16,7 @@ Object.assign(T.pl,{rxSelTip:"FTDX101D: którym odbiornikiem steruje program (MA
  scFt:"FT-710: widmo z radia przez układ FT4222 (USB). Wymaga sterownika FTDI D2XX i LibFT4222 (Ustawienia → CAT) oraz w radiu SCU-LAN10 = ON.",
  scIc:"IC-7300: widmo przez CI-V (komenda 27). W radiu: MENU > SET > Connectors > CI-V: CI-V USB Port = Unlink from [REMOTE], CI-V USB Baud Rate = 115200; w programie (CAT) 115200 bd.",
  scDx:"FTDX101D nie wysyła widma przez USB/CAT. Wybierz zewnętrzny SDR (wyjście IF OUT albo RX OUT z tyłu radia). Sweep S-metrem jest tylko dla świadomych: przestraja VFO radia.",
- scSdr:"Zewnętrzny SDR przez protokół rtl_tcp (RTL-SDR, SDRplay RSP1B przez rsp_tcp).",scSw:"Sweep S-metrem – działa z każdym radiem, przerywa odsłuch.",scNone:"Bez widma – panel sterowania działa normalnie.",
+ scSdr:"Zewnętrzny SDR przez protokół rtl_tcp (RTL-SDR, SDRplay RSP1B przez rsp_tcp).",scSw:"Sweep S-metrem – działa z każdym radiem, tylko tryb FIX.",scNone:"Bez widma – panel sterowania działa normalnie.",
  ioNone:"To radio nie ma wyjścia IF ani RX OUT – SDR potrzebuje własnej anteny albo rozgałęźnika z ochroną przed mocą nadajnika (przełącznik/limiter). Nigdy nie podłączaj SDR bezpośrednio do gniazda antenowego radia!",
  ioIF:"Wyjście IF: ",ioRF:"Wyjście w.cz.: ",
  rdHamlib:"Inne radio (Hamlib)",hlMode:"Połączenie z rigctld",hlLocal:"własny rigctld (uruchamia sTRXdr)",hlExt:"zewnętrzny rigctld (host:port)",hlDl:"Pobierz Hamlib",
@@ -32,7 +32,7 @@ Object.assign(T.en,{rxSelTip:"FTDX101D: which receiver the program controls (MAI
  rdHost:"rtl_tcp server",rdFeed:"SDR input",rdFeedRF:"RF (antenna / RX OUT) – SDR follows the VFO",rdFeedIF:"radio IF output",rdIf:"IF frequency (Hz)",rdInv:"inverted spectrum",
  rdOff:"Correction (Hz) / ppm",rdGain:"Gain (dB, 0 = auto)",rdDirect:"Direct sampling",rdDirQ:"Q (RTL-SDR V3 < 24 MHz)",rdRate:"Sample rate / spectrum width",rdDrv:"Drivers and servers",
  rdSdrH:"sTRXdr finds and starts the SDR server itself (rtl_tcp for RTL-SDR, rsp_tcp for SDRplay) – nothing to run in CMD. Pick the SDR model at the top; the step-by-step procedure appears below it. Tick “External server” only when the server runs on another computer.",
- rdSwSpan:"Sweep range",rdSwStep:"step",rdSwConfirm:"The S-meter sweep will RETUNE the radio VFO A (it keeps running to the right and back) every few seconds. It is enabled only for this program session (after a restart the sweep is off again). Continue?",rdSwH:"WARNING: the sweep RETUNES the radio VFO (the frequency runs to the right and comes back) and reads the S-meter – works with any radio but interrupts listening during a pass. Paused while transmitting, in CW and in the FT8/PSK31/SSTV/FM modules. The picture refreshes every few seconds.",
+ rdSwSpan:"Sweep range",rdSwStep:"step",rdSwConfirm:"The S-meter sweep will RETUNE the radio VFO A in short gaps (it always returns to your frequency). It is enabled only for this program session (after a restart the sweep is off again). Continue?",rdSwH:"The sweep retunes the radio step by step across the visible spectrum range (FIX mode) and reads the S-meter; it always returns to your frequency. Stop, gate and settings – buttons above the spectrum. It does not run during TX, CW or the FT8/PSK31/SSTV/FM modules.",
  rdSave:"Save and apply",rdH:"Changing the radio does not need a reinstall. Module settings (FT8, PSK31, SSTV, CW) are kept separately for each radio. Functions the selected radio lacks are hidden.",
  rdSaved:"Saved – radio: ",rdBadCiv:"CI-V address: 02–DF (hex)",drvCP:"USB driver (CP210x)",
  catHintIC:"CI-V: in the radio MENU > SET > Connectors > CI-V: CI-V USB Baud Rate same as here (115200 for the spectrum), CI-V Address 94h (or as in Settings → Radio). Stop bits: 1. USB cable: CP2102 (Silicon Labs CP210x driver).",
@@ -41,7 +41,7 @@ Object.assign(T.en,{rxSelTip:"FTDX101D: which receiver the program controls (MAI
  scFt:"FT-710: spectrum from the radio via the FT4222 chip (USB). Needs FTDI D2XX and LibFT4222 drivers (Settings → CAT) and SCU-LAN10 = ON in the radio.",
  scIc:"IC-7300: spectrum over CI-V (command 27). In the radio: MENU > SET > Connectors > CI-V: CI-V USB Port = Unlink from [REMOTE], CI-V USB Baud Rate = 115200; set 115200 baud in CAT here.",
  scDx:"FTDX101D does not send spectrum data over USB/CAT. Choose an external SDR (IF OUT or RX OUT on the rear panel). The S-meter sweep is for deliberate use only: it moves the radio VFO.",
- scSdr:"External SDR via the rtl_tcp protocol (RTL-SDR, SDRplay RSP1B via rsp_tcp).",scSw:"S-meter sweep – works with any radio, interrupts listening.",scNone:"No spectrum – the control panel works normally.",
+ scSdr:"External SDR via the rtl_tcp protocol (RTL-SDR, SDRplay RSP1B via rsp_tcp).",scSw:"S-meter sweep – works with any radio, FIX mode only.",scNone:"No spectrum – the control panel works normally.",
  ioNone:"This radio has no IF or RX OUT – the SDR needs its own antenna or a splitter with TX protection (switch/limiter). Never connect an SDR directly to the radio's antenna jack!",
  ioIF:"IF output: ",ioRF:"RF output: ",
  rdHamlib:"Other radio (Hamlib)",hlMode:"rigctld connection",hlLocal:"own rigctld (started by sTRXdr)",hlExt:"external rigctld (host:port)",hlDl:"Download Hamlib",
@@ -81,7 +81,9 @@ function applyRadio(r){if(!r||!r.caps)return;window.RADIO=r;const c=r.caps,h=c.h
   const builtin=r.conf&&r.conf.scope==="builtin";
   // 2.0.0 (t517–t523): belka SPAN także na FTDX101D z SDR (SS05/SS06 z instrukcji CAT FTDX101 s. 23; span z radia = szerokość widma SDR) i na IC-7300 (27 15/27 14)
   const spanBar=h.spanCtl!==false&&(builtin||(SS_SDR.includes(id)&&r.conf&&r.conf.scope==="sdr"));
-  show($("spanSeg"),spanBar);show($("scopeSeg"),spanBar);show($("cropWrap"),spanBar&&id==="ft710");
+  const sweepSrc=r.conf&&r.conf.scope==="sweep";
+  show($("spanSeg"),spanBar);show($("scopeSeg"),spanBar||sweepSrc);
+  {const cb=$("scopeSeg").querySelector('[data-v="4"]');if(cb)cb.disabled=!!sweepSrc} // 3.0.3 (t985u): sweep tylko w trybie FIXshow($("rigClockRow"),!!h.clock); // 3.0.3: DT tylko w radiach z DT w instrukcji CATshow($("cropWrap"),spanBar&&id==="ft710");
   {const c8=$("spanSeg").querySelector('[data-v="8c"]');show(c8,spanBar&&id==="ft710")}
   {const v=r.rxSub?"sub":"main";document.querySelectorAll("#rxSelSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
   fillForm(r);formVis()}

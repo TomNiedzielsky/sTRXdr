@@ -48,8 +48,13 @@ func TestFT8SeqClickCQFull(t *testing.T) {
 	if st := ft8e.State(); st.TxMsg != "K1ABC SQ9TN 73" {
 		t.Fatalf("w trakcie nadawania 73 pole TX nie może przeskoczyć na CQ: %q", st.TxMsg)
 	}
-	if m, ok := s.decide(8); !ok || m != "CQ DX SQ9TN JO90" {
-		t.Fatalf("slot 8 – powrót do CQ DX po QSO: %q %v", m, ok)
+	// 3.0.3 (t991u): po QSO automat staje; powrót do CQ DX po „Dalej”
+	if m, ok := s.decide(8); ok || !ft8e.State().Next {
+		t.Fatalf("slot 8 – po QSO ma stanąć z „Dalej”: %q %v", m, ok)
+	}
+	ft8e.Next()
+	if m, ok := s.decide(10); !ok || m != "CQ DX SQ9TN JO90" {
+		t.Fatalf("slot 10 – po „Dalej” CQ DX: %q %v", m, ok)
 	}
 }
 
@@ -78,9 +83,13 @@ func TestFT8SeqClickReplyAndRR73(t *testing.T) {
 		t.Fatalf("powtórzony R-raport → RR73: %q %v", m, ok)
 	}
 	ft8e.afterSend(s.slotUnix(6))
-	// cisza / 73 → CQ
-	if m, ok := s.decide(8); !ok || m != "CQ SQ9TN JO90" {
-		t.Fatalf("po RR73 bez odpowiedzi → CQ: %q %v", m, ok)
+	// cisza / 73 → stop i „Dalej” (3.0.3), CQ po naciśnięciu
+	if m, ok := s.decide(8); ok || !ft8e.State().Next {
+		t.Fatalf("po RR73 bez odpowiedzi ma stanąć z „Dalej”: %q %v", m, ok)
+	}
+	ft8e.Next()
+	if m, ok := s.decide(10); !ok || m != "CQ SQ9TN JO90" {
+		t.Fatalf("po „Dalej” → CQ: %q %v", m, ok)
 	}
 	if len(ft8e.State().Logged) != 1 {
 		t.Fatalf("QSO zalogowane raz: %v", ft8e.State().Logged)
@@ -104,8 +113,16 @@ func TestFT8SeqReplyToCQReport(t *testing.T) {
 	}
 	ft8e.afterSend(s.slotUnix(5))
 	s.feed(6, slotAudio([]string{"SQ9TN OK1XYZ 73"}, []float64{900}, []float64{0.3}), 14.6)
-	if m, ok := s.decide(7); !ok || m != "CQ SQ9TN JO90" {
-		t.Fatalf("po 73 → CQ: %q %v", m, ok)
+	// 3.0.3 (t991u): po zakończonym QSO automat staje – CQ dopiero po „Dalej”
+	if m, ok := s.decide(7); ok {
+		t.Fatalf("po 73 bez „Dalej” nie może nadawać: %q", m)
+	}
+	if !ft8e.State().Next {
+		t.Fatal("po 73 „Dalej” ma być podświetlone")
+	}
+	ft8e.Next()
+	if m, ok := s.decide(9); !ok || m != "CQ SQ9TN JO90" || ft8e.State().Next {
+		t.Fatalf("po „Dalej” → CQ: %q %v", m, ok)
 	}
 }
 
@@ -122,8 +139,13 @@ func TestFT8SeqNextSlotSendsSelected(t *testing.T) {
 		}
 		ft8e.afterSend(s.slotUnix(idx))
 	}
-	if m, ok := s.decide(2 + 2*ft8MaxTx); !ok || m != "CQ DX SQ9TN JO90" {
-		t.Fatalf("po %d emisjach bez odpowiedzi → CQ DX: %q %v", ft8MaxTx, m, ok)
+	// 3.0.3 (t991u): po watchdogu sekwencja staje także przy Auto TX; CQ DX po „Dalej”
+	if m, ok := s.decide(2 + 2*ft8MaxTx); ok || !ft8e.State().Next {
+		t.Fatalf("po %d emisjach bez odpowiedzi ma stanąć: %q %v", ft8MaxTx, m, ok)
+	}
+	ft8e.Next()
+	if m, ok := s.decide(4 + 2*ft8MaxTx); !ok || m != "CQ DX SQ9TN JO90" {
+		t.Fatalf("po „Dalej” → CQ DX: %q %v", m, ok)
 	}
 }
 

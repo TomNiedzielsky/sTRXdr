@@ -14,6 +14,7 @@ package main
 import (
 	"errors"
 	"log"
+	"maps"
 	"strings"
 	"sync"
 	"time"
@@ -118,6 +119,19 @@ func newDriver(id string) Driver {
 
 // capsOf: możliwości radia bez sięgania do ustawień (bezpieczne pod blokadą konfiguracji).
 func capsOf(id string) Caps {
+	c := capsOfDrv(id)
+	if rigClockModels[c.ID] { // 3.0.3: przycisk „Ustaw zegar radia” tylko przy DT w instrukcji CAT
+		h := maps.Clone(c.Has)
+		if h == nil {
+			h = map[string]bool{}
+		}
+		h["clock"] = true
+		c.Has = h
+	}
+	return c
+}
+
+func capsOfDrv(id string) Caps {
 	if p := yaesuProfs[id]; p != nil {
 		return (&ftdx101Drv{p: p}).Caps()
 	}
@@ -303,6 +317,7 @@ func normalizeRadio(c *Config) {
 	if r.SweepStep < 100 || r.SweepStep > 10000 {
 		r.SweepStep = 1000
 	}
+	r.Sweep.norm()
 }
 
 // switchRadio: zmiana radia – zapisuje konfiguracje modułów bieżącego radia i wczytuje konfiguracje nowego.
@@ -345,8 +360,9 @@ func applyRadioCfg(h *Hub, n RadioConf) {
 	old := getConfig()
 	cf := setConfig(func(cc *Config) {
 		switchRadio(cc, n.Model)
-		m := cc.Radio.Model
+		m, sw := cc.Radio.Model, cc.Radio.Sweep
 		cc.Radio = n
+		cc.Radio.Sweep = sw // 3.0.3: ustawienia sweepu z okienka nad widmem, nie z formularza
 		cc.Radio.Model = m
 		cc.Radio.SweepOK = n.Scope == "sweep" // sweep tylko po wyborze użytkownika (Zapisz z wybranym „Sweep S-metrem”)
 	})

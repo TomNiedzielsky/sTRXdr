@@ -43,7 +43,8 @@ type Status struct {
 	Remote     RemoteInfo   `json:"remote"`
 	Keyer      [4]bool      `json:"keyer"`
 	LogVer     uint64       `json:"logVer"`
-	ParamHex   string       `json:"paramHex"` // surowy blok parametrów ostatniej ramki (diagnostyka)
+	Sweep      *SweepState  `json:"sweep,omitempty"` // 3.0.3: sweep S-metrem (tylko gdy jest źródłem widma)
+	ParamHex   string       `json:"paramHex"`        // surowy blok parametrów ostatniej ramki (diagnostyka)
 }
 
 type Source interface {
@@ -89,6 +90,7 @@ func (h *Hub) Snapshot() Status {
 	s.Remote = clients.Info()
 	s.Keyer = keyerHasCached()
 	s.LogVer = logbook.Ver()
+	s.Sweep = sweep.State()
 	h.mu.Lock()
 	s.ParamHex = hex.EncodeToString(h.param[:])
 	h.mu.Unlock()

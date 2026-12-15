@@ -94,7 +94,8 @@ type Config struct {
 		TxHz     int  `json:"txHz"`
 		AutoSeq  bool `json:"autoSeq"`
 		AutoLog  bool `json:"autoLog"`
-		AutoTX   bool `json:"autoTx"` // automatyczne nadawanie w FT8 (gdy radio spełnia warunki)
+		Presence int  `json:"presence"` // 3.0.3 (t992u): watchdog obecności operatora (min, domyślnie 6)
+		AutoTX   bool `json:"autoTx"`   // automatyczne nadawanie w FT8 (gdy radio spełnia warunki)
 		Power    int  `json:"power"`
 		Slot     int  `json:"slot"`               // 0 parzysty, 1 nieparzysty, -1 auto
 		ReturnCQ bool `json:"returnCq,omitempty"` // 2.0.1: po zakończonym QSO wróć do CQ (domyślnie wył.)
@@ -146,7 +147,8 @@ type RadioConf struct {
 	VCTuneSub  bool       `json:"vcTuneSub"`
 	SDR        SDRConf    `json:"sdr"`
 	SweepSpan  int        `json:"sweepSpan"` // Hz (sweep S-metrem)
-	SweepStep  int        `json:"sweepStep"` // Hz
+	SweepStep  int        `json:"sweepStep"` // Hz (do 3.0.2; od 3.0.3 krok w Sweep)
+	Sweep      SweepConf  `json:"sweepUI"`   // 3.0.3: okienko sweepu nad widmem (sweep.go)
 	Hamlib     HamlibConf `json:"hamlib"`    // 2.2.1 (E8): profil „Inne radio (Hamlib)” (drv_hamlib.go)
 	SweepOK    bool       `json:"-"`         // 1.0.4: sweep przestraja VFO radia – tylko na czas bieżącej sesji po świadomym wyborze; po restarcie zawsze wyłączony (dziennik testera: VFO A „uciekało” z SweepSource.Run)
 }
@@ -214,6 +216,7 @@ func defaultConfig() Config {
 	c.Cluster.Node = DefaultNodes[0]
 	// 2.1.0: bez domyślnego znaku (do 2.0.5 wpisany był SQ9TN – eksport logu dostawał cudzy znak).
 	c.FT8.TxHz, c.FT8.AutoSeq, c.FT8.AutoLog, c.FT8.AutoTX, c.FT8.Power, c.FT8.Slot = 1500, true, true, true, 40, -1
+	c.FT8.Presence = 6
 	c.CW.WPM, c.CW.Hints, c.CW.Abbr, c.CW.Match = 22, true, true, true
 	c.Cluster.DXSummit = true
 	c.Cluster.HamQTH = true
@@ -230,6 +233,7 @@ func defaultConfig() Config {
 	c.Radio.Scope = "builtin"
 	c.Radio.SDR = SDRConf{Host: "127.0.0.1", Port: 1234, Feed: "rf", IFHz: 9005000, Rate: 2048000, Direct: 0, Span: 100000}
 	c.Radio.SweepSpan, c.Radio.SweepStep = 50000, 1000
+	c.Radio.Sweep.norm()
 	return c
 }
 

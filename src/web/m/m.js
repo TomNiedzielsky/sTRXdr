@@ -48,10 +48,12 @@ function connect(){
     const m=JSON.parse(e.data);
     switch(m.type){
       case "hello":myId=m.id;break;
-      case "status":status=m;rig=m.rig||{};onStatus();break;
+      case "status":status=m;rig=m.rig||{};SMV.feed(rig.sm,rig.po,rig.tx>0||rig.radioTx);onStatus();break;
+      case "m":SMV.feed(m.sm,m.po,m.tx);break; // 3.0.3: S-metr co 100 ms (smval.js)
       case "ptt":onPTT(m.ptt);break;
       case "config":cfg=m.config;renderTx();renderSpan();break;
       case "spots":spots=m.spots||[];renderSpots();break;
+      case "updInfo":window.onUpdInfo&&onUpdInfo(m);break; // 3.0.3: aplikacja Android (mapp.js)
       case "toast":toast(m.code==="tx_swr_err"?(S.lang==="pl"?"Nadawanie przerwane: SWR > "+m.detail+" – sprawdź antenę":"Transmission stopped: SWR > "+m.detail+" – check the antenna"):(m.code||"")+" "+(m.detail||""),/err|lost|only/.test(m.code));if(m.code==="auth_lost")location.href="/login.html?next=/m/";break;
       case "logAdded":loadLog();break;
     }};
@@ -81,9 +83,11 @@ function onFrame(buf){
   bins=b; drawSpec(); pushWF(); 
 }
 function size(c){const d=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}return [c.width,c.height,d]}
+// 3.0.3: sweep S-metrem – przyciski nad widmem i okienko ustawień (sweepui.js)
+const swUI=SweepUI({host:document.querySelector("section.scope"),tab:$("swTab"),send,lang:()=>S.lang});
 function drawSpec(){
   const [W,H,d]=size(spec);sc.clearRect(0,0,W,H);if(!F||!avg)return;
-  const n=avg.length,v=V(),span=v.sp,VS=v.s,bw=(F.end-F.start)/n,X=i=>(F.start+(i+.5)*bw-VS)/span*W,y=v=>H-Math.max(0,Math.min(1,(v-lo)/(hi-lo)))*H*0.92;
+  const n=avg.length,v=V();swUI.view(v.s,v.s+v.sp);const span=v.sp,VS=v.s,bw=(F.end-F.start)/n,X=i=>(F.start+(i+.5)*bw-VS)/span*W,y=v=>H-Math.max(0,Math.min(1,(v-lo)/(hi-lo)))*H*0.92;
   sc.strokeStyle="rgba(255,255,255,.06)";sc.lineWidth=1;sc.fillStyle="rgba(200,190,170,.6)";sc.font=`${10*d}px ui-monospace,monospace`;
   const step=[1e3,2e3,5e3,1e4,2e4,5e4,1e5,2e5,5e5].find(s=>span/s<=6)||1e6;
   for(let f=Math.ceil(VS/step)*step;f<VS+span;f+=step){const x=(f-VS)/span*W;sc.beginPath();sc.moveTo(x,0);sc.lineTo(x,H);sc.stroke();sc.fillText((f/1e6).toFixed(step>=1e4?2:3),x+2,H-3)}
@@ -121,6 +125,7 @@ for(const c of [spec,wf]){let sx=0,sv=0,moved=false,id=null;
   c.addEventListener("pointerdown",e=>{id=e.pointerId;try{c.setPointerCapture(id)}catch(_){}sx=e.clientX;sv=curVfo();moved=false});
   c.addEventListener("pointermove",e=>{if(id!==e.pointerId||!F)return;const dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;if(moved){const st=+S.step;const hz=sv-dx/c.clientWidth*V().sp;tuneTo(Math.round(hz/st)*st)}});
   c.addEventListener("pointerup",e=>{if(id!==e.pointerId)return;id=null;if(!moved&&F){
+    if(canTune())swUI.specTap(); // 3.0.3 (t1045u): sweep staje, obraz zamrożony
     // dotknięcie spotu?
     const vv=V(),f=vv.s+(e.offsetX/c.clientWidth)*vv.sp;const near=spots.find(s=>Math.abs(s.f-f)<vv.sp/40);
     if(near&&c===spec&&e.offsetY<50){spotTune(near);return}
@@ -144,10 +149,10 @@ seg("fMode","fMode",renderSpots);seg("dxRange","dxRange",renderSpots);
 
 // ---------- stan ----------
 function onStatus(){
-  const s=status;$("srcChip").textContent=(s.source||"").toUpperCase();
+  const s=status;swUI.update(s.sweep);$("srcChip").textContent=(s.source||"").toUpperCase();
   const vf=Date.now()-tuneT<800&&tuneHz?tuneHz:(rig.connected&&rig.fa?rig.fa:(F?F.vfo:0));if(vf)$("vfo").textContent=fmtVFO(vf);
   $("mode").textContent=CATMD[rig.md]||"—";renderSpan();
-  const tx=rig.tx>0;$("mLbl").textContent=tx?"PO":"S";const v=tx?rig.po:rig.sm;smSet(v,tx);
+  const tx=rig.tx>0;$("mLbl").textContent=tx?"PO":"S";
   $("modeSeg").querySelectorAll("button").forEach(b=>{const x=b.dataset.v,m=rig.md;b.classList.toggle("on",x===m||(x==="3"&&m==="7")||(x==="C"&&m==="8"))});
   const NV=new Set(["S","PO","SWR","ALC","COMP","VDD","IDD"]); // 1.0.6: bez surowych liczb przy tych paskach
   $("meters").innerHTML=[["S",rig.sm],["PO",rig.po],["SWR",rig.swr],["ALC",rig.alc],["COMP",rig.comp],["VDD",rig.vdd],["IDD",rig.idd]].map(([n,x])=>`<div class="mt${NV.has(n)?" nv":""}"><span class="lbl">${n}</span><div class="mbar"><i style="width:${x>0?Math.min(100,x/255*100):0}%"></i></div>${NV.has(n)?"":`<b class="mono">${x>=0?x:"—"}</b>`}</div>`).join("");
@@ -156,12 +161,11 @@ function onStatus(){
   $("ver").textContent="sTRXdr "+s.version;
 }
 let logVerSeen=-1;
-// S-metr: uśrednianie + kropka szczytu (2 s), skala 1…9, +10, +20, +60 (S9 ≈ 130, +60 ≈ 255 – do potwierdzenia na radiu)
-let smA=0,smP=0,smPT=0;
+// S-metr: płynne wskazanie i kropka szczytu (2 s) – wspólna balistyka smval.js (3.0.3); skala 1…9, +10, +20, +60 (S9 ≈ 130, +60 ≈ 255)
 {const pos=[1,3,5,7,9].map(x=>130*x/9/255).concat([10,20,60].map(d=>(130+125*d/60)/255));document.querySelectorAll("#sscale span").forEach((e,i)=>e.style.left=(pos[i]*100)+"%")}
-function smSet(v,tx){v=v>0?v:0;smA+=(v-smA)*(v>smA?0.5:0.2);const now=Date.now();if(smA>=smP){smP=smA;smPT=now}else if(now-smPT>2000)smP=Math.max(smA,smP-6);
+SMV.meter(r=>r.tx?r.po:r.sm,(smA,smP,tx)=>{
   $("sm").style.width=Math.min(100,smA/255*100)+"%";$("smPk").style.left=Math.min(100,smP/255*100)+"%";$("sscale").style.visibility=tx?"hidden":"";
-  $("smV").textContent=tx?"":(smA<=130?"S"+Math.round(smA/130*9):"+"+Math.round((smA-130)/125*60))}
+  $("smV").textContent=tx?"":(smA<=130?"S"+Math.round(smA/130*9):"+"+Math.round((smA-130)/125*60))});
 function renderSpots(){
   // YAE-29: zakres jak na komputerze – w widoku / pasmo / wszystko (domyślnie wszystko, jak dotąd); przy wybranej emisji „w widoku” = całe pasmo
   const list=spots.filter(s=>S.fMode==="ALL"||s.md===S.fMode), vf=curVfo(), bd=BANDR.find(b=>vf>=b[1]-20e3&&vf<=b[2]+20e3);

@@ -71,6 +71,11 @@ func nearestSpanIdx(span uint32) byte {
 
 // prepFrame: punkty (0–255) z zakresu start…end → ramka 850 binów w konwencji osi okna (span/0,93).
 func prepFrame(pts []float64, start, end uint32, center bool) *Frame {
+	return prepFrameN(pts, start, end, center, false)
+}
+
+// prepFrameN: jak prepFrame; nearest = każdy bin bierze najbliższy punkt pomiaru (3.0.3: sweep bez interpolacji).
+func prepFrameN(pts []float64, start, end uint32, center, nearest bool) *Frame {
 	f := &Frame{Prepared: true}
 	if len(pts) < 2 || end <= start {
 		return f
@@ -91,7 +96,9 @@ func prepFrame(pts []float64, start, end uint32, center bool) *Frame {
 		v := floor
 		if x >= 0 && x <= float64(len(pts)-1) {
 			k := int(x)
-			if k >= len(pts)-1 {
+			if nearest {
+				v = pts[int(x+0.5)]
+			} else if k >= len(pts)-1 {
 				v = pts[len(pts)-1]
 			} else {
 				fr := x - float64(k)
@@ -198,72 +205,7 @@ type SweepSource struct{}
 
 func (SweepSource) Name() string { return "sweep" }
 
-// sweepBusy: nie przemiatamy przy nadawaniu, CW, SWR-sweepie i modułach cyfrowych (strojenie popsułoby odbiór/nadawanie).
-func sweepBusy() bool {
-	st := rigState()
-	if st.RadioTX || st.TX != 0 || ptt.State().On || cwSending() || swrRunning() {
-		return true
-	}
-	return getConfig().Modes.Active != ""
-}
-
-func (SweepSource) Run(stop <-chan struct{}, h *Hub) {
-	if !getConfig().Radio.SweepOK {
-		// Sweep przestraja VFO radia (to właśnie „uciekająca w prawo” częstotliwość z 1.0.1) – tylko po świadomym wyborze.
-		h.SetState("idle", "none", "Widmo wyłączone (sweep wymaga wyboru w Ustawienia → Radio → Widmo)")
-		<-stop
-		return
-	}
-	h.SetState("ok", "sweep", "Sweep S-metrem: radio przestraja się po paśmie (odsłuch przerywany)")
-	for {
-		select {
-		case <-stop:
-			return
-		case <-time.After(1500 * time.Millisecond): // przerwa na odsłuch na własnym VFO
-		}
-		st := rigState()
-		if !st.Connected || st.Src != "cat" || sweepBusy() || st.FA == 0 {
-			continue
-		}
-		c := getConfig().Radio
-		center := st.FA
-		n := c.SweepSpan / c.SweepStep
-		if n < 10 {
-			n = 10
-		}
-		start := center - uint32(c.SweepSpan/2)
-		pts := make([]float64, n+1)
-		ok := true
-		for i := 0; i <= n && ok; i++ {
-			select {
-			case <-stop:
-				cat.Tune(center)
-				return
-			default:
-			}
-			if sweepBusy() {
-				ok = false
-				break
-			}
-			f := start + uint32(i*c.SweepStep)
-			if cat.Tune(f) != nil {
-				ok = false
-				break
-			}
-			time.Sleep(90 * time.Millisecond) // strojenie (co 40 ms) + odczyt SM0 w odpytywaniu
-			s := cat.State()
-			if s.FA != f { // użytkownik przestroił radio – przerwij przebieg
-				ok = false
-				break
-			}
-			pts[i] = float64(s.SM)
-		}
-		cat.Tune(center)
-		if ok {
-			h.Frame(prepFrame(pts, start, start+uint32(n*c.SweepStep), true))
-		}
-	}
-}
+// Run i pomiar: sweep.go (3.0.3).
 
 // ---------- zewnętrzny SDR (rtl_tcp) ----------
 
@@ -488,7 +430,7 @@ func sdrSession(stop <-chan struct{}, h *Hub) error {
 	setupFFT()
 	spanChk := time.Now()
 	lastTune := time.Now()
-	frameEvery := time.Second / 30
+	frameEvery := scopeFrameEv
 	lastFrame := time.Now()
 	var tel sdrTelemetry
 	tel.start = time.Now()

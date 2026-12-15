@@ -286,6 +286,7 @@ function onFrame(buf){
   if(typeof setCropHz==="function")setCropHz((+P.cropKhz||300)*1000);
   const crop=!!(P.crop300&&f.spanIdx===8), vw=zoomWin(viewWin(f,KAX,crop,cropSt),f); // wycinek z oficjalnego 500 kHz; 2.0.0: powiększenie programu
   if(!crop)cropSt.abs=null;
+  if(window.swUI)swUI.view(vw.s,vw.s+vw.sp); // 3.0.3: zakres sweepu = widoczny wycinek
   const vst=vw.s;
   const cs2=haveData?view.cs:vst;
   view={s0:reset||vw.sp!==view.span?vst:cs2,s1:vst,v0:reset?f.vfoA:cv,v1:f.vfoA,span:vw.sp,cs:reset||vw.sp!==view.span?vst:cs2,cv};
@@ -477,6 +478,7 @@ for(const el of [spec,wf]){
     if((e.ctrlKey||e.altKey)&&evX(e,el)>=SPEC_PADL&&canTune()){window.splitClick&&splitClick(Math.round(xToHz(el,evX(e,el))/10)*10);return}
     if(el===spec)for(const r of spotRects)if(evX(e,el)>=r.x&&evX(e,el)<=r.x+r.w&&evY(e,el)>=r.y&&evY(e,el)<=r.y+r.h){spotClick(r.s);return}
     if(evX(e,el)<SPEC_PADL)return;
+    if(window.swUI)swUI.specTap(); // 3.0.3 (t1045u): sweep staje, obraz zamrożony
     tuneTo(tuneTarget(xToHz(el,evX(e,el))));
   });
   el.addEventListener("wheel",e=>{
@@ -700,7 +702,9 @@ function connect(){
     const m=JSON.parse(e.data);
     window.onMsg&&window.onMsg(m);
     switch(m.type){
-      case "status":status=m;renderStatus();window.onStatus&&window.onStatus(m);break;
+      case "status":status=m;{const r=m.rig||{};SMV.feed(r.sm,r.po,r.tx>0||r.radioTx)}renderStatus();window.onStatus&&window.onStatus(m);break;
+      case "m":SMV.feed(m.sm,m.po,m.tx);break; // 3.0.3: S-metr co 100 ms (smval.js)
+      case "sweepMute":if(typeof host!=="undefined")host.sweepMute(m.on);break; // 3.0.3: pomiary sweepu poza QRG
       case "spots":spots=m.spots||[];spotNow=m.now||Date.now();renderDX();break;
       case "ports":fillPorts(m.ports);break;
       case "config":applyConfig(m.config);break;

@@ -49,6 +49,7 @@ type FT8State struct {
 	Why     string   `json:"why,omitempty"` // dlaczego nie nadaje (warunki radia)
 	NTP     any      `json:"ntp"`
 	Logged  []string `json:"logged,omitempty"`
+	Next    bool     `json:"next,omitempty"` // 3.0.3 (t991u): QSO zakończone – automat czeka na „Dalej”
 }
 
 type FT8Engine struct {
@@ -71,8 +72,9 @@ type FT8Engine struct {
 	seen      map[int64]map[string]bool
 	pm        sync.Mutex
 	pn        int
-	cqPref    string // 2.0.2: ostatni wariant CQ / CQ DX / CQ POTA
-	cqNext    bool   // 2.0.4: po zakończonym QSO wróć do CQ dopiero przy decyzji o następnym slocie (nie w trakcie nadawania)
+	cqPref    string    // 2.0.2: ostatni wariant CQ / CQ DX / CQ POTA
+	alive     time.Time // 3.0.3 (t992u): ostatnia akcja operatora (watchdog obecności)
+	cqNext    bool      // 2.0.4: po zakończonym QSO wróć do CQ dopiero przy decyzji o następnym slocie (nie w trakcie nadawania)
 }
 
 const (
@@ -130,6 +132,8 @@ func myGrid() string {
 func (e *FT8Engine) Start() {
 	e.mu.Lock()
 	e.active = true
+	e.alive = time.Now()
+	e.st.Next = false
 	e.raw = nil
 	e.slot = 0
 	e.st.Active = true
@@ -305,6 +309,7 @@ func (e *FT8Engine) Call(m FT8Msg) {
 	defer e.mu.Unlock()
 	e.st.DX, e.st.DXGrid, e.st.Tries = m.From, m.Grid, 0
 	e.st.Why = ""
+	e.alive, e.st.Next = time.Now(), false
 	e.cqNext = false
 	e.st.TxOdd = !m.Odd
 	e.st.RptS = fmtRpt(m.SNR)
@@ -350,6 +355,35 @@ func (e *FT8Engine) CQ(odd bool) {
 	e.cqPref = "CQ"
 	e.goCQLocked()
 	e.st.TxOdd = odd
+	e.alive, e.st.Next = time.Now(), false
+}
+
+// Next: 3.0.3 (t991u) – przycisk „Dalej”: po zakończonym QSO operator pozwala na kolejne CQ.
+func (e *FT8Engine) Next() {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	e.alive, e.st.Next = time.Now(), false
+	e.goCQLocked()
+}
+
+// Alive: 3.0.3 (t992u) – akcja operatora w oknie (mysz, klawiatura, dotyk) kasuje watchdog obecności.
+func (e *FT8Engine) Alive() {
+	e.mu.Lock()
+	e.alive = time.Now()
+	e.mu.Unlock()
+}
+
+// absentLocked: brak akcji operatora dłużej niż ustawiony czas (domyślnie 6 min) – nadawanie wyłączone.
+func (e *FT8Engine) absentLocked() bool {
+	return !e.alive.IsZero() && time.Since(e.alive) > time.Duration(ft8PresenceMin())*time.Minute
+}
+
+func ft8PresenceMin() int {
+	m := getConfig().FT8.Presence
+	if m < 1 || m > 30 {
+		m = 6
+	}
+	return m
 }
 
 // OnAutoTX: włączenie Auto TX kasuje watchdog; po zatrzymaniu sekwencji wraca do CQ i nadaje dalej.
@@ -357,6 +391,7 @@ func (e *FT8Engine) OnAutoTX(on bool) {
 	e.mu.Lock()
 	defer e.mu.Unlock()
 	e.st.Tries = 0
+	e.alive = time.Now()
 	if strings.Contains(e.st.Why, "sekwencja zatrzymana") || strings.Contains(e.st.Why, "5 emisjach") {
 		e.st.Why = ""
 	}
@@ -383,7 +418,9 @@ func (e *FT8Engine) Halt() {
 func (e *FT8Engine) SetTx(msg string, hz int, odd *bool) {
 	e.mu.Lock()
 	defer e.mu.Unlock()
+	e.alive = time.Now()
 	if msg != "" {
+		e.st.Next = false
 		e.st.TxMsg = strings.ToUpper(cleanStr(msg, 37))
 		e.st.Tries = 0
 		e.st.Why = ""
@@ -473,11 +510,16 @@ func ft8Waiting(step string) bool {
 // returnCQLocked: po zakończonym QSO (Auto TX albo „Wróć do CQ”) – CQ w następnym moim slocie.
 // 2.0.4: nie podmieniamy TxMsg od razu (w trakcie nadawania 73/RR73 pole TX pokazywało CQ DX);
 // powrót wykonuje plan() przy decyzji o następnym slocie.
+// 3.0.3 (t991u, przepisy: brak w pełni bezobsługowych łączności): po zakończonym QSO automat staje – przycisk „Dalej”
+// się podświetla, kolejne CQ dopiero po jego naciśnięciu (Next). Bez Auto TX / „Wróć do CQ” RR73 powtarza się jak dotąd.
 func (e *FT8Engine) returnCQLocked() {
-	if !getConfig().FT8.AutoTX && !getConfig().FT8.ReturnCQ {
-		return
+	e.cqNext = false
+	if getConfig().FT8.AutoTX || getConfig().FT8.ReturnCQ {
+		e.st.TxOn = false
 	}
-	e.cqNext = true
+	if !e.st.TxOn {
+		e.st.Next = true
+	}
 }
 
 // advanceLocked: następny krok sekwencji po wiadomości od DX skierowanej do mnie.
@@ -490,6 +532,7 @@ func (e *FT8Engine) advanceLocked(m FT8Msg) {
 	}
 	e.st.Tries = 0
 	e.cqNext = false
+	e.st.Next = false
 	if e.st.RptS == "" {
 		e.st.RptS = fmtRpt(m.SNR)
 	}
@@ -506,9 +549,6 @@ func (e *FT8Engine) advanceLocked(m FT8Msg) {
 		e.st.Step = "done"
 		e.st.TxOn = false
 		e.returnCQLocked()
-		if e.cqNext {
-			e.goCQLocked() // 73 od DX odebrane w jego slocie – od razu CQ (nie nadajemy teraz)
-		}
 	case strings.HasPrefix(last, "R") && reRpt.MatchString(last):
 		e.st.RptR = strings.TrimPrefix(last, "R")
 		e.st.TxMsg = fmt.Sprintf("%s %s RR73", dx, me)
@@ -564,10 +604,8 @@ func (e *FT8Engine) afterSend(slot int64) {
 	switch e.st.Step {
 	case "73":
 		e.st.Step = "done"
+		e.st.TxOn = false
 		e.returnCQLocked()
-		if !e.cqNext {
-			e.st.TxOn = false
-		}
 	case "rr73":
 		// QSO zalogowane przy RR73; jeśli DX powtórzy R-raport, advanceLocked ustawi znów RR73,
 		// w przeciwnym razie (73 albo cisza) plan() wróci do CQ w następnym moim slocie
@@ -579,22 +617,17 @@ func (e *FT8Engine) afterSend(slot int64) {
 // plan: decyzja TX dla slotu (po dekodzie poprzedniego slotu). ok=false → nic nie nadajemy.
 func (e *FT8Engine) plan(slot int64) (msg string, hz int, ok bool) {
 	e.mu.Lock()
-	par := ((slot/15)%2 == 1) == e.st.TxOdd
-	if par && e.active && (e.cqNext || (e.st.Step == "rr73" && e.st.Tries >= 1 && (getConfig().FT8.AutoTX || getConfig().FT8.ReturnCQ))) {
-		// 2.0.4: QSO skończone (wysłane 73 / RR73 bez ponownego R-raportu) – teraz, przy decyzji, wracamy do CQ
-		e.goCQLocked()
-	}
 	want := e.active && e.st.TxOn && e.st.TxMsg != "" && ((slot/15)%2 == 1) == e.st.TxOdd
 	if want && ft8Waiting(e.st.Step) && e.st.Tries >= ft8MaxTx { // watchdog: ft8MaxTx emisji bez odpowiedzi
-		if getConfig().FT8.AutoTX {
-			// przy Auto TX nie zatrzymujemy – wracamy do ostatniego CQ i nadajemy dalej
-			e.goCQLocked()
-			want = e.active && e.st.TxOn && e.st.TxMsg != "" && ((slot/15)%2 == 1) == e.st.TxOdd
-		} else {
-			e.st.TxOn = false
-			e.st.Why = "brak odpowiedzi po 5 emisjach – sekwencja zatrzymana"
-			want = false
-		}
+		// 3.0.3 (t991u): także przy Auto TX sekwencja staje (wcześniej powrót do CQ) – dalej po „Dalej”
+		e.st.TxOn, e.st.Next = false, true
+		e.st.Why = "brak odpowiedzi po 5 emisjach – sekwencja zatrzymana"
+		want = false
+	}
+	if want && e.absentLocked() { // 3.0.3 (t992u): watchdog obecności operatora (CQ w kółko, urwane QSO)
+		e.st.TxOn = false
+		e.st.Why = fmt.Sprintf("brak akcji operatora przez %d min – nadawanie wyłączone", ft8PresenceMin())
+		want = false
 	}
 	msg, hz = e.st.TxMsg, e.st.TxHz
 	e.mu.Unlock()
@@ -663,7 +696,7 @@ func (e *FT8Engine) lateMsg(slot int64, sent string) (string, int) {
 	if !e.active || !e.st.TxOn || e.st.TxMsg == "" || e.st.TxMsg == sent || ((slot/15)%2 == 1) != e.st.TxOdd {
 		return "", 0
 	}
-	if ft8Waiting(e.st.Step) && e.st.Tries >= ft8MaxTx {
+	if (ft8Waiting(e.st.Step) && e.st.Tries >= ft8MaxTx) || e.absentLocked() {
 		return "", 0
 	}
 	return e.st.TxMsg, e.st.TxHz

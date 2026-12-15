@@ -226,6 +226,8 @@ class S710Host {
     if (this.rx) this.rx.node.port.postMessage({ t: "set", p: { txMute: on && !!this.dsp.muteOnTx } }); // wyciszenie tylko przy PTT programu (jak w becie i s710dr)
     this.gateOpen = on;
   }
+  // 3.0.3 (t989u b): sweep S-metrem – wyciszenie odsłuchu (także telefonu) na czas pomiarów poza częstotliwością użytkownika
+  sweepMute(on) { if (this.rx) this.rx.node.port.postMessage({ t: "set", p: { swMute: !!on } }); }
   // Wyjście toru TX jest fizycznie odpięte od urządzenia (kodek radia), gdy żadne PTT nie jest aktywne – do radia nie idzie nawet cyfrowa cisza.
   _txOutLink(open) {
     const t = this.tx; if (!t) return;
