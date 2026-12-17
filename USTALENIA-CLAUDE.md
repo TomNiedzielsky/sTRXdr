@@ -57,3 +57,7 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
 Lista próśb przekazana Tomkowi: kompletne źródła (w tym strona Netlify), aktualny `.nsi`, brakujące
 dokumenty (`ARCHITEKTURA.md`, `MAPA-FUNKCJI.md`, `USTALENIA.md`, `ANALIZA.md`, `docs/SCU-LAN10.md`),
 notatka `PRZEKAZANIE.md` (otwarte zadania, znane błędy, testerzy, proces wydania, wersje narzędzi).
+
+Grok wrzuci całą swoją wiedzę do folderu `C:\Users\AWENA\Desktop\sTRXdr_AI` na komputerze Tomka
+(DESKTOP-TFU7GT0, dostęp przez Remote Control). Claude ma to przejrzeć i uporządkować po swojemu
+(do repozytorium i tych plików z ustaleniami).
