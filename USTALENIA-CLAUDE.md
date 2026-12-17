@@ -32,7 +32,8 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
 - Stan: GitHub `main` = 3.0.4 + robocze 3.0.5, testy OK (także GitHub Actions).
-- Następny krok: podział dużych plików (lista w `CLAUDE.md`), zaczynając od najmniej ryzykownych.
+- Podział dużych plików trwa (lista w `CLAUDE.md`). Zrobione: `cluster.go` → + `clusterparse.go`.
+  Następny: kolejny najmniej ryzykowny plik z listy (np. `catx.go`, `sdrsrv.go`).
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
 ## Wydania

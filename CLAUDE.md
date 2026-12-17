@@ -54,7 +54,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | CW | pakiet `cw/`, `cwdtr.go`, `cwchat.go`; UI `web/cwqso.js`, `web/cwtip.js` |
 | PSK31 / RTTY / SSTV | `pskx.go` + `psk/`, `rttyx.go` + `rtty/`, `sstvx.go` + `sstv/`; UI `web/psk.js`, `web/rtty.js`, `web/sstv.js` |
 | Winlink | `winlink*.go`; UI `web/winlink.js` |
-| DX Cluster, mapa, dane korespondenta | `cluster.go`, `dxmap.go`, `lookup.go`, `cty.dat` |
+| DX Cluster, mapa, dane korespondenta | `cluster.go` (spoty, źródła), `clusterparse.go` (parsery), `dxmap.go`, `lookup.go`, `cty.dat` |
 | Log QSO, ADIF, zawody | `logbook.go`, `logbook210.go`, `contest.go` |
 | Sweep S-metra, SWR sweep | `sweep.go`, `swr.go`; UI `web/sweepui.js` |
 | Auto-aktualizacja | `updater*.go`; UI `web/update.js`, `web/updask.js` |
@@ -78,7 +78,7 @@ Testy leżą obok kodu (`*_test.go`). Wszystkie: `cd src && CGO_ENABLED=1 go tes
 
 Duże pliki (ponad 300 linii) do stopniowego podziału: `drv_ic7300.go` (1158), `modes.go` (1072), `main.go` (1046),
 `cat.go` (969), `ft8engine.go` (756), `winlink.go` (752), `cmdx.go` (729), `scopesrc.go` (667), `drv_hamlib.go` (638),
-`sdrsrv.go` (586), `cluster.go` (577), `catx.go` (557); w UI: `web/v1.js` (895), `web/app.js` (718),
+`sdrsrv.go` (586), `catx.go` (557); w UI: `web/v1.js` (895), `web/app.js` (718),
 `web/index.html` (704), `web/panel.js` (692).
 
 ## Kompaktowanie
