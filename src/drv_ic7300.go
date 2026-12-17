@@ -83,7 +83,9 @@ type ic7300Drv struct {
 	keyed    bool
 	keyOffAt time.Time
 	fa       uint32
-	icMode   byte // 00 LSB, 01 USB, 02 AM, 03 CW, 04 RTTY, 05 FM, 07 CW-R, 08 RTTY-R
+	faSet    uint32    // 3.0.5: ostatnia częstotliwość ustawiona przez program (baza przesunięcia przemiennika)
+	faSetAt  time.Time // kiedy ustawiona
+	icMode   byte      // 00 LSB, 01 USB, 02 AM, 03 CW, 04 RTTY, 05 FM, 07 CW-R, 08 RTTY-R
 	icFil    byte
 	data     bool
 	modeOK   bool
@@ -459,6 +461,7 @@ func (d *ic7300Drv) Encode(cmd string) ([]byte, error) {
 	case strings.HasPrefix(b, "FA") && len(b) == 11:
 		hz := uint32(atoiDef(b[2:], 0))
 		d.fa = hz
+		d.faSet, d.faSetAt = hz, time.Now()
 		if bd := bandOf(hz); bd >= 0 {
 			d.bandFA[bd] = hz
 		}
@@ -543,9 +546,15 @@ func (d *ic7300Drv) Encode(cmd string) ([]byte, error) {
 			return f(0x0F, []byte{0x00}), nil
 		}
 		off := d.rptOff // przesunięcie z EX010318 (RPT SHIFT 28 MHz); przemienniki FM w bandplanie są na 10 m
-		tx := int64(d.fa) + int64(off)
+		// 3.0.5: tuż po FA z programu baza = ustawiona częstotliwość – spóźniona odpowiedź radia na wcześniejszy
+		// odczyt (stara częstotliwość) nie może przesunąć nadawania przemiennika (np. 13,974 zamiast 29,520 MHz)
+		base := d.fa
+		if d.faSet != 0 && time.Since(d.faSetAt) < 2*time.Second {
+			base = d.faSet
+		}
+		tx := int64(base) + int64(off)
 		if d.os == 2 {
-			tx = int64(d.fa) - int64(off)
+			tx = int64(base) - int64(off)
 		}
 		if tx <= 0 {
 			return nil, errUnsupported
