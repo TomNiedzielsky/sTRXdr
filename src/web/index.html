@@ -84,6 +84,7 @@
 <main>
   <div class="bar">
     <span class="seg sm" id="scopeSeg"><button data-v="4">CENTER</button><button data-v="A">FIX</button></span>
+    <button class="btn sm" id="s3dBtn" data-ti="s3dTip">3D</button>
     <span class="seg sm" id="spanSeg"><button data-v="3">10k</button><button data-v="4">20k</button><button data-v="5">50k</button><button data-v="6">100k</button><button data-v="7">200k</button><button data-v="8c" data-i="spanCrop">wycinek</button><button data-v="8">500k</button><button data-v="9">1M</button></span>
     <label id="cropWrap" class="row" style="display:inline-flex;align-items:center;gap:4px"><input id="cropKhz" class="mono" type="number" min="50" max="500" step="10" value="300" data-ti="cropKhzTip" style="width:4.2em"><span class="mini">kHz</span></label>
     <span class="lbl" data-ti="spanRoTip">SPAN <b id="spanRO" class="mono">—</b></span>
@@ -102,6 +103,7 @@
     <span class="grp"><span class="lbl" data-i="palette">Paleta</span><select id="palSel"></select></span>
     <span class="grp"><span class="lbl" data-i="wfspeed">Wodospad</span><span class="seg sm" id="wfSeg"><button data-v="1">×1</button><button data-v="2">×2</button><button data-v="3">×3</button></span></span>
     <span class="grp pkpick"><span class="lbl" data-i="lgPk">szczyty</span><span id="pkSw" class="swrow"></span><span class="seg sm" id="pkStyleSeg"><button data-v="line" data-i="pkLine">linia</button><button data-v="dots" data-i="pkDots">kropki</button></span></span>
+    <span class="grp rng" id="s3dGrp" style="display:none"><span class="lbl">3D</span><span class="lbl" data-i="s3dDepth">Głębia</span><input type="range" id="s3Depth" min="0" max="100" value="50" data-ti="s3dDepthTip"><span class="lbl" data-i="s3dThr">Próg</span><input type="range" id="s3Thr" min="0" max="60" value="10" data-ti="s3dThrTip"></span>
     <span class="sp"></span>
   </div>
   <div id="banner"></div>
@@ -693,6 +695,7 @@
 <script src="v210.js"></script>
 <script src="look.js"></script>
 <script src="smeter.js"></script>
+<script src="spec3d.js"></script>
 <script src="tlumacz.js"></script>
 <script src="winlink.js"></script>
 <script src="updask.js"></script>

@@ -151,7 +151,7 @@ function buildLUT(){
     const a=st[k],b=st[k+1],t=Math.max(0,Math.min(1,(x-a[0])/(b[0]-a[0])));
     const r=Math.round(a[1]+(b[1]-a[1])*t),g=Math.round(a[2]+(b[2]-a[2])*t),bl=Math.round(a[3]+(b[3]-a[3])*t);
     LUT[i]=(255<<24)|(bl<<16)|(g<<8)|r;LUTc[i]=[r,g,bl];}
-  wfDirtyAll=true;
+  wfDirtyAll=true;window.S3D&&S3D.lut(); // 3.1.0: paleta także w widmie 3D
 }
 
 // ---------------- Plan pasm IARU R1 (uproszczony) ----------------
@@ -221,6 +221,7 @@ function wfPush(f,bins){
   for(let i=0;i<N;i++){let v=(bins[i]-lo)*k;v=v<0?0:v>255?255:v;row32[i]=LUT[v|0]}
   rTop=(rTop-1+RH)%RH; rctx.putImageData(rowImg,0,rTop); rowMeta[rTop]={s:f.start,sp:f.end-f.start,t:Date.now()};
   rowsFilled=Math.min(RH,rowsFilled+1);
+  window.S3D&&S3D.push(f,bins); // 3.1.0: ten sam wiersz do widma 3D (spec3d.js)
 }
 function drawWF(){
   const dpr=window.devicePixelRatio||1, W=wf.clientWidth, H=wf.clientHeight;
@@ -685,7 +686,8 @@ let lastWfKey="";
 function loop(now){
   drawSpec(now);
   const key=rTop+"|"+(view.cs|0)+"|"+(hover&&hover.el===wf?hover.x:"")+"|"+wf.clientWidth+"x"+wf.clientHeight+"|"+P.wf;
-  if(key!==lastWfKey||wfDirtyAll){drawWF();lastWfKey=key;wfDirtyAll=false}
+  if(window.S3D&&S3D.on())S3D.draw(); // 3.1.0: widmo 3D zamiast wodospadu
+  else if(key!==lastWfKey||wfDirtyAll){drawWF();lastWfKey=key;wfDirtyAll=false}
   requestAnimationFrame(loop);
 }
 setInterval(()=>{const d=new Date();$("utc").textContent=fmtHM(d,{sec:true})},500);

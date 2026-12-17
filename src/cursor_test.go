@@ -176,3 +176,15 @@ func TestVfoNoneJS(t *testing.T) {
 		t.Fatalf("%v\n%s", err, out)
 	}
 }
+
+// 3.1.0: widmo 3D – płaszczyzna odniesienia pokrywa się z osią wykresu (web/spec3d.js).
+func TestSpec3DJS(t *testing.T) {
+	node, err := exec.LookPath("node")
+	if err != nil {
+		t.Skip("brak node")
+	}
+	out, err := exec.Command(node, "testdata/spec3d_test.js").CombinedOutput()
+	if err != nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+}
