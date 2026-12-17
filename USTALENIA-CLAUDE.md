@@ -115,6 +115,10 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   (2) wskazówki głębi: siatka częstotliwości zbiegająca do punktu zbiegu, lekkie cienie/boki wstęg („grubość”), delikatna
   mgła dla dalekich; (3) pochylenie „kamery”, żeby czas uciekał w głąb (silniejsze 3D). Rekomendacja na start: (1) + siatka z (2)
   (razem dają widoczną głębię nawet na SSB; zrzuty na danych z klatek przed pokazaniem Tomkowi).
+  **Decyzja Tomka: (1) i (2) tylko jako opcje, nic trwale w fazie testów.** Zrobione w oknie „Regulacje 3D” (domyślnie 0 = wył.,
+  zachowanie bez zmian): „Sklejanie wstęg w czasie” (`s3Glue`, wiersze), „Siatka głębi” (`s3Grid`), szkic „Kołysanie – paralaksa”
+  (`s3Sway`, punkt zbiegu krąży co 8 s). Dalsze pomysły do omówienia: cień wstęgi na tle, mniejsze punkty w oddali (bez przyciemniania!),
+  przeciąganie punktu zbiegu myszą, znaki Clustera przy wstędze w 3D, tryb „góry” (siła = wysokość).
   Dalsze testy: jutro (decyzja Tomka).
   Do zrobienia: ocena Tomka na prawdziwym sygnale; opis 3D w instrukcjach PL/EN przed wydaniem 3.1.0.
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.

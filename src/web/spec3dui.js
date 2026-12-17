@@ -14,7 +14,7 @@ let win=null;
 const fmt=(p,v)=>{const d=(String(p.st).split(".")[1]||"").length;return (+v).toFixed(d)};
 const val=p=>{const v=+P[p.k];return Number.isFinite(v)?v:p.d};
 function setV(p,v){P[p.k]=v;if(p.k==="s3Fr"&&P.s3d){P.specFr=v;if(typeof applyLayout==="function")applyLayout()}
-  if(/^s3(Sm|Gap|Edge|Ttl|Up|Down|Thr|Sig)$/.test(p.k)&&window.S3D)S3D.clearTracks();save()}
+  if(/^s3(Sm|Gap|Edge|Ttl|Up|Down|Thr|Sig|Glue)$/.test(p.k)&&window.S3D)S3D.clearTracks();save()}
 function build(){win=document.createElement("div");win.id="s3Win";
   const rows=S3PAR.map(p=>`<label class="r"><span>${esc(nm(p))}</span><input type="range" data-k="${p.k}" min="${p.min}" max="${p.max}" step="${p.st}"><b class="v" data-v="${p.k}"></b></label>`).join("")+
     S3OPT.map(p=>`<label class="r"><span>${esc(nm(p))}</span><select data-k="${p.k}">${p.o.map(o=>`<option value="${o[0]}">${esc(pl()?o[1]:o[2])}</option>`).join("")}</select><b></b></label>`).join("");

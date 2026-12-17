@@ -39,4 +39,14 @@ const {S3PAR,S3OPT,S3D0}=require("../web/spec3d.js");const keys=new Set();
 for(const p of S3PAR){ok(p.d>=p.min&&p.d<=p.max&&p.st>0,"zakres "+p.k);ok(!keys.has(p.k),"powtórka "+p.k);keys.add(p.k);ok(p.n&&p.ne,"nazwy "+p.k)}
 for(const p of S3OPT)ok(p.o.some(o=>o[0]===p.d),"opcja "+p.k);
 ok(S3D0.s3Depth===50&&S3D0.s3Persp===0.35&&S3D0.s3Ttl===12&&S3D0.s3Gap===2,"wartości testowe");
+// opcje testowe Tomka: domyślnie wyłączone (zachowanie bez zmian)
+ok(S3D0.s3Glue===0&&S3D0.s3Grid===0,"sklejanie i siatka domyślnie wył.");
+// sklejanie w czasie: SSB rwie się na kawałki w różnych miejscach – z opcją cała stacja ma jedną głębokość, także w krótkiej przerwie
+{const frag=[[20,24],[26,29],[21,23],[25,29],[20,22]];const run=glue=>{const s={tr:[]},b=new Uint8Array(N),u=new Uint8Array(N),res=[];
+  for(let r=0;r<12;r++){b.fill(80);if(r!==7){const f=frag[r%5];for(let i=f[0];i<=f[1];i++)b[i]=150+(r%3)*25}
+    res.push(Array.from(s3Bands(b,s,100,210,u,{sm:0,glue})))}return res};
+  const g0=run(0),g8=run(8);ok(g0[7].slice(18,32).every(v=>v===0),"bez sklejania przerwa pusta");
+  ok(g8[7][22]>0,"sklejanie łata przerwę");
+  for(const r of [4,6,8,10]){const v=g8[r].slice(20,30);ok(v.every(x=>x===v[0])&&v[0]>0,"sklejanie: jedna wstęga w wierszu "+r+" "+v)}
+  ok(g8[11][10]===0&&g8[11][40]===0,"sklejanie nie rozlewa się na szum")}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("spec3d OK");
