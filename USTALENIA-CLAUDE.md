@@ -136,7 +136,9 @@ podpisane jednym kluczem SQ9TN; odcisk do porównania przy budowie w `docs/WYDAN
   Do zrobienia w 3.0.5: zakładkę „Wyświetlanie” przenieść do „Wygląd”; usunąć ze strony sekcję historii zmian.
 - PLAN 3.1.0 (fundament: przesuwane okienka, „Co nowego”), 3.1.1 (profile radiów, CAT dla innych programów, rotor,
   SCU-LAN10), 3.1.2 (RBN/PSKReporter, doradca pasma, FT4, płynny S-metr Wear, nowe modele, FT-891).
-- Otwarte: PSK31 TX na FTDX101D/FTDX10 (podejrzana karta dźwiękowa Windows); pliki do pobrania na GitHub Releases.
+- Otwarte: PSK31 TX na FTDX101D/FTDX10 – zbadane 17.12.2026: w kodzie PSK31 = FT8 (te same ustawienia radia, PTT CAT TX1, audio USB),
+  test `TestFTDXPSKLikeFT8`; inny temat niż CW (DTR na 2. porcie COM). Do sprawdzenia przez Tomka na radiu: czy FT8 nadaje
+  (jeśli tak, PSK31 też powinno), karta TX = „USB Audio CODEC” radia, menu MOD SOURCE/REAR SELECT = USB. Pliki do pobrania na GitHub Releases.
 - Pułapki: nie wymyślać komend CAT (tylko instrukcje producenta w backupie `strxdr/docs*`); S-metra nie zmieniać
   bez polecenia; przy edycji JS uważać na sklejone linie; zawsze sprawdzać wersję exe w instalatorze;
   instrukcja PDF na końcu budowy; na stronie zmieniać `title`/`og:title`/`twitter:title`.
