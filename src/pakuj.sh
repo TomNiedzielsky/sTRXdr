@@ -1,5 +1,5 @@
 #!/bin/sh
-# Pakowanie instalatora NSIS sTRXdr-<wersja>-instalator.exe.
+# Pakowanie instalatora NSIS sTRXdr-<wersja>-setup.exe (tę nazwę mają strona i latest.json).
 # Zawsze kopiuje świeży src/sTRXdr.exe do ../paczka/sTRXdr-inst/ i przerywa,
 # gdy wersja (ProductVersion w zasobach exe) ≠ const Version w main.go.
 # Na końcu rozpakowuje instalator (7z) i sprawdza wersję exe w środku.
@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 V=$(sed -n 's/^const Version = "\([0-9A-Za-z.-]*\)".*/\1/p' main.go)
 [ -n "$V" ] || { echo "BŁĄD: brak wersji w main.go"; exit 1; }
 INST=../paczka/sTRXdr-inst
-OUT=../paczka/sTRXdr-$V-instalator.exe
+OUT=../paczka/sTRXdr-$V-setup.exe
 
 # ProductVersion z zasobów VERSIONINFO (UTF-16LE)
 exe_ver() {
@@ -41,6 +41,9 @@ check sTRXdr.exe "src/sTRXdr.exe"
 
 mkdir -p "$INST"
 cp -f sTRXdr.exe "$INST/sTRXdr.exe"
+# 3.0.5: licencje zawsze świeże z repozytorium (jedno źródło: ../LICENSE, ../licencje)
+cp -f ../LICENSE "$INST/LICENSE"
+mkdir -p "$INST/licencje" && cp -f ../licencje/*.txt "$INST/licencje/"
 cmp -s sTRXdr.exe "$INST/sTRXdr.exe" || { echo "BŁĄD: kopiowanie do $INST nie powiodło się"; exit 1; }
 check "$INST/sTRXdr.exe" "paczka/sTRXdr-inst/sTRXdr.exe"
 
@@ -55,6 +58,10 @@ if command -v 7z >/dev/null; then
   check "$T/sTRXdr.exe" "exe wewnątrz instalatora"
   cmp -s sTRXdr.exe "$T/sTRXdr.exe" || { echo "BŁĄD: exe w instalatorze różni się od src/sTRXdr.exe"; rm -rf "$T"; exit 1; }
   if [ -n "$(find "$T" -iname '*.pdf' -o -iname '*sha256*' -o -iname '*sums*')" ]; then echo "BŁĄD: w instalatorze jest PDF/plik sumy"; rm -rf "$T"; exit 1; fi
+  # 3.0.5: licencje programów SDR (GPL/LGPL) muszą być w instalatorze
+  for f in SDR-programy.txt GPL-2.0.txt LGPL-2.1.txt; do
+    7z l "$OUT" | grep -q "$f" || { echo "BŁĄD: w instalatorze brak licencje/$f"; rm -rf "$T"; exit 1; }
+  done
   rm -rf "$T"
 else
   echo "UWAGA: brak 7z – nie sprawdzono zawartości instalatora"

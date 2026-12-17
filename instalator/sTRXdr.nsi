@@ -7,7 +7,7 @@ Unicode true
 !define SRC "..\paczka\sTRXdr-inst"  ; bez DLL FTDI, bez PDF; z rtl\ (rtl_tcp, Zadig) i rsp\ (rsp_tcp)
 !define UNK "Software\Microsoft\Windows\CurrentVersion\Uninstall\sTRXdr"
 Name "${APP} ${VER}"
-OutFile "..\paczka\sTRXdr-${VER}-instalator.exe"
+OutFile "..\paczka\sTRXdr-${VER}-setup.exe"
 InstallDir "$PROGRAMFILES64\sTRXdr"
 InstallDirRegKey HKLM "Software\sTRXdr" "InstallDir"
 RequestExecutionLevel admin
@@ -19,7 +19,7 @@ VIAddVersionKey /LANG=1033 "CompanyName" "SQ9TN"
 VIAddVersionKey /LANG=1033 "FileDescription" "sTRXdr – FT-710 / FTDX101D / IC-7300 console installer (SQ9TN)"
 VIAddVersionKey /LANG=1033 "FileVersion" "${VER}"
 VIAddVersionKey /LANG=1033 "ProductVersion" "${VER}"
-VIAddVersionKey /LANG=1033 "OriginalFilename" "sTRXdr-${VER}-instalator.exe"
+VIAddVersionKey /LANG=1033 "OriginalFilename" "sTRXdr-${VER}-setup.exe"
 VIAddVersionKey /LANG=1033 "LegalCopyright" "SQ9TN, GPL-3.0"
 
 !include "MUI2.nsh"

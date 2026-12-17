@@ -11,6 +11,8 @@ Dla Claude: kolejne kroki wydania nowej wersji (od 3.0.5). Budowa tylko na „bu
 - [ ] Windows (instalator `sTRXdr-X.Y.Z-setup.exe`), Linux AppImage, macOS zip (najpierw test mikrofonu u SQ7OTH), Android, Wear OS.
 - [ ] Instrukcje PDF PL/EN na końcu (`sTRXdr-instrukcja-PL.pdf`, `sTRXdr-manual-EN.pdf` – nazwy BEZ numeru wersji).
 - [ ] Sprawdzić wersję w exe instalatora.
+- [ ] Do Release dołączyć kod źródłowy programów SDR z instalatora (wersje z `licencje/SDR-programy.txt`):
+      `rtl-sdr-blog` V1.4.1, `libwdi`/Zadig 2.9, `RSPTCPServer` V1.1.1 (wersja API 3: Sortam/RSPTCPServer), pthreads-win32 – wymóg GPL/LGPL.
 - [ ] Android: `./gradlew :core:test` (m.in. `MediaClientsTest`). Gdy Maven Central odpowiada 429 – spróbować później.
 - [ ] Android Auto (od 3.0.5 tylko Android Auto, system i nasza aplikacja): sprawdzić w aucie lub symulatorze DHU,
       że lista (Odbiór, Kroki, Pasma, Tryby) się pokazuje i strojenie działa.

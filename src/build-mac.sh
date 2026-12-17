@@ -62,7 +62,8 @@ rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 $MT lipo "$APP/Contents/MacOS/sTRXdr" "$T/sTRXdr-arm64" "$T/sTRXdr-amd64"
 sed "s/@VN@/$VN/g" mac/Info.plist.in > "$APP/Contents/Info.plist"
 $MT icns "$APP/Contents/Resources/sTRXdr.icns" winres/icon-256.png
-cp LICENSE "$APP/Contents/Resources/"
+cp ../LICENSE "$APP/Contents/Resources/"
+cp -r ../licencje "$APP/Contents/Resources/"
 cp PRZECZYTAJ-READ-ME.txt "$APP/Contents/Resources/" # 3.0.3: emisje cyfrowe, nadzór operatora
 printf 'APPL????' > "$APP/Contents/PkgInfo"
 # 3.0.5: podpis ad hoc CAŁEGO pakietu (identyfikator pl.sq9tn.strxdr, Info.plist związany z podpisem). Bez tego macOS

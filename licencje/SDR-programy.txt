@@ -1,0 +1,32 @@
+sTRXdr — programy SDR dołączone do instalatora Windows / SDR programs bundled with the Windows installer
+=======================================================================================================
+
+Te programy NIE są częścią sTRXdr: są dołączone bez zmian, a sTRXdr je tylko uruchamia
+(folder programu: rtl\ i rsp\). / These programs are NOT part of sTRXdr: they are bundled
+unchanged and sTRXdr only starts them (program folder: rtl\ and rsp\).
+
+1) rtl_tcp.exe + rtlsdr.dll — RTL-SDR Blog V1.4.1 (osmocom rtl-sdr z poprawkami RTL-SDR Blog, obsługa V4)
+   Licencja / licence: GPL-2.0 (tekst: GPL-2.0.txt)
+   Zawiera / contains libusb — LGPL-2.1 (tekst: LGPL-2.1.txt), https://github.com/libusb/libusb
+   Kod źródłowy / source: https://github.com/rtlsdrblog/rtl-sdr-blog
+
+2) zadig.exe — Zadig 2.9 (instalator sterownika WinUSB dla RTL-SDR), Pete Batard / Akeo
+   Licencja / licence: GPL-3.0 (tekst: LICENSE w folderze programu); libwdi — LGPL-3.0
+   Kod źródłowy / source: https://github.com/pbatard/libwdi , https://zadig.akeo.ie/
+
+3) rsp_tcp.exe (rsp\ i rsp\lite\) — RSPTCPServer V1.1.1, (c) 2018 F4FHH Nicolas, SDRplay Ltd
+   Licencja / licence: GPL-3.0 (tekst: LICENSE w folderze programu)
+   Kod źródłowy / source: https://github.com/SDRplay/RSPTCPServer (oryginał / original),
+   wersja dla SDRplay API 3 / API 3 build: https://github.com/Sortam/RSPTCPServer
+   Biblioteka SDRplay API (sdrplay_api.dll) NIE jest dołączona – ma licencję SDRplay;
+   instalujesz ją osobno ze strony https://www.sdrplay.com/downloads/
+   / The SDRplay API is NOT bundled (SDRplay licence) – install it from the SDRplay website.
+
+4) libpthread.dll (rsp\ i rsp\lite\) — pthreads-win32
+   Licencja / licence: LGPL-2.1 (tekst: LGPL-2.1.txt)
+   Kod źródłowy / source: https://sourceware.org/pthreads-win32/
+
+Kod źródłowy dokładnie tych wersji jest też dołączony do każdego wydania sTRXdr na GitHubie
+(https://github.com/TomNiedzielsky/sTRXdr/releases), a na prośbę wyślemy go e-mailem: sq9tn.cq@gmail.com
+/ The source code of exactly these versions is also attached to every sTRXdr release on GitHub,
+and we will send it on request: sq9tn.cq@gmail.com

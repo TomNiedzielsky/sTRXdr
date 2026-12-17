@@ -22,6 +22,9 @@ Wbudowane w sTRXdr.exe / embedded in sTRXdr.exe:
   - Mapa lądów w oknie mapy DX (web/land.json) — Natural Earth, domena publiczna / public domain,
     https://www.naturalearthdata.com/
 
+Programy SDR dołączone do instalatora Windows (rtl_tcp, Zadig, rsp_tcp, libpthread) — GPL-2.0 / GPL-3.0 / LGPL-2.1.
+  Opis, źródła i licencje: SDR-programy.txt / Description, sources and licences: SDR-programy.txt
+
 Sterowniki FTDI — NIE są dołączone (od 2.0.0) / FTDI drivers — NOT included (since 2.0.0):
   - ftd2xx.dll (sterownik D2XX) i LibFT4222-64.dll — FTDI (Future Technology Devices International Ltd),
     licencja FTDI. Pobierz ze strony producenta / download from the vendor:
