@@ -52,7 +52,8 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   (`/releases/latest/download/...`). Stare pliki z Netlify usuwamy dopiero, gdy nowe linki działają.
 - Windows i Android **na razie bez podpisu**; Android instalowany ręcznie (APK spoza Sklepu Play).
   W opisie wydania – notka o braku podpisu i instrukcja instalacji APK.
-- Środowisko potrzebuje dostępu do `uploads.github.com` (wgrywanie do Releases) i `dl.google.com` (Android SDK).
+- Środowisko chmurowe **„sTRXdr”** (17.12.2026): otwarte `dl.google.com` (Android SDK), `uploads.github.com` (Releases),
+  `api.netlify.com` (strona, funkcje). Do budowy i publikacji zaczynać sesję w tym środowisku (nie „Default”).
 
 ## Plan najbliższej wersji (po wyrównaniu repozytorium przez Groka)
 
