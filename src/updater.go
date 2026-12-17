@@ -28,13 +28,16 @@ var updateManifestURL = "https://strxdr.netlify.app/latest.json" // podmieniane 
 // updManifest: {"version":"2.2.1","url":"https://strxdr.netlify.app/download/sTRXdr-2.2.1-setup.exe","notes":"..."}
 type updManifest struct {
 	Version string `json:"version"`
-	URL     string `json:"url"` // instalator Windows
+	URL     string `json:"url"`    // instalator Windows
+	Sha256  string `json:"sha256"` // 3.0.5: suma SHA-256 instalatora Windows (wymagana)
 	Notes   string `json:"notes"`
 	Linux   struct {
-		URL string `json:"url"` // AppImage x86_64
+		URL    string `json:"url"` // AppImage x86_64
+		Sha256 string `json:"sha256"`
 	} `json:"linux"`
 	Mac struct {
-		URL string `json:"url"` // sTRXdr.app w zip (jedna wersja uniwersalna: Intel + Apple M)
+		URL    string `json:"url"` // sTRXdr.app w zip (jedna wersja uniwersalna: Intel + Apple M)
+		Sha256 string `json:"sha256"`
 	} `json:"mac"`
 	Android struct { // 3.0.3 (t995u): APK telefonu ma własny numer wersji
 		URL     string `json:"url"`
@@ -52,6 +55,24 @@ func (m updManifest) pkgURL() string {
 	}
 	return m.URL
 }
+
+// pkgSum: suma SHA-256 pliku z pkgURL (małe litery; "" = brak lub zły zapis).
+func (m updManifest) pkgSum() string {
+	s := m.Sha256
+	switch runtime.GOOS {
+	case "linux":
+		s = m.Linux.Sha256
+	case "darwin":
+		s = m.Mac.Sha256
+	}
+	s = strings.ToLower(strings.TrimSpace(s))
+	if !reSHA256.MatchString(s) {
+		return ""
+	}
+	return s
+}
+
+var reSHA256 = regexp.MustCompile(`^[0-9a-f]{64}$`)
 
 // updDest: gdzie pobrać aktualizację. Linux: obok bieżącego AppImage (podmiana przez rename).
 func updDest(version string) string {
@@ -131,15 +152,18 @@ func semverNewer(a, b string) bool {
 	return false
 }
 
-// trustedUpdateURL: instalator tylko przez HTTPS ze strony programu lub z GitHub Releases.
+// trustedUpdateURL: instalator tylko przez HTTPS ze strony programu lub z GitHub Releases
+// naszego repozytorium (3.0.5: nie z dowolnego repozytorium na GitHubie).
 func trustedUpdateURL(raw string) bool {
 	u, err := url.Parse(raw)
-	if err != nil || u.Scheme != "https" || u.User != nil {
+	if err != nil || u.Scheme != "https" || u.User != nil || strings.Contains(u.Path, "..") {
 		return false
 	}
 	switch strings.ToLower(u.Hostname()) {
-	case "strxdr.netlify.app", "github.com", "objects.githubusercontent.com":
+	case "strxdr.netlify.app":
 		return true
+	case "github.com":
+		return strings.HasPrefix(strings.ToLower(u.Path), "/tomniedzielsky/strxdr/releases/")
 	}
 	return false
 }
@@ -186,6 +210,10 @@ func updInstall(m updManifest) error {
 	if !updTrusted(m.pkgURL()) {
 		return updErrf("trust", "niezaufany adres instalatora (dozwolone tylko https://strxdr.netlify.app lub GitHub)")
 	}
+	sum := m.pkgSum()
+	if sum == "" {
+		return updErrf("trust", "brak sumy kontrolnej SHA-256 instalatora w latest.json")
+	}
 	if !updState.begin() {
 		return updErrf("busy", "pobieranie już trwa")
 	}
@@ -197,6 +225,12 @@ func updInstall(m updManifest) error {
 		err := fetchTo(&updState.dlState, m.pkgURL(), dst, filepath.Base(dst))
 		if err == nil && !fileOK(dst, 1) {
 			err = errors.New("pusty plik instalatora")
+		}
+		if err == nil {
+			if got, e := fileSHA256(dst); e != nil || got != sum {
+				os.Remove(dst)
+				err = fmt.Errorf("suma SHA-256 instalatora się nie zgadza (plik uszkodzony lub podmieniony)")
+			}
 		}
 		if err != nil {
 			err = &updError{"dl", err.Error()}

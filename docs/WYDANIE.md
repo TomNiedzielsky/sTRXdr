@@ -23,6 +23,8 @@ Dla Claude: kolejne kroki wydania nowej wersji (od 3.0.5). Budowa tylko na „bu
 - [ ] `strona/index.html`: numer wersji w tekstach, `title`/`og:title`/`twitter:title`, nazwy plików w linkach
       `https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/<plik>`.
 - [ ] `strona/latest.json`: `version`, `date`, `notes` i te same nazwy plików.
+- [ ] `strona/latest.json`: `sha256` (Windows), `linux.sha256`, `mac.sha256` – sumy z `sha256sum <plik>` dokładnie tych
+      plików, które idą do Release (od 3.0.5 program bez zgodnej sumy NIE zainstaluje aktualizacji).
 - [ ] `node --test netlify/lib/strona.test.mts` – sprawdza, że przyciski i `latest.json` się zgadzają.
 
 ## 4. Publikacja (po „OK” Tomka), w tej kolejności

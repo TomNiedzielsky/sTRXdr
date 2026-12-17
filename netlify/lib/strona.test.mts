@@ -24,3 +24,11 @@ test("latest.json = te same pliki co przyciski, numer wersji zgodny", () => {
   assert.ok(latest.android.url.includes(`-${latest.android.version}.apk`))
   assert.ok(html.includes(`Pobierz sTRXdr ${latest.version}`), "nagłówek strony ma inną wersję niż latest.json")
 })
+
+// Od 3.0.5 program uruchamia instalator tylko z poprawną sumą SHA-256 z latest.json (Windows, Linux, macOS).
+test("latest.json od 3.0.5 ma sumy SHA-256", () => {
+  const [a, b, c] = latest.version.split(".").map(Number)
+  if (a * 10000 + b * 100 + c < 30005) return // 3.0.4 i starsze nie sprawdzają sum
+  for (const s of [latest.sha256, latest.linux.sha256, latest.mac.sha256])
+    assert.match(String(s), /^[0-9a-f]{64}$/, "brak lub zła suma SHA-256 w latest.json: " + s)
+})

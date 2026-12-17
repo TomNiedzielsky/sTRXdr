@@ -28,8 +28,14 @@ func TestSemverNewer(t *testing.T) {
 }
 
 func TestTrustedUpdateURL(t *testing.T) {
-	ok := []string{"https://strxdr.netlify.app/download/sTRXdr-2.2.1-setup.exe", "https://github.com/x/y/releases/download/v2.2.1/a.exe", "https://objects.githubusercontent.com/a"}
-	bad := []string{"http://strxdr.netlify.app/a.exe", "https://strxdr.netlify.app.evil.com/a.exe", "https://evil.com/strxdr.netlify.app", "ftp://github.com/a", "https://user@github.com/a", "", "file:///c:/a.exe"}
+	ok := []string{"https://strxdr.netlify.app/download/sTRXdr-2.2.1-setup.exe",
+		"https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.0.5-setup.exe",
+		"https://github.com/tomniedzielsky/strxdr/releases/download/v3.0.5/a.exe"}
+	bad := []string{"http://strxdr.netlify.app/a.exe", "https://strxdr.netlify.app.evil.com/a.exe", "https://evil.com/strxdr.netlify.app", "ftp://github.com/a", "https://user@github.com/a", "", "file:///c:/a.exe",
+		// 3.0.5: tylko nasze repozytorium na GitHubie, nie dowolne
+		"https://github.com/x/y/releases/download/v2.2.1/a.exe", "https://objects.githubusercontent.com/a",
+		"https://github.com/TomNiedzielsky/sTRXdr-evil/releases/a.exe", "https://github.com/TomNiedzielsky/sTRXdr/raw/main/a.exe",
+		"https://github.com/TomNiedzielsky/sTRXdr/releases/../../evil/x/releases/a.exe"}
 	for _, u := range ok {
 		if !trustedUpdateURL(u) {
 			t.Errorf("odrzucony zaufany %q", u)
@@ -49,13 +55,21 @@ type updFix struct {
 	launchPath             atomic.Value
 }
 
+// fakeInstSum: suma SHA-256 pliku "MZ fake installer" (sha256sum).
+const fakeInstSum = "9f7d203d2e9d47df255d63188d247ec305d7f3f9d40b9f1270574978cee3d1dd"
+
 func newUpdFix(t *testing.T, ver string, trusted bool) *updFix {
+	return newUpdFixSum(t, ver, trusted, fakeInstSum)
+}
+
+// newUpdFixSum: jak newUpdFix, z podaną sumą w latest.json ("" = brak sumy).
+func newUpdFixSum(t *testing.T, ver string, trusted bool, sum string) *updFix {
 	f := &updFix{}
 	f.srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/latest.json":
 			u := "http://" + r.Host + "/download/setup.exe"
-			fmt.Fprintf(w, `{"version":%q,"url":%q,"notes":"Nowy moduł RTTY","linux":{"url":%q}}`, ver, u, u)
+			fmt.Fprintf(w, `{"version":%q,"url":%q,"sha256":%q,"notes":"Nowy moduł RTTY","linux":{"url":%q,"sha256":%q},"mac":{"url":%q,"sha256":%q}}`, ver, u, sum, u, sum, u, sum)
 		case "/download/setup.exe":
 			w.Write([]byte("MZ fake installer"))
 		default:
@@ -185,3 +199,28 @@ func TestUpdateOfflineAnd404(t *testing.T) {
 }
 
 func updErr(m map[string]any) string { s, _ := m["err"].(string); return s }
+
+// 3.0.5: instalator uruchamiany tylko, gdy jego suma SHA-256 zgadza się z latest.json; bez sumy – brak aktualizacji.
+func TestUpdateChecksum(t *testing.T) {
+	for _, sum := range []string{"", strings.Repeat("0", 64), "abc"} {
+		f := newUpdFixSum(t, "9.9.9", true, sum)
+		m := updCall(t, "install")
+		waitUpd(t)
+		if f.launched.Load() != 0 || f.exited.Load() != 0 {
+			t.Fatalf("suma %q: instalator uruchomiony mimo złej sumy", sum)
+		}
+		if m["err"] == "" && updStatus()["err"] == "" {
+			t.Fatalf("suma %q: brak błędu", sum)
+		}
+		if _, err := os.Stat(updDest("9.9.9")); err == nil {
+			t.Fatalf("suma %q: został niesprawdzony plik", sum)
+		}
+	}
+	f := newUpdFixSum(t, "9.9.9", true, strings.ToUpper(fakeInstSum))
+	updCall(t, "install")
+	waitUpd(t)
+	if f.launched.Load() != 1 {
+		t.Fatal("poprawna suma (wielkie litery) odrzucona:", updStatus()["err"])
+	}
+	os.Remove(updDest("9.9.9"))
+}
