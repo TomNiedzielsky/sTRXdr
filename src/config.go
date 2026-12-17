@@ -135,6 +135,7 @@ type StatsConf struct {
 	ID   string `json:"id,omitempty"`   // losowy ID instalacji (nie wynika z niczego na komputerze)
 	Last int64  `json:"last,omitempty"` // ostatnia udana wysyłka (unix)
 	Err  string `json:"err,omitempty"`  // "crash" = poprzednie uruchomienie skończyło się awarią; czyszczone po wysyłce
+	Seen bool   `json:"seen,omitempty"` // jednorazowa informacja o statystykach została pokazana
 }
 
 // ModeConfs: zestaw konfiguracji modułów jednego radia.
@@ -440,6 +441,7 @@ func PublicConfig(local bool) map[string]any {
 			"lanPort": c.Remote.LANPort, "pinSet": c.Remote.PinHash != "", "audioU8": c.Remote.AudioU8, "sessions": len(c.Remote.Sessions),
 			"trustedProxies": c.Remote.TrustedProxies, "sessionDays": c.Remote.SessionDays, "mode": c.Remote.Mode, "serverUrl": c.Remote.ServerURL},
 		"net":      map[string]any{"offline": c.Net.Offline, "servers": NetServers()},
+		"stats":    map[string]any{"off": c.Stats.Off, "seen": c.Stats.Seen},
 		"ui":       c.UI,
 		"uiImport": c.UIImport,
 		"station":  c.Station,

@@ -58,7 +58,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Log QSO, ADIF, zawody | `logbook.go`, `logbook210.go`, `contest.go` |
 | Sweep S-metra, SWR sweep | `sweep.go`, `swr.go`; UI `web/sweepui.js` |
 | Auto-aktualizacja | `updater*.go`; UI `web/update.js`, `web/updask.js` |
-| Anonimowe statystyki (3.0.5) | `stats.go` (raz na dobę, `Config.Stats`) |
+| Anonimowe statystyki (3.0.5) | `stats.go` (raz na dobę, `Config.Stats`, polecenie `statsCfg`); UI `web/stats.js` |
 | Dziennik, diagnostyka, awarie, watchdog | `applog.go`, `diag.go`, `logi.go`, `crashlog.go`, `hang.go` |
 | Okno programu (Chrome) | `window*.go`, `hidden*.go` |
 | Tłumacz mowy (whisper.cpp) | `translator.go`; UI `web/tlumacz.js` |

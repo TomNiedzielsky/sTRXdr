@@ -34,7 +34,12 @@ func newStatsFix(t *testing.T) *statsFix {
 		c.Radio.Model = "ft710"
 		c.Cluster.Call = "SQ9TN"
 	})
-	t.Cleanup(func() { srv.Close(); statsURL = oldURL; setConfig(func(c *Config) { c.Stats = StatsConf{} }); dataDirOverride = "" })
+	t.Cleanup(func() {
+		srv.Close()
+		statsURL = oldURL
+		setConfig(func(c *Config) { c.Stats = StatsConf{} })
+		dataDirOverride = ""
+	})
 	return f
 }
 
@@ -98,5 +103,25 @@ func TestStatsServerErrorRetries(t *testing.T) {
 	f.code = 200
 	if !statsTick(time.Now()) {
 		t.Fatal("brak ponowienia po błędzie")
+	}
+}
+
+func TestStatsApplyOffAndSeen(t *testing.T) {
+	f := newStatsFix(t)
+	off := true
+	statsApply(StatsSet{Off: &off, Seen: true})
+	if c := getConfig(); !c.Stats.Off || !c.Stats.Seen {
+		t.Fatalf("po wyłączeniu: %+v", c.Stats)
+	}
+	if statsTick(time.Now()) || len(f.got) != 0 {
+		t.Fatal("wysłano po wyłączeniu w oknie")
+	}
+	statsApply(StatsSet{}) // samo „seen: false” nie cofa ani wyłączenia, ani informacji
+	if c := getConfig(); !c.Stats.Off || !c.Stats.Seen {
+		t.Fatalf("puste polecenie zmieniło ustawienia: %+v", c.Stats)
+	}
+	m := PublicConfig(true)["stats"].(map[string]any)
+	if m["off"] != true || m["seen"] != true {
+		t.Fatalf("okno nie dostaje stanu: %v", m)
 	}
 }

@@ -50,6 +50,7 @@ type cmdX struct {
 		Hints, Abbr, Match *bool
 	} `json:"cw"`
 	Radio *RadioConf `json:"radio"` // sTRXdr: Ustawienia → Radio
+	Stats *StatsSet  `json:"stats"` // 3.0.5: anonimowe statystyki (stats.go)
 }
 
 // handleCmdX: zwraca true, gdy polecenie obsłużone.
@@ -201,6 +202,13 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 			}
 		})
 		reply(toast("saved", ""))
+	case "statsCfg": // 3.0.5: wyłącznik statystyk i „informacja pokazana” – tylko z komputera przy radiu
+		if !c.Local || x.Stats == nil {
+			reply(toast("local_only", m.Cmd))
+			return true
+		}
+		statsApply(*x.Stats)
+		reply(jsonMsg(map[string]any{"type": "config", "config": PublicConfig(c.Local)}))
 	case "packLogs":
 		p, err := packLogs()
 		if err != nil {

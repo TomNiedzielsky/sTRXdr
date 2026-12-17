@@ -68,6 +68,10 @@ Numer wersji jest zapisany w jednym miejscu — `const Version` w `src/main.go`;
 
 Patrz [THIRD-PARTY.md](THIRD-PARTY.md). Bibliotek FTDI (`ftd2xx`, `LibFT4222`) **nie rozpowszechniamy** razem z sTRXdr; każdy użytkownik pobiera je ze strony FTDI i wskazuje programowi (patrz [FTDI-LICENCJA.txt](FTDI-LICENCJA.txt)).
 
+## Prywatność
+
+Od 3.0.5 program raz na dobę wysyła anonimowe statystyki (losowy numer instalacji, wersja, system, model radia, znacznik awarii; strona dopisuje kod kraju, adres IP nie jest zapisywany). Bez znaku, lokatora, logu i innych danych osobowych. Domyślnie włączone; wyłączenie w Ustawienia → Wersja (szczegóły: `docs/INSTRUKCJA-PL.md`, rozdział 3.2). Strona pobierania liczy wejścia i kliknięcia „Pobierz” bez ciasteczek.
+
 ## Licencja
 
 sTRXdr jest wolnym oprogramowaniem na licencji **GNU General Public License v3.0 only** — patrz [LICENSE](LICENSE). Program działa bez żadnej gwarancji. Za nadawanie odpowiadasz Ty: sprawdź antenę i SWR oraz ustaw w transceiverze timer TOT.

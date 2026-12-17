@@ -99,6 +99,7 @@ fieldset label.chk{gap:6px}
 #toast{position:fixed;right:14px;bottom:52px;display:flex;flex-direction:column;gap:6px;z-index:30}
 #toast div{background:var(--panel2);border:1px solid var(--amber);color:var(--txt);padding:7px 12px;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:420px}
 #toast div.err{border-color:var(--red)}
+#toast #stNote{display:flex;flex-direction:column;gap:8px}#toast #stNote .row{background:none;border:0;padding:0;box-shadow:none;display:flex;gap:8px} /* 3.0.5: jednorazowa informacja o statystykach (stats.js) */
 
 /* ===================== v0.3 ===================== */
 body{padding-bottom:16px}

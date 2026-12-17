@@ -55,7 +55,10 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   **kraj** – decyzja Tomka 17.12.2026 – jako kod np. PL z Netlify `context.geo`, w programie i na stronie;
   na stronie statystyk B3 wyświetlać „PL – Polska” (pełna polska nazwa po kodzie, `Intl.DisplayNames`)),
   licznik wejść i kliknięć „Pobierz” na stronie (sendBeacon, tylko na strxdr.netlify.app). **B3 zrobione (kod)**: `strona/staty/` + `/api/panel` (hasło nadał Claude,
-  w repo tylko odcisk SHA-256 w `panel.mts` – Netlify nie pozwolił zapisać zmiennej przez połączenie; pobrania z GitHub Releases pamiętane 30 min). Dalej: B4 przełącznik w Wersji + jednorazowa notka „Wyłącz” + prywatność PL/EN.
+  w repo tylko odcisk SHA-256 w `panel.mts` – Netlify nie pozwolił zapisać zmiennej przez połączenie; pobrania z GitHub Releases pamiętane 30 min). **B4 zrobione**: przełącznik w Wersji (`web/stats.js`,
+  polecenie `statsCfg`), jednorazowa informacja z „Wyłącz”, prywatność w instrukcjach 3.2, README, stopce strony.
+  **Etap B gotowy w kodzie; NIC nie wgrane na Netlify** – wgranie strony + funkcji po „OK” Tomka; potem budowa 3.0.5
+  na „budujemy”. Strona nie ma ciasteczek; localStorage tylko język/motyw (opisane w stopce).
   **Zrzuty dla Tomka: zawsze całe okno w Full HD (1920×1080).**
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 

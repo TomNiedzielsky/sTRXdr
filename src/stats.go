@@ -69,6 +69,23 @@ func statsTick(now time.Time) bool {
 	return true
 }
 
+// StatsSet: polecenie „statsCfg” z okna (zakładka Wersja albo jednorazowa informacja).
+type StatsSet struct {
+	Off  *bool `json:"off"`
+	Seen bool  `json:"seen"`
+}
+
+func statsApply(s StatsSet) {
+	setConfig(func(c *Config) {
+		if s.Off != nil {
+			c.Stats.Off = *s.Off
+		}
+		if s.Seen {
+			c.Stats.Seen = true
+		}
+	})
+}
+
 // statsLoop: pierwsza próba kilka minut po starcie, potem sprawdzanie co godzinę.
 func statsLoop() {
 	time.Sleep(3 * time.Minute)
