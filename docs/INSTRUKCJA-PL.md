@@ -1,4 +1,4 @@
-# sTRXdr 3.0.0 — instrukcja obsługi
+# sTRXdr 3.0.4 — instrukcja obsługi
 
 **Konsola do transceiverów Yaesu FT-710, FTDX101D, FTDX10, FTDX3000 i Icom IC-7300, IC-7300MK2, IC-7610 (oraz innych przez Hamlib) · program SQ9TN**
 
@@ -6,8 +6,9 @@ Widmo i wodospad (z radia, SDR albo przemiatanie S-metrem) z Peak Hold i paletam
 
 Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radiu — patrz ankiety dla testerów (rozdział 26). Kontakt z autorem: **sq9tn.cq@gmail.com** (także z programu: ⚙ Ustawienia → Kontakt).
 
-**Nowości w wersji 3.0.0** (szczegóły w rozdziałach w nawiasach):
+**Nowości w wersji 3.0.2** (szczegóły w rozdziałach w nawiasach):
 
+- **CW na FTDX101D i FTDX10** — nadawanie z modułu CW przez kluczowanie DTR drugiego portu USB radia (Standard COM, pole **Port CW**) (17.1.3).
 - **Wersja na macOS (beta)**: jedna aplikacja dla komputerów Mac z procesorem Intel i Apple M (31).
 - **Wersja na Linuksa (beta)** (x86_64): jeden plik AppImage z tymi samymi funkcjami co Windows (29).
 - **Telefon — zakładka POZIOM**: duże suwaki „poziom widma” i „zakres” na całą szerokość ekranu, widmo i wodospad po połowie wysokości (19.4).
@@ -38,7 +39,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 
 - **Ostrzeżenie o złym „Wyjściu do radia”** — pole jest teraz widoczne także w zakładce Audio, a program nie pozwoli nadawać FT8 / PSK31 na kartę inną niż karta radia (3.5, 28.2).
 - **Wygląd i palety kolorów** — tło wodospadu, kolor akcentu, suwak ciemny ↔ jasny, przycisk „Zeruj wygląd”, kolorowe szczyty Peak Hold i szczyty-kropki nad widmem (12.5).
-- **CW** — zmiana częstotliwości wg planu pasma jest domyślnie wyłączona; ulepszony dekoder z pre-rollem i trybem słabych sygnałów (17.1.5).
+- **CW** — zmiana częstotliwości wg planu pasma jest domyślnie wyłączona; ulepszony dekoder z pre-rollem i trybem słabych sygnałów (17.1.6).
 - **Radio po wyjściu z trybu cyfrowego** wraca do swoich ustawień (PROC itd.), także po wyjściu w trakcie nadawania (28.9).
 - **Filtry DSP i bramka VAD** — krótkie wyjaśnienie, do czego służą (13.2.1).
 - **Tłumacz mowy** (opcjonalny, lokalny, wyłączony domyślnie) — rozdział 13.6.
@@ -49,7 +50,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 
 **Spis treści**
 
-1. Co to jest sTRXdr 3.0.0
+1. Co to jest sTRXdr 3.0.4
 2. Wymagania
 3. Instalacja
 4. Kolejność uruchamiania, wybór radia i pierwsze uruchomienie
@@ -86,7 +87,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 ---
 
 
-## 1. Co to jest sTRXdr 3.0.0
+## 1. Co to jest sTRXdr 3.0.4
 
 **sTRXdr** to konsola do transceiverów krótkofalowych w przeglądarce Chrome (okno programu). Obsługuje **trzy radia**:
 
@@ -119,7 +120,7 @@ Dwa radia (FTDX101D, IC-7300) zostały oprogramowane wyłącznie na podstawie of
 
 ## 3. Instalacja
 
-Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.0.0-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
+Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.0.2-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
 
 ### 3.1 Krok po kroku
 
@@ -135,6 +136,7 @@ Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.0.0-setup.exe`. Pl
 
 ### 3.2 Aktualizacja i odinstalowanie
 
+- **Sprawdzanie przy starcie:** kilka sekund po uruchomieniu program po cichu sprawdza, czy jest nowsza wersja (bez internetu nic się nie dzieje). Gdy jest, pyta „Jest wersja X.Y.Z – zainstalować?”: **Tak** = pobranie i instalacja jak przyciskiem „Sprawdź aktualizacje”, **Później** = zapytam przy następnym uruchomieniu, **Pomiń tę wersję** = nie pytaj o nią więcej. Przełącznik **Sprawdzaj przy starcie** jest w ⚙ Ustawienia → **Wersja** (domyślnie włączony). Podczas nadawania aktualizacja jest zablokowana. Aplikacja na Androida pyta tak samo; **Tak** otwiera pobieranie nowego APK.
 - **Aktualizacja:** uruchom nowy instalator. Instalator wykrywa starszą wersję, **zachowuje ustawienia** i zapisuje ich kopię w `%APPDATA%\sTRXdr\backup`.
 - **Odinstalowanie:** Ustawienia Windows → Aplikacje → sTRXdr, albo skrót „Odinstaluj sTRXdr” w menu Start (`odinstaluj.exe`). Na końcu program pyta, czy usunąć też ustawienia, log łączności i nagrania (`%APPDATA%\sTRXdr`). **Nie** = zostaw (zalecane).
 - Dane programu leżą poza folderem instalacji, więc odinstalowanie bez usuwania danych niczego nie gubi.
@@ -354,6 +356,7 @@ Po połączeniu program **zapisuje kopię ustawień radia** (z datą) — przy k
 - **Nadawanie:** *Mikrofon PC* i **Wyjście do radia** = **Głośniki (USB Audio CODEC)** (rozdział 16). Pole „Wyjście do radia” jest widoczne **w obu kartach: Audio i Nadawanie** (to to samo ustawienie). Gdy wskażesz tam monitor, głośniki komputera albo słuchawki, radio **nadaje bez mocy (0 W)** — program ostrzeże i nie pozwoli nadawać FT8 / PSK31 na złą kartę (28.2).
 - Nie wybieraj jako mikrofonu PC pozycji *Mikrofon (USB Audio CODEC)* — to odbiór z radia, nie Twój głos.
 - Windows: *Ustawienia → System → Dźwięk* — wyłącz „ulepszenia” i udostępnianie wyłączne, jeśli dźwięk się zacina; nie ustawiaj radia jako urządzenia domyślnego (dźwięk systemu poszedłby w eter przy nadawaniu).
+- **Emisje cyfrowe (FT8, PSK31, SSTV) — karta dźwiękowa radia (USB Audio CODEC):** Windows: *Panel sterowania → Dźwięk*, dla wejścia i wyjścia karty radia: *Właściwości → Ulepszenia* — **wyłącz wszystkie ulepszenia dźwięku**; *Zaawansowane* — **16 bitów, 48000 Hz**; zakładka **Komunikacja** — **„Nic nie rób”**. W programie jako wyjście nadawania wybierz **wprost urządzenie karty radia**, nie pozycję „Komunikacja – …”. Linux: wyłącz efekty PulseAudio/PipeWire dla karty radia (np. EasyEffects, redukcja szumów, echo-cancel) i ustaw 48000 Hz bez przepróbkowania (PipeWire: `default.clock.rate = 48000`). macOS: *Audio MIDI Setup* → USB Audio CODEC (wejście i wyjście) **48000 Hz**, 16 bit. Ulepszenia i przepróbkowanie zniekształcają sygnał cyfrowy (np. PSK31 odbierany jako „śmieci”). Ta sama informacja jest w instalatorze.
 - **Wycisz przy nadawaniu** i start odbioru przy uruchomieniu — w tej samej karcie.
 
 ---
@@ -389,7 +392,7 @@ Od góry:
 
 ## 10. S-metr i mierniki
 
-- **Wskazówka** — czytelna, porusza się z uśrednieniem (szybciej w górę, wolniej w dół). Skala: 1, 3, 5, 7, 9, +10, +20, +60 dB. Odczyt (np. S7 albo S9+20 dB) w lewym górnym rogu.
+- **Wskazówka** — czytelna, porusza się płynnie (szybko w górę, wolniej w dół, jak w klasycznym mierniku), tak samo w oknie programu, w panelu zdalnym i w telefonie; odczyt S-metra przychodzi co 100 ms. Skala: 1, 3, 5, 7, 9, +10, +20, +60 dB. Odczyt (np. S7 albo S9+20 dB) w lewym górnym rogu.
 - **Pasek** pod wskazówką z **kropką**, która zostaje na najwyższym wychyleniu przez ok. 2 s i powoli opada.
 - **PO / SWR / ALC / COMP** pod spodem — paski z opisem minimum i maksimum (PO 0–100 W, SWR 1–3+, ALC 0–MAX, COMP 0–30 dB). Działają przy nadawaniu.
 
@@ -428,7 +431,7 @@ W radiu: **CI-V USB Port = Unlink from [REMOTE]** i **CI-V USB Baud Rate = 11520
 
 ### 12.3 FTDX101D — brak widma po USB
 
-FTDX101D **nie wysyła danych widma przez USB ani CAT**. Dane widma ma tylko magistrala SPI w gnieździe ACC dla zewnętrznego modułu SCU-LAN10 — sTRXdr 3.0.0 tego nie obsługuje (jest tylko szkielet kodu i opis w dokumentacji projektu). Masz dwie drogi:
+FTDX101D **nie wysyła danych widma przez USB ani CAT**. Dane widma ma tylko magistrala SPI w gnieździe ACC dla zewnętrznego modułu SCU-LAN10 — sTRXdr 3.0.3 tego nie obsługuje (jest tylko szkielet kodu i opis w dokumentacji projektu). Masz dwie drogi:
 
 **A. Zewnętrzny SDR** — prawdziwe widmo i wodospad, **krok po kroku:**
 
@@ -456,10 +459,13 @@ FTDX101D **nie wysyła danych widma przez USB ani CAT**. Dane widma ma tylko mag
 
 **B. Sweep S-metrem** (bez dodatkowego sprzętu):
 
-![Ustawienia — Radio (FTDX101D, sweep)](zrzuty/pl-ust-radio-sweep.png)
-
-- Wybierz **Sweep S-metrem**, ustaw **Zakres sweepu** (20 / 50 / 100 / 200 kHz) i **krok** (250 Hz … 5 kHz). Program przestraja radio w kolejnych punktach, czyta S-metr i rysuje „widmo”. Obraz odświeża się co kilka sekund.
-- **Ograniczenia:** na czas przebiegu **przerywa odsłuch** (radio jest przestrajane); nie działa podczas nadawania, CW i modułów FT8 / PSK31 / SSTV / FM; to nie jest widmo w czasie rzeczywistym. Działa z każdym radiem.
+- Wybierz w ⚙ Ustawienia → Radio → Widmo **Sweep S-metrem** i zapisz (wybór działa do końca sesji programu). Program przestraja radio w kolejnych punktach, czyta S-metr i rysuje widmo; wodospad przesuwa się płynnie (jak z SDR), rysowany z zebranych pomiarów, bez interpolacji.
+- **Zakres = widoczny fragment widma** (tryb **FIX**; CENTER jest wtedy niedostępny). Powiększenie widma zawęża zakres sweepu.
+- **Mierzy w krótkich przerwach:** porcja kilku punktów, potem powrót na Twoją częstotliwość i przerwa (CAT zajęty najwyżej w ok. 2/3, Twoje polecenia mają pierwszeństwo). Na czas pomiaru odsłuch jest wyciszany (także w telefonie), a radio zawsze wraca na Twoją częstotliwość.
+- **Przyciski nad widmem** (tylko przy sweepie): **Stop / Start** — zatrzymanie z zamrożonym obrazem, radio zostaje na Twojej częstotliwości; **Bramka** — jak VAD: gdy na Twojej częstotliwości jest sygnał powyżej progu, sweep stoi i słuchasz; rusza po ok. 3 s ciszy; **⚙** — przesuwane okienko ustawień (pamięta położenie, także w telefonie): **Krok** (Auto = ok. 75 punktów w widoku, albo 50 Hz … 10 kHz), **Tempo** (czas pomiaru punktu 40–200 ms), **Próg bramki** (w jednostkach S), **Uśrednianie** (0 = brak … 9), **Filtr = krok** (zawężenie filtra radia do kroku na czas pomiaru; domyślnie wyłączone).
+- **Kliknięcie lub dotknięcie widma** zatrzymuje sweep, zostawia zamrożony obraz i ustawia radio na wskazaną częstotliwość — od razu słuchasz stacji. Wznowienie: **Start**.
+- **Zakładka SWEEP** — w panelu bocznym okna, w panelu zdalnym (www) i w telefonie (strona m/ i aplikacja Android): przycisk **Start / Stop** i zakres sweepu. Sweep wykonuje program przy radiu; telefon i panel zdalny tylko go włączają i pokazują widmo z komputera. **Start** w zakładce włącza sweep także wtedy, gdy wybrane było inne źródło widma (do końca sesji programu).
+- **Bezpieczeństwo:** sweep nigdy nie stroi podczas nadawania, CW, SWR-sweepu i modułów FT8 / PSK31 / SSTV / FM. To nie jest widmo w czasie rzeczywistym. Działa z każdym radiem.
 
 ### 12.4 Pasek sterowania widmem
 
@@ -637,15 +643,44 @@ Moduł CW działa jak komunikator: **to, co odbierasz, pojawia się jako dymki p
 9. **Makra**: CQ, QRZ?, 5NN, TU, AGN, ?, QTH, 73 — klik wysyła. **Shift+klik** edytuje makro. Zmienne: `{MY}` Twój znak, `{CALL}` znak korespondenta, `{RST}`, `{GRID}`.
 10. **Wyłącz moduł** (albo zamknij program) — radio **wraca do ustawień sprzed CW** (fonia).
 
-#### 17.1.3 Ustawienia CW
+#### 17.1.3 CW na FTDX101D i FTDX10 — drugi port USB (Port CW)
+
+Na FTDX101D i FTDX10 moduł CW nadaje inaczej niż na FT-710: program sam kluczuje linią **DTR** drugiego portu USB radia. Radio pokazuje w komputerze dwa porty COM: **Enhanced COM Port** (przez niego idzie CAT) i **Standard COM Port** (służy do kluczowania). Prędkość nadawania to ustawione **WPM**.
+
+**Co trzeba zrobić (raz):**
+
+1. Podłącz radio kablem USB i sprawdź, czy w systemie są oba porty radia (Windows: Menedżer urządzeń → Porty (COM i LPT); Linux: `/dev/ttyUSB0`, `/dev/ttyUSB1`; macOS: dwa porty `/dev/cu.…`).
+2. W sTRXdr połącz CAT z portem **Enhanced COM Port**, tak jak dotychczas.
+3. Otwórz ⚙ **Ustawienia** → karta **CW / FT8 conf**. Tylko przy wybranym FTDX101D lub FTDX10 jest tam pole **Port CW**.
+4. W polu **Port CW** wybierz **drugi** port radia — **Standard COM Port** (nie ten, przez który działa CAT). Wybór jest zapamiętywany.
+5. W radiu włącz **BK-IN** (break-in), żeby radio przełączało się na nadawanie przy kluczowaniu.
+6. W radiu ustaw **PC KEYING = DTR**: naciśnij **[FUNC]**, wybierz **CW SETTING → MODE CW → PC KEYING → DTR** i zapisz klawiszem **[FUNC]**. Program sam nie zmienia tego ustawienia.
+7. Włącz moduł **CW**. Program sprawdza, czy wszystko jest w porządku.
+
+**Co program robi sam:**
+
+- Przy **włączeniu modułu CW** sprawdza w radiu ustawienie **PC KEYING**. Jeśli jest **DTR**, otwiera Port CW z wyłączonym DTR. Jeśli nie jest DTR (albo radio nie odpowiada), pokazuje komunikat z prośbą o ustawienie DTR, a nadawanie CW jest niedostępne do czasu ustawienia i ponownego włączenia modułu.
+- Przy **wyłączeniu modułu CW** i przy zamknięciu programu puszcza DTR i zamyka Port CW. Ustawienia **PC KEYING** program nie zmienia ani przy włączaniu, ani przy wyłączaniu modułu.
+- Gdy używasz innych programów niż sTRXdr, zaleca się wyłączenie **PC KEYING** (ustawienie **OFF**).
+- **STOP TX**, limit czasu nadawania, ochrona SWR, wyłączenie modułu i zamknięcie programu zawsze puszczają DTR, więc radio nie zostaje na nadawaniu.
+
+**Komunikaty przy włączaniu modułu CW:**
+
+| Komunikat | Co zrobić |
+|---|---|
+| **Port CW: — Wybierz w ustawieniach Port CW – drugi port radia (Standard COM)** | Port CW nie jest wybrany. Wykonaj kroki 3–4 powyżej i włącz moduł CW ponownie. |
+| **Nie można otworzyć portu … – zamknij inne programy używające tego portu** | Port jest zajęty przez inny program (np. logger albo program do CW) albo go nie ma. Zamknij tamten program, sprawdź kabel USB i wybór portu, potem włącz moduł CW ponownie. Ten sam komunikat pojawia się, gdy jako Port CW wybrano port CAT. |
+| **PC KEYING: DTR Włącz w menu radia PC KEYING = DTR: [FUNC] → CW SETTING → MODE CW → PC KEYING → DTR. Gdy używasz innych programów niż sTRXdr, zaleca się wyłączenie PC KEYING (OFF).** | PC KEYING w radiu nie jest ustawione na DTR albo radio nie odpowiedziało na odczyt. Ustaw PC KEYING = DTR w menu radia, sprawdź połączenie CAT i włącz moduł CW ponownie. |
+
+#### 17.1.4 Ustawienia CW
 Przycisk **Ustawienia CW** (albo ⚙ Ustawienia → Ustawienia CW / FT8 / SSTV) pokazuje listę ustawień radia, które moduł zmienia. Możesz dodać/zmienić pozycję, **Zapisz** (na stałe) albo **Domyślne**.
 
-#### 17.1.4 Rozmowa z kolegą
+#### 17.1.5 Rozmowa z kolegą
 Moduł nadaje się do swobodnej rozmowy: piszesz zdania i Enter — tekst jest dzielony na części do 50 znaków i nadawany po kolei. Polskie litery są zamieniane na łacińskie (Ą→A, Ł→L itd.).
 
 **Uwaga:** dekoder działa dobrze na czystych i średnich sygnałach; przy bardzo słabych (w szumie) myli się częściej — wtedy pomóż sobie filtrem (BPF CW w AUDIO) i węższym filtrem radia.
 
-#### 17.1.5 Plan pasma, dekoder i słabe sygnały
+#### 17.1.6 Plan pasma, dekoder i słabe sygnały
 
 - **Zmiana częstotliwości wg planu pasma jest domyślnie wyłączona.** Wejście do modułu CW i wyjście z niego **nie przestawia** Twojej częstotliwości — stroisz sam i po wyłączeniu modułu zostajesz tam, gdzie jesteś. Chcesz, by moduł ustawiał początek podpasma CW? Włącz tę opcję w **Ustawieniach CW**.
 - **Pre-roll:** dekoder trzyma w pamięci ostatnie **ok. 1,5 s** dźwięku. Gdy złapie ton, **dekoduje wstecz** — nie gubi pierwszych znaków wywołania.
@@ -685,8 +720,9 @@ FT8 to emisja cyfrowa: stacje nadają na zmianę w 15-sekundowych okresach, a ł
 Tylko gdy jednocześnie: nadawanie z programu jest włączone, **Auto TX** włączone, okno programu otwarte (audio), czas NTP zsynchronizowany, radio połączone, radio w trybie DATA, źródło modulacji DATA = USB, radio nie zgłasza wysokiego SWR. Jeśli któryś warunek nie jest spełniony, **pod listą dekodów widać powód**.
 
 #### 17.2.4 Watchdog i Auto TX — jak to działa
-- **Auto TX nadaje do wyłączenia.** Dopóki Auto TX jest włączone, program nadaje kolejne okresy: po zakończonej łączności (RR73 / 73) wraca do **CQ**, a gdy po **5 emisjach nie dostał odpowiedzi** — też wraca do CQ i nadaje dalej.
-- **Bez Auto TX** (sekwencja ręczna) po 5 emisjach bez odpowiedzi sekwencja się **zatrzymuje** (pod listą: „brak odpowiedzi po 5 emisjach – sekwencja zatrzymana”).
+- **Przycisk „Dalej”.** Po każdej zakończonej łączności (RR73 / 73) automat **staje**, a przycisk **Dalej** obok Auto TX się podświetla. Kolejne CQ albo odpowiedź program nadaje **dopiero po naciśnięciu Dalej** (podświetlenie znika). Tak samo po **5 emisjach bez odpowiedzi** — sekwencja się zatrzymuje (pod listą: „brak odpowiedzi po 5 emisjach – sekwencja zatrzymana”) i czeka na Dalej. To wymóg przepisów: łączności nie mogą być w pełni bezobsługowe.
+- **Watchdog obecności operatora.** Gdy przez ustawiony czas nie ma żadnej Twojej akcji w module FT8 (kliknięcie, klawisz, kółko myszy), nadawanie się wyłącza (pod listą: „brak akcji operatora przez N min – nadawanie wyłączone”). Czas: ⚙ Ustawienia → Tryby → **Watchdog operatora FT8 (min)**, 1–30, domyślnie 6.
+- **Nie zostawiaj stacji na automatycznym nadawaniu (FT8 i inne emisje cyfrowe) bez nadzoru operatora.**
 - **Każda Twoja akcja** (kliknięcie dekodu, CQ, Wróć do CQ, zmiana korespondenta) **zeruje licznik watchdoga**.
 - Bezpieczniki pojedynczego nadawania nie zmieniają się: limit czasu, SWR, zgoda, **Stop TX**. Wyłączenie Auto TX albo modułu kończy nadawanie.
 
@@ -889,7 +925,7 @@ Wszystkie zmiany zapisują się **na stałe** (plik `sTRXdr.json` w `%APPDATA%\s
 
 ---
 
-### 20.2 Nowe ustawienia w 3.0.0
+### 20.2 Nowe ustawienia w 3.0.2
 
 - **Podbicie głośności** — panel AUDIO, suwak pod głośnością (13.2). Zapis w ustawieniach panelu; domyślnie 0 dB.
 - **Wspierający projekt** — ⚙ Ustawienia → **Wersja**: przewijana lista znaków osób, które postawiły autorowi kawę (tylko znaki wywoławcze). Pod listą jest linia „Chcesz być na tej liście? Kliknij” z ikoną kubka — prowadzi do strony kawy (buycoffee.to). Ta sama lista jest w menu ☰ aplikacji na telefon.
@@ -898,6 +934,15 @@ Wszystkie zmiany zapisują się **na stałe** (plik `sTRXdr.json` w `%APPDATA%\s
 
 - **Dziennik diagnostyczny** — ⚙ Ustawienia → **Diagnostyka**: jeden plik `sTRXdr-diag.txt` (24.3).
 - **Problemy i rozwiązania** — nowe wpisy: reset zasilania transceivera Yaesu (28.20) i uprawnienia w Linuksie (29.4).
+
+---
+
+### 20.3 Nowe w 3.0.3
+
+- **Ustaw zegar radia** — ⚙ Ustawienia → **CAT**, przycisk widoczny tylko dla radiów, które mają komendę DT w oficjalnej instrukcji CAT (FT-710, FTDX101D, FTDX10). Kliknięcie ustawia w radiu **datę i godzinę UTC z komputera** (komendy `DT0` i `DT1`). Działa tylko przy połączonym CAT i gdy radio nie nadaje; wynik pokazuje komunikat. Program **nie** ustawia zegara sam. Zadbaj, by zegar komputera był zsynchronizowany (NTP).
+- **Sprawdzaj przy starcie** — ⚙ Ustawienia → **Wersja** (3.2).
+- **Watchdog operatora FT8 (min)** — ⚙ Ustawienia → **Tryby** (17.2.4).
+- **Sweep S-metrem** — przyciski nad widmem, okienko ustawień i zakładka SWEEP (12.3).
 
 ---
 
@@ -1195,7 +1240,7 @@ To **najczęstszy błąd** początkujących.
 
 1. Włącz w radiu **BK-IN** (po włączeniu modułu CW program ustawia go sam — sprawdź, czy nie został wyłączony).
 2. Dostrój stację tak, by jej ton zgadzał się z tonem bocznym radia (CW PITCH) — klikaj w środek prążka na widmie.
-3. Włącz **tryb słabych sygnałów** (17.1.5). Dekoder ma **pre-roll ok. 1,5 s**, więc po złapaniu tonu odzyskuje początek wywołania.
+3. Włącz **tryb słabych sygnałów** (17.1.6). Dekoder ma **pre-roll ok. 1,5 s**, więc po złapaniu tonu odzyskuje początek wywołania.
 4. **Przed / Za filtrem** dotyczy **filtrów programu** (BPF / NR w AUDIO), nie filtrów radia. „Przed” = dekoder widzi pełny sygnał (domyślnie); „Za” = to, co słyszysz po filtrach.
 5. Zawęź filtr w radiu (np. 250–500 Hz) i włącz BPF CW w AUDIO.
 6. CW nadawane jest keyerem radia — sprawdź prędkość (WPM) i tekst w pamięci keyera.
@@ -1361,9 +1406,9 @@ Wersja na Linuksa jest **wersją beta**: działa, ale jest mniej przetestowana n
 
 ### 29.2 Uruchomienie
 
-1. Pobierz `sTRXdr-3.0.0-beta-x86_64.AppImage` ze strony programu (strxdr.netlify.app).
-2. Nadaj plikowi prawo uruchamiania: `chmod +x sTRXdr-3.0.0-beta-x86_64.AppImage` (albo w menedżerze plików: Właściwości → Zezwól na wykonywanie pliku).
-3. Uruchom: `./sTRXdr-3.0.0-beta-x86_64.AppImage`. FUSE nie jest potrzebny.
+1. Pobierz `sTRXdr-3.0.2-beta-x86_64.AppImage` ze strony programu (strxdr.netlify.app).
+2. Nadaj plikowi prawo uruchamiania: `chmod +x sTRXdr-3.0.2-beta-x86_64.AppImage` (albo w menedżerze plików: Właściwości → Zezwól na wykonywanie pliku).
+3. Uruchom: `./sTRXdr-3.0.2-beta-x86_64.AppImage`. FUSE nie jest potrzebny.
 4. Dalej tak samo jak w rozdziale 4: wybór transceivera, ⚙ Ustawienia → CAT (port, np. `/dev/ttyUSB0`) i Audio.
 
 Program kończy pracę razem z zamknięciem swojego okna.
@@ -1404,7 +1449,7 @@ Aplikacje **nie sterują transceiverem bezpośrednio**. Łączą się z programe
 ### 30.1 Przygotowanie i instalacja
 
 1. Na komputerze: ⚙ Ustawienia → **Telefon / Internet** — włącz dostęp z telefonu i ustaw PIN; Tailscale skonfiguruj według 19.3. Nadawanie z telefonu wymaga zgód z 19.2.
-2. Pobierz `sTRXdr-android-3.0.0.apk` ze strony programu (Android 8.0 lub nowszy).
+2. Pobierz `sTRXdr-android-3.0.2.apk` ze strony programu (Android 8.0 lub nowszy).
 3. Zezwól na instalację spoza sklepu: Ustawienia → Aplikacje → Specjalny dostęp → **Instalowanie nieznanych aplikacji** → wybierz przeglądarkę albo aplikację Pliki → **Zezwól** (nazwy menu zależą od producenta telefonu).
 4. Otwórz pobrany plik i zainstaluj aplikację.
 
@@ -1443,7 +1488,7 @@ Ponieważ aplikacja nie pochodzi ze sklepu Google Play, trzeba włączyć niezna
 ### 30.5 Wear OS
 
 1. Najpierw zainstaluj aplikację na telefonie (30.1) i połącz ją z programem.
-2. Plik `sTRXdr-wear-3.0.0.apk` zainstaluj na zegarku przez **ADB** (na zegarku włącz Opcje programisty i debugowanie ADB, potem na komputerze `adb connect adres-zegarka:port` i `adb install sTRXdr-wear-3.0.0.apk`) albo aplikacją **Wear Installer**. Wymagany jest Wear OS 3 lub nowszy.
+2. Plik `sTRXdr-wear-3.0.2.apk` zainstaluj na zegarku przez **ADB** (na zegarku włącz Opcje programisty i debugowanie ADB, potem na komputerze `adb connect adres-zegarka:port` i `adb install sTRXdr-wear-3.0.2.apk`) albo aplikacją **Wear Installer**. Wymagany jest Wear OS 3 lub nowszy.
 3. Zegarek łączy się z transceiverem **przez telefon** — nie potrzebuje własnego internetu, ale telefon musi mieć uruchomioną aplikację z aktywnym połączeniem. Bez telefonu zegarek pokazuje „Brak telefonu z sTRXdr”.
 4. Ekran: częstotliwość, emisja i S-metr. **Koronka lub bezel** zmienia częstotliwość o wybrany krok (z wibracją). **MENU:** krok, pasmo, emisja, odbiór audio. **PTT:** przytrzymaj przycisk — nadajesz tylko, dopóki trzymasz.
 
@@ -1474,7 +1519,7 @@ Wersja na macOS jest **wersją beta**: autor nie ma Maca, więc nie została jes
 
 ### 31.2 Instalacja
 
-1. Pobierz `sTRXdr-3.0.0-macOS-beta.zip` ze strony programu (strxdr.netlify.app).
+1. Pobierz `sTRXdr-3.0.2-macOS-beta.zip` ze strony programu (strxdr.netlify.app).
 2. Rozpakuj zip i przeciągnij **sTRXdr** do folderu **Programy** (Applications). Aplikacja musi leżeć w Programach, a nie w Pobranych — inaczej nie zadziała wbudowana aktualizacja.
 
 ### 31.3 Pierwsze uruchomienie

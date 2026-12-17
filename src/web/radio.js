@@ -83,7 +83,9 @@ function applyRadio(r){if(!r||!r.caps)return;window.RADIO=r;const c=r.caps,h=c.h
   const spanBar=h.spanCtl!==false&&(builtin||(SS_SDR.includes(id)&&r.conf&&r.conf.scope==="sdr"));
   const sweepSrc=r.conf&&r.conf.scope==="sweep";
   show($("spanSeg"),spanBar);show($("scopeSeg"),spanBar||sweepSrc);
-  {const cb=$("scopeSeg").querySelector('[data-v="4"]');if(cb)cb.disabled=!!sweepSrc} // 3.0.3 (t985u): sweep tylko w trybie FIXshow($("rigClockRow"),!!h.clock); // 3.0.3: DT tylko w radiach z DT w instrukcji CATshow($("cropWrap"),spanBar&&id==="ft710");
+  {const cb=$("scopeSeg").querySelector('[data-v="4"]');if(cb)cb.disabled=!!sweepSrc} // 3.0.3 (t985u): sweep tylko w trybie FIX
+  show($("rigClockRow"),!!h.clock); // 3.0.3: DT tylko w radiach z DT w instrukcji CAT
+  show($("cropWrap"),spanBar&&id==="ft710");
   {const c8=$("spanSeg").querySelector('[data-v="8c"]');show(c8,spanBar&&id==="ft710")}
   {const v=r.rxSub?"sub":"main";document.querySelectorAll("#rxSelSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
   fillForm(r);formVis()}

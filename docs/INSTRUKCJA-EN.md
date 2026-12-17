@@ -1,4 +1,4 @@
-# sTRXdr 3.0.0 — user manual
+# sTRXdr 3.0.4 — user manual
 
 **Console for Yaesu FT-710, FTDX101D, FTDX10, FTDX3000 and Icom IC-7300, IC-7300MK2, IC-7610 transceivers (and others via Hamlib) · a program by SQ9TN**
 
@@ -6,8 +6,9 @@ Spectrum and waterfall (from the radio, an SDR or an S-meter sweep) with Peak Ho
 
 Items marked **“to be confirmed”** have to be checked on your radio — see the tester questionnaires (chapter 26). Contact the author: **sq9tn.cq@gmail.com** (also from the program: ⚙ Settings → Contact).
 
-**What is new in version 3.0.0** (details in the chapters in brackets):
+**What is new in version 3.0.2** (details in the chapters in brackets):
 
+- **CW on FTDX101D and FTDX10** — sending from the CW module by keying DTR on the radio's second USB port (Standard COM, the **Port CW** field) (17.1.3).
 - **macOS version (beta)**: one app for Mac computers with Intel and Apple M processors (31).
 - **Linux version (beta)** (x86_64): a single AppImage file with the same features as Windows (29).
 - **Phone — LEVEL tab**: large full-width “spectrum level” and “range” sliders, spectrum and waterfall each taking half of the height (19.4).
@@ -38,7 +39,7 @@ Items marked **“to be confirmed”** have to be checked on your radio — see 
 
 - **Warning about a wrong “Output to the radio”** — the field is now also visible in the Audio tab, and the program will not transmit FT8 / PSK31 to a sound card other than the radio’s (3.5, 28.2).
 - **Appearance and colour palettes** — waterfall background, accent colour, dark ↔ light slider, a “Reset appearance” button, coloured Peak Hold and peak dots above the spectrum (12.5).
-- **CW** — retuning by the band plan is off by default; improved decoder with pre-roll and a weak-signal mode (17.1.5).
+- **CW** — retuning by the band plan is off by default; improved decoder with pre-roll and a weak-signal mode (17.1.6).
 - **The radio returns to its own settings** (PROC etc.) after leaving a digital mode, even if you leave during transmission (28.9).
 - **DSP filters and the VAD gate** — a short explanation (13.2.1).
 - **Speech translator** (optional, local, off by default) — chapter 13.6.
@@ -119,7 +120,7 @@ The two newer radios (FTDX101D, IC-7300) were programmed solely from the officia
 
 ## 3. Installation
 
-The program is installed **only with the installer** `sTRXdr-3.0.0-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
+The program is installed **only with the installer** `sTRXdr-3.0.2-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
 
 ### 3.1 Step by step
 
@@ -135,6 +136,7 @@ The program is installed **only with the installer** `sTRXdr-3.0.0-setup.exe`. D
 
 ### 3.2 Update and uninstall
 
+- **Check at startup:** a few seconds after start the program quietly checks for a newer version (nothing happens without internet). If there is one it asks “Version X.Y.Z is available – install?”: **Yes** = download and install as with “Check for updates”, **Later** = ask at the next start, **Skip this version** = do not ask about it again. The **Check at startup** switch is in ⚙ Settings → **Version** (on by default). Updating is blocked while transmitting. The Android app asks the same way; **Yes** opens the download of the new APK.
 - **Update:** run the new installer. It detects the older version, **keeps your settings** and saves a copy of them in `%APPDATA%\sTRXdr\backup`.
 - **Uninstall:** Windows Settings → Apps → sTRXdr, or the “Uninstall sTRXdr” shortcut in the Start menu (`odinstaluj.exe`). At the end it asks whether to remove the settings, QSO log and recordings too (`%APPDATA%\sTRXdr`). **No** = keep (recommended).
 - The program data live outside the installation folder, so uninstalling without removing data loses nothing.
@@ -354,6 +356,7 @@ After connecting, the program **saves a backup of the radio settings** (with a d
 - **Transmit:** *PC microphone* and **Output to the radio** = **Speakers (USB Audio CODEC)** (chapter 16). The “Output to the radio” field is visible **in both tabs: Audio and Transmit** (it is the same setting). If it points to a monitor, the computer speakers or headphones, the radio **transmits with no power (0 W)** — the program warns you and does not let FT8 / PSK31 transmit to the wrong card (28.2).
 - Do not choose *Microphone (USB Audio CODEC)* as the PC microphone — that is receive from the radio, not your voice.
 - Windows: *Settings → System → Sound* — turn off “enhancements” and exclusive access if the sound stutters; do not set the radio as the default device (system sounds would go on air while transmitting).
+- **Digital modes (FT8, PSK31, SSTV) — the radio sound card (USB Audio CODEC):** Windows: *Control Panel → Sound*, for the radio card input and output: *Properties → Enhancements* — **disable all sound enhancements**; *Advanced* — **16 bit, 48000 Hz**; **Communications** tab — **“Do nothing”**. In the program pick **the radio sound card device itself** as the TX output, not a “Communications – …” entry. Linux: disable PulseAudio/PipeWire effects for the radio card (e.g. EasyEffects, noise reduction, echo-cancel) and set 48000 Hz without resampling (PipeWire: `default.clock.rate = 48000`). macOS: *Audio MIDI Setup* → USB Audio CODEC (input and output) **48000 Hz**, 16 bit. Enhancements and resampling distort the digital signal (e.g. PSK31 received as garbage). The same information is in the installer.
 - **Mute while transmitting** and receive start on launch — in the same tab.
 
 ---
@@ -389,7 +392,7 @@ From the top:
 
 ## 10. S-meter and meters
 
-- **Needle** — easy to read, moves with averaging (faster up, slower down). Scale: 1, 3, 5, 7, 9, +10, +20, +60 dB. The reading (e.g. S7 or S9+20 dB) is in the top-left corner.
+- **Needle** — easy to read, moves smoothly (fast up, slower down, like a classic meter), the same in the program window, the remote panel and the phone; the S-meter reading arrives every 100 ms. Scale: 1, 3, 5, 7, 9, +10, +20, +60 dB. The reading (e.g. S7 or S9+20 dB) is in the top-left corner.
 - **Bar** under the needle with a **dot** that stays at the highest reading for about 2 s and then slowly falls.
 - **PO / SWR / ALC / COMP** below — bars with minimum and maximum labels (PO 0–100 W, SWR 1–3+, ALC 0–MAX, COMP 0–30 dB). Active while transmitting.
 
@@ -428,7 +431,7 @@ In the radio: **CI-V USB Port = Unlink from [REMOTE]** and **CI-V USB Baud Rate 
 
 ### 12.3 FTDX101D — no spectrum over USB
 
-The FTDX101D **does not send spectrum data over USB or CAT**. The spectrum data exist only on the SPI bus in the ACC jack for the external SCU-LAN10 module — sTRXdr 3.0.0 does not support that (there is only a code skeleton and a description in the project documentation). You have two ways:
+The FTDX101D **does not send spectrum data over USB or CAT**. The spectrum data exist only on the SPI bus in the ACC jack for the external SCU-LAN10 module — sTRXdr 3.0.3 does not support that (there is only a code skeleton and a description in the project documentation). You have two ways:
 
 **A. External SDR** — a real spectrum and waterfall, **step by step:**
 
@@ -456,10 +459,13 @@ The FTDX101D **does not send spectrum data over USB or CAT**. The spectrum data 
 
 **B. S-meter sweep** (no extra hardware):
 
-![Settings — Radio (FTDX101D, sweep)](zrzuty/en-ust-radio-sweep.png)
-
-- Choose **S-meter sweep**, set the **Sweep range** (20 / 50 / 100 / 200 kHz) and **step** (250 Hz … 5 kHz). The program retunes the radio at successive points, reads the S-meter and draws a “spectrum”. The picture refreshes every few seconds.
-- **Limitations:** during a pass it **interrupts listening** (the radio is being retuned); it does not work while transmitting, in CW and in the FT8 / PSK31 / SSTV / FM modules; it is not a real-time spectrum. It works with any radio.
+- In ⚙ Settings → Radio → Spectrum choose **S-meter sweep** and save (the choice lasts until the end of the program session). The program retunes the radio at successive points, reads the S-meter and draws the spectrum; the waterfall scrolls smoothly (like from an SDR), drawn from the collected measurements, without interpolation.
+- **Range = the visible part of the spectrum** (**FIX** mode; CENTER is then unavailable). Zooming the spectrum narrows the sweep range.
+- **It measures in short gaps:** a batch of a few points, then back to your frequency and a pause (CAT busy at most about 2/3 of the time, your commands go first). During a measurement the audio is muted (also on the phone), and the radio always returns to your frequency.
+- **Buttons above the spectrum** (only with the sweep): **Stop / Start** — stop with a frozen picture, the radio stays on your frequency; **Gate** — like a VAD: when there is a signal above the threshold on your frequency the sweep waits and you listen; it resumes after about 3 s of silence; **⚙** — a movable settings window (remembers its position, also on the phone): **Step** (Auto = about 75 points in the view, or 50 Hz … 10 kHz), **Speed** (point measurement time 40–200 ms), **Gate threshold** (in S units), **Averaging** (0 = none … 9), **Filter = step** (narrows the radio filter to the step during a measurement; off by default).
+- **Clicking or tapping the spectrum** stops the sweep, keeps the frozen picture and tunes the radio to that frequency — you hear the station straight away. Resume: **Start**.
+- **SWEEP tab** — in the side panel of the window, in the remote (web) panel and on the phone (m/ page and Android app): a **Start / Stop** button and the sweep range. The sweep runs in the program at the radio; the phone and the remote panel only switch it on and show the spectrum from the computer. **Start** in the tab turns the sweep on even if another spectrum source was selected (until the end of the program session).
+- **Safety:** the sweep never retunes while transmitting, in CW, during the SWR sweep or in the FT8 / PSK31 / SSTV / FM modules. It is not a real-time spectrum. It works with any radio.
 
 ### 12.4 The spectrum control bar
 
@@ -637,15 +643,44 @@ The CW module works like a messenger: **what you receive appears as bubbles on t
 9. **Macros**: CQ, QRZ?, 5NN, TU, AGN, ?, QTH, 73 — click to send. **Shift+click** edits a macro. Variables: `{MY}` your call, `{CALL}` the other call, `{RST}`, `{GRID}`.
 10. **Disable module** (or close the program) — the radio **returns to the settings from before CW** (phone).
 
-#### 17.1.3 CW conf
+#### 17.1.3 CW on FTDX101D and FTDX10 — the second USB port (CW port)
+
+On FTDX101D and FTDX10 the CW module transmits differently than on FT-710: the program itself keys the **DTR** line of the radio's second USB port. The radio shows two COM ports on the computer: the **Enhanced COM Port** (used for CAT) and the **Standard COM Port** (used for keying). The sending speed is the **WPM** setting.
+
+**What you need to do (once):**
+
+1. Connect the radio with the USB cable and check that both radio ports are present in the system (Windows: Device Manager → Ports (COM & LPT); Linux: `/dev/ttyUSB0`, `/dev/ttyUSB1`; macOS: two `/dev/cu.…` ports).
+2. In sTRXdr connect CAT to the **Enhanced COM Port**, as before.
+3. Open ⚙ **Settings** → **CW / FT8 conf** tab. Only when FTDX101D or FTDX10 is selected, the **Port CW** (CW port) field is shown there.
+4. In **Port CW** select the **second** port of the radio — the **Standard COM Port** (not the one used for CAT). The choice is remembered.
+5. Switch on **BK-IN** (break-in) in the radio, so that the radio switches to transmit when keyed.
+6. In the radio set **PC KEYING = DTR**: press **[FUNC]**, select **CW SETTING → MODE CW → PC KEYING → DTR** and save with the **[FUNC]** key. The program does not change this setting itself.
+7. Switch on the **CW** module. The program checks that everything is OK.
+
+**What the program does itself:**
+
+- When the **CW module is switched on**, it checks the **PC KEYING** setting in the radio. If it is **DTR**, it opens the CW port with DTR off. If it is not DTR (or the radio does not answer), it shows a message asking you to set DTR, and CW transmission stays unavailable until you set it and switch the module on again.
+- When the **CW module is switched off** and when the program is closed, it releases DTR and closes the CW port. The program does not change **PC KEYING**, neither when the module is switched on nor when it is switched off.
+- When using programs other than sTRXdr, it is recommended to turn **PC KEYING** off (set it to **OFF**).
+- **STOP TX**, the transmit time limit, SWR protection, switching the module off and closing the program always release DTR, so the radio never stays in transmit.
+
+**Messages when switching on the CW module:**
+
+| Message | What to do |
+|---|---|
+| **CW port: — Select the CW port in Settings – the radio's second port (Standard COM)** | The CW port is not selected. Do steps 3–4 above and switch the CW module on again. |
+| **Cannot open port … – close other programs using this port** | The port is used by another program (e.g. a logger or a CW program) or does not exist. Close that program, check the USB cable and the port selection, then switch the CW module on again. The same message appears if the CAT port was selected as the CW port. |
+| **PC KEYING: DTR Set PC KEYING = DTR in the radio menu: [FUNC] → CW SETTING → MODE CW → PC KEYING → DTR. When using programs other than sTRXdr, it is recommended to turn PC KEYING off (OFF).** | PC KEYING in the radio is not set to DTR, or the radio did not answer the read. Set PC KEYING = DTR in the radio menu, check the CAT connection and switch the CW module on again. |
+
+#### 17.1.4 CW conf
 The **CW conf** button (or ⚙ Settings → CW / FT8 conf) shows the list of radio settings that the module changes. You can add/change an item, **Save** (permanent) or **Defaults**.
 
-#### 17.1.4 Chatting with a friend
+#### 17.1.5 Chatting with a friend
 The module is good for a free conversation: type sentences and press Enter — longer text is split into parts of up to 50 characters (the radio's keyer memory) and sent one after another. Polish letters are converted to Latin (Ą→A, Ł→L etc.).
 
 **Note:** the decoder works well on clean and medium signals; on very weak signals (in the noise) it makes more mistakes — help it with a filter (BPF CW in AUDIO) and a narrower radio filter.
 
-#### 17.1.5 Band plan, decoder and weak signals
+#### 17.1.6 Band plan, decoder and weak signals
 
 - **Retuning by the band plan is off by default.** Entering and leaving the CW module **does not change** your frequency — you tune yourself and stay where you are after switching the module off. If you want the module to set the start of the CW sub-band, enable that option in **CW settings**.
 - **Pre-roll:** the decoder keeps the last **about 1.5 s** of audio. When it locks onto a tone it **decodes backwards**, so it does not lose the first characters of a call.
@@ -685,8 +720,9 @@ FT8 is a digital mode: stations transmit in turns in 15-second periods, and a QS
 Only when all of these hold at once: transmitting from the program is enabled, **Auto TX** is on, the program window is open (audio), NTP time is synchronised, the radio is connected, the radio is in DATA mode, the DATA modulation source = USB, the radio does not report high SWR. If any condition is not met, **the reason is shown under the decode list**.
 
 #### 17.2.4 Watchdog and Auto TX — how it works
-- **Auto TX transmits until you switch it off.** While Auto TX is on, the program transmits successive periods: after a finished QSO (RR73 / 73) it returns to **CQ**, and when it gets **no answer after 5 transmissions** it also returns to CQ and carries on.
-- **Without Auto TX** (a manual sequence), after 5 transmissions without an answer the sequence **stops** (under the list: “no answer after 5 transmissions – sequence stopped”).
+- **“Next” button.** After every finished QSO (RR73 / 73) the automation **stops** and the **Next** button next to Auto TX lights up. The program sends the next CQ or answer **only after you press Next** (the highlight goes off). The same after **5 transmissions without an answer** — the sequence stops (under the list: “brak odpowiedzi po 5 emisjach – sekwencja zatrzymana” = no answer after 5 transmissions) and waits for Next. This is a regulatory requirement: QSOs may not be fully unattended.
+- **Operator presence watchdog.** When there is no action of yours in the FT8 module (click, key, mouse wheel) for the set time, transmitting is switched off (under the list: “brak akcji operatora przez N min – nadawanie wyłączone” = no operator action for N min – TX off). Time: ⚙ Settings → Modes → **FT8 operator watchdog (min)**, 1–30, default 6.
+- **Do not leave the station transmitting automatically (FT8 and other digital modes) without operator supervision.**
 - **Every action of yours** (clicking a decode, CQ, Back to CQ, changing the correspondent) **resets the watchdog counter**.
 - The safeguards of a single transmission do not change: time limit, SWR, consent, **Stop TX**. Switching Auto TX or the module off ends transmitting.
 
@@ -889,7 +925,7 @@ All changes are saved **permanently** (the `sTRXdr.json` file in `%APPDATA%\sTRX
 
 ---
 
-### 20.2 New settings in 3.0.0
+### 20.2 New settings in 3.0.2
 
 - **Volume boost** — the AUDIO panel, a slider under the volume (13.2). Stored in the panel settings; default 0 dB.
 - **Project supporters** — ⚙ Settings → **Version**: a scrollable list of the callsigns of people who bought the author a coffee (callsigns only). Under the list there is the line “Want to be on this list? Click” with a cup icon — it opens the coffee page (buycoffee.to). The same list is in the ☰ menu of the phone app.
@@ -898,6 +934,15 @@ All changes are saved **permanently** (the `sTRXdr.json` file in `%APPDATA%\sTRX
 
 - **Diagnostic log** — ⚙ Settings → **Diagnostics**: a single file `sTRXdr-diag.txt` (24.3).
 - **Problems and solutions** — new entries: Yaesu power reset (28.20) and Linux permissions (29.4).
+
+---
+
+### 20.3 New in 3.0.3
+
+- **Set radio clock** — ⚙ Settings → **CAT**, a button shown only for radios that have the DT command in their official CAT manual (FT-710, FTDX101D, FTDX10). A click sets the radio to the **computer's UTC date and time** (commands `DT0` and `DT1`). It works only with CAT connected and while the radio is not transmitting; a message shows the result. The program does **not** set the clock by itself. Keep the computer clock synchronised (NTP).
+- **Check at startup** — ⚙ Settings → **Version** (3.2).
+- **FT8 operator watchdog (min)** — ⚙ Settings → **Modes** (17.2.4).
+- **S-meter sweep** — buttons above the spectrum, the settings window and the SWEEP tab (12.3).
 
 ---
 
@@ -1195,7 +1240,7 @@ This is the **most common mistake** of beginners.
 
 1. Turn **BK-IN** on in the radio (the program sets it itself when the CW module is switched on — check that it was not switched off).
 2. Tune the station so that its tone matches the radio’s sidetone (CW PITCH) — click the centre of the trace on the spectrum.
-3. Turn on the **weak-signal mode** (17.1.5). The decoder has a **pre-roll of about 1.5 s**, so after locking onto the tone it recovers the start of the call.
+3. Turn on the **weak-signal mode** (17.1.6). The decoder has a **pre-roll of about 1.5 s**, so after locking onto the tone it recovers the start of the call.
 4. **Before / After the filter** concerns the **program’s filters** (BPF / NR in AUDIO), not the radio’s. “Before” = the decoder sees the full signal (default); “After” = what you hear after the filters.
 5. Narrow the radio filter (e.g. 250–500 Hz) and turn on BPF CW in AUDIO.
 6. CW is sent by the radio’s keyer — check the speed (WPM) and the text in the keyer memory.
@@ -1361,9 +1406,9 @@ The Linux version is a **beta**: it works, but it has been tested less than the 
 
 ### 29.2 Running it
 
-1. Download `sTRXdr-3.0.0-beta-x86_64.AppImage` from the program website (strxdr.netlify.app).
-2. Make the file executable: `chmod +x sTRXdr-3.0.0-beta-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
-3. Run it: `./sTRXdr-3.0.0-beta-x86_64.AppImage`. FUSE is not needed.
+1. Download `sTRXdr-3.0.2-beta-x86_64.AppImage` from the program website (strxdr.netlify.app).
+2. Make the file executable: `chmod +x sTRXdr-3.0.2-beta-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
+3. Run it: `./sTRXdr-3.0.2-beta-x86_64.AppImage`. FUSE is not needed.
 4. Then as in chapter 4: choose the transceiver, ⚙ Settings → CAT (the port, e.g. `/dev/ttyUSB0`) and Audio.
 
 The program exits when you close its window.
@@ -1404,7 +1449,7 @@ The apps **do not control the transceiver directly**. They connect to the sTRXdr
 ### 30.1 Preparation and installation
 
 1. On the computer: ⚙ Settings → **Phone / Internet** — enable phone access and set a PIN; set up Tailscale as in 19.3. Transmitting from the phone needs the consents from 19.2.
-2. Download `sTRXdr-android-3.0.0.apk` from the program website (Android 8.0 or newer).
+2. Download `sTRXdr-android-3.0.2.apk` from the program website (Android 8.0 or newer).
 3. Allow installation from outside the store: Settings → Apps → Special access → **Install unknown apps** → pick your browser or the Files app → **Allow** (menu names depend on the phone maker).
 4. Open the downloaded file and install the app.
 
@@ -1443,7 +1488,7 @@ Because the app does not come from Google Play, you have to enable unknown sourc
 ### 30.5 Wear OS
 
 1. First install the phone app (30.1) and connect it to the program.
-2. Install `sTRXdr-wear-3.0.0.apk` on the watch through **ADB** (on the watch enable Developer options and ADB debugging, then on the computer `adb connect watch-address:port` and `adb install sTRXdr-wear-3.0.0.apk`) or with the **Wear Installer** app. Wear OS 3 or newer is required.
+2. Install `sTRXdr-wear-3.0.2.apk` on the watch through **ADB** (on the watch enable Developer options and ADB debugging, then on the computer `adb connect watch-address:port` and `adb install sTRXdr-wear-3.0.2.apk`) or with the **Wear Installer** app. Wear OS 3 or newer is required.
 3. The watch reaches the transceiver **through the phone** — it needs no internet of its own, but the phone must have the app running with an active connection. Without the phone the watch shows “No phone with sTRXdr”.
 4. The screen: frequency, mode and S-meter. The **crown or bezel** changes the frequency by the chosen step (with a vibration). **MENU:** step, band, mode, receive audio. **PTT:** hold the button — you transmit only while you hold it.
 
@@ -1474,7 +1519,7 @@ The macOS version is a **beta**: the author has no Mac, so it has not yet been c
 
 ### 31.2 Installation
 
-1. Download `sTRXdr-3.0.0-macOS-beta.zip` from the program website (strxdr.netlify.app).
+1. Download `sTRXdr-3.0.2-macOS-beta.zip` from the program website (strxdr.netlify.app).
 2. Unzip it and drag **sTRXdr** to the **Applications** folder. The app has to be in Applications, not in Downloads — otherwise the built-in updater will not work.
 
 ### 31.3 First launch

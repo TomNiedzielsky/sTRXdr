@@ -120,6 +120,18 @@ func TestViewWinJS(t *testing.T) {
 	}
 }
 
+// 3.0.4: kropki Peak Hold na widmie sweep (FTDX101D/FTDX10) nie zlewają się w linię (web/viewwin.js pkDots).
+func TestPkDotsJS(t *testing.T) {
+	node, err := exec.LookPath("node")
+	if err != nil {
+		t.Skip("brak node")
+	}
+	out, err := exec.Command(node, "testdata/pkdots_test.js").CombinedOutput()
+	if err != nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+}
+
 var golden102 = map[string]struct {
 	crc        string
 	start, end uint32
