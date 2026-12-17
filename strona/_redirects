@@ -1,0 +1,10 @@
+# Kraj odwiedzającego dla strony: /geo.js (ładowany w <head> index.html) ustawia window.STRX_GEO.
+# Polska -> "pl", reszta świata -> "xx" (strona startuje wtedy po angielsku). Brak kraju/pliku -> język przeglądarki.
+/geo.js  /geo-pl.js  200!  Country=pl
+/geo.js  /geo-xx.js  200!
+# Stare miniatury z postów na FB (og:image poprzednich wersji) -> aktualna miniatura.
+# Przy każdym wydaniu z nową og-X.png dopisz tu poprzednią nazwę.
+/assets/og.png        /assets/og-3.0.4.png  200
+/assets/og-3.0.1.png  /assets/og-3.0.4.png  200
+/assets/og-3.0.2.png  /assets/og-3.0.4.png  200
+/assets/og-3.0.3.png  /assets/og-3.0.4.png  200
