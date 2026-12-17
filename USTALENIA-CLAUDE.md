@@ -99,6 +99,10 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   **Okno „Regulacje 3D” (decyzja Tomka 17.12.2026):** zamiast poprawek na ślepo – wszystkie parametry 3D w jednym oknie
   (przycisk „⚙ 3D”, `web/spec3dui.js`, tabela `S3PAR`/`S3OPT` w `spec3d.js`), wartość przy suwaku, „Zeruj” = wartości testowe
   Claude, „Kopiuj ustawienia” – Tomek wkleja tekst + zrzuty i mówi, co działa; wtedy ustalamy domyślne i co ukryć.
+  **Wersja testowa 3.0.6 (17.12.2026, prośba Tomka):** 3.0.5 + widmo 3D, numer 3.0.6 (żeby aktualizacje działały), tylko
+  instalator Windows (te same 26 plików co 3.0.5, SHA-256 71eca92b…12bfc), BEZ publikacji (GitHub/Netlify/latest.json bez zmian).
+  Przekazanie: Dysk Google `sTRXdr/` w 3 częściach (`.czesc0-2`, limit złącza ~7 MB) → sklejenie na PC (`cat`) do
+  `sTRXdr_AI\5. Wersje testowe` + kontrola sumy. Następna publiczna wersja musi mieć numer > 3.0.6 (plan: 3.1.0).
   Do zrobienia: ocena Tomka na prawdziwym sygnale; opis 3D w instrukcjach PL/EN przed wydaniem 3.1.0.
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
