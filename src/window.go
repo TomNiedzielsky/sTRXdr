@@ -82,9 +82,6 @@ func openWindow(url string) bool {
 		"--autoplay-policy=no-user-gesture-required", "--disable-background-timer-throttling",
 		"--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows"}
 	cmd := exec.Command(exe, args...)
-	if runtime.GOOS == "darwin" {
-		cmd = exec.Command("open", macOpenArgs(exe, args)...)
-	}
 	browserProcAttr(cmd) // Linux: osobna grupa procesów (Ctrl+C w terminalu nie zamyka okna przed programem)
 	if err := cmd.Start(); err != nil {
 		log.Printf("okno: %v", err)
@@ -95,19 +92,6 @@ func openWindow(url string) bool {
 	go cmd.Wait()
 	log.Printf("okno: %s (profil %s)", filepath.Base(exe), prof)
 	return true
-}
-
-// macOpenArgs: macOS – przeglądarkę uruchamia system (open -n -a …), a nie sTRXdr jako proces potomny.
-// Inaczej macOS (TCC) uznaje sTRXdr za „odpowiedzialny proces” przy prośbie Chrome o mikrofon, a sTRXdr nie ma
-// podpisu Apple – Chrome był zamykany (SIGABRT), a zgoda na mikrofon się nie zapisywała (zgłoszenia 3.0.2–3.0.4).
-// -n: nowa instancja z własnym profilem, nawet gdy zwykły Chrome użytkownika już działa (bez -n argumenty
-// trafiłyby do działającego Chrome i zostałyby pominięte).
-func macOpenArgs(exe string, args []string) []string {
-	app := exe
-	if i := strings.Index(exe, ".app/Contents/MacOS/"); i >= 0 {
-		app = exe[:i+len(".app")]
-	}
-	return append([]string{"-n", "-a", app, "--args"}, args...)
 }
 
 // killBrowserWindows: zamknij procesy przeglądarki z profilem sTRXdr (okno + procesy audio/GPU).

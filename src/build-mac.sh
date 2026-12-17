@@ -7,7 +7,7 @@
 #   - porty szeregowe na macOS: ioreg + glob /dev/cu.* (portenum_darwin.go) – bez IOKit/cgo,
 #   - lipo/ikona/zip/kontrola: mac/mactool.py (Python 3).
 # Wersja: jedno źródło (const Version w main.go); LABEL=… zmienia tylko nazwę pliku. Aplikacja NIE jest podpisana
-# certyfikatem Apple (arm64: podpis ad hoc od konsolidatora) – pierwsze uruchomienie: patrz instrukcja.
+# certyfikatem Apple – cały pakiet ma podpis ad hoc (rcodesign, niżej); pierwsze uruchomienie: patrz instrukcja.
 set -e
 cd "$(dirname "$0")"
 V=$(sed -n 's/^const Version = "\([0-9A-Za-z.-]*\)".*/\1/p' main.go)
@@ -65,6 +65,15 @@ $MT icns "$APP/Contents/Resources/sTRXdr.icns" winres/icon-256.png
 cp LICENSE "$APP/Contents/Resources/"
 cp PRZECZYTAJ-READ-ME.txt "$APP/Contents/Resources/" # 3.0.3: emisje cyfrowe, nadzór operatora
 printf 'APPL????' > "$APP/Contents/PkgInfo"
+# 3.0.5: podpis ad hoc CAŁEGO pakietu (identyfikator pl.sq9tn.strxdr, Info.plist związany z podpisem). Bez tego macOS
+# (TCC) zamykał Chrome przy mikrofonie – zgłoszenie SQ7OTH, sprawdzone u niego na Macu: opis mikrofonu w Info.plist
+# + „codesign --force --deep --sign -”. rcodesign robi to samo na Linuksie (cargo install apple-codesign --bin rcodesign).
+RCS=${RCODESIGN:-rcodesign}
+command -v "$RCS" >/dev/null || { echo "BŁĄD: brak rcodesign (cargo install apple-codesign --bin rcodesign)"; exit 1; }
+"$RCS" sign "$APP" > "$T/sign.txt" 2>&1 || { cat "$T/sign.txt"; echo "BŁĄD: podpis pakietu"; exit 1; }
+"$RCS" print-signature-info "$APP/Contents/MacOS/sTRXdr" > "$T/sig.txt" 2>&1
+[ "$(grep -c 'identifier: pl.sq9tn.strxdr' "$T/sig.txt")" -ge 2 ] && [ "$(grep -c "'Info (1): " "$T/sig.txt")" -ge 2 ] \
+	|| { cat "$T/sig.txt"; echo "BŁĄD: podpis bez identyfikatora pl.sq9tn.strxdr albo bez Info.plist"; exit 1; }
 
 # kontrola: dwie architektury, wersja w binarce, podpis arm64, wymagane biblioteki
 $MT info "$APP/Contents/MacOS/sTRXdr" "$V" | tee "$T/info.txt"

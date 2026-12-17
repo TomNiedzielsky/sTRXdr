@@ -6,6 +6,8 @@ package main
 import (
 	"encoding/binary"
 	"encoding/json"
+	"os"
+	"regexp"
 	"testing"
 )
 
@@ -113,17 +115,14 @@ func TestManifestMac(t *testing.T) {
 	}
 }
 
-// Zgłoszenia macOS 3.0.2–3.0.4: Chrome uruchamiany jako dziecko sTRXdr był zamykany przez TCC przy mikrofonie.
-// Okno ma startować przez LaunchServices (open -n -a <pakiet .app> --args …).
-func TestMacOpenArgs(t *testing.T) {
-	got := macOpenArgs("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", []string{"--app=http://x", "--no-first-run"})
-	want := []string{"-n", "-a", "/Applications/Google Chrome.app", "--args", "--app=http://x", "--no-first-run"}
-	if len(got) != len(want) {
-		t.Fatalf("%q", got)
+// Zgłoszenia macOS 3.0.2–3.0.4 (SQ7OTH i in.): bez NSMicrophoneUsageDescription macOS (TCC) zamykał Chrome
+// przy wejściu w Audio/Nadawanie. Klucz musi być w szablonie Info.plist (build-mac.sh).
+func TestMacInfoPlistMic(t *testing.T) {
+	b, err := os.ReadFile("mac/Info.plist.in")
+	if err != nil {
+		t.Fatal(err)
 	}
-	for i := range want {
-		if got[i] != want[i] {
-			t.Fatalf("%d: %q != %q (%q)", i, got[i], want[i], got)
-		}
+	if !regexp.MustCompile(`<key>NSMicrophoneUsageDescription</key>\s*<string>[^<]{10,}</string>`).Match(b) {
+		t.Fatal("brak opisu mikrofonu (NSMicrophoneUsageDescription) w mac/Info.plist.in")
 	}
 }
