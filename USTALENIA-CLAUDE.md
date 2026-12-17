@@ -96,7 +96,17 @@ Klucz podpisu Androida NIE jest w backupie – jest na Google Drive (`sTRXdr/Bac
 - **Widmo 3D (zmiana decyzji 17.12.2026):** bez osobnej bety – wychodzi od razu dla wszystkich jako nowy typ widma
   (WebGL); ukryte przy widmie ze sweepu S-metra; u góry mały wykres, z którego wstęgi „spadają” w głąb; wykrywanie
   i wyrównywanie wstęg, znaki DX Cluster na górze (klik = VFO). Wymagania: `_ 2. aktualizacje\6. wodmo 3D\treść.txt`.
-- Aktualizacje 17.12.2026 (`_ 2. aktualizacje`, pkt 1, 4–8): plan działania przedstawiony Tomkowi, czeka na akceptację.
+- **Plan zaakceptowany 17.12.2026** (`_ 2. aktualizacje` na komputerze Tomka, pkt 1, 4–8). Kolejność:
+  A (3.0.5): SQ7OTH do wspierających (`web/supporters.js` + `strona/index.html`) i testerów (`web/index.html` „Testerzy:”);
+  kawa w instalatorze domyślnie zaznaczona (`sTRXdr.nsi`, BST_UNCHECKED→CHECKED); zrzut paska nad widmem (SZCZYTY
+  za ×1×2×3, legenda usunięta – w kodzie OK) do obejrzenia przez Tomka; zaległe 3.0.5: „Wyświetlanie”→„Wygląd”,
+  usunąć historię zmian ze strony.
+  B (3.0.5): statystyki **domyślnie włączone** (potwierdzone): raz na dobę losowy ID, wersja, system, model radia,
+  kod ostatniego błędu; funkcja Netlify + Netlify Blobs; licznik wejść i kliknięć „Pobierz” na stronie (bez ciasteczek)
+  + liczby pobrań z GitHub Releases API; prywatna strona z hasłem i wykresami (hasło poda Tomek, nie do repo);
+  przełącznik w Wersji, notka o prywatności PL/EN.
+  Potem budowa 3.0.5 (na „budujemy”); przed publikacją wersję macOS sprawdza SQ7OTH (mikrofon).
+  C (3.1.0): widmo 3D etapami C1 wygląd → C2 wykrywanie wstęg → C3 VFO-płaszczyzna, efekty, znaki Clustera; zrzuty dla Tomka.
 - Zrobione w 3.0.5: przycisk „Ustaw zegar radia”, grupa SZCZYTY w pasku widma, kropki Peak Hold w sweep.
   Do zrobienia w 3.0.5: zakładkę „Wyświetlanie” przenieść do „Wygląd”; usunąć ze strony sekcję historii zmian.
 - PLAN 3.1.0 (fundament: przesuwane okienka, „Co nowego”), 3.1.1 (profile radiów, CAT dla innych programów, rotor,
