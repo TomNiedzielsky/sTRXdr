@@ -61,3 +61,8 @@ notatka `PRZEKAZANIE.md` (otwarte zadania, znane błędy, testerzy, proces wydan
 Grok wrzuci całą swoją wiedzę do folderu `C:\Users\AWENA\Desktop\sTRXdr_AI` na komputerze Tomka
 (DESKTOP-TFU7GT0, dostęp przez Remote Control). Claude ma to przejrzeć i uporządkować po swojemu
 (do repozytorium i tych plików z ustaleniami).
+
+Grok stracił dostęp do GitHuba; przygotowuje pakiet `github-przygotowane/sTRXdr-github-3.0.4-3.0.5.bundle`
+(v3.0.4 + robocze 3.0.5, polecenie w rozdz. 7 `PRZEKAZANIE.md`). Decyzja Tomka: Claude sprawdza pakiet,
+wypycha go na GitHuba (po „OK” Tomka) i przy okazji uzupełnia repozytorium o wszystko, czego brakuje.
+Do publicznego repo NIE trafiają dane prywatne (zgłoszenia z nazwiskami, logi diagnostyczne użytkowników).
