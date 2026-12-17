@@ -277,8 +277,8 @@ applyLayout();
 seg("gStyleSeg","gStyle");$("gColSel").value=P.gCol;$("gColSel").onchange=e=>{P.gCol=e.target.value;save()};
 // 1.0.3: suwak „Natężenie” usunięty (bez widocznego efektu na radiu; w trybie ręcznym dublował „Zakres”)
 
-// ---------------- Wyświetlanie: skala, panel boczny, dymki, przeciąganie ----------------
-{const f=document.querySelector("#sp-disp .form");const add=h=>{const d=document.createElement("div");d.innerHTML=h;while(d.firstChild)f.insertBefore(d.firstChild,f.firstChild)};
+// ---------------- Wygląd → Wyświetlanie: skala, panel boczny, dymki, przeciąganie ----------------
+{const f=$("dispForm");const add=h=>{const d=document.createElement("div");d.innerHTML=h;while(d.firstChild)f.insertBefore(d.firstChild,f.firstChild)};
  add(`<label class="chk"><input type="checkbox" id="optDrag"> <span data-i="dragOpt">${lx("dragOpt")}</span></label>`);
  add(`<label class="chk"><input type="checkbox" id="optTips"> <span data-i="tipsOpt">${lx("tipsOpt")}</span></label>`);
  add(`<label><span data-i="shareOpt">${lx("shareOpt")}</span><span class="ctl"><input type="range" id="optSide" min="260" max="900" step="10" class="wide"><b class="mono" id="optSideV"></b></span></label>`);

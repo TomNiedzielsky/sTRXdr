@@ -230,7 +230,7 @@ Functions the selected radio lacks are **hidden in the interface** (e.g. CONTOUR
 
 ### 4.5 Window and scaling
 
-Element size: ⚙ Settings → Display → **Interface scale** and **Side panel width** (also drag the vertical line between the spectrum and the panel; the horizontal line changes the spectrum/waterfall proportion). Everything is saved permanently.
+Element size: ⚙ Settings → Appearance → **Interface scale** and **Side panel width** (also drag the vertical line between the spectrum and the panel; the horizontal line changes the spectrum/waterfall proportion). Everything is saved permanently.
 
 ### 4.6 Beta radios and the "Other radio (Hamlib)" profile
 
@@ -374,7 +374,7 @@ From the top:
 
 ![Radio strip](zrzuty/en-gora.png)
 
-**Size of elements:** ⚙ Settings → Display → **Interface scale** (enlarges/shrinks everything — fonts, buttons) and **Side panel width**. You can also drag the vertical line between the spectrum and the panel, and the horizontal line between the spectrum and the waterfall. Everything is saved permanently.
+**Size of elements:** ⚙ Settings → Appearance → **Interface scale** (enlarges/shrinks everything — fonts, buttons) and **Side panel width**. You can also drag the vertical line between the spectrum and the panel, and the horizontal line between the spectrum and the waterfall. Everything is saved permanently.
 
 ---
 
@@ -477,16 +477,16 @@ The bar above the spectrum (from the left):
 - **Levels** AUTO / Manual + low/high sliders; **Intensity** — waterfall brightness.
 - **Chart: line / bars** and chart **colour**, waterfall **Palette**, **Waterfall** ×1 / ×2 / ×3 (speed).
 
-On the spectrum: the **red cursor** = the VFO frequency; the **lighter area at the cursor** = the band you are listening to (USB to the right of the cursor, LSB to the left, CW on both sides). **Cluster spots** — callsigns at the top; clicking a spot tunes and puts the callsign in the log. **Dragging the spectrum with the mouse** = tuning (enable in ⚙ Settings → Display). **Hovering** shows the frequency and level.
+On the spectrum: the **red cursor** = the VFO frequency; the **lighter area at the cursor** = the band you are listening to (USB to the right of the cursor, LSB to the left, CW on both sides). **Cluster spots** — callsigns at the top; clicking a spot tunes and puts the callsign in the log. **Dragging the spectrum with the mouse** = tuning (enable in ⚙ Settings → Appearance). **Hovering** shows the frequency and level.
 
 ### 12.5 Appearance and colour palettes
 
-⚙ Settings → **Display** (the appearance section) lets you adjust the colours without any files and without risk — everything can be undone with one button.
+⚙ Settings → **Appearance** lets you adjust the colours without any files and without risk — everything can be undone with one button.
 
 - **Spectrum and waterfall background** — pick a background palette (darker, neutral, old-transceiver style). Dark is recommended for evening work, light for a bright room.
 - **Accent colour** — the colour of buttons, indicators and highlights.
 - **Dark ↔ light slider + base colour** — one slider sets the brightness of the whole interface from dark to light; the base colour gives it a tint. The slider range is limited so that text **stays readable**. It also applies to the S-meter dial.
-- **Peak Hold with colours** — the maxima trace (PEAK, 12.4) has its own colour (⚙ Display → *Peak Hold colour*). You can also enable **peak dots**: small dots above the spectrum mark the highest peaks and fall slowly — short, weak signals are easy to notice.
+- **Peak Hold with colours** — the maxima trace (PEAK, 12.4) has its own colour (⚙ Appearance → *Peak Hold colour*). You can also enable **peak dots**: small dots above the spectrum mark the highest peaks and fall slowly — short, weak signals are easy to notice.
 - **Reset appearance** — a button that restores **all** colours and appearance settings to the factory ones (dark theme, default background, accent and Peak Hold). It does not touch the radio, audio or log settings. When you have “spoiled the colours” — this is the first step (28.11).
 - The **PL / ENG** and **dark / light theme** switches are in the main window; the appearance is stored permanently with the settings.
 
@@ -904,7 +904,7 @@ There are two ways; both show the **full server window** (spectrum, controls, lo
 | **PTT & shortcuts** | the PTT key (keyboard, mouse, pedal), the shortcut table. |
 | **Cluster** | Telnet (node, callsign), DX Summit, HamQTH, Spothole, spot age. The program only receives spots. |
 | **Phone / Internet** | access, PIN, transmitting from the phone, economy audio, local network + port, logout; **This computer: server / client**, server address, trusted proxies, session lifetime, “no internet connections”, the list of servers the program connects to. |
-| **Display** | interface scale, panel width, tooltips after 2 s, dragging the spectrum with the mouse, Peak Hold colour, decay, filter band, IARU R1 band plan, click sets the filter centre, glow., appearance and colour palettes: waterfall background, accent colour, dark ↔ light slider + base colour, peak dots, **Reset appearance** (12.5) |
+| **Appearance** (with the Display section) | interface scale, panel width, tooltips after 2 s, dragging the spectrum with the mouse, Peak Hold colour, decay, filter band, IARU R1 band plan, click sets the filter centre, glow., appearance and colour palettes: waterfall background, accent colour, dark ↔ light slider + base colour, peak dots, **Reset appearance** (12.5) |
 | **Station & QRZ** | callsign, locator, name; QRZ.com XML (login, password, Test), HamQTH, QRZ Logbook API key. |
 | **CW / FT8 / PSK31 / SSTV conf** | editing the radio settings for the CW, FT8, SSTV and PSK31 modules. |
 | **Radio backups** | the list of radio-settings backups with dates, Make a backup now, Restore. |
@@ -1290,7 +1290,7 @@ This is the **most common mistake** of beginners.
 **How to fix:**
 {: .fix }
 
-1. ⚙ Settings → Display → **Reset appearance** — restores colours and theme. Radio settings and the log are not touched.
+1. ⚙ Settings → Appearance → **Reset appearance** — restores colours and theme. Radio settings and the log are not touched.
 2. **Refresh the window** (**F5**) — frees memory without closing the program.
 3. Close unneeded Chrome windows and programs that load the processor heavily. Use the waterfall ×1; switch AI NR off if not needed.
 4. Once a day close the program with **Exit** and start it again.

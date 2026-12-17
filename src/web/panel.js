@@ -80,6 +80,7 @@ const PD={aVol:70,aMute:false,aIn:"",aOut:"",aAuto:true,aMuteTx:true,txMic:"",tx
 for(const k in PD)if(P[k]===undefined)P[k]=JSON.parse(JSON.stringify(PD[k]));
 for(const k in PD.dsp)if(P.dsp[k]===undefined)P.dsp[k]=PD.dsp[k];
 if(P.setTab==="tr")P.setTab="aud"; // 2.2.0: tłumacz ma własne okno (nie zakładkę Ustawień)
+if(P.setTab==="disp")P.setTab="look"; // 3.0.5: „Wyświetlanie” jest teraz częścią zakładki „Wygląd”
 let myId="", lastPTT=null, rig=null;
 const lx=k=>L()[k]||T.pl[k]||k;
 

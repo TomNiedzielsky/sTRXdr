@@ -58,7 +58,7 @@ Page custom DigiPage
 !define MUI_FINISHPAGE_RUN_TEXT "$(RunText)"
 !define MUI_FINISHPAGE_LINK "powered by SQ9TN – qrz.com/db/SQ9TN"
 !define MUI_FINISHPAGE_LINK_LOCATION "https://www.qrz.com/db/SQ9TN"
-; trzecie pole (kawa) – poniżej instrukcji, odznaczone; język z okna wyboru na starcie
+; trzecie pole (kawa) – poniżej instrukcji, domyślnie zaznaczone; język z okna wyboru na starcie
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW FinishShow
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE FinishLeave
 !insertmacro MUI_PAGE_FINISH
@@ -221,7 +221,7 @@ Function FinishShow
   ${NSD_CreateCheckbox} 120u 110u 195u 12u "$(CoffeeText)"
   Pop $CoffeeCheck
   SetCtlColors $CoffeeCheck "${MUI_TEXTCOLOR}" "${MUI_BGCOLOR}"
-  SendMessage $CoffeeCheck ${BM_SETCHECK} ${BST_UNCHECKED} 0
+  SendMessage $CoffeeCheck ${BM_SETCHECK} ${BST_CHECKED} 0
   System::Call 'UXTHEME::SetWindowTheme(p$CoffeeCheck,w" ",w" ")'
 FunctionEnd
 

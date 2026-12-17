@@ -369,7 +369,7 @@
 
 <div id="modal" class="modal"><div class="mbox">
   <div class="mhead"><b data-i="settings">Ustawienia</b><span class="sp"></span><button class="btn sm" id="mClose">✕</button></div>
-  <div class="tabs mtabs" id="setTabs"><button data-v="radio" data-i="tRadio">Radio</button><button data-v="cat">CAT</button><button data-v="aud" data-i="tAudio">Audio</button><button data-v="tx" data-i="tTx">Nadawanie</button><button data-v="keys" data-i="tKeys">PTT i skróty</button><button data-v="cl" data-i="tCl">Klaster</button><button data-v="rem" data-i="tRem">Telefon / Internet</button><button data-v="disp" data-i="display">Wyświetlanie</button><button data-v="look" data-i="tLook">Wygląd</button><button data-v="st" data-i="tSt">Stacja i QRZ</button><button data-v="modes" data-i="tModes">CW / FT8 conf</button><button data-v="bk" data-i="tBk">Kopie radia</button><button data-v="diag" data-i="tDiag">Diagnostyka</button><button data-v="prob" data-i="tProb">Problemy i rozwiązania</button><button data-v="about" data-i="tAbout">Kontakt / zgłoś błąd</button><button data-v="coffee" data-i="tCoffee">Kup kawę</button><button data-v="ver" data-i="tVer">Wersja</button></div>
+  <div class="tabs mtabs" id="setTabs"><button data-v="radio" data-i="tRadio">Radio</button><button data-v="cat">CAT</button><button data-v="aud" data-i="tAudio">Audio</button><button data-v="tx" data-i="tTx">Nadawanie</button><button data-v="keys" data-i="tKeys">PTT i skróty</button><button data-v="cl" data-i="tCl">Klaster</button><button data-v="rem" data-i="tRem">Telefon / Internet</button><button data-v="look" data-i="tLook">Wygląd</button><button data-v="st" data-i="tSt">Stacja i QRZ</button><button data-v="modes" data-i="tModes">CW / FT8 conf</button><button data-v="bk" data-i="tBk">Kopie radia</button><button data-v="diag" data-i="tDiag">Diagnostyka</button><button data-v="prob" data-i="tProb">Problemy i rozwiązania</button><button data-v="about" data-i="tAbout">Kontakt / zgłoś błąd</button><button data-v="coffee" data-i="tCoffee">Kup kawę</button><button data-v="ver" data-i="tVer">Wersja</button></div>
 
   <div class="spane" id="sp-radio">
     <div class="form">
@@ -512,18 +512,6 @@
     </div>
   </div>
 
-  <div class="spane" id="sp-disp">
-    <div class="form">
-      <label><span data-i="decay">Opada</span><span class="ctl"><input id="pkDecay" size="4"> <span data-i="perSec">jedn./s</span></span></label>
-      <label class="chk"><input type="checkbox" id="optPass"> <span data-i="passband">Pokaż pasmo filtra</span></label>
-      <label class="chk"><input type="checkbox" id="optPlan"> <span data-i="bandplan">Pokaż plan pasma IARU R1</span></label>
-      <label class="chk"><input type="checkbox" id="optCenter"> <span data-i="clickCenter">Kliknięcie ustawia środek filtra (SSB)</span></label>
-      <label class="chk"><input type="checkbox" id="optGlow"> <span data-i="glow">Poświata</span></label>
-      <label class="chk"><input type="checkbox" id="optSpotMode"> <span data-i="spotMode">Kliknięcie spotu ustawia też emisję</span></label>
-      <label><span data-i="timeFmtL">Format godziny</span><span class="ctl"><span class="seg" id="timeFmtSeg"><button data-v="24">24 h</button><button data-v="12">AM/PM</button></span></span></label>
-    </div>
-  </div>
-
   <div class="spane" id="sp-look">
     <div class="form">
       <label><span data-i="lkMix">Jasność (ciemny ↔ jasny)</span><span class="ctl"><input type="range" id="lookMix" min="0" max="100" step="1" style="width:200px"></span></label>
@@ -533,6 +521,16 @@
       <label><span data-i="lkTxt">Kolor czcionki</span><span class="ctl swrow" id="lookTxtSw"></span></label>
       <div class="row"><button class="btn warn" id="lookReset" data-i="lkReset">Zeruj wygląd</button></div>
       <p class="hint" data-i="lkHint"></p>
+    </div>
+    <h4 data-i="display">Wyświetlanie</h4>
+    <div class="form" id="dispForm">
+      <label><span data-i="decay">Opada</span><span class="ctl"><input id="pkDecay" size="4"> <span data-i="perSec">jedn./s</span></span></label>
+      <label class="chk"><input type="checkbox" id="optPass"> <span data-i="passband">Pokaż pasmo filtra</span></label>
+      <label class="chk"><input type="checkbox" id="optPlan"> <span data-i="bandplan">Pokaż plan pasma IARU R1</span></label>
+      <label class="chk"><input type="checkbox" id="optCenter"> <span data-i="clickCenter">Kliknięcie ustawia środek filtra (SSB)</span></label>
+      <label class="chk"><input type="checkbox" id="optGlow"> <span data-i="glow">Poświata</span></label>
+      <label class="chk"><input type="checkbox" id="optSpotMode"> <span data-i="spotMode">Kliknięcie spotu ustawia też emisję</span></label>
+      <label><span data-i="timeFmtL">Format godziny</span><span class="ctl"><span class="seg" id="timeFmtSeg"><button data-v="24">24 h</button><button data-v="12">AM/PM</button></span></span></label>
     </div>
   </div>
   <div class="spane" id="sp-prob">
@@ -616,7 +614,7 @@
         <div class="row" id="updProg" hidden><div class="mbar wide"><i id="updProgI"></i></div><span class="mini mono" id="updProgT"></span></div>
         <p class="mini" id="updNotes" hidden></p></div>
       <p class="mini">Yaesu FT-710 · Yaesu FTDX101D · Icom IC-7300</p>
-      <p class="mini"><span data-i="testersL">Testerzy:</span> SP7GRV, 161ML5442, <a class="thxLink" href="https://www.facebook.com/profile.php?id=61573345329126" target="_blank" rel="noopener">SQ8MSM</a>, SP9AGB, SQ5MGD, SQ9IKM – <span data-i="testersThx">dziękuję!</span></p>
+      <p class="mini"><span data-i="testersL">Testerzy:</span> SP7GRV, 161ML5442, <a class="thxLink" href="https://www.facebook.com/profile.php?id=61573345329126" target="_blank" rel="noopener">SQ8MSM</a>, SP9AGB, SQ5MGD, SQ9IKM, SQ7OTH – <span data-i="testersThx">dziękuję!</span></p>
       <div class="supbox"><span class="mini" data-i="supL">Wspierający projekt</span><div class="supList mono"></div><div class="supJoin mini"><span data-i="supJoin">Chcesz być na tej liście? Kliknij</span><a class="cup" data-coffee target="_blank" rel="noopener" data-ti="supBuy" title="buy coffee" aria-label="buy coffee"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-1.6h1.5a.9.9 0 0 0 0-1.8H17V9zM7 2.5c.8.8.8 1.7 0 2.5M10.5 2.5c.8.8.8 1.7 0 2.5M14 2.5c.8.8.8 1.7 0 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect x="3" y="20.3" width="15" height="1.7" rx=".8" fill="currentColor"/></svg></a></div></div>
       <p class="pwrw s"><a class="cup fbl" href="https://www.facebook.com/strxdr/" target="_blank" rel="noopener" data-ti="fbT" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a><a class="cup" data-coffee target="_blank" rel="noopener" title="Buy me a coffee" data-ti="coffeeT" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-1.6h1.5a.9.9 0 0 0 0-1.8H17V9zM7 2.5c.8.8.8 1.7 0 2.5M10.5 2.5c.8.8.8 1.7 0 2.5M14 2.5c.8.8.8 1.7 0 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect x="3" y="20.3" width="15" height="1.7" rx=".8" fill="currentColor"/></svg></a><a class="pwr" href="https://www.qrz.com/db/SQ9TN" target="_blank" rel="noopener">powered by <b>SQ9TN</b></a></p>
     </div>

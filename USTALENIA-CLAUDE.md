@@ -30,6 +30,8 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   sprawdzić (`grep`) wszystkie odwołania do przenoszonych funkcji i plików (też w `build*.sh`, `.nsi`, `web/` i `?v=`).
 - **Limit tokenów:** przed dłuższą pracą oceń, czy starczy. Pracę dziel na etapy; po każdym etapie commit + wpis
   w sekcji „Bieżąca praca” niżej, żeby nowa sesja mogła od razu kontynuować.
+- **Prowadź Tomka krok po kroku (17.12.2026):** dopiero uczy się Claude Code – przy każdym kroku napisz krótko,
+  co może zrobić i co kliknąć (np. przyciski pod odpowiedzią, panel Zmiany, Stop), żeby niczego nie zepsuł.
 - Nowa sesja zaczyna się bez wstępów: tylko sTRXdr; kontekst = `CLAUDE.md` + ten plik. Oszczędnie z tokenami.
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
@@ -43,6 +45,10 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   --bin rcodesign`, zig z PyPI `ziglang`). Zmianę `open -n -a` cofnięto (niesprawdzona) – **plan B (propozycja, czeka na zgodę Tomka)**: dołożyć osobno
   (najpierw test SQ7OTH), jeśli macOS po aktualizacji znów pyta o mikrofon lub poprawka nie wystarczy (kod: commit 1648361 „okno Chrome uruchamiane przez system”); zegar radia (4) – błąd 3.0.4, poprawione w 3.0.5 + test
   sklejonych linii JS; FT-710 wyłącza się (2) – czekamy na dziennik użytkownika (jedyne otwarte; stan w `2. User Jakis\ustalenia.txt`, pozostałe foldery usunięte 17.12.2026); CW DTR (5) – decyzja Tomka: zostaje odczyt + prośba o DTR; komunikat uzupełniony (inne programy → wyłączyć po pracy, tylko sTRXdr → może zostać).
+- **Etap A zrobiony (17.12.2026, czeka na ocenę Tomka):** SQ7OTH we wspierających i testerach; kawa w instalatorze
+  domyślnie zaznaczona; „Wyświetlanie” jest sekcją zakładki „Wygląd” (stara zapisana zakładka „disp” → „look”,
+  instrukcje PL/EN poprawione); ze strony usunięta sekcja „Co nowego” z linkami. Zrzuty pokazane Tomkowi.
+  Następny: etap B (statystyki). **Zrzuty dla Tomka: zawsze całe okno w Full HD (1920×1080).**
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
 ## Wydania

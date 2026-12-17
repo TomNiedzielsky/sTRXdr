@@ -230,7 +230,7 @@ Funkcje, których wybrane radio nie ma, są **ukryte w interfejsie** (np. CONTOU
 
 ### 4.5 Okno programu i skalowanie
 
-Rozmiar elementów: ⚙ Ustawienia → Wyświetlanie → **Skala interfejsu** i **Szerokość panelu bocznego** (przeciągnij też pionową linię między widmem a panelem; poziomą linią zmienisz proporcję widmo/wodospad). Wszystko zapisuje się na stałe.
+Rozmiar elementów: ⚙ Ustawienia → Wygląd → **Skala interfejsu** i **Szerokość panelu bocznego** (przeciągnij też pionową linię między widmem a panelem; poziomą linią zmienisz proporcję widmo/wodospad). Wszystko zapisuje się na stałe.
 
 ### 4.6 Radia w fazie beta i profil „Inne radio (Hamlib)”
 
@@ -374,7 +374,7 @@ Od góry:
 
 ![Górny pas radia](zrzuty/pl-gora.png)
 
-**Rozmiar elementów:** ⚙ Ustawienia → Wyświetlanie → **Skala interfejsu** (powiększa/zmniejsza wszystko — czcionki, przyciski) i **Szerokość panelu bocznego**. Szerokość panelu zmienisz też, przeciągając pionową linię między widmem a panelem; proporcję widmo/wodospad — przeciągając poziomą linię między nimi. Wszystko zapisuje się na stałe.
+**Rozmiar elementów:** ⚙ Ustawienia → Wygląd → **Skala interfejsu** (powiększa/zmniejsza wszystko — czcionki, przyciski) i **Szerokość panelu bocznego**. Szerokość panelu zmienisz też, przeciągając pionową linię między widmem a panelem; proporcję widmo/wodospad — przeciągając poziomą linię między nimi. Wszystko zapisuje się na stałe.
 
 ---
 
@@ -477,16 +477,16 @@ Pasek nad widmem (od lewej):
 - **Poziomy** AUTO / Ręcznie + suwaki dół/góra; **Natężenie** — jasność wodospadu.
 - **Wykres: linia / słupki** i **kolor** wykresu, **Paleta** wodospadu, **Wodospad** ×1 / ×2 / ×3 (prędkość).
 
-Na widmie: **czerwony kursor** = częstotliwość VFO; **jaśniejsze pole przy kursorze** = pasmo, którego słuchasz (USB w prawo od kursora, LSB w lewo, CW po obu stronach). **Spoty z klastra** — znaki u góry; kliknięcie spotu stroi i wpisuje znak do logu. **Przeciąganie widma myszą** = strojenie (włącz w ⚙ Ustawienia → Wyświetlanie). **Najechanie myszą** pokazuje częstotliwość i poziom.
+Na widmie: **czerwony kursor** = częstotliwość VFO; **jaśniejsze pole przy kursorze** = pasmo, którego słuchasz (USB w prawo od kursora, LSB w lewo, CW po obu stronach). **Spoty z klastra** — znaki u góry; kliknięcie spotu stroi i wpisuje znak do logu. **Przeciąganie widma myszą** = strojenie (włącz w ⚙ Ustawienia → Wygląd). **Najechanie myszą** pokazuje częstotliwość i poziom.
 
 ### 12.5 Wygląd i palety kolorów
 
-⚙ Ustawienia → **Wyświetlanie** (sekcja wyglądu) pozwala dopasować kolory bez żadnych plików i bez ryzyka — wszystko można cofnąć jednym przyciskiem.
+⚙ Ustawienia → **Wygląd** pozwala dopasować kolory bez żadnych plików i bez ryzyka — wszystko można cofnąć jednym przyciskiem.
 
 - **Tło widma i wodospadu** — wybierz paletę tła (ciemniejsze, neutralne, w stylu starego transceivera). Ciemne tło jest zalecane do pracy wieczorem, jasne — w dobrze oświetlonym pokoju.
 - **Kolor akcentu** — kolor przycisków, wskaźników i podświetleń.
 - **Suwak ciemny ↔ jasny + kolor bazowy** — jeden suwak ustawia jasność całego interfejsu od ciemnego do jasnego; kolor bazowy nadaje mu odcień. Zakres suwaka jest ograniczony tak, że tekst **pozostaje czytelny**. Dotyczy też tarczy S-metra.
-- **Peak Hold z kolorami** — ślad szczytów (PEAK, 12.4) ma własny kolor (⚙ Wyświetlanie → *kolor Peak Hold*). Możesz też włączyć **szczyty-kropki**: nad widmem pojawiają się małe kropki wskazujące najwyższe szczyty, które opadają powoli — łatwo zauważyć krótkie, słabe sygnały.
+- **Peak Hold z kolorami** — ślad szczytów (PEAK, 12.4) ma własny kolor (⚙ Wygląd → *kolor Peak Hold*). Możesz też włączyć **szczyty-kropki**: nad widmem pojawiają się małe kropki wskazujące najwyższe szczyty, które opadają powoli — łatwo zauważyć krótkie, słabe sygnały.
 - **Zeruj wygląd** — przycisk przywracający **wszystkie** kolory i ustawienia wyglądu do fabrycznych (ciemny motyw, domyślne tło, akcent i Peak Hold). Nie rusza ustawień radia, audio ani logu. Gdy „popsujesz kolory” — to jest pierwszy krok (28.11).
 - Przełączniki **PL / ENG** i **motyw ciemny / jasny** są w oknie głównym; wygląd zapamiętuje się na stałe razem z ustawieniami.
 
@@ -904,7 +904,7 @@ Są dwa sposoby; oba pokazują **pełne okno serwera** (widmo, sterowanie, log, 
 | **PTT i skróty** | klawisz PTT (klawiatura, mysz, pedał), tabela skrótów. |
 | **Klaster** | Telnet (węzeł, znak), DX Summit, HamQTH, Spothole, wiek spotów. Program tylko odbiera spoty. |
 | **Telefon / Internet** | dostęp, PIN, nadawanie z telefonu, oszczędny dźwięk, sieć lokalna + port, wylogowanie; **Ten komputer: serwer / klient**, adres serwera, zaufane proxy, ważność sesji, „bez połączeń z internetem”, lista serwerów, z którymi program się łączy. |
-| **Wyświetlanie** | skala interfejsu, szerokość panelu, dymki po 2 s, przeciąganie widma myszą, kolor Peak Hold, opadanie, pasmo filtra, plan pasma IARU R1, klik ustawia środek filtra, poświata., wygląd i palety kolorów: tło wodospadu, kolor akcentu, suwak ciemny ↔ jasny + kolor bazowy, szczyty-kropki, **Zeruj wygląd** (12.5) |
+| **Wygląd** (z sekcją Wyświetlanie) | skala interfejsu, szerokość panelu, dymki po 2 s, przeciąganie widma myszą, kolor Peak Hold, opadanie, pasmo filtra, plan pasma IARU R1, klik ustawia środek filtra, poświata., wygląd i palety kolorów: tło wodospadu, kolor akcentu, suwak ciemny ↔ jasny + kolor bazowy, szczyty-kropki, **Zeruj wygląd** (12.5) |
 | **Stacja i QRZ** | znak, lokator, imię; QRZ.com XML (login, hasło, Test), HamQTH, klucz API QRZ Logbook. |
 | **Ustawienia CW / FT8 / SSTV** | edycja ustawień radia dla modułów CW, FT8, SSTV, PSK31. |
 | **Kopie radia** | lista kopii ustawień radia z datami, Zrób kopię teraz, Przywróć. |
@@ -1290,7 +1290,7 @@ To **najczęstszy błąd** początkujących.
 **Jak naprawić:**
 {: .fix }
 
-1. ⚙ Ustawienia → Wyświetlanie → **Zeruj wygląd** — przywraca kolory i motyw. Ustawienia radia i log nie są ruszane.
+1. ⚙ Ustawienia → Wygląd → **Zeruj wygląd** — przywraca kolory i motyw. Ustawienia radia i log nie są ruszane.
 2. **Odśwież okno** (**F5**) — zwalnia pamięć bez zamykania programu.
 3. Zamknij zbędne okna Chrome i programy mocno obciążające procesor. Używaj wodospadu ×1; wyłącz NR AI, jeśli niepotrzebny.
 4. Raz na dobę zamknij program przyciskiem **Zakończ** i uruchom ponownie.
