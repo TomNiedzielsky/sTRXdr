@@ -11,6 +11,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.support.v4.media.MediaBrowserCompat
 import android.support.v4.media.MediaDescriptionCompat
 import android.support.v4.media.MediaMetadataCompat
@@ -20,6 +21,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import androidx.media.MediaBrowserServiceCompat
+import pl.sq9tn.strxdr.core.MediaClients
 import pl.sq9tn.strxdr.core.Radio
 import pl.sq9tn.strxdr.core.RadioState
 
@@ -190,7 +192,12 @@ class RadioService : MediaBrowserServiceCompat(), RadioCore.Listener {
     }
 
     // ---------- Android Auto: drzewo przeglądania ----------
-    override fun onGetRoot(clientPackageName: String, clientUid: Int, rootHints: Bundle?): BrowserRoot {
+    // 3.0.5: tylko Android Auto, system i nasza aplikacja (MediaClients); inne aplikacje – odmowa (null).
+    override fun onGetRoot(clientPackageName: String, clientUid: Int, rootHints: Bundle?): BrowserRoot? {
+        if (!MediaClients.allowed(clientPackageName, clientUid, android.os.Process.myUid())) {
+            Log.w("sTRXdr", "MediaBrowser: odmowa dla $clientPackageName")
+            return null
+        }
         RadioCore.connectLastIfIdle()
         return BrowserRoot(ID_ROOT, Bundle().apply { putBoolean("android.media.browse.CONTENT_STYLE_SUPPORTED", true); putInt("android.media.browse.CONTENT_STYLE_PLAYABLE_HINT", 1); putInt("android.media.browse.CONTENT_STYLE_BROWSABLE_HINT", 1) })
     }

@@ -11,6 +11,9 @@ Dla Claude: kolejne kroki wydania nowej wersji (od 3.0.5). Budowa tylko na „bu
 - [ ] Windows (instalator `sTRXdr-X.Y.Z-setup.exe`), Linux AppImage, macOS zip (najpierw test mikrofonu u SQ7OTH), Android, Wear OS.
 - [ ] Instrukcje PDF PL/EN na końcu (`sTRXdr-instrukcja-PL.pdf`, `sTRXdr-manual-EN.pdf` – nazwy BEZ numeru wersji).
 - [ ] Sprawdzić wersję w exe instalatora.
+- [ ] Android: `./gradlew :core:test` (m.in. `MediaClientsTest`). Gdy Maven Central odpowiada 429 – spróbować później.
+- [ ] Android Auto (od 3.0.5 tylko Android Auto, system i nasza aplikacja): sprawdzić w aucie lub symulatorze DHU,
+      że lista (Odbiór, Kroki, Pasma, Tryby) się pokazuje i strojenie działa.
 - [ ] **Android i Wear OS podpisane TYM SAMYM kluczem co dotąd** (klucz tylko na Google Drive Tomka: `sTRXdr/Backup`,
       android-keys; nie ma go w repo). Inny klucz = Android odmówi aktualizacji. Bez dostępu do klucza – stop i pytać Tomka.
       Sprawdzenie: `apksigner verify --print-certs <apk>` → SHA-256 certyfikatu musi być
