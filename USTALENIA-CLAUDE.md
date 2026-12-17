@@ -88,7 +88,8 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
 - **3.1.0 – etap C1 (widmo 3D, wygląd) zrobiony 17.12.2026** (gałąź `claude/amazing-gates-uh7sos`): przycisk „3D” obok CENTER/FIX,
   `web/spec3d.js` (WebGL2 w miejscu wodospadu, wykres u góry mniejszy – `P.s3Fr`), siła = głębia, najnowsze wiersze startują
   z osi wykresu, płaszczyzna VFO; **AUTO 3D zawsze (decyzja Tomka): próg i zakres same nad szumem**, suwak „Próg” tylko koryguje;
-  suwak „Głębia”; ukryte przy sweepie S-metra. Sprawdzone na zrzucie wodospadu Tomka (podgląd przez sztuczny WebSocket).
+  suwak „Głębia”; ukryte przy sweepie S-metra. **Wstęgi płaskie (decyzja Tomka): jedna wstęga = jedna głębokość** (`s3Bands`:
+  grupy binów nad progiem, przerwa ≤2 biny, głębokość z pamięci szczytu – nie skacze); wejście w głąb w pierwszych 4% wierszy. Sprawdzone na zrzucie wodospadu Tomka (podgląd przez sztuczny WebSocket).
   Dalej: C2 wykrywanie i wyrównywanie wstęg, C3 opcje VFO (kolor, grubość, przezroczystość, „ogień/lód”), znaki Clustera na górze.
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 

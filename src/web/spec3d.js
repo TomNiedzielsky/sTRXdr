@@ -6,12 +6,24 @@
 // (płótna 3D nie łapią myszy – klik trafia w #wf pod spodem). Ukryte przy widmie ze sweepu S-metra.
 
 // ---- Matematyka rzutu (wspólna dla shadera, nakładki i testu testdata/spec3d_test.js) ----
-// k ∈ [0, kmax): 0 = płaszczyzna odniesienia (szum, oś wykresu), większe = bliżej widza.
-// Najnowsze wiersze startują z płaszczyzny (wstęgi „spadają” z wykresu), głębię zyskują w pierwszych RAMP wierszach.
-const S3_RAMP=0.15;
-function s3K(v,thr,hi,kmax,age){const t=Math.max(0,Math.min(1,(v-thr)/Math.max(1,hi-thr)));return t*kmax*Math.min(1,age/S3_RAMP)}
+// k ∈ [0, kmax): 0 = płaszczyzna odniesienia (oś wykresu), większe = bliżej widza (mocniejsza wstęga).
+// Najnowsze wiersze startują z płaszczyzny (wstęgi „spadają” z wykresu), głębię zyskują w pierwszych RAMP (4%) wierszy.
+const S3_RAMP=0.04;
 function s3Proj(x,y,k,cx,cy){const s=1/(1-k);return [cx+(x-cx)*s,cy+(y-cy)*s,s]}
-if(typeof module!=="undefined")module.exports={s3K,s3Proj,S3_RAMP};
+// Wstęgi (3.1.0, prośba Tomka: płaskie, jedna wstęga = jedna głębokość): w wierszu szukamy grup sąsiednich binów nad progiem
+// (wygładzenie 1-2-1, przerwa do GAP binów nie dzieli wstęgi, brzegi +1 bin). Siła wstęgi = maksimum „pamięci” lvl w grupie
+// (lvl = szczyt z powolnym opadaniem, więc głębokość stacji nie skacze między wierszami). Wynik: 0 = tło (nie rysujemy),
+// 1…255 = względna głębokość całej wstęgi.
+const S3_GAP=2,S3_DECAY=0.6;
+function s3Bands(bins,lvl,thr,hi,out){const n=bins.length;out.fill(0);
+  for(let i=0;i<n;i++){const v=bins[i];lvl[i]=v>lvl[i]?v:Math.max(v,lvl[i]-S3_DECAY)}
+  const on=i=>i>=0&&i<n&&((bins[Math.max(0,i-1)]+2*bins[i]+bins[Math.min(n-1,i+1)])>>2)>=thr;
+  let i=0;while(i<n){if(!on(i)){i++;continue}
+    let j=i,gap=0;while(j+1<n&&gap<=S3_GAP){if(on(j+1+gap)){j=j+1+gap;gap=0}else gap++}
+    const a=Math.max(0,i-1),b=Math.min(n-1,j+1);let m=0;for(let x=a;x<=b;x++)if(lvl[x]>m)m=lvl[x];
+    const t=Math.max(1,Math.min(255,Math.round((m-thr)/Math.max(1,hi-thr)*254)+1));for(let x=a;x<=b;x++)out[x]=t;i=b+1}
+  return out}
+if(typeof module!=="undefined")module.exports={s3Proj,s3Bands,S3_RAMP};
 
 if(typeof document!=="undefined")(function(){
 Object.assign(T.pl,{s3dDepth:"Głębia",s3dThr:"Próg",s3dTip:"Widmo 3D: mocne wstęgi wychodzą do przodu, słabe zostają w głębi. Klik – strojenie jak w wodospadzie.",
@@ -24,22 +36,23 @@ const RING=512, wrap=$("wfWrap");
 const cv=document.createElement("canvas"), ov=document.createElement("canvas");
 for(const c of [cv,ov]){c.style.cssText="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none";wrap.insertBefore(c,$("wfTime"))}
 const gl=cv.getContext("webgl2",{antialias:false,alpha:false,preserveDrawingBuffer:false}), oc=ov.getContext("2d");
-let prog=null,U={},tD,tM,tL,top=0,filled=0,base=0,dirty=true,lastKey="";
+let prog=null,U={},tD,tM,tL,tZ,top=0,filled=0,base=0,dirty=true,lastKey="";
 let nf=0,sd=0,pk=0; // AUTO 3D: poziom szumu, rozrzut szumu, poziom najsilniejszych wstęg (średnie kroczące)
-const rowB=new Uint8Array(N), meta=new Float32Array(2);
+const rowB=new Uint8Array(N), rowZ=new Uint8Array(N), lvl=new Float32Array(N), meta=new Float32Array(2);
+let lastStart=0;
 
 const VS=`#version 300 es
-uniform sampler2D uD,uM,uL;uniform int uN,uRows,uTop,uVis;uniform vec2 uSz;
-uniform float uVs,uVsp,uPadL,uCx,uCy,uThr,uHi,uKmax,uLo,uKc,uRowPx,uRamp;out vec4 vC;
+uniform sampler2D uD,uM,uL,uZ;uniform int uN,uRows,uTop,uVis;uniform vec2 uSz;
+uniform float uVs,uVsp,uPadL,uCx,uCy,uKmax,uLo,uKc,uRowPx,uRamp;out vec4 vC;
 void main(){int i=gl_VertexID%uN,j=gl_VertexID/uN;gl_PointSize=0.;gl_Position=vec4(2.,2.,2.,1.);
  if(j>=uVis)return;int r=(uTop+j)%uRows;vec2 m=texelFetch(uM,ivec2(0,r),0).rg;float v=texelFetch(uD,ivec2(i,r),0).r*255.;
- if(m.y<=0.||v<uThr)return;
+ float z=texelFetch(uZ,ivec2(i,r),0).r;if(m.y<=0.||z<=0.)return;
  float hz=m.x+(float(i)+.5)/float(uN)*m.y,x=uPadL+(hz-uVs)/uVsp*(uSz.x-uPadL),y=(float(j)+.5)*uRowPx;
  float age=float(j)/float(max(uVis,1));
- float k=clamp((v-uThr)/max(1.,uHi-uThr),0.,1.)*uKmax*min(1.,age/uRamp),s=1./(1.-k);
+ float k=(z*255.-1.)/254.*uKmax*min(1.,age/uRamp),s=1./(1.-k);
  vec2 p=vec2(uCx,uCy)+(vec2(x,y)-vec2(uCx,uCy))*s;
  gl_Position=vec4(p.x/uSz.x*2.-1.,1.-p.y/uSz.y*2.,.5-k,1.);
- gl_PointSize=clamp(max(m.y/float(uN)/uVsp*(uSz.x-uPadL),uRowPx)*s*1.6,1.,64.);
+ gl_PointSize=clamp(max(m.y/float(uN)/uVsp*(uSz.x-uPadL),uRowPx)*s*1.08,1.,64.);
  vC=texelFetch(uL,ivec2(int(clamp((v-uLo)*uKc,0.,255.)),0),0);}`;
 const FS=`#version 300 es
 precision mediump float;in vec4 vC;out vec4 o;void main(){o=vC;}`;
@@ -51,18 +64,21 @@ function init(){if(prog)return true;if(!gl)return false;
   try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
     if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog))}catch(e){console.error("spec3d",e);prog=null;return false}
   gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
-  tD=tex(gl.RED,gl.R8,gl.UNSIGNED_BYTE,N,RING);tM=tex(gl.RG,gl.RG32F,gl.FLOAT,1,RING);tL=tex(gl.RGBA,gl.RGBA8,gl.UNSIGNED_BYTE,256,1);
-  for(const n of ["uD","uM","uL","uN","uRows","uTop","uVis","uSz","uVs","uVsp","uPadL","uCx","uCy","uThr","uHi","uKmax","uLo","uKc","uRowPx","uRamp"])U[n]=gl.getUniformLocation(prog,n);
+  tD=tex(gl.RED,gl.R8,gl.UNSIGNED_BYTE,N,RING);tM=tex(gl.RG,gl.RG32F,gl.FLOAT,1,RING);tL=tex(gl.RGBA,gl.RGBA8,gl.UNSIGNED_BYTE,256,1);tZ=tex(gl.RED,gl.R8,gl.UNSIGNED_BYTE,N,RING);
+  for(const n of ["uD","uM","uL","uZ","uN","uRows","uTop","uVis","uSz","uVs","uVsp","uPadL","uCx","uCy","uKmax","uLo","uKc","uRowPx","uRamp"])U[n]=gl.getUniformLocation(prog,n);
   clear();return true}
 function clear(){filled=0;base=0;dirty=true;if(!tM)return;gl.bindTexture(gl.TEXTURE_2D,tM);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,1,RING,gl.RG,gl.FLOAT,new Float32Array(RING*2))}
 const active=()=>!!P.s3d&&!!prog&&!(typeof isSweep==="function"&&isSweep());
 // wiersz z wfPush (app.js) – te same surowe biny co wodospad
 function push(f,bins){if(!active())return;
-  if(!filled||Math.abs(f.start-base)>5e6){clear();base=f.start}
+  if(!filled||Math.abs(f.start-base)>5e6){clear();base=f.start;lvl.fill(0)}
+  else if(f.start!==lastStart)shiftArr(lvl,Math.round((f.start-lastStart)/((f.end-f.start)/N)),0); // strojenie: pamięć wstęg jedzie z widmem
+  lastStart=f.start;autoLv(bins);const [thr,hi]=s3Levels();s3Bands(bins,lvl,thr,hi,rowZ);
   top=(top-1+RING)%RING;rowB.set(bins);meta[0]=f.start-base;meta[1]=f.end-f.start;
   gl.bindTexture(gl.TEXTURE_2D,tD);gl.texSubImage2D(gl.TEXTURE_2D,0,0,top,N,1,gl.RED,gl.UNSIGNED_BYTE,rowB);
   gl.bindTexture(gl.TEXTURE_2D,tM);gl.texSubImage2D(gl.TEXTURE_2D,0,0,top,1,1,gl.RG,gl.FLOAT,meta);
-  filled=Math.min(RING,filled+1);dirty=true;autoLv(bins)}
+  gl.bindTexture(gl.TEXTURE_2D,tZ);gl.texSubImage2D(gl.TEXTURE_2D,0,0,top,N,1,gl.RED,gl.UNSIGNED_BYTE,rowZ);
+  filled=Math.min(RING,filled+1);dirty=true}
 // AUTO 3D (zawsze włączone, niezależne od „Poziomy” wykresu): próg tuż nad szumem, zakres do najsilniejszych wstęg
 function autoLv(bins){const s=Array.from(bins).sort((a,b)=>a-b),p50=s[N>>1],p75=s[(N*3)>>2],mx=s[N-3],a=nf?0.92:0;
   nf=nf*a+p50*(1-a);sd=sd*a+Math.max(1,p75-p50)*(1-a);pk=pk*a+mx*(1-a)}
@@ -71,8 +87,8 @@ function lut(){if(!tL)return;const a=new Uint8Array(LUT.buffer.slice(0));gl.bind
 function geo(){const dpr=devicePixelRatio||1,W=wrap.clientWidth,H=wrap.clientHeight,pw=Math.round(W*dpr),ph=Math.round(H*dpr),padL=SPEC_PADL*dpr;
   return {dpr,pw,ph,padL,cx:padL+(pw-padL)/2,cy:0,rowPx:2*(+P.wf||1)*dpr,kmax:Math.max(0,Math.min(100,+P.s3Depth))/100*0.35}}
 function draw(){
-  const g=geo(),[lo,hi]=wfLevels(),[thr,zHi]=s3Levels();
-  const key=[top,filled,view.cs|0,view.span|0,g.pw,g.ph,P.wf,P.s3Depth,P.s3Thr,P.palette,P.lookBg,lo|0,hi|0,thr|0,hover&&hover.el===wf?hover.x:""].join("|");
+  const g=geo(),[lo,hi]=wfLevels();
+  const key=[top,filled,view.cs|0,view.span|0,g.pw,g.ph,P.wf,P.s3Depth,P.s3Thr,P.palette,P.lookBg,lo|0,hi|0,hover&&hover.el===wf?hover.x:""].join("|");
   if(key===lastKey&&!dirty)return;lastKey=key;dirty=false;
   for(const c of [cv,ov])if(c.width!==g.pw||c.height!==g.ph){c.width=g.pw;c.height=g.ph}
   const vis=Math.min(filled,Math.ceil(g.ph/g.rowPx)+1);
@@ -80,10 +96,10 @@ function draw(){
   oc.setTransform(1,0,0,1,0,0);oc.clearRect(0,0,g.pw,g.ph);
   if(!F||!vis)return;
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.useProgram(prog);
-  [[tD,"uD"],[tM,"uM"],[tL,"uL"]].forEach(([t,n],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(U[n],i)});
+  [[tD,"uD"],[tM,"uM"],[tL,"uL"],[tZ,"uZ"]].forEach(([t,n],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(U[n],i)});
   gl.uniform1i(U.uN,N);gl.uniform1i(U.uRows,RING);gl.uniform1i(U.uTop,top);gl.uniform1i(U.uVis,vis);gl.uniform2f(U.uSz,g.pw,g.ph);
   gl.uniform1f(U.uVs,view.cs-base);gl.uniform1f(U.uVsp,view.span);gl.uniform1f(U.uPadL,g.padL);gl.uniform1f(U.uCx,g.cx);gl.uniform1f(U.uCy,g.cy);
-  gl.uniform1f(U.uThr,thr);gl.uniform1f(U.uHi,zHi);gl.uniform1f(U.uKmax,g.kmax);gl.uniform1f(U.uLo,lo);gl.uniform1f(U.uKc,255/Math.max(5,hi-lo));
+  gl.uniform1f(U.uKmax,g.kmax);gl.uniform1f(U.uLo,lo);gl.uniform1f(U.uKc,255/Math.max(5,hi-lo));
   gl.uniform1f(U.uRowPx,g.rowPx);gl.uniform1f(U.uRamp,S3_RAMP);
   gl.drawArrays(gl.POINTS,0,N*vis);
   // VFO: półprzezroczysta płaszczyzna od płaszczyzny odniesienia do pełnej głębi (na środku widać tylko kreskę)
