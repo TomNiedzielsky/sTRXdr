@@ -52,7 +52,8 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   `https://strxdr.netlify.app/api/stats`: id, v, os, radio (hamlib:nr), err=„crash” po awarii poprzedniego uruchomienia;
   wyłącznik `Config.Stats.Off` (domyślnie włączone), tryb offline blokuje. **B2 zrobione (kod, jeszcze NIE wgrane)**:
   funkcje `/api/stats` i `/api/hit` (Blobs, magazyn „staty”, każde zgłoszenie = osobny klucz z danymi w nazwie, bez IP;
-  **kraj** – decyzja Tomka 17.12.2026 – jako kod np. PL z Netlify `context.geo`, w programie i na stronie),
+  **kraj** – decyzja Tomka 17.12.2026 – jako kod np. PL z Netlify `context.geo`, w programie i na stronie;
+  na stronie statystyk B3 wyświetlać „PL – Polska” (pełna polska nazwa po kodzie, `Intl.DisplayNames`)),
   licznik wejść i kliknięć „Pobierz” na stronie (sendBeacon, tylko na strxdr.netlify.app). Dalej: B3 prywatna strona z hasłem, B4 przełącznik w Wersji + jednorazowa notka „Wyłącz” + prywatność PL/EN.
   **Zrzuty dla Tomka: zawsze całe okno w Full HD (1920×1080).**
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
