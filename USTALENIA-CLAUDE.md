@@ -38,7 +38,11 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- Stan: GitHub `main` = 3.0.4 + robocze 3.0.5, testy OK (także GitHub Actions).
+- Stan: **3.0.5 WYDANE 17.12.2026**: GitHub Release v3.0.5 (9 plików, linki sprawdzone) + strona Netlify wgrana z funkcjami
+  statystyk (`/staty/` działa). Release tworzy się z komputera Tomka (`%TEMP%\strx-wydanie\wydaj.ps1`, logowanie
+  Git Credential Manager, za zgodą Tomka) – sesja w chmurze nie może tworzyć wydań. Netlify: wgrywać czysty folder
+  (`netlify.toml`, `strona/`, `netlify/functions`, `netlify/lib`, `package.json` w katalogu głównym), z
+  `NODE_USE_ENV_PROXY=1`; nigdy z całego repo (klucz Androida!). Sprawdzanie strony z komputera Tomka.
 - Podział dużych plików: zrobione `cluster.go` → + `clusterparse.go`, `catx.go` → + `catbackup.go`.
   **Decyzja Tomka (17.12.2026):** dalej dzielimy duży plik tylko przy okazji poprawek w nim, nie „z listy”.
 - **Zgłoszenia błędów 17.12.2026** (`sTRXdr_AI\_ 1. zgłoszenia błędów`, 6 szt.; błędy mają pierwszeństwo przed nowościami):
