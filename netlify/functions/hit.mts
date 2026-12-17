@@ -1,12 +1,12 @@
 // hit.mts: licznik strony strxdr.netlify.app – wejście („visit”) albo kliknięcie „Pobierz” („dl” + rodzaj pliku).
-// Wywoływane przez navigator.sendBeacon ze strona/index.html. Bez ciasteczek, bez IP: tylko dzień i rodzaj.
-import type { Config } from "@netlify/functions"
+// Wywoływane przez navigator.sendBeacon ze strona/index.html. Bez ciasteczek, bez IP: tylko dzień, rodzaj i kod kraju (np. PL).
+import type { Config, Context } from "@netlify/functions"
 import { getStore } from "@netlify/blobs"
 import { STORE, hitKey } from "../lib/staty.mts"
 
-export default async (req: Request) => {
+export default async (req: Request, context: Context) => {
   const [kind, file] = (await req.text()).slice(0, 40).split(":")
-  const key = hitKey(kind, file, new Date(), crypto.randomUUID())
+  const key = hitKey(kind, file, context.geo?.country?.code, new Date(), crypto.randomUUID())
   if (!key) return new Response("zle dane", { status: 400 })
   await getStore(STORE).set(key, "")
   return new Response(null, { status: 204 })
