@@ -40,7 +40,8 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
 - **Zgłoszenia błędów 17.12.2026** (`sTRXdr_AI\_ 1. zgłoszenia błędów`, 6 szt.; błędy mają pierwszeństwo przed nowościami):
   macOS mikrofon/awaria Chrome (zgł. 1, 3, 6) – poprawione metodą sprawdzoną przez SQ7OTH na Macu: opis mikrofonu
   w Info.plist + podpis ad hoc całego pakietu (`rcodesign` w `build-mac.sh`; instalacja: `cargo install apple-codesign
-  --bin rcodesign`, zig z PyPI `ziglang`). Zmianę `open -n -a` cofnięto (niesprawdzona); zegar radia (4) – błąd 3.0.4, poprawione w 3.0.5 + test
+  --bin rcodesign`, zig z PyPI `ziglang`). Zmianę `open -n -a` cofnięto (niesprawdzona) – **plan B (decyzja Tomka)**: dołożyć osobno
+  (najpierw test SQ7OTH), jeśli macOS po aktualizacji znów pyta o mikrofon lub poprawka nie wystarczy (kod: commit 1648361 „okno Chrome uruchamiane przez system”); zegar radia (4) – błąd 3.0.4, poprawione w 3.0.5 + test
   sklejonych linii JS; FT-710 wyłącza się (2) – czekamy na dziennik użytkownika; CW DTR (5) – zostaje jak jest.
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
