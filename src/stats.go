@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// stats.go: anonimowe statystyki użycia (3.0.5). Domyślnie włączone; wyłącznik w zakładce Wersja.
+// Raz na dobę wysyła na stronę programu: losowy ID instalacji, wersję, system, model radia i informację,
+// czy poprzednie uruchomienie skończyło się awarią. Bez znaku, bez lokatora, bez innych danych osobowych.
+package main
+
+import (
+	"bytes"
+	"crypto/rand"
+	"encoding/hex"
+	"encoding/json"
+	"log"
+	"net/http"
+	"runtime"
+	"strconv"
+	"time"
+)
+
+var statsURL = "https://strxdr.netlify.app/api/stats" // podmieniane w testach
+
+const statsEvery = 24 * time.Hour
+
+var statsCl = &http.Client{Timeout: 10 * time.Second, Transport: offlineRT{http.DefaultTransport}}
+
+// statsPayload: dokładnie to, co wychodzi z komputera (nic więcej).
+func statsPayload(c Config) map[string]string {
+	radio := c.Radio.Model
+	if radio == "hamlib" {
+		radio += ":" + strconv.Itoa(c.Radio.Hamlib.Model)
+	}
+	return map[string]string{
+		"id":    c.Stats.ID,
+		"v":     Version,
+		"os":    runtime.GOOS + "/" + runtime.GOARCH,
+		"radio": radio,
+		"err":   c.Stats.Err,
+	}
+}
+
+func newStatsID() string {
+	b := make([]byte, 16)
+	rand.Read(b)
+	return hex.EncodeToString(b)
+}
+
+// statsMarkCrash: przy starcie, gdy poprzednie uruchomienie zostawiło ślad awarii lub zawieszenia.
+func statsMarkCrash() { setConfig(func(c *Config) { c.Stats.Err = "crash" }) }
+
+// statsTick: wysyła, jeśli włączone i minęła doba od ostatniej udanej wysyłki. Zwraca true po wysłaniu.
+func statsTick(now time.Time) bool {
+	c := getConfig()
+	if c.Stats.Off || now.Sub(time.Unix(c.Stats.Last, 0)) < statsEvery {
+		return false
+	}
+	if c.Stats.ID == "" {
+		c = setConfig(func(c *Config) { c.Stats.ID = newStatsID() })
+	}
+	body, _ := json.Marshal(statsPayload(c))
+	resp, err := statsCl.Post(statsURL, "application/json", bytes.NewReader(body))
+	if err != nil {
+		return false // brak sieci – spróbujemy za godzinę
+	}
+	resp.Body.Close()
+	if resp.StatusCode/100 != 2 {
+		log.Printf("statystyki: HTTP %d", resp.StatusCode)
+		return false
+	}
+	setConfig(func(c *Config) { c.Stats.Last = now.Unix(); c.Stats.Err = "" })
+	return true
+}
+
+// statsLoop: pierwsza próba kilka minut po starcie, potem sprawdzanie co godzinę.
+func statsLoop() {
+	time.Sleep(3 * time.Minute)
+	for {
+		statsTick(time.Now())
+		time.Sleep(time.Hour)
+	}
+}

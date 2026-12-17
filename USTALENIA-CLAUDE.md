@@ -45,10 +45,14 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   --bin rcodesign`, zig z PyPI `ziglang`). Zmianę `open -n -a` cofnięto (niesprawdzona) – **plan B (propozycja, czeka na zgodę Tomka)**: dołożyć osobno
   (najpierw test SQ7OTH), jeśli macOS po aktualizacji znów pyta o mikrofon lub poprawka nie wystarczy (kod: commit 1648361 „okno Chrome uruchamiane przez system”); zegar radia (4) – błąd 3.0.4, poprawione w 3.0.5 + test
   sklejonych linii JS; FT-710 wyłącza się (2) – czekamy na dziennik użytkownika (jedyne otwarte; stan w `2. User Jakis\ustalenia.txt`, pozostałe foldery usunięte 17.12.2026); CW DTR (5) – decyzja Tomka: zostaje odczyt + prośba o DTR; komunikat uzupełniony (inne programy → wyłączyć po pracy, tylko sTRXdr → może zostać).
-- **Etap A zrobiony (17.12.2026, czeka na ocenę Tomka):** SQ7OTH we wspierających i testerach; kawa w instalatorze
+- **Etap A zrobiony i zatwierdzony przez Tomka (17.12.2026):** SQ7OTH we wspierających i testerach; kawa w instalatorze
   domyślnie zaznaczona; „Wyświetlanie” jest sekcją zakładki „Wygląd” (stara zapisana zakładka „disp” → „look”,
   instrukcje PL/EN poprawione); ze strony usunięta sekcja „Co nowego” z linkami. Zrzuty pokazane Tomkowi.
-  Następny: etap B (statystyki). **Zrzuty dla Tomka: zawsze całe okno w Full HD (1920×1080).**
+  Etap B: **B1 zrobione** – `stats.go`: raz na dobę (3 min po starcie, potem sprawdzanie co godz.) POST na
+  `https://strxdr.netlify.app/api/stats`: id, v, os, radio (hamlib:nr), err=„crash” po awarii poprzedniego uruchomienia;
+  wyłącznik `Config.Stats.Off` (domyślnie włączone), tryb offline blokuje. Dalej: B2 funkcja Netlify + Blobs i licznik
+  strony, B3 prywatna strona z hasłem, B4 przełącznik w Wersji + jednorazowa notka „Wyłącz” + prywatność PL/EN.
+  Kolejność B: **Zrzuty dla Tomka: zawsze całe okno w Full HD (1920×1080).**
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
 ## Wydania

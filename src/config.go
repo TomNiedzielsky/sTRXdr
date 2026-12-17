@@ -126,6 +126,15 @@ type Config struct {
 	ModesBy  map[string]*ModeConfs `json:"modesBy,omitempty"`
 	UIImport string                `json:"uiImport,omitempty"` // 2.0.0: znacznik przeniesienia ustawień okna z s710dr (okno nadpisuje localStorage raz)
 	Imported string                `json:"imported,omitempty"` // ścieżka pliku s710dr zaimportowanego przy 1. starcie
+	Stats    StatsConf             `json:"stats"`              // 3.0.5: anonimowe statystyki (stats.go)
+}
+
+// StatsConf: 3.0.5 – anonimowe statystyki; wartość zerowa = włączone (domyślnie).
+type StatsConf struct {
+	Off  bool   `json:"off,omitempty"`  // użytkownik wyłączył w zakładce Wersja
+	ID   string `json:"id,omitempty"`   // losowy ID instalacji (nie wynika z niczego na komputerze)
+	Last int64  `json:"last,omitempty"` // ostatnia udana wysyłka (unix)
+	Err  string `json:"err,omitempty"`  // "crash" = poprzednie uruchomienie skończyło się awarią; czyszczone po wysyłce
 }
 
 // ModeConfs: zestaw konfiguracji modułów jednego radia.

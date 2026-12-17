@@ -69,9 +69,9 @@ func main() {
 	flag.Parse()
 	replayPath, replayFPS = *replay, *fps
 
-	setupRunLog(dataDir())                                          // jeden dziennik (sTRXdr-diag.txt): log.Printf, CAT, zdarzenia, zawieszenia
-	mergeCrashLog(filepath.Join(dataDir(), crashLogFile))           // ślad awarii poprzedniego uruchomienia → do dziennika
-	enableCrashLog(filepath.Join(dataDir(), crashLogFile), Version) // ślad awarii (panika/fatal) – bez tego -H windowsgui go gubi
+	setupRunLog(dataDir())                                               // jeden dziennik (sTRXdr-diag.txt): log.Printf, CAT, zdarzenia, zawieszenia
+	crashed := mergeCrashLog(filepath.Join(dataDir(), crashLogFile)) > 0 // ślad awarii poprzedniego uruchomienia → do dziennika
+	enableCrashLog(filepath.Join(dataDir(), crashLogFile), Version)      // ślad awarii (panika/fatal) – bez tego -H windowsgui go gubi
 	log.Printf("sTRXdr %s (%s/%s) start; program: %s, dane: %s", Version, runtime.GOOS, runtime.GOARCH, exeDir(), dataDir())
 
 	addr := fmt.Sprintf("127.0.0.1:%d", *port)
@@ -102,6 +102,9 @@ func main() {
 
 	killBrowserWindows() // pozostałości po awarii poprzedniego uruchomienia (podwójne audio)
 	loadConfig()
+	if crashed {
+		statsMarkCrash() // 3.0.5: do statystyk idzie tylko informacja „była awaria”, bez treści dziennika
+	}
 	diagHeader()
 	logbook.Load()
 	go logAutoBackupLoop() // 2.1.0: automatyczna kopia logu
@@ -115,6 +118,7 @@ func main() {
 		logConfigChange(cf) // punkt odniesienia dla zmian ustawień
 	}
 	go statLoop(5 * time.Minute)
+	go statsLoop() // 3.0.5: anonimowe statystyki raz na dobę (stats.go)
 	go hangLoop(2 * time.Second)
 	h.st.OS = runtime.GOOS
 	setupRuntime(h)

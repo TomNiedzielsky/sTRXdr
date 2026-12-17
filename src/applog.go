@@ -88,7 +88,7 @@ func logConfigDiff(before, after Config) {
 	sort.Strings(ks)
 	var ch []string
 	for _, k := range ks {
-		if a[k] == b[k] || k == "ui" || strings.HasPrefix(k, "ui.") {
+		if a[k] == b[k] || k == "ui" || strings.HasPrefix(k, "ui.") || k == "stats.last" || k == "stats.id" {
 			continue
 		}
 		if isSecretKey(k) {
