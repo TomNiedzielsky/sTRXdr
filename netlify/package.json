@@ -6,5 +6,8 @@
   "dependencies": {
     "@netlify/blobs": "^11.1.13",
     "@netlify/functions": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5"
   }
 }
