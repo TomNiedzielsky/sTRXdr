@@ -10,19 +10,26 @@
 // Wstęga od razu ma swoją głębokość i tylko spada (decyzja Tomka: bez „wchodzenia w głąb”).
 function s3Proj(x,y,k,cx,cy){const s=1/(1-k);return [cx+(x-cx)*s,cy+(y-cy)*s,s]}
 // Wstęgi (3.1.0, prośba Tomka: płaskie, jedna wstęga = jedna głębokość): w wierszu szukamy grup sąsiednich binów nad progiem
-// (wygładzenie 1-2-1, przerwa do GAP binów nie dzieli wstęgi, brzegi +1 bin). Siła wstęgi = maksimum „pamięci” lvl w grupie
-// (lvl = szczyt z powolnym opadaniem, więc głębokość stacji nie skacze między wierszami). Wynik: 0 = tło (nie rysujemy),
-// 1…255 = względna głębokość całej wstęgi.
-const S3_GAP=2,S3_DECAY=0.6;
-function s3Bands(bins,lvl,thr,hi,out){const n=bins.length;out.fill(0);
-  for(let i=0;i<n;i++){const v=bins[i];lvl[i]=v>lvl[i]?v:Math.max(v,lvl[i]-S3_DECAY)}
-  const on=i=>i>=0&&i<n&&((bins[Math.max(0,i-1)]+2*bins[i]+bins[Math.min(n-1,i+1)])>>2)>=thr;
-  let i=0;while(i<n){if(!on(i)){i++;continue}
+// (wygładzenie 1-2-1, przerwa do GAP binów nie dzieli wstęgi, brzegi +1 bin). C2 – śledzenie stacji: każda wstęga jest
+// dopasowywana do „śladu” z poprzednich wierszy (największa wspólna szerokość) i dziedziczy jego głębokość, zmienianą powoli
+// (szybciej w górę, wolno w dół). Ślad żyje TTL wierszy bez sygnału, więc przerwy w CW nie zmieniają głębokości.
+// Wynik: 0 = tło (nie rysujemy), 1…255 = głębokość całej wstęgi. Stan śladów: st={tr:[]}.
+const S3_GAP=2,S3_TTL=12,S3_UP=0.2,S3_DOWN=0.03;
+function s3Bands(bins,st,thr,hi,out){const n=bins.length;out.fill(0);
+  const sm=i=>(bins[Math.max(0,i-1)]+2*bins[i]+bins[Math.min(n-1,i+1)])/4,on=i=>i>=0&&i<n&&sm(i)>=thr;
+  const seen=new Set();let i=0;
+  while(i<n){if(!on(i)){i++;continue}
     let j=i,gap=0;while(j+1<n&&gap<=S3_GAP){if(on(j+1+gap)){j=j+1+gap;gap=0}else gap++}
-    const a=Math.max(0,i-1),b=Math.min(n-1,j+1);let m=0;for(let x=a;x<=b;x++)if(lvl[x]>m)m=lvl[x];
-    const t=Math.max(1,Math.min(255,Math.round((m-thr)/Math.max(1,hi-thr)*254)+1));for(let x=a;x<=b;x++)out[x]=t;i=b+1}
+    const a=Math.max(0,i-1),b=Math.min(n-1,j+1);let m=0;for(let x=i;x<=j;x++)m=Math.max(m,sm(x));
+    const tn=Math.max(0,Math.min(1,(m-thr)/Math.max(1,hi-thr)));
+    let best=null,bo=0;for(const tr of st.tr){const o=Math.min(b,tr.b)-Math.max(a,tr.a)+1;if(o>bo){bo=o;best=tr}}
+    if(best){best.t+=(tn-best.t)*(tn>best.t?S3_UP:S3_DOWN);if(!seen.has(best)){best.a=a;best.b=b}else{best.a=Math.min(best.a,a);best.b=Math.max(best.b,b)}best.ttl=S3_TTL}
+    else{best={a,b,t:tn,ttl:S3_TTL};st.tr.push(best)}
+    seen.add(best);const z=Math.round(best.t*254)+1;for(let x=a;x<=b;x++)out[x]=z;i=b+1}
+  st.tr=st.tr.filter(tr=>seen.has(tr)||--tr.ttl>0);
   return out}
-if(typeof module!=="undefined")module.exports={s3Proj,s3Bands};
+function s3Shift(st,k){for(const tr of st.tr){tr.a-=k;tr.b-=k}} // strojenie: ślady jadą z widmem
+if(typeof module!=="undefined")module.exports={s3Proj,s3Bands,s3Shift};
 
 if(typeof document!=="undefined")(function(){
 Object.assign(T.pl,{s3dDepth:"Głębia",s3dThr:"Próg",s3dTip:"Widmo 3D: mocne wstęgi wychodzą do przodu, słabe zostają w głębi. Klik – strojenie jak w wodospadzie.",
@@ -37,7 +44,7 @@ for(const c of [cv,ov]){c.style.cssText="position:absolute;inset:0;width:100%;he
 const gl=cv.getContext("webgl2",{antialias:false,alpha:false,preserveDrawingBuffer:false}), oc=ov.getContext("2d");
 let prog=null,U={},tD,tM,tL,tZ,top=0,filled=0,base=0,dirty=true,lastKey="";
 let nf=0,sd=0,pk=0; // AUTO 3D: poziom szumu, rozrzut szumu, poziom najsilniejszych wstęg (średnie kroczące)
-const rowB=new Uint8Array(N), rowZ=new Uint8Array(N), lvl=new Float32Array(N), meta=new Float32Array(2);
+const rowB=new Uint8Array(N), rowZ=new Uint8Array(N), trk={tr:[]}, meta=new Float32Array(2);
 let lastStart=0;
 
 const VS=`#version 300 es
@@ -69,9 +76,9 @@ function clear(){filled=0;base=0;dirty=true;if(!tM)return;gl.bindTexture(gl.TEXT
 const active=()=>!!P.s3d&&!!prog&&!(typeof isSweep==="function"&&isSweep());
 // wiersz z wfPush (app.js) – te same surowe biny co wodospad
 function push(f,bins){if(!active())return;
-  if(!filled||Math.abs(f.start-base)>5e6){clear();base=f.start;lvl.fill(0)}
-  else if(f.start!==lastStart)shiftArr(lvl,Math.round((f.start-lastStart)/((f.end-f.start)/N)),0); // strojenie: pamięć wstęg jedzie z widmem
-  lastStart=f.start;autoLv(bins);const [thr,hi]=s3Levels();s3Bands(bins,lvl,thr,hi,rowZ);
+  if(!filled||Math.abs(f.start-base)>5e6){clear();base=f.start;trk.tr=[]}
+  else if(f.start!==lastStart)s3Shift(trk,Math.round((f.start-lastStart)/((f.end-f.start)/N)));
+  lastStart=f.start;autoLv(bins);const [thr,hi]=s3Levels();s3Bands(bins,trk,thr,hi,rowZ);
   top=(top-1+RING)%RING;rowB.set(bins);meta[0]=f.start-base;meta[1]=f.end-f.start;
   gl.bindTexture(gl.TEXTURE_2D,tD);gl.texSubImage2D(gl.TEXTURE_2D,0,0,top,N,1,gl.RED,gl.UNSIGNED_BYTE,rowB);
   gl.bindTexture(gl.TEXTURE_2D,tM);gl.texSubImage2D(gl.TEXTURE_2D,0,0,top,1,1,gl.RG,gl.FLOAT,meta);

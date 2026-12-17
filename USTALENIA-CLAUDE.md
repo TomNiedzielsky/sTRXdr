@@ -90,7 +90,10 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   z osi wykresu, płaszczyzna VFO; **AUTO 3D zawsze (decyzja Tomka): próg i zakres same nad szumem**, suwak „Próg” tylko koryguje;
   suwak „Głębia”; ukryte przy sweepie S-metra. **Wstęgi płaskie (decyzja Tomka): jedna wstęga = jedna głębokość** (`s3Bands`:
   grupy binów nad progiem, przerwa ≤2 biny, głębokość z pamięci szczytu – nie skacze); **bez wchodzenia w głąb** – wstęga od razu na swojej głębokości, tylko spada. Sprawdzone na zrzucie wodospadu Tomka (podgląd przez sztuczny WebSocket).
-  Dalej: C2 wykrywanie i wyrównywanie wstęg, C3 opcje VFO (kolor, grubość, przezroczystość, „ogień/lód”), znaki Clustera na górze.
+  **C2 (część) zrobione:** śledzenie stacji (`s3Bands` + ślady `{a,b,t,ttl}`: dopasowanie po wspólnej szerokości, głębokość
+  szybko w górę / wolno w dół, ślad żyje 12 wierszy, przesuwa się przy strojeniu). **Tomek oceni na prawdziwym sygnale.**
+  Strona statystyk: https://strxdr.netlify.app/staty/ (nie /stats).
+  Dalej: C3 opcje VFO (kolor, grubość, przezroczystość, „ogień/lód”), znaki Clustera na górze.
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
 ## Wydania

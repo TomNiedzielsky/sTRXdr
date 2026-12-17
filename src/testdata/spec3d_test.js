@@ -9,14 +9,21 @@ for(const hz of [vs+1000,vs+sp/2,vs+sp-1000]){const x=hzToX(hz,vs,sp,padL,W);ok(
 for(const k of [0,0.2,0.35])ok(near(s3Proj(cx,500,k,cx,0)[0],cx),"środek k="+k);
 const l=s3Proj(cx-300,200,0.3,cx,0),r=s3Proj(cx+300,200,0.3,cx,0);ok(l[0]<cx-300&&r[0]>cx+300&&near(cx-l[0],r[0]-cx),"perspektywa");
 // wstęgi: szum = 0, każda wstęga jedna głębokość na całej szerokości, mocniejsza bliżej
-const N=100,bins=new Uint8Array(N).fill(80),lvl=new Float32Array(N),out=new Uint8Array(N);
-for(let i=20;i<30;i++)bins[i]=150+(i%3)*20;bins[24]=120; // SSB z dołkiem w środku
-for(let i=60;i<63;i++)bins[i]=120;                        // słaby CW
-s3Bands(bins,lvl,100,210,out);
-ok(out[5]===0&&out[45]===0&&out[90]===0,"szum = tło");
-ok(out.slice(19,31).every(v=>v===out[20])&&out[20]>0,"SSB jedna głębokość (z dołkiem) "+Array.from(out.slice(18,32)));
-ok(out.slice(59,64).every(v=>v===out[60])&&out[60]>0,"CW jedna głębokość");
-ok(out[20]>out[60],"mocniejsza bliżej");
-// stacja przestaje na chwilę nadawać (CW) – w kolejnym wierszu głębokość tej samej wstęgi prawie bez zmian
-const prev=out[60];bins.fill(80);for(let i=60;i<63;i++)bins[i]=106;s3Bands(bins,lvl,100,210,out);ok(Math.abs(out[60]-prev)<=3,"głębokość stabilna "+prev+"→"+out[60]);
+const {s3Shift}=require("../web/spec3d.js");
+const N=100,bins=new Uint8Array(N),out=new Uint8Array(N);let st={tr:[]};
+const row=(f)=>{bins.fill(80);f();return Array.from(s3Bands(bins,st,100,210,out))};
+const ssb=()=>{for(let i=20;i<30;i++)bins[i]=150+(i%3)*20;bins[24]=120},cw=v=>()=>{for(let i=60;i<63;i++)bins[i]=v};
+let o=row(()=>{ssb();cw(120)()});
+ok(o[5]===0&&o[45]===0&&o[90]===0,"szum = tło");
+ok(o.slice(19,31).every(v=>v===o[20])&&o[20]>0,"SSB jedna głębokość (z dołkiem) "+o.slice(18,32));
+ok(o.slice(59,64).every(v=>v===o[60])&&o[60]>0,"CW jedna głębokość");ok(o[20]>o[60],"mocniejsza bliżej");
+// C2: stacja CW chwilę nie nadaje i wraca słabsza – ślad trzyma głębokość (bez skoku = bez ukosu)
+const z0=o[60];for(let k=0;k<5;k++)row(ssb);o=row(()=>{ssb();cw(108)()});ok(Math.abs(o[60]-z0)<=z0*0.05+2,"CW po przerwie "+z0+"→"+o[60]);
+// SSB z wahaniami siły – głębokość prawie stała
+const zs=o[20];for(let k=0;k<20;k++)o=row(()=>{ssb();if(k%2)for(let i=20;i<30;i++)bins[i]-=25});ok(Math.abs(o[20]-zs)<=zs*0.15,"SSB stabilna "+zs+"→"+o[20]);
+// nowa, mocna stacja pojawia się od razu blisko; dwie stacje obok siebie się nie mieszają
+st={tr:[]};o=row(()=>{for(let i=40;i<44;i++)bins[i]=210;for(let i=50;i<53;i++)bins[i]=115});
+ok(o[41]>200&&o[51]>0&&o[51]<o[41]/2,"dwie stacje osobno "+o[41]+" / "+o[51]);
+// strojenie: ślad przesuwa się z widmem i dalej trzyma głębokość
+const zt=o[51];s3Shift(st,10);o=row(()=>{for(let i=30;i<34;i++)bins[i]=210;for(let i=40;i<43;i++)bins[i]=112});ok(Math.abs(o[41]-zt)<=3,"strojenie "+zt+"→"+o[41]);
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("spec3d OK");
