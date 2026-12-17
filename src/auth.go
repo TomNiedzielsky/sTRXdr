@@ -215,10 +215,18 @@ func publicPath(p string) bool {
 }
 
 // authMiddleware: zdalni bez sesji -> strona logowania (albo 401 dla API).
+// crossOrigin: 3.0.5 – blokada CSRF. Obca strona otwarta w przeglądarce nie wyśle POST do programu
+// (także z 127.0.0.1). GET/HEAD i programy bez nagłówków Origin/Sec-Fetch-Site przechodzą jak dotąd.
+var crossOrigin = http.NewCrossOriginProtection()
+
 func authMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "no-referrer")
+		if err := crossOrigin.Check(r); err != nil {
+			jsonErr(w, http.StatusForbidden, "origin")
+			return
+		}
 		if authorized(r) || publicPath(r.URL.Path) {
 			next.ServeHTTP(w, r)
 			return
