@@ -117,8 +117,10 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   (razem dają widoczną głębię nawet na SSB; zrzuty na danych z klatek przed pokazaniem Tomkowi).
   **Decyzja Tomka: (1) i (2) tylko jako opcje, nic trwale w fazie testów.** Zrobione w oknie „Regulacje 3D” (domyślnie 0 = wył.,
   zachowanie bez zmian): „Sklejanie wstęg w czasie” (`s3Glue`, wiersze), „Siatka głębi” (`s3Grid`), szkic „Kołysanie – paralaksa”
-  (`s3Sway`, punkt zbiegu krąży co 8 s). Dalsze pomysły do omówienia: cień wstęgi na tle, mniejsze punkty w oddali (bez przyciemniania!),
-  przeciąganie punktu zbiegu myszą, znaki Clustera przy wstędze w 3D, tryb „góry” (siła = wysokość).
+  (`s3Sway`, punkt zbiegu krąży co 8 s), a na prośbę Tomka także: cień na tle (`s3Shadow`), mniejsze punkty w oddali (`s3Far`),
+  „góry” (`s3Mtn`), VFO cała głębia/w głębi/z przodu (`s3VfoP`), znaki Clustera przy wstędze (`s3Lbl`), Ctrl+mysz = punkt zbiegu
+  (`s3Drag`); okno przewijane. **Wersja testowa 3.0.7** (Windows, SHA-256 931e016b…46de84) na Dysku `sTRXdr/` w 3 częściach
+  (`.czesc0-2`) – skleić na PC do `5. Wersje testowe\3.0.7` (uwaga: na Dysku leży też stara `3.0.6…czesc2`). Bez publikacji.
   Dalsze testy: jutro (decyzja Tomka).
   Do zrobienia: ocena Tomka na prawdziwym sygnale; opis 3D w instrukcjach PL/EN przed wydaniem 3.1.0.
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.

@@ -49,4 +49,9 @@ ok(S3D0.s3Glue===0&&S3D0.s3Grid===0,"sklejanie i siatka domyślnie wył.");
   ok(g8[7][22]>0,"sklejanie łata przerwę");
   for(const r of [4,6,8,10]){const v=g8[r].slice(20,30);ok(v.every(x=>x===v[0])&&v[0]>0,"sklejanie: jedna wstęga w wierszu "+r+" "+v)}
   ok(g8[11][10]===0&&g8[11][40]===0,"sklejanie nie rozlewa się na szum")}
+// kolejne opcje testowe – domyślnie wyłączone; VFO domyślnie jak dotąd (płaszczyzna przez całą głębię)
+ok(S3D0.s3Shadow===0&&S3D0.s3Far===0&&S3D0.s3Mtn===0&&S3D0.s3Lbl==="off"&&S3D0.s3Drag==="off"&&S3D0.s3VfoP==="plane","nowe opcje domyślnie wył.");
+// znak Clustera przy wstędze: głębokość śladu stacji pod częstotliwością spotu
+{const {s3TrackAt}=require("../web/spec3d.js");const s={tr:[{a:10,b:14,t:.8},{a:40,b:42,t:.3}]};
+  ok(s3TrackAt(s,12)===.8&&s3TrackAt(s,43)===.3&&s3TrackAt(s,25)===-1,"ślad pod spotem")}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("spec3d OK");

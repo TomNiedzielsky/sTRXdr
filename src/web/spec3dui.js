@@ -5,10 +5,10 @@
 (function(){
 const pl=()=>P.lang==="pl",nm=p=>pl()?p.n:p.ne;
 const st=document.createElement("style");
-st.textContent="#s3Win{position:fixed;right:16px;top:120px;z-index:60;width:360px;max-height:80vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.5);padding:8px 10px;font-size:12px}"+
+st.textContent="#s3Win{position:fixed;right:16px;top:120px;z-index:60;width:360px;max-height:calc(100vh - 130px);overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.5);padding:8px 10px;font-size:12px}"+
  "#s3Win .hd{display:flex;align-items:center;gap:6px;cursor:move;margin-bottom:6px;font-weight:bold}#s3Win .hd span{flex:1}"+
- "#s3Win .r{display:grid;grid-template-columns:1fr 110px 44px;align-items:center;gap:6px;margin:3px 0}#s3Win .r input[type=range]{width:100%}"+
- "#s3Win .v{text-align:right;font-family:Consolas,'DejaVu Sans Mono',monospace}#s3Win .ft{display:flex;gap:6px;margin-top:8px}";
+ "#s3Win .r{display:grid;grid-template-columns:1fr 110px 44px;align-items:center;gap:6px;margin:2px 0;line-height:1.15}#s3Win .r input[type=range]{width:100%}"+
+ "#s3Win .v{text-align:right;font-family:Consolas,'DejaVu Sans Mono',monospace}#s3Win .ft{display:flex;gap:6px;margin-top:8px;position:sticky;bottom:-8px;background:var(--panel);padding:6px 0}";
 document.head.appendChild(st);
 let win=null;
 const fmt=(p,v)=>{const d=(String(p.st).split(".")[1]||"").length;return (+v).toFixed(d)};
@@ -36,6 +36,6 @@ function text(){return "sTRXdr 3D: "+S3PAR.map(p=>nm(p)+"="+fmt(p,p.k==="s3Fr"&&
 function copy(){const t=text();const ok=()=>showToast(pl()?"Ustawienia 3D skopiowane – wklej je razem ze zrzutem.":"3D settings copied – paste them with the screenshot.");
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>prompt("",t));else prompt("",t)}
 function close(){if(win){win.remove();win=null}}
-window.S3UI={toggle:()=>{if(win)close();else build()},close,text};
+window.S3UI={fill,toggle:()=>{if(win)close();else build()},close,text};
 langHooks.push(()=>{if(win){close();build()}});
 })();
