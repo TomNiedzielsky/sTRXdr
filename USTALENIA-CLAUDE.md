@@ -69,7 +69,11 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   (`csrf_test.go`); aktualizacje tylko ze strxdr.netlify.app lub GitHub Releases TomNiedzielsky/sTRXdr + **wymagana suma
   SHA-256** w `latest.json` (`sha256`, `linux.sha256`, `mac.sha256`; test strony pilnuje od 3.0.5); Android Auto – lista
   `MediaClients` w `android/core` (RadioService skompiluje się dopiero przy budowie; Gradle tu: Maven Central 429).
-  Następne: porządki (plan pkt 6), potem budowa 3.0.5 na „budujemy”.
+  **Porządki (pkt 6) zrobione 17.12.2026:** instalator `sTRXdr-X.Y.Z-setup.exe` (jak strona), licencje z `../LICENSE`,
+  `../licencje` w skryptach, nagłówek `main.go`, `mEsc` w spotach telefonu. **Programy SDR zostają w instalatorze
+  (decyzja Tomka: „nie zepsujmy”)** – dopisane tylko `licencje/SDR-programy.txt` + teksty GPL-2.0/LGPL-2.1; przy budowie
+  do Release dołączyć źródła SDR (lista w `docs/WYDANIE.md`). `sdrplay_api.dll` jak dotąd NIE w instalatorze (licencja SDRplay).
+  Następne: budowa 3.0.5 na „budujemy”.
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
 ## Wydania
@@ -99,7 +103,7 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
    - opis w instrukcji PL/EN, README i krótka notka o prywatności.
 4. Pobieranie z GitHuba zamiast Netlify (strona + `latest.json`).
 5. Automatyczne testy na GitHubie (GitHub Actions) + lista kontrolna wydania.
-6. Porządki: ścieżki `LICENSE`/`licencje` w `build-linux.sh` i `build-mac.sh`; nazwa instalatora
+6. (zrobione) Porządki: ścieżki `LICENSE`/`licencje` w `build-linux.sh` i `build-mac.sh`; nazwa instalatora
    (`-setup.exe` vs `-instalator.exe`); pliki SDR w `instalator/sTRXdr.nsi` (mają być pobierane
    przez użytkownika od dostawców); nagłówek `main.go`; escapowanie znaku w spotach w `web/m/m.js`.
 
