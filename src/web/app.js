@@ -363,7 +363,7 @@ function drawSpec(now){
   // Peak Hold (pod linią widma)
   if(P.peak!=="off"){
     if(P.glow){c.shadowColor=P.pkCol;c.shadowBlur=8}
-    if(P.pkStyle==="dots"){c.fillStyle=P.pkCol;const sk=Math.max(1,Math.round(N/Math.max(1,pw/3)));for(let i=0;i<N;i+=sk)c.fillRect(gx(i)-1,y(peak[i])-1,2.4,2.4)} // 2.2.0: szczyty kropkami
+    if(P.pkStyle==="dots"){c.fillStyle=P.pkCol;const sk=Math.max(1,Math.round(N/Math.max(1,pw/3)));for(const i of pkDotIdx(peak,sk,lastSource==="sweep"))c.fillRect(gx(i)-1,y(peak[i])-1,2.4,2.4)} // 2.2.0: szczyty kropkami; 3.0.4: sweep – kropka na schodek
     else{c.beginPath();for(let i=0;i<N;i++){const yy=y(peak[i]);i?c.lineTo(gx(i),yy):c.moveTo(gx(i),yy)}
       c.strokeStyle=P.pkCol;c.globalAlpha=.95;c.lineWidth=1.6;c.stroke();c.globalAlpha=1}
     c.shadowBlur=0}

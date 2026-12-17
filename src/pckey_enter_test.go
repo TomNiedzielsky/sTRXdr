@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package main
 
-// PC KEYING przy wejściu do modułu CW na FTDX101D/FTDX10 – prawdziwe Cat przez socat i atrapa radia.
-// Atrapa przyjmuje ustawienie PC KEYING dopiero od acceptFrom-tego razu (0 = nigdy) i – jak FTDX101D w logu testera
-// z 15.12.2026 – odrzuca je („?;”) zawsze, gdy radio stoi na emisji CW (MD03/MD07).
+// 3.0.4 (t1059u): PC KEYING przy wejściu do modułu CW na FTDX101D/FTDX10 – prawdziwe Cat przez socat i atrapa radia.
+// Program tylko odczytuje PC KEYING: DTR – port CW gotowy; inna wartość albo brak odpowiedzi – komunikat cw_pckey
+// i port niegotowy. Nigdy nie zapisuje EX020115/EX020116 (ani przy wejściu, ani przy wyjściu).
 
 import (
 	"os"
@@ -21,19 +21,19 @@ func TestCWPCKeyingEnter(t *testing.T) {
 		t.Skip("brak socat")
 	}
 	for _, tc := range []struct {
-		radio      string
-		md         string // emisja radia przed modułem
-		acceptFrom int
-		wantDTR    bool
+		radio  string
+		md     string // emisja radia przed modułem
+		pck    string // PC KEYING w radiu ("" = radio nie odpowiada na odczyt)
+		wantOK bool
 	}{
-		{"ftdx101d", "MD02", 1, true}, // USB: radio przyjmuje od razu (przed MD03)
-		{"ftdx10", "MD02", 1, true},
-		{"ftdx101d", "MD03", 1, true}, // radio już na CW: zapis na chwilę na USB
-		{"ftdx10", "MD07", 1, true},
-		{"ftdx101d", "MD02", 2, true}, // pierwsze ustawienie pominięte – ponowienie
-		{"ftdx10", "MD02", 2, true},
-		{"ftdx101d", "MD02", 0, false}, // radio nie przyjmuje – komunikat cw_pckey
-		{"ftdx10", "MD02", 0, false},
+		{"ftdx101d", "MD02", "3", true},
+		{"ftdx10", "MD02", "3", true},
+		{"ftdx101d", "MD03", "3", true}, // radio już na CW
+		{"ftdx10", "MD07", "3", true},
+		{"ftdx101d", "MD02", "0", false}, // OFF – komunikat cw_pckey
+		{"ftdx10", "MD03", "2", false},   // RTS – komunikat cw_pckey
+		{"ftdx101d", "MD02", "", false},  // brak odpowiedzi – jak nie DTR
+		{"ftdx10", "MD02", "", false},
 	} {
 		radio := tc.radio
 		oldR, oldPort := getConfig().Radio, getConfig().CW.Port
@@ -65,8 +65,7 @@ func TestCWPCKeyingEnter(t *testing.T) {
 			pkID, id = "020116", "ID0761;"
 		}
 		var mu sync.Mutex
-		pck, sets, md, inCW := "0", 0, tc.md, 0
-		var got []string
+		md, reads, writes := tc.md, 0, 0
 		ans := map[string]string{"ID;": id, "FA;": "FA014074000;", "TX;": "TX0;", "PC;": "PC050;", "PL;": "PL060;", "SH0;": "SH0010;", "BI;": "BI1;"}
 		done := make(chan struct{})
 		go func() {
@@ -87,20 +86,14 @@ func TestCWPCKeyingEnter(t *testing.T) {
 					c := acc[:i+1]
 					acc = acc[i+1:]
 					mu.Lock()
-					got = append(got, c)
 					switch {
 					case c == "EX"+pkID+";":
-						rp.Write([]byte("EX" + pkID + pck + ";"))
+						reads++
+						if tc.pck != "" {
+							rp.Write([]byte("EX" + pkID + tc.pck + ";"))
+						}
 					case strings.HasPrefix(c, "EX"+pkID) && len(c) == 10:
-						if md == "MD03" || md == "MD07" {
-							inCW++
-							rp.Write([]byte("?;"))
-							break
-						}
-						sets++
-						if tc.acceptFrom > 0 && sets >= tc.acceptFrom {
-							pck = c[8:9]
-						}
+						writes++
 					case c == "MD0;":
 						rp.Write([]byte(md + ";"))
 					case strings.HasPrefix(c, "MD0") && len(c) == 5:
@@ -128,38 +121,43 @@ func TestCWPCKeyingEnter(t *testing.T) {
 			t.Fatal(err)
 		}
 		time.Sleep(1500 * time.Millisecond)
+		cwPort.Lock()
+		perr := cwPort.err
+		cwPort.Unlock()
 		mu.Lock()
-		v, n, mdIn := pck, sets, md
+		rd, wr, mdIn := reads, writes, md
 		mu.Unlock()
 		if mdIn != "MD03" {
 			t.Errorf("%s %s: po wejściu emisja %s, oczekiwano MD03", radio, tc.md, mdIn)
 		}
-		cwPort.Lock()
-		perr := cwPort.err
-		cwPort.Unlock()
-		if tc.wantDTR && (v != "3" || perr != "" || !cwPortReady()) {
-			t.Errorf("%s acceptFrom=%d: po wejściu PC KEYING=%s, err=%q, port gotowy=%v", radio, tc.acceptFrom, v, perr, cwPortReady())
+		if rd == 0 {
+			t.Errorf("%s: program nie odczytał PC KEYING", radio)
 		}
-		if !tc.wantDTR && (v == "3" || perr != "cw_pckey" || cwPortReady() || n != 2) {
-			t.Errorf("%s: radio nie przyjmuje – PC KEYING=%s, err=%q, port gotowy=%v, ustawień=%d (oczekiwano cw_pckey i 2 prób)", radio, v, perr, cwPortReady(), n)
+		if tc.wantOK && (perr != "" || !cwPortReady()) {
+			t.Errorf("%s pck=%q: err=%q, port gotowy=%v (oczekiwano gotowego)", radio, tc.pck, perr, cwPortReady())
 		}
-		if s := getConfig().Modes.Saved[cwPCKey]; s != cwPCKey+"0" {
-			t.Errorf("%s: zapamiętane PC KEYING %q", radio, s)
+		if !tc.wantOK && (perr != "cw_pckey" || cwPortReady()) {
+			t.Errorf("%s pck=%q: err=%q, port gotowy=%v (oczekiwano cw_pckey i portu niegotowego)", radio, tc.pck, perr, cwPortReady())
+		}
+		if _, ok := getConfig().Modes.Saved[cwPCKey]; ok {
+			t.Errorf("%s: PC KEYING trafił do Modes.Saved", radio)
+		}
+		if wr != 0 {
+			t.Errorf("%s: program zapisał PC KEYING %d razy przy wejściu", radio, wr)
 		}
 		ModeExit()
 		time.Sleep(2500 * time.Millisecond)
 		mu.Lock()
-		all := strings.Join(got, "")
-		vOut, mdOut, rej := pck, md, inCW
+		wr, mdOut := writes, md
 		mu.Unlock()
-		if vOut != "0" || mdOut != tc.md {
-			t.Errorf("%s %s: po wyjściu PC KEYING=%s emisja %s (oczekiwano 0 i %s)", radio, tc.md, vOut, mdOut, tc.md)
+		if wr != 0 {
+			t.Errorf("%s %s: program zapisał PC KEYING %d razy (wejście/wyjście)", radio, tc.md, wr)
 		}
-		if rej != 0 {
-			t.Errorf("%s %s: program zapisał PC KEYING %d razy w emisji CW", radio, tc.md, rej)
+		if mdOut != tc.md {
+			t.Errorf("%s %s: po wyjściu emisja %s", radio, tc.md, mdOut)
 		}
-		if !strings.Contains(all, "EX"+pkID+"3;") {
-			t.Errorf("%s: radio nie dostało ustawienia DTR: %s", radio, all)
+		if cwPortReady() {
+			t.Errorf("%s: po wyjściu port CW powinien być zamknięty", radio)
 		}
 		cat.Disconnect()
 		close(done)

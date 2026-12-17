@@ -47,7 +47,7 @@ func TestSim101DCW(t *testing.T) {
 	}
 	defer radio.Close()
 	radio.SetReadTimeout(20 * time.Millisecond)
-	pck := "0"
+	pck := "3" // 3.0.4: użytkownik ma PC KEYING = DTR (program tylko odczytuje)
 	ans := map[string]string{"ID;": "ID0681;", "FA;": "FA014074000;", "FB;": "FB007074000;", "MD0;": "MD03;", "SM0;": "SM0050;",
 		"TX;": "TX0;", "PC;": "PC050;", "PL;": "PL060;", "SH0;": "SH0010;", "RI0;": "RI00;", "IF;": "IF001014074000+000000200000;",
 		"RM1;": "RM1050000;", "AC;": "AC000;", "KS;": "KS022;", "BI;": "BI1;", "ST;": "ST0;", "FN;": "FN0;", "FT;": "FT0;"}
@@ -137,8 +137,11 @@ func TestSim101DCW(t *testing.T) {
 	mu.Lock()
 	defer mu.Unlock()
 	all := strings.Join(got, "")
-	if !strings.Contains(all, "EX020115;") || !strings.Contains(all, "EX0201153;") || !strings.Contains(all[strings.LastIndex(all, "EX0201153;"):], "EX0201150;") {
-		t.Errorf("brak odczytu/ustawienia PC KEYING = DTR (EX020115): %s", all)
+	if !strings.Contains(all, "EX020115;") {
+		t.Errorf("brak odczytu PC KEYING (EX020115): %s", all)
+	}
+	if strings.Contains(strings.ReplaceAll(all, "EX020115;", ""), "EX020115") {
+		t.Errorf("3.0.4: program nie powinien zapisywać PC KEYING (EX020115): %s", all)
 	}
 	for _, w := range []string{"KM5", "KY5", "TX1;"} {
 		if strings.Contains(all, w) {

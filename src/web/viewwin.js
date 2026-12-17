@@ -14,4 +14,10 @@ function viewWin(f,kax,crop,st){
 // padL – lewy margines (oś poziomów), W – szerokość płótna (te same jednostki co padL).
 function hzToX(hz,vs,span,padL,W){return padL+(hz-vs)/span*(W-padL)}
 function xToHzV(x,vs,span,padL,W){return vs+(x-padL)/(W-padL)*span}
-if(typeof module!=="undefined")module.exports={viewWin,CROP_HZ,setCropHz,hzToX,xToHzV};
+// 3.0.4: indeksy kropek Peak Hold. Zwykle co sk binów (jak 2.2.0). runs=true (sweep): ramka to schodki
+// z ~75 pomiarów (najbliższy punkt), więc gęste kropki zlewały się w linię – wtedy jedna kropka na środku każdego schodka.
+function pkDotIdx(v,sk,runs){const out=[],n=v.length;
+  for(let i=0;i<n;){if(!runs){out.push(i);i+=sk;continue}
+    let j=i;while(j+1<n&&v[j+1]===v[i])j++;out.push((i+j)>>1);i=j+1}
+  return out}
+if(typeof module!=="undefined")module.exports={viewWin,CROP_HZ,setCropHz,hzToX,xToHzV,pkDotIdx};
