@@ -30,6 +30,8 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   sprawdzić (`grep`) wszystkie odwołania do przenoszonych funkcji i plików (też w `build*.sh`, `.nsi`, `web/` i `?v=`).
 - **Limit tokenów:** przed dłuższą pracą oceń, czy starczy. Pracę dziel na etapy; po każdym etapie commit + wpis
   w sekcji „Bieżąca praca” niżej, żeby nowa sesja mogła od razu kontynuować.
+- **Długość sesji (17.12.2026):** mów Tomkowi, gdy sesja robi się za długa, i podpowiadaj komendę: `/compact` (dokończyć
+  pracę), `/clear` (nowy temat; wcześniej zapisz postęp tu). Nie w środku wydania.
 - **Prowadź Tomka krok po kroku (17.12.2026):** dopiero uczy się Claude Code – przy każdym kroku napisz krótko,
   co może zrobić i co kliknąć (np. przyciski pod odpowiedzią, panel Zmiany, Stop), żeby niczego nie zepsuł.
 - Nowa sesja zaczyna się bez wstępów: tylko sTRXdr; kontekst = `CLAUDE.md` + ten plik. Oszczędnie z tokenami.
@@ -73,7 +75,12 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   `../licencje` w skryptach, nagłówek `main.go`, `mEsc` w spotach telefonu. **Programy SDR zostają w instalatorze
   (decyzja Tomka: „nie zepsujmy”)** – dopisane tylko `licencje/SDR-programy.txt` + teksty GPL-2.0/LGPL-2.1; przy budowie
   do Release dołączyć źródła SDR (lista w `docs/WYDANIE.md`). `sdrplay_api.dll` jak dotąd NIE w instalatorze (licencja SDRplay).
-  Następne: budowa 3.0.5 na „budujemy”.
+  **3.0.5 budowane 17.12.2026** („budujemy – wydajemy”, bez osobnego testu u SQ7OTH – decyzja Tomka). Przepis budowy:
+  pliki SDR = oryginały z GitHuba (sumy jak w 3.0.4, `rsp\lite\libpthread.dll` z `src/rspshim`), składane w `paczka/sTRXdr-inst`;
+  zig: `ZIG=<site-packages>/ziglang/zig` (ziglang.org zablokowany); Maven Central daje 429 → lustro Google
+  `maven-central.storage-download.googleapis.com` (skrypt init Gradle); klucz Androida z Drive → `android-keys` (link, poza git);
+  PDF: `python3 docs/pdf.py` (zrzuty w `docs/zrzuty`). **3.1.0: pełny zakres planu (C1–C3, okienka, „Co nowego”)**, instalator
+  do `sTRXdr_AI\5. Wersje testowe`, potem porządki w `2. aktualizacje` (pokazać listę przed usunięciem).
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
 ## Wydania

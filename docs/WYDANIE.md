@@ -9,6 +9,8 @@ Dla Claude: kolejne kroki wydania nowej wersji (od 3.0.5). Budowa tylko na „bu
 
 ## 2. Budowa
 - [ ] Windows (instalator `sTRXdr-X.Y.Z-setup.exe`), Linux AppImage, macOS zip (najpierw test mikrofonu u SQ7OTH), Android, Wear OS.
+- [ ] Instrukcje PDF: `python3 docs/pdf.py` (zrzuty w `docs/zrzuty`). Android przy błędzie 429 z Maven Central: skrypt init Gradle
+      z lustrem `https://maven-central.storage-download.googleapis.com/maven2/`. macOS: `ZIG=<site-packages>/ziglang/zig`.
 - [ ] Instrukcje PDF PL/EN na końcu (`sTRXdr-instrukcja-PL.pdf`, `sTRXdr-manual-EN.pdf` – nazwy BEZ numeru wersji).
 - [ ] Sprawdzić wersję w exe instalatora.
 - [ ] Do Release dołączyć kod źródłowy programów SDR z instalatora (wersje z `licencje/SDR-programy.txt`):
