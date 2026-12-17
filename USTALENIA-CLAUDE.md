@@ -54,8 +54,8 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   funkcje `/api/stats` i `/api/hit` (Blobs, magazyn „staty”, każde zgłoszenie = osobny klucz z danymi w nazwie, bez IP;
   **kraj** – decyzja Tomka 17.12.2026 – jako kod np. PL z Netlify `context.geo`, w programie i na stronie;
   na stronie statystyk B3 wyświetlać „PL – Polska” (pełna polska nazwa po kodzie, `Intl.DisplayNames`)),
-  licznik wejść i kliknięć „Pobierz” na stronie (sendBeacon, tylko na strxdr.netlify.app). **B3 zrobione (kod)**: `strona/staty/` + `/api/panel` (hasło z
-  `STATY_HASLO` w Netlify, nie w repo; pobrania z GitHub Releases pamiętane 30 min). Dalej: B4 przełącznik w Wersji + jednorazowa notka „Wyłącz” + prywatność PL/EN.
+  licznik wejść i kliknięć „Pobierz” na stronie (sendBeacon, tylko na strxdr.netlify.app). **B3 zrobione (kod)**: `strona/staty/` + `/api/panel` (hasło nadał Claude,
+  w repo tylko odcisk SHA-256 w `panel.mts` – Netlify nie pozwolił zapisać zmiennej przez połączenie; pobrania z GitHub Releases pamiętane 30 min). Dalej: B4 przełącznik w Wersji + jednorazowa notka „Wyłącz” + prywatność PL/EN.
   **Zrzuty dla Tomka: zawsze całe okno w Full HD (1920×1080).**
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 

@@ -1,5 +1,6 @@
-// panel.mts: dane dla prywatnej strony statystyk (strona/staty/). Wymaga hasła w nagłówku „x-haslo”,
-// porównywanego ze zmienną środowiskową STATY_HASLO ustawioną w panelu Netlify (hasła nie ma w repozytorium).
+// panel.mts: dane dla prywatnej strony statystyk (strona/staty/). Wymaga hasła w nagłówku „x-haslo”.
+// W repozytorium jest tylko odcisk SHA-256 hasła (20 losowych znaków – nie do odgadnięcia), samo hasło ma Tomek.
+// Zmiana hasła: nowy odcisk w HASLO_SHA256 i ponowne wgranie strony.
 // Zwraca zestawienie z ostatnich dni (lib/zestawienie.mts) i liczby pobrań z GitHub Releases (pamiętane 30 min).
 import type { Config } from "@netlify/functions"
 import { getStore } from "@netlify/blobs"
@@ -8,12 +9,10 @@ import { STORE, day } from "../lib/staty.mts"
 import { lastDays, summarize, releasesSummary } from "../lib/zestawienie.mts"
 
 const REPO = "TomNiedzielsky/sTRXdr"
+const HASLO_SHA256 = "d4ba3985ed7b19e8c1f86174d4beae2cfbb4050460a1337c9c35a8a928846324"
 const sha = (s: string) => createHash("sha256").update(s).digest()
 
-function passwordOK(given: string | null): boolean {
-  const want = Netlify.env.get("STATY_HASLO")
-  return !!want && !!given && timingSafeEqual(sha(given), sha(want))
-}
+export const passwordOK = (given: string | null) => !!given && timingSafeEqual(sha(given), Buffer.from(HASLO_SHA256, "hex"))
 
 async function github(store: ReturnType<typeof getStore>) {
   const cached = await store.get("cache/github", { type: "json" })
@@ -31,7 +30,6 @@ async function github(store: ReturnType<typeof getStore>) {
 }
 
 export default async (req: Request) => {
-  if (!Netlify.env.get("STATY_HASLO")) return new Response("hasło nieustawione w Netlify (STATY_HASLO)", { status: 503 })
   if (!passwordOK(req.headers.get("x-haslo"))) return new Response("złe hasło", { status: 401 })
 
   const n = Math.min(90, Math.max(7, Number(new URL(req.url).searchParams.get("dni")) || 30))
