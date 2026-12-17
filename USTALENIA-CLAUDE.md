@@ -52,7 +52,7 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   `https://strxdr.netlify.app/api/stats`: id, v, os, radio (hamlib:nr), err=„crash” po awarii poprzedniego uruchomienia;
   wyłącznik `Config.Stats.Off` (domyślnie włączone), tryb offline blokuje. Dalej: B2 funkcja Netlify + Blobs i licznik
   strony, B3 prywatna strona z hasłem, B4 przełącznik w Wersji + jednorazowa notka „Wyłącz” + prywatność PL/EN.
-  Kolejność B: **Zrzuty dla Tomka: zawsze całe okno w Full HD (1920×1080).**
+  **Zrzuty dla Tomka: zawsze całe okno w Full HD (1920×1080).**
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
 ## Wydania
