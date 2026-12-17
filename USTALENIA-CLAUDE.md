@@ -93,7 +93,10 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   **C2 (część) zrobione:** śledzenie stacji (`s3Bands` + ślady `{a,b,t,ttl}`: dopasowanie po wspólnej szerokości, głębokość
   szybko w górę / wolno w dół, ślad żyje 12 wierszy, przesuwa się przy strojeniu). **Tomek oceni na prawdziwym sygnale.**
   Strona statystyk: https://strxdr.netlify.app/staty/ (nie /stats).
-  Dalej: C3 opcje VFO (kolor, grubość, przezroczystość, „ogień/lód”), znaki Clustera na górze.
+  **C3 zrobione (17.12.2026):** osobny pasek 3D (głębia, próg, VFO: kolor/grubość/przezroczystość, efekt brak/ogień/lód/iskry
+  dla wstęg w paśmie odbiornika); znaki Clustera = istniejące spoty na wykresie u góry (klik stroi VFO); test: wstęga na
+  częstotliwości VFO leży na płaszczyźnie przy każdej głębi (CENTER/FIX). Zrzuty tylko z danych testowych.
+  Do zrobienia: ocena Tomka na prawdziwym sygnale; opis 3D w instrukcjach PL/EN przed wydaniem 3.1.0.
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
 ## Wydania

@@ -26,4 +26,12 @@ st={tr:[]};o=row(()=>{for(let i=40;i<44;i++)bins[i]=210;for(let i=50;i<53;i++)bi
 ok(o[41]>200&&o[51]>0&&o[51]<o[41]/2,"dwie stacje osobno "+o[41]+" / "+o[51]);
 // strojenie: ślad przesuwa się z widmem i dalej trzyma głębokość
 const zt=o[51];s3Shift(st,10);o=row(()=>{for(let i=30;i<34;i++)bins[i]=210;for(let i=40;i<43;i++)bins[i]=112});ok(Math.abs(o[41]-zt)<=3,"strojenie "+zt+"→"+o[41]);
+// C3: kursor VFO = płaszczyzna; wstęga na częstotliwości VFO leży na niej przy każdej głębi (CENTER i FIX, VFO poza środkiem)
+const {s3PlaneX}=require("../web/spec3d.js");
+for(const vfo of [vs+sp/2,vs+sp*0.12,vs+sp*0.88])for(const k of [0,0.1,0.2,0.35])for(const y of [0,150,400]){
+  const xv=hzToX(vfo,vs,sp,padL,W),p=s3Proj(xv,y,k,cx,0),y1=400,f=s3Proj(xv,y1,0.35,cx,0);
+  if(y===0)ok(near(p[0],s3PlaneX(xv,k,cx)),`VFO ${vfo} k=${k}: górna krawędź`);
+  // punkt wstęgi leży na promieniu od punktu zbiegu przez (xv,y) – czyli wewnątrz rysowanej płaszczyzny (czworokąt xv,0 – xv,y1 – f – x0,0)
+  const cross=(p[0]-cx)*y-(p[1])*(xv-cx);ok(near(cross,0,1e-6*W*W),`VFO ${vfo} k=${k} y=${y}: na płaszczyźnie`);
+  ok(Math.abs(p[0]-cx)>=Math.abs(xv-cx)-1e-9&&Math.abs(p[0]-cx)<=Math.abs(f[0]-cx)+1e-9,`VFO ${vfo} k=${k}: między krawędziami`)}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("spec3d OK");
