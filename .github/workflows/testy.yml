@@ -1,0 +1,33 @@
+# Automatyczne testy sTRXdr: uruchamiają się przy każdej zmianie na GitHubie.
+# Sprawdzają kod Go (go vet + testy) oraz testy i składnię JavaScript interfejsu.
+name: Testy
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: src/go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: go vet
+        run: CGO_ENABLED=1 go vet ./...
+      - name: Testy Go
+        run: CGO_ENABLED=1 go test ./...
+      - name: Testy JS
+        run: for f in testdata/*_test.js; do echo "== $f"; node "$f"; done
+      - name: Składnia JS
+        run: for f in web/*.js web/m/*.js; do node --check "$f"; done

@@ -52,17 +52,25 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
 - Narzędzia: Go pobiera się samo (`GOTOOLCHAIN=auto`); zig 0.17.1 można wziąć z PyPI (pakiet `ziglang`),
   bo `ziglang.org` jest zablokowany; mingw/nsis/7z z apt.
 
-## Czekamy na Groka
+## Przekazanie od Groka (17.12.2026)
 
-Lista próśb przekazana Tomkowi: kompletne źródła (w tym strona Netlify), aktualny `.nsi`, brakujące
-dokumenty (`ARCHITEKTURA.md`, `MAPA-FUNKCJI.md`, `USTALENIA.md`, `ANALIZA.md`, `docs/SCU-LAN10.md`),
-notatka `PRZEKAZANIE.md` (otwarte zadania, znane błędy, testerzy, proces wydania, wersje narzędzi).
+Pełny backup pracy z Grokiem: `C:\Users\AWENA\Desktop\sTRXdr_AI\_ 4. BACKUP` (komputer Tomka DESKTOP-TFU7GT0,
+dostęp przez Remote Control; Git for Windows zainstalowany, logowanie do GitHuba przez przeglądarkę działa).
+Najpierw czytać tam `PRZEKAZANIE.md`, potem `ZASADY-I-PAMIEC.md`, `USTALENIA.md` (122 KB, prywatne – nie publikować;
+na końcu „święta lista” 3.0.5 i PLAN 3.1.x). Prywatne repo git Groka: `strxdr/src` (tagi v2.2.1…v3.0.4,
+**stash z wycofaną pracą nad S-metrem – nie ruszać**), `strxdr/android`, `strxdr/strona-git`.
+Klucz podpisu Androida NIE jest w backupie – jest na Google Drive (`sTRXdr/Backup`, android-keys).
 
-Grok wrzuci całą swoją wiedzę do folderu `C:\Users\AWENA\Desktop\sTRXdr_AI` na komputerze Tomka
-(DESKTOP-TFU7GT0, dostęp przez Remote Control). Claude ma to przejrzeć i uporządkować po swojemu
-(do repozytorium i tych plików z ustaleniami).
-
-Grok stracił dostęp do GitHuba; przygotowuje pakiet `github-przygotowane/sTRXdr-github-3.0.4-3.0.5.bundle`
-(v3.0.4 + robocze 3.0.5, polecenie w rozdz. 7 `PRZEKAZANIE.md`). Decyzja Tomka: Claude sprawdza pakiet,
-wypycha go na GitHuba (po „OK” Tomka) i przy okazji uzupełnia repozytorium o wszystko, czego brakuje.
-Do publicznego repo NIE trafiają dane prywatne (zgłoszenia z nazwiskami, logi diagnostyczne użytkowników).
+- GitHub zaktualizowany 17.12.2026: 3.0.4 (tag `v3.0.4`) + robocze 3.0.5 na `main`, `docs/` z dokumentacją
+  techniczną, `strona/` (bez plików do pobrania), GitHub Actions `testy.yml`. Kod na GitHubie = kod Groka (sprawdzone).
+- **Priorytet (decyzja Tomka):** beta widma 3D tylko dla Tomka, przed 3.0.5 i 3.1.x – czeka na polecenie startu
+  (zip portable, osobny katalog, WebGL; szczegóły w `PRZEKAZANIE.md` 3a).
+- Zrobione w 3.0.5: przycisk „Ustaw zegar radia”, grupa SZCZYTY w pasku widma, kropki Peak Hold w sweep.
+  Do zrobienia w 3.0.5: zakładkę „Wyświetlanie” przenieść do „Wygląd”; usunąć ze strony sekcję historii zmian.
+- PLAN 3.1.0 (fundament: przesuwane okienka, „Co nowego”), 3.1.1 (profile radiów, CAT dla innych programów, rotor,
+  SCU-LAN10), 3.1.2 (RBN/PSKReporter, doradca pasma, FT4, płynny S-metr Wear, nowe modele, FT-891).
+- Otwarte: PSK31 TX na FTDX101D/FTDX10 (podejrzana karta dźwiękowa Windows); pliki do pobrania na GitHub Releases.
+- Pułapki: nie wymyślać komend CAT (tylko instrukcje producenta w backupie `strxdr/docs*`); S-metra nie zmieniać
+  bez polecenia; przy edycji JS uważać na sklejone linie; zawsze sprawdzać wersję exe w instalatorze;
+  instrukcja PDF na końcu budowy; na stronie zmieniać `title`/`og:title`/`twitter:title`.
+- Zgłoszenia od użytkowników i pomysły Tomka: `sTRXdr_AI\___________\` (błędy, aktualizacje) – prywatne.

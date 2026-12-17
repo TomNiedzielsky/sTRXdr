@@ -31,7 +31,7 @@ Po każdej ważnej decyzji Tomasza dopisz ją do `USTALENIA-CLAUDE.md`. Ten plik
 - Szerokie przeszukiwanie albo długie logi zlecaj subagentowi (Explore), żeby wróciło samo podsumowanie.
 - Przy zmianie tematu proponuj Tomaszowi `/clear` (zapisane ustalenia zostaną w plikach).
 
-## Mapa programu (stan 3.0.3; po wyrównaniu repo przez Groka sprawdź i popraw)
+## Mapa programu (stan 3.0.4 + robocze 3.0.5)
 
 Backend Go w `src/` (pakiet `main`, moduł `sq9tn/strxdr`), interfejs WWW wbudowany z `src/web/`,
 wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w trybie `--app`.
@@ -69,6 +69,9 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Android, Android Auto | `android/app` (`RadioService.kt`, `RadioCore.kt`, `PanelActivity.kt`), logika w `android/core` |
 | Wear OS | `android/wear` |
 | Instrukcje dla użytkownika | `docs/INSTRUKCJA-PL.md`, `docs/INSTRUKCJA-EN.md` |
+| Dokumentacja techniczna | `docs/ARCHITEKTURA.md`, `docs/MAPA-FUNKCJI.md` (CAT/CI-V modeli), `docs/ANALIZA.md` (oś widma), `docs/SCU-LAN10.md` |
+| Strona strxdr.netlify.app | `strona/` (statyczna; pliki do pobrania nie w repo) |
+| Testy automatyczne GitHub | `.github/workflows/testy.yml` |
 
 Testy leżą obok kodu (`*_test.go`). Wszystkie: `cd src && CGO_ENABLED=1 go test ./...`
 (go.mod wymaga Go 1.27; przy starszym Go ustaw `GOTOOLCHAIN=auto`).
