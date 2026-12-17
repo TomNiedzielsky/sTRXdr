@@ -22,7 +22,7 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   Nowe instalatory i uzupełniona instrukcja dopiero, gdy jest pewność, że nowa wersja działa.
 - **Po budowie:** GitHub (kod + tag) → GitHub Release: instalatory + **instrukcje PDF jako osobne pliki**
   (instalator lekki, bez instrukcji) → aktualizacja strony Netlify (linki na GitHub Releases).
-- **Podział dużych plików** – Claude może się tym zająć sam: jeden plik na commit, tylko przeniesienie kodu
+- **Podział dużych plików** – tylko przy okazji pracy nad danym plikiem (decyzja 17.12.2026): jeden plik na commit, tylko przeniesienie kodu
   bez zmiany działania, testy przed i po, potem aktualizacja mapy w `CLAUDE.md` i `docs/ARCHITEKTURA.md`;
   sprawdzić (`grep`) wszystkie odwołania do przenoszonych funkcji i plików (też w `build*.sh`, `.nsi`, `web/` i `?v=`).
 - **Limit tokenów:** przed dłuższą pracą oceń, czy starczy. Pracę dziel na etapy; po każdym etapie commit + wpis
@@ -33,7 +33,7 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
 
 - Stan: GitHub `main` = 3.0.4 + robocze 3.0.5, testy OK (także GitHub Actions).
 - Podział dużych plików: zrobione `cluster.go` → + `clusterparse.go`, `catx.go` → + `catbackup.go`.
-  Rekomendacja dla Tomka: dalej dzielić tylko przy okazji poprawek w danym pliku (czeka na jego decyzję).
+  **Decyzja Tomka (17.12.2026):** dalej dzielimy duży plik tylko przy okazji poprawek w nim, nie „z listy”.
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
 ## Wydania
