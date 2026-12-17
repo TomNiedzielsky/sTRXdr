@@ -80,3 +80,29 @@ func TestPSKLoopbackServerPath(t *testing.T) {
 		t.Fatalf("śmieci ze szumu przed/po sygnale: %q", g)
 	}
 }
+
+// 3.0.5: FTDX101D i FTDX10 – PSK31 ustawia radio tak samo jak FT8 (DATA-U, MOD SOURCE = USB, PROC),
+// a każde polecenie przechodzi przez sterownik i wraca z radia w tej samej postaci (np. MOD SOURCE = dwa menu).
+func TestFTDXPSKLikeFT8(t *testing.T) {
+	old := getConfig().Radio.Model
+	defer func() { setConfig(func(c *Config) { c.Radio.Model = old }); resetDriver() }()
+	for _, p := range []*yaesuProf{prof101, prof10} {
+		setConfig(func(c *Config) { c.Radio.Model = p.id; c.Modes.FT8Conf, c.Modes.PSKConf = nil, nil })
+		resetDriver()
+		ft, ps := modeConf("ft8"), modeConf("psk31")
+		for _, k := range []string{"MD0", "EX010414", "PL"} {
+			if ps[k] == "" || ps[k] != ft[k] {
+				t.Fatalf("%s: %s PSK31=%q FT8=%q", p.id, k, ps[k], ft[k])
+			}
+		}
+		for _, v := range ps {
+			b, err := newYaesu(p).Encode(v + ";")
+			if err != nil {
+				t.Fatalf("%s: %s pominięte: %v", p.id, v, err)
+			}
+			if got := decodeAll(newYaesu(p), b); len(got) != 1 || got[0] != v {
+				t.Fatalf("%s: %s → %q → %v", p.id, v, b, got)
+			}
+		}
+	}
+}
