@@ -42,7 +42,7 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   w Info.plist + podpis ad hoc całego pakietu (`rcodesign` w `build-mac.sh`; instalacja: `cargo install apple-codesign
   --bin rcodesign`, zig z PyPI `ziglang`). Zmianę `open -n -a` cofnięto (niesprawdzona) – **plan B (propozycja, czeka na zgodę Tomka)**: dołożyć osobno
   (najpierw test SQ7OTH), jeśli macOS po aktualizacji znów pyta o mikrofon lub poprawka nie wystarczy (kod: commit 1648361 „okno Chrome uruchamiane przez system”); zegar radia (4) – błąd 3.0.4, poprawione w 3.0.5 + test
-  sklejonych linii JS; FT-710 wyłącza się (2) – czekamy na dziennik użytkownika; CW DTR (5) – decyzja Tomka: zostaje odczyt + prośba o DTR; komunikat uzupełniony (inne programy → wyłączyć po pracy, tylko sTRXdr → może zostać).
+  sklejonych linii JS; FT-710 wyłącza się (2) – czekamy na dziennik użytkownika (jedyne otwarte; stan w `2. User Jakis\ustalenia.txt`, pozostałe foldery usunięte 17.12.2026); CW DTR (5) – decyzja Tomka: zostaje odczyt + prośba o DTR; komunikat uzupełniony (inne programy → wyłączyć po pracy, tylko sTRXdr → może zostać).
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
 ## Wydania
