@@ -174,7 +174,7 @@ function renderSpots(){
   if(rng==="view"&&F){const cur=[F.start-50e3,F.end+50e3];vis=[...list.filter(s=>s.f>=cur[0]&&s.f<=cur[1]),...list.filter(s=>!(s.f>=cur[0]&&s.f<=cur[1])).slice(-80)]}
   else if(rng==="band"&&bd)vis=list.filter(s=>s.f>=bd[1]-20e3&&s.f<=bd[2]+20e3);
   else vis=list;
-  $("spots").innerHTML=vis.map((s,i)=>{const d=new Date(s.t);return `<div class="sp1" data-f="${s.f}" data-md="${s.md}" data-c="${s.c}"><span class="f">${(s.f/1000).toFixed(1)}</span><span class="c">${s.c}</span><span class="t">${mHM(d,true)}</span><span class="m">${s.md&&!(s.m||"").toUpperCase().startsWith(s.md)?(TT[S.lang]["md"+s.md]||s.md)+" · ":""}${(s.m||"").replace(/</g,"&lt;")}</span></div>`}).join("");
+  $("spots").innerHTML=vis.map((s,i)=>{const d=new Date(s.t);return `<div class="sp1" data-f="${+s.f}" data-md="${mEsc(s.md)}" data-c="${mEsc(s.c)}"><span class="f">${(s.f/1000).toFixed(1)}</span><span class="c">${mEsc(s.c)}</span><span class="t">${mHM(d,true)}</span><span class="m">${s.md&&!(s.m||"").toUpperCase().startsWith(s.md)?mEsc(TT[S.lang]["md"+s.md]||s.md)+" · ":""}${mEsc(s.m||"")}</span></div>`}).join("");
 }
 function spotTune(s){if(canTune()){const m=s.md==="CW"?"3":s.md==="DIGI"?"C":s.md==="PHONE"?(s.f<10e6&&!(s.f>5e6&&s.f<5.5e6)?"1":"2"):"";if(m&&m!==rig.md)send({cmd:"mode",value:m})}tuneTo(s.f);$("lCall").value=s.c}
 $("spots").addEventListener("click",e=>{const r=e.target.closest(".sp1");if(r)spotTune({f:+r.dataset.f,md:r.dataset.md,c:r.dataset.c})});
@@ -272,3 +272,5 @@ setInterval(()=>{if(window.__errs&&__errs.length)document.body.dataset.errs=__er
  $("atuSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(!rig||!rig.connected){toast(t("noCat"),true);return}send({cmd:"cat",value:"AC00"+b.dataset.v+";"})});
  $("atuTuneB").onclick=()=>{const r=txReason();if(r&&r!==t("noHostTx")){toast(r,true);return}if(!confirm(t("atuQ")))return;send({cmd:"atuTune",confirm:true})};
  setInterval(()=>{const x=(rig&&rig.x&&rig.x.AC)||"",on=x.slice(-1)==="1"||x.slice(-1)==="2";document.querySelectorAll("#atuSeg button").forEach(b=>b.classList.toggle("on",(b.dataset.v==="1")===on&&!!x))},700)}
+// 3.0.5: oczyszczanie tekstu ze spotów przed wstawieniem na stronę (jak esc() w web/app.js, którego telefon nie ładuje)
+function mEsc(t){return String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
