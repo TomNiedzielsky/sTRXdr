@@ -43,7 +43,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Ustawienia, ścieżki danych, hasła | `config.go`, `paths.go`, `secrets*.go` |
 | Wspólna warstwa radia, interfejs `Rig` | `radio.go`, `rig.go` |
 | Sterowniki radia | `drv_ft710.go`, `drv_ftdx101.go`, `drv_ic7300.go`, `drv_hamlib.go` |
-| CAT Yaesu, port, autopołączenie | `cat.go`, `catx.go`, `catauto.go`, `catprobe.go`, `catmodem*.go`, `portenum*.go`, `ioreg.go` |
+| CAT Yaesu, port, autopołączenie | `cat.go`, `catx.go`, `catbackup.go` (kopia ustawień radia), `catauto.go`, `catprobe.go`, `catmodem*.go`, `portenum*.go`, `ioreg.go` |
 | PTT (jedyne kluczowanie TX) | `ptt.go`; ochrona SWR `swrguard.go`; suwaki `setguard.go` |
 | Polecenia z okna/telefonu (WebSocket) | `cmdx.go`, `hub.go` (stan co 0,5 s), `clients.go` |
 | Widmo i wodospad | `ft4222*.go`, `ftdilib.go`, `scopesrc.go`, `sources.go`, `frame.go`, `scu_acc.go` |
@@ -78,7 +78,7 @@ Testy leżą obok kodu (`*_test.go`). Wszystkie: `cd src && CGO_ENABLED=1 go tes
 
 Duże pliki (ponad 300 linii) do stopniowego podziału: `drv_ic7300.go` (1158), `modes.go` (1072), `main.go` (1046),
 `cat.go` (969), `ft8engine.go` (756), `winlink.go` (752), `cmdx.go` (729), `scopesrc.go` (667), `drv_hamlib.go` (638),
-`sdrsrv.go` (586), `catx.go` (557); w UI: `web/v1.js` (895), `web/app.js` (718),
+`sdrsrv.go` (586), `catx.go` (474); w UI: `web/v1.js` (895), `web/app.js` (718),
 `web/index.html` (704), `web/panel.js` (692).
 
 ## Kompaktowanie

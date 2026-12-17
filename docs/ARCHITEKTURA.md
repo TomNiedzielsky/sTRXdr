@@ -437,6 +437,7 @@ Po E1 wolno ruszać E2. Profile FTDX10 / FTDX101D można dodać, gdy FT-710 dzia
 - **S-metr** – main.go: co 100 ms {type:"m",sm,po,tx} tylko przy zmianie (meterNow z rigState, bez nowych odczytów CAT); web/smval.js (SMV.feed/SMV.meter, rAF, szybki wzrost, wolny opad, peak 2 s) w PC (v1.js) i m/ (m.js).
 - **FT8** – ft8engine.go: FT8State.Next, alive/Alive(), ft8PresenceMin (Config.FT8.Presence), returnCQLocked bez auto-CQ; cmd ft8Next, ft8Alive.
 - **Aktualizacja przy starcie** – web/updask.js (okno, pominięta wersja strxUpdSkip), update.js (P.updAuto), cmd updInfo (Android: updManifest.Android z latest.json) → m/mapp.js.
+- **Kopia ustawień radia** – src/catbackup.go (backupReads, BackupRadio, listBackups, loadBackup; katalog kopie-ustawien-radia); odtworzenie Cat.Restore w src/catx.go.
 - **DX Cluster** – src/cluster.go (magazyn spotów, łączenie źródeł, telnet i odpytywanie HTTPS), src/clusterparse.go (pasmo/emisja spotu, sprawdzanie znaku, parsery DX de / DXSummit / HamQTH / Spothole).
 - **Zegar radia** – src/rigclock.go (rigClockModels, DT0/DT1 UTC), capsOf dodaje has.clock; cmd rigClock → toast clock_ok/clock_err.
 - **Instalator** – NSIS strona DigiPage; Linux/macOS: src/PRZECZYTAJ-READ-ME.txt w paczkach.
