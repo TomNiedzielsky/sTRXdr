@@ -11,7 +11,10 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   (także `-race`), budowa wszystkich platform (Windows, Linux, macOS, Android, Wear OS) + instrukcje PDF,
   pokazanie wyników i listy zmian. **Publikacja dopiero po „OK” Tomka.**
 - Na `main` tylko za zgodą Tomka.
-- Rzadsze, lepiej sprawdzone wydania; przed wydaniem – wersja testowa dla kilku testerów ze sprzętem.
+- Rzadsze, lepiej sprawdzone wydania. **Testerów praktycznie nie ma – testuje tylko Tomasz** (17.12.2026);
+  program jest u ludzi, Claude się nim opiekuje. Dlatego: zmiany małe i ostrożne, każda poprawka z testem,
+  przed wydaniem pełne testy (także `-race`) + krótka lista kontrolna do sprawdzenia przez Tomka z radiem
+  (Claude przygotowuje, tylko punkty dotknięte zmianami). Zgłoszenia użytkowników: najpierw odtworzyć testem.
 
 - Kod: KISS, DRY, pliki ponad 300 linii dzielimy stopniowo na moduły o jednej odpowiedzialności
   (zasady i mapa programu w `CLAUDE.md`). Oszczędnie z tokenami: szukaj po mapie i `grep`, nie czytaj całości.
