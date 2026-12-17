@@ -111,7 +111,8 @@ dostęp przez Remote Control; Git for Windows zainstalowany, logowanie do GitHub
 Najpierw czytać tam `PRZEKAZANIE.md`, potem `ZASADY-I-PAMIEC.md`, `USTALENIA.md` (122 KB, prywatne – nie publikować;
 na końcu „święta lista” 3.0.5 i PLAN 3.1.x). Prywatne repo git Groka: `strxdr/src` (tagi v2.2.1…v3.0.4,
 **stash z wycofaną pracą nad S-metrem – nie ruszać**), `strxdr/android`, `strxdr/strona-git`.
-Klucz podpisu Androida NIE jest w backupie – jest na Google Drive (`sTRXdr/Backup`, android-keys).
+Klucz podpisu Androida NIE jest w backupie – jest na Google Drive (`sTRXdr/Backup`, android-keys). APK 3.0.0 (telefon i Wear)
+podpisane jednym kluczem SQ9TN; odcisk do porównania przy budowie w `docs/WYDANIE.md`.
 
 - GitHub zaktualizowany 17.12.2026: 3.0.4 (tag `v3.0.4`) + robocze 3.0.5 na `main`, `docs/` z dokumentacją
   techniczną, `strona/` (bez plików do pobrania), GitHub Actions `testy.yml`. Kod na GitHubie = kod Groka (sprawdzone).

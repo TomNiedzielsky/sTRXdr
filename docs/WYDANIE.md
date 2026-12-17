@@ -11,6 +11,13 @@ Dla Claude: kolejne kroki wydania nowej wersji (od 3.0.5). Budowa tylko na „bu
 - [ ] Windows (instalator `sTRXdr-X.Y.Z-setup.exe`), Linux AppImage, macOS zip (najpierw test mikrofonu u SQ7OTH), Android, Wear OS.
 - [ ] Instrukcje PDF PL/EN na końcu (`sTRXdr-instrukcja-PL.pdf`, `sTRXdr-manual-EN.pdf` – nazwy BEZ numeru wersji).
 - [ ] Sprawdzić wersję w exe instalatora.
+- [ ] **Android i Wear OS podpisane TYM SAMYM kluczem co dotąd** (klucz tylko na Google Drive Tomka: `sTRXdr/Backup`,
+      android-keys; nie ma go w repo). Inny klucz = Android odmówi aktualizacji. Bez dostępu do klucza – stop i pytać Tomka.
+      Sprawdzenie: `apksigner verify --print-certs <apk>` → SHA-256 certyfikatu musi być
+      `a566a7fd21ee6fb7ccbe8e2d334463bd81f38261ab157029010ac592544c5ace` (CN=sTRXdr, O=SQ9TN, ważny do 2057;
+      odczytane z APK 3.0.0 telefonu i zegarka, 17.12.2026).
+- [ ] Android nie sprawdza aktualizacji sam: w opisie wydania instrukcja „pobierz nowy APK i zainstaluj na starą wersję
+      (ustawienia zostają)”.
 
 ## 3. Strona (`strona/`) – zanim cokolwiek wgrasz
 - [ ] `strona/index.html`: numer wersji w tekstach, `title`/`og:title`/`twitter:title`, nazwy plików w linkach
