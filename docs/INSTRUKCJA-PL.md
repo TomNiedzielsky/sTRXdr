@@ -1,10 +1,20 @@
-# sTRXdr 3.0.4 — instrukcja obsługi
+# sTRXdr 3.0.5 — instrukcja obsługi
 
 **Konsola do transceiverów Yaesu FT-710, FTDX101D, FTDX10, FTDX3000 i Icom IC-7300, IC-7300MK2, IC-7610 (oraz innych przez Hamlib) · program SQ9TN**
 
 Widmo i wodospad (z radia, SDR albo przemiatanie S-metrem) z Peak Hold i paletami kolorów, pełne sterowanie CAT / CI-V, odbiór z filtrami DSP, nadawanie z mikrofonu komputera, moduły CW, FT8, PSK31, SSTV i FM 10 m, opcjonalny tłumacz mowy, log z zawodami, praca przez internet (serwer przy radiu, klient: drugi komputer lub telefon).
 
 Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radiu — patrz ankiety dla testerów (rozdział 26). Kontakt z autorem: **sq9tn.cq@gmail.com** (także z programu: ⚙ Ustawienia → Kontakt).
+
+**Nowości w wersji 3.0.5:**
+
+- **Anonimowe statystyki użycia** (raz na dobę: losowy numer instalacji, wersja, system, model radia; bez znaku i danych osobowych; można wyłączyć) (3.2).
+- Zakładka **Wyświetlanie** jest teraz częścią zakładki **Wygląd**.
+- Przycisk **Ustaw zegar radia**, grupa **szczyty** (kolor i styl Peak Hold) w pasku nad widmem, kropki Peak Hold w widmie ze sweepu.
+- **Icom, FM 10 m przez przemiennik**: poprawione przesunięcie częstotliwości nadawania.
+- **macOS**: poprawione uprawnienie do mikrofonu (Chrome nie zamyka się przy nadawaniu).
+- **Bezpieczeństwo**: aktualizacje tylko z oficjalnych źródeł i ze sprawdzeniem sumy pliku; ochrona przed poleceniami z obcych stron w przeglądarce; Android Auto przyjmuje polecenia tylko od zaufanych aplikacji.
+- Pliki do pobrania i instrukcje są teraz w **GitHub Releases** (przyciski na stronie programu działają jak dotąd).
 
 **Nowości w wersji 3.0.2** (szczegóły w rozdziałach w nawiasach):
 
@@ -50,7 +60,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 
 **Spis treści**
 
-1. Co to jest sTRXdr 3.0.4
+1. Co to jest sTRXdr 3.0.5
 2. Wymagania
 3. Instalacja
 4. Kolejność uruchamiania, wybór radia i pierwsze uruchomienie
@@ -87,7 +97,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 ---
 
 
-## 1. Co to jest sTRXdr 3.0.4
+## 1. Co to jest sTRXdr 3.0.5
 
 **sTRXdr** to konsola do transceiverów krótkofalowych w przeglądarce Chrome (okno programu). Obsługuje **trzy radia**:
 
@@ -120,7 +130,7 @@ Dwa radia (FTDX101D, IC-7300) zostały oprogramowane wyłącznie na podstawie of
 
 ## 3. Instalacja
 
-Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.0.2-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
+Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.0.5-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
 
 ### 3.1 Krok po kroku
 

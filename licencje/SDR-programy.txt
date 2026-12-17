@@ -22,9 +22,11 @@ unchanged and sTRXdr only starts them (program folder: rtl\ and rsp\).
    instalujesz ją osobno ze strony https://www.sdrplay.com/downloads/
    / The SDRplay API is NOT bundled (SDRplay licence) – install it from the SDRplay website.
 
-4) libpthread.dll (rsp\ i rsp\lite\) — pthreads-win32
+4) rsp\libpthread.dll — pthreads-win32 (z paczki RSPTCPServer V1.1.1)
    Licencja / licence: LGPL-2.1 (tekst: LGPL-2.1.txt)
    Kod źródłowy / source: https://sourceware.org/pthreads-win32/
+   rsp\lite\libpthread.dll — mały zamiennik sTRXdr (bez MSVCR110.dll), LGPL-2.1-or-later,
+   kod w repozytorium sTRXdr / source in the sTRXdr repository: src/rspshim/pthread_shim.c
 
 Kod źródłowy dokładnie tych wersji jest też dołączony do każdego wydania sTRXdr na GitHubie
 (https://github.com/TomNiedzielsky/sTRXdr/releases), a na prośbę wyślemy go e-mailem: sq9tn.cq@gmail.com

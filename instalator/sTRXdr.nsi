@@ -2,7 +2,7 @@
 ; Budowanie: makensis sTRXdr.nsi  (pliki z ../paczka/sTRXdr-inst). Bez wersji przenośnej i bez DLL FTDI.
 Unicode true
 !define APP "sTRXdr"
-!define VER "3.0.4"
+!define VER "3.0.5"
 !define PUB "SQ9TN"
 !define SRC "..\paczka\sTRXdr-inst"  ; bez DLL FTDI, bez PDF; z rtl\ (rtl_tcp, Zadig) i rsp\ (rsp_tcp)
 !define UNK "Software\Microsoft\Windows\CurrentVersion\Uninstall\sTRXdr"
@@ -13,7 +13,7 @@ InstallDirRegKey HKLM "Software\sTRXdr" "InstallDir"
 RequestExecutionLevel admin
 SetCompressor /SOLID lzma
 BrandingText "sTRXdr ${VER} – SQ9TN"
-VIProductVersion "3.0.4.0"
+VIProductVersion "3.0.5.0"
 VIAddVersionKey /LANG=1033 "ProductName" "sTRXdr"
 VIAddVersionKey /LANG=1033 "CompanyName" "SQ9TN"
 VIAddVersionKey /LANG=1033 "FileDescription" "sTRXdr – FT-710 / FTDX101D / IC-7300 console installer (SQ9TN)"

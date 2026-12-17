@@ -1,10 +1,20 @@
-# sTRXdr 3.0.4 — user manual
+# sTRXdr 3.0.5 — user manual
 
 **Console for Yaesu FT-710, FTDX101D, FTDX10, FTDX3000 and Icom IC-7300, IC-7300MK2, IC-7610 transceivers (and others via Hamlib) · a program by SQ9TN**
 
 Spectrum and waterfall (from the radio, an SDR or an S-meter sweep) with Peak Hold and colour palettes, full CAT / CI-V control, receive with DSP filters, transmitting from the computer microphone, CW, FT8, PSK31, SSTV and FM 10 m modules, an optional speech translator, a contest log, and operation over the internet (server at the radio, client: a second computer or a phone).
 
 Items marked **“to be confirmed”** have to be checked on your radio — see the tester questionnaires (chapter 26). Contact the author: **sq9tn.cq@gmail.com** (also from the program: ⚙ Settings → Contact).
+
+**What is new in version 3.0.5:**
+
+- **Anonymous usage statistics** (once a day: random installation number, version, system, radio model; no call sign or personal data; can be turned off) (3.2).
+- The **Display** tab is now part of the **Appearance** tab.
+- **Set radio clock** button, the **peak** group (Peak Hold colour and style) in the bar above the spectrum, Peak Hold dots in the sweep spectrum.
+- **Icom, 10 m FM through a repeater**: fixed transmit frequency offset.
+- **macOS**: fixed microphone permission (Chrome no longer closes when transmitting).
+- **Security**: updates only from the official sources with a file checksum check; protection against commands from foreign web pages in the browser; Android Auto accepts commands only from trusted apps.
+- Downloads and manuals are now on **GitHub Releases** (the buttons on the program website work as before).
 
 **What is new in version 3.0.2** (details in the chapters in brackets):
 
@@ -120,7 +130,7 @@ The two newer radios (FTDX101D, IC-7300) were programmed solely from the officia
 
 ## 3. Installation
 
-The program is installed **only with the installer** `sTRXdr-3.0.2-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
+The program is installed **only with the installer** `sTRXdr-3.0.5-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
 
 ### 3.1 Step by step
 

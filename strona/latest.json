@@ -1,16 +1,19 @@
 {
-  "version": "3.0.4",
-  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.0.4-setup.exe",
+  "version": "3.0.5",
+  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.0.5-setup.exe",
+  "sha256": "c583001fc0ded7477c4fcd62a7919d31512bb05e83c8c13278d7030336c5a96f",
   "linux": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.0.4-beta-x86_64.AppImage"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.0.5-beta-x86_64.AppImage",
+    "sha256": "ca3ede1ae13ec2ff7acf86753231221f9df711adc89a9fc77f46f8f8707de900"
   },
   "mac": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.0.4-macOS-beta.zip"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.0.5-macOS-beta.zip",
+    "sha256": "e3157321b03a63dc2cbd79b64ecd5af080a394c72f1712ecbec37a8ecce7b07c"
   },
   "android": {
-    "version": "3.0.0",
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.0.0.apk"
+    "version": "3.0.5",
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.0.5.apk"
   },
-  "date": "2026-12-15",
-  "notes": "Peak Hold kropkami na FTDX101D i FTDX10 (widmo sweep); CW na FTDX101D i FTDX10: program tylko sprawdza PC KEYING = DTR i prosi o ustawienie. / Peak Hold dots on FTDX101D and FTDX10 (sweep spectrum); CW on FTDX101D and FTDX10: the program only checks PC KEYING = DTR and asks you to set it."
+  "date": "2026-12-17",
+  "notes": "Anonimowe statystyki (można wyłączyć w Wersji); zakładka Wyświetlanie w Wyglądzie; Icom: poprawka FM 10 m przez przemiennik; macOS: poprawka mikrofonu; bezpieczniejsze aktualizacje. / Anonymous statistics (can be turned off in Version); Display tab moved into Appearance; Icom: 10 m FM repeater fix; macOS: microphone fix; safer updates."
 }
