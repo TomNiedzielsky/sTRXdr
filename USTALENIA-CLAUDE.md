@@ -92,8 +92,10 @@ Klucz podpisu Androida NIE jest w backupie – jest na Google Drive (`sTRXdr/Bac
 
 - GitHub zaktualizowany 17.12.2026: 3.0.4 (tag `v3.0.4`) + robocze 3.0.5 na `main`, `docs/` z dokumentacją
   techniczną, `strona/` (bez plików do pobrania), GitHub Actions `testy.yml`. Kod na GitHubie = kod Groka (sprawdzone).
-- **Priorytet (decyzja Tomka):** beta widma 3D tylko dla Tomka, przed 3.0.5 i 3.1.x – czeka na polecenie startu
-  (zip portable, osobny katalog, WebGL; szczegóły w `PRZEKAZANIE.md` 3a).
+- **Widmo 3D (zmiana decyzji 17.12.2026):** bez osobnej bety – wychodzi od razu dla wszystkich jako nowy typ widma
+  (WebGL); ukryte przy widmie ze sweepu S-metra; u góry mały wykres, z którego wstęgi „spadają” w głąb; wykrywanie
+  i wyrównywanie wstęg, znaki DX Cluster na górze (klik = VFO). Wymagania: `_ 2. aktualizacje\6. wodmo 3D\treść.txt`.
+- Aktualizacje 17.12.2026 (`_ 2. aktualizacje`, pkt 1, 4–8): plan działania przedstawiony Tomkowi, czeka na akceptację.
 - Zrobione w 3.0.5: przycisk „Ustaw zegar radia”, grupa SZCZYTY w pasku widma, kropki Peak Hold w sweep.
   Do zrobienia w 3.0.5: zakładkę „Wyświetlanie” przenieść do „Wygląd”; usunąć ze strony sekcję historii zmian.
 - PLAN 3.1.0 (fundament: przesuwane okienka, „Co nowego”), 3.1.1 (profile radiów, CAT dla innych programów, rotor,
