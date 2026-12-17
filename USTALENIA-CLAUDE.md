@@ -16,6 +16,25 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
 - Kod: KISS, DRY, pliki ponad 300 linii dzielimy stopniowo na moduły o jednej odpowiedzialności
   (zasady i mapa programu w `CLAUDE.md`). Oszczędnie z tokenami: szukaj po mapie i `grep`, nie czytaj całości.
 
+### Zasady Tomka z 17.12.2026 (najważniejsze)
+- **Nie zepsuć tego, co działa.** Myśl dwa razy. Każda zmiana: testy przed i po; gdy coś niejasne – pytaj Tomka.
+- **Budowa tylko po etapie, bez nieścisłości, i zawsze po zatwierdzeniu przez Tomka** (pytam przed budową).
+  Nowe instalatory i uzupełniona instrukcja dopiero, gdy jest pewność, że nowa wersja działa.
+- **Po budowie:** GitHub (kod + tag) → GitHub Release: instalatory + **instrukcje PDF jako osobne pliki**
+  (instalator lekki, bez instrukcji) → aktualizacja strony Netlify (linki na GitHub Releases).
+- **Podział dużych plików** – Claude może się tym zająć sam: jeden plik na commit, tylko przeniesienie kodu
+  bez zmiany działania, testy przed i po, potem aktualizacja mapy w `CLAUDE.md` i `docs/ARCHITEKTURA.md`;
+  sprawdzić (`grep`) wszystkie odwołania do przenoszonych funkcji i plików (też w `build*.sh`, `.nsi`, `web/` i `?v=`).
+- **Limit tokenów:** przed dłuższą pracą oceń, czy starczy. Pracę dziel na etapy; po każdym etapie commit + wpis
+  w sekcji „Bieżąca praca” niżej, żeby nowa sesja mogła od razu kontynuować.
+- Nowa sesja zaczyna się bez wstępów: tylko sTRXdr; kontekst = `CLAUDE.md` + ten plik. Oszczędnie z tokenami.
+
+## Bieżąca praca (aktualizuj po każdym etapie)
+
+- Stan: GitHub `main` = 3.0.4 + robocze 3.0.5, testy OK (także GitHub Actions).
+- Następny krok: podział dużych plików (lista w `CLAUDE.md`), zaczynając od najmniej ryzykownych.
+- Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
+
 ## Wydania
 
 - Instalatory i instrukcje (PDF PL/EN) publikujemy w **GitHub Releases** (oszczędność transferu Netlify).
