@@ -50,8 +50,9 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   instrukcje PL/EN poprawione); ze strony usunięta sekcja „Co nowego” z linkami. Zrzuty pokazane Tomkowi.
   Etap B: **B1 zrobione** – `stats.go`: raz na dobę (3 min po starcie, potem sprawdzanie co godz.) POST na
   `https://strxdr.netlify.app/api/stats`: id, v, os, radio (hamlib:nr), err=„crash” po awarii poprzedniego uruchomienia;
-  wyłącznik `Config.Stats.Off` (domyślnie włączone), tryb offline blokuje. Dalej: B2 funkcja Netlify + Blobs i licznik
-  strony, B3 prywatna strona z hasłem, B4 przełącznik w Wersji + jednorazowa notka „Wyłącz” + prywatność PL/EN.
+  wyłącznik `Config.Stats.Off` (domyślnie włączone), tryb offline blokuje. **B2 zrobione (kod, jeszcze NIE wgrane)**:
+  funkcje `/api/stats` i `/api/hit` (Blobs, magazyn „staty”, każde zgłoszenie = osobny klucz z danymi w nazwie, bez IP),
+  licznik wejść i kliknięć „Pobierz” na stronie (sendBeacon, tylko na strxdr.netlify.app). Dalej: B3 prywatna strona z hasłem, B4 przełącznik w Wersji + jednorazowa notka „Wyłącz” + prywatność PL/EN.
   **Zrzuty dla Tomka: zawsze całe okno w Full HD (1920×1080).**
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
@@ -62,6 +63,8 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   (`/releases/latest/download/...`). Stare pliki z Netlify usuwamy dopiero, gdy nowe linki działają.
 - Windows i Android **na razie bez podpisu**; Android instalowany ręcznie (APK spoza Sklepu Play).
   W opisie wydania – notka o braku podpisu i instrukcja instalacji APK.
+- **Stronę na Netlify wgrywa Claude (decyzja Tomka 17.12.2026)**, zawsze po „OK” Tomka. Wgrywanie przez Netlify CLI
+  (`strona/` + funkcje z `netlify/functions`), bo przeciągnięty folder nie zawiera funkcji (liczniki statystyk).
 - Środowisko chmurowe **„sTRXdr”** (17.12.2026): otwarte `dl.google.com` (Android SDK), `uploads.github.com` (Releases),
   `api.netlify.com` (strona, funkcje). Do budowy i publikacji zaczynać sesję w tym środowisku (nie „Default”).
 

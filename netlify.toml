@@ -1,0 +1,5 @@
+# Strona strxdr.netlify.app: pliki statyczne z strona/, funkcje (statystyki 3.0.5) z netlify/functions.
+# Wgrywa Claude po „OK” Tomka: netlify deploy --prod (z katalogu głównego repozytorium; bez polecenia budowania).
+[build]
+  publish = "strona"
+  functions = "netlify/functions"

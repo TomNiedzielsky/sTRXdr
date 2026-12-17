@@ -510,5 +510,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
   setTheme(root.dataset.theme);
 })();
 </script>
+<script>
+// 3.0.5: licznik strony bez ciasteczek i bez IP – wejście i klik „Pobierz” (funkcja netlify/functions/hit.mts)
+(()=>{if(location.hostname!=="strxdr.netlify.app"||!navigator.sendBeacon)return;const b=k=>{try{navigator.sendBeacon("/api/hit",k)}catch(e){}};b("visit");
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href");
+const f=/\.exe(\?|$)/.test(h)?"win":/AppImage/.test(h)?"linux":/macOS/.test(h)?"mac":/wear.*\.apk/.test(h)?"wear":/\.apk/.test(h)?"android":/\.pdf/.test(h)?"pdf":"";if(f)b("dl:"+f)})})();
+</script>
 </body>
 </html>

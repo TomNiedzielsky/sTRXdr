@@ -1,0 +1,10 @@
+{
+  "name": "strxdr-strona-funkcje",
+  "private": true,
+  "type": "module",
+  "description": "Funkcje Netlify strony sTRXdr (statystyki). Wgrywanie: netlify deploy --dir strona --functions netlify/functions",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13",
+    "@netlify/functions": "^7.0.0"
+  }
+}
