@@ -7,8 +7,7 @@
 
 // ---- Matematyka rzutu (wspólna dla shadera, nakładki i testu testdata/spec3d_test.js) ----
 // k ∈ [0, kmax): 0 = płaszczyzna odniesienia (oś wykresu), większe = bliżej widza (mocniejsza wstęga).
-// Najnowsze wiersze startują z płaszczyzny (wstęgi „spadają” z wykresu), głębię zyskują w pierwszych RAMP (4%) wierszy.
-const S3_RAMP=0.04;
+// Wstęga od razu ma swoją głębokość i tylko spada (decyzja Tomka: bez „wchodzenia w głąb”).
 function s3Proj(x,y,k,cx,cy){const s=1/(1-k);return [cx+(x-cx)*s,cy+(y-cy)*s,s]}
 // Wstęgi (3.1.0, prośba Tomka: płaskie, jedna wstęga = jedna głębokość): w wierszu szukamy grup sąsiednich binów nad progiem
 // (wygładzenie 1-2-1, przerwa do GAP binów nie dzieli wstęgi, brzegi +1 bin). Siła wstęgi = maksimum „pamięci” lvl w grupie
@@ -23,7 +22,7 @@ function s3Bands(bins,lvl,thr,hi,out){const n=bins.length;out.fill(0);
     const a=Math.max(0,i-1),b=Math.min(n-1,j+1);let m=0;for(let x=a;x<=b;x++)if(lvl[x]>m)m=lvl[x];
     const t=Math.max(1,Math.min(255,Math.round((m-thr)/Math.max(1,hi-thr)*254)+1));for(let x=a;x<=b;x++)out[x]=t;i=b+1}
   return out}
-if(typeof module!=="undefined")module.exports={s3Proj,s3Bands,S3_RAMP};
+if(typeof module!=="undefined")module.exports={s3Proj,s3Bands};
 
 if(typeof document!=="undefined")(function(){
 Object.assign(T.pl,{s3dDepth:"Głębia",s3dThr:"Próg",s3dTip:"Widmo 3D: mocne wstęgi wychodzą do przodu, słabe zostają w głębi. Klik – strojenie jak w wodospadzie.",
@@ -43,13 +42,12 @@ let lastStart=0;
 
 const VS=`#version 300 es
 uniform sampler2D uD,uM,uL,uZ;uniform int uN,uRows,uTop,uVis;uniform vec2 uSz;
-uniform float uVs,uVsp,uPadL,uCx,uCy,uKmax,uLo,uKc,uRowPx,uRamp;out vec4 vC;
+uniform float uVs,uVsp,uPadL,uCx,uCy,uKmax,uLo,uKc,uRowPx;out vec4 vC;
 void main(){int i=gl_VertexID%uN,j=gl_VertexID/uN;gl_PointSize=0.;gl_Position=vec4(2.,2.,2.,1.);
  if(j>=uVis)return;int r=(uTop+j)%uRows;vec2 m=texelFetch(uM,ivec2(0,r),0).rg;float v=texelFetch(uD,ivec2(i,r),0).r*255.;
  float z=texelFetch(uZ,ivec2(i,r),0).r;if(m.y<=0.||z<=0.)return;
  float hz=m.x+(float(i)+.5)/float(uN)*m.y,x=uPadL+(hz-uVs)/uVsp*(uSz.x-uPadL),y=(float(j)+.5)*uRowPx;
- float age=float(j)/float(max(uVis,1));
- float k=(z*255.-1.)/254.*uKmax*min(1.,age/uRamp),s=1./(1.-k);
+ float k=(z*255.-1.)/254.*uKmax,s=1./(1.-k);
  vec2 p=vec2(uCx,uCy)+(vec2(x,y)-vec2(uCx,uCy))*s;
  gl_Position=vec4(p.x/uSz.x*2.-1.,1.-p.y/uSz.y*2.,.5-k,1.);
  gl_PointSize=clamp(max(m.y/float(uN)/uVsp*(uSz.x-uPadL),uRowPx)*s*1.08,1.,64.);
@@ -65,7 +63,7 @@ function init(){if(prog)return true;if(!gl)return false;
     if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog))}catch(e){console.error("spec3d",e);prog=null;return false}
   gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
   tD=tex(gl.RED,gl.R8,gl.UNSIGNED_BYTE,N,RING);tM=tex(gl.RG,gl.RG32F,gl.FLOAT,1,RING);tL=tex(gl.RGBA,gl.RGBA8,gl.UNSIGNED_BYTE,256,1);tZ=tex(gl.RED,gl.R8,gl.UNSIGNED_BYTE,N,RING);
-  for(const n of ["uD","uM","uL","uZ","uN","uRows","uTop","uVis","uSz","uVs","uVsp","uPadL","uCx","uCy","uKmax","uLo","uKc","uRowPx","uRamp"])U[n]=gl.getUniformLocation(prog,n);
+  for(const n of ["uD","uM","uL","uZ","uN","uRows","uTop","uVis","uSz","uVs","uVsp","uPadL","uCx","uCy","uKmax","uLo","uKc","uRowPx"])U[n]=gl.getUniformLocation(prog,n);
   clear();return true}
 function clear(){filled=0;base=0;dirty=true;if(!tM)return;gl.bindTexture(gl.TEXTURE_2D,tM);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,1,RING,gl.RG,gl.FLOAT,new Float32Array(RING*2))}
 const active=()=>!!P.s3d&&!!prog&&!(typeof isSweep==="function"&&isSweep());
@@ -100,7 +98,7 @@ function draw(){
   gl.uniform1i(U.uN,N);gl.uniform1i(U.uRows,RING);gl.uniform1i(U.uTop,top);gl.uniform1i(U.uVis,vis);gl.uniform2f(U.uSz,g.pw,g.ph);
   gl.uniform1f(U.uVs,view.cs-base);gl.uniform1f(U.uVsp,view.span);gl.uniform1f(U.uPadL,g.padL);gl.uniform1f(U.uCx,g.cx);gl.uniform1f(U.uCy,g.cy);
   gl.uniform1f(U.uKmax,g.kmax);gl.uniform1f(U.uLo,lo);gl.uniform1f(U.uKc,255/Math.max(5,hi-lo));
-  gl.uniform1f(U.uRowPx,g.rowPx);gl.uniform1f(U.uRamp,S3_RAMP);
+  gl.uniform1f(U.uRowPx,g.rowPx);
   gl.drawArrays(gl.POINTS,0,N*vis);
   // VFO: półprzezroczysta płaszczyzna od płaszczyzny odniesienia do pełnej głębi (na środku widać tylko kreskę)
   const xv=hzToX(view.cv,view.cs,view.span,g.padL,g.pw),y1=vis*g.rowPx,[xf,yf]=s3Proj(xv,y1,g.kmax,g.cx,g.cy);
