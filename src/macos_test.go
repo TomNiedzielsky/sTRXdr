@@ -112,3 +112,18 @@ func TestManifestMac(t *testing.T) {
 		t.Fatalf("mac.url: %+v", m)
 	}
 }
+
+// Zgłoszenia macOS 3.0.2–3.0.4: Chrome uruchamiany jako dziecko sTRXdr był zamykany przez TCC przy mikrofonie.
+// Okno ma startować przez LaunchServices (open -n -a <pakiet .app> --args …).
+func TestMacOpenArgs(t *testing.T) {
+	got := macOpenArgs("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", []string{"--app=http://x", "--no-first-run"})
+	want := []string{"-n", "-a", "/Applications/Google Chrome.app", "--args", "--app=http://x", "--no-first-run"}
+	if len(got) != len(want) {
+		t.Fatalf("%q", got)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatalf("%d: %q != %q (%q)", i, got[i], want[i], got)
+		}
+	}
+}
