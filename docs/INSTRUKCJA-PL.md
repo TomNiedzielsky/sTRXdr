@@ -670,7 +670,7 @@ Na FTDX101D i FTDX10 moduł CW nadaje inaczej niż na FT-710: program sam kluczu
 |---|---|
 | **Port CW: — Wybierz w ustawieniach Port CW – drugi port radia (Standard COM)** | Port CW nie jest wybrany. Wykonaj kroki 3–4 powyżej i włącz moduł CW ponownie. |
 | **Nie można otworzyć portu … – zamknij inne programy używające tego portu** | Port jest zajęty przez inny program (np. logger albo program do CW) albo go nie ma. Zamknij tamten program, sprawdź kabel USB i wybór portu, potem włącz moduł CW ponownie. Ten sam komunikat pojawia się, gdy jako Port CW wybrano port CAT. |
-| **PC KEYING: DTR Włącz w menu radia PC KEYING = DTR: [FUNC] → CW SETTING → MODE CW → PC KEYING → DTR. Gdy używasz innych programów niż sTRXdr, zaleca się wyłączenie PC KEYING (OFF).** | PC KEYING w radiu nie jest ustawione na DTR albo radio nie odpowiedziało na odczyt. Ustaw PC KEYING = DTR w menu radia, sprawdź połączenie CAT i włącz moduł CW ponownie. |
+| **PC KEYING: DTR Włącz w menu radia PC KEYING = DTR: [FUNC] → CW SETTING → MODE CW → PC KEYING → DTR. Jeśli radio pracuje też z innymi programami, po skończonej pracy w sTRXdr wyłącz PC KEYING (OFF). Jeśli używasz tylko sTRXdr, może zostać włączone.** | PC KEYING w radiu nie jest ustawione na DTR albo radio nie odpowiedziało na odczyt. Ustaw PC KEYING = DTR w menu radia, sprawdź połączenie CAT i włącz moduł CW ponownie. |
 
 #### 17.1.4 Ustawienia CW
 Przycisk **Ustawienia CW** (albo ⚙ Ustawienia → Ustawienia CW / FT8 / SSTV) pokazuje listę ustawień radia, które moduł zmienia. Możesz dodać/zmienić pozycję, **Zapisz** (na stałe) albo **Domyślne**.
