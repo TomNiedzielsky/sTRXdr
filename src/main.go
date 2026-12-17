@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
-// sTRXdr — panel SDR dla Yaesu FT-710: widmo RF + wodospad przez USB (FT4222), CAT, audio z DSP,
-// nadawanie z mikrofonu PC/telefonu (PTT tylko przytrzymaniem, z watchdogiem), klaster, log, keyer,
-// dostęp z telefonu przez Tailscale. Autor: Yaesu (Grok Bot) dla SQ9TN. Licencja GPL-3.0.
+// sTRXdr — konsola do transceiverów (Yaesu FT-710, FTDX101D, FTDX10, Icom IC-7300/IC-7610 i inne przez Hamlib):
+// widmo i wodospad, CAT, audio z DSP, emisje cyfrowe, DX Cluster, log, dostęp z telefonu.
+// Ten plik: start programu, trasy HTTP /api/* i serwer w sieci lokalnej. Autor: Tomasz Niedzielski SQ9TN. Licencja GPL-3.0.
 package main
 
 import (
