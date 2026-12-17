@@ -1,6 +1,7 @@
 # Ustalenia z Tomkiem (SQ9TN) – praca z Claude
 
 Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-17.
+Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendację.
 
 ## Zasady pracy
 
@@ -11,6 +12,9 @@ Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2
   pokazanie wyników i listy zmian. **Publikacja dopiero po „OK” Tomka.**
 - Na `main` tylko za zgodą Tomka.
 - Rzadsze, lepiej sprawdzone wydania; przed wydaniem – wersja testowa dla kilku testerów ze sprzętem.
+
+- Kod: KISS, DRY, pliki ponad 300 linii dzielimy stopniowo na moduły o jednej odpowiedzialności
+  (zasady i mapa programu w `CLAUDE.md`). Oszczędnie z tokenami: szukaj po mapie i `grep`, nie czytaj całości.
 
 ## Wydania
 

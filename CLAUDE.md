@@ -1,7 +1,84 @@
 # sTRXdr – instrukcje dla Claude
 
-Na początku każdej sesji przeczytaj ustalenia z Tomkiem (SQ9TN): zasady pracy, plan i decyzje.
+Na początku każdej sesji przeczytaj ustalenia z Tomaszem (SQ9TN): zasady pracy, plan i decyzje.
 
 @USTALENIA-CLAUDE.md
 
-Po każdej ważnej decyzji Tomka dopisz ją do `USTALENIA-CLAUDE.md`.
+Po każdej ważnej decyzji Tomasza dopisz ją do `USTALENIA-CLAUDE.md`. Ten plik trzymaj poniżej ~200 linii.
+
+## Z kim pracuję
+
+- Tomasz, znak SQ9TN, krótkofalowiec i autor programu. Piszemy po polsku.
+- Tomasz nie jest programistą. Tłumacz krótko i zwykłym językiem. Przy decyzjach daj jedną rekomendację z uzasadnieniem
+  zamiast listy opcji. Nie zasypuj go szczegółami technicznymi, chyba że zapyta.
+
+## Jakość kodu
+
+- **KISS:** najprostsze rozwiązanie, które działa. Bez zapasowych abstrakcji „na przyszłość”.
+- **DRY:** zanim napiszesz funkcję, poszukaj podobnej (`grep`). Jedna rzecz ma jedno źródło
+  (np. wersja tylko w `const Version` w `src/main.go`, lista wspierających tylko w `web/supporters.js`).
+- **Pliki ponad 300 linii są duże.** Nowy kod dokładaj do małych plików o jednej odpowiedzialności. Duży plik dziel
+  tylko przy okazji pracy nad nim, małymi krokami: najpierw testy, potem przeniesienie kodu bez zmiany działania,
+  testy znowu. Nie łącz podziału pliku z poprawką błędu w jednym commicie.
+- Każda poprawka ma test, który bez niej nie przechodzi (jeśli da się go napisać).
+- Komentarze i komunikaty po polsku, jak w reszcie kodu. Na początku pliku: krótki opis, za co plik odpowiada.
+
+## Oszczędne korzystanie z tokenów
+
+- Nie czytaj całego programu. Zacznij od mapy poniżej, potem `grep -n` po nazwie funkcji, potem czytaj tylko
+  potrzebny fragment pliku (`offset`/`limit`).
+- Duże wyjścia przycinaj: `go test ./... 2>&1 | tail -40`, logi przez `grep`/`tail`.
+- Szerokie przeszukiwanie albo długie logi zlecaj subagentowi (Explore), żeby wróciło samo podsumowanie.
+- Przy zmianie tematu proponuj Tomaszowi `/clear` (zapisane ustalenia zostaną w plikach).
+
+## Mapa programu (stan 3.0.3; po wyrównaniu repo przez Groka sprawdź i popraw)
+
+Backend Go w `src/` (pakiet `main`, moduł `sq9tn/strxdr`), interfejs WWW wbudowany z `src/web/`,
+wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w trybie `--app`.
+
+| Temat | Gdzie szukać |
+|---|---|
+| Start, trasy HTTP `/api/*`, serwer LAN | `main.go` (`buildMux`, `lanServer`) |
+| Dostęp zdalny, PIN, sesje, Origin | `auth.go`, `netguard.go` |
+| Ustawienia, ścieżki danych, hasła | `config.go`, `paths.go`, `secrets*.go` |
+| Wspólna warstwa radia, interfejs `Rig` | `radio.go`, `rig.go` |
+| Sterowniki radia | `drv_ft710.go`, `drv_ftdx101.go`, `drv_ic7300.go`, `drv_hamlib.go` |
+| CAT Yaesu, port, autopołączenie | `cat.go`, `catx.go`, `catauto.go`, `catprobe.go`, `catmodem*.go`, `portenum*.go`, `ioreg.go` |
+| PTT (jedyne kluczowanie TX) | `ptt.go`; ochrona SWR `swrguard.go`; suwaki `setguard.go` |
+| Polecenia z okna/telefonu (WebSocket) | `cmdx.go`, `hub.go` (stan co 0,5 s), `clients.go` |
+| Widmo i wodospad | `ft4222*.go`, `ftdilib.go`, `scopesrc.go`, `sources.go`, `frame.go`, `scu_acc.go` |
+| SDR (RTL-SDR, SDRplay) | `sdrsrv.go`, `rtlproc*.go`, `rspshim/`; UI `web/sdrwiz.js` |
+| Audio i kodeki | `audio.go`, `adpcm.go`; UI `web/audio.js`, `web/dsp-worklet.js`, `web/rnnoise-sync.js` |
+| Tryby radia (CW/FT8 wejście-wyjście) | `modes.go` |
+| FT8 | `ft8engine.go`, `ntp.go`, pakiet `ft8/` (C: ft8_lib) |
+| CW | pakiet `cw/`, `cwdtr.go`, `cwchat.go`; UI `web/cwqso.js`, `web/cwtip.js` |
+| PSK31 / RTTY / SSTV | `pskx.go` + `psk/`, `rttyx.go` + `rtty/`, `sstvx.go` + `sstv/`; UI `web/psk.js`, `web/rtty.js`, `web/sstv.js` |
+| Winlink | `winlink*.go`; UI `web/winlink.js` |
+| DX Cluster, mapa, dane korespondenta | `cluster.go`, `dxmap.go`, `lookup.go`, `cty.dat` |
+| Log QSO, ADIF, zawody | `logbook.go`, `logbook210.go`, `contest.go` |
+| Sweep S-metra, SWR sweep | `sweep.go`, `swr.go`; UI `web/sweepui.js` |
+| Auto-aktualizacja | `updater*.go`; UI `web/update.js`, `web/updask.js` |
+| Dziennik, diagnostyka, awarie, watchdog | `applog.go`, `diag.go`, `logi.go`, `crashlog.go`, `hang.go` |
+| Okno programu (Chrome) | `window*.go`, `hidden*.go` |
+| Tłumacz mowy (whisper.cpp) | `translator.go`; UI `web/tlumacz.js` |
+| Zegar radia, bandplan | `rigclock.go`, `bandplan.go` |
+| UI na PC | `web/index.html`, `web/app.js` (teksty, `esc()`), `web/panel.js`, `web/v1.js`, `web/radio.js`, `web/smeter.js` |
+| Tłumaczenia | `web/i18n.js` (generowany), teksty PL/EN w `web/app.js` |
+| UI na telefon (PWA) | `web/m/m.js`, `web/m/mapp.js`, `web/m/sw.js` |
+| Budowanie | `src/build.sh`, `build-linux.sh`, `build-mac.sh`, `pakuj.sh`; instalator `instalator/sTRXdr.nsi`; `linux/`, `mac/` |
+| Android, Android Auto | `android/app` (`RadioService.kt`, `RadioCore.kt`, `PanelActivity.kt`), logika w `android/core` |
+| Wear OS | `android/wear` |
+| Instrukcje dla użytkownika | `docs/INSTRUKCJA-PL.md`, `docs/INSTRUKCJA-EN.md` |
+
+Testy leżą obok kodu (`*_test.go`). Wszystkie: `cd src && CGO_ENABLED=1 go test ./...`
+(go.mod wymaga Go 1.27; przy starszym Go ustaw `GOTOOLCHAIN=auto`).
+
+Duże pliki (ponad 300 linii) do stopniowego podziału: `drv_ic7300.go` (1158), `modes.go` (1072), `main.go` (1046),
+`cat.go` (969), `ft8engine.go` (756), `winlink.go` (752), `cmdx.go` (729), `scopesrc.go` (667), `drv_hamlib.go` (638),
+`sdrsrv.go` (586), `cluster.go` (577), `catx.go` (557); w UI: `web/v1.js` (895), `web/app.js` (718),
+`web/index.html` (704), `web/panel.js` (692).
+
+## Kompaktowanie
+
+Przy `/compact` zachowaj: decyzje Tomasza, zmienione pliki i powód zmian, wyniki testów (tylko błędy),
+otwarte zadania. Pomiń pełne wyjścia poleceń i treść przeczytanych plików.
