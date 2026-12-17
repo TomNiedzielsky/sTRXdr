@@ -73,6 +73,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Dokumentacja techniczna | `docs/ARCHITEKTURA.md`, `docs/MAPA-FUNKCJI.md` (CAT/CI-V modeli), `docs/ANALIZA.md` (oś widma), `docs/SCU-LAN10.md` |
 | Strona strxdr.netlify.app | `strona/` (statyczna; pliki do pobrania nie w repo); funkcje statystyk `netlify/functions/` (`stats.mts`, `hit.mts`, `panel.mts`), reguły `netlify/lib/staty.mts`, `zestawienie.mts`; prywatne statystyki `strona/staty/` (w kodzie tylko odcisk SHA-256 hasła); `netlify.toml` |
 | Testy automatyczne GitHub | `.github/workflows/testy.yml` |
+| Lista kontrolna wydania | `docs/WYDANIE.md` |
 
 Testy leżą obok kodu (`*_test.go`). Wszystkie: `cd src && CGO_ENABLED=1 go test ./...`
 (go.mod wymaga Go 1.27; przy starszym Go ustaw `GOTOOLCHAIN=auto`).

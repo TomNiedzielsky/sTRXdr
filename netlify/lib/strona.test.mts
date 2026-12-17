@@ -1,0 +1,26 @@
+// Spójność strony z plikami do pobrania (node --test netlify/lib/strona.test.mts):
+// przyciski „Pobierz” i latest.json wskazują na GitHub Releases i na TE SAME nazwy plików.
+import { test } from "node:test"
+import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+
+const root = new URL("../../strona/", import.meta.url)
+const html = readFileSync(new URL("index.html", root), "utf8")
+const latest = JSON.parse(readFileSync(new URL("latest.json", root), "utf8"))
+const GH = "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/"
+
+test("wszystkie linki do plików prowadzą do GitHub Releases", () => {
+  const hrefs = [...html.matchAll(/href="([^"#]+\.(?:exe|AppImage|zip|apk|pdf))"/g)].map((m) => m[1])
+  assert.ok(hrefs.length >= 7, "za mało linków: " + hrefs.length)
+  for (const h of hrefs) assert.ok(h.startsWith(GH), "link poza GitHub Releases: " + h)
+})
+
+test("latest.json = te same pliki co przyciski, numer wersji zgodny", () => {
+  for (const u of [latest.url, latest.linux.url, latest.mac.url, latest.android.url]) {
+    assert.ok(u.startsWith(GH), "latest.json poza GitHub Releases: " + u)
+    assert.ok(html.includes(`href="${u}"`), "na stronie brak przycisku do " + u)
+  }
+  for (const u of [latest.url, latest.linux.url, latest.mac.url]) assert.ok(u.includes(`-${latest.version}-`), "zła wersja w " + u)
+  assert.ok(latest.android.url.includes(`-${latest.android.version}.apk`))
+  assert.ok(html.includes(`Pobierz sTRXdr ${latest.version}`), "nagłówek strony ma inną wersję niż latest.json")
+})

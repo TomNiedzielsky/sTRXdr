@@ -1,15 +1,15 @@
 {
   "version": "3.0.4",
-  "url": "https://strxdr.netlify.app/download/sTRXdr-3.0.4-setup.exe",
+  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.0.4-setup.exe",
   "linux": {
-    "url": "https://strxdr.netlify.app/download/sTRXdr-3.0.4-beta-x86_64.AppImage"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.0.4-beta-x86_64.AppImage"
   },
   "mac": {
-    "url": "https://strxdr.netlify.app/download/sTRXdr-3.0.4-macOS-beta.zip"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.0.4-macOS-beta.zip"
   },
   "android": {
     "version": "3.0.0",
-    "url": "https://strxdr.netlify.app/download/sTRXdr-android-3.0.0.apk"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.0.0.apk"
   },
   "date": "2026-12-15",
   "notes": "Peak Hold kropkami na FTDX101D i FTDX10 (widmo sweep); CW na FTDX101D i FTDX10: program tylko sprawdza PC KEYING = DTR i prosi o ustawienie. / Peak Hold dots on FTDX101D and FTDX10 (sweep spectrum); CW on FTDX101D and FTDX10: the program only checks PC KEYING = DTR and asks you to set it."

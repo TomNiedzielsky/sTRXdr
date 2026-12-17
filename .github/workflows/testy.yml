@@ -30,6 +30,6 @@ jobs:
       - name: Testy JS
         run: for f in testdata/*_test.js; do echo "== $f"; node "$f"; done
       - name: Testy statystyk strony (Netlify)
-        run: node --test ../netlify/lib/staty.test.mts ../netlify/lib/zestawienie.test.mts
+        run: node --test ../netlify/lib/staty.test.mts ../netlify/lib/zestawienie.test.mts ../netlify/lib/strona.test.mts
       - name: Składnia JS
         run: for f in web/*.js web/m/*.js; do node --check "$f"; done

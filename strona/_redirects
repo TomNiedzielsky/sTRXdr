@@ -8,3 +8,5 @@
 /assets/og-3.0.1.png  /assets/og-3.0.4.png  200
 /assets/og-3.0.2.png  /assets/og-3.0.4.png  200
 /assets/og-3.0.3.png  /assets/og-3.0.4.png  200
+# 3.0.5: pliki do pobrania są w GitHub Releases – stare linki /download/... prowadzą do sekcji „Pobierz”.
+/download/*  /#pobierz  302

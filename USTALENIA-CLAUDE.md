@@ -60,7 +60,8 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   **Etap B gotowy w kodzie; NIC nie wgrane na Netlify** – wgranie strony + funkcji po „OK” Tomka; potem budowa 3.0.5
   na „budujemy”. **Pułapka:** pliki 3.0.4 do pobrania są TYLKO na Netlify (`/download/`, nie ma ich w repo ani w
   GitHub Release v3.0.4) – wgranie `strona/` je usunie. Wgrywać dopiero razem z 3.0.5, gdy linki „Pobierz” i `latest.json`
-  wskazują na GitHub Releases (plan pkt 4). Strona nie ma ciasteczek; localStorage tylko język/motyw (opisane w stopce).
+  wskazują na GitHub Releases (plan pkt 4 – **zrobione 17.12.2026**: linki `releases/latest/download/...`, `/download/*` →
+  „#pobierz”, test spójności `netlify/lib/strona.test.mts`, lista kontrolna `docs/WYDANIE.md`). Strona nie ma ciasteczek; localStorage tylko język/motyw (opisane w stopce).
   **Zrzuty dla Tomka: zawsze całe okno w Full HD (1920×1080).**
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
