@@ -103,6 +103,17 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   instalator Windows (te same 26 plików co 3.0.5, SHA-256 71eca92b…12bfc), BEZ publikacji (GitHub/Netlify/latest.json bez zmian).
   Przekazanie: Dysk Google `sTRXdr/` w 3 częściach (`.czesc0-2`, limit złącza ~7 MB) → sklejenie na PC (`cat`) do
   `sTRXdr_AI\5. Wersje testowe` + kontrola sumy. Następna publiczna wersja musi mieć numer > 3.0.6 (plan: 3.1.0).
+  **Test Tomka na radiu (17.12.2026, film 80 m SSB, FT-710):** instalator 3.0.6 zainstalowany i działa. Film:
+  `sTRXdr_AI\3. pliki do sTRXdr\Nagrywanie ekranu 2026-12-17 222213.mp4`, 12 klatek w `…\klatki\` (skrypt `klatki.ps1` –
+  wbudowany Windows.Media.Editing, bez ffmpeg). Tomek ruszał 4 pierwszymi suwakami. Jego ustawienia: głębia 51, perspektywa 0,25,
+  zbieg poz. 0–51, pion. 0–100, wiersz 0,5, punkt 1,52, jasność 1,45, próg 22, AUTO×1,5, wygładzanie 0, przerwa 3, brzegi 1,
+  pamięć 11, zbliżanie 0,01 i oddalanie 0,005 (minimum = chce bardzo stabilnej głębokości), wykres 15%, VFO 11 px / 43.
+  **Obserwacje Claude (do omówienia jutro):** na SSB głębia prawie niewidoczna – mowa rwie wstęgę na drobne kawałki, każdy
+  dostaje własną głębokość, wygląda jak płaski wodospad z kropek; brak wskazówek głębi (siatki/podłogi, cieni, boków wstęg).
+  Pomysły: (1) śledzenie stacji także w czasie – sklejanie kawałków SSB w jedną ciągłą wstęgę (pionowe łatanie przerw);
+  (2) wskazówki głębi: siatka częstotliwości zbiegająca do punktu zbiegu, lekkie cienie/boki wstęg („grubość”), delikatna
+  mgła dla dalekich; (3) pochylenie „kamery”, żeby czas uciekał w głąb (silniejsze 3D). Rekomendacja na start: (1).
+  Dalsze testy: jutro (decyzja Tomka).
   Do zrobienia: ocena Tomka na prawdziwym sygnale; opis 3D w instrukcjach PL/EN przed wydaniem 3.1.0.
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
