@@ -96,6 +96,9 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   **C3 zrobione (17.12.2026):** osobny pasek 3D (głębia, próg, VFO: kolor/grubość/przezroczystość, efekt brak/ogień/lód/iskry
   dla wstęg w paśmie odbiornika); znaki Clustera = istniejące spoty na wykresie u góry (klik stroi VFO); test: wstęga na
   częstotliwości VFO leży na płaszczyźnie przy każdej głębi (CENTER/FIX). Zrzuty tylko z danych testowych.
+  **Okno „Regulacje 3D” (decyzja Tomka 17.12.2026):** zamiast poprawek na ślepo – wszystkie parametry 3D w jednym oknie
+  (przycisk „⚙ 3D”, `web/spec3dui.js`, tabela `S3PAR`/`S3OPT` w `spec3d.js`), wartość przy suwaku, „Zeruj” = wartości testowe
+  Claude, „Kopiuj ustawienia” – Tomek wkleja tekst + zrzuty i mówi, co działa; wtedy ustalamy domyślne i co ukryć.
   Do zrobienia: ocena Tomka na prawdziwym sygnale; opis 3D w instrukcjach PL/EN przed wydaniem 3.1.0.
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 

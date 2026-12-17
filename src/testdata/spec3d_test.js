@@ -34,4 +34,9 @@ for(const vfo of [vs+sp/2,vs+sp*0.12,vs+sp*0.88])for(const k of [0,0.1,0.2,0.35]
   // punkt wstęgi leży na promieniu od punktu zbiegu przez (xv,y) – czyli wewnątrz rysowanej płaszczyzny (czworokąt xv,0 – xv,y1 – f – x0,0)
   const cross=(p[0]-cx)*y-(p[1])*(xv-cx);ok(near(cross,0,1e-6*W*W),`VFO ${vfo} k=${k} y=${y}: na płaszczyźnie`);
   ok(Math.abs(p[0]-cx)>=Math.abs(xv-cx)-1e-9&&Math.abs(p[0]-cx)<=Math.abs(f[0]-cx)+1e-9,`VFO ${vfo} k=${k}: między krawędziami`)}
+// okno „Regulacje 3D”: wartości testowe („Zeruj”) leżą w zakresie suwaków, klucze się nie powtarzają
+const {S3PAR,S3OPT,S3D0}=require("../web/spec3d.js");const keys=new Set();
+for(const p of S3PAR){ok(p.d>=p.min&&p.d<=p.max&&p.st>0,"zakres "+p.k);ok(!keys.has(p.k),"powtórka "+p.k);keys.add(p.k);ok(p.n&&p.ne,"nazwy "+p.k)}
+for(const p of S3OPT)ok(p.o.some(o=>o[0]===p.d),"opcja "+p.k);
+ok(S3D0.s3Depth===50&&S3D0.s3Persp===0.35&&S3D0.s3Ttl===12&&S3D0.s3Gap===2,"wartości testowe");
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("spec3d OK");

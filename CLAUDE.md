@@ -56,7 +56,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Winlink | `winlink*.go`; UI `web/winlink.js` |
 | DX Cluster, mapa, dane korespondenta | `cluster.go` (spoty, źródła), `clusterparse.go` (parsery), `dxmap.go`, `lookup.go`, `cty.dat` |
 | Log QSO, ADIF, zawody | `logbook.go`, `logbook210.go`, `contest.go` |
-| Widmo 3D (3.1.0, WebGL2) | `web/spec3d.js` (haki w `app.js`: `wfPush`, `loop`, `buildLUT`); test `testdata/spec3d_test.js` |
+| Widmo 3D (3.1.0, WebGL2) | `web/spec3d.js` (okno regulacji `web/spec3dui.js`) (haki w `app.js`: `wfPush`, `loop`, `buildLUT`); test `testdata/spec3d_test.js` |
 | Sweep S-metra, SWR sweep | `sweep.go`, `swr.go`; UI `web/sweepui.js` |
 | Auto-aktualizacja | `updater*.go`; UI `web/update.js`, `web/updask.js` |
 | Anonimowe statystyki (3.0.5) | `stats.go` (raz na dobę, `Config.Stats`, polecenie `statsCfg`); UI `web/stats.js` |
