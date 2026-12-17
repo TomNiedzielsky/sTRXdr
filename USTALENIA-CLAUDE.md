@@ -58,7 +58,9 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   w repo tylko odcisk SHA-256 w `panel.mts` – Netlify nie pozwolił zapisać zmiennej przez połączenie; pobrania z GitHub Releases pamiętane 30 min). **B4 zrobione**: przełącznik w Wersji (`web/stats.js`,
   polecenie `statsCfg`), jednorazowa informacja z „Wyłącz”, prywatność w instrukcjach 3.2, README, stopce strony.
   **Etap B gotowy w kodzie; NIC nie wgrane na Netlify** – wgranie strony + funkcji po „OK” Tomka; potem budowa 3.0.5
-  na „budujemy”. Strona nie ma ciasteczek; localStorage tylko język/motyw (opisane w stopce).
+  na „budujemy”. **Pułapka:** pliki 3.0.4 do pobrania są TYLKO na Netlify (`/download/`, nie ma ich w repo ani w
+  GitHub Release v3.0.4) – wgranie `strona/` je usunie. Wgrywać dopiero razem z 3.0.5, gdy linki „Pobierz” i `latest.json`
+  wskazują na GitHub Releases (plan pkt 4). Strona nie ma ciasteczek; localStorage tylko język/motyw (opisane w stopce).
   **Zrzuty dla Tomka: zawsze całe okno w Full HD (1920×1080).**
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
