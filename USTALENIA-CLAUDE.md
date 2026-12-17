@@ -110,9 +110,11 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   pamięć 11, zbliżanie 0,01 i oddalanie 0,005 (minimum = chce bardzo stabilnej głębokości), wykres 15%, VFO 11 px / 43.
   **Obserwacje Claude (do omówienia jutro):** na SSB głębia prawie niewidoczna – mowa rwie wstęgę na drobne kawałki, każdy
   dostaje własną głębokość, wygląda jak płaski wodospad z kropek; brak wskazówek głębi (siatki/podłogi, cieni, boków wstęg).
+  Klatka przy głębi 0 i przy 51 wygląda prawie tak samo – oko nie ma do czego porównać głębokości.
   Pomysły: (1) śledzenie stacji także w czasie – sklejanie kawałków SSB w jedną ciągłą wstęgę (pionowe łatanie przerw);
   (2) wskazówki głębi: siatka częstotliwości zbiegająca do punktu zbiegu, lekkie cienie/boki wstęg („grubość”), delikatna
-  mgła dla dalekich; (3) pochylenie „kamery”, żeby czas uciekał w głąb (silniejsze 3D). Rekomendacja na start: (1).
+  mgła dla dalekich; (3) pochylenie „kamery”, żeby czas uciekał w głąb (silniejsze 3D). Rekomendacja na start: (1) + siatka z (2)
+  (razem dają widoczną głębię nawet na SSB; zrzuty na danych z klatek przed pokazaniem Tomkowi).
   Dalsze testy: jutro (decyzja Tomka).
   Do zrobienia: ocena Tomka na prawdziwym sygnale; opis 3D w instrukcjach PL/EN przed wydaniem 3.1.0.
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
