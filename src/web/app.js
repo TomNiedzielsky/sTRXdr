@@ -2,7 +2,7 @@
 // ---------------- Teksty PL / ENG + pomoc ----------------
 const T={
 pl:{title:"widmo SDR",source:"Źródło",dark:"Ciemny",light:"Jasny",quit:"Zakończ",mode:"Emisja",scopemode:"Tryb widma",range:"Zakres",smeter:"S-metr (surowy)",
-off:"WYŁ",reset:"Reset",avg:"Uśrednianie",low:"Małe",high:"Duże",levels:"Poziomy",manual:"Ręcznie",floor:"Dół",top:"Góra",live:"widmo",
+off:"WYŁ",reset:"Reset",avg:"Uśrednianie",low:"Małe",high:"Duże",levels:"Poziomy",manual:"Ręcznie",floor:"Dół",top:"Góra",
 fps:"ramek/s",frames:"ramki",sync:"utraty synchr.",reopens:"ponowne otwarcia",readerr:"błędy odczytu",short:"niepełne odczyty",
 dump:"Zapisz surowe ramki (300)",dumping:"Zapisuję… zostało",saved:"Zapisano:",ro:"Tylko odczyt — program nic nie wysyła do radia.",
 approx:"Tryb CURSOR nieobsługiwany – ustaw FIX lub CENTER (program przełącza radio na CENTER).",fixedNote:"Tryb FIXED: oś z bloku parametrów (niepotwierdzone).",
@@ -14,7 +14,7 @@ bad_frame:"Ramka z błędnym blokiem parametrów",dll_missing:"Brak biblioteki L
 d2xx_missing:"Brak sterownika FTDI D2XX (ftd2xx.dll)",dev_none:"Nie widzę układu FT4222 w radiu",dev_busy:"FT4222 jest zajęty przez inny program",spi_init:"Nie udało się ustawić SPI w FT4222",
 read_err:"Błędy odczytu z FT4222",not_windows:"Odczyt widma FT4222 działa w Windows, Linuksie x86_64 i macOS",replay_err:"Nie mogę odczytać pliku zrzutu",dump_err:"Nie mogę zapisać zrzutu"}},
 en:{title:"SDR scope",source:"Source",dark:"Dark",light:"Light",quit:"Quit",mode:"Mode",scopemode:"Scope mode",range:"Range",smeter:"S-meter (raw)",
-off:"OFF",reset:"Reset",avg:"Averaging",low:"Low",high:"High",levels:"Levels",manual:"Manual",floor:"Floor",top:"Top",live:"spectrum",
+off:"OFF",reset:"Reset",avg:"Averaging",low:"Low",high:"High",levels:"Levels",manual:"Manual",floor:"Floor",top:"Top",
 fps:"frames/s",frames:"frames",sync:"sync losses",reopens:"re-opens",readerr:"read errors",short:"short reads",
 dump:"Save raw frames (300)",dumping:"Saving… left",saved:"Saved:",ro:"Read-only — nothing is sent to the radio.",
 approx:"CURSOR mode not supported – set FIX or CENTER (the program switches the radio to CENTER).",fixedNote:"FIXED mode: axis from the parameter block (unverified).",
@@ -363,7 +363,7 @@ function drawSpec(now){
   // Peak Hold (pod linią widma)
   if(P.peak!=="off"){
     if(P.glow){c.shadowColor=P.pkCol;c.shadowBlur=8}
-    if(P.pkStyle==="dots"){c.fillStyle=P.pkCol;const sk=Math.max(1,Math.round(N/Math.max(1,pw/3)));for(const i of pkDotIdx(peak,sk,lastSource==="sweep"))c.fillRect(gx(i)-1,y(peak[i])-1,2.4,2.4)} // 2.2.0: szczyty kropkami; 3.0.4: sweep – kropka na schodek
+    if(P.pkStyle==="dots"){c.fillStyle=P.pkCol;const sk=Math.max(1,Math.round(N/Math.max(1,pw/3)));for(const [i,v] of pkDots(peak,sk,lastSource))c.fillRect(gx(i)-1,y(v)-1,2.4,2.4)} // 2.2.0: szczyty kropkami; 3.0.4: sweep – kropka na schodek; 3.0.5: sweep – kropka pośrednia (średnia)
     else{c.beginPath();for(let i=0;i<N;i++){const yy=y(peak[i]);i?c.lineTo(gx(i),yy):c.moveTo(gx(i),yy)}
       c.strokeStyle=P.pkCol;c.globalAlpha=.95;c.lineWidth=1.6;c.stroke();c.globalAlpha=1}
     c.shadowBlur=0}
@@ -550,7 +550,6 @@ const pal=$("palSel"); for(const k in PALS){const o=document.createElement("opti
 const palNames=()=>{for(const o of pal.options){const q=PALS[o.value];o.textContent=P.lang==="pl"?q.n:(q.ne||q.n)}};palNames();langHooks.push(palNames);
 pal.onchange=()=>{P.palette=pal.value;save();buildLUT();recolorRing()};
 function recolorRing(){/* historia zostaje w starych kolorach; nowe wiersze w nowej palecie */}
-$("lgPeak").style.background=P.pkCol;
 const bandSeg=$("bandSeg"); for(const b of BANDS){const bt=document.createElement("button");bt.dataset.v=b[0];bt.textContent=b[0];bandSeg.appendChild(bt)}
 bandSeg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(!canTune()){showToast(L().cat_needed,true);return}
@@ -571,7 +570,7 @@ $("catDisc").onclick=()=>send({cmd:"catDisconnect"});
 let catGoT=0;$("catGo").onclick=()=>{catGoT=Date.now();const p=$("catPort")&&$("catPort").value;if(p)send({cmd:"catConnect",port:p,baud:+$("catBaud").value,stopBits:+$("catStop").value,rts:$("catRts").checked,auto:$("catAuto").checked});else send({cmd:"catGo"});$("catGo").textContent=L().catGoing;$("catGo").classList.add("busy")};
 function fillDisp(){$("pkDecay").value=P.pkDecay;$("optPass").checked=P.pass;$("optPlan").checked=P.plan;$("optCenter").checked=P.center;$("optGlow").checked=P.glow}
 for(const [id,key,typ] of [["pkDecay","pkDecay","n"],["optPass","pass","c"],["optPlan","plan","c"],["optCenter","center","c"],["optGlow","glow","c"]] ){
-  $(id).addEventListener("change",e=>{P[key]=typ==="c"?e.target.checked:typ==="n"?(+e.target.value||0):e.target.value;save();$("lgPeak").style.background=P.pkCol})}
+  $(id).addEventListener("change",e=>{P[key]=typ==="c"?e.target.checked:typ==="n"?(+e.target.value||0):e.target.value;save()})}
 let serverCfg=null;
 function applyConfig(c){serverCfg=c;fillCWPort();
   $("catBaud").value=String((c.cat&&c.cat.baud)||38400);$("catStop").value=String((c.cat&&c.cat.stopBits)||2);$("catRts").checked=!!(c.cat&&c.cat.rts);$("catAuto").checked=!!(c.cat&&c.cat.autoConnect);

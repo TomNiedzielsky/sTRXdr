@@ -146,9 +146,7 @@ table.conf td{padding:2px 6px}table.conf input{width:100%}
 .bar2 select{width:auto;max-width:96px}
 .bar2 #gColSel{max-width:70px}
 .bar2 .sp{flex:1 1 0;min-width:0}
-.bar2 .legend{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;gap:8px}
 @container sbar (max-width:900px){
-  .bar2 .legend{display:none}
   .bar2 .grp{padding:0 5px;gap:3px}
   .bar2 .seg.sm button{padding:2px 4px}
   .bar2 .lbl{letter-spacing:.02em}
@@ -265,7 +263,7 @@ header{padding:9px 12px;min-height:56px;align-items:center} /* 2.0.0 p.8: wyższ
 .sw.def{background:repeating-linear-gradient(45deg,var(--panel2) 0 4px,var(--line) 4px 6px)!important}
 .sw.on{outline:2px solid var(--amber);outline-offset:1px}
 .swc{width:24px;height:22px;padding:0;border:1px solid var(--line);border-radius:5px;background:none;cursor:pointer}
-.pkpick{display:inline-flex;align-items:center;gap:6px;margin-left:8px}
+.pkpick .swrow{flex-wrap:nowrap;gap:3px}
 .pkpick .sw{width:12px;height:12px;border-radius:3px}
 #trChat{height:240px;flex:none;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
 #trChat .pskt{white-space:pre-wrap}

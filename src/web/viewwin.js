@@ -14,10 +14,13 @@ function viewWin(f,kax,crop,st){
 // padL – lewy margines (oś poziomów), W – szerokość płótna (te same jednostki co padL).
 function hzToX(hz,vs,span,padL,W){return padL+(hz-vs)/span*(W-padL)}
 function xToHzV(x,vs,span,padL,W){return vs+(x-padL)/(W-padL)*span}
-// 3.0.4: indeksy kropek Peak Hold. Zwykle co sk binów (jak 2.2.0). runs=true (sweep): ramka to schodki
-// z ~75 pomiarów (najbliższy punkt), więc gęste kropki zlewały się w linię – wtedy jedna kropka na środku każdego schodka.
-function pkDotIdx(v,sk,runs){const out=[],n=v.length;
-  for(let i=0;i<n;){if(!runs){out.push(i);i+=sk;continue}
-    let j=i;while(j+1<n&&v[j+1]===v[i])j++;out.push((i+j)>>1);i=j+1}
+// Kropki Peak Hold: lista [bin (może być ułamkowy), wartość]. Zwykle co sk binów (jak 2.2.0, ~3 px).
+// Sweep (3.0.4): ramka to schodki z ~75 pomiarów – kropka na środku każdego schodka;
+// 3.0.5: między sąsiednimi kropkami jeszcze jedna – w połowie odległości, wartość = średnia obu.
+function pkDots(v,sk,src){const out=[],n=v.length;
+  if(src!=="sweep"){for(let i=0;i<n;i+=sk)out.push([i,v[i]]);return out}
+  let p=null;
+  for(let i=0;i<n;){let j=i;while(j+1<n&&v[j+1]===v[i])j++;const c=[(i+j)>>1,v[i]];
+    if(p)out.push([(p[0]+c[0])/2,(p[1]+c[1])/2]);out.push(c);p=c;i=j+1}
   return out}
-if(typeof module!=="undefined")module.exports={viewWin,CROP_HZ,setCropHz,hzToX,xToHzV,pkDotIdx};
+if(typeof module!=="undefined")module.exports={viewWin,CROP_HZ,setCropHz,hzToX,xToHzV,pkDots};
