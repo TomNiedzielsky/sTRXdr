@@ -65,6 +65,11 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   **Zrzuty dla Tomka: zawsze całe okno w Full HD (1920×1080).**
 - **Poprawka Icom (17.12.2026, 3.0.5):** przemiennik FM 10 m – spóźniona odpowiedź radia ze starą częstotliwością
   przesuwała nadawanie (13,974 zamiast 29,520 MHz); test `drv_ic7300_rpt_test.go`. Na liście kontrolnej: sprawdzić na Icomie.
+- **Bezpieczeństwo (plan pkt 2) zrobione 17.12.2026, przed budową 3.0.5:** CSRF – `crossOrigin` w `authMiddleware`
+  (`csrf_test.go`); aktualizacje tylko ze strxdr.netlify.app lub GitHub Releases TomNiedzielsky/sTRXdr + **wymagana suma
+  SHA-256** w `latest.json` (`sha256`, `linux.sha256`, `mac.sha256`; test strony pilnuje od 3.0.5); Android Auto – lista
+  `MediaClients` w `android/core` (RadioService skompiluje się dopiero przy budowie; Gradle tu: Maven Central 429).
+  Następne: porządki (plan pkt 6), potem budowa 3.0.5 na „budujemy”.
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
 ## Wydania
