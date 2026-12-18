@@ -49,3 +49,8 @@ test("dla wyszukiwarek: sitemap, robots.txt, JSON-LD", () => {
   assert.equal(ld.softwareVersion, latest.version, "JSON-LD: inna wersja niż latest.json")
   assert.ok(!/@[a-z0-9-]+\.[a-z]/i.test(m![1]), "JSON-LD nie może zawierać adresu e-mail")
 })
+
+// Google Search Console (18.12.2026): tag weryfikacji musi zostać, inaczej Google straci potwierdzenie właściciela.
+test("tag weryfikacji Google Search Console", () => {
+  assert.ok(html.includes('<meta name="google-site-verification" content="eKkHGC536nGFlRtUZMQ-NSKuUDtZxKqSv7HXc9YHFIA">'))
+})
