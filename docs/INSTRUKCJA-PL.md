@@ -524,6 +524,7 @@ Przycisk **3D** na pasku nad widmem (obok CENTER/FIX) zamienia wodospad na przes
   - **Próg** — korekta progu; poziom szumu program i tak dobiera sam (AUTO),
   - **Siatka głębi**, **Skala S-metra w głębi** (uczy się z S-metra radia — posłuchaj kilku stacji), **Głębia — co stoi w miejscu** (tył / przód),
   - **Ctrl + przeciągnięcie myszą** po widmie przesuwa punkt zbiegu (perspektywę).
+  - **Punkt zbiegu – poziomo**: domyślnie **za VFO** — perspektywa zbiega się na linii VFO, więc stacja dostrojona na wykresie leży w tafli VFO na każdej głębokości, także przy brzegach widma w trybie FIX. **Stały** = położenie z suwaka „Punkt zbiegu – poziomo (%)” (i z Ctrl + myszy).
   - **Zeruj** — wraca do ustawień domyślnych (dobranych pod SSB), **Kopiuj ustawienia** — tekst do wysłania autorowi.
 - Znaki z **DX Clustera** są na małym wykresie u góry — kliknięcie stroi VFO.
 - 3D wymaga karty graficznej z **WebGL2** (każdy współczesny komputer). Przy widmie ze **sweepu S-metrem** 3D jest niedostępne.

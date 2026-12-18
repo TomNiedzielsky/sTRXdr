@@ -524,6 +524,7 @@ The **3D** button on the bar above the spectrum (next to CENTER/FIX) turns the w
   - **Threshold** — a correction; the program picks the noise level by itself (AUTO),
   - **Depth grid**, **S-meter scale in depth** (learns from the radio's S-meter — listen to a few stations), **Depth — what stays fixed** (back / front),
   - **Ctrl + mouse drag** on the spectrum moves the vanishing point (perspective).
+  - **Vanishing point – horizontal**: by default it **follows the VFO** — the perspective converges on the VFO line, so a station tuned on the chart lies in the VFO pane at every depth, also near the spectrum edges in FIX mode. **Fixed** = the position from the "Vanishing point – horizontal (%)" slider (and from Ctrl + mouse).
   - **Reset** — back to the defaults (tuned for SSB), **Copy settings** — text to send to the author.
 - **DX Cluster** calls are on the small graph at the top — a click tunes the VFO.
 - 3D needs a graphics card with **WebGL2** (any modern computer). It is not available with the spectrum from the **S-meter sweep**.

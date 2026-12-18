@@ -54,6 +54,7 @@ const S3OPT=[{k:"s3VfoC",n:"VFO – kolor",ne:"VFO – colour",d:"#ff4d3d",c:1,o
  {k:"s3SmS",n:"Skala S-metra w głębi (kalibrowana S-metrem)",ne:"S-meter scale in depth (calibrated by S-meter)",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
  {k:"s3VfoP",n:"VFO – położenie w przestrzeni",ne:"VFO – position in space",d:"plane",o:[["plane","cała głębia","whole depth"],["back","w głębi (tył)","deep (back)"],["front","z przodu","in front"]]},
  {k:"s3Lbl",n:"Znaki Clustera przy wstędze",ne:"Cluster calls at the signal",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
+ {k:"s3CxV",n:"Punkt zbiegu – poziomo",ne:"Vanishing point – horizontal",d:"vfo",o:[["vfo","za VFO (stacja na VFO w tafli VFO)","follows VFO (station on VFO stays in VFO pane)"],["fix","stały (suwak %)","fixed (slider %)"]]},
  {k:"s3Drag",n:"Punkt zbiegu myszą (Ctrl + przeciągnij)",ne:"Vanishing point by mouse (Ctrl + drag)",d:"on",o:[["off","wył.","off"],["on","wł.","on"]]},
  {k:"s3Fx",n:"Efekt w paśmie odbiornika",ne:"Effect in receiver passband",d:"off",o:[["off","brak","none"],["fire","ogień","fire"],["ice","lód","ice"],["spark","iskry","sparks"]]}];
 const S3D0={};for(const p of [...S3PAR,...S3OPT])S3D0[p.k]=p.d;
@@ -78,10 +79,14 @@ function s3Bands(bins,st,thr,hi,out,o){o=o||{};const n=bins.length;out.fill(0);
   return out}
 // Płaszczyzna VFO na głębokości k: wstęga na częstotliwości VFO (x = xv na osi) leży dokładnie na niej – ten sam rzut.
 function s3PlaneX(xv,k,cx,A=1){return s3Proj(xv,0,k,cx,0,A)[0]}
+// Punkt zbiegu w poziomie. „za VFO” (zgłoszenie Tomka 18.12.2026, FIX): stały punkt zbiegu rozsuwa bliższe (silniejsze) wstęgi
+// od środka, więc przy brzegach widma stacja dostrojona na wykresie stała obok jasnej kreski VFO; gdy punkt zbiegu leży na
+// linii VFO, rzut nie przesuwa jej w poziomie – stacja na VFO jest w tafli na każdej głębokości. „stały” = suwak s3Cx (%).
+function s3VanX(mode,xv,padL,pw,pct){return mode==="fix"||!Number.isFinite(xv)?padL+(pw-padL)*pct:Math.max(padL,Math.min(pw,xv))}
 // głębokość śladu stacji przy binie i (±1 bin) – dla znaku Clustera przy wstędze; -1 = brak stacji
 function s3TrackAt(st,i){let t=-1;for(const tr of st.tr)if(i>=tr.a-1&&i<=tr.b+1)t=Math.max(t,tr.t);return t}
 function s3Shift(st,k){for(const tr of st.tr){tr.a-=k;tr.b-=k}} // strojenie: ślady jadą z widmem
-if(typeof module!=="undefined")module.exports={s3Proj,s3Bands,s3Shift,s3TrackAt,s3PlaneX,S3PAR,S3OPT,S3D0};
+if(typeof module!=="undefined")module.exports={s3Proj,s3Bands,s3Shift,s3TrackAt,s3PlaneX,s3VanX,S3PAR,S3OPT,S3D0};
 
 if(typeof document!=="undefined")(function(){
 Object.assign(T.pl,{s3dTip:"Widmo 3D: mocne wstęgi wychodzą do przodu, słabe zostają w głębi. Klik – strojenie jak w wodospadzie.",
@@ -164,10 +169,10 @@ function lut(){if(!tL)return;const a=new Uint8Array(LUT.buffer.slice(0));gl.bind
 function geo(){const dpr=devicePixelRatio||1,W=wrap.clientWidth,H=wrap.clientHeight,pw=Math.round(W*dpr),ph=Math.round(H*dpr),padL=SPEC_PADL*dpr;
   // opcja „kołysanie”: punkt zbiegu powoli krąży (okres 8 s) – ruch daje oku najsilniejsze wrażenie głębi (paralaksa); 0 = wył.
   const sw=par("s3Sway")/100,t=sw?performance.now()/8000*2*Math.PI:0;
-  return {dpr,pw,ph,padL,cx:padL+(pw-padL)*(par("s3Cx")/100+sw*.12*Math.sin(t)),cy:ph*(par("s3Cy")/100+sw*.12*Math.cos(t)),rowPx:par("s3Row")*(+P.wf||1)*dpr,kmax:par("s3Depth")/100*par("s3Persp"),get A(){return P.s3Anch==="front"?1-this.kmax:1}}}
+  return {dpr,pw,ph,padL,cx:s3VanX(P.s3CxV||S3D0.s3CxV,hzToX(view.cv,view.cs,view.span,padL,pw),padL,pw,par("s3Cx")/100)+(pw-padL)*sw*.12*Math.sin(t),cy:ph*(par("s3Cy")/100+sw*.12*Math.cos(t)),rowPx:par("s3Row")*(+P.wf||1)*dpr,kmax:par("s3Depth")/100*par("s3Persp"),get A(){return P.s3Anch==="front"?1-this.kmax:1}}}
 function draw(){
   const g=geo(),[lo,hi]=wfLevels();
-  const key=[top,filled,view.cs|0,view.span|0,g.pw,g.ph,P.wf,S3PAR.map(p=>P[p.k]).join(),P.palette,P.lookBg,view.cv|0,curMode,P.s3VfoC,P.s3VfoBw,P.s3VfoR,passband(curMode).join(),P.s3Fx,P.s3VfoP,P.s3Anch,P.s3SmS,smFit?Math.round(smFit.a*100)+"/"+Math.round(smFit.b):"",P.s3Lbl,P.s3Lbl==="on"?spots.length+"/"+spotNow:"",lo|0,hi|0,hover&&hover.el===wf?hover.x:"",par("s3Sway")?g.cx|0:"",par("s3Sway")?g.cy|0:""].join("|");
+  const key=[top,filled,view.cs|0,view.span|0,g.pw,g.ph,P.wf,S3PAR.map(p=>P[p.k]).join(),P.palette,P.lookBg,view.cv|0,curMode,P.s3VfoC,P.s3VfoBw,P.s3VfoR,passband(curMode).join(),P.s3Fx,P.s3VfoP,P.s3CxV,P.s3Anch,P.s3SmS,smFit?Math.round(smFit.a*100)+"/"+Math.round(smFit.b):"",P.s3Lbl,P.s3Lbl==="on"?spots.length+"/"+spotNow:"",lo|0,hi|0,hover&&hover.el===wf?hover.x:"",par("s3Sway")?g.cx|0:"",par("s3Sway")?g.cy|0:""].join("|");
   if(key===lastKey&&!dirty)return;lastKey=key;dirty=false;
   for(const c of [cv,ov])if(c.width!==g.pw||c.height!==g.ph){c.width=g.pw;c.height=g.ph}
   const vis=Math.min(filled,Math.ceil(g.ph/g.rowPx)+1);

@@ -75,4 +75,12 @@ ok(S3D0.s3Shadow===0&&S3D0.s3Far===0&&S3D0.s3Mtn===0&&S3D0.s3Lbl==="off"&&S3D0.s
   const f=s3SmFit(c);ok(f&&near(f.a,0.5,0.03),"nachylenie "+(f&&f.a));ok(f&&near(s3SmLevel(f,-73),154,3),"poziom S9 "+(f&&s3SmLevel(f,-73)));
   const d=s3SmNew();for(let i=0;i<400;i++)s3SmAdd(d,100+rnd()*2,130);ok(s3SmFit(d)===null,"stała stacja – bez skali");
   const {S3D0}=require("../web/spec3d.js");ok(S3D0.s3SmS==="off","skala S domyślnie wył.")}
+// zgłoszenie Tomka 18.12.2026 (FIX): stacja dostrojona przy brzegu widma, wstęga blisko (k>0) – przy stałym punkcie
+// zbiegu (50%) leży obok kreski VFO; przy punkcie zbiegu „za VFO” zawsze na niej
+{const {s3VanX}=require("../web/spec3d.js"),pw=1600,pl=36,xv=hzToX(vs+5000,vs,sp,pl,pw),k=0.3;
+ const cFix=s3VanX("fix",xv,pl,pw,0.5),cV=s3VanX("vfo",xv,pl,pw,0.5);
+ ok(Math.abs(s3Proj(xv,100,k,cFix,0)[0]-xv)>50,"stały punkt zbiegu: wstęga przy brzegu przesunięta od VFO");
+ for(const kk of [0,0.1,0.3])ok(near(s3Proj(xv,100,kk,cV,0)[0],xv),"za VFO: stacja na VFO na głębokości "+kk);
+ ok(near(cFix,pl+(pw-pl)*0.5),"stały = suwak %");ok(s3VanX("vfo",-500,pl,pw,0.5)===pl,"VFO poza widmem → brzeg");
+ ok(near(s3VanX("vfo",NaN,pl,pw,0.25),pl+(pw-pl)*0.25),"brak VFO → suwak")}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("spec3d OK");
