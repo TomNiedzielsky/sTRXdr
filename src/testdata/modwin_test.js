@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // node testdata/modwin_test.js – 3.1.0: odczepiane moduły (web/modwin.js): położenie na ekranie i magnes.
-const {modScreenRect,modOver,modSnapStep,MOD_SNAP_MS}=require("../web/modwin.js");let fails=0;
+const {modScreenRect,modOver,modSnapStep,MOD_SNAP_MS,MOD_TABS}=require("../web/modwin.js");let fails=0;
 const ok=(c,m)=>{if(!c){console.log("FAIL",m);fails++}};
 // okno Chrome na drugim monitorze (x=1920), pasek tytułu 31 px, ramka 0; element 100 px od lewej i 80 px od góry treści
 const w={screenX:1920,screenY:0,outerWidth:1440,outerHeight:951,innerWidth:1440,innerHeight:920};
@@ -25,4 +25,7 @@ ok(modSnapStep(st,{...P,moved:false},T,5000)==="","świeżo otwarte – nadal ni
 ok(modSnapStep(st,{...P,fs:true},T,9000)==="","pełny ekran – nie przypina");
 ok(modSnapStep(st,{...P,x:1920},T,9000)===""&&st.at===0,"poza miejscem – nic");
 ok(modSnapStep(st,null,T,9000)==="","brak danych z okna modułu");
+// etap 2: zakładki z nadawaniem (TX) i moduły emisji (jeden naraz) zostają w głównym oknie
+for(const t of ["tx","cw","ft8","psk31","rtty","sstv","fm","winlink"])ok(!MOD_TABS.includes(t),"nie do odczepienia: "+t);
+ok(MOD_TABS.includes("audio")&&MOD_TABS.includes("dx"),"AUDIO i DX do odczepienia");
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("modwin OK");

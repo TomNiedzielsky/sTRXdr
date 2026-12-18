@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Odczepiane moduły (3.1.0): widmo w osobnym oknie (inny monitor, pełny ekran).
-// Okno modułu = ten sam program z ?mod=spec, ale bez audio, mikrofonu i PTT (hello host:false, strażnicy w panel.js).
+// Odczepiane moduły (3.1.0): widmo (etap 1) i zakładki prawego panelu (etap 2) w osobnych oknach (inny monitor, pełny ekran).
+// Okno modułu = ten sam program z ?mod=spec / ?mod=audio…, ale bez audio, mikrofonu i PTT (hello host:false, strażnicy w panel.js).
+// Zakładki TX i EMISJE zostają w głównym oknie (mają przyciski nadawania).
 // Magnes: okno modułu zatrzymane na 0,6 s nad swoim miejscem w głównym oknie wraca do programu. Zamknięcie okna też.
 // Główne okno ↔ okno modułu: BroadcastChannel „strx-mod” (pozycja co 250 ms, puls główne okna co 1 s).
 const MODV=(typeof location!=="undefined"&&new URLSearchParams(location.search).get("mod"))||"";
-const MOD_SNAP_MS=600,MOD_LOST_MS=3000;
+const MOD_SNAP_MS=600,MOD_LOST_MS=3000,MOD_TABS=["dx","audio","qmb","log","sweep"];
 
 // Prostokąt elementu na ekranie (px CSS ekranu): r = getBoundingClientRect, w = okno (screenX, outer*, inner*), z = zoom strony.
 function modScreenRect(r,w,z){z=z||1;const bx=Math.max(0,(w.outerWidth-w.innerWidth*1)/2),by=Math.max(0,w.outerHeight-w.innerHeight-bx);
@@ -20,30 +21,40 @@ function modSnapStep(st,p,t,now){
   if(key!==st.key){st.key=key;st.at=now;return "hot"}
   return now-st.at>=MOD_SNAP_MS?"dock":"hot"}
 
-if(typeof module!=="undefined")module.exports={modScreenRect,modOver,modSnapStep,MOD_SNAP_MS};
+if(typeof module!=="undefined")module.exports={modScreenRect,modOver,modSnapStep,MOD_SNAP_MS,MOD_TABS};
 else{
-  if(MODV)document.body.classList.add("modv","modv-"+MODV);
+  if(MODV)document.body.classList.add("modv","modv-"+(MODV==="spec"?"spec":"tab"));
   window.addEventListener("DOMContentLoaded",()=>{
-    Object.assign(T.pl,{modOut:"Odczep widmo do osobnego okna (kliknij albo wyciągnij poza okno)",modPh:"Widmo jest w osobnym oknie",
-      modPhHot:"Puść, aby przypiąć widmo",modBack:"Przywróć widmo",modFs:"Pełny ekran (Esc – wyjście)",modDock:"Przypnij widmo z powrotem do programu",
-      modTitle:"widmo",modBlocked:"Chrome zablokował nowe okno – zezwól na wyskakujące okna dla sTRXdr"});
-    Object.assign(T.en,{modOut:"Detach the spectrum to a separate window (click or drag it out of the window)",modPh:"The spectrum is in a separate window",
-      modPhHot:"Release to dock the spectrum",modBack:"Restore the spectrum",modFs:"Full screen (Esc to exit)",modDock:"Dock the spectrum back into the program",
-      modTitle:"spectrum",modBlocked:"Chrome blocked the new window – allow pop-ups for sTRXdr"});
-    const bc=new BroadcastChannel("strx-mod"),bar=document.querySelector("main .bar"),mkBtn=(txt,tip)=>{const b=document.createElement("button");
-      b.className="btn sm modbtn";b.textContent=txt;b.dataset.ti=tip;b.title=lx(tip);bar.appendChild(b);return b};
-    // ustawienia z drugiego okna (ten sam localStorage): bez tego okna nadpisywałyby sobie nawzajem zmiany
-    window.addEventListener("storage",e=>{if(e.key!=="sTRXdr"||!e.newValue)return;try{Object.assign(P,JSON.parse(e.newValue))}catch(_){return}
-      (window.SEGU||[]).forEach(f=>f());$("lo").value=P.lo;$("hi").value=P.hi;$("palSel").value=P.palette;buildLUT();window.applyLayout&&applyLayout()});
-    if(MODV)modChild(bc,mkBtn);else modMain(bc,mkBtn);
+    Object.assign(T.pl,{modOut:"Odczep widmo do osobnego okna (kliknij albo wyciągnij poza okno)",modOutTab:"Odczep tę zakładkę do osobnego okna (kliknij albo wyciągnij poza okno)",
+      modPh:"Widmo jest w osobnym oknie",modPhHot:"Puść, aby przypiąć",modBack:"Przywróć widmo",modFs:"Pełny ekran (Esc – wyjście)",
+      modDock:"Przypnij z powrotem do programu",modTitle:"widmo",modBlocked:"Chrome zablokował nowe okno – zezwól na wyskakujące okna dla sTRXdr"});
+    Object.assign(T.en,{modOut:"Detach the spectrum to a separate window (click or drag it out of the window)",modOutTab:"Detach this tab to a separate window (click or drag it out of the window)",
+      modPh:"The spectrum is in a separate window",modPhHot:"Release to dock",modBack:"Restore the spectrum",modFs:"Full screen (Esc to exit)",
+      modDock:"Dock back into the program",modTitle:"spectrum",modBlocked:"Chrome blocked the new window – allow pop-ups for sTRXdr"});
+    const bc=new BroadcastChannel("strx-mod");
+    // ustawienia z drugiego okna (ten sam localStorage): bez tego okna nadpisywałyby sobie nawzajem zmiany; zakładka (side) – każde okno swoja
+    window.addEventListener("storage",e=>{if(e.key!=="sTRXdr"||!e.newValue)return;const side=P.side;try{Object.assign(P,JSON.parse(e.newValue))}catch(_){return}P.side=side;
+      (window.SEGU||[]).forEach(f=>f());$("lo").value=P.lo;$("hi").value=P.hi;$("palSel").value=P.palette;buildLUT();window.applyLayout&&applyLayout();
+      if(!MODV&&typeof host!=="undefined"){host.setDSP(dspParams());syncDock()}}); // AUDIO w osobnym oknie – dźwięk gra w głównym
+    if(MODV)modChild(bc);else modMain(bc);
     applyLang();
   });
 }
+const modBtn=(par,txt,tip)=>{const b=document.createElement("button");b.className="btn sm modbtn";b.textContent=txt;b.dataset.ti=tip;b.title=lx(tip);par.appendChild(b);return b};
+const modName=m=>m==="spec"?lx("modTitle"):((document.querySelector('#sideTabs [data-v="'+m+'"]')||{}).textContent||m);
 
-// ---------- okno modułu (widmo) ----------
-function modChild(bc,mkBtn){
-  document.title="sTRXdr – "+lx("modTitle");
-  const fs=mkBtn("⛶","modFs"),dk=mkBtn("⤓","modDock");
+// ---------- okno modułu ----------
+function modChild(bc){
+  let bar=document.querySelector("main .bar");
+  if(MODV!=="spec"){ // zakładka: tylko jej panel, pasek z nazwą u góry
+    P.side=MODV;document.querySelectorAll('#side [id^="pane-"]').forEach(p=>p.classList.toggle("on",p.id==="pane-"+MODV));
+    bar=document.createElement("div");bar.className="modbar";bar.innerHTML="<b>"+esc(modName(MODV))+'</b><span class="sp"></span>';$("side").prepend(bar);
+    if(MODV==="log"&&typeof loadLog==="function")loadLog();
+    $("sideTabs").dispatchEvent(new MouseEvent("click")); // odświeżenia zakładki jak po jej wybraniu (QMB, SWEEP…)
+    $("aStart").onclick=()=>bc.postMessage({t:"do",id:"aStart",mod:MODV}); // start/stop odbioru – w głównym oknie
+  }
+  document.title="sTRXdr – "+modName(MODV);
+  const fs=modBtn(bar,"⛶","modFs"),dk=modBtn(bar,"⤓","modDock");
   fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
   dk.onclick=()=>window.close();
   const p0=[screenX,screenY].join(",");let last="",lastT=0,mainT=Date.now(),moved=false;
@@ -52,37 +63,58 @@ function modChild(bc,mkBtn){
     const k=JSON.stringify(p);if(k!==last||now-lastT>500){bc.postMessage(p);last=k;lastT=now}
     if(now-mainT>MOD_LOST_MS)window.close(); // główne okno zamknięte – moduł też
   },250);
-  bc.onmessage=e=>{const m=e.data||{};if(m.t==="hb")mainT=Date.now();if(m.t==="dock"&&m.mod===MODV)window.close()};
+  bc.onmessage=e=>{const m=e.data||{};if(m.t==="hb")mainT=Date.now();if(m.t==="am")aMeters=m.m;if(m.t==="dock"&&m.mod===MODV)window.close()};
   window.addEventListener("pagehide",()=>bc.postMessage({t:"bye",mod:MODV}));
 }
 
 // ---------- główne okno ----------
-function modMain(bc,mkBtn){
+function modMain(bc){
   const ph=document.createElement("div");ph.id="modPh";ph.innerHTML='<b data-i="modPh"></b><button class="btn" data-i="modBack"></button>';
   document.querySelector("main").appendChild(ph);
-  const st={at:0,key:""};let win=null,seen=0,lastPos=null;
-  const out=on=>{document.body.classList.toggle("specOut",on);if(!on){ph.classList.remove("hot");lastPos=null}
-    const was=!!(P.mods&&P.mods.spec);if(on!==was){P.mods=Object.assign({},P.mods);if(on)P.mods.spec=1;else delete P.mods.spec;save()}};
-  const dock=()=>{bc.postMessage({t:"dock",mod:"spec"});try{win&&win.close()}catch(_){}win=null;out(false)};
-  ph.querySelector("button").onclick=dock;
-  const open=(x,y)=>{const r=modScreenRect(document.querySelector("main").getBoundingClientRect(),window,1),w=Math.round(r.w),h=Math.round(r.h+40);
-    if(x==null){x=r.x+40;y=r.y+40}
-    win=window.open(location.pathname+"?mod=spec","strx-spec",`popup,left=${Math.round(x)},top=${Math.round(y)},width=${w},height=${h}`);
-    if(win){seen=Date.now()+5000;out(true)}else showToast(lx("modBlocked"),true)}; // +5 s: okno modułu jeszcze się ładuje
+  const phS=document.createElement("div");phS.id="modPhSide";phS.innerHTML="<b></b>";$("side").appendChild(phS);
+  const M={}; // mod → {win, seen, pos, st}
+  const isOut=m=>!!M[m];
+  const tabBtn=m=>document.querySelector('#sideTabs [data-v="'+m+'"]');
+  const target=m=>modScreenRect((m==="spec"?ph:$("side")).getBoundingClientRect(),window,1);
+  const firstTab=()=>[...document.querySelectorAll("#sideTabs>button")].find(b=>!b.classList.contains("modHid")&&b.dataset.v);
+  const mark=(m,on)=>{const was=!!(P.mods&&P.mods[m]);if(on!==was){P.mods=Object.assign({},P.mods);if(on)P.mods[m]=1;else delete P.mods[m];save()}};
+  const out=(m,on)=>{
+    if(on){M[m]=M[m]||{win:null,seen:Date.now()+5000,pos:null,st:{at:0,key:""}}}else delete M[m];
+    if(m==="spec"){document.body.classList.toggle("specOut",on);if(!on)ph.classList.remove("hot")}
+    else{const b=tabBtn(m);if(b)b.classList.toggle("modHid",on);
+      if(on&&P.side===m){const f=firstTab();if(f)f.click()}
+      if(!on&&b)b.click()} // wraca na swoje miejsce i od razu widać zakładkę
+    mark(m,on);tabUpd()};
+  const dock=m=>{bc.postMessage({t:"dock",mod:m});const s=M[m];try{s&&s.win&&s.win.close()}catch(_){}out(m,false)};
+  ph.querySelector("button").onclick=()=>dock("spec");
+  const open=(m,x,y)=>{const r=modScreenRect((m==="spec"?document.querySelector("main"):$("side")).getBoundingClientRect(),window,1);
+    const w=Math.round(Math.max(r.w,m==="spec"?0:420)),h=Math.round(r.h+40);if(x==null){x=r.x+40;y=r.y+40}
+    const win=window.open(location.pathname+"?mod="+m,"strx-"+m,`popup,left=${Math.round(x)},top=${Math.round(y)},width=${w},height=${h}`);
+    if(!win){showToast(lx("modBlocked"),true);return}
+    out(m,true);M[m].win=win};
   // przycisk ⧉: klik = odczep obok; przeciągnięcie poza okno = odczep w miejscu puszczenia
-  const b=mkBtn("⧉","modOut");let drag=false;
-  b.addEventListener("pointerdown",e=>{drag=true;b.setPointerCapture(e.pointerId)});
-  b.addEventListener("pointerup",e=>{if(!drag)return;drag=false;
-    const outside=e.clientX<0||e.clientY<0||e.clientX>innerWidth||e.clientY>innerHeight;
-    if(outside)open(e.screenX-200,e.screenY-20);else open()});
-  bc.onmessage=e=>{const m=e.data||{};if(m.mod!=="spec")return;
-    if(m.t==="bye"){out(false);return}
-    if(m.t!=="pos")return;seen=Date.now();lastPos=m;if(!document.body.classList.contains("specOut"))out(true)};
-  setInterval(()=>{
-    if(!document.body.classList.contains("specOut"))return;
-    if(win&&win.closed||Date.now()-seen>MOD_LOST_MS){win=null;out(false);return}
-    const t=modScreenRect(ph.getBoundingClientRect(),window,1),r=document.visibilityState==="visible"?modSnapStep(st,lastPos,t,Date.now()):"";
-    ph.classList.toggle("hot",!!r);ph.querySelector("b").textContent=lx(r?"modPhHot":"modPh");
-    if(r==="dock")dock()},150);
+  const grab=(b,mod)=>{let drag=false;
+    b.addEventListener("click",e=>e.stopPropagation()); // nie przełączaj zakładki (pasek #sideTabs)
+    b.addEventListener("pointerdown",e=>{drag=true;b.setPointerCapture(e.pointerId)});
+    b.addEventListener("pointerup",e=>{if(!drag)return;drag=false;const m=mod();if(!m)return;
+      if(e.clientX<0||e.clientY<0||e.clientX>innerWidth||e.clientY>innerHeight)open(m,e.screenX-200,e.screenY-20);else open(m)})};
+  grab(modBtn(document.querySelector("main .bar"),"⧉","modOut"),()=>"spec");
+  const tb=modBtn($("sideTabs"),"⧉","modOutTab");tb.classList.add("modTabBtn");
+  const tabUpd=()=>{tb.hidden=!MOD_TABS.includes(P.side)||isOut(P.side)};
+  $("sideTabs").addEventListener("click",()=>setTimeout(tabUpd));tabUpd();
+  grab(tb,()=>MOD_TABS.includes(P.side)?P.side:"");
+  bc.onmessage=e=>{const m=e.data||{};const k=m.mod;if(!k||!(k==="spec"||MOD_TABS.includes(k)))return;
+    if(m.t==="bye"){if(isOut(k))out(k,false);return}
+    if(m.t==="do"&&m.id==="aStart"){$("aStart").click();return}
+    if(m.t!=="pos")return;if(!isOut(k))out(k,true);M[k].seen=Date.now();M[k].pos=m};
+  setInterval(()=>{let hotSide="";
+    for(const m of Object.keys(M)){const s=M[m];
+      if(s.win&&s.win.closed||Date.now()-s.seen>MOD_LOST_MS){out(m,false);continue}
+      const r=document.visibilityState==="visible"?modSnapStep(s.st,s.pos,target(m),Date.now()):"";
+      if(m==="spec"){ph.classList.toggle("hot",!!r);ph.querySelector("b").textContent=r?lx("modPhHot")+": "+modName(m):lx("modPh")}else if(r)hotSide=m;
+      if(r==="dock")dock(m)}
+    phS.classList.toggle("hot",!!hotSide);if(hotSide)phS.querySelector("b").textContent=lx("modPhHot")+": "+modName(hotSide);
+  },150);
   setInterval(()=>bc.postMessage({t:"hb"}),1000);
+  setInterval(()=>{if(M.audio&&typeof aMeters!=="undefined"&&aMeters)bc.postMessage({t:"am",mod:"audio",m:aMeters})},50); // mierniki i widmo audio
 }

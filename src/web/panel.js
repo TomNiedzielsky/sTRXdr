@@ -185,7 +185,7 @@ window.onMsg=m=>{
 };
 window.onBin=(t,buf)=>{if(t===0x4d)host.remoteMic(buf)};
 window.onConfig=c=>{fillServerCfg(c);applyTxAudio()};
-window.onWsOpen=()=>{send({cmd:"hello",role:"pc",host:!MODV,audio:false,name:MODV?"PC "+MODV:"PC"});}; // 3.1.0: okno modułu (modwin.js) nie przejmuje audio
+window.onWsOpen=()=>{send({cmd:"hello",role:"pc",host:!MODV,audio:false,name:MODV?"PC "+MODV:"PC",maxFps:MODV&&MODV!=="spec"?1:0});}; // 3.1.0: okno modułu (modwin.js) nie przejmuje audio
 window.onWsClose=()=>{pttRelease("ws")};
 
 // ---------------- Audio (host) ----------------

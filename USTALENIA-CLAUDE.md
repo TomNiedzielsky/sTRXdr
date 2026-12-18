@@ -104,6 +104,10 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 - **Odczepiane moduły – etap 1 (widmo) zrobiony 18.12:** `web/modwin.js` – przycisk ⧉ (klik / wyciągnięcie poza okno),
   okno `?mod=spec` (bez audio/mikrofonu/PTT, `hello host:false`), ⛶ pełny ekran, ⤓ przypnij; magnes = okno zatrzymane 0,6 s
   nad miejscem widma; zamknięcie okna = powrót; ustawienia synchronizowane przez zdarzenie `storage`. Dalej: etap 2 zakładki,
+  **Etap 2 (18.12) zrobiony:** zakładki DX, AUDIO, QMB, LOG, SWEEP (`MOD_TABS`) – ⧉ na pasku zakładek, okno `?mod=audio`…
+  (maxFps 1), mierniki audio z głównego okna przez BroadcastChannel, „Start odbioru” wykonuje główne okno; magnes = prawy panel.
+  **TX i EMISJE nie do odczepienia** (nadawanie; zasada Tomka: jeden moduł emisji naraz – przy zmianie trzeba wyłączyć poprzedni).
+  Prośba Tomka 18.12: po odczepieniu widma ułożyć zakładki prawego panelu równo w miejscu widma (etap 2b).
   etap 3 zapamiętanie układu (popupy przy starcie → może `--disable-popup-blocking` w `window.go`, drugi monitor → zgoda Chrome).
 - **Zgłoszenie SQ9PG (Paweł, 18.12): macOS + IC-7300MK2** – brak wodospadu, reszta działa; program zaleca prędkość CI-V,
   której nie ma w menu radia. **Poprawione 18.12** (instrukcja CI-V MK2 z northcom.se: USB-C, prędkość tylko dla [REMOTE],

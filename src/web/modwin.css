@@ -7,3 +7,15 @@ body.modv:fullscreen,body.modv :fullscreen{padding:0}
 body.specOut #modPh{display:flex}
 #modPh.hot{outline:3px dashed var(--green,#2fd07a);outline-offset:-8px;background:color-mix(in srgb,var(--green,#2fd07a) 14%,var(--panel));color:var(--txt)}
 .modbtn{margin-left:2px}
+/* etap 2: zakładka w osobnym oknie (?mod=audio…) i jej miejsce w głównym oknie */
+body.modv-tab>.work>main,body.modv-tab #sideTabs{display:none!important}
+body.modv-tab #side{display:flex!important;width:auto;flex:1}
+.modbar{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.modbar .sp{flex:1}
+#sideTabs .modHid{display:none}
+#sideTabs .modTabBtn{margin-left:auto}
+#side{position:relative}
+#modPhSide{display:none;position:absolute;inset:0;z-index:40;border-radius:8px;align-items:center;justify-content:center;text-align:center;padding:10px;
+  outline:3px dashed var(--green,#2fd07a);outline-offset:-8px;background:color-mix(in srgb,var(--green,#2fd07a) 14%,var(--panel));color:var(--txt)}
+#modPhSide.hot{display:flex}
+#modPhSide b{font-size:15px}
