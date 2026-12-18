@@ -249,7 +249,7 @@ Element size: ⚙ Settings → Appearance → **Interface scale** and **Side pan
 
 - **FTDX10** — test radio. It sends no spectrum over USB; get spectrum and waterfall from an **external SDR** (e.g. after adding a hardware IF output), from the **S-meter sweep**, or run without spectrum. CAT: 38400, Enhanced COM.
 - **FTDX3000** — CAT over USB (Enhanced COM); spectrum from an external SDR (the radio has IF / RX OUT) or the S-meter sweep.
-- **IC-7300MK2** — CI-V, default address **B6h**; spectrum from the radio (CI-V 27).
+- **IC-7300MK2** — CI-V, default address **B6h**; spectrum from the radio (CI-V 27). Connected over USB-C: there is no baud rate to set in the radio (the CI-V Baud Rate menu applies only to the REMOTE jack); leave 115200 in the program; port = the radio's CI-V port (USB A).
 - **IC-7610** — CI-V, default address **98h**; spectrum from the radio (CI-V 27), ATT 6/12/18 dB.
 
 **Other radio (Hamlib)** — for transceivers not on the list. ⚙ Settings → Radio → **Other radio (Hamlib)**:

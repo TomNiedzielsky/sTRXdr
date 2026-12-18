@@ -249,7 +249,7 @@ Modele **FTDX10, FTDX3000, IC-7300MK2 i IC-7610** są obsługiwane w **fazie bet
 
 - **FTDX10** — radio testowe. Nie wysyła widma przez USB; widmo i wodospad uzyskasz z **zewnętrznego SDR** (np. po dołożeniu sprzętowego wyjścia IF), z **przemiatania S-metrem** albo bez widma. CAT: 38400, Enhanced COM.
 - **FTDX3000** — CAT przez USB (Enhanced COM); widmo z zewnętrznego SDR (radio ma wyjście IF / RX OUT) albo przemiatanie S-metrem.
-- **IC-7300MK2** — CI-V, domyślny adres **B6h**; widmo z radia (CI-V 27).
+- **IC-7300MK2** — CI-V, domyślny adres **B6h**; widmo z radia (CI-V 27). Połączenie przez USB-C: w radiu nie ustawia się prędkości (menu CI-V Baud Rate dotyczy tylko gniazda REMOTE), w programie zostaw 115200; port = CI-V radia (USB A).
 - **IC-7610** — CI-V, domyślny adres **98h**; widmo z radia (CI-V 27), ATT 6/12/18 dB.
 
 **Inne radio (Hamlib)** — dla transceiverów spoza listy. ⚙ Ustawienia → Radio → **Inne radio (Hamlib)**:

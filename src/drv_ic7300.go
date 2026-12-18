@@ -58,7 +58,7 @@ var icProf7300MK2 = &icProf{id: "ic7300mk2", model: "Icom IC-7300MK2", addr: 0xB
 	modEnc: map[string]byte{"0": 0x00, "1": 0x01, "2": 0x02, "3": 0x03},
 	modDec: map[byte]string{0x00: "0", 0x01: "1", 0x02: "2", 0x03: "3", 0x04: "0", 0x05: "0"},
 	att:    []byte{0x00, 0x20}, attL: []string{"OFF", "20 dB"}, vfoEq: 0xA0, vid: "0C26",
-	notes: []string{"IC-7300MK2 (beta): port USB (A) = CI-V. Widmo CI-V (27 00) przy CI-V USB Baud Rate 115200.",
+	notes: []string{"IC-7300MK2 (beta): port USB (A) = CI-V. Widmo CI-V (27 00) przez USB-C włącza program; prędkości w radiu nie ustawia się (menu prędkości dotyczy tylko gniazda REMOTE).",
 		"Port COM wskaż ręcznie, jeśli program nie wybierze go sam."}}
 
 // IC-7610 (beta): IC-7610 CI-V Reference Guide: domyślny adres 98h; 27 00/14/15 – bajt odbiornika 00 = MAIN (program

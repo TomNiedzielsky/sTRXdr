@@ -176,11 +176,20 @@ func (ICScopeSource) Run(stop <-chan struct{}, h *Hub) {
 			if !rigState().Connected {
 				h.SetState("wait", "icscope", "IC-7300 niepołączone (CAT)")
 			} else {
-				h.SetState("error", "icscope_nodata", "Brak danych widma z IC-7300: MENU > SET > Connectors > CI-V: CI-V USB Port = Unlink from [REMOTE], CI-V USB Baud Rate = 115200, ustaw 115200 bd w programie")
+				h.SetState("error", "icscope_nodata", icScopeNoData(getConfig().Radio.Model))
 				cat.civScope(true)
 			}
 		}
 	}
+}
+
+// icScopeNoData: opis braku danych widma CI-V. IC-7300MK2 (USB-C) nie ma w menu „CI-V USB Baud Rate” ani „Unlink”
+// (CI-V Reference Guide MK2: prędkość tylko dla [REMOTE]; 27 11 działa przez [USB] i [LAN]) – zgłoszenie SQ9PG.
+func icScopeNoData(model string) string {
+	if model == "ic7300mk2" {
+		return "Brak danych widma z IC-7300MK2: wybierz w programie port CI-V radia (USB A) i sprawdź, czy na ekranie radia jest widmo (SCOPE)"
+	}
+	return "Brak danych widma z IC-7300: MENU > SET > Connectors > CI-V: CI-V USB Port = Unlink from [REMOTE], CI-V USB Baud Rate = 115200, ustaw 115200 bd w programie"
 }
 
 // civScope: włącz/wyłącz wysyłanie danych widma (27 10 01 + 27 11 01 / 27 11 00) – tylko IC-7300.
