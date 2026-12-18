@@ -166,7 +166,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   (8) **porządek w „Regulacjach 3D”** – wyrzucić ok. połowy opcji (prawie bez efektu / trudne w użyciu; listę pokazać Tomkowi).
   **Ustalenie 18.12 (tor audio emisji cyfrowych):** odbiór – dekodery FT8/PSK/RTTY/SSTV/CW biorą dźwięk PRZED filtrami (`raw16`;
   CW opcja `cwRaw`), głośnik/skrzynka po filtrach. Nadawanie – FT8/PSK/RTTY/SSTV (ramka 'T', `ft8Play` → `keyGate`) idą PRZEZ
-  filtr TX 120–2900 Hz i kompresor TX (gdy wł.) jak mikrofon. Rekomendacja: cyfra z pominięciem filtra i kompresora (czeka na decyzję Tomka).
+  filtr TX 120–2900 Hz i kompresor TX (gdy wł.) jak mikrofon. **Poprawione 18.12 (zgoda Tomka):** cyfra przez `digGate` prosto do wyjścia
+  (bez filtra/kompresora programu; PROC radia jak dotąd PL001), mikrofon i F1–F4 bez zmian; test `testdata/txdigi_test.js`.
   Poza 3.2 (później): profile radiów, rotor, SCU-LAN10, doradca pasma, płynny S-metr Wear.
 - **3.3.0 (decyzja Tomka 18.12):** „Asystent fonii”: napis z mowy (whisper) do fragmentu z czarnej skrzynki (cofanie odbioru JUŻ JEST: `audio.go` bb 60 s, ⏪ 10/30 s), znak z fonii
   → podświetlenie + dane + pole logu, podpisane stacje na wodospadzie/3D, powiadomienia na zegarku/w aucie (nowy DXCC, lista znaków).

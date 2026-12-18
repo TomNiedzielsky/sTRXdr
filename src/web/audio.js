@@ -199,8 +199,10 @@ class S710Host {
       const remGate = ctx.createGain(); remGate.gain.value = 0; player.connect(remGate); remGate.connect(gate);
       // keyer
       const keyGate = ctx.createGain(); keyGate.gain.value = 0; keyGate.connect(gate);
+      // emisje cyfrowe (FT8/PSK31/RTTY/SSTV): prosto do wyjścia, bez filtra pasma TX i kompresora (jak WSJT-X) – ta sama bramka PTT co keyer
+      const digGate = ctx.createGain(); digGate.gain.value = 0; digGate.connect(out);
       // monitor (podsłuch nadawania w słuchawkach PC – opcjonalny)
-      this.tx = { ctx, gate, micGate, remGate, keyGate, player, micStream, cap, out, micGain, comp, hp, lp, outDev: opts.outDev || "", micDev: opts.micDev || "" };
+      this.tx = { ctx, gate, micGate, remGate, keyGate, digGate, player, micStream, cap, out, micGain, comp, hp, lp, outDev: opts.outDev || "", micDev: opts.micDev || "" };
       if (ctx.state === "suspended") { try { await ctx.resume(); } catch (e) { } }
       this.state.tx = ctx.state === "running" ? "on" : (ctx.state === "suspended" ? "suspended" : "on"); this.state.txErr = "";
       if (this._lastPtt) this.applyPTT(this._lastPtt, this._myId); // tor odtworzony w trakcie PTT (np. keyer) – bramki jak trzeba
@@ -219,7 +221,7 @@ class S710Host {
     const t = this.tx; if (!t) return;
     const now = t.ctx.currentTime, set = (g, on) => g.gain.setTargetAtTime(on ? 1 : 0, now, 0.004);
     const g = S710A.txGates(ptt, myId), on = g.gate, remote = g.rem, keyer = g.key;
-    set(t.gate, g.gate); set(t.micGate, g.mic); set(t.remGate, g.rem); set(t.keyGate, g.key); set(t.out, g.out && !this.txSilent);
+    set(t.gate, g.gate); set(t.micGate, g.mic); set(t.remGate, g.rem); set(t.keyGate, g.key); if (t.digGate) set(t.digGate, g.key); set(t.out, g.out && !this.txSilent);
     this._txOutLink(g.out && !this.txSilent);
     if (!remote) t.player.port.postMessage({ t: "flush" });
     if (!keyer) this.stopKeyer(false);
@@ -253,14 +255,14 @@ class S710Host {
     } catch (e) { send({ cmd: "keyerDone" }); this.h.toast("Keyer: " + e.message, true); }
   }
   stopKeyer(notify) { if (this.keyerSrc) { const s = this.keyerSrc; this.keyerSrc = null; try { s.stop(); } catch (e) { } } clearInterval(this.keyerTimer); }
-  // ---------- FT8: sygnał z serwera ('T' + opóźnienie ms + PCM16 16 kHz) przez tor keyera ----------
+  // ---------- FT8/PSK31/RTTY/SSTV: sygnał z serwera ('T' + opóźnienie ms + PCM16 16 kHz) – bramka cyfrowa (bez filtra TX i kompresora) ----------
   ft8Play(buf, send) {
     if (!this.tx) { send({ cmd: "keyerDone" }); this.h.toast(lx("ft8NoOut"), true); return; }
     const dv = new DataView(buf), delay = Number(dv.getBigInt64(1, true)), n = (buf.byteLength - 9) >> 1;
     const ab = this.tx.ctx.createBuffer(1, n, 16000), ch = ab.getChannelData(0);
     for (let i = 0; i < n; i++) ch[i] = dv.getInt16(9 + 2 * i, true) / 32768;
     this.stopKeyer(false);
-    const src = this.tx.ctx.createBufferSource(); src.buffer = ab; src.connect(this.tx.keyGate); this.keyerSrc = src;
+    const src = this.tx.ctx.createBufferSource(); src.buffer = ab; src.connect(this.tx.digGate); this.keyerSrc = src;
     const beat = setInterval(() => send({ cmd: "keyerBeat" }), 150); this.keyerTimer = beat;
     src.onended = () => { clearInterval(beat); if (this.keyerSrc === src) { this.keyerSrc = null; send({ cmd: "keyerDone" }); } };
     src.start(this.tx.ctx.currentTime + Math.max(0.05, delay / 1000));
