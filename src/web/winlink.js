@@ -64,7 +64,7 @@ function wlRender(){const s=WL.st;if(!$("wlSt"))return;
   tgl("wlOn",s.on);$("wlOn").textContent=lx(s.on?"modOff":"modOn");$("wlPatUi").disabled=!s.patUrl;
   $("wlGo").disabled=!s.on||WL.going;$("wlGo").textContent=WL.going?lx("wlGoing"):lx("wlGo");
   segOn("wlVia",P.wlVia);segOn("wlBox",WL.box);wlFill();if(s)wlGwSelFill()}
-function wlSched(){clearTimeout(WL.poll);if(P.side!=="winlink")return;WL.poll=setTimeout(wlTick,WL.st&&(WL.st.busy||WL.st.on)?1000:4000)}
+function wlSched(){clearTimeout(WL.poll);if(!paneVis("winlink"))return;WL.poll=setTimeout(wlTick,WL.st&&(WL.st.busy||WL.st.on)?1000:4000)}
 async function wlStatus(){try{WL.st=await wlApi("status")}catch(e){WL.st=null}wlRender()}
 async function wlLogPull(){try{const j=await wlApi("log?since="+WL.since);if(!j.lines||!j.lines.length){WL.since=j.n||WL.since;return}
   WL.since=j.n;const el=$("wlLog");el.textContent=(el.textContent+"\n"+j.lines.join("\n")).trim().split("\n").slice(-400).join("\n");el.scrollTop=el.scrollHeight}catch(e){}}

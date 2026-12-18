@@ -501,7 +501,7 @@ $("cwQrz").onclick=()=>{const c=cwPartner()||($("cqCall").value||"").trim().toUp
 for(const [a,b] of [["cqCall","lgCall"],["cqName","lgName"],["cqRr","lgRr"],["cqRs","lgRs"]]){
   $(a).addEventListener("input",()=>{$(b).value=$(a).value.toUpperCase();if(a==="cqCall"){dupeCheck();v1Lookup($(b).value)}});
   $(b).addEventListener("input",()=>{$(a).value=$(b).value})}
-setInterval(()=>{if(P.side!=="cw")return;const f=curVfo();$("cqMhz").textContent=f?(f/1e6).toFixed(4)+" MHz":"—";$("cqUtc").textContent=fmtHM(new Date())+" UTC"},1000);
+setInterval(()=>{if(!paneVis("cw"))return;const f=curVfo();$("cqMhz").textContent=f?(f/1e6).toFixed(4)+" MHz":"—";$("cqUtc").textContent=fmtHM(new Date())+" UTC"},1000);
 $("cqSave").onclick=()=>{$("lgCall").value=$("cqCall").value.toUpperCase();$("lgName").value=$("cqName").value;$("lgRr").value=$("cqRr").value||"599";$("lgRs").value=$("cqRs").value||"599";$("lgAdd").click();cwLogClear()};
 function cwLogClear(){for(const id of ["cqCall","cqName","cqRr"])$(id).value="";$("cqRs").value="599";cwQLog={call:"",rr:"",name:""}}
 $("cqNew").onclick=()=>{cwLogClear();$("lgCall").value="";$("lgName").value="";$("lgQth").value="";dupeCheck()};
@@ -648,7 +648,7 @@ let eqVal=[[0,0,5],[0,0,5],[0,0,5]];
 $("txEq").innerHTML=EQB.map((b,i)=>`<div class="b"><b>${b.n}</b><select data-b="${i}" data-k="0">${b.f.map((f,j)=>`<option value="${j}">${f?f+" Hz":lx("offW")}</option>`).join("")}</select>
   <label><span class="mini">dB</span><input type="range" min="-20" max="10" data-b="${i}" data-k="1"></label><label><span class="mini">Q</span><input type="range" min="0" max="10" data-b="${i}" data-k="2"></label></div>`).join("");
 function eqUI(){document.querySelectorAll("#txEq [data-b]").forEach(el=>{const v=eqVal[+el.dataset.b][+el.dataset.k];if(document.activeElement!==el)el.value=v});drawEq();segOn("xEqSet",P.txEqSet)}
-function renderEqFromX(x){if(Date.now()<eqHold)return;let ch=false;for(let b=0;b<3;b++)for(let k=0;k<3;k++){const a=x["EX"+eqId(b,k)];if(a&&a.length>8){const v=parseInt(a.slice(8),10);if(!isNaN(v)&&eqVal[b][k]!==v){eqVal[b][k]=v;ch=true}}}if(ch&&P.side==="tx")eqUI()}
+function renderEqFromX(x){if(Date.now()<eqHold)return;let ch=false;for(let b=0;b<3;b++)for(let k=0;k<3;k++){const a=x["EX"+eqId(b,k)];if(a&&a.length>8){const v=parseInt(a.slice(8),10);if(!isNaN(v)&&eqVal[b][k]!==v){eqVal[b][k]=v;ch=true}}}if(ch&&paneVis("tx"))eqUI()}
 // 1.1.0: zmiana EQ (suwak dB/Q, częstotliwość, przeciąganie na wykresie) od razu idzie do radia (EX 03 03 xx,
 // oficjalne menu PRMTRC EQ) – po puszczeniu krzywa zostaje; odczyt z radia nie cofa jej przez 4 s.
 let eqHold=0,eqT={};

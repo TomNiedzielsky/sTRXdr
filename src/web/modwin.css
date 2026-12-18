@@ -30,3 +30,5 @@ body.modv-tab #side{display:flex!important;width:auto;flex:1}
 .bdHead{display:flex;align-items:center;justify-content:space-between;padding:4px 8px;border-bottom:1px solid var(--line)}
 #modBoard .pane{display:flex;overflow:auto}
 #sideTabs .bdHid{display:none}
+.bdSub{display:flex;flex-wrap:wrap;gap:2px;padding:3px 6px;border-bottom:1px solid var(--line)}.bdSub .btn{flex:1}
+#modBoard .seg{flex-wrap:wrap}

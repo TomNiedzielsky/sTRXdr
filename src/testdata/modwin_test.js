@@ -35,4 +35,10 @@ L=boardNext(L,"dx");ok(L.join()==="audio","zabierz "+L);
 {const fs=require("fs"),html=fs.readFileSync(__dirname+"/../web/index.html","utf8"),pj=fs.readFileSync(__dirname+"/../web/panel.js","utf8");
  ok(!MOD_TABS.includes("sweep"),"SWEEP wśród modułów");ok(!/data-v="sweep"/.test(html)&&!/pane-sweep/.test(html),"zakładka SWEEP w index.html");
  ok(/if\(P\.side==="sweep"\)P\.side="dx";\ntabs\("sideTabs"/.test(pj),"brak przejścia zapisanej zakładki sweep → dx przed tabs()")}
+// prośba Tomka 18.12: tablica – wszystkie zakładki (z TX i EMISJAMI), bez SWEEP; EMISJE = panel bieżącego modułu
+{const {BOARD_TABS,boardPane}=require("../web/modboard.js");
+ ok(BOARD_TABS.join()==="dx,audio,tx,em,qmb,log","zakładki tablicy "+BOARD_TABS);
+ ok(boardPane("em","ft8")==="ft8"&&boardPane("em",undefined)==="cw"&&boardPane("em","dx")==="cw"&&boardPane("tx","ft8")==="tx","panel EMISJI");
+ const fs=require("fs"),w=__dirname+"/../web/";for(const [f,re] of [["rtty.js",/paneVis\("rtty"\)/],["v1.js",/paneVis\("cw"\)/],["v1.js",/paneVis\("tx"\)/],["winlink.js",/paneVis\("winlink"\)/]])
+  ok(re.test(fs.readFileSync(w+f,"utf8")),"odświeżanie panelu na tablicy: "+f+" "+re)}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("modwin OK");

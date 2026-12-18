@@ -65,6 +65,6 @@ window.onMsg=m=>{on0&&on0(m);
     case "ptt":if(!(m.ptt&&m.ptt.on)&&S.txTill){S.txTill=0;st()}break;
   }};
 (window.langHooks||[]).push(()=>{renderMac();st()});
-renderMac();st();setInterval(()=>{if(P.side==="rtty")st()},1000);
+renderMac();st();setInterval(()=>{if(paneVis("rtty"))st()},1000);
 })();
 if(typeof applyLang==="function")applyLang();
