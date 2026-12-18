@@ -99,7 +99,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   Instrukcje PL/EN 13.2.1. Do oceny Tomka na prawdziwym szumie pasma (syntetyczny biały szum RNNoise usuwa prawie całkiem).
 - **Decyzja Tomka 18.12 (po /clear):** punkty „do sprawdzenia na radiu” (VAD AUTO, AGC sweepu, PSK31 FTDX, FM 10 m Icom)
   i otwarte zgłoszenia – **zamknięte, „wszystko działa”**. Nowe zadania: (1) **FT-891** (przeniesiony z 3.1.2) – czeka na
-  instrukcję CAT – **pobrana 18.12** („FT-891 CAT Operation Reference Book”, 20 s., rigreference.com; pobrać ponownie do scratchpadu w nowej sesji); (2) **odczepiane moduły** – zakładkę (np. AUDIO) i widmo
+  instrukcję CAT – **pobrana 18.12, sterownik w toku (agent porównuje formaty komend FT-891 z kanonicznymi FT-710; plan: profil `yaesuProf` jak FTDX3000, lista `allow`, beta)** („FT-891 CAT Operation Reference Book”, 20 s., rigreference.com; pobrać ponownie do scratchpadu w nowej sesji); (2) **odczepiane moduły** – zakładkę (np. AUDIO) i widmo
   można wyjąć do osobnego okna na inny monitor; widmo z opcją pełnego ekranu.
 - **Odczepiane moduły – etap 1 (widmo) zrobiony 18.12:** `web/modwin.js` – przycisk ⧉ (klik / wyciągnięcie poza okno),
   okno `?mod=spec` (bez audio/mikrofonu/PTT, `hello host:false`), ⛶ pełny ekran, ⤓ przypnij; magnes = okno zatrzymane 0,6 s
@@ -118,7 +118,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   której nie ma w menu radia. **Poprawione 18.12** (instrukcja CI-V MK2 z northcom.se: USB-C, prędkość tylko dla [REMOTE],
   brak Unlink): osobne podpowiedzi MK2 (`catHintMK2`, `scMk2`, `icScopeNoData`), test `drv_ic7300mk2_hint_test.go`.
   Format danych widma 27 00 w MK2 = IC-7300 (11 części, 475 pkt) – przyczyna braku wodospadu nieznana, **czeka na
-  dziennik CAT od Pawła**. Instrukcje producenta pobieramy z rigreference.com / northcom.se (hosty dodane do środowiska
+  dziennik CAT od Pawła** (i czy w programie wybrany model „IC-7300MK2”). Zdjęcie od Pawła 18.12: menu MK2 „CI-V Baud Rate”
+  = 4800 / 9600 / 19200 / Auto (u niego Auto) – zgodne z instrukcją (prędkość tylko dla [REMOTE]); poprawione podpowiedzi pasują. Instrukcje producenta pobieramy z rigreference.com / northcom.se (hosty dodane do środowiska
   „sTRXdr”), trzymamy poza repo (scratchpad).
 - **Otwarte zgłoszenia (zamknięte 18.12, zapis historyczny):** FT-710 wyłącza się (zgł. 2) – czekamy na dziennik użytkownika (`2. User Jakis\ustalenia.txt`).
   macOS mikrofon: poprawione w 3.0.5 (Info.plist + podpis ad hoc); **plan B czeka na zgodę Tomka**: uruchamianie okna
