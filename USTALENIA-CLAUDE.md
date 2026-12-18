@@ -57,6 +57,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   APK klucz OK; strona (3.1, FT-891) i `latest.json` gotowe, test strony: numer krótki dla X.Y.0.
   Decyzja Tomka 18.12: w 3.1.0 okno „⚙ Regulacje 3D” ze WSZYSTKIMI opcjami dla wszystkich („niech każdy ustawi po swojemu”),
   domyślne = zestaw Tomka 18.12; szkło VFO (`s3VfoBw`) i skala S (`s3SmS`) domyślnie wył.
+  Test Tomka 18.12: **zakładka SWEEP usunięta z prawego panelu PC** (była od 3.0.3; sweep tylko z Ustawień, przyciski nad widmem;
+  telefon bez zmian), commit fd86a50 – **wymaga ponownej budowy 3.1.0** (zebrać uwagi z testu, potem jedna budowa).
 - **Ostatnie wydanie publiczne: 3.0.5 (17.12.2026).** Następne publiczne: **3.1.0** (numer > 3.0.7).
   Zakres 3.1.0: widmo 3D (C1–C3), przesuwane okienka, „Co nowego”, opis 3D w instrukcjach PL/EN. Instalator do
   `sTRXdr_AI\5. Wersje testowe`, potem porządki w `_ 2. aktualizacje` (pokazać listę przed usunięciem).
