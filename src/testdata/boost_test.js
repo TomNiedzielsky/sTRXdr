@@ -8,7 +8,8 @@ const SR = 48000;
 async function loadRx() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "boost-"));
   fs.copyFileSync(path.join(root, "web/rnnoise-sync.js"), path.join(dir, "rnnoise-sync.mjs"));
-  fs.writeFileSync(path.join(dir, "w.mjs"), fs.readFileSync(path.join(root, "web/dsp-worklet.js"), "utf8").replace('"./rnnoise-sync.js"', '"./rnnoise-sync.mjs"'));
+  fs.copyFileSync(path.join(root, "web/vadauto.js"), path.join(dir, "vadauto.mjs")); // 3.1.0: bramka VAD AUTO
+  fs.writeFileSync(path.join(dir, "w.mjs"), fs.readFileSync(path.join(root, "web/dsp-worklet.js"), "utf8").replace('"./rnnoise-sync.js"', '"./rnnoise-sync.mjs"').replace('"./vadauto.js"', '"./vadauto.mjs"'));
   const reg = {};
   globalThis.AudioWorkletProcessor = class { constructor() { this.port = { postMessage() {}, onmessage: null }; } };
   globalThis.sampleRate = SR;

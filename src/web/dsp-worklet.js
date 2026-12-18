@@ -6,6 +6,7 @@
 //  • s710-cap  : przechwytywanie mikrofonu do 16 kHz (telefon / nagrywanie keyera).
 // RNNoise: Xiph/Mozilla (BSD-3), kompilacja WASM @jitsi/rnnoise-wasm 0.2.1 (Apache-2.0) – plik rnnoise-sync.js.
 import createRNN from "./rnnoise-sync.js";
+import { vadAutoNew, vadAutoStep } from "./vadauto.js"; // 3.1.0: bramka VAD AUTO
 
 const SR = 48000;
 const GATE_LA_MAX = Math.round(0.03 * SR); // 2.2.4: wyprzedzenie bramki VAD do 30 ms (VAD RNNoise reaguje z opóźnieniem 10–30 ms)
@@ -180,7 +181,7 @@ class RxProcessor extends AudioWorkletProcessor {
     // 2.2.4: bramka VAD na całości toru (po mikserze), z wyprzedzeniem 30 ms; AGC stoi w miejscu, gdy bramka przymknięta
     this.gT = 1; this.gG = 1; this.gFloor = 1; this.gMid = 1; this.vadHold = 0; this.gSp = true; this.gQ = new Float32Array(4096); this.gW = 0; this.gWas = false; this.agcHoldN = 0; this.gD = GATE_LA_MAX; this.gLA = null;
     this.out16 = new Int16Array(320); this.n16 = 0; this.tmp = { v: 0 };
-    this.mIn = 0; this.mOut = 0; this.mPk = 0; this.mN = 0; this.vad = 0; this.nrRed = 0; this.blk = 0;
+    this.va = vadAutoNew(); this.vadRaw = 0; this.vaE = 0; this.vaN = 0; this.mIn = 0; this.mOut = 0; this.mPk = 0; this.mN = 0; this.vad = 0; this.nrRed = 0; this.blk = 0;
     this.scope = new Float32Array(4096); this.scI = 0; this.fftS = makeFFT(2048); this.fftH = makeFFT(4096); this.hRe = new Float32Array(4096); this.hIm = new Float32Array(4096); this.sRe = new Float32Array(2048); this.sIm = new Float32Array(2048);
     this.buf128 = new Float32Array(128); this.snrOut = new Float32Array(128);
     this.rnnOk = false;
@@ -211,6 +212,7 @@ class RxProcessor extends AudioWorkletProcessor {
     for (let i = 0; i < 480; i++) heap[off + i] = x[i] * 32768;
     for (let k = 0; k < passes; k++) vad = M._rnnoise_process_frame(this.rnnSt[k], this.rnnPtr, this.rnnPtr);
     this.vad = this.vad * 0.7 + vad * 0.3;
+    this.vadRaw = vad;
     this.gateTarget(vad);
     const mix = this.p.rnnMix; // bramka VAD działa później, na całym sygnale (mix wet/dry nie zmienia jej siły)
     for (let i = 0; i < 480; i++) {
@@ -222,10 +224,10 @@ class RxProcessor extends AudioWorkletProcessor {
   // 2.2.4: docelowe wzmocnienie bramki z VAD jednej ramki (10 ms). Suwak rnnVad 0–1 = próg (VAD 0,35…0,85) i głębokość
   // (0…−40 dB). Mowa (VAD ≥ próg) otwiera od razu i odnawia podtrzymanie rnnHang (ms); po nim bramka zamyka się do dna.
   gateTarget(vad) {
-    const s = this.p.rnnVad;
-    if (!(s > 0)) { this.gT = 1; this.vadHold = 0; this.gSp = true; return; }
-    this.gFloor = Math.pow(10, -40 * s / 20); this.gMid = (1 + this.gFloor) / 2;
-    this.gSp = vad >= 0.35 + 0.5 * s; // czy w tej ramce jest mowa (AGC nie rośnie, gdy jej nie ma – także w podtrzymaniu)
+    const s = this.p.rnnVad, auto = !!this.p.rnnVadAuto; // 3.1.0: AUTO – próg i głębokość z vadauto.js zamiast suwaka
+    if (!auto && !(s > 0)) { this.gT = 1; this.vadHold = 0; this.gSp = true; return; }
+    this.gFloor = Math.pow(10, -(auto ? this.va.depth : 40 * s) / 20); this.gMid = Math.min(0.99, (1 + this.gFloor) / 2); // AUTO 0 dB: dno = 1 – bez min() AGC stałaby zamrożona (suwak: dno ≤ 0,955, bez zmian)
+    this.gSp = vad >= (auto ? this.va.thr : 0.35 + 0.5 * s); // czy w tej ramce jest mowa (AGC nie rośnie, gdy jej nie ma – także w podtrzymaniu)
     if (this.gSp) { this.vadHold = Math.round((this.p.rnnHang || 0) / 10); this.gT = 1; }
     else if (this.vadHold > 0) { this.vadHold--; this.gT = 1; }
     else this.gT = this.gFloor;
@@ -272,7 +274,7 @@ class RxProcessor extends AudioWorkletProcessor {
     if (p.snr && n === 128) { this.snr.process(x, this.snrOut); x.set(this.snrOut); }
     let eNr = 0;
     const dm = p.dsMix == null ? 1 : p.dsMix, lat = (p.rnn && this.rnnOk ? 480 + 128 : 0) + n;
-    const gateOn = p.rnnVad > 0 && p.rnn && this.rnnOk; // bramka wymaga VAD z RNNoise
+    const gateOn = (p.rnnVad > 0 || !!p.rnnVadAuto) && p.rnn && this.rnnOk; // bramka wymaga VAD z RNNoise
     const laT = Math.round(Math.max(0, Math.min(30, p.rnnLA == null ? 30 : +p.rnnLA || 0)) * SR / 1000); // wyprzedzenie 0–30 ms (domyślnie 30)
     for (let i = 0; i < n; i++) {
       let v = x[i];
@@ -285,6 +287,8 @@ class RxProcessor extends AudioWorkletProcessor {
       // 2.2.4: bramka VAD na całości (wet + dry po mikserze – opóźnienie LA dotyczy obu, więc dryQ zostaje wyrównane).
       // Bramka = 0: bez opóźnienia i bez mnożenia (dźwięk jak dotąd). Przy przełączeniu 3 ms narastania zamiast trzasku.
       this.gQ[this.gW] = v;
+      // 3.1.0: AUTO mierzy to, co słychać: sygnał na wejściu bramki (po mikserze wet/dry), w blokach 10 ms
+      if (p.rnnVadAuto) { this.vaE += v * v; if (++this.vaN >= 480) { vadAutoStep(this.va, this.vadRaw, 10 * Math.log10(this.vaE / 480 + 1e-12)); this.vaE = 0; this.vaN = 0; } }
       // po włączeniu bramki opóźnienie = ustawienie; w locie zmiana wyprzedzenia przesuwa odczyt o 0,5 próbki na próbkę (łagodnie, bez przeskoku)
       if (gateOn && !this.gWas) this.gD = laT;
       else this.gD += Math.max(-0.5, Math.min(0.5, laT - this.gD));
@@ -334,7 +338,7 @@ class RxProcessor extends AudioWorkletProcessor {
     this.mN += n;
     if (++this.blk % 19 === 0) { // ~20 Hz mierniki
       const db = (e) => 10 * Math.log10(e / this.mN + 1e-12);
-      const msg = { t: "m", in: db(this.mIn), pk: 20 * Math.log10(this.mPk + 1e-9), out: db(this.mOut), agc: 20 * Math.log10(this.agcGain), vad: this.vad, nr: this.nrRed };
+      const msg = { t: "m", in: db(this.mIn), pk: 20 * Math.log10(this.mPk + 1e-9), out: db(this.mOut), agc: 20 * Math.log10(this.agcGain), vad: this.vad, nr: this.nrRed, ga: p.rnnVadAuto ? Math.round(this.va.depth) : null };
       if (this.blk % 38 === 0) { // widmo audio 0–4 kHz
         for (let i = 0; i < 2048; i++) { const w = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / 2047); this.sRe[i] = this.scope[(this.scI + 2048 + i) & 4095] * w; this.sIm[i] = 0; }
         this.fftS(this.sRe, this.sIm, false);

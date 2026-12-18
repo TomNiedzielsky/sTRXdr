@@ -5,7 +5,7 @@
 
 // ---------------- Teksty ----------------
 Object.assign(T.pl,{phoneF:"Fonia",title:"panel SDR",width:"Filtr",power:"Moc",mem:"Pamięć",sources:"Źródła",modeF:"Emisja",bandF:"Pasmo",all:"Wszystkie",allF:"wszystko",
- needed:"tylko nowe (nie w logu)",age:"Wiek",aStart:"▶ Start odbioru",mute:"Wycisz",vol:"Głośność",rnnD:"RNNoise (sieć neuronowa)",mix:"Siła / mieszanie",passes:"Przejścia",vadGate:"Bramka VAD",
+ needed:"tylko nowe (nie w logu)",age:"Wiek",aStart:"▶ Start odbioru",mute:"Wycisz",vol:"Głośność",rnnD:"RNNoise (sieć neuronowa)",mix:"Siła / mieszanie",passes:"Przejścia",vadGate:"Bramka VAD",vadAuto:"Bramka VAD – AUTO",vadAutoD:"najmniejsze wyciszenie, które usuwa szum",
  snrD:"spektralny (Wiener)",strength:"Siła",bpD:"pasmowy 48 dB/okt",lowcut:"Dół (Hz)",highcut:"Góra (Hz)",nbD:"wygaszanie impulsów",thr:"Próg",anfD:"auto-notch (LMS)",notchD:"ręczny",
  maxgain:"Maks. wzmocnienie",ingain:"Wzmocnienie wejścia",eqD:"korektor 10 pasm (±12 dB)",recRx:"Nagraj odbiór",
  vcNote:"VC-Tune w radiu to preselektor RF przed odbiornikiem — programowo na audio się go nie zastąpi. Te filtry działają na audio z kodeka USB radia.",
@@ -39,7 +39,7 @@ Object.assign(T.pl,{phoneF:"Fonia",title:"panel SDR",width:"Filtr",power:"Moc",m
  rawNote:"jedn. radia 0–255 (skala nieskalibrowana)",rxLoop:"Wyjście odbioru to to samo urządzenie co wyjście do radia – dźwięk odbioru trafiałby z powrotem do radia (pętla, zniekształcona modulacja). Wybierz inne wyjście odbioru (głośniki/słuchawki).",rxLoopMoved:"Wyjście odbioru było tym samym urządzeniem co wyjście do radia (pętla) – przełączyłem odbiór na inne wyjście. Sprawdź Ustawienia → Audio.",phones:"Połączeni:",lanAddr:"Adresy w sieci lokalnej:",tsHow:"Tailscale: tailscale serve --bg 8712 → https://<komputer>.<sieć>.ts.net/",
  none:"(brak)",auto:"(auto)",sysDef:"Domyślne urządzenie systemu",noMic:"— bez mikrofonu PC —",help:"Pomoc"});
 Object.assign(T.en,{phoneF:"Phone",title:"SDR panel",width:"Filter",power:"Power",mem:"Memory",sources:"Sources",modeF:"Mode",bandF:"Band",all:"All",allF:"all",
- needed:"needed only (not in log)",age:"Age",aStart:"▶ Start RX audio",mute:"Mute",vol:"Volume",rnnD:"RNNoise (neural network)",mix:"Strength / mix",passes:"Passes",vadGate:"VAD gate",
+ needed:"needed only (not in log)",age:"Age",aStart:"▶ Start RX audio",mute:"Mute",vol:"Volume",rnnD:"RNNoise (neural network)",mix:"Strength / mix",passes:"Passes",vadGate:"VAD gate",vadAuto:"VAD gate – AUTO",vadAutoD:"the smallest attenuation that removes the noise",
  snrD:"spectral (Wiener)",strength:"Strength",bpD:"bandpass 48 dB/oct",lowcut:"Low (Hz)",highcut:"High (Hz)",nbD:"impulse blanker",thr:"Threshold",anfD:"auto-notch (LMS)",notchD:"manual",
  maxgain:"Max gain",ingain:"Input gain",eqD:"10-band EQ (±12 dB)",recRx:"Record RX",
  vcNote:"VC-Tune in the radio is an RF preselector ahead of the receiver — it cannot be replaced by audio processing. These filters work on the radio's USB codec audio.",
@@ -76,7 +76,7 @@ Object.assign(T.en,{phoneF:"Phone",title:"SDR panel",width:"Filter",power:"Power
 // ---------------- Domyślne ustawienia v0.3 ----------------
 const PD={aVol:70,aMute:false,aIn:"",aOut:"",aAuto:true,aMuteTx:true,txMic:"",txOut:"",micGain:0,txHP:120,txLP:2900,txComp:false,
   pttKey:{t:"key",code:"Space",name:"Space"},pttInInput:false,kRepS:6,side:"dx",setTab:"cat",dbg:false,
-  dsp:{dsMix:100,rnn:true,rnnMix:85,rnnPasses:1,rnnVad:0,rnnHang:300,rnnLA:30,snr:false,snrStr:50,bp:true,lo:200,hi:2900,nb:false,nbThr:6,anf:false,notch:false,notchF:1000,notchQ:8,agc:true,agcSpeed:"med",agcMax:24,inGainDb:0,boostDb:0,eq:false,eqG:[0,0,0,0,0,0,0,0,0,0],haas:false,haasMs:12,xo:false,xoHz:600,phInv:false}};
+  dsp:{dsMix:100,rnn:true,rnnMix:85,rnnPasses:1,rnnVad:0,rnnVadAuto:false,rnnHang:300,rnnLA:30,snr:false,snrStr:50,bp:true,lo:200,hi:2900,nb:false,nbThr:6,anf:false,notch:false,notchF:1000,notchQ:8,agc:true,agcSpeed:"med",agcMax:24,inGainDb:0,boostDb:0,eq:false,eqG:[0,0,0,0,0,0,0,0,0,0],haas:false,haasMs:12,xo:false,xoHz:600,phInv:false}};
 for(const k in PD)if(P[k]===undefined)P[k]=JSON.parse(JSON.stringify(PD[k]));
 for(const k in PD.dsp)if(P.dsp[k]===undefined)P.dsp[k]=PD.dsp[k];
 if(P.setTab==="tr")P.setTab="aud"; // 2.2.0: tłumacz ma własne okno (nie zakładkę Ustawień)
@@ -194,7 +194,7 @@ const host=new S710Host({send,sendBin,toast:(t,e)=>showToast(t,e),onState:()=>re
 let aMeters=null,micM=null,lastAudioSrc=null,devs={inputs:[],outputs:[]};
 // 2.0.0: ponawianie startu odbioru najwyżej 3× na minutę (wcześniej co 0,8 s w kółko – razem z przebudową list audio)
 let audRetries=[];function audRetryOk(){const n=Date.now();audRetries=audRetries.filter(t=>n-t<60000);if(audRetries.length>=3)return false;audRetries.push(n);return true}
-function dspParams(){const d=P.dsp;return {rnn:d.rnn,rnnMix:d.rnnMix/100,rnnPasses:+d.rnnPasses,rnnVad:d.rnnVad/100,rnnHang:+(d.rnnHang??300),rnnLA:+(d.rnnLA??30),snr:d.snr,snrStr:d.snrStr/100,bp:d.bp,lo:+d.lo,hi:+d.hi,nb:d.nb,nbThr:+d.nbThr,
+function dspParams(){const d=P.dsp;return {rnn:d.rnn,rnnMix:d.rnnMix/100,rnnPasses:+d.rnnPasses,rnnVad:d.rnnVad/100,rnnVadAuto:!!d.rnnVadAuto,rnnHang:+(d.rnnHang??300),rnnLA:+(d.rnnLA??30),snr:d.snr,snrStr:d.snrStr/100,bp:d.bp,lo:+d.lo,hi:+d.hi,nb:d.nb,nbThr:+d.nbThr,
   anf:d.anf,notch:d.notch,notchF:+d.notchF,notchQ:+d.notchQ,agc:d.agc,agcSpeed:d.agcSpeed,agcMax:+d.agcMax,inGain:Math.pow(10,(+d.inGainDb||0)/20),boost:Math.pow(10,(+d.boostDb||0)/20),eq:d.eq,eqG:d.eqG.map(Number),
   haas:!!d.haas,haasMs:+d.haasMs,xo:!!d.xo,xoHz:+d.xoHz,phInv:!!d.phInv,
   vol:P.aVol/100,mute:!!P.aMute,muteOnTx:!!P.aMuteTx,dsMix:(d.dsMix??100)/100}}
@@ -304,6 +304,9 @@ function bindDsp(){
 }
 function toggleDsp(k){P.dsp[k]=!P.dsp[k];save();const el=document.querySelector(`[data-k="${k}"]`);if(el)el.checked=P.dsp[k];host.setDSP(dspParams());syncDock();renderAudChip()}
 function dspLabels(){document.querySelectorAll("[data-v]").forEach(b=>{if(b.tagName==="B"&&P.dsp[b.dataset.v]!=null)b.textContent=P.dsp[b.dataset.v]+({dsMix:" %",lo:" Hz",hi:" Hz",notchF:" Hz",rnnMix:" %",rnnVad:" %",rnnHang:" ms",rnnLA:" ms",snrStr:" %",agcMax:" dB",inGainDb:" dB",boostDb:" dB",haasMs:" ms",xoHz:" Hz"}[b.dataset.v]||"")});$("aVolV").textContent=P.aVol+"%"}
+// 3.1.0: bramka VAD AUTO – suwak nieaktywny, przy nim wyciszenie dobrane przez program
+function vadAutoShow(ga){const on=!!P.dsp.rnnVadAuto,sl=document.querySelector('[data-k="rnnVad"]'),b=document.querySelector('b[data-v="rnnVad"]');if(!sl||!b)return;
+  sl.disabled=on;if(on)b.textContent="AUTO "+(ga==null?"…":(ga>0?"−":"")+ga+" dB");else if(b.textContent.startsWith("AUTO"))dspLabels()}
 function syncDock(){$("dRnn").classList.toggle("on",!!P.dsp.rnn);$("dAnf").classList.toggle("on",!!P.dsp.anf);$("dNb").classList.toggle("on",!!P.dsp.nb);
   $("dMute").classList.toggle("on",!!P.aMute);$("aMute").classList.toggle("on",!!P.aMute);$("dMute").textContent=P.aMute?"🔇":"🔊"}
 bindDsp();
@@ -312,7 +315,7 @@ const asc=$("aScope"),actx=asc.getContext("2d");let aSpec=null;
 setInterval(()=>{
   if(aMeters){const m=aMeters;const w=v=>Math.max(0,Math.min(100,(v+60)/60*100))+"%";$("amIn").style.width=w(m.pk);$("amOut").style.width=w(m.out+6);
     $("amNr").textContent=(P.dsp.rnn||P.dsp.snr||P.dsp.anf)?(m.nr>0?"-":"")+Math.abs(m.nr).toFixed(1)+" dB":"—";$("amAgc").textContent=P.dsp.agc?(m.agc>=0?"+":"")+m.agc.toFixed(0)+" dB":"—";
-    $("amVad").style.width=Math.round((m.vad||0)*100)+"%";if(m.sp)aSpec=m.sp;}
+    $("amVad").style.width=Math.round((m.vad||0)*100)+"%";vadAutoShow(m.ga);if(m.sp)aSpec=m.sp;}
   if(micM){const w=Math.max(0,Math.min(100,(micM.pk+60)/60*100));$("micLvl").style.width=w+"%";$("micTestLvl").style.width=w+"%";$("micDb").textContent=micM.pk.toFixed(0)+" dBFS";
     $("micLvl").classList.toggle("clip",micM.pk>-3)}
   drawAScope();

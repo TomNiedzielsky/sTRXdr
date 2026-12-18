@@ -92,6 +92,10 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   `\power2mW` przy połączeniu (Init; brak odpowiedzi = 100 W; ponad moc radia – odmowa jak dotąd); (2) odrzucone PTT →
   komunikat `hl_ptt_err` we wszystkich oknach (8 języków). Test `drv_hamlib_power_test.go`. Otwarte: rigctld bez `-P`;
   `TestHamlibSwitchFT710` bywa niestabilny pod obciążeniem (także przed zmianą – start FT-710, MD pusty po 3 s). Zgłoszenie FTDX101 „NR AI szumi”: audio bez zmian od 3.0.3, bramka VAD na 0%.
+- **Bramka VAD AUTO (decyzja Tomka 18.12, zrobione):** `web/vadauto.js` – próg = VAD szumu (średnia+3σ+0,1, 0,35–0,85),
+  głębokość = 40 dB − (mowa − szum) na wejściu bramki (po mikserze), 0–40 dB; przełącznik `rnnVadAuto` (domyślnie wył.),
+  przy suwaku „AUTO −x dB”. Wył. = dźwięk bit w bit jak przed zmianą (sprawdzone). Test: `testdata/vad_test.js` pkt 7.
+  Instrukcje PL/EN 13.2.1. Do oceny Tomka na prawdziwym szumie pasma (syntetyczny biały szum RNNoise usuwa prawie całkiem).
 - **Otwarte zgłoszenia:** FT-710 wyłącza się (zgł. 2) – czekamy na dziennik użytkownika (`2. User Jakis\ustalenia.txt`).
   macOS mikrofon: poprawione w 3.0.5 (Info.plist + podpis ad hoc); **plan B czeka na zgodę Tomka**: uruchamianie okna
   przez `open -n -a` (commit 1648361), najpierw test SQ7OTH – tylko jeśli problem wróci.

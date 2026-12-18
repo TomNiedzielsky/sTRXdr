@@ -12,7 +12,8 @@ const SR = 48000;
 async function loadRx(code, tag) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "vad-" + tag + "-"));
   fs.copyFileSync(path.join(root, "web/rnnoise-sync.js"), path.join(dir, "rnnoise-sync.mjs"));
-  fs.writeFileSync(path.join(dir, "w.mjs"), code.replace('"./rnnoise-sync.js"', '"./rnnoise-sync.mjs"'));
+  fs.copyFileSync(path.join(root, "web/vadauto.js"), path.join(dir, "vadauto.mjs")); // 3.1.0: bramka VAD AUTO
+  fs.writeFileSync(path.join(dir, "w.mjs"), code.replace('"./rnnoise-sync.js"', '"./rnnoise-sync.mjs"').replace('"./vadauto.js"', '"./vadauto.mjs"'));
   const reg = {};
   globalThis.AudioWorkletProcessor = class { constructor() { this.port = { postMessage() {}, onmessage: null }; } };
   globalThis.sampleRate = SR;
@@ -130,6 +131,20 @@ const base = (o) => Object.assign({ rnn: true, rnnMix: 0.85, rnnPasses: 1, rnnVa
   if (report) console.log("ogon po zdaniu, bramka 70%: podtrzymanie 0 ms " + tail(h0).toFixed(1) + " dBFS, 600 ms " + tail(h6).toFixed(1) + " dBFS");
   assert.ok(tail(h6) > tail(h0) + 3, "podtrzymanie 600 ms nie wydłuża ogona");
   // 6) AGC nie podbija przerw: wzmocnienie AGC w przerwie przy bramce nie rośnie ponad to z mowy
+  // 7) 3.1.0: bramka AUTO – sama dobiera najmniejsze ustawienie: przerwy wyraźnie ciszej, nie głębiej niż suwak 100 %,
+  // mowa nie cichnie, początek zdań nie ucięty (AGC wył., mix 100 %)
+  for (const mix of [0.85, 1]) {
+    const ya = run(Rx, base({ rnnMix: mix, rnnVadAuto: true }), x), g = gapDb(ya, segs, T), d = speechDb(ya, segs) - R(mix, 0, true).sn;
+    console.log("AUTO mix " + mix * 100 + "%: przerwy " + g.toFixed(1) + " dBFS (bramka 0: " + R(mix, 0, true).n.toFixed(1) + ", 100%: " + R(mix, 1, true).n.toFixed(1) + "), mowa " + d.toFixed(1) + " dB");
+    assert.ok(g <= R(mix, 0, true).n - 10, "AUTO: przerwy nie ściszone o 10 dB (" + (R(mix, 0, true).n - g).toFixed(1) + ")");
+    assert.ok(g >= R(mix, 1, true).n - 3, "AUTO: głębiej niż bramka 100 %");
+    assert.ok(Math.abs(d) < 3, "AUTO: mowa zmieniona o " + d.toFixed(1) + " dB");
+  }
+  const ya0 = run(Rx, base({ rnnMix: 1, rnnVadAuto: true, agc: false }), x);
+  for (const q of segs.slice(1)) { // pierwsze zdanie: AUTO dopiero się uczy (2 s szumu)
+    const d = rmsDb(ya0, q.a + S(0.03), q.a + S(0.18)) - rmsDb(y0, q.a, q.a + S(0.15));
+    assert.ok(d > -3, "AUTO: początek mowy ucięty o " + d.toFixed(1) + " dB");
+  }
   }
   console.log("vad_test OK");
 })().catch((e) => { console.error(e); process.exit(1); });
