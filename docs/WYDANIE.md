@@ -29,7 +29,7 @@ Dla Claude: kolejne kroki wydania nowej wersji (od 3.0.5). Budowa tylko na „bu
       (ustawienia zostają)”.
 
 ## 3. Strona (`strona/`) – zanim cokolwiek wgrasz
-- [ ] `strona/index.html`: numer wersji w tekstach, `title`/`og:title`/`twitter:title`, nazwy plików w linkach
+- [ ] `strona/index.html`: numer wersji w tekstach, `title`/`og:title`/`twitter:title`, nazwy plików w linkach, `softwareVersion` w JSON-LD
       `https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/<plik>`.
 - [ ] `strona/latest.json`: `version`, `date`, `notes` i te same nazwy plików.
 - [ ] `strona/latest.json`: `sha256` (Windows), `linux.sha256`, `mac.sha256` – sumy z `sha256sum <plik>` dokładnie tych

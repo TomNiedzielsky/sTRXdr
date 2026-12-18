@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>sTRXdr 3.1 — panel sterowania radiem</title>
-<meta name="description" content="sTRXdr — panel sterowania transceiverami krótkofalarskimi przez USB CAT i audio. Windows, Linux (beta), macOS (beta), Android, Android Auto i Wear OS; zdalnie przez Tailscale.">
+<title>sTRXdr 3.1 — panel sterowania radiem · ham radio control software</title>
+<meta name="description" content="sTRXdr — darmowy panel sterowania transceiverem krótkofalarskim przez USB (CAT / CI-V) i audio: widmo i wodospad, widmo 3D, FT8, CW, PSK31, RTTY. Yaesu FT-710, FTDX101D, Icom IC-7300 i inne (Hamlib). Windows, Linux, macOS, Android, Wear OS.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sTRXdr">
 <meta property="og:title" content="sTRXdr 3.1 — panel sterowania transceiverem">
@@ -22,6 +22,14 @@
 <meta name="twitter:description" content="Spectrum and waterfall, CAT / CI-V control, DSP audio, FT8, CW, PSK31, RTTY, Winlink. Windows, Linux (beta), macOS (beta), Android, Android Auto and Wear OS. By SQ9TN.">
 <meta name="twitter:image" content="https://strxdr.netlify.app/assets/og-3.0.4.png">
 <link rel="canonical" href="https://strxdr.netlify.app/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"sTRXdr","softwareVersion":"3.1.0",
+"applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Linux, macOS, Android, Wear OS",
+"description":"Free ham radio transceiver control panel over USB (CAT / CI-V) and audio: spectrum and waterfall, 3D spectrum, FT8, CW, PSK31, RTTY, Winlink, QSO log, remote control from a phone. Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891, Icom IC-7300, IC-7300MK2, IC-7610 and hundreds of other radios via Hamlib.",
+"url":"https://strxdr.netlify.app/","downloadUrl":"https://github.com/TomNiedzielsky/sTRXdr/releases/latest",
+"image":"https://strxdr.netlify.app/assets/og-3.0.4.png","inLanguage":["pl","en"],
+"author":{"@type":"Person","name":"SQ9TN"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -352,6 +360,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
 
       <div class="grid">
         <article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l3-2 2 4 3-9 3 11 2-6 2 3 3-2"/><path d="M3 20h18"/></svg></div><h3><span data-pl>Widmo i wodospad z Peak Hold</span><span data-en>Spectrum and waterfall with Peak Hold</span></h3><p><span data-pl>Płynna podziałka, tryb linii i kropek, własne kolory widma, szczytów i tła.</span><span data-en>Smooth scale, line and dot modes, custom colours for the spectrum, peaks and background.</span></p></article>
+        <article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19l5-4 4 2 5-6 6 3"/><path d="M5 12l4-3 4 2 4-5 4 2"/><path d="M8 6l3-2 3 1 3-2"/></svg></div><h3><span data-pl>Widmo 3D</span><span data-en>3D spectrum</span></h3><p><span data-pl>Wodospad w perspektywie (WebGL), sklejanie wstęg stacji SSB, znaki z DX Clustera na wykresie, okno regulacji.</span><span data-en>Waterfall in perspective (WebGL), SSB station traces kept together, DX Cluster callsigns on the chart, adjustment window.</span></p></article>
         <article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div><h3>FT8</h3><p><span data-pl>Wodospad w stylu WSJT-X 0–3000 Hz, mapa odebranych stacji na żywo, strażnik karty dźwiękowej TX.</span><span data-en>WSJT-X-style waterfall 0–3000 Hz, live map of received stations, TX sound-card guard.</span></p></article>
         <article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h3M10 12h.01M13 12h4M20 12h.01"/><path d="M4 17h6M13 17h.01M16 17h4M4 7h2M9 7h.01M12 7h8"/></svg></div><h3><span data-pl>CW, PSK31 i RTTY</span><span data-en>CW, PSK31 and RTTY</span></h3><p><span data-pl>Dekoder i nadawanie, makra, tryb słabych sygnałów CW; RTTY 45,45 Bd / 170 Hz z własnym modemem.</span><span data-en>Decoder and transmit, macros, CW weak-signal mode; RTTY 45.45 Bd / 170 Hz with a built-in modem.</span></p></article>
         <article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><h3>Winlink</h3><p><span data-pl>Poczta radiowa przez Telnet i ARDOP. Składniki pobierane na żądanie.</span><span data-en>Radio email via Telnet and ARDOP. Components downloaded on demand.</span></p></article>
@@ -498,7 +507,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
   function setLang(l){
     root.lang=l; if(l==='en') root.dataset.lang='en'; else delete root.dataset.lang;
     langBtns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.setLang===l))});
-    document.title = l==='en' ? 'sTRXdr 3.1 — radio control panel' : 'sTRXdr 3.1 — panel sterowania radiem';
+    document.title = l==='en' ? 'sTRXdr 3.1 — ham radio transceiver control software' : 'sTRXdr 3.1 — panel sterowania radiem · ham radio control software';
     var img=document.querySelector('.shot img');
     img.alt = l==='en' ? 'sTRXdr — main window with spectrum and waterfall' : 'sTRXdr — okno główne z widmem i wodospadem';
   }

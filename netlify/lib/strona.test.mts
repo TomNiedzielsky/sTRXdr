@@ -34,3 +34,18 @@ test("latest.json od 3.0.5 ma sumy SHA-256", () => {
   for (const s of [latest.sha256, latest.linux.sha256, latest.mac.sha256])
     assert.match(String(s), /^[0-9a-f]{64}$/, "brak lub zła suma SHA-256 w latest.json: " + s)
 })
+
+// Wyszukiwarki (18.12.2026): mapa strony, robots.txt i opis programu (JSON-LD) z tym samym numerem co latest.json.
+test("dla wyszukiwarek: sitemap, robots.txt, JSON-LD", () => {
+  const robots = readFileSync(new URL("robots.txt", root), "utf8")
+  assert.ok(robots.includes("Sitemap: https://strxdr.netlify.app/sitemap.xml"), "robots.txt bez Sitemap")
+  assert.ok(robots.includes("Disallow: /staty/"), "statystyki muszą być ukryte przed wyszukiwarkami")
+  const map = readFileSync(new URL("sitemap.xml", root), "utf8")
+  assert.ok(map.includes("<loc>https://strxdr.netlify.app/</loc>") && !map.includes("/staty/"))
+  const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
+  assert.ok(m, "brak opisu JSON-LD")
+  const ld = JSON.parse(m![1])
+  assert.equal(ld["@type"], "SoftwareApplication")
+  assert.equal(ld.softwareVersion, latest.version, "JSON-LD: inna wersja niż latest.json")
+  assert.ok(!/@[a-z0-9-]+\.[a-z]/i.test(m![1]), "JSON-LD nie może zawierać adresu e-mail")
+})
