@@ -17,7 +17,8 @@ function setV(p,v){P[p.k]=v;if(p.k==="s3Fr"&&P.s3d){P.specFr=v;if(typeof applyLa
   if(/^s3(Sm|Gap|Edge|Ttl|Up|Down|Thr|Sig|Glue)$/.test(p.k)&&window.S3D)S3D.clearTracks();save()}
 function build(){win=document.createElement("div");win.id="s3Win";
   const rows=S3PAR.map(p=>`<label class="r"><span>${esc(nm(p))}</span><input type="range" data-k="${p.k}" min="${p.min}" max="${p.max}" step="${p.st}"><b class="v" data-v="${p.k}"></b></label>`).join("")+
-    S3OPT.map(p=>`<label class="r"><span>${esc(nm(p))}</span><select data-k="${p.k}">${p.o.map(o=>`<option value="${o[0]}">${esc(pl()?o[1]:o[2])}</option>`).join("")}</select><b></b></label>`).join("");
+    S3OPT.map(p=>p.c?`<label class="r"><span>${esc(nm(p))}</span><input type="color" data-k="${p.k}" list="s3l_${p.k}"><datalist id="s3l_${p.k}">${p.o.map(o=>`<option value="${o[0]}">`).join("")}</datalist><b></b></label>`:
+    `<label class="r"><span>${esc(nm(p))}</span><select data-k="${p.k}">${p.o.map(o=>`<option value="${o[0]}">${esc(pl()?o[1]:o[2])}</option>`).join("")}</select><b></b></label>`).join("");
   win.innerHTML=`<div class="hd"><span>${esc(pl()?"Regulacje widma 3D":"3D spectrum adjustments")}</span><button class="btn sm" data-a="x">×</button></div>${rows}`+
     `<div class="ft"><button class="btn sm" data-a="zero">${esc(pl()?"Zeruj":"Reset")}</button><button class="btn sm" data-a="copy">${esc(pl()?"Kopiuj ustawienia":"Copy settings")}</button></div>`;
   win.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const p=S3PAR.find(x=>x.k===k);

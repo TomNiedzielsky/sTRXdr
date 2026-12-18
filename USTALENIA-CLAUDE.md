@@ -79,8 +79,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   Prośby 18.12 (zrobione jako opcje): „Głębia – co stoi w miejscu” (`s3Anch`: tył/przód; przód = kotwica A=1−kmax w `s3Proj`),
   siatka: warstwy w głąb (`s3GridZ`, przy 2+ krawędzie = „sześciany”), gęstość pionowych (`s3GridX`).
   Skala S-metra w głębi (`s3SmS`, `web/spec3dsm.js`, decyzja Tomka 18.12): kalibrowana prawdziwym S-metrem –
-  regresja poziom widma w paśmie RX ↔ dBm z S-metra (S9=130), linijka w głąb na 20% szer./60% wys.; do oceny Tomka. **Teraz: ocena 3.0.7 przez Tomka → ustalić wartości
-  domyślne i co ukryć.**
+  regresja poziom widma w paśmie RX ↔ dBm z S-metra (S9=130), linijka w głąb na 20% szer./60% wys.; do oceny Tomka. **Domyślne 3D = zestaw Tomka 18.12 (SSB)** – ustawione, „Zeruj” wraca do nich.
+  Prośba 18.12: tafla VFO szerokości pasma odbioru jak szkło (`s3VfoBw`: kreska/pasmo odbioru, `s3VfoR`: ramka delikatna/brak;
+  domyślnie kreska), kolor VFO = pełna paleta (`c:1` w S3OPT → `input type=color`). Opis 3D w instrukcjach: rozdz. 12.6.
 - **Analiza sweepu S-metrem (18.12, symulacja: 80 m, 7 stacji SSB z mową jfk.wav, harmonogram jak `sweep.go`):** ~4,3 pkt/s,
   punkt odświeżany co ~11 s (50 kHz, krok 1 kHz), 85–90% wierszy wodospadu identycznych (pionowe pasy) – ograniczenie CAT.
   Na SSB pojedynczy odczyt 60 ms trafia w przerwy mowy → stacje migają/znikają. **Ryzyko AGC:** jeśli S-metr radia

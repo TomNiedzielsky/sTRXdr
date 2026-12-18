@@ -38,9 +38,11 @@ for(const vfo of [vs+sp/2,vs+sp*0.12,vs+sp*0.88])for(const k of [0,0.1,0.2,0.35]
 const {S3PAR,S3OPT,S3D0}=require("../web/spec3d.js");const keys=new Set();
 for(const p of S3PAR){ok(p.d>=p.min&&p.d<=p.max&&p.st>0,"zakres "+p.k);ok(!keys.has(p.k),"powtórka "+p.k);keys.add(p.k);ok(p.n&&p.ne,"nazwy "+p.k)}
 for(const p of S3OPT)ok(p.o.some(o=>o[0]===p.d),"opcja "+p.k);
-ok(S3D0.s3Depth===50&&S3D0.s3Persp===0.35&&S3D0.s3Ttl===12&&S3D0.s3Gap===2,"wartości testowe");
+ok(S3D0.s3Depth===63&&S3D0.s3Persp===0.38&&S3D0.s3Ttl===60&&S3D0.s3Gap===3&&S3D0.s3Up===0.01&&S3D0.s3Down===0.005,"domyślne = zestaw SQ9TN pod SSB (18.12.2026)");
 // opcje testowe Tomka: domyślnie wyłączone (zachowanie bez zmian)
-ok(S3D0.s3Glue===0&&S3D0.s3Grid===0,"sklejanie i siatka domyślnie wył.");
+ok(S3D0.s3VfoBw==="line"&&S3D0.s3VfoR==="thin","tafla VFO: domyślnie kreska (szkło pasma odbioru = opcja)");
+ok(S3OPT.filter(p=>/^#/.test(p.d)).every(p=>p.c===1&&p.o.every(o=>/^#[0-9a-f]{6}$/i.test(o[0]))),"kolory: pełna paleta (c:1), podpowiedzi #rrggbb");
+ok(S3D0.s3Glue===30&&S3D0.s3Grid===0,"sklejanie domyślnie 30 wierszy, siatka wył.");
 ok(S3D0.s3GridR===50&&S3D0.s3GridV===100,"siatka: domyślnie poziome co 50 wierszy, pionowe 100% (bez zmian)");
 ok(S3D0.s3GridZ===1&&S3D0.s3GridX===1&&S3D0.s3Anch==="back","siatka 1 warstwa, kotwica tył – domyślnie bez zmian");
 // kotwica „przód”: przy zmianie głębi pełna głębia (przód) stoi w miejscu, a tył ucieka do punktu zbiegu
@@ -61,7 +63,7 @@ ok(S3D0.s3GridZ===1&&S3D0.s3GridX===1&&S3D0.s3Anch==="back","siatka 1 warstwa, k
   ok(gap,"sklejanie 30 > pamięć 5: przerwa 20 wierszy wypełniona");ok(s.tr.length===1&&row(true)[24]===z0,"po przerwie ta sama stacja i głębokość");
   for(let r=0;r<31;r++)row(false);ok(s.tr.length===0,"po sklejaniu stacja zapomniana")}
 // kolejne opcje testowe – domyślnie wyłączone; VFO domyślnie jak dotąd (płaszczyzna przez całą głębię)
-ok(S3D0.s3Shadow===0&&S3D0.s3Far===0&&S3D0.s3Mtn===0&&S3D0.s3Lbl==="off"&&S3D0.s3Drag==="off"&&S3D0.s3VfoP==="plane","nowe opcje domyślnie wył.");
+ok(S3D0.s3Shadow===0&&S3D0.s3Far===0&&S3D0.s3Mtn===0&&S3D0.s3Lbl==="off"&&S3D0.s3Drag==="on"&&S3D0.s3VfoP==="plane","opcje: cień/oddal/góry/znaki wył., mysz wł., VFO tafla");
 // znak Clustera przy wstędze: głębokość śladu stacji pod częstotliwością spotu
 {const {s3TrackAt}=require("../web/spec3d.js");const s={tr:[{a:10,b:14,t:.8},{a:40,b:42,t:.3}]};
   ok(s3TrackAt(s,12)===.8&&s3TrackAt(s,43)===.3&&s3TrackAt(s,25)===-1,"ślad pod spotem")}
