@@ -164,6 +164,10 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 - **Tempo wydań (decyzja Tomka 18.12):** 3.2.0 bez pośpiechu – ostatnio „codziennie nowa wersja”, ludzie tego nie lubią.
   Pracujemy spokojnie, zbieramy zmiany, publikacja dopiero po całym zakresie i testach Tomka.
+  **Kolejność 3.2 (18.12):** najpierw suwaki **SQL i RF Gain** radia w zakładce AUDIO (decyzja Tomka), potem zestawy audio
+  (zapisują całe `P.dsp`, SQL/RF NIE – to ustawienia radia). Formaty: IC-7300 `14 02`/`14 03` 0000–0255 (Full Manual s. 19);
+  FT-891 `RG0` 000–030, `SQ0` 000–100 (CAT 1710-B). **Czeka na instrukcje CAT FT-710, FTDX101, FTDX10, FTDX3000** (brak w sieci –
+  Tomek wrzuca na Dysk `sTRXdr/`). Pokrętło w radiu: wygrywa ostatnia zmiana, suwak programu idzie za odczytem z radia.
 - **3.2.0 – zakres (decyzja Tomka 18.12, „to kolejna wersja”):** (1) czarna skrzynka (zrobione, commit af208ef);
   (2) zestawy audio (`P.dsp`, eksport/import, gotowe na stronie; rekomendacja: zestaw można przypisać do emisji);
   (3) RBN/PSKReporter; (4) FT4; (5) nowe radia Flex, IC-705 = nowe bety; (6) **beta zdjęta ze wszystkiego** (Linux, macOS,
