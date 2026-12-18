@@ -11,7 +11,9 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 - **Widmo 3D** — przycisk **3D** obok CENTER/FIX: wodospad jako krajobraz w głąb, sklejanie wstęg stacji SSB, tafla VFO, skala S-metra w głębi, okno **⚙ Regulacje 3D** (12.6).
 - **Odczepiane okna** — widmo i zakładki DX, AUDIO, QMB, LOG można przenieść do osobnego okna (np. na drugi monitor), widmo także na pełny ekran; program pamięta ich położenie (12.7).
 - **Yaesu FT-891 (beta)** — nowy model, sterowanie CAT; widmo z zewnętrznego SDR (4.6).
-- **Bramka VAD AUTO** — próg i głębokość bramki dobierane samoczynnie do szumu pasma (13.2.1).
+- **Bramka VAD AUTO** — próg i głębokość bramki dobierane samoczynnie do szumu pasma, poziomy 10 / 15 / 20 / 30 / 40 dB (13.2.1).
+- **Tablica zakładek** — gdy widmo jest w osobnym oknie, w jego miejscu można ułożyć obok siebie dowolne zakładki: DX, AUDIO, TX, EMISJE, QMB, LOG (12.7).
+- Zakładka **SWEEP** zniknęła z prawego panelu na komputerze — sweep S-metrem włącza się w ⚙ Ustawienia → Radio (12.3).
 - **Icom**: wodospad działa także w trybie widma SCROLL-C/SCROLL-F radia (np. IC-7300MK2); wejście do MENU radia przy połączonym programie nie jest już przerywane; podpowiedzi połączenia dla IC-7300MK2.
 - **Hamlib**: moc maksymalna odczytana z radia; komunikat, gdy radio odrzuci PTT.
 

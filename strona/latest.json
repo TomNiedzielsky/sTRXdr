@@ -1,19 +1,19 @@
 {
   "version": "3.1.0",
   "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.1.0-setup.exe",
-  "sha256": "f1cc837c23371b42787dfe9b890a948463b154455cb2e6ecf9faab4daab482c3",
+  "sha256": "d4c1e0cfeee53dc6cc5e0a09e36dcec84561bb04f055748bf491b1bf93059ad2",
   "linux": {
     "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.1.0-beta-x86_64.AppImage",
-    "sha256": "49d2a2a1fc82d8fafb4d6eb07e67acd25cf03f8c512d5407b1deba2394ce2e65"
+    "sha256": "c6958e2e0a339dd532d7f4508975d75915265dd314e593587803459d9e502e36"
   },
   "mac": {
     "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.1.0-macOS-beta.zip",
-    "sha256": "e6f90639ce041d7dbccdddfab144552697462871aa04e72a43263b8d6fd4d6ea"
+    "sha256": "1d02cdfa15591777f6e92aa7c1ad0a9c5b019d77d6301e7b095a8ac3d9571cb7"
   },
   "android": {
     "version": "3.1.0",
     "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.1.0.apk"
   },
   "date": "2026-12-18",
-  "notes": "Widmo 3D; odczepiane okna (widmo i zakładki na drugim monitorze); Yaesu FT-891 (beta); bramka VAD AUTO; Icom: wodospad w trybie SCROLL (IC-7300MK2) i wejście do MENU radia; Hamlib: moc radia i komunikat PTT. / 3D spectrum; detachable windows (spectrum and tabs on a second monitor); Yaesu FT-891 (beta); VAD gate AUTO; Icom: waterfall in SCROLL scope mode (IC-7300MK2) and radio MENU access; Hamlib: radio power and PTT message."
+  "notes": "Widmo 3D; odczepiane okna (widmo i zakładki na drugim monitorze, tablica zakładek); Yaesu FT-891 (beta); bramka VAD AUTO z poziomami; Icom: wodospad w trybie SCROLL (IC-7300MK2) i wejście do MENU radia; Hamlib: moc radia i komunikat PTT. / 3D spectrum; detachable windows (spectrum and tabs on a second monitor, tab board); Yaesu FT-891 (beta); VAD gate AUTO with levels; Icom: waterfall in SCROLL scope mode (IC-7300MK2) and radio MENU access; Hamlib: radio power and PTT message."
 }

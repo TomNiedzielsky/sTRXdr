@@ -11,7 +11,9 @@ Items marked **“to be confirmed”** have to be checked on your radio — see 
 - **3D spectrum** — the **3D** button next to CENTER/FIX: the waterfall as a landscape in depth, gluing of SSB station ribbons, VFO glass, S-meter scale in depth, the **⚙ 3D settings** window (12.6).
 - **Detachable windows** — the spectrum and the DX, AUDIO, QMB and LOG tabs can be moved to a separate window (e.g. to a second monitor), the spectrum also to full screen; the program remembers where they were (12.7).
 - **Yaesu FT-891 (beta)** — a new model with CAT control; spectrum from an external SDR (4.6).
-- **VAD gate AUTO** — the gate threshold and depth follow the band noise automatically (13.2.1).
+- **VAD gate AUTO** — the gate threshold and depth follow the band noise automatically, levels 10 / 15 / 20 / 30 / 40 dB (13.2.1).
+- **Tab board** — while the spectrum is in a separate window, any tabs can be laid out side by side in its place: DX, AUDIO, TX, MODES, QMB, LOG (12.7).
+- The **SWEEP** tab is gone from the right panel on the computer — the S-meter sweep is switched on in ⚙ Settings → Radio (12.3).
 - **Icom**: the waterfall also works in the radio's SCROLL-C/SCROLL-F scope mode (e.g. IC-7300MK2); entering the radio MENU while the program is connected is no longer interrupted; connection hints for the IC-7300MK2.
 - **Hamlib**: maximum power read from the radio; a message when the radio rejects PTT.
 

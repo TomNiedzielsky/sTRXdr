@@ -52,8 +52,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **3.1.0 ZBUDOWANE 18.12.2026 (czeka na „OK” Tomka, NIE opublikowane):** commit 78ec367; pliki w `paczka/release-3.1.0`
-  (+ `paczka/release-3.1.0-opis.md`), instalator SHA-256 f1cc837c…aafb5e na Dysku `sTRXdr/` w 3 częściach (.czesc0-2);
+- **3.1.0 PRZEBUDOWANE 18.12.2026 17:25 UTC z poprawkami z testu (czeka na „OK” Tomka, NIE opublikowane):** pliki w `paczka/release-3.1.0`
+  (+ `paczka/release-3.1.0-opis.md`), instalator SHA-256 d4c1e0cf…059ad2 na Dysku `sTRXdr/` w 3 częściach (.czesc0-2; stare w koszu);
+  testy + `-race` OK; APK bez zmian (Gradle up-to-date). Tomek chce wrzucić na stronę od razu.
   APK klucz OK; strona (3.1, FT-891) i `latest.json` gotowe, test strony: numer krótki dla X.Y.0.
   Decyzja Tomka 18.12: w 3.1.0 okno „⚙ Regulacje 3D” ze WSZYSTKIMI opcjami dla wszystkich („niech każdy ustawi po swojemu”),
   domyślne = zestaw Tomka 18.12; szkło VFO (`s3VfoBw`) i skala S (`s3SmS`) domyślnie wył.
