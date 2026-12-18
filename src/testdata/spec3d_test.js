@@ -65,4 +65,12 @@ ok(S3D0.s3Shadow===0&&S3D0.s3Far===0&&S3D0.s3Mtn===0&&S3D0.s3Lbl==="off"&&S3D0.s
 // znak Clustera przy wstędze: głębokość śladu stacji pod częstotliwością spotu
 {const {s3TrackAt}=require("../web/spec3d.js");const s={tr:[{a:10,b:14,t:.8},{a:40,b:42,t:.3}]};
   ok(s3TrackAt(s,12)===.8&&s3TrackAt(s,43)===.3&&s3TrackAt(s,25)===-1,"ślad pod spotem")}
+// skala S-metra: przeliczka jak smeter.js (S9 = 130 → −73 dBm), dopasowanie odtwarza znaną zależność, stała stacja = brak skali
+{const {s3SmDbm,s3SmNew,s3SmAdd,s3SmFit,s3SmLevel}=require("../web/spec3dsm.js");
+  ok(s3SmDbm(0)===-127&&s3SmDbm(130)===-73&&s3SmDbm(255)===-13,"dBm z S-metra");
+  const c=s3SmNew();let seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<400;i++){const lv=60+rnd()*120,dbm=-120+(lv-60)*0.5+(rnd()-.5)*2,raw=dbm<=-73?(dbm+127)/54*130:130+(dbm+73)/60*125;s3SmAdd(c,lv,raw)}
+  const f=s3SmFit(c);ok(f&&near(f.a,0.5,0.03),"nachylenie "+(f&&f.a));ok(f&&near(s3SmLevel(f,-73),154,3),"poziom S9 "+(f&&s3SmLevel(f,-73)));
+  const d=s3SmNew();for(let i=0;i<400;i++)s3SmAdd(d,100+rnd()*2,130);ok(s3SmFit(d)===null,"stała stacja – bez skali");
+  const {S3D0}=require("../web/spec3d.js");ok(S3D0.s3SmS==="off","skala S domyślnie wył.")}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("spec3d OK");

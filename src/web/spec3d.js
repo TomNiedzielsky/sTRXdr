@@ -47,6 +47,7 @@ const S3PAR=[
  {k:"s3VfoA",n:"VFO – przezroczystość",ne:"VFO – opacity",min:0,max:100,st:1,d:35}];
 const S3OPT=[{k:"s3VfoC",n:"VFO – kolor",ne:"VFO – colour",d:"#ff4d3d",o:[["#ff4d3d","czerwony","red"],["#ffffff","biały","white"],["#38e8ff","cyjan","cyan"],["#7dff5a","zielony","green"],["#ff9a3c","bursztyn","amber"]]},
  {k:"s3Anch",n:"Głębia – co stoi w miejscu",ne:"Depth – what stays fixed",d:"back",o:[["back","tył (jak dotąd)","back (as before)"],["front","przód","front"]]},
+ {k:"s3SmS",n:"Skala S-metra w głębi (kalibrowana S-metrem)",ne:"S-meter scale in depth (calibrated by S-meter)",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
  {k:"s3VfoP",n:"VFO – położenie w przestrzeni",ne:"VFO – position in space",d:"plane",o:[["plane","cała głębia","whole depth"],["back","w głębi (tył)","deep (back)"],["front","z przodu","in front"]]},
  {k:"s3Lbl",n:"Znaki Clustera przy wstędze",ne:"Cluster calls at the signal",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
  {k:"s3Drag",n:"Punkt zbiegu myszą (Ctrl + przeciągnij)",ne:"Vanishing point by mouse (Ctrl + drag)",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
@@ -97,6 +98,8 @@ let prog=null,U={},tD,tM,tL,tZ,top=0,filled=0,base=0,dirty=true,lastKey="";
 let nf=0,sd=0,pk=0; // AUTO 3D: poziom szumu, rozrzut szumu, poziom najsilniejszych wstęg (średnie kroczące)
 const rowB=new Uint8Array(N), rowZ=new Uint8Array(N), trk={tr:[]}, meta=new Float32Array(2);
 let lastStart=0,lastBw=0;
+// skala S-metra (spec3dsm.js): kalibracja poziomu widma w paśmie odbiornika względem S-metra radia
+const smc=typeof s3SmNew==="function"?s3SmNew():null;let smFit=null;
 
 // Efekty w paśmie odbiornika (uFx): 1 ogień – mocniejsze palą się jaśniej, 2 lód, 3 iskry (migotanie zależne od wiersza).
 const VS=`#version 300 es
@@ -138,11 +141,17 @@ function push(f,bins){if(!active())return;
   if(!filled||Math.abs(f.start-base)>5e6){clear();base=f.start;trk.tr=[]}
   else if(f.start!==lastStart)s3Shift(trk,Math.round((f.start-lastStart)/((f.end-f.start)/N)));
   lastStart=f.start;lastBw=(f.end-f.start)/N;autoLv(bins);const [thr,hi]=s3Levels();s3Bands(bins,trk,thr,hi,rowZ,{sm:par("s3Sm"),gap:par("s3Gap"),edge:par("s3Edge"),ttl:par("s3Ttl"),up:par("s3Up"),down:par("s3Down"),glue:par("s3Glue")});
+  smSample(f,bins);
   top=(top-1+RING)%RING;rowB.set(bins);meta[0]=f.start-base;meta[1]=f.end-f.start;
   gl.bindTexture(gl.TEXTURE_2D,tD);gl.texSubImage2D(gl.TEXTURE_2D,0,0,top,N,1,gl.RED,gl.UNSIGNED_BYTE,rowB);
   gl.bindTexture(gl.TEXTURE_2D,tM);gl.texSubImage2D(gl.TEXTURE_2D,0,0,top,1,1,gl.RG,gl.FLOAT,meta);
   gl.bindTexture(gl.TEXTURE_2D,tZ);gl.texSubImage2D(gl.TEXTURE_2D,0,0,top,N,1,gl.RED,gl.UNSIGNED_BYTE,rowZ);
   filled=Math.min(RING,filled+1);dirty=true}
+// próbka kalibracji: najsilniejszy bin w paśmie odbiornika ↔ S-metr (z ramki widma albo ze statusu); bez nadawania
+function smSample(f,bins){if(!smc)return;const rg=typeof status!=="undefined"&&status&&status.rig||{};if(rg.tx>0||rg.radioTx)return;
+  const raw=f.sm>0?f.sm:+rg.sm||0;if(!(raw>0)||!lastBw)return;const pb=passband(curMode);
+  const i0=Math.max(0,Math.floor((view.cv+pb[0]-f.start)/lastBw)),i1=Math.min(N-1,Math.ceil((view.cv+pb[1]-f.start)/lastBw));if(i1<i0)return;
+  let m=0;for(let i=i0;i<=i1;i++)m=Math.max(m,bins[i]);s3SmAdd(smc,m,raw,0.999);smFit=s3SmFit(smc)}
 // AUTO 3D (zawsze włączone, niezależne od „Poziomy” wykresu): próg tuż nad szumem, zakres do najsilniejszych wstęg
 function autoLv(bins){const s=Array.from(bins).sort((a,b)=>a-b),p50=s[N>>1],p75=s[(N*3)>>2],mx=s[N-3],a=nf?0.92:0;
   nf=nf*a+p50*(1-a);sd=sd*a+Math.max(1,p75-p50)*(1-a);pk=pk*a+mx*(1-a)}
@@ -154,7 +163,7 @@ function geo(){const dpr=devicePixelRatio||1,W=wrap.clientWidth,H=wrap.clientHei
   return {dpr,pw,ph,padL,cx:padL+(pw-padL)*(par("s3Cx")/100+sw*.12*Math.sin(t)),cy:ph*(par("s3Cy")/100+sw*.12*Math.cos(t)),rowPx:par("s3Row")*(+P.wf||1)*dpr,kmax:par("s3Depth")/100*par("s3Persp"),get A(){return P.s3Anch==="front"?1-this.kmax:1}}}
 function draw(){
   const g=geo(),[lo,hi]=wfLevels();
-  const key=[top,filled,view.cs|0,view.span|0,g.pw,g.ph,P.wf,S3PAR.map(p=>P[p.k]).join(),P.palette,P.lookBg,view.cv|0,curMode,P.s3VfoC,P.s3Fx,P.s3VfoP,P.s3Anch,P.s3Lbl,P.s3Lbl==="on"?spots.length+"/"+spotNow:"",lo|0,hi|0,hover&&hover.el===wf?hover.x:"",par("s3Sway")?g.cx|0:"",par("s3Sway")?g.cy|0:""].join("|");
+  const key=[top,filled,view.cs|0,view.span|0,g.pw,g.ph,P.wf,S3PAR.map(p=>P[p.k]).join(),P.palette,P.lookBg,view.cv|0,curMode,P.s3VfoC,P.s3Fx,P.s3VfoP,P.s3Anch,P.s3SmS,smFit?Math.round(smFit.a*100)+"/"+Math.round(smFit.b):"",P.s3Lbl,P.s3Lbl==="on"?spots.length+"/"+spotNow:"",lo|0,hi|0,hover&&hover.el===wf?hover.x:"",par("s3Sway")?g.cx|0:"",par("s3Sway")?g.cy|0:""].join("|");
   if(key===lastKey&&!dirty)return;lastKey=key;dirty=false;
   for(const c of [cv,ov])if(c.width!==g.pw||c.height!==g.ph){c.width=g.pw;c.height=g.ph}
   const vis=Math.min(filled,Math.ceil(g.ph/g.rowPx)+1);
@@ -186,6 +195,7 @@ function draw(){
       for(const x of xs)ln(P3(x,0,k),P3(x,y1g,k),gv*(.35+.25*f));
       for(const y of ys)ln(P3(g.padL,y,k),P3(g.pw,y,k),ga*(.3+.2*f))}
     if(nz>1)for(const x of xs)for(const y of [0,...ys])ln(P3(x,y,0),P3(x,y,g.kmax),gv*.25)}
+  if(P.s3SmS==="on")smScale(g,vis);
   // VFO: płaszczyzna od płaszczyzny odniesienia do pełnej głębi (na środku widać tylko kreskę); kolor, grubość, przezroczystość
   const xv=hzToX(view.cv,view.cs,view.span,g.padL,g.pw),y1=vis*g.rowPx,[xf,yf]=s3Proj(xv,y1,g.kmax,g.cx,g.cy,g.A),[x0,y0]=s3Proj(xv,0,0,g.cx,g.cy,g.A),[xb,yb]=s3Proj(xv,y1,0,g.cx,g.cy,g.A),[xt,yt]=s3Proj(xv,0,g.kmax,g.cx,g.cy,g.A);
   const c=/^#[0-9a-f]{6}$/i.test(P.s3VfoC)?parseInt(P.s3VfoC.slice(1),16):0xff4d3d,a=par("s3VfoA")/100,w=par("s3VfoW")*g.dpr;
@@ -200,6 +210,15 @@ function draw(){
   if(P.s3Lbl==="on")labels(g);
   if(hover&&hover.el===wf){oc.strokeStyle="rgba(255,255,255,.35)";oc.beginPath();oc.moveTo(hover.x*g.dpr,0);oc.lineTo(hover.x*g.dpr,g.ph);oc.stroke()}
 }
+// opcja: skala S-metra – linijka leżąca w głąb (20% szerokości, 60% wysokości), znak S na głębokości, na której
+// wstęga o takim poziomie by leżała (ta sama przeliczka co s3Bands: t = (poziom − próg)/(zakres − próg))
+function smScale(g,vis){const [thr,hi]=s3Levels(),xb=g.padL+(g.pw-g.padL)*.2,yb=Math.min(vis*g.rowPx,g.ph)*.6,P3=k=>s3Proj(xb,yb,k,g.cx,g.cy,g.A);
+  oc.font=`bold ${11*g.dpr}px Consolas,'DejaVu Sans Mono',monospace`;oc.lineWidth=g.dpr;
+  if(!smFit){const p=P3(0);oc.fillStyle="rgba(200,210,220,.7)";oc.fillText(P.lang==="pl"?"S: kalibracja – słuchaj stacji…":"S: calibrating – listen to stations…",p[0],p[1]);return}
+  const a=P3(0),b=P3(g.kmax);oc.strokeStyle="rgba(200,210,220,.35)";oc.beginPath();oc.moveTo(a[0],a[1]);oc.lineTo(b[0],b[1]);oc.stroke();
+  for(const [t,dbm] of S3SM_MARKS){const tt=(s3SmLevel(smFit,dbm)-thr)/Math.max(1,hi-thr);if(tt<0||tt>1)continue;
+    const p=P3(tt*g.kmax),w=6*g.dpr*p[2],red=dbm>-73;oc.strokeStyle=oc.fillStyle=red?"#ff6b5a":"#d8e4ee";
+    oc.beginPath();oc.moveTo(p[0]-w,p[1]);oc.lineTo(p[0]+w,p[1]);oc.stroke();oc.fillText(t,p[0]+w+3*g.dpr,p[1]+4*g.dpr)}}
 // opcja: znaki Clustera unoszą się przy wstędze, na jej głębokości (ślad stacji przy częstotliwości spotu)
 function labels(g){if(!spots.length||!lastBw)return;oc.font=`bold ${11*g.dpr}px Consolas,'DejaVu Sans Mono',monospace`;
   for(const sp of spots){if(sp.f<view.cs||sp.f>view.cs+view.span||!spotOK(sp))continue;
