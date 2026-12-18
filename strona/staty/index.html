@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <!-- Prywatna strona statystyk sTRXdr (3.0.5): dane z /api/panel (netlify/functions/panel.mts), wymaga hasła.
+     Wykresy w czasie i karta „Dla sponsora”: wzrost.js.
      Hasło trzymane tylko w tej karcie przeglądarki (sessionStorage). Strona wyłączona z wyszukiwarek. -->
 <html lang="pl">
 <head>
@@ -9,7 +10,7 @@
 <title>sTRXdr – statystyki</title>
 <link rel="icon" href="/favicon.png">
 <style>
-:root{--bg:#0d1014;--card:#161b22;--line:#262e39;--tx:#e7ebf0;--mut:#9aa5b3;--dim:#6f7b8a;--app:#d38a1f;--web:#1fa597;
+:root{--bg:#0d1014;--card:#161b22;--line:#262e39;--tx:#e7ebf0;--mut:#9aa5b3;--dim:#6f7b8a;--app:#d38a1f;--web:#1fa597;--dl:#8b8cf0;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -32,7 +33,9 @@ td{padding:4px 0;vertical-align:middle;white-space:nowrap}td:first-child{padding
 td.b{width:40%}.bar{height:10px;border-radius:0 4px 4px 0;background:var(--app);min-width:2px}.bar.w{background:var(--web)}
 details{margin-top:10px}summary{cursor:pointer;color:var(--mut);font-size:13px}
 #tip{position:fixed;pointer-events:none;background:#0b0e12;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px;display:none;z-index:9}
-.err{color:#ff8a7a}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.err{color:#ff8a7a}.sec{font-size:17px;margin:26px 0 12px}
+.sp{margin-bottom:8px}.sp .tiles{margin-bottom:12px}
+pre{white-space:pre-wrap;background:#0b0e12;border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.55 var(--mono);margin:0 0 10px}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -46,19 +49,30 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--mut);font-size:13px}
 <div id="main" class="wrap" hidden>
   <header>
     <div><h1>sTRXdr – statystyki</h1><div class="mut small" id="range"></div></div>
-    <div><select id="days"><option value="7">7 dni</option><option value="30" selected>30 dni</option><option value="90">90 dni</option></select>
+    <div><select id="days"><option value="7">7 dni</option><option value="30">30 dni</option><option value="90">90 dni</option><option value="180">180 dni</option><option value="365">rok</option><option value="all" selected>od początku</option></select>
       <button id="reload">Odśwież</button> <button id="logout">Wyloguj</button></div>
   </header>
+  <div class="card wide sp"><h2>Dla sponsora</h2>
+    <div class="tiles" id="spTiles"></div>
+    <pre id="spText"></pre>
+    <button id="spCopy">Kopiuj</button> <button id="spLang">EN</button>
+    <span class="mut small">Gotowy opis z aktualnymi liczbami – do wiadomości albo prezentacji.</span></div>
+  <h2 class="sec">W czasie</h2>
+  <div class="grid">
+    <div class="card wide"><h2><span class="key" style="background:var(--web)"></span>Wejścia na stronę – dziennie</h2><div id="lnVisit"></div></div>
+    <div class="card wide"><h2><span class="key" style="background:var(--dl)"></span>Kliknięcia „Pobierz” na stronie – dziennie</h2><div id="lnDl"></div></div>
+    <div class="card wide"><h2><span class="key" style="background:var(--app)"></span>Działające instalacje programu – dziennie</h2><div id="lnApp"></div></div>
+    <div class="card wide"><h2><span class="key" style="background:var(--app)"></span>Wszystkie instalacje – narastająco od początku</h2><div id="lnTotal"></div></div>
+  </div>
+  <h2 class="sec">Szczegóły okresu</h2>
   <div class="tiles" id="tiles"></div>
   <div class="grid">
-    <div class="card wide"><h2><span class="key" style="background:var(--app)"></span>Działające instalacje programu – dziennie</h2><div id="chApp"></div></div>
+    <div class="card"><h2>Marka radia</h2><div id="tBrand"></div></div>
     <div class="card"><h2>Wersja programu</h2><div id="tVer"></div></div>
     <div class="card"><h2>Model radia</h2><div id="tRadio"></div></div>
     <div class="card"><h2>System</h2><div id="tOs"></div></div>
     <div class="card"><h2>Kraj (instalacje)</h2><div id="tCountry"></div></div>
     <div class="card"><h2>Awarie wg wersji</h2><div id="tCrash"></div></div>
-    <div class="card wide"><h2><span class="key" style="background:var(--web)"></span>Wejścia na stronę – dziennie</h2><div id="chVisit"></div></div>
-    <div class="card wide"><h2><span class="key" style="background:var(--web)"></span>Kliknięcia „Pobierz” na stronie – dziennie</h2><div id="chDl"></div></div>
     <div class="card"><h2>„Pobierz” wg pliku</h2><div id="tFile"></div></div>
     <div class="card"><h2>Kraj (wejścia na stronę)</h2><div id="tVc"></div></div>
     <div class="card"><h2>Kraj („Pobierz”)</h2><div id="tDc"></div></div>
@@ -68,7 +82,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--mut);font-size:13px}
     Bez IP, znaku i ciasteczek. Instalacja jest liczona w danym dniu, jeśli program był włączony i miał internet.</p>
 </div>
 <div id="tip"></div>
-
+<script src="wzrost.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -86,20 +100,6 @@ function table(el,rows,name=x=>x,web){
   $(el).innerHTML="<table>"+rows.map(([k,v])=>`<tr><td>${esc(name(k))}</td><td class="b"><div class="bar${web?" w":""}" style="width:${v/max*100}%"></div></td><td class="v">${v}</td></tr>`).join("")+"</table>";
 }
 
-// wykres słupkowy dzienny (SVG) + najechanie + tabela pod spodem
-function bars(el,days,vals,color){
-  const W=1100,H=200,L=36,B=22,T=8,n=vals.length,max=Math.max(1,...vals),step=(W-L)/n,bw=Math.max(2,step-2);
-  const nice=Math.ceil(max/4)*4||4,y=v=>T+(H-T-B)*(1-v/nice);
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="wykres dzienny">`;
-  for(let i=0;i<=4;i++){const v=nice*i/4;s+=`<line class="grid-l" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
-  vals.forEach((v,i)=>{const x=L+i*step+1,h=H-B-y(v);
-    if(v)s+=`<path d="M${x},${H-B}v${-Math.max(0,h-4)}q0,-4 4,-4h${bw-8}q4,0 4,4v${Math.max(0,h-4)}z" fill="${color}"/>`;
-    s+=`<rect x="${L+i*step}" y="${T}" width="${step}" height="${H-T-B}" fill="transparent" data-t="${days[i]}: ${v}"/>`});
-  const lab=[0,Math.floor(n/2),n-1];lab.forEach(i=>s+=`<text class="axis" x="${L+i*step+step/2}" y="${H-6}" text-anchor="middle">${days[i].slice(5)}</text>`);
-  s+="</svg>";
-  s+=`<details><summary>Tabela</summary><table>${days.map((d,i)=>`<tr><td>${d}</td><td class="v">${vals[i]}</td></tr>`).join("")}</table></details>`;
-  $(el).innerHTML=s;
-}
 document.addEventListener("mousemove",e=>{const t=e.target.closest&&e.target.closest("[data-t]"),tip=$("tip");
   if(!t){tip.style.display="none";return}tip.textContent=t.dataset.t;tip.style.display="block";tip.style.left=e.clientX+12+"px";tip.style.top=e.clientY+12+"px"});
 
@@ -109,10 +109,9 @@ function render(d){
   $("tiles").innerHTML=[[d.app.active.d1,"instalacji dziś"],[d.app.active.d7,"instalacji w 7 dni"],[d.app.active.d30,`instalacji w ${d.days.length} dni`],
     [crash,"awarii w okresie"],[visits,"wejść na stronę"],[dl,"kliknięć „Pobierz”"]]
     .map(([n,l])=>`<div class="card tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
-  bars("chApp",d.days,d.app.daily,"var(--app)");
   table("tVer",d.app.version);table("tRadio",d.app.radio,radio);table("tOs",d.app.os,sys);table("tCountry",d.app.country,kraj);table("tCrash",d.app.crashes);
-  bars("chVisit",d.days,d.web.visitsDaily,"var(--web)");bars("chDl",d.days,d.web.dlDaily,"var(--web)");
   table("tFile",d.web.dlFile,f=>PLIK[f]||f,1);table("tVc",d.web.visitCountry,kraj,1);table("tDc",d.web.dlCountry,kraj,1);
+  renderGrowth(d);
   $("tGh").innerHTML=d.github.length?"<table>"+d.github.map(r=>`<tr><td><b>${esc(r.tag)}</b> <span class="mut small">${esc(r.date)}</span><br><span class="mut small">${r.files.map(f=>esc(f[0])+": "+f[1]).join(" · ")}</span></td><td class="v">${r.total}</td></tr>`).join("")+"</table>"
     :'<span class="mut small">brak wydań na GitHubie (albo GitHub chwilowo nie odpowiada)</span>';
 }

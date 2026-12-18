@@ -7,8 +7,10 @@ import { getStore } from "@netlify/blobs"
 import { createHash, timingSafeEqual } from "node:crypto"
 import { STORE, day } from "../lib/staty.mts"
 import { lastDays, summarize, releasesSummary } from "../lib/zestawienie.mts"
+import { growth } from "../lib/wzrost.mts"
 
 const REPO = "TomNiedzielsky/sTRXdr"
+const START = "2026-12-17" // pierwszy dzień zbierania statystyk (wydanie 3.0.5)
 const HASLO_SHA256 = "d4ba3985ed7b19e8c1f86174d4beae2cfbb4050460a1337c9c35a8a928846324"
 const sha = (s: string) => createHash("sha256").update(s).digest()
 
@@ -32,16 +34,20 @@ async function github(store: ReturnType<typeof getStore>) {
 export default async (req: Request) => {
   if (!passwordOK(req.headers.get("x-haslo"))) return new Response("złe hasło", { status: 401 })
 
-  const n = Math.min(90, Math.max(7, Number(new URL(req.url).searchParams.get("dni")) || 30))
-  const days = lastDays(day(new Date()), n)
+  // okres: 7–365 dni albo „all” = od początku zbierania
+  const today = day(new Date())
+  const q = new URL(req.url).searchParams.get("dni")
+  const sinceStart = Math.round((Date.parse(today) - Date.parse(START)) / 864e5) + 1
+  const n = q === "all" ? Math.max(7, Math.min(365, sinceStart)) : Math.min(365, Math.max(7, Number(q) || 30))
+  const days = lastDays(today, n)
   const store = getStore(STORE)
+  // całe listy naraz (jedno zapytanie na rodzaj); „wzrost” potrzebuje historii od początku
   const keys = async (p: string) => (await store.list({ prefix: p })).blobs.map((b) => b.key)
-  const [app, web, gh] = await Promise.all([
-    Promise.all(days.map((d) => keys(`app/${d}/`))),
-    Promise.all(days.map((d) => keys(`web/${d}/`))),
-    github(store),
-  ])
-  return Response.json({ ...summarize(app.flat(), web.flat(), days), github: gh }, { headers: { "cache-control": "no-store" } })
+  const [app, web, gh] = await Promise.all([keys("app/"), keys("web/"), github(store)])
+  return Response.json(
+    { ...summarize(app, web, days), growth: growth(app, days), github: gh },
+    { headers: { "cache-control": "no-store" } },
+  )
 }
 
 export const config: Config = {
