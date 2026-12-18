@@ -52,6 +52,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
+- **3.1.0 ZBUDOWANE 18.12.2026 (czeka na „OK” Tomka, NIE opublikowane):** commit 78ec367; pliki w `paczka/release-3.1.0`
+  (+ `paczka/release-3.1.0-opis.md`), instalator SHA-256 f1cc837c…aafb5e na Dysku `sTRXdr/` w 3 częściach (.czesc0-2);
+  APK klucz OK; strona (3.1, FT-891) i `latest.json` gotowe, test strony: numer krótki dla X.Y.0.
 - **Ostatnie wydanie publiczne: 3.0.5 (17.12.2026).** Następne publiczne: **3.1.0** (numer > 3.0.7).
   Zakres 3.1.0: widmo 3D (C1–C3), przesuwane okienka, „Co nowego”, opis 3D w instrukcjach PL/EN. Instalator do
   `sTRXdr_AI\5. Wersje testowe`, potem porządki w `_ 2. aktualizacje` (pokazać listę przed usunięciem).
