@@ -81,6 +81,12 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   Skala S-metra w głębi (`s3SmS`, `web/spec3dsm.js`, decyzja Tomka 18.12): kalibrowana prawdziwym S-metrem –
   regresja poziom widma w paśmie RX ↔ dBm z S-metra (S9=130), linijka w głąb na 20% szer./60% wys.; do oceny Tomka. **Teraz: ocena 3.0.7 przez Tomka → ustalić wartości
   domyślne i co ukryć.**
+- **Analiza sweepu S-metrem (18.12, symulacja: 80 m, 7 stacji SSB z mową jfk.wav, harmonogram jak `sweep.go`):** ~4,3 pkt/s,
+  punkt odświeżany co ~11 s (50 kHz, krok 1 kHz), 85–90% wierszy wodospadu identycznych (pionowe pasy) – ograniczenie CAT.
+  Na SSB pojedynczy odczyt 60 ms trafia w przerwy mowy → stacje migają/znikają. **Ryzyko AGC:** jeśli S-metr radia
+  opada z AGC po przestrojeniu, puste miejsca zawyżone (FAST ~+1 S, SLOW ~+5 S – pasmo „pełne”). Kodu NIE zmieniono;
+  czeka na sprawdzenie przez Tomka na radiu (AGC SLOW vs FAST przy silnej stacji). Możliwa poprawka: AGC FAST (`GT01;`)
+  na czas porcji. Skrypt symulacji był w scratchpadzie (nietrwały).
 - **Otwarte zgłoszenia:** FT-710 wyłącza się (zgł. 2) – czekamy na dziennik użytkownika (`2. User Jakis\ustalenia.txt`).
   macOS mikrofon: poprawione w 3.0.5 (Info.plist + podpis ad hoc); **plan B czeka na zgodę Tomka**: uruchamianie okna
   przez `open -n -a` (commit 1648361), najpierw test SQ7OTH – tylko jeśli problem wróci.
