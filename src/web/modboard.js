@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Tablica zakładek (3.1.0, prośba Tomka): gdy widmo jest w osobnym oknie, w jego miejscu w głównym oknie można ułożyć
-// zakładki prawego panelu (DX, AUDIO, QMB, LOG, SWEEP) obok siebie w równych kolumnach. ✕ odkłada zakładkę do panelu.
+// zakładki prawego panelu (DX, AUDIO, QMB, LOG) obok siebie w równych kolumnach. ✕ odkłada zakładkę do panelu.
 // Panel zakładki jest przenoszony (ten sam element, te same identyfikatory) – działa jak w prawym panelu.
 // TX i EMISJE zostają w prawym panelu (nadawanie; jeden moduł emisji naraz). Decyzja Tomka 18.12: nic samo – zakładka
 // trafia na tablicę tylko po kliknięciu jej przycisku (bez zapamiętywania układu).

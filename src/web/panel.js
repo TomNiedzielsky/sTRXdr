@@ -101,6 +101,8 @@ function allowLeaveModule(from,to){
   }
   return true;
 }
+// 3.1.0 (decyzja Tomka 18.12): bez zakładki SWEEP w prawym panelu – sweep tylko z Ustawienia → Radio (przyciski nad widmem)
+if(P.side==="sweep")P.side="dx";
 tabs("sideTabs","side","pane-",v=>{if(v==="log")loadLog()});
 tabs("setTabs","setTab","sp-",v=>{if(v==="aud"||v==="tx")refreshDevices(true)});
 

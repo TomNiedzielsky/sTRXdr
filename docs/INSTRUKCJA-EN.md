@@ -9,7 +9,7 @@ Items marked **“to be confirmed”** have to be checked on your radio — see 
 **What is new in version 3.1.0:**
 
 - **3D spectrum** — the **3D** button next to CENTER/FIX: the waterfall as a landscape in depth, gluing of SSB station ribbons, VFO glass, S-meter scale in depth, the **⚙ 3D settings** window (12.6).
-- **Detachable windows** — the spectrum and the DX, AUDIO, QMB, LOG and SWEEP tabs can be moved to a separate window (e.g. to a second monitor), the spectrum also to full screen; the program remembers where they were (12.7).
+- **Detachable windows** — the spectrum and the DX, AUDIO, QMB and LOG tabs can be moved to a separate window (e.g. to a second monitor), the spectrum also to full screen; the program remembers where they were (12.7).
 - **Yaesu FT-891 (beta)** — a new model with CAT control; spectrum from an external SDR (4.6).
 - **VAD gate AUTO** — the gate threshold and depth follow the band noise automatically (13.2.1).
 - **Icom**: the waterfall also works in the radio's SCROLL-C/SCROLL-F scope mode (e.g. IC-7300MK2); entering the radio MENU while the program is connected is no longer interrupted; connection hints for the IC-7300MK2.
@@ -485,7 +485,7 @@ The FTDX101D **does not send spectrum data over USB or CAT**. The spectrum data 
 - **It measures in short gaps:** a batch of a few points, then back to your frequency and a pause (CAT busy at most about 2/3 of the time, your commands go first). During a measurement the audio is muted (also on the phone), and the radio always returns to your frequency.
 - **Buttons above the spectrum** (only with the sweep): **Stop / Start** — stop with a frozen picture, the radio stays on your frequency; **Gate** — like a VAD: when there is a signal above the threshold on your frequency the sweep waits and you listen; it resumes after about 3 s of silence; **⚙** — a movable settings window (remembers its position, also on the phone): **Step** (Auto = about 75 points in the view, or 50 Hz … 10 kHz), **Speed** (point measurement time 40–200 ms), **Gate threshold** (in S units), **Averaging** (0 = none … 9), **Filter = step** (narrows the radio filter to the step during a measurement; off by default).
 - **Clicking or tapping the spectrum** stops the sweep, keeps the frozen picture and tunes the radio to that frequency — you hear the station straight away. Resume: **Start**.
-- **SWEEP tab** — in the side panel of the window, in the remote (web) panel and on the phone (m/ page and Android app): a **Start / Stop** button and the sweep range. The sweep runs in the program at the radio; the phone and the remote panel only switch it on and show the spectrum from the computer. **Start** in the tab turns the sweep on even if another spectrum source was selected (until the end of the program session).
+- **SWEEP tab** — only on the phone (m/ page and Android app): a **Start / Stop** button and the sweep range. The sweep runs in the program at the radio; the phone only switches it on and shows the spectrum from the computer. **Start** in the tab turns the sweep on even if another spectrum source was selected, and it stays selected in the settings (to go back: ⚙ Settings → Radio → *Spectrum and waterfall*). In the program window on the computer (since 3.1) there is no SWEEP tab: the sweep is switched on in the settings and controlled with the buttons above the spectrum.
 - **Safety:** the sweep never retunes while transmitting, in CW, during the SWR sweep or in the FT8 / PSK31 / SSTV / FM modules. It is not a real-time spectrum. It works with any radio.
 
 ### 12.4 The spectrum control bar
@@ -533,7 +533,7 @@ The **3D** button on the bar above the spectrum (next to CENTER/FIX) turns the w
 ### 12.7 Detachable windows: spectrum and tabs on another monitor (3.1)
 
 - **Spectrum:** the **⧉** button on the spectrum bar. Click it, or grab it and drag it out of the program window: the spectrum opens in a separate window you can move to another monitor. In the spectrum window: **⛶** full screen (Esc exits), **⤓** dock back.
-- **Right-panel tabs:** DX, AUDIO, QMB, LOG and SWEEP have the same **⧉** button on the tab bar. The **TX and MODES** tabs stay in the main window: they contain transmit buttons, and mode modules always run one at a time (to start another, turn the previous one off).
+- **Right-panel tabs:** DX, AUDIO, QMB and LOG have the same **⧉** button on the tab bar. The **TX and MODES** tabs stay in the main window: they contain transmit buttons, and mode modules always run one at a time (to start another, turn the previous one off).
 - **Magnet:** drag the window over its place in the program (the spectrum over the spectrum area, a tab over the right panel). The place lights up green. Hold the window still for half a second and the module returns to its place. Closing the window with its X button also brings it back.
 - **Tab board:** while the spectrum is in a separate window, its place shows "Place tabs here" buttons. Tabs you click are laid out side by side in equal columns; **✕** returns a tab to the right panel. Nothing is placed automatically.
 - **Module windows do not play audio, use the microphone or transmit.** Audio stays in the main window, also when AUDIO is in a separate window (its sliders and meters work as usual). Settings changed in one window show up in the other at once.
@@ -990,7 +990,7 @@ All changes are saved **permanently** (the `sTRXdr.json` file in `%APPDATA%\sTRX
 - **Set radio clock** — ⚙ Settings → **CAT**, a button shown only for radios that have the DT command in their official CAT manual (FT-710, FTDX101D, FTDX10). A click sets the radio to the **computer's UTC date and time** (commands `DT0` and `DT1`). It works only with CAT connected and while the radio is not transmitting; a message shows the result. The program does **not** set the clock by itself. Keep the computer clock synchronised (NTP).
 - **Check at startup** — ⚙ Settings → **Version** (3.2).
 - **FT8 operator watchdog (min)** — ⚙ Settings → **Modes** (17.2.4).
-- **S-meter sweep** — buttons above the spectrum, the settings window and the SWEEP tab (12.3).
+- **S-meter sweep** — buttons above the spectrum, the settings window, on the phone the SWEEP tab (12.3).
 
 ---
 

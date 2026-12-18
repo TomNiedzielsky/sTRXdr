@@ -31,4 +31,8 @@ ok(MOD_TABS.includes("audio")&&MOD_TABS.includes("dx"),"AUDIO i DX do odczepieni
 // etap 2b: tablica zakładek – klik dodaje kolumnę na końcu, drugi klik ją zabiera
 const {boardNext}=require("../web/modboard.js");let L=boardNext([],"dx");L=boardNext(L,"audio");ok(L.join()==="dx,audio","dodaj "+L);
 L=boardNext(L,"dx");ok(L.join()==="audio","zabierz "+L);
+// 3.1.0 (decyzja Tomka 18.12): zakładki SWEEP nie ma w prawym panelu ani wśród modułów; zapisana „sweep” → DX
+{const fs=require("fs"),html=fs.readFileSync(__dirname+"/../web/index.html","utf8"),pj=fs.readFileSync(__dirname+"/../web/panel.js","utf8");
+ ok(!MOD_TABS.includes("sweep"),"SWEEP wśród modułów");ok(!/data-v="sweep"/.test(html)&&!/pane-sweep/.test(html),"zakładka SWEEP w index.html");
+ ok(/if\(P\.side==="sweep"\)P\.side="dx";\ntabs\("sideTabs"/.test(pj),"brak przejścia zapisanej zakładki sweep → dx przed tabs()")}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("modwin OK");

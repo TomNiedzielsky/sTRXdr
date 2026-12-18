@@ -9,7 +9,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 **Nowości w wersji 3.1.0:**
 
 - **Widmo 3D** — przycisk **3D** obok CENTER/FIX: wodospad jako krajobraz w głąb, sklejanie wstęg stacji SSB, tafla VFO, skala S-metra w głębi, okno **⚙ Regulacje 3D** (12.6).
-- **Odczepiane okna** — widmo i zakładki DX, AUDIO, QMB, LOG, SWEEP można przenieść do osobnego okna (np. na drugi monitor), widmo także na pełny ekran; program pamięta ich położenie (12.7).
+- **Odczepiane okna** — widmo i zakładki DX, AUDIO, QMB, LOG można przenieść do osobnego okna (np. na drugi monitor), widmo także na pełny ekran; program pamięta ich położenie (12.7).
 - **Yaesu FT-891 (beta)** — nowy model, sterowanie CAT; widmo z zewnętrznego SDR (4.6).
 - **Bramka VAD AUTO** — próg i głębokość bramki dobierane samoczynnie do szumu pasma (13.2.1).
 - **Icom**: wodospad działa także w trybie widma SCROLL-C/SCROLL-F radia (np. IC-7300MK2); wejście do MENU radia przy połączonym programie nie jest już przerywane; podpowiedzi połączenia dla IC-7300MK2.
@@ -485,7 +485,7 @@ FTDX101D **nie wysyła danych widma przez USB ani CAT**. Dane widma ma tylko mag
 - **Mierzy w krótkich przerwach:** porcja kilku punktów, potem powrót na Twoją częstotliwość i przerwa (CAT zajęty najwyżej w ok. 2/3, Twoje polecenia mają pierwszeństwo). Na czas pomiaru odsłuch jest wyciszany (także w telefonie), a radio zawsze wraca na Twoją częstotliwość.
 - **Przyciski nad widmem** (tylko przy sweepie): **Stop / Start** — zatrzymanie z zamrożonym obrazem, radio zostaje na Twojej częstotliwości; **Bramka** — jak VAD: gdy na Twojej częstotliwości jest sygnał powyżej progu, sweep stoi i słuchasz; rusza po ok. 3 s ciszy; **⚙** — przesuwane okienko ustawień (pamięta położenie, także w telefonie): **Krok** (Auto = ok. 75 punktów w widoku, albo 50 Hz … 10 kHz), **Tempo** (czas pomiaru punktu 40–200 ms), **Próg bramki** (w jednostkach S), **Uśrednianie** (0 = brak … 9), **Filtr = krok** (zawężenie filtra radia do kroku na czas pomiaru; domyślnie wyłączone).
 - **Kliknięcie lub dotknięcie widma** zatrzymuje sweep, zostawia zamrożony obraz i ustawia radio na wskazaną częstotliwość — od razu słuchasz stacji. Wznowienie: **Start**.
-- **Zakładka SWEEP** — w panelu bocznym okna, w panelu zdalnym (www) i w telefonie (strona m/ i aplikacja Android): przycisk **Start / Stop** i zakres sweepu. Sweep wykonuje program przy radiu; telefon i panel zdalny tylko go włączają i pokazują widmo z komputera. **Start** w zakładce włącza sweep także wtedy, gdy wybrane było inne źródło widma (do końca sesji programu).
+- **Zakładka SWEEP** — tylko w telefonie (strona m/ i aplikacja Android): przycisk **Start / Stop** i zakres sweepu. Sweep wykonuje program przy radiu; telefon tylko go włącza i pokazuje widmo z komputera. **Start** w zakładce włącza sweep także wtedy, gdy wybrane było inne źródło widma, i zostaje on wybrany w ustawieniach (powrót: ⚙ Ustawienia → Radio → *Widmo i wodospad*). W oknie programu na komputerze (od 3.1) zakładki SWEEP nie ma: sweep włącza się w ustawieniach, a sterują nim przyciski nad widmem.
 - **Bezpieczeństwo:** sweep nigdy nie stroi podczas nadawania, CW, SWR-sweepu i modułów FT8 / PSK31 / SSTV / FM. To nie jest widmo w czasie rzeczywistym. Działa z każdym radiem.
 
 ### 12.4 Pasek sterowania widmem
@@ -533,7 +533,7 @@ Przycisk **3D** na pasku nad widmem (obok CENTER/FIX) zamienia wodospad na przes
 ### 12.7 Odczepiane okna: widmo i zakładki na innym monitorze (3.1)
 
 - **Widmo:** przycisk **⧉** na pasku widma. Kliknij go albo chwyć i wyciągnij poza okno programu: widmo otworzy się w osobnym oknie, które przeniesiesz na inny monitor. W oknie widma: **⛶** pełny ekran (Esc wychodzi), **⤓** przypięcie z powrotem.
-- **Zakładki prawego panelu:** DX, AUDIO, QMB, LOG i SWEEP mają ten sam przycisk **⧉** na pasku zakładek. Zakładki **TX i EMISJE** zostają w głównym oknie: są w nich przyciski nadawania, a moduły emisji działają zawsze pojedynczo (żeby włączyć inny, trzeba wyłączyć poprzedni).
+- **Zakładki prawego panelu:** DX, AUDIO, QMB i LOG mają ten sam przycisk **⧉** na pasku zakładek. Zakładki **TX i EMISJE** zostają w głównym oknie: są w nich przyciski nadawania, a moduły emisji działają zawsze pojedynczo (żeby włączyć inny, trzeba wyłączyć poprzedni).
 - **Magnes:** przeciągnij okno nad jego miejsce w programie (widmo nad pole widma, zakładkę nad prawy panel). Miejsce podświetli się na zielono. Zatrzymaj okno na pół sekundy, a moduł wróci na swoje miejsce. Zamknięcie okna krzyżykiem też go przywraca.
 - **Tablica zakładek:** gdy widmo jest w osobnym oknie, w jego miejscu pojawiają się przyciski „Ułóż tutaj zakładki”. Kliknięte zakładki układają się obok siebie w równych kolumnach, **✕** odkłada zakładkę do prawego panelu. Nic nie układa się samo.
 - **Okna modułów nie grają, nie słuchają mikrofonu i nie nadają.** Dźwięk zostaje w głównym oknie, także gdy AUDIO jest w osobnym oknie (suwaki i mierniki działają normalnie). Ustawienia zmienione w jednym oknie od razu widać w drugim.
@@ -990,7 +990,7 @@ Wszystkie zmiany zapisują się **na stałe** (plik `sTRXdr.json` w `%APPDATA%\s
 - **Ustaw zegar radia** — ⚙ Ustawienia → **CAT**, przycisk widoczny tylko dla radiów, które mają komendę DT w oficjalnej instrukcji CAT (FT-710, FTDX101D, FTDX10). Kliknięcie ustawia w radiu **datę i godzinę UTC z komputera** (komendy `DT0` i `DT1`). Działa tylko przy połączonym CAT i gdy radio nie nadaje; wynik pokazuje komunikat. Program **nie** ustawia zegara sam. Zadbaj, by zegar komputera był zsynchronizowany (NTP).
 - **Sprawdzaj przy starcie** — ⚙ Ustawienia → **Wersja** (3.2).
 - **Watchdog operatora FT8 (min)** — ⚙ Ustawienia → **Tryby** (17.2.4).
-- **Sweep S-metrem** — przyciski nad widmem, okienko ustawień i zakładka SWEEP (12.3).
+- **Sweep S-metrem** — przyciski nad widmem, okienko ustawień, w telefonie zakładka SWEEP (12.3).
 
 ---
 
