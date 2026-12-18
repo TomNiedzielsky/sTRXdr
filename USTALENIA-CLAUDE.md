@@ -74,7 +74,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   wygł. 0, przerwa 3, brzegi 1, pamięć 11, zbliżanie 0,01, oddalanie 0,005, sklejanie 30 (maks. → podniesione do 60),
   siatka 0, wykres 10%, VFO 7 px/31 „w głębi”, mysz wł. W 3.0.7 sklejanie działa najwyżej tyle wierszy co „Pamięć stacji”;
   od następnej wersji sklejanie samo trzyma stację G wierszy. **Sklejanie = kierunek do dalszej pracy (Tomek: „sztos”);
-  Tomek testuje inne pasma/emisje po pracy (pamięć = sklejanie), potem ustalamy wartość domyślną.** **Teraz: ocena 3.0.7 przez Tomka → ustalić wartości
+  Decyzja Tomka 18.12: 3D liczy się praktycznie tylko na SSB (fonia) – pod SSB stroimy wartości
+  domyślne, CW/FT8 drugorzędne. Tomek testuje SSB na innych pasmach po pracy, potem ustalamy domyślne.** **Teraz: ocena 3.0.7 przez Tomka → ustalić wartości
   domyślne i co ukryć.**
 - **Otwarte zgłoszenia:** FT-710 wyłącza się (zgł. 2) – czekamy na dziennik użytkownika (`2. User Jakis\ustalenia.txt`).
   macOS mikrofon: poprawione w 3.0.5 (Info.plist + podpis ad hoc); **plan B czeka na zgodę Tomka**: uruchamianie okna
