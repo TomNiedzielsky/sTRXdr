@@ -376,7 +376,7 @@
 
   <div class="spane" id="sp-radio">
     <div class="form">
-      <label><span data-i="rdModel">Radio</span><span class="ctl"><select id="rdModel"><option value="ft710">Yaesu FT-710</option><option value="ftdx101d">Yaesu FTDX101D</option><option value="ftdx10">Yaesu FTDX10 (beta)</option><option value="ftdx3000">Yaesu FTDX3000 (beta)</option><option value="ic7300">Icom IC-7300</option><option value="ic7300mk2">Icom IC-7300MK2 (beta)</option><option value="ic7610">Icom IC-7610 (beta)</option><option value="hamlib" data-i="rdHamlib">Inne radio (Hamlib)</option></select></span></label>
+      <label><span data-i="rdModel">Radio</span><span class="ctl"><select id="rdModel"><option value="ft710">Yaesu FT-710</option><option value="ftdx101d">Yaesu FTDX101D</option><option value="ftdx10">Yaesu FTDX10 (beta)</option><option value="ftdx3000">Yaesu FTDX3000 (beta)</option><option value="ft891">Yaesu FT-891 (beta)</option><option value="ic7300">Icom IC-7300</option><option value="ic7300mk2">Icom IC-7300MK2 (beta)</option><option value="ic7610">Icom IC-7610 (beta)</option><option value="hamlib" data-i="rdHamlib">Inne radio (Hamlib)</option></select></span></label>
       <div data-radio="hamlib" id="hlBox" class="subform">
         <label><span data-i="hlMode">Połączenie z rigctld</span><span class="ctl"><select id="hlMode"><option value="local" data-i="hlLocal">własny rigctld (uruchamia sTRXdr)</option><option value="external" data-i="hlExt">zewnętrzny rigctld (host:port)</option></select></span></label>
         <div id="hlLocalBox">
@@ -436,6 +436,7 @@
       <p class="hint" data-i="catHintIC" data-radio="ic7300,ic7610">CI-V: w radiu MENU &gt; SET &gt; Connectors &gt; CI-V: CI-V USB Baud Rate taki jak w programie (do widma 115200), CI-V Address 94h (lub jak w Ustawienia → Radio). Bity stopu: 1. Kabel USB: CP2102 (sterownik Silicon Labs CP210x).</p>
       <p class="hint" data-i="catHintMK2" data-radio="ic7300mk2">CI-V przez USB-C: w radiu nie ustawia się prędkości (menu CI-V Baud Rate dotyczy tylko gniazda REMOTE) – w programie zostaw 115200. CI-V Address B6h (lub jak w Ustawienia → Radio). Port: CI-V radia (USB A).</p>
       <p class="hint" data-i="catHintY2" data-radio="ftdx10,ftdx3000">FTDX10 / FTDX3000: port „Enhanced COM Port”; w radiu CAT RATE taki jak w programie (38400), CAT RTS = ENABLE. Bity stopu: 1. DTR zawsze wyłączone.</p>
+      <p class="hint" data-i="catHint891" data-radio="ft891">FT-891: port „Enhanced COM Port”; w radiu menu 05-06 CAT RATE taki jak w programie (38400), 05-08 CAT RTS = ENABLE. USB w FT-891 to tylko CAT – dźwięk do emisji cyfrowych przez gniazdo DATA i osobny interfejs audio.</p>
       <p class="hint" data-i="catHintDX" data-radio="ftdx101d">FTDX101D: port „Enhanced COM Port” z pary CP210x; w radiu CAT RATE (EX030111) taki jak w programie (38400). Bity stopu: 2 (wg instrukcji CAT). DTR zawsze wyłączone.</p>
       <p class="hint" data-radio="hamlib" data-i="catHintHL">Hamlib: model radia, port COM i prędkość ustawiasz w Ustawienia → Radio (pola portu powyżej są dla transceiverów natywnych). Połącz CAT uruchamia rigctld albo łączy z zewnętrznym rigctld.</p>
       <p class="hint" data-radio="ft710" data-i="catHint">Port „Enhanced COM Port” z pary CP210x. Program używa wyłącznie udokumentowanych poleceń CAT FT-710 (lista w INSTRUKCJI). DTR zawsze wyłączone.</p>

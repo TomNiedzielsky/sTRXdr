@@ -91,6 +91,7 @@ type yaesuProf struct {
 	cf    bool                // radio ma CF jak FT-710 (FTDX10) – bez tłumaczenia na RT/XT/RC/RU/RD
 	fa8   bool                // FTDX3000: FA/FB/IF z 8 cyframi częstotliwości
 	allow map[string]bool     // nil = wszystkie; inaczej tylko te komendy (2 litery)
+	deny  map[string]bool     // FT-891: całe komendy (np. MD0A, RM8) niedostępne w radiu
 }
 
 var (
@@ -182,6 +183,8 @@ func (d *ftdx101Drv) Caps() Caps {
 		return ftdx10Caps()
 	case "ftdx3000":
 		return ftdx3000Caps()
+	case "ft891":
+		return ft891Caps()
 	}
 	return Caps{ID: "ftdx101d", Model: "Yaesu FTDX101D", Proto: "yaesu", MaxW: 100, MinW: 5, Baud: 38400, StopBits: 1, DefaultRTS: true, IDs: []string{"0681", "0682"},
 		Bauds: []int{4800, 9600, 19200, 38400}, SSBW: ftdx101SSBW, CWW: ftdx101CWW,
@@ -205,6 +208,9 @@ func (d *ftdx101Drv) Supports(cmd string) bool {
 	b := cmdBody(cmd)
 	p := d.prof()
 	if p.allow != nil && (len(b) < 2 || !p.allow[b[:2]]) {
+		return false
+	}
+	if p.deny[b] {
 		return false
 	}
 	if !p.sub && (b == "SM1" || b == "RM2") {

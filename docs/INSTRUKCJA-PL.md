@@ -1,6 +1,6 @@
 # sTRXdr 3.0.5 — instrukcja obsługi
 
-**Konsola do transceiverów Yaesu FT-710, FTDX101D, FTDX10, FTDX3000 i Icom IC-7300, IC-7300MK2, IC-7610 (oraz innych przez Hamlib) · program SQ9TN**
+**Konsola do transceiverów Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 i Icom IC-7300, IC-7300MK2, IC-7610 (oraz innych przez Hamlib) · program SQ9TN**
 
 Widmo i wodospad (z radia, SDR albo przemiatanie S-metrem) z Peak Hold i paletami kolorów, pełne sterowanie CAT / CI-V, odbiór z filtrami DSP, nadawanie z mikrofonu komputera, moduły CW, FT8, PSK31, SSTV i FM 10 m, opcjonalny tłumacz mowy, log z zawodami, praca przez internet (serwer przy radiu, klient: drugi komputer lub telefon).
 
@@ -223,7 +223,7 @@ Bez radia możesz wszystko obejrzeć w trybie **DEMO** (przycisk RADIO/DEMO w na
 
 ⚙ Ustawienia → **Radio**:
 
-1. **Radio:** Yaesu FT-710 / FTDX101D / FTDX10 *(beta)* / FTDX3000 *(beta)*, Icom IC-7300 / IC-7300MK2 *(beta)* / IC-7610 *(beta)* albo **Inne radio (Hamlib)** (4.6).
+1. **Radio:** Yaesu FT-710 / FTDX101D / FTDX10 *(beta)* / FTDX3000 *(beta)* / FT-891 *(beta)*, Icom IC-7300 / IC-7300MK2 *(beta)* / IC-7610 *(beta)* albo **Inne radio (Hamlib)** (4.6).
 2. *(tylko IC-7300)* **Adres CI-V (hex):** domyślnie 94h (w radiu: MENU → SET → Connectors → CI-V → CI-V Address). Musi być taki sam w radiu i w programie.
 3. *(tylko FTDX101D)* **VC TUNE:** pole „Ustaw VC TUNE przy połączeniu” (komenda VT — eksperymentalne, **do potwierdzenia na radiu**) oraz osobno MAIN / SUB. Działa tylko, jeśli masz zainstalowany VC-Tune.
 4. **Widmo i wodospad:** źródło widma (rozdział 12).
@@ -245,10 +245,11 @@ Rozmiar elementów: ⚙ Ustawienia → Wygląd → **Skala interfejsu** i **Szer
 
 ### 4.6 Radia w fazie beta i profil „Inne radio (Hamlib)”
 
-Modele **FTDX10, FTDX3000, IC-7300MK2 i IC-7610** są obsługiwane w **fazie beta**: komendy pochodzą z oficjalnych instrukcji CAT / CI-V producenta, ale nie wszystko było sprawdzone na prawdziwym radiu. Zgłoś każdą niezgodność (24.2).
+Modele **FTDX10, FTDX3000, FT-891, IC-7300MK2 i IC-7610** są obsługiwane w **fazie beta**: komendy pochodzą z oficjalnych instrukcji CAT / CI-V producenta, ale nie wszystko było sprawdzone na prawdziwym radiu. Zgłoś każdą niezgodność (24.2).
 
 - **FTDX10** — radio testowe. Nie wysyła widma przez USB; widmo i wodospad uzyskasz z **zewnętrznego SDR** (np. po dołożeniu sprzętowego wyjścia IF), z **przemiatania S-metrem** albo bez widma. CAT: 38400, Enhanced COM.
 - **FTDX3000** — CAT przez USB (Enhanced COM); widmo z zewnętrznego SDR (radio ma wyjście IF / RX OUT) albo przemiatanie S-metrem.
+- **FT-891** — CAT przez USB (Enhanced COM; w radiu menu 05-06 CAT RATE = 38400, 05-08 CAT RTS = ENABLE): częstotliwość, emisja, moc, PTT, mierniki, NB/DNR/DNF/NAR, AGC, IPO/AMP, ATT. USB w FT-891 nie ma karty dźwiękowej — do FT8/PSK/SSTV dźwięk przez gniazdo DATA i osobny interfejs audio. Bez widma z radia (zewnętrzny SDR albo przemiatanie S-metrem). Komendy, które w FT-891 działają inaczej niż w FT-710 (np. WIDTH, SHIFT, CLAR), program blokuje.
 - **IC-7300MK2** — CI-V, domyślny adres **B6h**; widmo z radia (CI-V 27). Połączenie przez USB-C: w radiu nie ustawia się prędkości (menu CI-V Baud Rate dotyczy tylko gniazda REMOTE), w programie zostaw 115200; port = CI-V radia (USB A).
 - **IC-7610** — CI-V, domyślny adres **98h**; widmo z radia (CI-V 27), ATT 6/12/18 dB.
 

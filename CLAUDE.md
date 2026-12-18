@@ -42,7 +42,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Dostęp zdalny, PIN, sesje, Origin | `auth.go`, `netguard.go` |
 | Ustawienia, ścieżki danych, hasła | `config.go`, `paths.go`, `secrets*.go` |
 | Wspólna warstwa radia, interfejs `Rig` | `radio.go`, `rig.go` |
-| Sterowniki radia | `drv_ft710.go`, `drv_ftdx101.go`, `drv_ic7300.go`, `drv_hamlib.go` |
+| Sterowniki radia | `drv_ft710.go`, `drv_ftdx101.go` (profil FT-891: `drv_ft891.go`), `drv_ic7300.go`, `drv_hamlib.go` |
 | CAT Yaesu, port, autopołączenie | `cat.go`, `catx.go`, `catbackup.go` (kopia ustawień radia), `catauto.go`, `catprobe.go`, `catmodem*.go`, `portenum*.go`, `ioreg.go` |
 | PTT (jedyne kluczowanie TX) | `ptt.go`; ochrona SWR `swrguard.go`; suwaki `setguard.go` |
 | Polecenia z okna/telefonu (WebSocket) | `cmdx.go`, `hub.go` (stan co 0,5 s), `clients.go` |

@@ -73,20 +73,20 @@ var (
 	drvCur Driver
 )
 
-// hamlib: 2.2.1 (E8) „Inne radio (Hamlib)”, drv_hamlib.go; 2.2.2 (beta): FTDX10, FTDX3000, IC-7300MK2, IC-7610
-var radioIDs = []string{"ft710", "ftdx101d", "ftdx10", "ftdx3000", "ic7300", "ic7300mk2", "ic7610", "hamlib"}
+// hamlib: 2.2.1 (E8) „Inne radio (Hamlib)”, drv_hamlib.go; 2.2.2 (beta): FTDX10, FTDX3000, IC-7300MK2, IC-7610; 3.1.0 (beta): FT-891
+var radioIDs = []string{"ft710", "ftdx101d", "ftdx10", "ftdx3000", "ft891", "ic7300", "ic7300mk2", "ic7610", "hamlib"}
 
 // betaRadio: profile 2.2.2 – w oknie wyboru z dopiskiem (beta).
 func betaRadio(id string) bool {
 	switch id {
-	case "ftdx10", "ftdx3000", "ic7300mk2", "ic7610":
+	case "ftdx10", "ftdx3000", "ft891", "ic7300mk2", "ic7610":
 		return true
 	}
 	return false
 }
 
 // yaesuProfs: radia Yaesu obsługiwane sterownikiem drv_ftdx101.go (profil różnic).
-var yaesuProfs = map[string]*yaesuProf{"ftdx101d": prof101, "ftdx10": prof10, "ftdx3000": prof3000}
+var yaesuProfs = map[string]*yaesuProf{"ftdx101d": prof101, "ftdx10": prof10, "ftdx3000": prof3000, "ft891": prof891}
 
 // isCIV: radio Icom (CI-V) – wspólne zasady IC-7300 (PROC/COMP, pasmo PSK) dla IC-7300MK2 i IC-7610.
 func isCIV(d Driver) bool { return d != nil && d.Caps().Proto == "civ" }

@@ -1,6 +1,6 @@
 # sTRXdr 3.0.5 — user manual
 
-**Console for Yaesu FT-710, FTDX101D, FTDX10, FTDX3000 and Icom IC-7300, IC-7300MK2, IC-7610 transceivers (and others via Hamlib) · a program by SQ9TN**
+**Console for Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 and Icom IC-7300, IC-7300MK2, IC-7610 transceivers (and others via Hamlib) · a program by SQ9TN**
 
 Spectrum and waterfall (from the radio, an SDR or an S-meter sweep) with Peak Hold and colour palettes, full CAT / CI-V control, receive with DSP filters, transmitting from the computer microphone, CW, FT8, PSK31, SSTV and FM 10 m modules, an optional speech translator, a contest log, and operation over the internet (server at the radio, client: a second computer or a phone).
 
@@ -223,7 +223,7 @@ Without a radio you can see everything in **DEMO** mode (the RADIO/DEMO button i
 
 ⚙ Settings → **Radio**:
 
-1. **Radio:** Yaesu FT-710 / FTDX101D / FTDX10 *(beta)* / FTDX3000 *(beta)*, Icom IC-7300 / IC-7300MK2 *(beta)* / IC-7610 *(beta)* or **Other radio (Hamlib)** (4.6).
+1. **Radio:** Yaesu FT-710 / FTDX101D / FTDX10 *(beta)* / FTDX3000 *(beta)* / FT-891 *(beta)*, Icom IC-7300 / IC-7300MK2 *(beta)* / IC-7610 *(beta)* or **Other radio (Hamlib)** (4.6).
 2. *(IC-7300 only)* **CI-V address (hex):** default 94h (in the radio: MENU → SET → Connectors → CI-V → CI-V Address). It must be the same in the radio and in the program.
 3. *(FTDX101D only)* **VC TUNE:** the “Set VC TUNE on connect” field (VT command — experimental, **to be confirmed on the radio**) and separately MAIN / SUB. It works only if you have the VC-Tune installed.
 4. **Spectrum and waterfall:** the spectrum source (chapter 12).
@@ -245,10 +245,11 @@ Element size: ⚙ Settings → Appearance → **Interface scale** and **Side pan
 
 ### 4.6 Beta radios and the "Other radio (Hamlib)" profile
 
-**FTDX10, FTDX3000, IC-7300MK2 and IC-7610** are supported in **beta**: commands come from the manufacturer's official CAT / CI-V manuals, but not everything has been checked on a real radio. Please report every mismatch (24.2).
+**FTDX10, FTDX3000, FT-891, IC-7300MK2 and IC-7610** are supported in **beta**: commands come from the manufacturer's official CAT / CI-V manuals, but not everything has been checked on a real radio. Please report every mismatch (24.2).
 
 - **FTDX10** — test radio. It sends no spectrum over USB; get spectrum and waterfall from an **external SDR** (e.g. after adding a hardware IF output), from the **S-meter sweep**, or run without spectrum. CAT: 38400, Enhanced COM.
 - **FTDX3000** — CAT over USB (Enhanced COM); spectrum from an external SDR (the radio has IF / RX OUT) or the S-meter sweep.
+- **FT-891** — CAT over USB (Enhanced COM; in the radio menu 05-06 CAT RATE = 38400, 05-08 CAT RTS = ENABLE): frequency, mode, power, PTT, meters, NB/DNR/DNF/NAR, AGC, IPO/AMP, ATT. The FT-891 has no USB sound card — for FT8/PSK/SSTV, audio goes through the DATA jack and a separate audio interface. No spectrum from the radio (external SDR or the S-meter sweep). Commands that work differently on the FT-891 than on the FT-710 (e.g. WIDTH, SHIFT, CLAR) are blocked.
 - **IC-7300MK2** — CI-V, default address **B6h**; spectrum from the radio (CI-V 27). Connected over USB-C: there is no baud rate to set in the radio (the CI-V Baud Rate menu applies only to the REMOTE jack); leave 115200 in the program; port = the radio's CI-V port (USB A).
 - **IC-7610** — CI-V, default address **98h**; spectrum from the radio (CI-V 27), ATT 6/12/18 dB.
 
