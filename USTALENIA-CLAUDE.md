@@ -67,7 +67,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   Wersje testowe: 3.0.6 (pierwsze 3D), **3.0.7** (SHA-256 931e016b…46de84, sklejone 18.12.2026 w `5. Wersje testowe\3.0.7`).
   Test 3.0.6 (17.12, film 80 m SSB, FT-710, `3. pliki do sTRXdr\Nagrywanie ekranu 2026-12-17 222213.mp4`, klatki
   w `…\klatki\`, skrypt `klatki.ps1`): na SSB głębia prawie niewidoczna (mowa rwie wstęgę na kropki); Tomek chce
-  bardzo stabilnej głębokości (zbliżanie/oddalanie na minimum). **Teraz: ocena 3.0.7 przez Tomka → ustalić wartości
+  bardzo stabilnej głębokości (zbliżanie/oddalanie na minimum). Test 3.0.7 (18.12): **sklejanie wstęg (`s3Glue`) – Tomkowi
+  bardzo się podoba** (kandydat na domyślnie włączone; ustalić wartość). Prośba: siatka z linii poziomych → dodane
+  `s3GridR` (co ile wierszy) i `s3GridV` (jasność pionowych, 0 = same poziome). **Teraz: ocena 3.0.7 przez Tomka → ustalić wartości
   domyślne i co ukryć.**
 - **Otwarte zgłoszenia:** FT-710 wyłącza się (zgł. 2) – czekamy na dziennik użytkownika (`2. User Jakis\ustalenia.txt`).
   macOS mikrofon: poprawione w 3.0.5 (Info.plist + podpis ad hoc); **plan B czeka na zgodę Tomka**: uruchamianie okna
