@@ -321,7 +321,7 @@ setInterval(()=>{
   drawAScope();
 },50);
 function drawAScope(){
-  if(P.side!=="audio")return;
+  if(P.side!=="audio"&&!asc.closest("#modBoard"))return; // 3.1.0: AUDIO na tablicy zakładek (modboard.js)
   const dpr=devicePixelRatio||1,W=asc.clientWidth,H=asc.clientHeight;if(!W)return;
   if(asc.width!==W*dpr){asc.width=W*dpr;asc.height=H*dpr}
   actx.setTransform(dpr,0,0,dpr,0,0);actx.clearRect(0,0,W,H);actx.fillStyle="rgba(0,0,0,.25)";actx.fillRect(0,0,W,H);

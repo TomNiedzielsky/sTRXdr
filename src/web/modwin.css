@@ -19,3 +19,14 @@ body.modv-tab #side{display:flex!important;width:auto;flex:1}
   outline:3px dashed var(--green,#2fd07a);outline-offset:-8px;background:color-mix(in srgb,var(--green,#2fd07a) 14%,var(--panel));color:var(--txt)}
 #modPhSide.hot{display:flex}
 #modPhSide b{font-size:15px}
+/* etap 2b: tablica zakładek w miejscu widma (modboard.js) */
+#modPh .bdBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+#modPh.hasBoard{justify-content:flex-start;align-items:stretch;padding:8px;gap:8px}
+#modPh.hasBoard>b{display:none}
+#modPh.hasBoard>button{align-self:flex-start}
+#modBoard{display:none;flex:1;min-height:0;gap:6px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#modPh.hasBoard #modBoard{display:grid}
+.bdCol{display:flex;flex-direction:column;min-height:0;min-width:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.bdHead{display:flex;align-items:center;justify-content:space-between;padding:4px 8px;border-bottom:1px solid var(--line)}
+#modBoard .pane{display:flex;overflow:auto}
+#sideTabs .bdHid{display:none}

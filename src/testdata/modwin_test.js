@@ -28,4 +28,7 @@ ok(modSnapStep(st,null,T,9000)==="","brak danych z okna modułu");
 // etap 2: zakładki z nadawaniem (TX) i moduły emisji (jeden naraz) zostają w głównym oknie
 for(const t of ["tx","cw","ft8","psk31","rtty","sstv","fm","winlink"])ok(!MOD_TABS.includes(t),"nie do odczepienia: "+t);
 ok(MOD_TABS.includes("audio")&&MOD_TABS.includes("dx"),"AUDIO i DX do odczepienia");
+// etap 2b: tablica zakładek – klik dodaje kolumnę na końcu, drugi klik ją zabiera
+const {boardNext}=require("../web/modboard.js");let L=boardNext([],"dx");L=boardNext(L,"audio");ok(L.join()==="dx,audio","dodaj "+L);
+L=boardNext(L,"dx");ok(L.join()==="audio","zabierz "+L);
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("modwin OK");

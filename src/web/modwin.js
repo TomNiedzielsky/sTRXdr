@@ -76,7 +76,7 @@ function modMain(bc){
   const isOut=m=>!!M[m];
   const tabBtn=m=>document.querySelector('#sideTabs [data-v="'+m+'"]');
   const target=m=>modScreenRect((m==="spec"?ph:$("side")).getBoundingClientRect(),window,1);
-  const firstTab=()=>[...document.querySelectorAll("#sideTabs>button")].find(b=>!b.classList.contains("modHid")&&b.dataset.v);
+  const firstTab=()=>[...document.querySelectorAll("#sideTabs>button")].find(b=>!b.classList.contains("modHid")&&!b.classList.contains("bdHid")&&b.dataset.v);
   const mark=(m,on)=>{const was=!!(P.mods&&P.mods[m]);if(on!==was){P.mods=Object.assign({},P.mods);if(on)P.mods[m]=1;else delete P.mods[m];save()}};
   const out=(m,on)=>{
     if(on){M[m]=M[m]||{win:null,seen:Date.now()+5000,pos:null,st:{at:0,key:""}}}else delete M[m];
