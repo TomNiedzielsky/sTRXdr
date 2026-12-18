@@ -131,7 +131,6 @@
   <div class="pane" id="pane-audio">
     <div class="abox">
       <div class="arow"><button class="btn" id="aStart" data-i="aStart">▶ Start odbioru</button><button class="btn" id="aMute" data-i="mute">Wycisz</button><span class="sp"></span><span class="mini" id="aState"></span></div>
-      <div class="arow" id="zsRow"></div>
       <div class="arow"><span class="lbl" data-i="vol">Głośność</span><input type="range" id="aVol" min="0" max="100" class="wide"><b id="aVolV" class="mono"></b></div>
       <div class="arow"><span class="lbl" data-i="boost">Podbicie głośności</span><input type="range" data-k="boostDb" min="0" max="12" step="1" class="wide"><b class="mono" data-v="boostDb"></b></div>
       <div class="ameters"><div><span class="lbl" data-i="ioIn">WE</span><div class="mbar"><i id="amIn"></i></div></div><div><span class="lbl" data-i="ioOut">WY</span><div class="mbar"><i id="amOut"></i></div></div><div><span class="lbl">NR</span><b id="amNr" class="mono">—</b></div><div><span class="lbl">AGC</span><b id="amAgc" class="mono">—</b></div><div><span class="lbl">VAD</span><div class="mbar vad"><i id="amVad"></i></div></div></div>
@@ -179,6 +178,7 @@
         <div class="dsp eqbox"><label class="chk"><input type="checkbox" data-k="eq"> <b>EQ</b> <span class="mini" data-i="eqD">korektor 10 pasm (±12 dB)</span></label><div class="eq" id="eq"></div><button class="btn sm" id="eqFlat" data-i="eqFlat">zeruj</button></div>
       </div>
       <div class="arow"><button class="btn" id="recBtn">⏺ <span data-i="recRx">Nagraj odbiór</span></button><span class="mini mono" id="recInfo"></span></div>
+      <div class="arow" id="zsRow"></div>
     </div>
   </div>
   <!-- TX -->
