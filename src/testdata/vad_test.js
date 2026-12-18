@@ -159,11 +159,11 @@ const base = (o) => Object.assign({ rnn: true, rnnMix: 0.85, rnnPasses: 1, rnnVa
     assert.ok(a.depth <= d0 + 1, "AUTO: głębokość urosła w czasie mowy " + d0.toFixed(1) + " → " + a.depth.toFixed(1));
     for (let i = 0; i < 1500; i++) vadAutoStep(a, 0.05 + 0.1 * r(), -60); // przerwa: głośniejszy szum – nauka działa
     assert.ok(a.en > en0 + 5, "AUTO: nie uczy się szumu w przerwie");
-    const { vadAutoDepth } = await import(path.join(root, "web/vadauto.js")); // poziomy 10/15/20/30 dB (decyzja Tomka)
+    const { vadAutoDepth } = await import(path.join(root, "web/vadauto.js")); // poziomy 10/15/20/30/40 dB (decyzja Tomka)
     const q = { depth: 35 };
-    assert.deepStrictEqual([1, 2, 3, 4].map((lv) => vadAutoDepth(q, lv)), [10, 15, 20, 30], "AUTO: poziomy nie ograniczają głębokości");
+    assert.deepStrictEqual([1, 2, 3, 4, 5].map((lv) => vadAutoDepth(q, lv)), [10, 15, 20, 30, 35], "AUTO: poziomy nie ograniczają głębokości");
     assert.strictEqual(vadAutoDepth({ depth: 5 }, 1), 5, "AUTO: poziom nie może pogłębiać");
-    assert.strictEqual(vadAutoDepth(q, undefined), 20, "AUTO: brak poziomu = 20 dB"); assert.strictEqual(vadAutoDepth({ depth: 40 }, 4), 30, "AUTO: maksimum 30 dB");
+    assert.strictEqual(vadAutoDepth(q, undefined), 20, "AUTO: brak poziomu = 20 dB"); assert.strictEqual(vadAutoDepth({ depth: 40 }, 4), 30, "AUTO: poziom 30 dB"); assert.strictEqual(vadAutoDepth({ depth: 50 }, 9), 40, "AUTO: maksimum 40 dB");
   }
   console.log("vad_test OK");
 })().catch((e) => { console.error(e); process.exit(1); });
