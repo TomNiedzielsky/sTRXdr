@@ -158,13 +158,16 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Plan dalej
 
-- **Decyzja Tomka 18.12: od 3.2.0 Linux i macOS bez „beta”** – nazwy plików bez `-beta` (AppImage, macOS zip, `LABEL` w build-linux.sh), strona, `latest.json`, opis wydania, instrukcje; zrobić przy budowie 3.2.
-
-- **3.2.0** (droga: wersje testowe 3.1.x): profile radiów, **serwer CAT** (rekomendacja: udawany rigctld TCP 4532 –
-  JTDX/WSJT-X/Log4OM przez „Hamlib NET rigctl”; prośba użytkownika IC-7300 + JTDX + Log4OM), rotor, SCU-LAN10;
-  RBN/PSKReporter, doradca pasma, FT4, płynny S-metr Wear, nowe modele (Flex, IC-705).
-  **Zestawy audio (decyzja Tomka 18.12: w 3.2):** nazwane zestawy filtrów AUDIO (`P.dsp`, bez głośności, bez CAT/TX),
-  eksport/import pliku, gotowe zestawy do pobrania na stronie.
+- **3.2.0 – zakres (decyzja Tomka 18.12, „to kolejna wersja”):** (1) czarna skrzynka (zrobione, commit af208ef);
+  (2) zestawy audio (`P.dsp`, eksport/import, gotowe na stronie; rekomendacja: zestaw można przypisać do emisji);
+  (3) RBN/PSKReporter; (4) FT4; (5) nowe radia Flex, IC-705 = nowe bety; (6) **beta zdjęta ze wszystkiego** (Linux, macOS,
+  radia FTDX10/FTDX3000/IC-7300MK2/IC-7610/FT-891/Hamlib; pliki bez `-beta`, `LABEL` w build-linux.sh, strona, `latest.json`,
+  instrukcje) – błędy naprawiamy w locie; (7) **serwer CAT** (udawany rigctld TCP 4532, „Hamlib NET rigctl” w JTDX/WSJT-X/Log4OM);
+  (8) **porządek w „Regulacjach 3D”** – wyrzucić ok. połowy opcji (prawie bez efektu / trudne w użyciu; listę pokazać Tomkowi).
+  **Ustalenie 18.12 (tor audio emisji cyfrowych):** odbiór – dekodery FT8/PSK/RTTY/SSTV/CW biorą dźwięk PRZED filtrami (`raw16`;
+  CW opcja `cwRaw`), głośnik/skrzynka po filtrach. Nadawanie – FT8/PSK/RTTY/SSTV (ramka 'T', `ft8Play` → `keyGate`) idą PRZEZ
+  filtr TX 120–2900 Hz i kompresor TX (gdy wł.) jak mikrofon. Rekomendacja: cyfra z pominięciem filtra i kompresora (czeka na decyzję Tomka).
+  Poza 3.2 (później): profile radiów, rotor, SCU-LAN10, doradca pasma, płynny S-metr Wear.
 - **3.3.0 (decyzja Tomka 18.12):** „Asystent fonii”: napis z mowy (whisper) do fragmentu z czarnej skrzynki (cofanie odbioru JUŻ JEST: `audio.go` bb 60 s, ⏪ 10/30 s), znak z fonii
   → podświetlenie + dane + pole logu, podpisane stacje na wodospadzie/3D, powiadomienia na zegarku/w aucie (nowy DXCC, lista znaków).
 
