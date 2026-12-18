@@ -169,7 +169,7 @@ class RxProcessor extends AudioWorkletProcessor {
     super();
     this.p = { inGain: 1, nb: false, nbThr: 6, bp: true, lo: 200, hi: 2900, rnn: true, rnnMix: 1, rnnPasses: 1, rnnVad: 0,
       snr: false, snrStr: 0.6, anf: false, notch: false, notchF: 1000, notchQ: 8, eq: false, eqG: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      agc: true, agcSpeed: "med", agcTarget: -20, agcMax: 30, vol: 0.8, boost: 1, mute: false, send16: false, txMute: false, swMute: false, dsMix: 1, raw16: false,
+      agc: true, agcSpeed: "med", agcTarget: -20, agcMax: 30, vol: 0.8, boost: 1, mute: false, send16: false, txMute: false, swMute: false, bbMute: false, dsMix: 1, raw16: false,
       haas: false, haasMs: 12, xo: false, xoHz: 600, phInv: false }; // 2.2.0: dźwięk przestrzenny (mono → stereo), domyślnie wyłączony
     this.sdQ = new Float32Array(4096); this.sdW = 0; this.xoLp = 0; this.xoA = 0.07; this.sdN = 576;
     this.dryQ = new Float32Array(4096); this.dryW = 0;
@@ -326,7 +326,9 @@ class RxProcessor extends AudioWorkletProcessor {
         if (this.n16 === 320) { this.port.postMessage({ t: "pcm", d: this.out16.slice(0) }); this.n16 = 0; }
       }
       this.scope[this.scI] = p.raw16 ? this.dryQ[(this.dryW - n + i + 8192) & 4095] : v; this.scI = (this.scI + 1) & 4095; // FT8/CW: analizator pokazuje sygnał bez filtrów
-      const g = p.mute || p.txMute ? 0 : p.vol;
+      // czarna skrzynka: na czas odtwarzania odbiór na żywo łagodnie wyciszony (~10 ms); nagrywanie (16 kHz wyżej) trwa dalej
+      this.bbG = (this.bbG ?? 1) + ((p.bbMute ? 0 : 1) - (this.bbG ?? 1)) * 0.002;
+      const g = (p.mute || p.txMute ? 0 : p.vol) * this.bbG;
       v *= g;
       if (p.boost > 1) v = softLim(v * p.boost); // podbicie głośności 0…+12 dB; przy 0 dB tor bez zmian (bit w bit)
       this.mOut += v * v;

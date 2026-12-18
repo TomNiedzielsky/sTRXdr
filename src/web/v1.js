@@ -401,11 +401,7 @@ function renderMiniLog(){const l=(typeof logList!=="undefined"?logList:[]).slice
   $("logMini").innerHTML=l.map(q=>{const d=new Date(q.t);return `<span title="UTC">${fmtDHM(d)}</span><b>${esc(q.call)}</b><span>${(q.f/1e6).toFixed(3)}</span><span>${esc(q.mode)}</span><span>${esc(q.rsts)}/${esc(q.rstr)}</span><span>${esc(q.exs||"")}/${esc(q.exr||"")}</span><span>${esc([q.name,q.qth,q.country].filter(Boolean).join(" · "))}</span>`}).join("")}
 setInterval(renderMiniLog,1500);
 
-// ---------------- Czarna skrzynka ----------------
-let bbAudio=null;
-function bbPlay(sec){if(bbAudio){bbAudio.pause();bbAudio=null;return}const a=new Audio("/api/blackbox.wav?sec="+sec+"&t="+Date.now());if(P.aOut&&a.setSinkId)a.setSinkId(P.aOut).catch(()=>{});
-  a.volume=Math.min(1,(P.aVol||70)/100);a.onended=()=>{bbAudio=null};a.play().then(()=>showToast(lx("bbPlay")+" "+sec+" s")).catch(e=>showToast("Black box: "+e.message,true));bbAudio=a}
-$("bbBack").onclick=()=>bbPlay(10);$("bbBack30").onclick=()=>bbPlay(30);$("bbSave").onclick=()=>send({cmd:"bbSave",n:60});
+// Czarna skrzynka: web/blackbox.js
 
 // ---------------- Moduły CW / FT8: włączanie (ustawienia radia wg „conf”, powrót po wyłączeniu) ----------------
 function setActive(a){v1.active=a||"";if(serverCfg){serverCfg.modes=serverCfg.modes||{};serverCfg.modes.active=v1.active}

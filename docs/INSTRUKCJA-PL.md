@@ -618,7 +618,9 @@ Tłumacz mowy rozpoznaje mowę z odbieranego dźwięku (np. rozmowę SSB w obcym
 ## 15. Dolny pasek
 
 - **RX** — głośność, 🔊 wycisz, **NR AI**, **ANF**, **NB** (szybkie włączniki filtrów programu).
-- **Czarna skrzynka** — program cały czas pamięta **ostatnie 60 s odbioru**. **⏪ 10 s / ⏪ 30 s** odtwarza ostatnie 10 / 30 s (np. gdy nie dosłyszałeś znaku), **💾 60 s** zapisuje plik WAV do folderu `nagrania` (pamiątka dla korespondenta).
+- **Czarna skrzynka** — program cały czas pamięta **ostatnie 60 s odbioru** (z Twoimi filtrami AUDIO). **⏪ 10 s / ⏪ 30 s** odtwarza ostatnie 10 / 30 s (np. gdy nie dosłyszałeś znaku). Na czas odtwarzania **odbiór na żywo jest wyciszony**, a skrzynka nagrywa dalej; po końcu program sam wraca na żywo, **■ LIVE** wraca od razu. Nadawanie (PTT) albo wyłączenie audio natychmiast kończy odtwarzanie. Odtwarzanie idzie tylko do głośników komputera, nigdy do radia.
+  - **🔒** (albo **🔒 Zabezpiecz** w oknie) zachowuje nagranie na stałej **liście zabezpieczonych nagrań**: opis ma z automatu datę i godzinę **UTC**, częstotliwość i emisję – dopisz resztę (np. znak) i naciśnij Enter. Z listy: ▶ odsłuch, 💾 pobranie pliku WAV, 🗑 usunięcie. Pliki: folder `nagrania/skrzynka`.
+  - **▤** otwiera okno skrzynki: **pasek 60 s** z kształtem dźwięku – kliknięcie odtwarza od tego miejsca, przeciągnięcie zaznacza fragment (🔒 zachowa wtedy tylko zaznaczenie); **0,75×** zwalnia bez zmiany wysokości głosu, **🔁** odtwarza w pętli, **💾 60 s** zapisuje ostatnie 60 s do folderu `nagrania`.
 - **CQ / F1–F4** — voice keyer (nagrane komunikaty, nagrywasz w zakładce TX).
 - **ATU** (skrzynka wł./wył.), **TUNE** (strojenie skrzynki, z potwierdzeniem), **PTT** (przytrzymaj; Spacja).
 

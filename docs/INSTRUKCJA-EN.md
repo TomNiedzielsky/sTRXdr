@@ -618,7 +618,9 @@ The speech translator recognises speech in the received audio (e.g. an SSB conve
 ## 15. Bottom bar
 
 - **RX** — volume, 🔊 mute, **AI NR**, **ANF**, **NB** (quick switches for the program filters).
-- **Black box** — the program always keeps the **last 60 s of receive**. **⏪ 10 s / ⏪ 30 s** plays back the last 10 / 30 s (e.g. when you missed a call), **💾 60 s** saves a WAV file to the `nagrania` folder (a souvenir for the other station).
+- **Black box** — the program always keeps the **last 60 s of receive** (with your AUDIO filters). **⏪ 10 s / ⏪ 30 s** plays back the last 10 / 30 s (e.g. when you missed a call). During playback **live receive is muted** while the black box keeps recording; at the end the program returns to live by itself, **■ LIVE** returns at once. Transmitting (PTT) or switching audio off stops playback immediately. Playback goes only to the computer speakers, never to the radio.
+  - **🔒** (or **🔒 Keep** in the window) keeps the recording on a permanent **list of kept recordings**: the description automatically gets the **UTC** date and time, frequency and mode – add the rest (e.g. the callsign) and press Enter. From the list: ▶ play, 💾 download the WAV file, 🗑 delete. Files: the `nagrania/skrzynka` folder.
+  - **▤** opens the black box window: a **60 s strip** showing the sound – click to play from that point, drag to select a part (🔒 then keeps only the selection); **0.75×** slows down without changing the voice pitch, **🔁** plays in a loop, **💾 60 s** saves the last 60 s to the `nagrania` folder.
 - **CQ / F1–F4** — voice keyer (recorded messages, recorded in the TX tab).
 - **ATU** (tuner on/off), **TUNE** (tune the tuner, with confirmation), **PTT** (hold; Space).
 
