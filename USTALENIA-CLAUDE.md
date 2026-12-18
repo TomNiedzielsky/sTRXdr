@@ -158,7 +158,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 - **3.2.0** (droga: wersje testowe 3.1.x): profile radiów, **serwer CAT** (rekomendacja: udawany rigctld TCP 4532 –
   JTDX/WSJT-X/Log4OM przez „Hamlib NET rigctl”; prośba użytkownika IC-7300 + JTDX + Log4OM), rotor, SCU-LAN10;
   RBN/PSKReporter, doradca pasma, FT4, płynny S-metr Wear, nowe modele (Flex, IC-705).
-- **3.3.0 (decyzja Tomka 18.12):** „Asystent fonii”: cofanie odbioru (bufor ~60 s, ⏪ 10 s + napis whisper), znak z fonii
+- **3.3.0 (decyzja Tomka 18.12):** „Asystent fonii”: napis z mowy (whisper) do fragmentu z czarnej skrzynki (cofanie odbioru JUŻ JEST: `audio.go` bb 60 s, ⏪ 10/30 s), znak z fonii
   → podświetlenie + dane + pole logu, podpisane stacje na wodospadzie/3D, powiadomienia na zegarku/w aucie (nowy DXCC, lista znaków).
   **Eksport/import zestawów audio** (ustawienia filtrów z zakładki AUDIO, `P.dsp`) do pliku – gotowe zestawy do pobrania na stronie.
 
