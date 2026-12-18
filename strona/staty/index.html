@@ -73,7 +73,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--mut);font-size:13px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const kraj=(()=>{let n;try{n=new Intl.DisplayNames(["pl"],{type:"region"})}catch(e){}return c=>c&&c!=="-"?c+" – "+((n&&n.of(c))||c):"nieznany"})();
-const RADIA={ft710:"FT-710",ftdx101d:"FTDX101D",ftdx10:"FTDX10",ic7300:"IC-7300"};
+const RADIA={ft710:"FT-710",ftdx101d:"FTDX101D",ftdx10:"FTDX10",ftdx3000:"FTDX3000",ft891:"FT-891",ic7300:"IC-7300",ic7300mk2:"IC-7300MK2",ic7610:"IC-7610"};
 const radio=r=>RADIA[r]||(/^hamlib:/.test(r)?"Hamlib (model "+r.slice(7)+")":r==="-"?"nie wybrano":r);
 const OS={windows:"Windows",linux:"Linux",darwin:"macOS",android:"Android"};
 const sys=o=>{const[a,b]=String(o).split("_");return (OS[a]||a)+(b?" ("+b+")":"")};
