@@ -72,7 +72,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   `s3GridR` (co ile wierszy) i `s3GridV` (jasność pionowych, 0 = same poziome).
   Ustawienia Tomka 18.12: głębia 63, persp. 0,40, zbieg 50/1, wiersz 0,5, punkt 1,26, jasność 1,8, próg 22, AUTO×1,5,
   wygł. 0, przerwa 3, brzegi 1, pamięć 11, zbliżanie 0,01, oddalanie 0,005, sklejanie 30 (maks. → podniesione do 60),
-  siatka 0, wykres 10%, VFO 7 px/31 „w głębi”, mysz wł. Uwaga: sklejanie działa najwyżej tyle wierszy co „Pamięć stacji”. **Teraz: ocena 3.0.7 przez Tomka → ustalić wartości
+  siatka 0, wykres 10%, VFO 7 px/31 „w głębi”, mysz wł. W 3.0.7 sklejanie działa najwyżej tyle wierszy co „Pamięć stacji”;
+  od następnej wersji sklejanie samo trzyma stację G wierszy. **Sklejanie = kierunek do dalszej pracy (Tomek: „sztos”);
+  Tomek testuje inne pasma/emisje po pracy (pamięć = sklejanie), potem ustalamy wartość domyślną.** **Teraz: ocena 3.0.7 przez Tomka → ustalić wartości
   domyślne i co ukryć.**
 - **Otwarte zgłoszenia:** FT-710 wyłącza się (zgł. 2) – czekamy na dziennik użytkownika (`2. User Jakis\ustalenia.txt`).
   macOS mikrofon: poprawione w 3.0.5 (Info.plist + podpis ad hoc); **plan B czeka na zgodę Tomka**: uruchamianie okna

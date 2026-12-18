@@ -50,6 +50,11 @@ ok(S3D0.s3GridR===50&&S3D0.s3GridV===100,"siatka: domyślnie poziome co 50 wiers
   ok(g8[7][22]>0,"sklejanie łata przerwę");
   for(const r of [4,6,8,10]){const v=g8[r].slice(20,30);ok(v.every(x=>x===v[0])&&v[0]>0,"sklejanie: jedna wstęga w wierszu "+r+" "+v)}
   ok(g8[11][10]===0&&g8[11][40]===0,"sklejanie nie rozlewa się na szum")}
+// sklejanie dłuższe niż „Pamięć stacji”: przerwa 20 wierszy przy pamięci 5 i sklejaniu 30 – stacja wraca na tę samą głębokość
+{const s={tr:[]},b=new Uint8Array(N),u=new Uint8Array(N),row=on=>{b.fill(0);if(on)for(let x=20;x<=28;x++)b[x]=180;return Array.from(s3Bands(b,s,100,210,u,{sm:0,ttl:5,glue:30}))};
+  for(let r=0;r<10;r++)row(true);const z0=row(true)[24];let gap=true;for(let r=0;r<20;r++)gap=gap&&row(false)[24]===z0;
+  ok(gap,"sklejanie 30 > pamięć 5: przerwa 20 wierszy wypełniona");ok(s.tr.length===1&&row(true)[24]===z0,"po przerwie ta sama stacja i głębokość");
+  for(let r=0;r<31;r++)row(false);ok(s.tr.length===0,"po sklejaniu stacja zapomniana")}
 // kolejne opcje testowe – domyślnie wyłączone; VFO domyślnie jak dotąd (płaszczyzna przez całą głębię)
 ok(S3D0.s3Shadow===0&&S3D0.s3Far===0&&S3D0.s3Mtn===0&&S3D0.s3Lbl==="off"&&S3D0.s3Drag==="off"&&S3D0.s3VfoP==="plane","nowe opcje domyślnie wył.");
 // znak Clustera przy wstędze: głębokość śladu stacji pod częstotliwością spotu

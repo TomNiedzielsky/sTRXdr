@@ -49,7 +49,8 @@ const S3OPT=[{k:"s3VfoC",n:"VFO – kolor",ne:"VFO – colour",d:"#ff4d3d",o:[["
  {k:"s3Fx",n:"Efekt w paśmie odbiornika",ne:"Effect in receiver passband",d:"off",o:[["off","brak","none"],["fire","ogień","fire"],["ice","lód","ice"],["spark","iskry","sparks"]]}];
 const S3D0={};for(const p of [...S3PAR,...S3OPT])S3D0[p.k]=p.d;
 function s3Bands(bins,st,thr,hi,out,o){o=o||{};const n=bins.length;out.fill(0);
-  const R=o.sm??S3D0.s3Sm,GAP=o.gap??S3D0.s3Gap,E=o.edge??S3D0.s3Edge,TTL=o.ttl??S3D0.s3Ttl,UP=o.up??S3D0.s3Up,DOWN=o.down??S3D0.s3Down,G=o.glue??S3D0.s3Glue;
+  const R=o.sm??S3D0.s3Sm,GAP=o.gap??S3D0.s3Gap,E=o.edge??S3D0.s3Edge,TTL=o.ttl??S3D0.s3Ttl,UP=o.up??S3D0.s3Up,DOWN=o.down??S3D0.s3Down,G=o.glue??S3D0.s3Glue,LIFE=Math.max(TTL,G);
+  // sklejanie samo trzyma stację w pamięci przez G wierszy (nie trzeba podnosić „Pamięci stacji”) – prośba Tomka 18.12.2026
   const sm=i=>{let a=0,w=0;for(let d=-R;d<=R;d++){const q=R+1-Math.abs(d);a+=bins[Math.max(0,Math.min(n-1,i+d))]*q;w+=q}return a/w},on=i=>i>=0&&i<n&&sm(i)>=thr;
   const seen=new Set();let i=0;
   while(i<n){if(!on(i)){i++;continue}
@@ -57,12 +58,12 @@ function s3Bands(bins,st,thr,hi,out,o){o=o||{};const n=bins.length;out.fill(0);
     const a=Math.max(0,i-E),b=Math.min(n-1,j+E);let m=0;for(let x=i;x<=j;x++)m=Math.max(m,sm(x));
     const tn=Math.max(0,Math.min(1,(m-thr)/Math.max(1,hi-thr)));
     let best=null,bo=0;for(const tr of st.tr){const o=Math.min(b,tr.b)-Math.max(a,tr.a)+1;if(o>bo){bo=o;best=tr}}
-    if(best){best.t+=(tn-best.t)*(tn>best.t?UP:DOWN);if(!seen.has(best)){if(G){best.a=Math.min(a,best.a+.25);best.b=Math.max(b,best.b-.25)}else{best.a=a;best.b=b}}else{best.a=Math.min(best.a,a);best.b=Math.max(best.b,b)}best.ttl=TTL}
-    else{best={a,b,t:tn,ttl:TTL};st.tr.push(best)}
+    if(best){best.t+=(tn-best.t)*(tn>best.t?UP:DOWN);if(!seen.has(best)){if(G){best.a=Math.min(a,best.a+.25);best.b=Math.max(b,best.b-.25)}else{best.a=a;best.b=b}}else{best.a=Math.min(best.a,a);best.b=Math.max(best.b,b)}best.ttl=LIFE}
+    else{best={a,b,t:tn,ttl:LIFE};st.tr.push(best)}
     seen.add(best);const z=Math.round(best.t*254)+1;for(let x=a;x<=b;x++)out[x]=z;i=b+1}
   // opcja „sklejanie” (G>0): stacja = jedna ciągła wstęga – cała jej szerokość (powoli zwężana) na jednej głębokości,
-  // także w przerwach mowy/kluczowania do G wierszy (o ile ślad jeszcze żyje). Kolor nadal z prawdziwego sygnału.
-  if(G)for(const tr of st.tr)if(seen.has(tr)||TTL-tr.ttl<G){const z=Math.round(tr.t*254)+1;
+  // także w przerwach mowy/kluczowania do G wierszy (ślad żyje co najmniej G wierszy). Kolor nadal z prawdziwego sygnału.
+  if(G)for(const tr of st.tr)if(seen.has(tr)||LIFE-tr.ttl<G){const z=Math.round(tr.t*254)+1;
     for(let x=Math.max(0,Math.ceil(tr.a));x<=Math.min(n-1,tr.b);x++)if(!out[x])out[x]=z}
   st.tr=st.tr.filter(tr=>seen.has(tr)||--tr.ttl>0);
   return out}
