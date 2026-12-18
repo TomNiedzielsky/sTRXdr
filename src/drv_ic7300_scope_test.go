@@ -1,0 +1,56 @@
+package main
+
+// Test widma CI-V (27 00) w formacie z IC-7300MK2 CI-V Reference Guide („Scope waveform data”, przez [USB]):
+// 11 części, 1. część = same informacje (15 B), 2.–10. po 53 B (50 punktów), 11. = 28 B (25 punktów), razem 475 punktów.
+// Zgłoszenie SQ9PG (IC-7300MK2): częstotliwość działa, wodospadu brak – sprawdzamy, że ramki MK2 dają widmo.
+
+import (
+	"testing"
+	"time"
+)
+
+// mk2ScopeFrames: ramki 27 00 z radia (adres src) dla trybu Center: środek fc, połowa spanu half.
+func mk2ScopeFrames(src byte, fc, half uint32) []byte {
+	bcd := func(n int) byte { return byte(n/10<<4 | n%10) }
+	var out []byte
+	fr := func(p ...byte) {
+		out = append(out, 0xFE, 0xFE, civCtl, src, 0x27, 0x00)
+		out = append(out, p...)
+		out = append(out, 0xFD)
+	}
+	head := append([]byte{0x00, bcd(1), bcd(11), 0x00}, freqBCD(fc)...)
+	head = append(head, freqBCD(half)...)
+	fr(append(head, 0x00)...)
+	for seq := 2; seq <= 11; seq++ {
+		n := 50
+		if seq == 11 {
+			n = 25
+		}
+		p := []byte{0x00, bcd(seq), bcd(11)}
+		for i := 0; i < n; i++ {
+			p = append(p, byte(20+i%100))
+		}
+		fr(p...)
+	}
+	return out
+}
+
+func TestIC7300MK2ScopeFrames(t *testing.T) {
+	got := make(chan int, 4)
+	var st, en uint32
+	setCivScopeSink(func(pts []byte, a, b uint32, c bool) { st, en = a, b; got <- len(pts) })
+	defer setCivScopeSink(nil)
+	d := newIcom(icProf7300MK2, 0xB6)
+	d.Decode(mk2ScopeFrames(0xB6, 21237000, 25000), func(string) {})
+	select {
+	case n := <-got:
+		if n != 475 {
+			t.Fatalf("punktów widma %d, chcę 475", n)
+		}
+		if st != 21212000 || en != 21262000 {
+			t.Fatalf("zakres %d–%d", st, en)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("brak widma z ramek IC-7300MK2")
+	}
+}
