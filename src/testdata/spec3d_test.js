@@ -11,7 +11,9 @@ const l=s3Proj(cx-300,200,0.3,cx,0),r=s3Proj(cx+300,200,0.3,cx,0);ok(l[0]<cx-300
 // wstęgi: szum = 0, każda wstęga jedna głębokość na całej szerokości, mocniejsza bliżej
 const {s3Shift}=require("../web/spec3d.js");
 const N=100,bins=new Uint8Array(N),out=new Uint8Array(N);let st={tr:[]};
-const row=(f)=>{bins.fill(80);f();return Array.from(s3Bands(bins,st,100,210,out))};
+// testy algorytmu wstęg na stałych parametrach (zestaw z 18.12 rano), niezależnie od zmian domyślnych
+const ALG={sm:0,gap:3,edge:1,glue:30};
+const row=(f,o2)=>{bins.fill(80);f();return Array.from(s3Bands(bins,st,100,210,out,o2||ALG))};
 const ssb=()=>{for(let i=20;i<30;i++)bins[i]=150+(i%3)*20;bins[24]=120},cw=v=>()=>{for(let i=60;i<63;i++)bins[i]=v};
 let o=row(()=>{ssb();cw(120)()});
 ok(o[5]===0&&o[45]===0&&o[90]===0,"szum = tło");
@@ -38,13 +40,13 @@ for(const vfo of [vs+sp/2,vs+sp*0.12,vs+sp*0.88])for(const k of [0,0.1,0.2,0.35]
 const {S3PAR,S3OPT,S3D0}=require("../web/spec3d.js");const keys=new Set();
 for(const p of S3PAR){ok(p.d>=p.min&&p.d<=p.max&&p.st>0,"zakres "+p.k);ok(!keys.has(p.k),"powtórka "+p.k);keys.add(p.k);ok(p.n&&p.ne,"nazwy "+p.k)}
 for(const p of S3OPT)ok(p.o.some(o=>o[0]===p.d),"opcja "+p.k);
-ok(S3D0.s3Depth===63&&S3D0.s3Persp===0.38&&S3D0.s3Ttl===60&&S3D0.s3Gap===3&&S3D0.s3Up===0.01&&S3D0.s3Down===0.005,"domyślne = zestaw SQ9TN pod SSB (18.12.2026)");
+ok(S3D0.s3Depth===53&&S3D0.s3Persp===0.23&&S3D0.s3Cy===0&&S3D0.s3Pt===1.3&&S3D0.s3Bri===1.75&&S3D0.s3Thr===21&&S3D0.s3Sm===2&&S3D0.s3Ttl===60&&S3D0.s3Gap===5&&S3D0.s3Edge===5&&S3D0.s3Up===0.01&&S3D0.s3Down===0.005,"domyślne = zestaw SQ9TN (18.12.2026 wieczór)");
 // opcje testowe Tomka: domyślnie wyłączone (zachowanie bez zmian)
-ok(S3D0.s3VfoBw==="line"&&S3D0.s3VfoR==="thin","tafla VFO: domyślnie kreska (szkło pasma odbioru = opcja)");
+ok(S3D0.s3VfoBw==="rx"&&S3D0.s3VfoR==="thin"&&S3D0.s3VfoW===12&&S3D0.s3VfoA===35&&S3D0.s3VfoC==="#ff9a3c","tafla VFO: szkło pasma odbioru, bursztyn 12 px (zestaw Tomka)");
 ok(S3OPT.filter(p=>/^#/.test(p.d)).every(p=>p.c===1&&p.o.every(o=>/^#[0-9a-f]{6}$/i.test(o[0]))),"kolory: pełna paleta (c:1), podpowiedzi #rrggbb");
-ok(S3D0.s3Glue===30&&S3D0.s3Grid===0,"sklejanie domyślnie 30 wierszy, siatka wył.");
-ok(S3D0.s3GridR===50&&S3D0.s3GridV===100,"siatka: domyślnie poziome co 50 wierszy, pionowe 100% (bez zmian)");
-ok(S3D0.s3GridZ===1&&S3D0.s3GridX===1&&S3D0.s3Anch==="back","siatka 1 warstwa, kotwica tył – domyślnie bez zmian");
+ok(S3D0.s3Glue===50&&S3D0.s3Grid===0,"sklejanie domyślnie 50 wierszy, siatka wył.");
+ok(S3D0.s3GridR===52&&S3D0.s3GridV===19,"siatka (wył.): zapamiętane wartości Tomka");
+ok(S3D0.s3GridZ===3&&S3D0.s3GridX===3&&S3D0.s3Anch==="back","siatka 3 warstwy ×3, kotwica tył");
 // kotwica „przód”: przy zmianie głębi pełna głębia (przód) stoi w miejscu, a tył ucieka do punktu zbiegu
 {const cx=500,cy=0;for(const km of [0.1,0.25,0.4]){const A=1-km,p=s3Proj(900,300,km,cx,cy,A),q=s3Proj(900,300,0,cx,cy,A);
   ok(near(p[0],900)&&near(p[1],300),"przód nieruchomy kmax="+km);ok(Math.abs(q[0]-cx)<400&&q[1]<300,"tył bliżej punktu zbiegu kmax="+km)}
@@ -86,4 +88,6 @@ ok(S3D0.s3Shadow===0&&S3D0.s3Far===0&&S3D0.s3Mtn===0&&S3D0.s3Lbl==="off"&&S3D0.s
 // prośba Tomka 18.12.2026: dalsza krawędź bryły VFO własnym kolorem (do wyboru), inny niż VFO
 {const {S3OPT,S3D0}=require("../web/spec3d.js"),o=S3OPT.find(q=>q.k==="s3VfoC2");
  ok(o&&o.c&&/^#[0-9a-f]{6}$/i.test(S3D0.s3VfoC2)&&S3D0.s3VfoC2!==S3D0.s3VfoC,"opcja koloru dalszej krawędzi VFO")}
+// domyślne Tomka (wygładzanie 2, przerwa 5, brzegi 5): dwie stacje SSB 3 kHz obok siebie (odstęp 12 binów) nadal osobno
+st={tr:[]};{const q=row(()=>{for(let i=30;i<40;i++)bins[i]=210;for(let i=52;i<62;i++)bins[i]=130},{});ok(q[35]>0&&q[57]>0&&q[35]!==q[57],"domyślne: dwie stacje osobno "+q[35]+" / "+q[57])}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("spec3d OK");

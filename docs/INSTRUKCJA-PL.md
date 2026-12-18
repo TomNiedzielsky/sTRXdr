@@ -516,10 +516,10 @@ Na widmie: **czerwony kursor** = częstotliwość VFO; **jaśniejsze pole przy k
 Przycisk **3D** na pasku nad widmem (obok CENTER/FIX) zamienia wodospad na przestrzenny obraz pasma. Najlepiej sprawdza się na **SSB (fonia)**.
 
 - **Jak czytać:** u góry zostaje mały wykres widma, a pod nim sygnały „spadają” w czasie w dół. **Siła sygnału = głębia**: silne stacje wychodzą do przodu, słabe zostają w tle. Cała stacja leży na jednej głębokości, więc łatwo porównać, która jest mocniejsza.
-- **Płaszczyzna VFO** — półprzezroczysta tafla w miejscu, gdzie słuchasz. W oknie ⚙ 3D: **kolor** (pełna paleta), grubość, przezroczystość, a opcja **„VFO – szerokość tafli: pasmo odbioru”** robi z niej taflę szkła o szerokości filtra odbiornika (np. 3,2 kHz) — z delikatną ramką albo bez. Tafla leży po stronie VFO, z której słuchasz: na **LSB w lewo**, na **USB w prawo**. **Dalsza krawędź** szkła ma osobny kolor (domyślnie żółty, do wyboru: „VFO – kolor dalszej krawędzi szklanej tafli”), żeby od razu było widać głębię bryły.
+- **Płaszczyzna VFO** — półprzezroczysta tafla w miejscu, gdzie słuchasz. W oknie ⚙ 3D: **kolor** (pełna paleta), grubość, przezroczystość, a opcja **„VFO – szerokość tafli: pasmo odbioru”** (domyślnie włączona, bursztynowa, 12 px) robi z niej taflę szkła o szerokości filtra odbiornika (np. 3,2 kHz) — z delikatną ramką albo bez. Tafla leży po stronie VFO, z której słuchasz: na **LSB w lewo**, na **USB w prawo**. **Dalsza krawędź** szkła ma osobny kolor (domyślnie biały, do wyboru: „VFO – kolor dalszej krawędzi szklanej tafli”), żeby od razu było widać głębię bryły.
 - **Pasek 3D** (pojawia się po włączeniu 3D): głębia, próg, wygląd VFO, efekt w paśmie odbiornika (ogień / lód / iskry).
 - **⚙ 3D — Regulacje 3D:** wszystkie ustawienia w jednym oknie, z wartością przy każdym suwaku. Najważniejsze:
-  - **Sklejanie wstęg w czasie** — łączy porwaną mowę SSB w jedną ciągłą wstęgę (domyślnie 30 wierszy),
+  - **Sklejanie wstęg w czasie** — łączy porwaną mowę SSB w jedną ciągłą wstęgę (domyślnie 50 wierszy),
   - **Pamięć stacji** — jak długo program pamięta stację, która na chwilę ucichła (wraca na tę samą głębokość),
   - **Próg** — korekta progu; poziom szumu program i tak dobiera sam (AUTO),
   - **Siatka głębi**, **Skala S-metra w głębi** (uczy się z S-metra radia — posłuchaj kilku stacji), **Głębia — co stoi w miejscu** (tył / przód),

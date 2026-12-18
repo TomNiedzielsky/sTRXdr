@@ -516,10 +516,10 @@ On the spectrum: the **red cursor** = the VFO frequency; the **lighter area at t
 The **3D** button on the bar above the spectrum (next to CENTER/FIX) turns the waterfall into a spatial view of the band. It works best on **SSB (voice)**.
 
 - **How to read it:** a small spectrum graph stays at the top and signals “fall” down over time below it. **Signal strength = depth**: strong stations come forward, weak ones stay in the background. A whole station lies at one depth, so it is easy to compare which one is stronger.
-- **VFO plane** — a semi-transparent pane where you listen. In the ⚙ 3D window: **colour** (full palette), width, opacity; the option **“VFO – pane width: receive passband”** turns it into a glass pane as wide as the receiver filter (e.g. 3.2 kHz) — with a subtle frame or none. The pane lies on the side of the VFO you listen to: **LSB to the left**, **USB to the right**. The **far edge** of the glass has its own colour (yellow by default, selectable: “VFO – colour of the far edge of the glass pane”), so the depth of the pane is clear at a glance.
+- **VFO plane** — a semi-transparent pane where you listen. In the ⚙ 3D window: **colour** (full palette), width, opacity; the option **“VFO – pane width: receive passband”** (on by default, amber, 12 px) turns it into a glass pane as wide as the receiver filter (e.g. 3.2 kHz) — with a subtle frame or none. The pane lies on the side of the VFO you listen to: **LSB to the left**, **USB to the right**. The **far edge** of the glass has its own colour (white by default, selectable: “VFO – colour of the far edge of the glass pane”), so the depth of the pane is clear at a glance.
 - **3D bar** (appears when 3D is on): depth, threshold, VFO look, effect in the receiver passband (fire / ice / sparks).
 - **⚙ 3D — 3D adjustments:** all settings in one window, with the value next to each slider. The most important:
-  - **Join signals over time** — joins broken SSB speech into one continuous band (default 30 rows),
+  - **Join signals over time** — joins broken SSB speech into one continuous band (default 50 rows),
   - **Station memory** — how long the program remembers a station that went quiet for a moment (it returns to the same depth),
   - **Threshold** — a correction; the program picks the noise level by itself (AUTO),
   - **Depth grid**, **S-meter scale in depth** (learns from the radio's S-meter — listen to a few stations), **Depth — what stays fixed** (back / front),
