@@ -41,6 +41,7 @@ for(const p of S3OPT)ok(p.o.some(o=>o[0]===p.d),"opcja "+p.k);
 ok(S3D0.s3Depth===50&&S3D0.s3Persp===0.35&&S3D0.s3Ttl===12&&S3D0.s3Gap===2,"wartości testowe");
 // opcje testowe Tomka: domyślnie wyłączone (zachowanie bez zmian)
 ok(S3D0.s3Glue===0&&S3D0.s3Grid===0,"sklejanie i siatka domyślnie wył.");
+ok(S3D0.s3GridR===50&&S3D0.s3GridV===100,"siatka: domyślnie poziome co 50 wierszy, pionowe 100% (bez zmian)");
 // sklejanie w czasie: SSB rwie się na kawałki w różnych miejscach – z opcją cała stacja ma jedną głębokość, także w krótkiej przerwie
 {const frag=[[20,24],[26,29],[21,23],[25,29],[20,22]];const run=glue=>{const s={tr:[]},b=new Uint8Array(N),u=new Uint8Array(N),res=[];
   for(let r=0;r<12;r++){b.fill(80);if(r!==7){const f=frag[r%5];for(let i=f[0];i<=f[1];i++)b[i]=150+(r%3)*25}

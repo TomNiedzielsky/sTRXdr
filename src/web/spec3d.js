@@ -33,6 +33,8 @@ const S3PAR=[
  {k:"s3Down",n:"Szybkość oddalania",ne:"Recede speed",min:0.005,max:0.5,st:0.005,d:0.03},
  {k:"s3Glue",n:"Sklejanie wstęg w czasie (wiersze, 0 = wył.)",ne:"Join signals over time (rows, 0 = off)",min:0,max:30,st:1,d:0},
  {k:"s3Grid",n:"Siatka głębi (0 = wył.)",ne:"Depth grid (0 = off)",min:0,max:100,st:1,d:0},
+ {k:"s3GridR",n:"Siatka – linie poziome co (wiersze)",ne:"Grid – horizontal lines every (rows)",min:5,max:100,st:1,d:50},
+ {k:"s3GridV",n:"Siatka – linie pionowe (%)",ne:"Grid – vertical lines (%)",min:0,max:100,st:1,d:100},
  {k:"s3Sway",n:"Kołysanie – paralaksa (0 = wył.)",ne:"Sway – parallax (0 = off)",min:0,max:100,st:1,d:0},
  {k:"s3Shadow",n:"Cień wstęgi na tle (0 = wył.)",ne:"Signal shadow on the back (0 = off)",min:0,max:100,st:1,d:0},
  {k:"s3Far",n:"Mniejsze punkty w oddali (0 = wył.)",ne:"Smaller points far away (0 = off)",min:0,max:100,st:1,d:0},
@@ -165,13 +167,14 @@ function draw(){
   gl.uniform1f(U.uFar,par("s3Far")/100);gl.uniform1f(U.uMtn,par("s3Mtn")*g.dpr);gl.uniform1f(U.uShd,par("s3Shadow")/100);
   if(par("s3Shadow")>0){gl.uniform1i(U.uPass,1);gl.drawArrays(gl.POINTS,0,N*vis)}
   gl.uniform1i(U.uPass,0);gl.drawArrays(gl.POINTS,0,N*vis);
-  // opcja „siatka głębi”: linie częstotliwości na płaszczyźnie odniesienia (tył) i na pełnej głębi (przód) + co 50 wierszy
+  // opcja „siatka głębi”: linie częstotliwości na płaszczyźnie odniesienia (tył) i na pełnej głębi (przód) + co s3GridR wierszy
   // poprzeczki – oko widzi dwie warstwy i porównuje z nimi wstęgi. 0 = wył. (decyzja Tomka: tylko jako opcja w fazie testów)
-  const ga=par("s3Grid")/100;if(ga>0){const stp=niceStep(view.span),y1g=vis*g.rowPx;oc.lineWidth=g.dpr;
-    for(let hz=Math.ceil(view.cs/stp)*stp;hz<=view.cs+view.span;hz+=stp){const x=hzToX(hz,view.cs,view.span,g.padL,g.pw),f0=s3Proj(x,0,g.kmax,g.cx,g.cy),f1=s3Proj(x,y1g,g.kmax,g.cx,g.cy);
-      oc.strokeStyle=`rgba(140,170,200,${ga*.35})`;oc.beginPath();oc.moveTo(x,0);oc.lineTo(x,y1g);oc.stroke();
-      oc.strokeStyle=`rgba(140,170,200,${ga*.6})`;oc.beginPath();oc.moveTo(f0[0],f0[1]);oc.lineTo(f1[0],f1[1]);oc.stroke()}
-    for(let r=50;r<vis;r+=50){const y=r*g.rowPx,b0=s3Proj(g.padL,y,g.kmax,g.cx,g.cy),b1=s3Proj(g.pw,y,g.kmax,g.cx,g.cy);
+  // linie poziome co s3GridR wierszy, linie pionowe osłabiane/wyłączane przez s3GridV (prośba Tomka 18.12.2026: siatka z linii poziomych)
+  const ga=par("s3Grid")/100,gv=ga*par("s3GridV")/100,gr=Math.max(5,par("s3GridR")|0);if(ga>0){const stp=niceStep(view.span),y1g=vis*g.rowPx;oc.lineWidth=g.dpr;
+    if(gv>0)for(let hz=Math.ceil(view.cs/stp)*stp;hz<=view.cs+view.span;hz+=stp){const x=hzToX(hz,view.cs,view.span,g.padL,g.pw),f0=s3Proj(x,0,g.kmax,g.cx,g.cy),f1=s3Proj(x,y1g,g.kmax,g.cx,g.cy);
+      oc.strokeStyle=`rgba(140,170,200,${gv*.35})`;oc.beginPath();oc.moveTo(x,0);oc.lineTo(x,y1g);oc.stroke();
+      oc.strokeStyle=`rgba(140,170,200,${gv*.6})`;oc.beginPath();oc.moveTo(f0[0],f0[1]);oc.lineTo(f1[0],f1[1]);oc.stroke()}
+    for(let r=gr;r<vis;r+=gr){const y=r*g.rowPx,b0=s3Proj(g.padL,y,g.kmax,g.cx,g.cy),b1=s3Proj(g.pw,y,g.kmax,g.cx,g.cy);
       oc.strokeStyle=`rgba(140,170,200,${ga*.3})`;oc.beginPath();oc.moveTo(g.padL,y);oc.lineTo(g.pw,y);oc.stroke();
       oc.strokeStyle=`rgba(140,170,200,${ga*.5})`;oc.beginPath();oc.moveTo(b0[0],b0[1]);oc.lineTo(b1[0],b1[1]);oc.stroke()}}
   // VFO: płaszczyzna od płaszczyzny odniesienia do pełnej głębi (na środku widać tylko kreskę); kolor, grubość, przezroczystość
