@@ -4,6 +4,8 @@ Dla Claude: kolejne kroki wydania nowej wersji (od 3.0.5). Budowa tylko na „bu
 
 ## 1. Przed budową
 - [ ] Numer wersji tylko w `const Version` (`src/main.go`).
+- [ ] Publicznie tylko X.Y.0 (wyjątek: krytyczna poprawka X.Y.Z); X.Y.Z to wersje testowe – bez publikacji.
+      Na stronie numer krótki („3.1”), w programie i nazwach plików pełny (`3.1.0`).
 - [ ] Pełne testy: `cd src && CGO_ENABLED=1 go test ./...` oraz `-race`; `node --test netlify/lib/*.test.mts`.
 - [ ] Lista kontrolna dla Tomka z radiem – tylko punkty dotknięte zmianami.
 

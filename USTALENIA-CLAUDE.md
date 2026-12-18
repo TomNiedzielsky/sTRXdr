@@ -122,11 +122,15 @@ Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendacj�
   (`s3Drag`); okno przewijane. **Wersja testowa 3.0.7** (Windows, SHA-256 931e016b…46de84) na Dysku `sTRXdr/` w 3 częściach
   (`.czesc0-2`) – skleić na PC do `5. Wersje testowe\3.0.7` (uwaga: na Dysku leży też stara `3.0.6…czesc2`). Bez publikacji.
   Dalsze testy: jutro (decyzja Tomka).
-  Do zrobienia: ocena Tomka na prawdziwym sygnale; opis 3D w instrukcjach PL/EN przed wydaniem 3.1.0.
+  3.0.7 sklejone 18.12.2026 w `5. Wersje testowe\3.0.7` (suma OK). Do zrobienia: ocena Tomka; opis 3D w instrukcjach PL/EN przed 3.1.0.
 - Instalator już nie zawiera PDF (sprawdzone w `sTRXdr.nsi`); instrukcje PDF wgrywać osobno do Release.
 
 ## Wydania
 
+- **Numeracja (decyzja Tomka 18.12.2026):** wersje **X.Y.0** = pełne, sprawdzone wydania dla użytkowników (strona, GitHub
+  Release, `latest.json`); wersje **X.Y.Z (Z>0)** = testowe dla Tomka i testerów (tylko Dysk / `5. Wersje testowe`, bez
+  publikacji). Wyjątek: krytyczna poprawka może wyjść publicznie jako X.Y.Z. **Na stronie pisać krótko „3.1”, „3.2”…**
+  (teksty, `title`/`og:title`/`twitter:title`); w programie i nazwach plików zostaje pełny numer (`3.1.0`), żeby działały aktualizacje.
 - Instalatory i instrukcje (PDF PL/EN) publikujemy w **GitHub Releases** (oszczędność transferu Netlify).
 - Strona strxdr.netlify.app zostaje, ale przyciski „Pobierz” i `latest.json` wskazują na GitHub
   (`/releases/latest/download/...`). Stare pliki z Netlify usuwamy dopiero, gdy nowe linki działają.
