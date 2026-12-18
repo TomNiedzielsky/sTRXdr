@@ -97,7 +97,11 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   głębokość = 40 dB − (mowa − szum) na wejściu bramki (po mikserze), 0–40 dB; przełącznik `rnnVadAuto` (domyślnie wył.),
   przy suwaku „AUTO −x dB”. Wył. = dźwięk bit w bit jak przed zmianą (sprawdzone). Test: `testdata/vad_test.js` pkt 7.
   Instrukcje PL/EN 13.2.1. Do oceny Tomka na prawdziwym szumie pasma (syntetyczny biały szum RNNoise usuwa prawie całkiem).
-- **Otwarte zgłoszenia:** FT-710 wyłącza się (zgł. 2) – czekamy na dziennik użytkownika (`2. User Jakis\ustalenia.txt`).
+- **Decyzja Tomka 18.12 (po /clear):** punkty „do sprawdzenia na radiu” (VAD AUTO, AGC sweepu, PSK31 FTDX, FM 10 m Icom)
+  i otwarte zgłoszenia – **zamknięte, „wszystko działa”**. Nowe zadania: (1) **FT-891** (przeniesiony z 3.1.2) – czeka na
+  instrukcję CAT Yaesu (PDF) od Tomka, bez niej nie piszemy komend; (2) **odczepiane moduły** – zakładkę (np. AUDIO) i widmo
+  można wyjąć do osobnego okna na inny monitor; widmo z opcją pełnego ekranu.
+- **Otwarte zgłoszenia (zamknięte 18.12, zapis historyczny):** FT-710 wyłącza się (zgł. 2) – czekamy na dziennik użytkownika (`2. User Jakis\ustalenia.txt`).
   macOS mikrofon: poprawione w 3.0.5 (Info.plist + podpis ad hoc); **plan B czeka na zgodę Tomka**: uruchamianie okna
   przez `open -n -a` (commit 1648361), najpierw test SQ7OTH – tylko jeśli problem wróci.
   PSK31 TX na FTDX101D/FTDX10: w kodzie = FT8 (test `TestFTDXPSKLikeFT8`); Tomek ma sprawdzić na radiu, czy FT8 nadaje,
@@ -107,7 +111,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 ## Plan dalej
 
 - 3.1.1: profile radiów, CAT dla innych programów, rotor, SCU-LAN10.
-- 3.1.2: RBN/PSKReporter, doradca pasma, FT4, płynny S-metr Wear, nowe modele, FT-891.
+- 3.1.2: RBN/PSKReporter, doradca pasma, FT4, płynny S-metr Wear, nowe modele (FT-891 przeniesiony wyżej, 18.12).
 
 ## Pułapki
 
