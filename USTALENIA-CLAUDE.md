@@ -70,9 +70,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   bardzo stabilnej głębokości (zbliżanie/oddalanie na minimum). Test 3.0.7 (18.12): **sklejanie wstęg (`s3Glue`) – Tomkowi
   bardzo się podoba** (kandydat na domyślnie włączone; ustalić wartość). Prośba: siatka z linii poziomych → dodane
   `s3GridR` (co ile wierszy) i `s3GridV` (jasność pionowych, 0 = same poziome).
-  Ustawienia Tomka 18.12: głębia 63, persp. 0,40, zbieg 50/1, wiersz 0,5, punkt 1,26, jasność 1,8, próg 22, AUTO×1,5,
-  wygł. 0, przerwa 3, brzegi 1, pamięć 11, zbliżanie 0,01, oddalanie 0,005, sklejanie 30 (maks. → podniesione do 60),
-  siatka 0, wykres 10%, VFO 7 px/31 „w głębi”, mysz wł. W 3.0.7 sklejanie działa najwyżej tyle wierszy co „Pamięć stacji”;
+  **Zestaw Tomka 18.12 („dobry kierunek” – punkt wyjścia dla domyślnych SSB w 3.1.0):** głębia 63, persp. 0,38,
+  zbieg 50/−2, wiersz 0,5, punkt 1,26, jasność 1,8, próg 22, AUTO×1,5, wygł. 0, przerwa 3, brzegi 1, **pamięć 60**,
+  zbliżanie 0,01, oddalanie 0,005, **sklejanie 30**, siatka 0, wykres 10%, **VFO tafla (cała głębia)** 7 px/31, mysz wł. W 3.0.7 sklejanie działa najwyżej tyle wierszy co „Pamięć stacji”;
   od następnej wersji sklejanie samo trzyma stację G wierszy. **Sklejanie = kierunek do dalszej pracy (Tomek: „sztos”);
   Decyzja Tomka 18.12: 3D liczy się praktycznie tylko na SSB (fonia) – pod SSB stroimy wartości
   domyślne, CW/FT8 drugorzędne. Tomek testuje SSB na innych pasmach po pracy, potem ustalamy domyślne.**
