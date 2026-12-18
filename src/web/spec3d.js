@@ -45,11 +45,11 @@ const S3PAR=[
  {k:"s3Far",n:"Mniejsze punkty w oddali (0 = wył.)",ne:"Smaller points far away (0 = off)",min:0,max:100,st:1,d:0},
  {k:"s3Mtn",n:"Góry – siła jako wysokość (px, 0 = wył.)",ne:"Mountains – strength as height (px, 0 = off)",min:0,max:60,st:1,d:0},
  {k:"s3Fr",n:"Wysokość wykresu (%)",ne:"Graph height (%)",min:10,max:70,st:1,d:10},
- {k:"s3VfoW",n:"VFO – grubość (px)",ne:"VFO – width (px)",min:1,max:12,st:1,d:12},
+ {k:"s3VfoW",n:"VFO – grubość (px)",ne:"VFO – width (px)",min:1,max:30,st:1,d:12},
  {k:"s3VfoA",n:"VFO – przezroczystość",ne:"VFO – opacity",min:0,max:100,st:1,d:35}];
 // c:1 = pełna paleta kolorów (o = podpowiedzi) – prośba Tomka 18.12.2026
 const S3OPT=[{k:"s3VfoC",n:"VFO – kolor",ne:"VFO – colour",d:"#ff9a3c",c:1,o:[["#ff4d3d","czerwony","red"],["#ffffff","biały","white"],["#38e8ff","cyjan","cyan"],["#7dff5a","zielony","green"],["#ff9a3c","bursztyn","amber"]]},
- {k:"s3VfoBw",n:"VFO – szerokość tafli",ne:"VFO – pane width",d:"rx",o:[["line","kreska (grubość w px)","line (width in px)"],["rx","pasmo odbioru (filtr) – szkło","receive passband (filter) – glass"]]},
+ {k:"s3VfoBw",n:"VFO – szerokość tafli",ne:"VFO – pane width",d:"rx",o:[["line","kreska (grubość w px)","line (width in px)"],["slab","gruba szklana tafla (grubość kreski)","thick glass pane (line width)"],["rx","pasmo odbioru (filtr) – szkło","receive passband (filter) – glass"]]},
  {k:"s3VfoC2",n:"VFO – kolor dalszej krawędzi szklanej tafli",ne:"VFO – colour of the far edge of the glass pane",d:"#ffffff",c:1,o:[["#ffffff","biały","white"],["#ffd23c","żółty","yellow"],["#38e8ff","cyjan","cyan"],["#7dff5a","zielony","green"],["#ff4d3d","czerwony","red"]]},
  {k:"s3VfoR",n:"VFO – ramka szklanej tafli",ne:"VFO – glass pane frame",d:"thin",o:[["thin","delikatna","subtle"],["none","bez ramki","none"]]},
  {k:"s3Anch",n:"Głębia – co stoi w miejscu",ne:"Depth – what stays fixed",d:"back",o:[["back","tył (jak dotąd)","back (as before)"],["front","przód","front"]]},
@@ -88,7 +88,10 @@ function s3VanX(mode,xv,padL,pw,pct){return mode==="fix"||!Number.isFinite(xv)?p
 // głębokość śladu stacji przy binie i (±1 bin) – dla znaku Clustera przy wstędze; -1 = brak stacji
 function s3TrackAt(st,i){let t=-1;for(const tr of st.tr)if(i>=tr.a-1&&i<=tr.b+1)t=Math.max(t,tr.t);return t}
 function s3Shift(st,k){for(const tr of st.tr){tr.a-=k;tr.b-=k}} // strojenie: ślady jadą z widmem
-if(typeof module!=="undefined")module.exports={s3Proj,s3Bands,s3Shift,s3TrackAt,s3PlaneX,s3VanX,S3PAR,S3OPT,S3D0};
+// s3VfoX: lewa i prawa krawędź szklanej bryły VFO (px osi). „slab” (prośba Tomka 18.12: jak w pierwszej wersji 3D) = gruba tafla
+// o grubości kreski w na środku VFO; „rx” = pasmo odbioru [pl,pr]. Zawsze co najmniej minW szerokości.
+function s3VfoX(bw,xv,w,pl,pr,minW){if(bw==="slab")return [xv-Math.max(w,minW)/2,xv+Math.max(w,minW)/2];return [pl,Math.max(pl+minW,pr)]}
+if(typeof module!=="undefined")module.exports={s3VfoX,s3Proj,s3Bands,s3Shift,s3TrackAt,s3PlaneX,s3VanX,S3PAR,S3OPT,S3D0};
 
 if(typeof document!=="undefined")(function(){
 Object.assign(T.pl,{s3dTip:"Widmo 3D: mocne wstęgi wychodzą do przodu, słabe zostają w głębi. Klik – strojenie jak w wodospadzie.",
@@ -215,16 +218,17 @@ function draw(){
   const vp=P.s3VfoP||"plane";
   // tył: (x0,y0)–(xb,yb) na płaszczyźnie odniesienia, przód: (xt,yt)–(xf,yf) na pełnej głębi (przy kotwicy „tył” tył = oś ekranu)
   const ln=(ax,ay,bx,by)=>{oc.beginPath();oc.moveTo(ax,ay);oc.lineTo(bx,by);oc.stroke()};
-  if(P.s3VfoBw==="rx"){glass(g,y1,col,a);if(P.s3Lbl==="on")labels(g)}else{
+  if(P.s3VfoBw==="rx"||P.s3VfoBw==="slab"){const pb=passband(curMode);
+    glass(g,y1,col,a,...s3VfoX(P.s3VfoBw,xv,w,hzToX(view.cv+pb[0],view.cs,view.span,g.padL,g.pw),hzToX(view.cv+pb[1],view.cs,view.span,g.padL,g.pw),g.dpr));if(P.s3Lbl==="on")labels(g)}else{
   if(vp==="plane"){oc.fillStyle=col(a*.45);oc.beginPath();oc.moveTo(x0,y0);oc.lineTo(xb,yb);oc.lineTo(xf,yf);oc.lineTo(xt,yt);oc.closePath();oc.fill()}
   if(vp!=="front"){oc.lineWidth=w;oc.strokeStyle=col(a+.35);ln(x0,y0,xb,yb)}
   if(vp!=="back"){oc.lineWidth=vp==="front"?w:Math.max(g.dpr,w/2);oc.strokeStyle=col(vp==="front"?a+.35:a*.8);ln(xt,yt,xf,yf)}
   if(P.s3Lbl==="on")labels(g)}
   if(hover&&hover.el===wf){oc.strokeStyle="rgba(255,255,255,.35)";oc.beginPath();oc.moveTo(hover.x*g.dpr,0);oc.lineTo(hover.x*g.dpr,g.ph);oc.stroke()}
 }
-// opcja: tafla VFO szerokości pasma odbioru (filtr, np. 3,2 kHz) jak szkło – bryła przez całą głębię,
+// opcja: tafla VFO jak szkło – bryła przez całą głębię, szerokość pasma odbioru (filtr, np. 3,2 kHz) albo grubość kreski (s3VfoX),
 // ściany z lekkim wypełnieniem, krawędzie cienką linią („delikatna”) albo bez ramki
-function glass(g,y1,col,a){const pb=passband(curMode),xl=hzToX(view.cv+pb[0],view.cs,view.span,g.padL,g.pw),xr=Math.max(xl+g.dpr,hzToX(view.cv+pb[1],view.cs,view.span,g.padL,g.pw));
+function glass(g,y1,col,a,xl,xr){
   const P3=(x,y,k)=>s3Proj(x,y,k,g.cx,g.cy,g.A),K=g.kmax,c=[[xl,0,0],[xr,0,0],[xr,y1,0],[xl,y1,0],[xl,0,K],[xr,0,K],[xr,y1,K],[xl,y1,K]].map(q=>P3(...q));
   const face=(ix,al)=>{oc.fillStyle=col(al);oc.beginPath();oc.moveTo(c[ix[0]][0],c[ix[0]][1]);for(const i of ix.slice(1))oc.lineTo(c[i][0],c[i][1]);oc.closePath();oc.fill()};
   face([0,3,7,4],a*.3);face([1,2,6,5],a*.3);face([0,1,5,4],a*.18);face([3,2,6,7],a*.18);face([4,5,6,7],a*.15);

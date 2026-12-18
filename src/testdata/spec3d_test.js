@@ -43,6 +43,12 @@ for(const p of S3OPT)ok(p.o.some(o=>o[0]===p.d),"opcja "+p.k);
 ok(S3D0.s3Depth===53&&S3D0.s3Persp===0.23&&S3D0.s3Cy===0&&S3D0.s3Pt===1.3&&S3D0.s3Bri===1.75&&S3D0.s3Thr===21&&S3D0.s3Sm===2&&S3D0.s3Ttl===60&&S3D0.s3Gap===5&&S3D0.s3Edge===5&&S3D0.s3Up===0.01&&S3D0.s3Down===0.005,"domyślne = zestaw SQ9TN (18.12.2026 wieczór)");
 // opcje testowe Tomka: domyślnie wyłączone (zachowanie bez zmian)
 ok(S3D0.s3VfoBw==="rx"&&S3D0.s3VfoR==="thin"&&S3D0.s3VfoW===12&&S3D0.s3VfoA===35&&S3D0.s3VfoC==="#ff9a3c","tafla VFO: szkło pasma odbioru, bursztyn 12 px (zestaw Tomka)");
+// gruba szklana tafla o grubości kreski (prośba Tomka 18.12): opcja „slab”, bryła na środku VFO, szerokość = grubość kreski
+{const {s3VfoX,S3OPT}=require("../web/spec3d.js");const o=S3OPT.find(p=>p.k==="s3VfoBw").o.map(x=>x[0]);
+ ok(o.includes("line")&&o.includes("slab")&&o.includes("rx"),"VFO: kreska, gruba tafla i pasmo odbioru do wyboru");
+ const sl=s3VfoX("slab",500,24,400,700,2);ok(near(sl[0],488)&&near(sl[1],512),"gruba tafla: 24 px na środku VFO");
+ const rx=s3VfoX("rx",500,24,520,820,2);ok(near(rx[0],520)&&near(rx[1],820),"szkło pasma odbioru bez zmian");
+ ok(near(s3VfoX("slab",500,0,0,0,2)[1]-s3VfoX("slab",500,0,0,0,2)[0],2),"gruba tafla nigdy cieńsza niż 1 px ekranu")}
 ok(S3OPT.filter(p=>/^#/.test(p.d)).every(p=>p.c===1&&p.o.every(o=>/^#[0-9a-f]{6}$/i.test(o[0]))),"kolory: pełna paleta (c:1), podpowiedzi #rrggbb");
 ok(S3D0.s3Glue===50&&S3D0.s3Grid===0,"sklejanie domyślnie 50 wierszy, siatka wył.");
 ok(S3D0.s3GridR===52&&S3D0.s3GridV===19,"siatka (wył.): zapamiętane wartości Tomka");
