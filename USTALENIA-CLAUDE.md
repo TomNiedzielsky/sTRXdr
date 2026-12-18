@@ -52,7 +52,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **3.1.0 PRZEBUDOWANE 18.12.2026 17:25 UTC z poprawkami z testu (czeka na „OK” Tomka, NIE opublikowane):** pliki w `paczka/release-3.1.0`
+- **3.1.0 OPUBLIKOWANE 18.12.2026** (OK Tomka): `main` = 9408617, GitHub Release `v3.1.0` (9 plików, skrypt `%TEMP%\strx-wydanie-3.1.0\wydaj.ps1` uruchamia Tomek sam – `git credential fill` nie działa z sesji Claude), strona Netlify z czystego folderu (deploy przez narzędzie Netlify MCP + `npx @netlify/mcp`), linki 200, `latest.json` 3.1.0. Pliki: Dysk `sTRXdr/wydanie-3.1.0`, `paczka/release-3.1.0`.
   (+ `paczka/release-3.1.0-opis.md`), instalator SHA-256 d4c1e0cf…059ad2 na Dysku `sTRXdr/` w 3 częściach (.czesc0-2; stare w koszu);
   testy + `-race` OK; APK bez zmian (Gradle up-to-date). Tomek chce wrzucić na stronę od razu.
   APK klucz OK; strona (3.1, FT-891) i `latest.json` gotowe, test strony: numer krótki dla X.Y.0.
@@ -71,7 +71,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   nowe opcje: `s3CxV`=za VFO, `s3VfoC2`=biały (żółty za podobny do bursztynu).
   Test 18.12: odczepione okno „wylatuje na cały ekran” → okno dostaje rozmiar elementu z programu (`&g=` w adresie,
   `modFixSize` poprawia zmaksymalizowane okno, `modSavedOk` nie przywraca pełnego ekranu, całe okno na ekranie).
-- **Ostatnie wydanie publiczne: 3.0.5 (17.12.2026).** Następne publiczne: **3.1.0** (numer > 3.0.7).
+- **Ostatnie wydanie publiczne: 3.1.0 (18.12.2026).** Do zrobienia: porządki w `_ 2. aktualizacje` (pokazać listę przed usunięciem).
   Zakres 3.1.0: widmo 3D (C1–C3), przesuwane okienka, „Co nowego”, opis 3D w instrukcjach PL/EN. Instalator do
   `sTRXdr_AI\5. Wersje testowe`, potem porządki w `_ 2. aktualizacje` (pokazać listę przed usunięciem).
 - **Widmo 3D** (gałąź `claude/amazing-gates-uh7sos`; `web/spec3d.js`, okno „⚙ 3D” `web/spec3dui.js`, tabela `S3PAR`/`S3OPT`):
