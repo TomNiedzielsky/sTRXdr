@@ -83,4 +83,7 @@ ok(S3D0.s3Shadow===0&&S3D0.s3Far===0&&S3D0.s3Mtn===0&&S3D0.s3Lbl==="off"&&S3D0.s
  for(const kk of [0,0.1,0.3])ok(near(s3Proj(xv,100,kk,cV,0)[0],xv),"za VFO: stacja na VFO na głębokości "+kk);
  ok(near(cFix,pl+(pw-pl)*0.5),"stały = suwak %");ok(s3VanX("vfo",-500,pl,pw,0.5)===pl,"VFO poza widmem → brzeg");
  ok(near(s3VanX("vfo",NaN,pl,pw,0.25),pl+(pw-pl)*0.25),"brak VFO → suwak")}
+// prośba Tomka 18.12.2026: dalsza krawędź bryły VFO własnym kolorem (do wyboru), inny niż VFO
+{const {S3OPT,S3D0}=require("../web/spec3d.js"),o=S3OPT.find(q=>q.k==="s3VfoC2");
+ ok(o&&o.c&&/^#[0-9a-f]{6}$/i.test(S3D0.s3VfoC2)&&S3D0.s3VfoC2!==S3D0.s3VfoC,"opcja koloru dalszej krawędzi VFO")}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("spec3d OK");

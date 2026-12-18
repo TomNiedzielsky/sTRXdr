@@ -49,6 +49,7 @@ const S3PAR=[
 // c:1 = pełna paleta kolorów (o = podpowiedzi) – prośba Tomka 18.12.2026
 const S3OPT=[{k:"s3VfoC",n:"VFO – kolor",ne:"VFO – colour",d:"#ff4d3d",c:1,o:[["#ff4d3d","czerwony","red"],["#ffffff","biały","white"],["#38e8ff","cyjan","cyan"],["#7dff5a","zielony","green"],["#ff9a3c","bursztyn","amber"]]},
  {k:"s3VfoBw",n:"VFO – szerokość tafli",ne:"VFO – pane width",d:"line",o:[["line","kreska (grubość w px)","line (width in px)"],["rx","pasmo odbioru (filtr) – szkło","receive passband (filter) – glass"]]},
+ {k:"s3VfoC2",n:"VFO – kolor dalszej krawędzi szklanej tafli",ne:"VFO – colour of the far edge of the glass pane",d:"#ffd23c",c:1,o:[["#ffd23c","żółty","yellow"],["#ffffff","biały","white"],["#38e8ff","cyjan","cyan"],["#7dff5a","zielony","green"],["#ff4d3d","czerwony","red"]]},
  {k:"s3VfoR",n:"VFO – ramka szklanej tafli",ne:"VFO – glass pane frame",d:"thin",o:[["thin","delikatna","subtle"],["none","bez ramki","none"]]},
  {k:"s3Anch",n:"Głębia – co stoi w miejscu",ne:"Depth – what stays fixed",d:"back",o:[["back","tył (jak dotąd)","back (as before)"],["front","przód","front"]]},
  {k:"s3SmS",n:"Skala S-metra w głębi (kalibrowana S-metrem)",ne:"S-meter scale in depth (calibrated by S-meter)",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
@@ -172,7 +173,7 @@ function geo(){const dpr=devicePixelRatio||1,W=wrap.clientWidth,H=wrap.clientHei
   return {dpr,pw,ph,padL,cx:s3VanX(P.s3CxV||S3D0.s3CxV,hzToX(view.cv,view.cs,view.span,padL,pw),padL,pw,par("s3Cx")/100)+(pw-padL)*sw*.12*Math.sin(t),cy:ph*(par("s3Cy")/100+sw*.12*Math.cos(t)),rowPx:par("s3Row")*(+P.wf||1)*dpr,kmax:par("s3Depth")/100*par("s3Persp"),get A(){return P.s3Anch==="front"?1-this.kmax:1}}}
 function draw(){
   const g=geo(),[lo,hi]=wfLevels();
-  const key=[top,filled,view.cs|0,view.span|0,g.pw,g.ph,P.wf,S3PAR.map(p=>P[p.k]).join(),P.palette,P.lookBg,view.cv|0,curMode,P.s3VfoC,P.s3VfoBw,P.s3VfoR,passband(curMode).join(),P.s3Fx,P.s3VfoP,P.s3CxV,P.s3Anch,P.s3SmS,smFit?Math.round(smFit.a*100)+"/"+Math.round(smFit.b):"",P.s3Lbl,P.s3Lbl==="on"?spots.length+"/"+spotNow:"",lo|0,hi|0,hover&&hover.el===wf?hover.x:"",par("s3Sway")?g.cx|0:"",par("s3Sway")?g.cy|0:""].join("|");
+  const key=[top,filled,view.cs|0,view.span|0,g.pw,g.ph,P.wf,S3PAR.map(p=>P[p.k]).join(),P.palette,P.lookBg,view.cv|0,curMode,P.s3VfoC,P.s3VfoC2,P.s3VfoBw,P.s3VfoR,passband(curMode).join(),P.s3Fx,P.s3VfoP,P.s3CxV,P.s3Anch,P.s3SmS,smFit?Math.round(smFit.a*100)+"/"+Math.round(smFit.b):"",P.s3Lbl,P.s3Lbl==="on"?spots.length+"/"+spotNow:"",lo|0,hi|0,hover&&hover.el===wf?hover.x:"",par("s3Sway")?g.cx|0:"",par("s3Sway")?g.cy|0:""].join("|");
   if(key===lastKey&&!dirty)return;lastKey=key;dirty=false;
   for(const c of [cv,ov])if(c.width!==g.pw||c.height!==g.ph){c.width=g.pw;c.height=g.ph}
   const vis=Math.min(filled,Math.ceil(g.ph/g.rowPx)+1);
@@ -226,9 +227,13 @@ function glass(g,y1,col,a){const pb=passband(curMode),xl=hzToX(view.cv+pb[0],vie
   const P3=(x,y,k)=>s3Proj(x,y,k,g.cx,g.cy,g.A),K=g.kmax,c=[[xl,0,0],[xr,0,0],[xr,y1,0],[xl,y1,0],[xl,0,K],[xr,0,K],[xr,y1,K],[xl,y1,K]].map(q=>P3(...q));
   const face=(ix,al)=>{oc.fillStyle=col(al);oc.beginPath();oc.moveTo(c[ix[0]][0],c[ix[0]][1]);for(const i of ix.slice(1))oc.lineTo(c[i][0],c[i][1]);oc.closePath();oc.fill()};
   face([0,3,7,4],a*.3);face([1,2,6,5],a*.3);face([0,1,5,4],a*.18);face([3,2,6,7],a*.18);face([4,5,6,7],a*.15);
+  // dalsza krawędź (tył, płaszczyzna odniesienia) własnym kolorem – prośba Tomka 18.12.2026: od razu widać głębię bryły
+  // i to, po której stronie VFO leży pasmo odbioru (LSB w lewo, USB w prawo – z passband())
+  const fc=/^#[0-9a-f]{6}$/i.test(P.s3VfoC2)?P.s3VfoC2:S3D0.s3VfoC2;oc.lineWidth=1.5*g.dpr;oc.strokeStyle=fc;oc.globalAlpha=Math.min(1,a+.35);
+  for(const [i,j] of [[0,1],[1,2],[2,3],[3,0]]){oc.beginPath();oc.moveTo(c[i][0],c[i][1]);oc.lineTo(c[j][0],c[j][1]);oc.stroke()}oc.globalAlpha=1;
   if(P.s3VfoR==="none")return;
   oc.lineWidth=g.dpr;oc.strokeStyle=col(a*.6+.1);
-  for(const [i,j] of [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]){oc.beginPath();oc.moveTo(c[i][0],c[i][1]);oc.lineTo(c[j][0],c[j][1]);oc.stroke()}}
+  for(const [i,j] of [[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]){oc.beginPath();oc.moveTo(c[i][0],c[i][1]);oc.lineTo(c[j][0],c[j][1]);oc.stroke()}}
 // opcja: skala S-metra – linijka leżąca w głąb (20% szerokości, 60% wysokości), znak S na głębokości, na której
 // wstęga o takim poziomie by leżała (ta sama przeliczka co s3Bands: t = (poziom − próg)/(zakres − próg))
 function smScale(g,vis){const [thr,hi]=s3Levels(),xb=g.padL+(g.pw-g.padL)*.2,yb=Math.min(vis*g.rowPx,g.ph)*.6,P3=k=>s3Proj(xb,yb,k,g.cx,g.cy,g.A);

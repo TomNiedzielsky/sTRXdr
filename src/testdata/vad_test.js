@@ -146,5 +146,24 @@ const base = (o) => Object.assign({ rnn: true, rnnMix: 0.85, rnnPasses: 1, rnnVa
     assert.ok(d > -3, "AUTO: początek mowy ucięty o " + d.toFixed(1) + " dB");
   }
   }
+  // 8) zgłoszenie Tomka 18.12.2026: „AUTO walczy cały czas” – w czasie mowy (głośne słowa + ciche sylaby) AUTO nie uczy się
+  // szumu: próg i poziom szumu stoją, głębokość nie rośnie; uczy się dopiero w przerwie
+  {
+    const { vadAutoNew, vadAutoStep } = await import(path.join(root, "web/vadauto.js"));
+    const a = vadAutoNew(), r = rng(7);
+    for (let i = 0; i < 1500; i++) vadAutoStep(a, 0.05 + 0.1 * r(), -70 + 3 * r()); // 15 s szumu
+    const thr0 = a.thr, en0 = a.en, d0 = a.depth;
+    for (let i = 0; i < 2000; i++) { const loud = (i % 20) < 12; vadAutoStep(a, loud ? 0.95 : 0.2 + 0.2 * r(), loud ? -25 : -45); } // 20 s mowy
+    assert.ok(a.thr <= thr0 + 0.02, "AUTO: próg urósł w czasie mowy " + thr0.toFixed(2) + " → " + a.thr.toFixed(2));
+    assert.ok(a.en <= en0 + 1, "AUTO: poziom szumu urósł od mowy " + en0.toFixed(1) + " → " + a.en.toFixed(1));
+    assert.ok(a.depth <= d0 + 1, "AUTO: głębokość urosła w czasie mowy " + d0.toFixed(1) + " → " + a.depth.toFixed(1));
+    for (let i = 0; i < 1500; i++) vadAutoStep(a, 0.05 + 0.1 * r(), -60); // przerwa: głośniejszy szum – nauka działa
+    assert.ok(a.en > en0 + 5, "AUTO: nie uczy się szumu w przerwie");
+    const { vadAutoDepth } = await import(path.join(root, "web/vadauto.js")); // poziomy 10/20/30/40 dB (decyzja Tomka)
+    const q = { depth: 35 };
+    assert.deepStrictEqual([1, 2, 3, 4].map((lv) => vadAutoDepth(q, lv)), [10, 20, 30, 35], "AUTO: poziomy nie ograniczają głębokości");
+    assert.strictEqual(vadAutoDepth({ depth: 5 }, 1), 5, "AUTO: poziom nie może pogłębiać");
+    assert.strictEqual(vadAutoDepth(q, undefined), 20, "AUTO: brak poziomu = 20 dB");
+  }
   console.log("vad_test OK");
 })().catch((e) => { console.error(e); process.exit(1); });

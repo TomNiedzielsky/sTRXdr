@@ -6,7 +6,7 @@
 //  • s710-cap  : przechwytywanie mikrofonu do 16 kHz (telefon / nagrywanie keyera).
 // RNNoise: Xiph/Mozilla (BSD-3), kompilacja WASM @jitsi/rnnoise-wasm 0.2.1 (Apache-2.0) – plik rnnoise-sync.js.
 import createRNN from "./rnnoise-sync.js";
-import { vadAutoNew, vadAutoStep } from "./vadauto.js"; // 3.1.0: bramka VAD AUTO
+import { vadAutoNew, vadAutoStep, vadAutoDepth } from "./vadauto.js"; // 3.1.0: bramka VAD AUTO
 
 const SR = 48000;
 const GATE_LA_MAX = Math.round(0.03 * SR); // 2.2.4: wyprzedzenie bramki VAD do 30 ms (VAD RNNoise reaguje z opóźnieniem 10–30 ms)
@@ -226,7 +226,7 @@ class RxProcessor extends AudioWorkletProcessor {
   gateTarget(vad) {
     const s = this.p.rnnVad, auto = !!this.p.rnnVadAuto; // 3.1.0: AUTO – próg i głębokość z vadauto.js zamiast suwaka
     if (!auto && !(s > 0)) { this.gT = 1; this.vadHold = 0; this.gSp = true; return; }
-    this.gFloor = Math.pow(10, -(auto ? this.va.depth : 40 * s) / 20); this.gMid = Math.min(0.99, (1 + this.gFloor) / 2); // AUTO 0 dB: dno = 1 – bez min() AGC stałaby zamrożona (suwak: dno ≤ 0,955, bez zmian)
+    this.gFloor = Math.pow(10, -(auto ? vadAutoDepth(this.va, this.p.rnnVadLv) : 40 * s) / 20); this.gMid = Math.min(0.99, (1 + this.gFloor) / 2); // AUTO 0 dB: dno = 1 – bez min() AGC stałaby zamrożona (suwak: dno ≤ 0,955, bez zmian)
     this.gSp = vad >= (auto ? this.va.thr : 0.35 + 0.5 * s); // czy w tej ramce jest mowa (AGC nie rośnie, gdy jej nie ma – także w podtrzymaniu)
     if (this.gSp) { this.vadHold = Math.round((this.p.rnnHang || 0) / 10); this.gT = 1; }
     else if (this.vadHold > 0) { this.vadHold--; this.gT = 1; }
@@ -338,7 +338,7 @@ class RxProcessor extends AudioWorkletProcessor {
     this.mN += n;
     if (++this.blk % 19 === 0) { // ~20 Hz mierniki
       const db = (e) => 10 * Math.log10(e / this.mN + 1e-12);
-      const msg = { t: "m", in: db(this.mIn), pk: 20 * Math.log10(this.mPk + 1e-9), out: db(this.mOut), agc: 20 * Math.log10(this.agcGain), vad: this.vad, nr: this.nrRed, ga: p.rnnVadAuto ? Math.round(this.va.depth) : null };
+      const msg = { t: "m", in: db(this.mIn), pk: 20 * Math.log10(this.mPk + 1e-9), out: db(this.mOut), agc: 20 * Math.log10(this.agcGain), vad: this.vad, nr: this.nrRed, ga: p.rnnVadAuto ? Math.round(vadAutoDepth(this.va, p.rnnVadLv)) : null };
       if (this.blk % 38 === 0) { // widmo audio 0–4 kHz
         for (let i = 0; i < 2048; i++) { const w = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / 2047); this.sRe[i] = this.scope[(this.scI + 2048 + i) & 4095] * w; this.sIm[i] = 0; }
         this.fftS(this.sRe, this.sIm, false);
