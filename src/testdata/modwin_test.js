@@ -41,4 +41,10 @@ L=boardNext(L,"dx");ok(L.join()==="audio","zabierz "+L);
  ok(boardPane("em","ft8")==="ft8"&&boardPane("em",undefined)==="cw"&&boardPane("em","dx")==="cw"&&boardPane("tx","ft8")==="tx","panel EMISJI");
  const fs=require("fs"),w=__dirname+"/../web/";for(const [f,re] of [["rtty.js",/paneVis\("rtty"\)/],["v1.js",/paneVis\("cw"\)/],["v1.js",/paneVis\("tx"\)/],["winlink.js",/paneVis\("winlink"\)/]])
   ok(re.test(fs.readFileSync(w+f,"utf8")),"odświeżanie panelu na tablicy: "+f+" "+re)}
+// zgłoszenie Tomka 18.12: okno modułu otwiera się na cały ekran – ma mieć rozmiar elementu z programu
+{const {modFixSize,modSavedOk}=require("../web/modwin.js"),av={w:1920,h:1040};
+ const r=modFixSize({w:420,h:740},{ow:1920,oh:1040,iw:1920,ih:1009},av);ok(r&&r.w===420&&r.h===771,"zmaksymalizowane → rozmiar z programu "+JSON.stringify(r));
+ ok(modFixSize({w:420,h:740},{ow:436,oh:779,iw:420,ih:740},av)===null,"dobry rozmiar – bez zmian");
+ ok(modFixSize({w:3000,h:2000},{ow:1920,oh:1040,iw:1920,ih:1009},av)===null,"większy niż ekran – zostaje ekran");
+ ok(modSavedOk({x:0,y:0,w:800,h:600},av)&&!modSavedOk({x:0,y:0,w:1920,h:1009},av)&&!modSavedOk(1,av),"zapamiętany pełny ekran nie wraca")}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("modwin OK");

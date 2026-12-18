@@ -68,6 +68,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   **Decyzja Tomka 18.12 wieczór: nowe domyślne 3D = jego zestaw** (głębia 53, persp. 0,23, zbieg 50/0, punkt 1,3, jasność 1,75,
   próg 21, wygł. 2, przerwa 5, brzegi 5, sklejanie 50, VFO szkło `rx` bursztyn #ff9a3c 12 px/35; siatka wył. 52/19/3/×3);
   nowe opcje: `s3CxV`=za VFO, `s3VfoC2`=biały (żółty za podobny do bursztynu).
+  Test 18.12: odczepione okno „wylatuje na cały ekran” → okno dostaje rozmiar elementu z programu (`&g=` w adresie,
+  `modFixSize` poprawia zmaksymalizowane okno, `modSavedOk` nie przywraca pełnego ekranu, całe okno na ekranie).
 - **Ostatnie wydanie publiczne: 3.0.5 (17.12.2026).** Następne publiczne: **3.1.0** (numer > 3.0.7).
   Zakres 3.1.0: widmo 3D (C1–C3), przesuwane okienka, „Co nowego”, opis 3D w instrukcjach PL/EN. Instalator do
   `sTRXdr_AI\5. Wersje testowe`, potem porządki w `_ 2. aktualizacje` (pokazać listę przed usunięciem).

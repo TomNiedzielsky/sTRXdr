@@ -21,7 +21,14 @@ function modSnapStep(st,p,t,now){
   if(key!==st.key){st.key=key;st.at=now;return "hot"}
   return now-st.at>=MOD_SNAP_MS?"dock":"hot"}
 
-if(typeof module!=="undefined")module.exports={modScreenRect,modOver,modSnapStep,MOD_SNAP_MS,MOD_TABS};
+// Rozmiar okna modułu (zgłoszenie Tomka 18.12.2026: „wylatuje na cały ekran, ciężko złapać”): okno ma mieć wielkość
+// elementu z programu. g = zamierzony rozmiar treści {w,h}, cur = {ow,oh,iw,ih} okna, av = {w,h} ekranu.
+// Zwraca rozmiar zewnętrzny do resizeTo albo null, gdy okno już ma dobry rozmiar.
+function modFixSize(g,cur,av){if(!g||!(g.w>0)||!(g.h>0))return null;const W=Math.min(g.w,av.w-40),H=Math.min(g.h,av.h-40);
+  if(Math.abs(cur.iw-W)<=40&&Math.abs(cur.ih-H)<=40)return null;return {w:Math.round(W+Math.max(0,cur.ow-cur.iw)),h:Math.round(H+Math.max(0,cur.oh-cur.ih))}}
+// zapamiętany rozmiar prawie całego ekranu (np. po maksymalizacji) nie wraca – okno dostaje rozmiar z programu
+function modSavedOk(g,av){return !!(g&&g.w&&g.h&&!(g.w>=av.w*0.95&&g.h>=av.h*0.9))}
+if(typeof module!=="undefined")module.exports={modScreenRect,modOver,modSnapStep,MOD_SNAP_MS,MOD_TABS,modFixSize,modSavedOk};
 else{
   if(MODV)document.body.classList.add("modv","modv-"+(MODV==="spec"?"spec":"tab"));
   window.addEventListener("DOMContentLoaded",()=>{
@@ -57,6 +64,10 @@ function modChild(bc){
   const fs=modBtn(bar,"⛶","modFs"),dk=modBtn(bar,"⤓","modDock");
   fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
   dk.onclick=()=>window.close();
+  // rozmiar jak w programie: Chrome bywa, że otwiera okno zmaksymalizowane (gdy główne okno jest na cały ekran)
+  const gq=(new URLSearchParams(location.search).get("g")||"").split(",").map(Number);
+  if(gq.length===4)setTimeout(()=>{const r=modFixSize({w:gq[2],h:gq[3]},{ow:outerWidth,oh:outerHeight,iw:innerWidth,ih:innerHeight},{w:screen.availWidth,h:screen.availHeight});
+    if(r)try{resizeTo(r.w,r.h);moveTo(gq[0],gq[1])}catch(_){}},300);
   const p0=[screenX,screenY].join(",");let last="",lastT=0,mainT=Date.now(),moved=false;
   setInterval(()=>{const now=Date.now();moved=moved||[screenX,screenY].join(",")!==p0;
     const p={t:"pos",mod:MODV,x:screenX,y:screenY,w:outerWidth,h:outerHeight,iw:innerWidth,ih:innerHeight,fs:!!document.fullscreenElement,moved};
@@ -93,9 +104,9 @@ function modMain(bc){
   const dock=m=>{bc.postMessage({t:"dock",mod:m});const s=M[m];try{s&&s.win&&s.win.close()}catch(_){}out(m,false)};
   ph.querySelector("button").onclick=()=>dock("spec");
   const open=(m,x,y,gw,gh)=>{const r=modScreenRect((m==="spec"?document.querySelector("main"):$("side")).getBoundingClientRect(),window,1);
-    const w=Math.round(gw||Math.max(r.w,m==="spec"?0:420)),h=Math.round(gh||r.h+40);if(x==null){x=r.x+40;y=r.y+40}
+    const w=Math.round(gw||Math.max(r.w,m==="spec"?0:420)),h=Math.round(gh||r.h+40);if(x==null){x=r.x+40;y=r.y+40;const L=(screen.availLeft||0),T=(screen.availTop||0);x=Math.max(L,Math.min(x,L+screen.availWidth-w-16));y=Math.max(T,Math.min(y,T+screen.availHeight-h-40))} // całe okno na ekranie – łatwo złapać
     if(!gw&&screen.isExtended&&window.getScreenDetails)getScreenDetails().catch(()=>{}); // raz: zgoda Chrome na okna na drugim monitorze
-    const win=window.open(location.pathname+"?mod="+m,"strx-"+m,`popup,left=${Math.round(x)},top=${Math.round(y)},width=${w},height=${h}`);
+    const win=window.open(location.pathname+"?mod="+m+"&g="+[x,y,w,h].map(Math.round).join(","),"strx-"+m,`popup,left=${Math.round(x)},top=${Math.round(y)},width=${w},height=${h}`);
     if(!win){showToast(lx("modBlocked"),true);return}
     out(m,true);M[m].win=win};
   // przycisk ⧉: klik = odczep obok; przeciągnięcie poza okno = odczep w miejscu puszczenia
@@ -124,6 +135,6 @@ function modMain(bc){
   setInterval(()=>bc.postMessage({t:"hb"}),1000);
   // po starcie: zapamiętane okna modułów (jeśli nie odezwały się same – np. po odświeżeniu głównego okna)
   setTimeout(()=>{for(const [m,g] of Object.entries(P.mods||{})){if(isOut(m)||!(m==="spec"||MOD_TABS.includes(m)))continue;
-    if(g&&g.w)open(m,g.x,g.y,g.w,g.h);else open(m)}},1500);
+    if(modSavedOk(g,{w:screen.availWidth,h:screen.availHeight}))open(m,g.x,g.y,g.w,g.h);else open(m)}},1500);
   setInterval(()=>{if(M.audio&&typeof aMeters!=="undefined"&&aMeters)bc.postMessage({t:"am",mod:"audio",m:aMeters})},50); // mierniki i widmo audio
 }
