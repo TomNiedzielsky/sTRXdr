@@ -37,6 +37,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"go.bug.st/serial"
@@ -44,7 +45,22 @@ import (
 
 // ---------- sterownik: kanoniczne komendy ↔ protokół rigctld ----------
 
-const hamlibMaxW = 100 // RFPOWER 0–1 = ułamek mocy maksymalnej radia; program przelicza na W jak dla radia 100 W
+// RFPOWER 0–1 = ułamek mocy maksymalnej radia. Moc maksymalną (W) podaje rigctld przy połączeniu (\power2mW 1.0 na 20 m USB);
+// bez odpowiedzi – 100 W. 3.1.0: dotąd zawsze 100 W, więc radio 200 W dostawało 2× więcej, niż pokazywał program.
+var hamlibW atomic.Int32
+
+func hamlibMaxW() int {
+	if w := int(hamlibW.Load()); w > 0 {
+		return w
+	}
+	return 100
+}
+
+// hamlibPowerQ: pytanie o moc maksymalną radia (wysyłane przy połączeniu, Init).
+const hamlibPowerQ = "+\\power2mW 1.0 14200000 USB\n"
+
+// hamlibNotify: komunikat dla wszystkich okien (testy podstawiają własny).
+var hamlibNotify = func(code, detail string) { clients.Broadcast(toast(code, detail)) }
 
 // hamlibModes: kod trybu CAT FT-710 (MD0x) ↔ tryb Hamlib (rig_strrmode).
 var hamlibModes = map[string]string{"1": "LSB", "2": "USB", "3": "CW", "4": "FM", "5": "AM", "6": "RTTY", "7": "CWR",
@@ -61,10 +77,11 @@ type hamlibDrv struct {
 }
 
 func (d *hamlibDrv) ID() string   { return "hamlib" }
-func (d *hamlibDrv) Init() []byte { return nil }
+func (d *hamlibDrv) Init() []byte { return []byte(hamlibPowerQ) }
 func (d *hamlibDrv) Reset() {
 	d.mu.Lock()
 	d.acc, d.hdr, d.vals, d.keyed, d.off = nil, "", nil, false, nil
+	hamlibW.Store(0)
 	d.mu.Unlock()
 }
 
@@ -73,7 +90,7 @@ func (d *hamlibDrv) Caps() Caps {
 	for k := range (&ft710Drv{}).Caps().Has { // nic z funkcji specyficznych dla FT-710 – tylko VFO, emisja, PTT, moc, mierniki
 		has[k] = false
 	}
-	return Caps{ID: "hamlib", Model: "Hamlib", Proto: "hamlib", MaxW: hamlibMaxW, MinW: 0, Baud: 38400, StopBits: 1,
+	return Caps{ID: "hamlib", Model: "Hamlib", Proto: "hamlib", MaxW: hamlibMaxW(), MinW: 0, Baud: 38400, StopBits: 1,
 		Bauds: []int{4800, 9600, 19200, 38400, 57600, 115200}, Att: []string{"OFF"}, Pre: []string{"OFF"}, AGC: []int{},
 		Modes: "123456789ABCD", Scope: "", Has: has}
 }
@@ -106,8 +123,8 @@ func hamlibLine(cmd string) (string, bool) {
 			return "+M " + m + " 0", true // passband 0 = szerokość domyślna radia dla emisji
 		}
 	case strings.HasPrefix(b, "PC") && len(b) == 5 && isDigits(b[2:]):
-		if w, _ := strconv.Atoi(b[2:]); w <= hamlibMaxW {
-			return fmt.Sprintf("+L RFPOWER %.2f", float64(w)/hamlibMaxW), true
+		if w, mx := atoiDef(b[2:], 0), hamlibMaxW(); w <= mx { // ponad moc radia – odmowa (jak dotąd)
+			return fmt.Sprintf("+L RFPOWER %.3f", float64(w)/float64(mx)), true
 		}
 	}
 	return "", false
@@ -178,6 +195,15 @@ func (d *hamlibDrv) line(l string) string {
 			d.fail(hdr, code)
 			return ""
 		}
+		if strings.HasPrefix(hdr, "power2mW:") { // moc maksymalna radia w mW (1–2000 W, inaczej zostaje 100 W)
+			if len(vals) > 0 {
+				if mw, err := strconv.ParseFloat(vals[0], 64); err == nil && mw >= 1000 && mw <= 2e6 {
+					hamlibW.Store(int32(mw/1000 + 0.5))
+					log.Printf("Hamlib: moc maksymalna radia %d W", hamlibMaxW())
+				}
+			}
+			return ""
+		}
 		return hamlibAnswer(hdr, vals, d.keyed || time.Since(d.offAt) < 3*time.Second)
 	}
 	if d.hdr == "" {
@@ -194,6 +220,11 @@ func (d *hamlibDrv) line(l string) string {
 // fail: błąd RPRT. Poziom, którego radio/rigctld nie ma (-1 EINVAL, -4 ENIMPL, -11 ENAVAIL), jest zapamiętany
 // i dalej nie odpytywany – jeden wpis w dzienniku zamiast zalewania logu co odczyt.
 func (d *hamlibDrv) fail(hdr string, code int) {
+	if strings.HasPrefix(hdr, "set_ptt: 1") { // radio odrzuciło nadawanie – użytkownik musi wiedzieć, czemu nie nadaje
+		log.Printf("Hamlib: radio odrzuciło PTT (RPRT %d)", code)
+		go hamlibNotify("hl_ptt_err", strconv.Itoa(code))
+		return
+	}
 	lv, isLevel := strings.CutPrefix(hdr, "get_level: ")
 	if !isLevel || (code != -1 && code != -4 && code != -11) {
 		diagf("Hamlib: %s → RPRT %d", hdr, code)
@@ -249,7 +280,7 @@ func hamlibAnswer(hdr string, v []string, ours bool) string {
 		case "SWR":
 			return fmt.Sprintf("RM6%03d", hamlibSWRRaw(f))
 		case "RFPOWER":
-			return fmt.Sprintf("PC%03d", clamp255(f*hamlibMaxW))
+			return fmt.Sprintf("PC%03d", int(f*float64(hamlibMaxW())+0.5))
 		}
 	}
 	return ""

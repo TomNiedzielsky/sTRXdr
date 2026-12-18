@@ -190,7 +190,7 @@ func TestHamlibEncode(t *testing.T) {
 	d := &hamlibDrv{}
 	for in, want := range map[string]string{"FA;": "+f\n", "FA014074000;": "+F 14074000\n", "MD0;": "+m\n", "MD0C;": "+M PKTUSB 0\n",
 		"MD02;": "+M USB 0\n", "MD03;": "+M CW 0\n", "TX;": "+t\n", "TX1;": "+T 1\n", "TX0;": "+T 0\n", "SM0;": "+l STRENGTH\n",
-		"RM6;": "+l SWR\n", "PC;": "+l RFPOWER\n", "PC050;": "+L RFPOWER 0.50\n", "PC100;": "+L RFPOWER 1.00\n"} {
+		"RM6;": "+l SWR\n", "PC;": "+l RFPOWER\n", "PC050;": "+L RFPOWER 0.500\n", "PC100;": "+L RFPOWER 1.000\n"} {
 		b, err := d.Encode(in)
 		if err != nil || string(b) != want {
 			t.Errorf("%s → %q, %v (chcę %q)", in, b, err, want)

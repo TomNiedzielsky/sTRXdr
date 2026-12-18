@@ -88,10 +88,10 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   czeka na sprawdzenie przez Tomka na radiu (AGC SLOW vs FAST przy silnej stacji). Możliwa poprawka: AGC FAST (`GT01;`)
   na czas porcji. Skrypt symulacji był w scratchpadzie (nietrwały).
 - **Przegląd Hamlib (18.12):** kod poprawny; testy przechodzą, także z prawdziwym rigctld 4.5.5 (`apt install libhamlib-utils`):
-  nowy `drv_hamlib_real_test.go` (13 emisji, moc, PTT, S-metr, strojenie sweepu). Do decyzji Tomka: (1) moc liczona jak dla
-  radia 100 W (radio 200 W dostaje 2× więcej, np. FT8 „40 W” = 80 W) – poprawka: prawdziwa moc maks. z rigctld `\power2mW`;
-  (2) odrzucone PTT (RPRT ≠ 0) tylko w diagnostyce – brak komunikatu dla użytkownika; (3) rigctld bez opcji `-P`
-  (PTT tylko przez CAT, bez DTR/RTS). Zgłoszenie FTDX101 „NR AI szumi”: audio bez zmian od 3.0.3, bramka VAD na 0%.
+  nowy `drv_hamlib_real_test.go` (13 emisji, moc, PTT, S-metr, strojenie sweepu). **Poprawione (decyzja Tomka 18.12):** (1) moc maks. radia z rigctld
+  `\power2mW` przy połączeniu (Init; brak odpowiedzi = 100 W; ponad moc radia – odmowa jak dotąd); (2) odrzucone PTT →
+  komunikat `hl_ptt_err` we wszystkich oknach (8 języków). Test `drv_hamlib_power_test.go`. Otwarte: rigctld bez `-P`;
+  `TestHamlibSwitchFT710` bywa niestabilny pod obciążeniem (także przed zmianą – start FT-710, MD pusty po 3 s). Zgłoszenie FTDX101 „NR AI szumi”: audio bez zmian od 3.0.3, bramka VAD na 0%.
 - **Otwarte zgłoszenia:** FT-710 wyłącza się (zgł. 2) – czekamy na dziennik użytkownika (`2. User Jakis\ustalenia.txt`).
   macOS mikrofon: poprawione w 3.0.5 (Info.plist + podpis ad hoc); **plan B czeka na zgodę Tomka**: uruchamianie okna
   przez `open -n -a` (commit 1648361), najpierw test SQ7OTH – tylko jeśli problem wróci.
