@@ -69,7 +69,10 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   w `…\klatki\`, skrypt `klatki.ps1`): na SSB głębia prawie niewidoczna (mowa rwie wstęgę na kropki); Tomek chce
   bardzo stabilnej głębokości (zbliżanie/oddalanie na minimum). Test 3.0.7 (18.12): **sklejanie wstęg (`s3Glue`) – Tomkowi
   bardzo się podoba** (kandydat na domyślnie włączone; ustalić wartość). Prośba: siatka z linii poziomych → dodane
-  `s3GridR` (co ile wierszy) i `s3GridV` (jasność pionowych, 0 = same poziome). **Teraz: ocena 3.0.7 przez Tomka → ustalić wartości
+  `s3GridR` (co ile wierszy) i `s3GridV` (jasność pionowych, 0 = same poziome).
+  Ustawienia Tomka 18.12: głębia 63, persp. 0,40, zbieg 50/1, wiersz 0,5, punkt 1,26, jasność 1,8, próg 22, AUTO×1,5,
+  wygł. 0, przerwa 3, brzegi 1, pamięć 11, zbliżanie 0,01, oddalanie 0,005, sklejanie 30 (maks. → podniesione do 60),
+  siatka 0, wykres 10%, VFO 7 px/31 „w głębi”, mysz wł. Uwaga: sklejanie działa najwyżej tyle wierszy co „Pamięć stacji”. **Teraz: ocena 3.0.7 przez Tomka → ustalić wartości
   domyślne i co ukryć.**
 - **Otwarte zgłoszenia:** FT-710 wyłącza się (zgł. 2) – czekamy na dziennik użytkownika (`2. User Jakis\ustalenia.txt`).
   macOS mikrofon: poprawione w 3.0.5 (Info.plist + podpis ad hoc); **plan B czeka na zgodę Tomka**: uruchamianie okna

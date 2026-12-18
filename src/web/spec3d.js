@@ -31,7 +31,7 @@ const S3PAR=[
  {k:"s3Ttl",n:"Pamięć stacji (wiersze)",ne:"Station memory (rows)",min:1,max:60,st:1,d:12},
  {k:"s3Up",n:"Szybkość zbliżania",ne:"Approach speed",min:0.01,max:1,st:0.01,d:0.2},
  {k:"s3Down",n:"Szybkość oddalania",ne:"Recede speed",min:0.005,max:0.5,st:0.005,d:0.03},
- {k:"s3Glue",n:"Sklejanie wstęg w czasie (wiersze, 0 = wył.)",ne:"Join signals over time (rows, 0 = off)",min:0,max:30,st:1,d:0},
+ {k:"s3Glue",n:"Sklejanie wstęg w czasie (wiersze, 0 = wył.)",ne:"Join signals over time (rows, 0 = off)",min:0,max:60,st:1,d:0},
  {k:"s3Grid",n:"Siatka głębi (0 = wył.)",ne:"Depth grid (0 = off)",min:0,max:100,st:1,d:0},
  {k:"s3GridR",n:"Siatka – linie poziome co (wiersze)",ne:"Grid – horizontal lines every (rows)",min:5,max:100,st:1,d:50},
  {k:"s3GridV",n:"Siatka – linie pionowe (%)",ne:"Grid – vertical lines (%)",min:0,max:100,st:1,d:100},
