@@ -15,9 +15,18 @@ import (
 	"time"
 )
 
+// backupSkip: 3.2.0 – RF GAIN i SQL (suwaki w AUDIO) poza kopią/eksportem: to bieżące ustawienie pokrętła,
+// wczytanie starej kopii nie może np. podkręcić SQL i wyciszyć radia (decyzja Tomka 18.12).
+var backupSkip = map[string]bool{"RG0;": true, "SQ0;": true}
+
 // backupReads: pełna kopia ustawień zmienianych przez program (przy każdym połączeniu CAT).
 func backupReads() []string {
-	r := append([]string{}, pollSlow...)
+	var r []string
+	for _, c := range pollSlow {
+		if !backupSkip[c] {
+			r = append(r, c)
+		}
+	}
 	r = append(r, "SD;", "KP;", "PC;", "MD0;", "SH0;")
 	ids := make([]string, 0, len(exAllowed))
 	for id := range exAllowed {

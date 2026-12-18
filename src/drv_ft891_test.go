@@ -27,7 +27,7 @@ func TestFT891Profile(t *testing.T) {
 		{"BS05;", "BS05;"}, {"ID;", "ID;"},
 	})
 	// Zablokowane: inny format/zakres w FT-891 albo brak w radiu. CF000 w FT-891 WYŁĄCZA klarifajer (zamiast odczytu).
-	for _, s := range []string{"CF000;", "CF001+0100;", "SH0;", "SH0010;", "IS0;", "SD;", "PR0;", "PR01;", "RG0100;",
+	for _, s := range []string{"CF000;", "CF001+0100;", "SH0;", "SH0010;", "IS0;", "SD;", "PR0;", "PR01;",
 		"MD0A;", "MD0E;", "RM8;", "RM9;", "RA02;", "PA02;", "BS02;", "FT1;", "VS;", "FN;", "AO;", "SS05;", "KY01;",
 		"EX010111050;", "PC120;"} {
 		if b, err := d.Encode(s); err == nil {

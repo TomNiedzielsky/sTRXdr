@@ -168,6 +168,12 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   (zapisują całe `P.dsp`, SQL/RF NIE – to ustawienia radia). Formaty: IC-7300 `14 02`/`14 03` 0000–0255 (Full Manual s. 19);
   FT-891 `RG0` 000–030, `SQ0` 000–100 (CAT 1710-B). **Czeka na instrukcje CAT FT-710, FTDX101, FTDX10, FTDX3000** (brak w sieci –
   Tomek wrzuca na Dysk `sTRXdr/`). Pokrętło w radiu: wygrywa ostatnia zmiana, suwak programu idzie za odczytem z radia.
+  **Zrobione 18.12:** suwaki RF/SQL (`web/rfsql.js`, %; wiersz tylko gdy radio poda wartość), wszystkie instrukcje CAT pobrane
+  (FT-710 z yaesu.com; hosty rigpix.com, www.ure.es, www.yaesu.com w środowisku). **Decyzje Tomka:** RF/SQL poza kopią
+  i przywracaniem (`backupSkip`); **zestawy audio = tylko filtry programu (`P.dsp`), bez ustawień radia (RF, SQL, DNR)** –
+  ludzie będą się wymieniać zestawami między różnymi radiami. DNR zostaje w kopii radia (przywracanie po FT8/CW).
+  Pomysł Tomka: **auto RF Gain** (obcina zbędny szum) – do omówienia po zestawach.
+  Pomysł Tomka 18.12: **konsola użytkowników** (znaki, udostępnione zestawy, proste wiadomości) – po 3.2; zacząć od galerii zestawów.
 - **3.2.0 – zakres (decyzja Tomka 18.12, „to kolejna wersja”):** (1) czarna skrzynka (zrobione, commit af208ef);
   (2) zestawy audio (`P.dsp`, eksport/import, gotowe na stronie; rekomendacja: zestaw można przypisać do emisji);
   (3) RBN/PSKReporter; (4) FT4; (5) nowe radia Flex, IC-705 = nowe bety; (6) **beta zdjęta ze wszystkiego** (Linux, macOS,

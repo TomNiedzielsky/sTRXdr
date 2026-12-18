@@ -170,6 +170,9 @@
           <label><span data-i="ingain">Wzmocnienie wejścia</span><input type="range" data-k="inGainDb" min="-20" max="30"><b class="mono" data-v="inGainDb"></b></label></div>
         <div class="dsp" id="d-dnr"><label class="chk"><input type="checkbox" id="xDnr"> <b>DNR</b> <span class="mini" data-i="dnrD">w radiu</span></label>
           <label><span data-i="level">Poziom</span><input type="range" id="xDnrL" min="1" max="15"><b class="mono" id="xDnrV"></b></label></div>
+        <div class="dsp" id="d-rfsql" style="display:none"><label class="chk"><b>RF / SQL</b> <span class="mini" data-i="dnrD">w radiu</span></label>
+          <label id="l-rfg"><span>RF Gain %</span><input type="range" id="xRfg" min="0" max="100"><b class="mono" id="xRfgV"></b></label>
+          <label id="l-sql"><span>SQL %</span><input type="range" id="xSql" min="0" max="100"><b class="mono" id="xSqlV"></b></label></div>
         <div class="dsp" id="d-mix"><label><b data-i="mixT">Mikser</b> <span class="mini" data-i="mixD">bez filtrów ↔ z filtrami</span></label>
           <label><span data-i="wet">Udział filtrów</span><input type="range" data-k="dsMix" min="0" max="100"><b class="mono" data-v="dsMix"></b></label></div>
         <div class="dsp eqbox"><label class="chk"><input type="checkbox" data-k="eq"> <b>EQ</b> <span class="mini" data-i="eqD">korektor 10 pasm (±12 dB)</span></label><div class="eq" id="eq"></div><button class="btn sm" id="eqFlat" data-i="eqFlat">zeruj</button></div>
@@ -689,6 +692,7 @@
 <script src="panel.js"></script>
 <script src="sweepui.js"></script>
 <script src="v1.js"></script>
+<script src="rfsql.js"></script>
 <script src="blackbox.js"></script>
 <script src="radio.js"></script>
 <script src="sdrwiz.js"></script>

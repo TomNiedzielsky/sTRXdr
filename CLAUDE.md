@@ -49,6 +49,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Widmo i wodospad | `ft4222*.go`, `ftdilib.go`, `scopesrc.go`, `sources.go`, `frame.go`, `scu_acc.go` |
 | SDR (RTL-SDR, SDRplay) | `sdrsrv.go`, `rtlproc*.go`, `rspshim/`; UI `web/sdrwiz.js` |
 | Audio i kodeki | `audio.go`, `adpcm.go`; UI `web/audio.js`, `web/dsp-worklet.js`, `web/rnnoise-sync.js` |
+| Suwaki RF Gain / SQL radia (3.2.0) | `web/rfsql.js`, reguły `catx.go`, przeliczanie `lvlScale` w `drv_ftdx101.go`; test `drv_rfsql_test.go`, `testdata/rfsql_test.js` |
 | Tryby radia (CW/FT8 wejście-wyjście) | `modes.go` |
 | FT8 | `ft8engine.go`, `ntp.go`, pakiet `ft8/` (C: ft8_lib) |
 | CW | pakiet `cw/`, `cwdtr.go`, `cwchat.go`; UI `web/cwqso.js`, `web/cwtip.js` |

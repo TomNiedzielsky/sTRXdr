@@ -559,6 +559,7 @@ Przycisk **3D** na pasku nad widmem (obok CENTER/FIX) zamienia wodospad na przes
 - **NR AI** (sieć neuronowa RNNoise): *Siła / mieszanie*, *Przejścia* 1× / 2×, *Bramka VAD*, *Podtrzymanie VAD*, *Wyprzedzenie VAD*.
 - **Mikser — filtry / bez filtrów**: ile sygnału po filtrach, a ile oryginału (np. 50/50). 100% = tylko po filtrach.
 - **DNR radia** z regulacją poziomu (funkcja radia, dostępna też tutaj).
+- **RF / SQL w radiu** (od 3.2.0) — suwaki **RF Gain** (czułość odbiornika, 0–100 %) i **SQL** (blokada szumów radia, 0–100 %). Wiersz pojawia się, gdy radio poda te wartości przez CAT (Yaesu, Icom, Hamlib). Gdy radio ma pokrętło, wygrywa ostatnia zmiana: przesunięcie suwaka ustawia radio, a obrót pokrętła w radiu po kilku sekundach przesuwa suwak w programie.
 - **NR spektralny**, **BPF** (z presetami SSB, SSB-N, CW, AM, DATA i suwakami Dół/Góra), **NB**, **ANF**, **NOTCH** ręczny, **Korektor**, **AGC**.
 
 #### 13.2.1 Filtry DSP i bramka VAD — w skrócie

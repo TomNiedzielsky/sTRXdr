@@ -559,6 +559,7 @@ Spot sources: Telnet, DX Summit, HamQTH, Spothole (POTA/SOTA). Filters: mode, ba
 - **AI NR** (RNNoise neural network): *Strength / mix*, *Passes* 1× / 2×, *VAD gate*, *VAD hangover*, *VAD lookahead*.
 - **Mixer — filters / no filters**: how much of the filtered signal and how much of the original (e.g. 50/50). 100% = filtered only.
 - **Radio DNR** with level (a radio function, also available here).
+- **Radio RF / SQL** (since 3.2.0) — **RF Gain** (receiver sensitivity, 0–100 %) and **SQL** (radio squelch, 0–100 %) sliders. The row appears when the radio reports these values over CAT (Yaesu, Icom, Hamlib). If the radio has a knob, the last change wins: moving the slider sets the radio, and turning the knob on the radio moves the slider in the program a few seconds later.
 - **Spectral NR**, **BPF** (presets SSB, SSB-N, CW, AM, DATA and Low/High sliders), **NB**, **ANF**, manual **NOTCH**, **Equaliser**, **AGC**.
 
 #### 13.2.1 DSP filters and the VAD gate — in brief
