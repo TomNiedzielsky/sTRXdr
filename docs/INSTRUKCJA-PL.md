@@ -559,6 +559,7 @@ Przycisk **3D** na pasku nad widmem (obok CENTER/FIX) zamienia wodospad na przes
 - **NR AI** (sieć neuronowa RNNoise): *Siła / mieszanie*, *Przejścia* 1× / 2×, *Bramka VAD*, *Podtrzymanie VAD*, *Wyprzedzenie VAD*.
 - **Mikser — filtry / bez filtrów**: ile sygnału po filtrach, a ile oryginału (np. 50/50). 100% = tylko po filtrach.
 - **DNR radia** z regulacją poziomu (funkcja radia, dostępna też tutaj).
+- **Zestaw audio** (od 3.2.0) — przyciski na górze zakładki AUDIO: **⤒ Eksport** zapisuje bieżące ustawienia filtrów programu do pliku **.sTRXdr** (program sam wpisuje datę i godzinę UTC, możesz dopisać opis, np. pasmo, emisję, znak); **⤓ Import** pokazuje listę zestawów i wczytuje wybrany; **📁** otwiera folder zestawów (`zestawy-audio` w folderze danych programu). Plik .sTRXdr od kolegi wystarczy wrzucić do tego folderu. Zestaw zawiera tylko filtry programu — bez ustawień radia (RF, SQL, DNR), więc pasuje do każdego radia.
 - **RF / SQL w radiu** (od 3.2.0) — suwaki **RF Gain** (czułość odbiornika, 0–100 %) i **SQL** (blokada szumów radia, 0–100 %). Wiersz pojawia się, gdy radio poda te wartości przez CAT (Yaesu, Icom, Hamlib). Gdy radio ma pokrętło, wygrywa ostatnia zmiana: przesunięcie suwaka ustawia radio, a obrót pokrętła w radiu po kilku sekundach przesuwa suwak w programie.
 - **NR spektralny**, **BPF** (z presetami SSB, SSB-N, CW, AM, DATA i suwakami Dół/Góra), **NB**, **ANF**, **NOTCH** ręczny, **Korektor**, **AGC**.
 

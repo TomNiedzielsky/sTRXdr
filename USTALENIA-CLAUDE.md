@@ -172,6 +172,10 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   (FT-710 z yaesu.com; hosty rigpix.com, www.ure.es, www.yaesu.com w środowisku). **Decyzje Tomka:** RF/SQL poza kopią
   i przywracaniem (`backupSkip`); **zestawy audio = tylko filtry programu (`P.dsp`), bez ustawień radia (RF, SQL, DNR)** –
   ludzie będą się wymieniać zestawami między różnymi radiami. DNR zostaje w kopii radia (przywracanie po FT8/CW).
+  **Zestawy audio zrobione 18.12 (decyzja Tomka):** przyciski ⤒ Eksport / ⤓ Import / 📁 folder na górze AUDIO; pliki `*.sTRXdr`
+  (JSON: typ, wersja, utc, opis, dsp) w `dataDir()/zestawy-audio`; eksport = data/godz. UTC + opis od użytkownika; import = lista
+  z folderu (też pliki od kolegów), bierze tylko znane klucze `PD.dsp` o tym samym typie. Zapis/folder tylko z tego komputera.
+  Sprawdzone w Chromium. Później: przypisanie zestawu do emisji, galeria na stronie.
   Pomysł Tomka: **auto RF Gain** (obcina zbędny szum) – do omówienia po zestawach.
   Pomysł Tomka 18.12: **konsola użytkowników** (znaki, udostępnione zestawy, proste wiadomości) – po 3.2; zacząć od galerii zestawów.
 - **3.2.0 – zakres (decyzja Tomka 18.12, „to kolejna wersja”):** (1) czarna skrzynka (zrobione, commit af208ef);
