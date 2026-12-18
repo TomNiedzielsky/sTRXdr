@@ -178,6 +178,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   Sprawdzone w Chromium. Później: przypisanie zestawu do emisji, galeria na stronie.
   **Zasada Tomka 18.12: nowe przyciski/wiersze NIE na górze paneli** („każdy jest przyzwyczajony”) – zestawy audio na samym dole AUDIO
   (pod „Nagraj odbiór”). **Zestawy widma** – ta sama zasada (eksport/import/folder, UTC + opis) – w toku.
+  **Decyzja Tomka 18.12: VFO w 3D domyślnie „gruba szklana tafla” (grubość kreski, `s3VfoBw=slab`)**, kreska i szkło pasma odbioru do wyboru.
+  Pytanie z sieci 18.12: HRD + FTDX10 – jeden port CAT naraz; serwer CAT (rigctld) HRD nie pomoże – wymagałby wirtualnego COM (po 3.2, jeśli będzie popyt).
   Pomysł Tomka: **auto RF Gain** (obcina zbędny szum) – do omówienia po zestawach.
   Pomysł Tomka 18.12: **konsola użytkowników** (znaki, udostępnione zestawy, proste wiadomości) – po 3.2; zacząć od galerii zestawów.
 - **3.2.0 – zakres (decyzja Tomka 18.12, „to kolejna wersja”):** (1) czarna skrzynka (zrobione, commit af208ef);

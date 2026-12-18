@@ -49,7 +49,7 @@ const S3PAR=[
  {k:"s3VfoA",n:"VFO – przezroczystość",ne:"VFO – opacity",min:0,max:100,st:1,d:35}];
 // c:1 = pełna paleta kolorów (o = podpowiedzi) – prośba Tomka 18.12.2026
 const S3OPT=[{k:"s3VfoC",n:"VFO – kolor",ne:"VFO – colour",d:"#ff9a3c",c:1,o:[["#ff4d3d","czerwony","red"],["#ffffff","biały","white"],["#38e8ff","cyjan","cyan"],["#7dff5a","zielony","green"],["#ff9a3c","bursztyn","amber"]]},
- {k:"s3VfoBw",n:"VFO – szerokość tafli",ne:"VFO – pane width",d:"rx",o:[["line","kreska (grubość w px)","line (width in px)"],["slab","gruba szklana tafla (grubość kreski)","thick glass pane (line width)"],["rx","pasmo odbioru (filtr) – szkło","receive passband (filter) – glass"]]},
+ {k:"s3VfoBw",n:"VFO – szerokość tafli",ne:"VFO – pane width",d:"slab",o:[["line","kreska (grubość w px)","line (width in px)"],["slab","gruba szklana tafla (grubość kreski)","thick glass pane (line width)"],["rx","pasmo odbioru (filtr) – szkło","receive passband (filter) – glass"]]},
  {k:"s3VfoC2",n:"VFO – kolor dalszej krawędzi szklanej tafli",ne:"VFO – colour of the far edge of the glass pane",d:"#ffffff",c:1,o:[["#ffffff","biały","white"],["#ffd23c","żółty","yellow"],["#38e8ff","cyjan","cyan"],["#7dff5a","zielony","green"],["#ff4d3d","czerwony","red"]]},
  {k:"s3VfoR",n:"VFO – ramka szklanej tafli",ne:"VFO – glass pane frame",d:"thin",o:[["thin","delikatna","subtle"],["none","bez ramki","none"]]},
  {k:"s3Anch",n:"Głębia – co stoi w miejscu",ne:"Depth – what stays fixed",d:"back",o:[["back","tył (jak dotąd)","back (as before)"],["front","przód","front"]]},
