@@ -61,6 +61,10 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   telefon bez zmian), commit fd86a50 – **wymaga ponownej budowy 3.1.0** (zebrać uwagi z testu, potem jedna budowa).
   Test Tomka 18.12: 3D + FIX – stacja przy brzegu obok kreski VFO (perspektywa) → opcja `s3CxV` „Punkt zbiegu – poziomo”:
   za VFO (domyślnie) / stały, commit ff9ffac. NR AI na FTDX101D „nic nie robi” – podejrzenie: cichy sygnał + AGC; czeka na test kolegi (AGC wył.).
+  Dalej 18.12 (do tej samej budowy): VAD AUTO „walczy, wycina” → bez nauki szumu w czasie mowy (3 ramki → 1,5 s) +
+  poziomy AUTO 10/20/30/40 dB (`rnnVadLv`, domyślnie 20; decyzja Tomka), commit 0cec65c; 3D: kolor dalszej krawędzi
+  szklanej tafli VFO (`s3VfoC2`, domyślnie żółty), tafla już po stronie LSB/USB (passband); tablica zakładek: wszystkie
+  (DX, AUDIO, TX, EMISJE, QMB, LOG; bez SWEEP), EMISJE z przełącznikiem modułów, `paneVis()`, commit 0b68fcb.
 - **Ostatnie wydanie publiczne: 3.0.5 (17.12.2026).** Następne publiczne: **3.1.0** (numer > 3.0.7).
   Zakres 3.1.0: widmo 3D (C1–C3), przesuwane okienka, „Co nowego”, opis 3D w instrukcjach PL/EN. Instalator do
   `sTRXdr_AI\5. Wersje testowe`, potem porządki w `_ 2. aktualizacje` (pokazać listę przed usunięciem).
