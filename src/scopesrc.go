@@ -177,7 +177,7 @@ func (ICScopeSource) Run(stop <-chan struct{}, h *Hub) {
 				h.SetState("wait", "icscope", "IC-7300 niepołączone (CAT)")
 			} else {
 				h.SetState("error", "icscope_nodata", icScopeNoData(getConfig().Radio.Model))
-				cat.civScope(true)
+				cat.civScopeRetry()
 			}
 		}
 	}
@@ -193,7 +193,13 @@ func icScopeNoData(model string) string {
 }
 
 // civScope: włącz/wyłącz wysyłanie danych widma (27 10 01 + 27 11 01 / 27 11 00) – tylko IC-7300.
-func (c *Cat) civScope(on bool) {
+func (c *Cat) civScope(on bool) { c.civScopeW(on, true) }
+
+// civScopeRetry: ponowienie przy braku danych – tylko 27 11 01. „Scope ON” (27 10 01) co 2 s przełączał ekran radia
+// na widmo i nie dało się wejść do MENU (zgłoszenie SQ9PG, IC-7300MK2).
+func (c *Cat) civScopeRetry() { c.civScopeW(true, false) }
+
+func (c *Cat) civScopeW(on, scopeOn bool) {
 	c.mu.Lock()
 	p, d := c.port, c.drv
 	c.mu.Unlock()
@@ -201,11 +207,19 @@ func (c *Cat) civScope(on bool) {
 	if p == nil || !ok {
 		return
 	}
-	if on {
-		p.Write(append(ic.frame(0x27, []byte{0x10, 0x01}), ic.frame(0x27, []byte{0x11, 0x01})...))
-	} else {
-		p.Write(ic.ScopeOff())
+	p.Write(civScopeFrames(ic, on, scopeOn))
+}
+
+// civScopeFrames: ramki włączenia/wyłączenia danych widma (czysta funkcja – test).
+func civScopeFrames(ic *ic7300Drv, on, scopeOn bool) []byte {
+	if !on {
+		return ic.ScopeOff()
 	}
+	out := ic.frame(0x27, []byte{0x11, 0x01})
+	if scopeOn {
+		out = append(ic.frame(0x27, []byte{0x10, 0x01}), out...)
+	}
+	return out
 }
 
 // ---------- sweep S-metrem ----------

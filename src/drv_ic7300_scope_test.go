@@ -54,3 +54,16 @@ func TestIC7300MK2ScopeFrames(t *testing.T) {
 		t.Fatal("brak widma z ramek IC-7300MK2")
 	}
 }
+
+// Ponowienie przy braku widma nie może wysyłać „Scope ON” (27 10 01) – to wyrzucało z MENU radia (SQ9PG, IC-7300MK2).
+func TestCivScopeRetryNoScopeOn(t *testing.T) {
+	d := newIcom(icProf7300MK2, 0xB6)
+	on := []byte{0xFE, 0xFE, 0xB6, civCtl, 0x27, 0x10, 0x01, 0xFD}
+	data := []byte{0xFE, 0xFE, 0xB6, civCtl, 0x27, 0x11, 0x01, 0xFD}
+	if got := civScopeFrames(d, true, false); string(got) != string(data) {
+		t.Fatalf("ponowienie: % X, chcę tylko 27 11 01", got)
+	}
+	if got := civScopeFrames(d, true, true); string(got) != string(append(on, data...)) {
+		t.Fatalf("start: % X, chcę 27 10 01 + 27 11 01", got)
+	}
+}
