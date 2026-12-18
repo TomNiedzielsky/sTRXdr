@@ -67,3 +67,33 @@ func TestCivScopeRetryNoScopeOn(t *testing.T) {
 		t.Fatalf("start: % X, chcę 27 10 01 + 27 11 01", got)
 	}
 }
+
+// Prawdziwa ramka z dziennika SQ9PG (IC-7300MK2, SCROLL-C): 27 00 00 01 11 02 + krawędzie 14,137–14,337 MHz.
+// Wcześniej traktowana jak środek + span → zakres ujemny → widmo odrzucane (brak wodospadu).
+func TestIC7300MK2ScrollCEdges(t *testing.T) {
+	got := make(chan [2]uint32, 1)
+	setCivScopeSink(func(pts []byte, a, b uint32, c bool) { got <- [2]uint32{a, b} })
+	defer setCivScopeSink(nil)
+	d := newIcom(icProf7300MK2, 0xB6)
+	in := []byte("\xfe\xfe\xe0\xb6'\x00\x00\x01\x11\x02\x00p\x13\x14\x00\x00p3\x14\x00\x00\xfd")
+	for seq := 2; seq <= 11; seq++ {
+		n := 50
+		if seq == 11 {
+			n = 25
+		}
+		in = append(in, 0xFE, 0xFE, civCtl, 0xB6, 0x27, 0x00, 0x00, byte(seq/10<<4|seq%10), 0x11)
+		for i := 0; i < n; i++ {
+			in = append(in, 0x10)
+		}
+		in = append(in, 0xFD)
+	}
+	d.Decode(in, func(string) {})
+	select {
+	case r := <-got:
+		if r != [2]uint32{14137000, 14337000} {
+			t.Fatalf("zakres %v, chcę 14137000–14337000", r)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("ramki SCROLL-C z MK2 nie dały widma")
+	}
+}

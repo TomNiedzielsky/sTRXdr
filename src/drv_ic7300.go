@@ -1126,7 +1126,10 @@ func (d *ic7300Drv) scopeData(p []byte) {
 			f1, _ := unfreqBCD(r[1:6])
 			f2, _ := unfreqBCD(r[6:11])
 			oor := r[11] == 1
-			if mode == 0x00 || mode == 0x02 { // Center / SCROLL-C: środek + span (połowa)
+			// Center: środek + połowa spanu; Fixed / SCROLL-C / SCROLL-F: dolna i górna krawędź (CI-V Reference Guide
+			// IC-7300MK2, „Scope waveform data”). SCROLL-C jako środek tylko, gdy druga liczba jest mniejsza (to nie krawędź) –
+			// MK2 w SCROLL-C wysyła krawędzie i widmo było odrzucane (zgłoszenie SQ9PG).
+			if mode == 0x00 || (mode == 0x02 && f2 < f1) {
 				d.scStart, d.scEnd, d.scCenter = f1-f2, f1+f2, true
 			} else {
 				d.scStart, d.scEnd, d.scCenter = f1, f2, false
