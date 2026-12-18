@@ -1,10 +1,19 @@
-# sTRXdr 3.0.5 — user manual
+# sTRXdr 3.1.0 — user manual
 
 **Console for Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 and Icom IC-7300, IC-7300MK2, IC-7610 transceivers (and others via Hamlib) · a program by SQ9TN**
 
 Spectrum and waterfall (from the radio, an SDR or an S-meter sweep) with Peak Hold and colour palettes, full CAT / CI-V control, receive with DSP filters, transmitting from the computer microphone, CW, FT8, PSK31, SSTV and FM 10 m modules, an optional speech translator, a contest log, and operation over the internet (server at the radio, client: a second computer or a phone).
 
 Items marked **“to be confirmed”** have to be checked on your radio — see the tester questionnaires (chapter 26). Contact the author: **sq9tn.cq@gmail.com** (also from the program: ⚙ Settings → Contact).
+
+**What is new in version 3.1.0:**
+
+- **3D spectrum** — the **3D** button next to CENTER/FIX: the waterfall as a landscape in depth, gluing of SSB station ribbons, VFO glass, S-meter scale in depth, the **⚙ 3D settings** window (12.6).
+- **Detachable windows** — the spectrum and the DX, AUDIO, QMB, LOG and SWEEP tabs can be moved to a separate window (e.g. to a second monitor), the spectrum also to full screen; the program remembers where they were (12.7).
+- **Yaesu FT-891 (beta)** — a new model with CAT control; spectrum from an external SDR (4.6).
+- **VAD gate AUTO** — the gate threshold and depth follow the band noise automatically (13.2.1).
+- **Icom**: the waterfall also works in the radio's SCROLL-C/SCROLL-F scope mode (e.g. IC-7300MK2); entering the radio MENU while the program is connected is no longer interrupted; connection hints for the IC-7300MK2.
+- **Hamlib**: maximum power read from the radio; a message when the radio rejects PTT.
 
 **What is new in version 3.0.5:**
 
@@ -130,7 +139,7 @@ The two newer radios (FTDX101D, IC-7300) were programmed solely from the officia
 
 ## 3. Installation
 
-The program is installed **only with the installer** `sTRXdr-3.0.5-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
+The program is installed **only with the installer** `sTRXdr-3.1.0-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
 
 ### 3.1 Step by step
 

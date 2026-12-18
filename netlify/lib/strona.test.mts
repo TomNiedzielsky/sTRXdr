@@ -22,7 +22,9 @@ test("latest.json = te same pliki co przyciski, numer wersji zgodny", () => {
   }
   for (const u of [latest.url, latest.linux.url, latest.mac.url]) assert.ok(u.includes(`-${latest.version}-`), "zła wersja w " + u)
   assert.ok(latest.android.url.includes(`-${latest.android.version}.apk`))
-  assert.ok(html.includes(`Pobierz sTRXdr ${latest.version}`), "nagłówek strony ma inną wersję niż latest.json")
+  // na stronie numer krótki dla X.Y.0 („3.1”), pełny dla X.Y.Z (decyzja Tomka 18.12.2026)
+  const krotki = latest.version.replace(/\.0$/, "")
+  assert.ok(html.includes(`Pobierz sTRXdr ${krotki}<`), "nagłówek strony ma inną wersję niż latest.json")
 })
 
 // Od 3.0.5 program uruchamia instalator tylko z poprawną sumą SHA-256 z latest.json (Windows, Linux, macOS).

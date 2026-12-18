@@ -1,10 +1,19 @@
-# sTRXdr 3.0.5 — instrukcja obsługi
+# sTRXdr 3.1.0 — instrukcja obsługi
 
 **Konsola do transceiverów Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 i Icom IC-7300, IC-7300MK2, IC-7610 (oraz innych przez Hamlib) · program SQ9TN**
 
 Widmo i wodospad (z radia, SDR albo przemiatanie S-metrem) z Peak Hold i paletami kolorów, pełne sterowanie CAT / CI-V, odbiór z filtrami DSP, nadawanie z mikrofonu komputera, moduły CW, FT8, PSK31, SSTV i FM 10 m, opcjonalny tłumacz mowy, log z zawodami, praca przez internet (serwer przy radiu, klient: drugi komputer lub telefon).
 
 Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radiu — patrz ankiety dla testerów (rozdział 26). Kontakt z autorem: **sq9tn.cq@gmail.com** (także z programu: ⚙ Ustawienia → Kontakt).
+
+**Nowości w wersji 3.1.0:**
+
+- **Widmo 3D** — przycisk **3D** obok CENTER/FIX: wodospad jako krajobraz w głąb, sklejanie wstęg stacji SSB, tafla VFO, skala S-metra w głębi, okno **⚙ Regulacje 3D** (12.6).
+- **Odczepiane okna** — widmo i zakładki DX, AUDIO, QMB, LOG, SWEEP można przenieść do osobnego okna (np. na drugi monitor), widmo także na pełny ekran; program pamięta ich położenie (12.7).
+- **Yaesu FT-891 (beta)** — nowy model, sterowanie CAT; widmo z zewnętrznego SDR (4.6).
+- **Bramka VAD AUTO** — próg i głębokość bramki dobierane samoczynnie do szumu pasma (13.2.1).
+- **Icom**: wodospad działa także w trybie widma SCROLL-C/SCROLL-F radia (np. IC-7300MK2); wejście do MENU radia przy połączonym programie nie jest już przerywane; podpowiedzi połączenia dla IC-7300MK2.
+- **Hamlib**: moc maksymalna odczytana z radia; komunikat, gdy radio odrzuci PTT.
 
 **Nowości w wersji 3.0.5:**
 
@@ -60,7 +69,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 
 **Spis treści**
 
-1. Co to jest sTRXdr 3.0.5
+1. Co to jest sTRXdr 3.1.0
 2. Wymagania
 3. Instalacja
 4. Kolejność uruchamiania, wybór radia i pierwsze uruchomienie
@@ -97,7 +106,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 ---
 
 
-## 1. Co to jest sTRXdr 3.0.5
+## 1. Co to jest sTRXdr 3.1.0
 
 **sTRXdr** to konsola do transceiverów krótkofalowych w przeglądarce Chrome (okno programu). Obsługuje **trzy radia**:
 
@@ -130,7 +139,7 @@ Dwa radia (FTDX101D, IC-7300) zostały oprogramowane wyłącznie na podstawie of
 
 ## 3. Instalacja
 
-Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.0.5-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
+Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.1.0-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
 
 ### 3.1 Krok po kroku
 

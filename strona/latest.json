@@ -1,19 +1,19 @@
 {
-  "version": "3.0.5",
-  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.0.5-setup.exe",
-  "sha256": "c583001fc0ded7477c4fcd62a7919d31512bb05e83c8c13278d7030336c5a96f",
+  "version": "3.1.0",
+  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.1.0-setup.exe",
+  "sha256": "f1cc837c23371b42787dfe9b890a948463b154455cb2e6ecf9faab4daab482c3",
   "linux": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.0.5-beta-x86_64.AppImage",
-    "sha256": "ca3ede1ae13ec2ff7acf86753231221f9df711adc89a9fc77f46f8f8707de900"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.1.0-beta-x86_64.AppImage",
+    "sha256": "49d2a2a1fc82d8fafb4d6eb07e67acd25cf03f8c512d5407b1deba2394ce2e65"
   },
   "mac": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.0.5-macOS-beta.zip",
-    "sha256": "e3157321b03a63dc2cbd79b64ecd5af080a394c72f1712ecbec37a8ecce7b07c"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.1.0-macOS-beta.zip",
+    "sha256": "e6f90639ce041d7dbccdddfab144552697462871aa04e72a43263b8d6fd4d6ea"
   },
   "android": {
-    "version": "3.0.5",
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.0.5.apk"
+    "version": "3.1.0",
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.1.0.apk"
   },
-  "date": "2026-12-17",
-  "notes": "Anonimowe statystyki (można wyłączyć w Wersji); zakładka Wyświetlanie w Wyglądzie; Icom: poprawka FM 10 m przez przemiennik; macOS: poprawka mikrofonu; bezpieczniejsze aktualizacje. / Anonymous statistics (can be turned off in Version); Display tab moved into Appearance; Icom: 10 m FM repeater fix; macOS: microphone fix; safer updates."
+  "date": "2026-12-18",
+  "notes": "Widmo 3D; odczepiane okna (widmo i zakładki na drugim monitorze); Yaesu FT-891 (beta); bramka VAD AUTO; Icom: wodospad w trybie SCROLL (IC-7300MK2) i wejście do MENU radia; Hamlib: moc radia i komunikat PTT. / 3D spectrum; detachable windows (spectrum and tabs on a second monitor); Yaesu FT-891 (beta); VAD gate AUTO; Icom: waterfall in SCROLL scope mode (IC-7300MK2) and radio MENU access; Hamlib: radio power and PTT message."
 }
