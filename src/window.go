@@ -77,11 +77,7 @@ func openWindow(url string) bool {
 	}
 	prof := browserProfileDir()
 	os.MkdirAll(prof, 0o755)
-	args := []string{"--app=" + url, "--user-data-dir=" + prof, "--window-size=1440,920",
-		"--no-first-run", "--no-default-browser-check", "--disable-features=Translate,MediaRouter",
-		"--autoplay-policy=no-user-gesture-required", "--disable-background-timer-throttling",
-		"--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows"}
-	cmd := exec.Command(exe, args...)
+	cmd := exec.Command(exe, browserArgs(url, prof)...)
 	browserProcAttr(cmd) // Linux: osobna grupa procesów (Ctrl+C w terminalu nie zamyka okna przed programem)
 	if err := cmd.Start(); err != nil {
 		log.Printf("okno: %v", err)
@@ -165,4 +161,13 @@ func openSystemURL(raw string) error {
 		return fmt.Errorf("niedozwolony adres")
 	}
 	return openDefaultBrowser("https://buycoffee.to/sq9tn")
+}
+
+// browserArgs: parametry okna Chrome (--app). 3.1.0: --disable-popup-blocking – po starcie program sam otwiera
+// zapamiętane okna odczepionych modułów (web/modwin.js), bez kliknięcia; to własny profil okna sTRXdr na 127.0.0.1.
+func browserArgs(url, prof string) []string {
+	return []string{"--app=" + url, "--user-data-dir=" + prof, "--window-size=1440,920",
+		"--no-first-run", "--no-default-browser-check", "--disable-features=Translate,MediaRouter",
+		"--autoplay-policy=no-user-gesture-required", "--disable-background-timer-throttling",
+		"--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--disable-popup-blocking"}
 }

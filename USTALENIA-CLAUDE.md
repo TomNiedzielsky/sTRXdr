@@ -110,7 +110,10 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   **Etap 2b (18.12) zrobiony:** `web/modboard.js` – po odczepieniu widma w jego miejscu przyciski „Ułóż tutaj zakładki”
   (DX, AUDIO, QMB, LOG, SWEEP), kolumny równej szerokości, ✕ odkłada; **decyzja Tomka: nic automatycznie, tylko po kliknięciu**
   (układ tablicy nie jest zapamiętywany); powrót widma = zakładki wracają do prawego panelu.
-  etap 3 zapamiętanie układu (popupy przy starcie → może `--disable-popup-blocking` w `window.go`, drugi monitor → zgoda Chrome).
+  **Etap 3 (18.12) zrobiony:** `P.mods[m]={x,y,w,h}` (treść okna); po starcie (1,5 s) program sam otwiera zapamiętane okna
+  (`--disable-popup-blocking` w `browserArgs`, `window.go`, test `window_args_test.go`); drugi monitor: przy pierwszym odczepieniu
+  `getScreenDetails()` (zgoda Chrome „zarządzanie oknami”); zamknięcie modułu X = zapomnij, zamknięcie głównego okna = zapamiętaj.
+  Pełnego ekranu nie przywracamy (wymaga kliknięcia). Instrukcje PL/EN: 12.7. **Do sprawdzenia przez Tomka na 2 monitorach.**
 - **Zgłoszenie SQ9PG (Paweł, 18.12): macOS + IC-7300MK2** – brak wodospadu, reszta działa; program zaleca prędkość CI-V,
   której nie ma w menu radia. **Poprawione 18.12** (instrukcja CI-V MK2 z northcom.se: USB-C, prędkość tylko dla [REMOTE],
   brak Unlink): osobne podpowiedzi MK2 (`catHintMK2`, `scMk2`, `icScopeNoData`), test `drv_ic7300mk2_hint_test.go`.

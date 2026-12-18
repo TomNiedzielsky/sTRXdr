@@ -59,7 +59,7 @@ function modChild(bc){
   dk.onclick=()=>window.close();
   const p0=[screenX,screenY].join(",");let last="",lastT=0,mainT=Date.now(),moved=false;
   setInterval(()=>{const now=Date.now();moved=moved||[screenX,screenY].join(",")!==p0;
-    const p={t:"pos",mod:MODV,x:screenX,y:screenY,w:outerWidth,h:outerHeight,fs:!!document.fullscreenElement,moved};
+    const p={t:"pos",mod:MODV,x:screenX,y:screenY,w:outerWidth,h:outerHeight,iw:innerWidth,ih:innerHeight,fs:!!document.fullscreenElement,moved};
     const k=JSON.stringify(p);if(k!==last||now-lastT>500){bc.postMessage(p);last=k;lastT=now}
     if(now-mainT>MOD_LOST_MS)window.close(); // główne okno zamknięte – moduł też
   },250);
@@ -73,11 +73,16 @@ function modMain(bc){
   document.querySelector("main").appendChild(ph);
   const phS=document.createElement("div");phS.id="modPhSide";phS.innerHTML="<b></b>";$("side").appendChild(phS);
   const M={}; // mod → {win, seen, pos, st}
+  let quitting=false;window.addEventListener("pagehide",()=>{quitting=true});
+
   const isOut=m=>!!M[m];
   const tabBtn=m=>document.querySelector('#sideTabs [data-v="'+m+'"]');
   const target=m=>modScreenRect((m==="spec"?ph:$("side")).getBoundingClientRect(),window,1);
   const firstTab=()=>[...document.querySelectorAll("#sideTabs>button")].find(b=>!b.classList.contains("modHid")&&!b.classList.contains("bdHid")&&b.dataset.v);
-  const mark=(m,on)=>{const was=!!(P.mods&&P.mods[m]);if(on!==was){P.mods=Object.assign({},P.mods);if(on)P.mods[m]=1;else delete P.mods[m];save()}};
+  // etap 3: P.mods[m] = położenie i rozmiar okna modułu (x, y, w, h treści) – po starcie programu okna wracają na swoje miejsca
+  const mark=(m,on)=>{const was=!!(P.mods&&P.mods[m]);if(on!==was){P.mods=Object.assign({},P.mods);if(on)P.mods[m]=P.mods[m]||1;else delete P.mods[m];save()}};
+  let geoT=0;const geo=(m,p)=>{if(!p||p.fs||!p.iw)return;const g={x:p.x,y:p.y,w:p.iw,h:p.ih},o=P.mods&&P.mods[m];
+    if(o&&o.x===g.x&&o.y===g.y&&o.w===g.w&&o.h===g.h)return;P.mods=Object.assign({},P.mods,{[m]:g});clearTimeout(geoT);geoT=setTimeout(save,1500)};
   const out=(m,on)=>{
     if(on){M[m]=M[m]||{win:null,seen:Date.now()+5000,pos:null,st:{at:0,key:""}}}else delete M[m];
     if(m==="spec"){document.body.classList.toggle("specOut",on);if(!on)ph.classList.remove("hot")}
@@ -87,8 +92,9 @@ function modMain(bc){
     mark(m,on);tabUpd()};
   const dock=m=>{bc.postMessage({t:"dock",mod:m});const s=M[m];try{s&&s.win&&s.win.close()}catch(_){}out(m,false)};
   ph.querySelector("button").onclick=()=>dock("spec");
-  const open=(m,x,y)=>{const r=modScreenRect((m==="spec"?document.querySelector("main"):$("side")).getBoundingClientRect(),window,1);
-    const w=Math.round(Math.max(r.w,m==="spec"?0:420)),h=Math.round(r.h+40);if(x==null){x=r.x+40;y=r.y+40}
+  const open=(m,x,y,gw,gh)=>{const r=modScreenRect((m==="spec"?document.querySelector("main"):$("side")).getBoundingClientRect(),window,1);
+    const w=Math.round(gw||Math.max(r.w,m==="spec"?0:420)),h=Math.round(gh||r.h+40);if(x==null){x=r.x+40;y=r.y+40}
+    if(!gw&&screen.isExtended&&window.getScreenDetails)getScreenDetails().catch(()=>{}); // raz: zgoda Chrome na okna na drugim monitorze
     const win=window.open(location.pathname+"?mod="+m,"strx-"+m,`popup,left=${Math.round(x)},top=${Math.round(y)},width=${w},height=${h}`);
     if(!win){showToast(lx("modBlocked"),true);return}
     out(m,true);M[m].win=win};
@@ -104,10 +110,10 @@ function modMain(bc){
   $("sideTabs").addEventListener("click",()=>setTimeout(tabUpd));tabUpd();
   grab(tb,()=>MOD_TABS.includes(P.side)?P.side:"");
   bc.onmessage=e=>{const m=e.data||{};const k=m.mod;if(!k||!(k==="spec"||MOD_TABS.includes(k)))return;
-    if(m.t==="bye"){if(isOut(k))out(k,false);return}
+    if(m.t==="bye"){setTimeout(()=>{if(!quitting&&isOut(k)&&Date.now()-M[k].seen>700)out(k,false)},800);return}
     if(m.t==="do"&&m.id==="aStart"){$("aStart").click();return}
-    if(m.t!=="pos")return;if(!isOut(k))out(k,true);M[k].seen=Date.now();M[k].pos=m};
-  setInterval(()=>{let hotSide="";
+    if(m.t!=="pos")return;if(!isOut(k))out(k,true);M[k].seen=Date.now();M[k].pos=m;geo(k,m)};
+  setInterval(()=>{if(quitting)return;let hotSide="";
     for(const m of Object.keys(M)){const s=M[m];
       if(s.win&&s.win.closed||Date.now()-s.seen>MOD_LOST_MS){out(m,false);continue}
       const r=document.visibilityState==="visible"?modSnapStep(s.st,s.pos,target(m),Date.now()):"";
@@ -116,5 +122,8 @@ function modMain(bc){
     phS.classList.toggle("hot",!!hotSide);if(hotSide)phS.querySelector("b").textContent=lx("modPhHot")+": "+modName(hotSide);
   },150);
   setInterval(()=>bc.postMessage({t:"hb"}),1000);
+  // po starcie: zapamiętane okna modułów (jeśli nie odezwały się same – np. po odświeżeniu głównego okna)
+  setTimeout(()=>{for(const [m,g] of Object.entries(P.mods||{})){if(isOut(m)||!(m==="spec"||MOD_TABS.includes(m)))continue;
+    if(g&&g.w)open(m,g.x,g.y,g.w,g.h);else open(m)}},1500);
   setInterval(()=>{if(M.audio&&typeof aMeters!=="undefined"&&aMeters)bc.postMessage({t:"am",mod:"audio",m:aMeters})},50); // mierniki i widmo audio
 }

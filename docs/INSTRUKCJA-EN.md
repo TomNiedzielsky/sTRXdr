@@ -520,6 +520,15 @@ The **3D** button on the bar above the spectrum (next to CENTER/FIX) turns the w
 
 ---
 
+### 12.7 Detachable windows: spectrum and tabs on another monitor (3.1)
+
+- **Spectrum:** the **⧉** button on the spectrum bar. Click it, or grab it and drag it out of the program window: the spectrum opens in a separate window you can move to another monitor. In the spectrum window: **⛶** full screen (Esc exits), **⤓** dock back.
+- **Right-panel tabs:** DX, AUDIO, QMB, LOG and SWEEP have the same **⧉** button on the tab bar. The **TX and MODES** tabs stay in the main window: they contain transmit buttons, and mode modules always run one at a time (to start another, turn the previous one off).
+- **Magnet:** drag the window over its place in the program (the spectrum over the spectrum area, a tab over the right panel). The place lights up green. Hold the window still for half a second and the module returns to its place. Closing the window with its X button also brings it back.
+- **Tab board:** while the spectrum is in a separate window, its place shows "Place tabs here" buttons. Tabs you click are laid out side by side in equal columns; **✕** returns a tab to the right panel. Nothing is placed automatically.
+- **Module windows do not play audio, use the microphone or transmit.** Audio stays in the main window, also when AUDIO is in a separate window (its sliders and meters work as usual). Settings changed in one window show up in the other at once.
+- **Remembered layout:** the program remembers which windows were detached and where they were. On the next start it opens them in the same places (full screen is not restored; use ⛶). The first time you detach on a computer with several monitors, Chrome may ask about **window management**: click "Allow" so windows also return to the second monitor. Closing the main window closes all module windows.
+
 ## 13. Side panel
 
 ### 13.1 DX (cluster)
