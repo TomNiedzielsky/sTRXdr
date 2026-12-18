@@ -119,7 +119,10 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   brak Unlink): osobne podpowiedzi MK2 (`catHintMK2`, `scMk2`, `icScopeNoData`), test `drv_ic7300mk2_hint_test.go`.
   Format danych widma 27 00 w MK2 = IC-7300 (11 części, 475 pkt) – przyczyna braku wodospadu nieznana, **czeka na
   dziennik CAT od Pawła** (i czy w programie wybrany model „IC-7300MK2”). Zdjęcie od Pawła 18.12: menu MK2 „CI-V Baud Rate”
-  = 4800 / 9600 / 19200 / Auto (u niego Auto) – zgodne z instrukcją (prędkość tylko dla [REMOTE]); poprawione podpowiedzi pasują. Instrukcje producenta pobieramy z rigreference.com / northcom.se (hosty dodane do środowiska
+  = 4800 / 9600 / 19200 / Auto (u niego Auto) – zgodne z instrukcją (prędkość tylko dla [REMOTE]); poprawione podpowiedzi pasują.
+  Dziennik Pawła 18.12 (3.0.5, macOS, model MK2, port `/dev/cu.usbmodem1103`, 19200): **radio nie odpowiada** (fa=0, md/id puste,
+  lastRx 168 s). Trop: port USB (B) (fabrycznie RTTY Decode) zamiast USB (A) = CI-V. Poproszony o drugi port (`…1101`).
+  Jeśli potwierdzi – auto-wybór portu A dla MK2 na macOS (z testem). Instrukcje producenta pobieramy z rigreference.com / northcom.se (hosty dodane do środowiska
   „sTRXdr”), trzymamy poza repo (scratchpad).
 - **Otwarte zgłoszenia (zamknięte 18.12, zapis historyczny):** FT-710 wyłącza się (zgł. 2) – czekamy na dziennik użytkownika (`2. User Jakis\ustalenia.txt`).
   macOS mikrofon: poprawione w 3.0.5 (Info.plist + podpis ad hoc); **plan B czeka na zgodę Tomka**: uruchamianie okna
