@@ -42,6 +42,11 @@ ok(S3D0.s3Depth===50&&S3D0.s3Persp===0.35&&S3D0.s3Ttl===12&&S3D0.s3Gap===2,"wart
 // opcje testowe Tomka: domyślnie wyłączone (zachowanie bez zmian)
 ok(S3D0.s3Glue===0&&S3D0.s3Grid===0,"sklejanie i siatka domyślnie wył.");
 ok(S3D0.s3GridR===50&&S3D0.s3GridV===100,"siatka: domyślnie poziome co 50 wierszy, pionowe 100% (bez zmian)");
+ok(S3D0.s3GridZ===1&&S3D0.s3GridX===1&&S3D0.s3Anch==="back","siatka 1 warstwa, kotwica tył – domyślnie bez zmian");
+// kotwica „przód”: przy zmianie głębi pełna głębia (przód) stoi w miejscu, a tył ucieka do punktu zbiegu
+{const cx=500,cy=0;for(const km of [0.1,0.25,0.4]){const A=1-km,p=s3Proj(900,300,km,cx,cy,A),q=s3Proj(900,300,0,cx,cy,A);
+  ok(near(p[0],900)&&near(p[1],300),"przód nieruchomy kmax="+km);ok(Math.abs(q[0]-cx)<400&&q[1]<300,"tył bliżej punktu zbiegu kmax="+km)}
+  ok(near(s3Proj(900,300,0.2,cx,cy)[0],s3Proj(900,300,0.2,cx,cy,1)[0]),"kotwica tył = jak dotąd")}
 // sklejanie w czasie: SSB rwie się na kawałki w różnych miejscach – z opcją cała stacja ma jedną głębokość, także w krótkiej przerwie
 {const frag=[[20,24],[26,29],[21,23],[25,29],[20,22]];const run=glue=>{const s={tr:[]},b=new Uint8Array(N),u=new Uint8Array(N),res=[];
   for(let r=0;r<12;r++){b.fill(80);if(r!==7){const f=frag[r%5];for(let i=f[0];i<=f[1];i++)b[i]=150+(r%3)*25}

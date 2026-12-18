@@ -8,7 +8,8 @@
 // ---- Matematyka rzutu (wspólna dla shadera, nakładki i testu testdata/spec3d_test.js) ----
 // k ∈ [0, kmax): 0 = płaszczyzna odniesienia (oś wykresu), większe = bliżej widza (mocniejsza wstęga).
 // Wstęga od razu ma swoją głębokość i tylko spada (decyzja Tomka: bez „wchodzenia w głąb”).
-function s3Proj(x,y,k,cx,cy){const s=1/(1-k);return [cx+(x-cx)*s,cy+(y-cy)*s,s]}
+// A: kotwica – 1 = płaszczyzna odniesienia (tył) nieruchoma; 1-kmax = przód nieruchomy, a tył ucieka do punktu zbiegu.
+function s3Proj(x,y,k,cx,cy,A=1){const s=A/(1-k);return [cx+(x-cx)*s,cy+(y-cy)*s,s]}
 // Wstęgi (3.1.0, prośba Tomka: płaskie, jedna wstęga = jedna głębokość): w wierszu szukamy grup sąsiednich binów nad progiem
 // (wygładzenie trójkątne o promieniu s3Sm – 1 = 1-2-1, przerwa do s3Gap binów nie dzieli wstęgi, brzegi +s3Edge). C2 – śledzenie stacji: każda wstęga jest
 // dopasowywana do „śladu” z poprzednich wierszy (największa wspólna szerokość) i dziedziczy jego głębokość, zmienianą powoli
@@ -35,6 +36,8 @@ const S3PAR=[
  {k:"s3Grid",n:"Siatka głębi (0 = wył.)",ne:"Depth grid (0 = off)",min:0,max:100,st:1,d:0},
  {k:"s3GridR",n:"Siatka – linie poziome co (wiersze)",ne:"Grid – horizontal lines every (rows)",min:5,max:100,st:1,d:50},
  {k:"s3GridV",n:"Siatka – linie pionowe (%)",ne:"Grid – vertical lines (%)",min:0,max:100,st:1,d:100},
+ {k:"s3GridZ",n:"Siatka – warstwy w głąb",ne:"Grid – layers in depth",min:1,max:12,st:1,d:1},
+ {k:"s3GridX",n:"Siatka – gęstość linii pionowych (×)",ne:"Grid – vertical line density (×)",min:1,max:5,st:1,d:1},
  {k:"s3Sway",n:"Kołysanie – paralaksa (0 = wył.)",ne:"Sway – parallax (0 = off)",min:0,max:100,st:1,d:0},
  {k:"s3Shadow",n:"Cień wstęgi na tle (0 = wył.)",ne:"Signal shadow on the back (0 = off)",min:0,max:100,st:1,d:0},
  {k:"s3Far",n:"Mniejsze punkty w oddali (0 = wył.)",ne:"Smaller points far away (0 = off)",min:0,max:100,st:1,d:0},
@@ -43,6 +46,7 @@ const S3PAR=[
  {k:"s3VfoW",n:"VFO – grubość (px)",ne:"VFO – width (px)",min:1,max:12,st:1,d:2},
  {k:"s3VfoA",n:"VFO – przezroczystość",ne:"VFO – opacity",min:0,max:100,st:1,d:35}];
 const S3OPT=[{k:"s3VfoC",n:"VFO – kolor",ne:"VFO – colour",d:"#ff4d3d",o:[["#ff4d3d","czerwony","red"],["#ffffff","biały","white"],["#38e8ff","cyjan","cyan"],["#7dff5a","zielony","green"],["#ff9a3c","bursztyn","amber"]]},
+ {k:"s3Anch",n:"Głębia – co stoi w miejscu",ne:"Depth – what stays fixed",d:"back",o:[["back","tył (jak dotąd)","back (as before)"],["front","przód","front"]]},
  {k:"s3VfoP",n:"VFO – położenie w przestrzeni",ne:"VFO – position in space",d:"plane",o:[["plane","cała głębia","whole depth"],["back","w głębi (tył)","deep (back)"],["front","z przodu","in front"]]},
  {k:"s3Lbl",n:"Znaki Clustera przy wstędze",ne:"Cluster calls at the signal",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
  {k:"s3Drag",n:"Punkt zbiegu myszą (Ctrl + przeciągnij)",ne:"Vanishing point by mouse (Ctrl + drag)",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
@@ -68,7 +72,7 @@ function s3Bands(bins,st,thr,hi,out,o){o=o||{};const n=bins.length;out.fill(0);
   st.tr=st.tr.filter(tr=>seen.has(tr)||--tr.ttl>0);
   return out}
 // Płaszczyzna VFO na głębokości k: wstęga na częstotliwości VFO (x = xv na osi) leży dokładnie na niej – ten sam rzut.
-function s3PlaneX(xv,k,cx){return s3Proj(xv,0,k,cx,0)[0]}
+function s3PlaneX(xv,k,cx,A=1){return s3Proj(xv,0,k,cx,0,A)[0]}
 // głębokość śladu stacji przy binie i (±1 bin) – dla znaku Clustera przy wstędze; -1 = brak stacji
 function s3TrackAt(st,i){let t=-1;for(const tr of st.tr)if(i>=tr.a-1&&i<=tr.b+1)t=Math.max(t,tr.t);return t}
 function s3Shift(st,k){for(const tr of st.tr){tr.a-=k;tr.b-=k}} // strojenie: ślady jadą z widmem
@@ -97,13 +101,13 @@ let lastStart=0,lastBw=0;
 // Efekty w paśmie odbiornika (uFx): 1 ogień – mocniejsze palą się jaśniej, 2 lód, 3 iskry (migotanie zależne od wiersza).
 const VS=`#version 300 es
 uniform sampler2D uD,uM,uL,uZ;uniform int uN,uRows,uTop,uVis;uniform vec2 uSz;
-uniform float uVs,uVsp,uPadL,uCx,uCy,uKmax,uLo,uKc,uRowPx,uPa,uPb,uSeed,uPt,uBri,uFar,uMtn,uShd;uniform int uFx,uPass;out vec4 vC;
+uniform float uVs,uVsp,uPadL,uCx,uCy,uKmax,uLo,uKc,uRowPx,uPa,uPb,uSeed,uPt,uBri,uFar,uMtn,uShd,uA;uniform int uFx,uPass;out vec4 vC;
 void main(){int i=gl_VertexID%uN,j=gl_VertexID/uN;gl_PointSize=0.;gl_Position=vec4(2.,2.,2.,1.);
  if(j>=uVis)return;int r=(uTop+j)%uRows;vec2 m=texelFetch(uM,ivec2(0,r),0).rg;float v=texelFetch(uD,ivec2(i,r),0).r*255.;
  float z=texelFetch(uZ,ivec2(i,r),0).r;if(m.y<=0.||z<=0.)return;
  float hz=m.x+(float(i)+.5)/float(uN)*m.y,x=uPadL+(hz-uVs)/uVsp*(uSz.x-uPadL),y=(float(j)+.5)*uRowPx;
  float k=(z*255.-1.)/254.*uKmax,lv=clamp((v-uLo)*uKc,0.,255.);
- y-=lv/255.*uMtn;if(uPass==1){if(k<uKmax*.05)return;k=0.;}float s=1./(1.-k);
+ y-=lv/255.*uMtn;if(uPass==1){if(k<uKmax*.05)return;k=0.;}float s=uA/(1.-k);
  vec2 p=vec2(uCx,uCy)+(vec2(x,y)-vec2(uCx,uCy))*s;
  gl_Position=vec4(p.x/uSz.x*2.-1.,1.-p.y/uSz.y*2.,uPass==1?.9:.5-k,1.);
  gl_PointSize=clamp(max(m.y/float(uN)/uVsp*(uSz.x-uPadL),uRowPx)*s*uPt*(uKmax>0.?1.-uFar*.6*(1.-k/uKmax):1.),1.,64.);
@@ -125,7 +129,7 @@ function init(){if(prog)return true;if(!gl)return false;
     if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog))}catch(e){console.error("spec3d",e);prog=null;return false}
   gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
   tD=tex(gl.RED,gl.R8,gl.UNSIGNED_BYTE,N,RING);tM=tex(gl.RG,gl.RG32F,gl.FLOAT,1,RING);tL=tex(gl.RGBA,gl.RGBA8,gl.UNSIGNED_BYTE,256,1);tZ=tex(gl.RED,gl.R8,gl.UNSIGNED_BYTE,N,RING);
-  for(const n of ["uD","uM","uL","uZ","uN","uRows","uTop","uVis","uSz","uVs","uVsp","uPadL","uCx","uCy","uKmax","uLo","uKc","uRowPx","uPa","uPb","uSeed","uFx","uPt","uBri","uFar","uMtn","uShd","uPass"])U[n]=gl.getUniformLocation(prog,n);
+  for(const n of ["uD","uM","uL","uZ","uN","uRows","uTop","uVis","uSz","uVs","uVsp","uPadL","uCx","uCy","uKmax","uLo","uKc","uRowPx","uPa","uPb","uSeed","uFx","uPt","uBri","uFar","uMtn","uShd","uA","uPass"])U[n]=gl.getUniformLocation(prog,n);
   clear();return true}
 function clear(){filled=0;base=0;dirty=true;if(!tM)return;gl.bindTexture(gl.TEXTURE_2D,tM);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,1,RING,gl.RG,gl.FLOAT,new Float32Array(RING*2))}
 const active=()=>!!P.s3d&&!!prog&&!(typeof isSweep==="function"&&isSweep());
@@ -147,10 +151,10 @@ function lut(){if(!tL)return;const a=new Uint8Array(LUT.buffer.slice(0));gl.bind
 function geo(){const dpr=devicePixelRatio||1,W=wrap.clientWidth,H=wrap.clientHeight,pw=Math.round(W*dpr),ph=Math.round(H*dpr),padL=SPEC_PADL*dpr;
   // opcja „kołysanie”: punkt zbiegu powoli krąży (okres 8 s) – ruch daje oku najsilniejsze wrażenie głębi (paralaksa); 0 = wył.
   const sw=par("s3Sway")/100,t=sw?performance.now()/8000*2*Math.PI:0;
-  return {dpr,pw,ph,padL,cx:padL+(pw-padL)*(par("s3Cx")/100+sw*.12*Math.sin(t)),cy:ph*(par("s3Cy")/100+sw*.12*Math.cos(t)),rowPx:par("s3Row")*(+P.wf||1)*dpr,kmax:par("s3Depth")/100*par("s3Persp")}}
+  return {dpr,pw,ph,padL,cx:padL+(pw-padL)*(par("s3Cx")/100+sw*.12*Math.sin(t)),cy:ph*(par("s3Cy")/100+sw*.12*Math.cos(t)),rowPx:par("s3Row")*(+P.wf||1)*dpr,kmax:par("s3Depth")/100*par("s3Persp"),get A(){return P.s3Anch==="front"?1-this.kmax:1}}}
 function draw(){
   const g=geo(),[lo,hi]=wfLevels();
-  const key=[top,filled,view.cs|0,view.span|0,g.pw,g.ph,P.wf,S3PAR.map(p=>P[p.k]).join(),P.palette,P.lookBg,view.cv|0,curMode,P.s3VfoC,P.s3Fx,P.s3VfoP,P.s3Lbl,P.s3Lbl==="on"?spots.length+"/"+spotNow:"",lo|0,hi|0,hover&&hover.el===wf?hover.x:"",par("s3Sway")?g.cx|0:"",par("s3Sway")?g.cy|0:""].join("|");
+  const key=[top,filled,view.cs|0,view.span|0,g.pw,g.ph,P.wf,S3PAR.map(p=>P[p.k]).join(),P.palette,P.lookBg,view.cv|0,curMode,P.s3VfoC,P.s3Fx,P.s3VfoP,P.s3Anch,P.s3Lbl,P.s3Lbl==="on"?spots.length+"/"+spotNow:"",lo|0,hi|0,hover&&hover.el===wf?hover.x:"",par("s3Sway")?g.cx|0:"",par("s3Sway")?g.cy|0:""].join("|");
   if(key===lastKey&&!dirty)return;lastKey=key;dirty=false;
   for(const c of [cv,ov])if(c.width!==g.pw||c.height!==g.ph){c.width=g.pw;c.height=g.ph}
   const vis=Math.min(filled,Math.ceil(g.ph/g.rowPx)+1);
@@ -161,7 +165,7 @@ function draw(){
   [[tD,"uD"],[tM,"uM"],[tL,"uL"],[tZ,"uZ"]].forEach(([t,n],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(U[n],i)});
   gl.uniform1i(U.uN,N);gl.uniform1i(U.uRows,RING);gl.uniform1i(U.uTop,top);gl.uniform1i(U.uVis,vis);gl.uniform2f(U.uSz,g.pw,g.ph);
   gl.uniform1f(U.uVs,view.cs-base);gl.uniform1f(U.uVsp,view.span);gl.uniform1f(U.uPadL,g.padL);gl.uniform1f(U.uCx,g.cx);gl.uniform1f(U.uCy,g.cy);
-  gl.uniform1f(U.uKmax,g.kmax);gl.uniform1f(U.uLo,lo);gl.uniform1f(U.uKc,255/Math.max(5,hi-lo));
+  gl.uniform1f(U.uKmax,g.kmax);gl.uniform1f(U.uA,g.A);gl.uniform1f(U.uLo,lo);gl.uniform1f(U.uKc,255/Math.max(5,hi-lo));
   gl.uniform1f(U.uRowPx,g.rowPx);const pb=passband(curMode);gl.uniform1f(U.uPa,view.cv-base+pb[0]);gl.uniform1f(U.uPb,view.cv-base+pb[1]);
   gl.uniform1f(U.uSeed,filled);gl.uniform1f(U.uPt,par("s3Pt"));gl.uniform1f(U.uBri,par("s3Bri"));gl.uniform1i(U.uFx,FX[P.s3Fx]||0); // efekt dla wstęg w paśmie odbiornika (przechodzą przez VFO)
   // opcje testowe: mniejsze punkty w oddali, „góry” (siła = wysokość), cień wstęgi na płaszczyźnie odniesienia (osobne przejście, za wstęgami)
@@ -171,22 +175,28 @@ function draw(){
   // opcja „siatka głębi”: linie częstotliwości na płaszczyźnie odniesienia (tył) i na pełnej głębi (przód) + co s3GridR wierszy
   // poprzeczki – oko widzi dwie warstwy i porównuje z nimi wstęgi. 0 = wył. (decyzja Tomka: tylko jako opcja w fazie testów)
   // linie poziome co s3GridR wierszy, linie pionowe osłabiane/wyłączane przez s3GridV (prośba Tomka 18.12.2026: siatka z linii poziomych)
-  const ga=par("s3Grid")/100,gv=ga*par("s3GridV")/100,gr=Math.max(5,par("s3GridR")|0);if(ga>0){const stp=niceStep(view.span),y1g=vis*g.rowPx;oc.lineWidth=g.dpr;
-    if(gv>0)for(let hz=Math.ceil(view.cs/stp)*stp;hz<=view.cs+view.span;hz+=stp){const x=hzToX(hz,view.cs,view.span,g.padL,g.pw),f0=s3Proj(x,0,g.kmax,g.cx,g.cy),f1=s3Proj(x,y1g,g.kmax,g.cx,g.cy);
-      oc.strokeStyle=`rgba(140,170,200,${gv*.35})`;oc.beginPath();oc.moveTo(x,0);oc.lineTo(x,y1g);oc.stroke();
-      oc.strokeStyle=`rgba(140,170,200,${gv*.6})`;oc.beginPath();oc.moveTo(f0[0],f0[1]);oc.lineTo(f1[0],f1[1]);oc.stroke()}
-    for(let r=gr;r<vis;r+=gr){const y=r*g.rowPx,b0=s3Proj(g.padL,y,g.kmax,g.cx,g.cy),b1=s3Proj(g.pw,y,g.kmax,g.cx,g.cy);
-      oc.strokeStyle=`rgba(140,170,200,${ga*.3})`;oc.beginPath();oc.moveTo(g.padL,y);oc.lineTo(g.pw,y);oc.stroke();
-      oc.strokeStyle=`rgba(140,170,200,${ga*.5})`;oc.beginPath();oc.moveTo(b0[0],b0[1]);oc.lineTo(b1[0],b1[1]);oc.stroke()}}
+  // gęstość (prośba Tomka 18.12.2026): s3GridZ warstw w głąb (1 = tył + przód, jak dotąd), s3GridX podział linii częstotliwości;
+  // przy 2+ warstwach dochodzą krawędzie w głąb na przecięciach – powstają „sześciany”
+  const ga=par("s3Grid")/100,gv=ga*par("s3GridV")/100,gr=Math.max(5,par("s3GridR")|0),nz=Math.max(1,par("s3GridZ")|0);
+  if(ga>0){const stp=niceStep(view.span)/Math.max(1,par("s3GridX")|0),y1g=vis*g.rowPx,P3=(x,y,k)=>s3Proj(x,y,k,g.cx,g.cy,g.A);oc.lineWidth=g.dpr;
+    const ln=(p,q,al)=>{oc.strokeStyle=`rgba(140,170,200,${al})`;oc.beginPath();oc.moveTo(p[0],p[1]);oc.lineTo(q[0],q[1]);oc.stroke()};
+    const xs=[];if(gv>0)for(let hz=Math.ceil(view.cs/stp)*stp;hz<=view.cs+view.span;hz+=stp)xs.push(hzToX(hz,view.cs,view.span,g.padL,g.pw));
+    const ys=[];for(let r=gr;r<vis;r+=gr)ys.push(r*g.rowPx);
+    for(let i=0;i<=nz;i++){const k=g.kmax*i/nz,f=i/nz;
+      for(const x of xs)ln(P3(x,0,k),P3(x,y1g,k),gv*(.35+.25*f));
+      for(const y of ys)ln(P3(g.padL,y,k),P3(g.pw,y,k),ga*(.3+.2*f))}
+    if(nz>1)for(const x of xs)for(const y of [0,...ys])ln(P3(x,y,0),P3(x,y,g.kmax),gv*.25)}
   // VFO: płaszczyzna od płaszczyzny odniesienia do pełnej głębi (na środku widać tylko kreskę); kolor, grubość, przezroczystość
-  const xv=hzToX(view.cv,view.cs,view.span,g.padL,g.pw),y1=vis*g.rowPx,[xf,yf]=s3Proj(xv,y1,g.kmax,g.cx,g.cy),x0=s3Proj(xv,0,g.kmax,g.cx,g.cy)[0];
+  const xv=hzToX(view.cv,view.cs,view.span,g.padL,g.pw),y1=vis*g.rowPx,[xf,yf]=s3Proj(xv,y1,g.kmax,g.cx,g.cy,g.A),[x0,y0]=s3Proj(xv,0,0,g.cx,g.cy,g.A),[xb,yb]=s3Proj(xv,y1,0,g.cx,g.cy,g.A),[xt,yt]=s3Proj(xv,0,g.kmax,g.cx,g.cy,g.A);
   const c=/^#[0-9a-f]{6}$/i.test(P.s3VfoC)?parseInt(P.s3VfoC.slice(1),16):0xff4d3d,a=par("s3VfoA")/100,w=par("s3VfoW")*g.dpr;
   const col=al=>`rgba(${c>>16&255},${c>>8&255},${c&255},${Math.min(1,al)})`;
   // położenie (opcja): cała głębia = płaszczyzna (jak dotąd), w głębi = kreska na płaszczyźnie odniesienia, z przodu = kreska na pełnej głębi
   const vp=P.s3VfoP||"plane";
-  if(vp==="plane"){oc.fillStyle=col(a*.45);oc.beginPath();oc.moveTo(xv,0);oc.lineTo(xv,y1);oc.lineTo(xf,yf);oc.lineTo(x0,0);oc.closePath();oc.fill()}
-  if(vp!=="front"){oc.lineWidth=w;oc.strokeStyle=col(a+.35);oc.beginPath();oc.moveTo(xv,0);oc.lineTo(xv,y1);oc.stroke()}
-  if(vp!=="back"){oc.lineWidth=vp==="front"?w:Math.max(g.dpr,w/2);oc.strokeStyle=col(vp==="front"?a+.35:a*.8);oc.beginPath();oc.moveTo(x0,0);oc.lineTo(xf,yf);oc.stroke()}
+  // tył: (x0,y0)–(xb,yb) na płaszczyźnie odniesienia, przód: (xt,yt)–(xf,yf) na pełnej głębi (przy kotwicy „tył” tył = oś ekranu)
+  const ln=(ax,ay,bx,by)=>{oc.beginPath();oc.moveTo(ax,ay);oc.lineTo(bx,by);oc.stroke()};
+  if(vp==="plane"){oc.fillStyle=col(a*.45);oc.beginPath();oc.moveTo(x0,y0);oc.lineTo(xb,yb);oc.lineTo(xf,yf);oc.lineTo(xt,yt);oc.closePath();oc.fill()}
+  if(vp!=="front"){oc.lineWidth=w;oc.strokeStyle=col(a+.35);ln(x0,y0,xb,yb)}
+  if(vp!=="back"){oc.lineWidth=vp==="front"?w:Math.max(g.dpr,w/2);oc.strokeStyle=col(vp==="front"?a+.35:a*.8);ln(xt,yt,xf,yf)}
   if(P.s3Lbl==="on")labels(g);
   if(hover&&hover.el===wf){oc.strokeStyle="rgba(255,255,255,.35)";oc.beginPath();oc.moveTo(hover.x*g.dpr,0);oc.lineTo(hover.x*g.dpr,g.ph);oc.stroke()}
 }
@@ -194,7 +204,7 @@ function draw(){
 function labels(g){if(!spots.length||!lastBw)return;oc.font=`bold ${11*g.dpr}px Consolas,'DejaVu Sans Mono',monospace`;
   for(const sp of spots){if(sp.f<view.cs||sp.f>view.cs+view.span||!spotOK(sp))continue;
     const t=s3TrackAt(trk,Math.round((sp.f-lastStart)/lastBw));if(t<0)continue;
-    const x=hzToX(sp.f,view.cs,view.span,g.padL,g.pw),[px,py]=s3Proj(x,6*g.rowPx+8*g.dpr,t*g.kmax,g.cx,g.cy),tw=oc.measureText(sp.c).width+8*g.dpr,h=14*g.dpr;
+    const x=hzToX(sp.f,view.cs,view.span,g.padL,g.pw),[px,py]=s3Proj(x,6*g.rowPx+8*g.dpr,t*g.kmax,g.cx,g.cy,g.A),tw=oc.measureText(sp.c).width+8*g.dpr,h=14*g.dpr;
     oc.fillStyle="rgba(20,16,10,.8)";oc.strokeStyle="#ffd27a";oc.lineWidth=g.dpr;oc.beginPath();oc.rect(px-tw/2,py,tw,h);oc.fill();oc.stroke();
     oc.fillStyle="#ffd27a";oc.fillText(sp.c,px-tw/2+4*g.dpr,py+11*g.dpr)}}
 // opcja: Ctrl + przeciągnięcie myszą przesuwa punkt zbiegu (bez strojenia)
