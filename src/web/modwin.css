@@ -1,0 +1,9 @@
+/* 3.1.0: odczepiane moduły (modwin.js) – okno widma (?mod=spec) i miejsce widma w głównym oknie */
+body.modv>header,body.modv>section.info,body.modv #wizard,body.modv #side,body.modv #sideH,body.modv #splitL,body.modv #logbar,body.modv>.pwrw{display:none!important}
+body.modv{padding:4px}
+body.modv:fullscreen,body.modv :fullscreen{padding:0}
+#modPh{display:none;position:absolute;inset:0;z-index:40;background:var(--panel);border-radius:8px;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted,#9aa)}
+#modPh b{font-size:16px}
+body.specOut #modPh{display:flex}
+#modPh.hot{outline:3px dashed var(--green,#2fd07a);outline-offset:-8px;background:color-mix(in srgb,var(--green,#2fd07a) 14%,var(--panel));color:var(--txt)}
+.modbtn{margin-left:2px}

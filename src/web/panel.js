@@ -185,7 +185,7 @@ window.onMsg=m=>{
 };
 window.onBin=(t,buf)=>{if(t===0x4d)host.remoteMic(buf)};
 window.onConfig=c=>{fillServerCfg(c);applyTxAudio()};
-window.onWsOpen=()=>{send({cmd:"hello",role:"pc",host:true,audio:false,name:"PC"});};
+window.onWsOpen=()=>{send({cmd:"hello",role:"pc",host:!MODV,audio:false,name:MODV?"PC "+MODV:"PC"});}; // 3.1.0: okno modułu (modwin.js) nie przejmuje audio
 window.onWsClose=()=>{pttRelease("ws")};
 
 // ---------------- Audio (host) ----------------
@@ -201,7 +201,7 @@ function dspParams(){const d=P.dsp;return {rnn:d.rnn,rnnMix:d.rnnMix/100,rnnPass
 function pickDev(list,want){return S710A.pickDev(list||[],want||"")}
 try{window.__boot=(+localStorage.getItem("sTRXdr-boot")||0)+1;localStorage.setItem("sTRXdr-boot",window.__boot)}catch(e){window.__boot="ERR"}
 let noCodecAt=0;
-async function startRx(){
+async function startRx(){if(MODV)return; // 3.1.0: okno modułu bez audio
   const silent=!status||S710A.isSimSource(status.source); // replay / brak statusu – bez wejścia z kodeka (cisza)
   if(!silent&&!devs.inputs.some(d=>d.deviceId))await refreshDevices(true); // bez zgody na mikrofon id/etykiety są puste – najpierw zgoda, potem wybór
   const inDev=silent?"":pickDev(devs.inputs,P.aIn);
@@ -271,7 +271,7 @@ function devSelChange(e){const el=e.target;el.title=el.selectedOptions[0]?el.sel
   if(DEVKEY[el.id]==="txOut"||el.id==="txMic")applyTxAudio({force:true})}
 for(const id of ["aIn","aOut","txMic","txOut","aTxOut"])$(id).addEventListener("change",e=>{devSelChange(e);audioDiag("wybor "+id)});
 $("aRefresh").onclick=()=>refreshDevices(true);
-async function applyAudio(){if($("aIn")){P.aIn=$("aIn").value;P.aOut=$("aOut").value;rememberDev("aIn");rememberDev("aOut");P.aAuto=$("aAuto").checked;P.aMuteTx=$("aMuteTx").checked;save()}
+async function applyAudio(){if(MODV)return;if($("aIn")){P.aIn=$("aIn").value;P.aOut=$("aOut").value;rememberDev("aIn");rememberDev("aOut");P.aAuto=$("aAuto").checked;P.aMuteTx=$("aMuteTx").checked;save()}
   try{host.resume&&host.resume()}catch(e){}
   await startRx();
   try{await applyTxAudio({force:true})}catch(e){}}
@@ -362,7 +362,7 @@ function txAllowedReason(){
 // 1.1.1: jedna ścieżka startu toru TX (kodek USB, worklet) – ta sama przy starcie i przy Zastosuj.
 // Wcześniej: albo tor wcale nie startował (puste etykiety urządzeń przed zgodą), albo startował przed statusem „radio” na głośnik PC i już nie był przebudowywany – PTT kluczowało radio, ale bez dźwięku.
 let ensuring=false,txAskTried=false;
-async function applyTxAudio(opts){
+async function applyTxAudio(opts){if(MODV)return;
   opts=opts||{};
   const cfg=serverCfg||{};
   if(!cfg.tx||!cfg.tx.enabled){if(host.tx)await host.stopTX();return}
@@ -388,7 +388,7 @@ async function applyTxAudio(opts){
 }
 const ensureTx=(opts)=>applyTxAudio(opts);
 function pttPress(src){
-  if(pttHeld)return; const why=txAllowedReason(); if(why){showToast(why,true);return}
+  if(MODV||pttHeld)return; // 3.1.0: okno modułu nie nadaje const why=txAllowedReason(); if(why){showToast(why,true);return}
   host.resume();
   pttHeld=src; send({cmd:"ptt",on:true}); clearInterval(beatT); beatT=setInterval(()=>send({cmd:"beat"}),150);
   cancelRepeat(); renderPttBtns();

@@ -492,7 +492,7 @@ for(const el of [spec,wf]){
 
 // ---------------- UI: przełączniki ----------------
 function seg(id,key,cb){const el=$(id);const upd=()=>el.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===String(P[key])));
-  el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;P[key]=b.dataset.v;save();upd();cb&&cb(b.dataset.v)});upd();return upd}
+  el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;P[key]=b.dataset.v;save();upd();cb&&cb(b.dataset.v)});upd();(window.SEGU=window.SEGU||[]).push(upd);return upd} // 3.1.0: SEGU – odświeżenie po zmianie w drugim oknie (modwin.js)
 // 1.1.0: przełączenie języka zmienia WSZYSTKO od razu: teksty (data-i), podpowiedzi w polach (data-ph), opisy (data-ti),
 // dymki (data-tk) i treści rysowane dynamicznie (langHooks – każdy moduł rejestruje swoje odświeżenie)
 window.langHooks=window.langHooks||[];

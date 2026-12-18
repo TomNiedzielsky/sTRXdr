@@ -13,5 +13,5 @@ function notice(){shown=true;const d=document.createElement("div");d.id="stNote"
   d.onclick=e=>{const a=e.target.dataset.a;if(!a)return;set(a==="off"?{off:true,seen:true}:{seen:true});if(a==="off")showToast(lx("stOffDone"));d.remove()};
   $("toast").appendChild(d)}
 const om=window.onMsg;window.onMsg=m=>{om&&om(m);if(m.type!=="config"||!m.config||!m.config.stats)return;const s=m.config.stats;
-  $("stOpt").checked=!s.off;if(!s.seen&&!s.off&&!shown)notice()};
+  $("stOpt").checked=!s.off;if(!s.seen&&!s.off&&!shown&&!MODV)notice()};
 })();

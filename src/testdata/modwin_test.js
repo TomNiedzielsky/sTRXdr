@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// node testdata/modwin_test.js – 3.1.0: odczepiane moduły (web/modwin.js): położenie na ekranie i magnes.
+const {modScreenRect,modOver,modSnapStep,MOD_SNAP_MS}=require("../web/modwin.js");let fails=0;
+const ok=(c,m)=>{if(!c){console.log("FAIL",m);fails++}};
+// okno Chrome na drugim monitorze (x=1920), pasek tytułu 31 px, ramka 0; element 100 px od lewej i 80 px od góry treści
+const w={screenX:1920,screenY:0,outerWidth:1440,outerHeight:951,innerWidth:1440,innerHeight:920};
+let r=modScreenRect({left:100,top:80,width:800,height:600},w);
+ok(r.x===2020&&r.y===111&&r.w===800&&r.h===600,"prostokąt na ekranie "+JSON.stringify(r));
+r=modScreenRect({left:100,top:80,width:800,height:600},w,1.25);ok(r.x===2045&&r.w===1000,"zoom 125% "+JSON.stringify(r));
+// nad miejscem: ≥ 60% mniejszego prostokąta
+const T={x:0,y:100,w:1100,h:800};
+ok(modOver({x:100,y:150,w:900,h:700},T),"okno w środku miejsca");
+ok(!modOver({x:1920,y:0,w:1440,h:950},T),"okno na drugim monitorze");
+ok(!modOver({x:800,y:100,w:900,h:700},T),"zachodzi tylko trochę");
+ok(modOver({x:-200,y:0,w:1920,h:1080},T),"duże okno zakrywa całe miejsce");
+// magnes: podświetlenie od razu, przypięcie po 0,6 s bez ruchu
+let st={at:0,key:""};const P={x:100,y:150,w:900,h:700,moved:true,fs:false};
+ok(modSnapStep(st,P,T,1000)==="hot","podświetlenie");
+ok(modSnapStep(st,P,T,1000+MOD_SNAP_MS-50)==="hot","jeszcze nie przypina");
+ok(modSnapStep(st,{...P,x:120},T,1000+MOD_SNAP_MS)==="hot","ruch zeruje odliczanie");
+ok(modSnapStep(st,{...P,x:120},T,1000+2*MOD_SNAP_MS+10)==="dock","przypięcie po zatrzymaniu");
+// bez przypinania: nieruszone od otwarcia, pełny ekran, poza miejscem
+st={at:0,key:""};ok(modSnapStep(st,{...P,moved:false},T,0)==="","świeżo otwarte – nie przypina");
+ok(modSnapStep(st,{...P,moved:false},T,5000)==="","świeżo otwarte – nadal nie");
+ok(modSnapStep(st,{...P,fs:true},T,9000)==="","pełny ekran – nie przypina");
+ok(modSnapStep(st,{...P,x:1920},T,9000)===""&&st.at===0,"poza miejscem – nic");
+ok(modSnapStep(st,null,T,9000)==="","brak danych z okna modułu");
+if(fails){console.log(fails+" błędów");process.exit(1)}console.log("modwin OK");

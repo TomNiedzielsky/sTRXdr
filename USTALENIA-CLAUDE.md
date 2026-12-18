@@ -101,6 +101,13 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   i otwarte zgłoszenia – **zamknięte, „wszystko działa”**. Nowe zadania: (1) **FT-891** (przeniesiony z 3.1.2) – czeka na
   instrukcję CAT Yaesu (PDF) od Tomka, bez niej nie piszemy komend; (2) **odczepiane moduły** – zakładkę (np. AUDIO) i widmo
   można wyjąć do osobnego okna na inny monitor; widmo z opcją pełnego ekranu.
+- **Odczepiane moduły – etap 1 (widmo) zrobiony 18.12:** `web/modwin.js` – przycisk ⧉ (klik / wyciągnięcie poza okno),
+  okno `?mod=spec` (bez audio/mikrofonu/PTT, `hello host:false`), ⛶ pełny ekran, ⤓ przypnij; magnes = okno zatrzymane 0,6 s
+  nad miejscem widma; zamknięcie okna = powrót; ustawienia synchronizowane przez zdarzenie `storage`. Dalej: etap 2 zakładki,
+  etap 3 zapamiętanie układu (popupy przy starcie → może `--disable-popup-blocking` w `window.go`, drugi monitor → zgoda Chrome).
+- **Zgłoszenie SQ9PG (Paweł, 18.12): macOS + IC-7300MK2** – brak wodospadu, reszta działa; program zaleca prędkość CI-V,
+  której nie ma w menu radia. Czeka na: wybrany model w programie, listę prędkości w menu radia, dziennik CAT,
+  instrukcję CI-V MK2 (PDF) od Tomka.
 - **Otwarte zgłoszenia (zamknięte 18.12, zapis historyczny):** FT-710 wyłącza się (zgł. 2) – czekamy na dziennik użytkownika (`2. User Jakis\ustalenia.txt`).
   macOS mikrofon: poprawione w 3.0.5 (Info.plist + podpis ad hoc); **plan B czeka na zgodę Tomka**: uruchamianie okna
   przez `open -n -a` (commit 1648361), najpierw test SQ7OTH – tylko jeśli problem wróci.
