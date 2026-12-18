@@ -152,6 +152,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Plan dalej
 
+- **Decyzja Tomka 18.12: od 3.2.0 Linux i macOS bez „beta”** – nazwy plików bez `-beta` (AppImage, macOS zip, `LABEL` w build-linux.sh), strona, `latest.json`, opis wydania, instrukcje; zrobić przy budowie 3.2.
+
 - 3.1.1: profile radiów, CAT dla innych programów, rotor, SCU-LAN10.
 - 3.1.2: RBN/PSKReporter, doradca pasma, FT4, płynny S-metr Wear, nowe modele (FT-891 przeniesiony wyżej, 18.12).
 
