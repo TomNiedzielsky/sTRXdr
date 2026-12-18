@@ -76,7 +76,7 @@ Object.assign(T.en,{phoneF:"Phone",title:"SDR panel",width:"Filter",power:"Power
 // ---------------- Domyślne ustawienia v0.3 ----------------
 const PD={aVol:70,aMute:false,aIn:"",aOut:"",aAuto:true,aMuteTx:true,txMic:"",txOut:"",micGain:0,txHP:120,txLP:2900,txComp:false,
   pttKey:{t:"key",code:"Space",name:"Space"},pttInInput:false,kRepS:6,side:"dx",setTab:"cat",dbg:false,
-  dsp:{dsMix:100,rnn:true,rnnMix:85,rnnPasses:1,rnnVad:0,rnnVadAuto:false,rnnVadLv:2,rnnHang:300,rnnLA:30,snr:false,snrStr:50,bp:true,lo:200,hi:2900,nb:false,nbThr:6,anf:false,notch:false,notchF:1000,notchQ:8,agc:true,agcSpeed:"med",agcMax:24,inGainDb:0,boostDb:0,eq:false,eqG:[0,0,0,0,0,0,0,0,0,0],haas:false,haasMs:12,xo:false,xoHz:600,phInv:false}};
+  dsp:{dsMix:100,rnn:true,rnnMix:85,rnnPasses:1,rnnVad:0,rnnVadAuto:false,rnnVadLv:3,rnnHang:300,rnnLA:30,snr:false,snrStr:50,bp:true,lo:200,hi:2900,nb:false,nbThr:6,anf:false,notch:false,notchF:1000,notchQ:8,agc:true,agcSpeed:"med",agcMax:24,inGainDb:0,boostDb:0,eq:false,eqG:[0,0,0,0,0,0,0,0,0,0],haas:false,haasMs:12,xo:false,xoHz:600,phInv:false}};
 for(const k in PD)if(P[k]===undefined)P[k]=JSON.parse(JSON.stringify(PD[k]));
 for(const k in PD.dsp)if(P.dsp[k]===undefined)P.dsp[k]=PD.dsp[k];
 if(P.setTab==="tr")P.setTab="aud"; // 2.2.0: tłumacz ma własne okno (nie zakładkę Ustawień)
@@ -196,7 +196,7 @@ const host=new S710Host({send,sendBin,toast:(t,e)=>showToast(t,e),onState:()=>re
 let aMeters=null,micM=null,lastAudioSrc=null,devs={inputs:[],outputs:[]};
 // 2.0.0: ponawianie startu odbioru najwyżej 3× na minutę (wcześniej co 0,8 s w kółko – razem z przebudową list audio)
 let audRetries=[];function audRetryOk(){const n=Date.now();audRetries=audRetries.filter(t=>n-t<60000);if(audRetries.length>=3)return false;audRetries.push(n);return true}
-function dspParams(){const d=P.dsp;return {rnn:d.rnn,rnnMix:d.rnnMix/100,rnnPasses:+d.rnnPasses,rnnVad:d.rnnVad/100,rnnVadAuto:!!d.rnnVadAuto,rnnVadLv:+(d.rnnVadLv??2),rnnHang:+(d.rnnHang??300),rnnLA:+(d.rnnLA??30),snr:d.snr,snrStr:d.snrStr/100,bp:d.bp,lo:+d.lo,hi:+d.hi,nb:d.nb,nbThr:+d.nbThr,
+function dspParams(){const d=P.dsp;return {rnn:d.rnn,rnnMix:d.rnnMix/100,rnnPasses:+d.rnnPasses,rnnVad:d.rnnVad/100,rnnVadAuto:!!d.rnnVadAuto,rnnVadLv:+(d.rnnVadLv??3),rnnHang:+(d.rnnHang??300),rnnLA:+(d.rnnLA??30),snr:d.snr,snrStr:d.snrStr/100,bp:d.bp,lo:+d.lo,hi:+d.hi,nb:d.nb,nbThr:+d.nbThr,
   anf:d.anf,notch:d.notch,notchF:+d.notchF,notchQ:+d.notchQ,agc:d.agc,agcSpeed:d.agcSpeed,agcMax:+d.agcMax,inGain:Math.pow(10,(+d.inGainDb||0)/20),boost:Math.pow(10,(+d.boostDb||0)/20),eq:d.eq,eqG:d.eqG.map(Number),
   haas:!!d.haas,haasMs:+d.haasMs,xo:!!d.xo,xoHz:+d.xoHz,phInv:!!d.phInv,
   vol:P.aVol/100,mute:!!P.aMute,muteOnTx:!!P.aMuteTx,dsMix:(d.dsMix??100)/100}}

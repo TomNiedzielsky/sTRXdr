@@ -10,10 +10,11 @@
 // próg rósł w czasie mowy aż do 0,85 i bramka cięła coraz więcej. Teraz po rozpoznaniu głosu AUTO przestaje się
 // uczyć szumu na VAD_HOLD ramek (każda ramka mowy odnawia ten czas) – uczy się tylko w prawdziwych przerwach.
 export const VAD_GAP = 40; // dB: docelowy odstęp mowa – szum w przerwach
-// Poziomy AUTO (decyzja Tomka 18.12.2026): najgłębsze wyciszenie 10 / 20 / 30 / 40 dB – od łagodnego do najmocniejszego
-// (40 = AUTO jak w pierwszej wersji); AUTO dobiera głębokość sam, poziom tylko ją ogranicza
-export const VAD_LV = [10, 20, 30, 40];
-export function vadAutoDepth(a, lv) { return Math.min(a.depth, VAD_LV[Math.max(1, Math.min(4, lv | 0 || 2)) - 1]); }
+// Poziomy AUTO (decyzja Tomka 18.12.2026): najgłębsze wyciszenie 10 / 15 / 20 / 30 dB – od łagodnego do najmocniejszego
+// (Tomek: przy −30 dB głos korespondenta jest już zdegradowany, więc 30 = maksimum); AUTO dobiera głębokość sam,
+// poziom tylko ją ogranicza. Domyślnie 20 dB (poziom 3).
+export const VAD_LV = [10, 15, 20, 30];
+export function vadAutoDepth(a, lv) { return Math.min(a.depth, VAD_LV[Math.max(1, Math.min(4, lv | 0 || 3)) - 1]); }
 export const VAD_HOLD = 150; // ramki 10 ms: 1,5 s po ostatniej ramce mowy bez nauki szumu
 
 export function vadAutoNew() {
@@ -33,6 +34,6 @@ export function vadAutoStep(a, vad, eDb) {
   if (vad >= 0.8) a.es += (eDb - a.es) * 0.02; // pewna mowa: poziom mowy
   const sd = Math.sqrt(Math.max(0, a.nv2 - a.nv * a.nv));
   a.thr = Math.max(0.35, Math.min(0.85, a.nv + 3 * sd + 0.1));
-  a.depth = Math.max(0, Math.min(40, VAD_GAP - (a.es - a.en)));
+  a.depth = Math.max(0, Math.min(30, VAD_GAP - (a.es - a.en))); // 30 dB = maksimum automatu (decyzja Tomka 18.12)
   return a;
 }
