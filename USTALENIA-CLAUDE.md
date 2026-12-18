@@ -99,7 +99,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   Instrukcje PL/EN 13.2.1. Do oceny Tomka na prawdziwym szumie pasma (syntetyczny biały szum RNNoise usuwa prawie całkiem).
 - **Decyzja Tomka 18.12 (po /clear):** punkty „do sprawdzenia na radiu” (VAD AUTO, AGC sweepu, PSK31 FTDX, FM 10 m Icom)
   i otwarte zgłoszenia – **zamknięte, „wszystko działa”**. Nowe zadania: (1) **FT-891** (przeniesiony z 3.1.2) – czeka na
-  instrukcję CAT Yaesu (PDF) od Tomka, bez niej nie piszemy komend; (2) **odczepiane moduły** – zakładkę (np. AUDIO) i widmo
+  instrukcję CAT – **pobrana 18.12** („FT-891 CAT Operation Reference Book”, 20 s., rigreference.com; pobrać ponownie do scratchpadu w nowej sesji); (2) **odczepiane moduły** – zakładkę (np. AUDIO) i widmo
   można wyjąć do osobnego okna na inny monitor; widmo z opcją pełnego ekranu.
 - **Odczepiane moduły – etap 1 (widmo) zrobiony 18.12:** `web/modwin.js` – przycisk ⧉ (klik / wyciągnięcie poza okno),
   okno `?mod=spec` (bez audio/mikrofonu/PTT, `hello host:false`), ⛶ pełny ekran, ⤓ przypnij; magnes = okno zatrzymane 0,6 s
