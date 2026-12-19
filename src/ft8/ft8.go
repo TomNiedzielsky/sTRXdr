@@ -34,7 +34,8 @@ static void ht_age(void){
 }
 static ftx_callsign_hash_interface_t hif={ .lookup_hash=ht_lookup, .save_hash=ht_add };
 
-typedef struct { char text[40]; float snr, dt, freq; uint8_t tones[FT8_NN]; } ft8w_res;
+typedef struct { char text[40]; float snr, dt, freq; uint8_t tones[FT4_NN]; } ft8w_res; // FT4_NN (105) > FT8_NN (79)
+static void enc_tones(int ft4,const uint8_t* payload,uint8_t* tones){ if(ft4) ft4_encode(payload,tones); else ft8_encode(payload,tones); }
 
 // SNR jak w WSJT-X: moc sygnału na nadanych tonach (po zdekodowaniu) względem szumu pasma (mediana wodospadu),
 // przeliczona na pasmo 2500 Hz. Dawniej score*0,5-24 – przy mocnych sygnałach nasycał się na ok. -8 dB.
@@ -45,19 +46,19 @@ static float wf_noise_db(const ftx_waterfall_t* wf){
   for(int v=0;v<256;v++){ c+=h[v]; if(c*2>=n) return (v-240)*0.5f; }
   return -120.0f;
 }
-static float cand_snr(const ftx_waterfall_t* wf,const ftx_candidate_t* c,const ftx_message_t* msg,float noise_db){
-  uint8_t tones[FT8_NN]; ft8_encode(msg->payload,tones);
+static float cand_snr(const ftx_waterfall_t* wf,const ftx_candidate_t* c,const ftx_message_t* msg,float noise_db,int ft4){
+  uint8_t tones[FT4_NN]; enc_tones(ft4,msg->payload,tones); int nn=ft4?FT4_NN:FT8_NN;
   int off=((c->time_offset*wf->time_osr+c->time_sub)*wf->freq_osr+c->freq_sub)*wf->num_bins+c->freq_offset;
   double ps=0; int n=0;
-  for(int k=0;k<FT8_NN;k++){ int b=c->time_offset+k; if(b<0||b>=wf->num_blocks) continue;
+  for(int k=0;k<nn;k++){ int b=c->time_offset+k; if(b<0||b>=wf->num_blocks) continue;
     ps+=pow(10.0,(wf->mag[off+k*wf->block_stride+tones[k]]-240)*0.05); n++; }
   if(!n) return -24.0f;
   double pn=pow(10.0,noise_db/10.0)/0.6931; // mediana rozkładu wykładniczego -> średnia
   double r=ps/n/pn-1.0; if(r<1e-3) r=1e-3;
   return (float)(10.0*log10(r)+SNR_CAL);
 }
-static int ft8w_decode(const float* sig, int n, ft8w_res* out, int maxOut, float fmin, float fmax, int age){
-  monitor_config_t cfg={ .f_min=fmin, .f_max=fmax, .sample_rate=12000, .time_osr=2, .freq_osr=2, .protocol=FTX_PROTOCOL_FT8 };
+static int ft8w_decode(const float* sig, int n, ft8w_res* out, int maxOut, float fmin, float fmax, int age, int ft4){
+  monitor_config_t cfg={ .f_min=fmin, .f_max=fmax, .sample_rate=12000, .time_osr=2, .freq_osr=2, .protocol=ft4?FTX_PROTOCOL_FT4:FTX_PROTOCOL_FT8 };
   monitor_t mon; monitor_init(&mon,&cfg);
   for(int p=0;p+mon.block_size<=n;p+=mon.block_size) monitor_process(&mon,sig+p);
   enum{MAXC=200, MAXD=60};
@@ -79,16 +80,16 @@ static int ft8w_decode(const float* sig, int n, ft8w_res* out, int maxOut, float
     char text[FTX_MAX_MESSAGE_LENGTH]; ftx_message_offsets_t off;
     if(ftx_message_decode(&msg,&hif,text,&off)!=FTX_MESSAGE_RC_OK) continue;
     strncpy(out[nd].text,text,39); out[nd].text[39]=0;
-    out[nd].snr=cand_snr(&mon.wf,c,&msg,noise_db); out[nd].dt=ts-0.5f; out[nd].freq=fr; ft8_encode(msg.payload,out[nd].tones); nd++;
+    out[nd].snr=cand_snr(&mon.wf,c,&msg,noise_db,ft4); out[nd].dt=ts-0.5f; out[nd].freq=fr; enc_tones(ft4,msg.payload,out[nd].tones); nd++;
   }
   monitor_free(&mon); if(age) ht_age(); // druga runda (age=0) nie postarza tablicy znaków
   return nd;
 }
-static int ft8w_encode(const char* text, uint8_t* tones){
+static int ft8w_encode(const char* text, uint8_t* tones, int ft4){
   ftx_message_t msg; ftx_message_init(&msg);
   ftx_message_rc_t rc=ftx_message_encode(&msg,&hif,text);
   if(rc!=FTX_MESSAGE_RC_OK) return -(int)rc-1;
-  ft8_encode(msg.payload,tones); return 0;
+  enc_tones(ft4,msg.payload,tones); return 0;
 }
 static void ft8w_remember(const char* cs){ // zapamietaj wlasny znak w tablicy hash
   ftx_message_t msg; ftx_message_init(&msg); char t[40]; snprintf(t,sizeof t,"CQ %s",cs); ftx_message_encode(&msg,&hif,t);
@@ -160,17 +161,23 @@ type raw struct {
 }
 
 // decodeOnce: jedna runda ft8_lib; age=false – bez postarzania tablicy skróconych znaków (druga runda tego samego okna)
-func decodeOnce(sig []float32, max int, age bool) []raw {
+func decodeOnce(sig []float32, max int, age bool) []raw { return decodeP(sig, max, age, false) }
+
+// decodeP: jedna runda ft8_lib dla FT8 albo FT4 (ft4=true: 105 symboli, sloty 7,5 s)
+func decodeP(sig []float32, max int, age, ft4 bool) []raw {
 	res := make([]C.ft8w_res, max)
-	a := C.int(0)
+	a, p4, nn := C.int(0), C.int(0), 79
 	if age {
 		a = 1
 	}
-	n := int(C.ft8w_decode((*C.float)(unsafe.Pointer(&sig[0])), C.int(len(sig)), &res[0], C.int(max), 100, 3000, a))
+	if ft4 {
+		p4, nn = 1, 105
+	}
+	n := int(C.ft8w_decode((*C.float)(unsafe.Pointer(&sig[0])), C.int(len(sig)), &res[0], C.int(max), 100, 3000, a, p4))
 	out := make([]raw, 0, n)
 	for i := 0; i < n; i++ {
 		r := res[i]
-		t := make([]byte, 79)
+		t := make([]byte, nn)
 		for k := range t {
 			t[k] = byte(r.tones[k])
 		}
@@ -183,7 +190,9 @@ func decodeOnce(sig []float32, max int, age bool) []raw {
 var ErrEncode = errors.New("nie da się zakodować wiadomości FT8")
 
 // Tones: 79 symboli (0–7) dla wiadomości tekstowej.
-func Tones(text string) ([]byte, error) {
+func Tones(text string) ([]byte, error) { return tonesP(text, false) }
+
+func tonesP(text string, ft4 bool) ([]byte, error) {
 	text = strings.ToUpper(strings.TrimSpace(text))
 	if text == "" || len(text) > 37 {
 		return nil, ErrEncode
@@ -192,8 +201,12 @@ func Tones(text string) ([]byte, error) {
 	defer mu.Unlock()
 	cs := C.CString(text)
 	defer C.free(unsafe.Pointer(cs))
-	t := make([]byte, 79)
-	if rc := C.ft8w_encode(cs, (*C.uint8_t)(unsafe.Pointer(&t[0]))); rc != 0 {
+	nn, p4 := 79, C.int(0)
+	if ft4 {
+		nn, p4 = 105, 1
+	}
+	t := make([]byte, nn)
+	if rc := C.ft8w_encode(cs, (*C.uint8_t)(unsafe.Pointer(&t[0])), p4); rc != 0 {
 		return nil, ErrEncode
 	}
 	return t, nil
@@ -212,8 +225,10 @@ func Remember(call string) {
 }
 
 // Synth: sygnał GFSK (BT=2, 6,25 Hz odstęp tonów, 0,16 s/symbol) z narastaniem/opadaniem, jak w ft8_lib gen_ft8.
-func Synth(tones []byte, f0 float64, rate int) []float32 {
-	const symT, bt = 0.16, 2.0
+func Synth(tones []byte, f0 float64, rate int) []float32 { return synthP(tones, f0, rate, 0.16, 2.0) }
+
+// synthP: GFSK h=1 z czasem symbolu symT i BT (FT8: 0,16 s / 2,0; FT4: 0,048 s / 1,0 – jak gen_ft8 w ft8_lib).
+func synthP(tones []byte, f0 float64, rate int, symT, bt float64) []float32 {
 	nspsym := int(0.5 + float64(rate)*symT)
 	nsym := len(tones)
 	nwave := nsym * nspsym

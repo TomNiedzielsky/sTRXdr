@@ -70,7 +70,7 @@ Object.assign(T.en,{open_url_err:"Could not open the page.",swrMin:"min",swrNoRf
 const V1D={specFr:45,sideW:340,uiScale:100,tips:true,drag:false,gStyle:"line",gCol:"auto",inten:100,bandMemB:{},cwMacros:null,ft8Macros:null,cabCat:"SINGLE-OP ALL LOW"};
 for(const k in V1D)if(P[k]===undefined)P[k]=JSON.parse(JSON.stringify(V1D[k]));
 const X=()=>(rig&&rig.x)||{};
-const digitalPL0=()=>/^(ft8|psk31|rtty|sstv|winlink)$/.test((window.v1&&v1.active)||(serverCfg&&serverCfg.modes&&serverCfg.modes.active)||"");
+const digitalPL0=()=>/^(ft8|ft4|psk31|rtty|sstv|winlink)$/.test((window.v1&&v1.active)||(serverCfg&&serverCfg.modes&&serverCfg.modes.active)||"");
 const catSet=v=>{if(!canTune()){showToast(L().cat_needed,true);return false}
   if(digitalPL0()&&/^PL/i.test(String(v))&&!/^PL;/.test(String(v))&&!/^PL001;/i.test(String(v)))v="PL001;";
   send({cmd:"cat",value:v});return true};
@@ -353,13 +353,13 @@ document.querySelectorAll("[title]").forEach(e=>{e.dataset.tip=e.title;e.removeA
  chat.addEventListener("click",e=>{const a=e.target.closest("abbr");if(!a)return;mx=e.clientX;my=e.clientY;cur=a.textContent;clearTimeout(tm);show(a)});}
 
 // ---------------- Panel boczny: CW/FT8 szerszy ----------------
-function sideWide(){document.body.classList.toggle("wide-side",["cw","ft8","sstv","psk31","rtty","js8"].includes(P.side))}
-const EMS=["cw","ft8","psk31","rtty","js8","sstv","fm","winlink"];
+function sideWide(){document.body.classList.toggle("wide-side",["cw","ft8","ft4","sstv","psk31","rtty","js8"].includes(P.side))}
+const EMS=["cw","ft8","ft4","psk31","rtty","js8","sstv","fm","winlink"];
 function emUI(){const em=EMS.includes(P.side);$("sideTabs").classList.toggle("em",em);if(em){P.emLast=P.side;$("emTab").dataset.v=P.side}else if(P.emLast)$("emTab").dataset.v=P.emLast;
   $("emTab").classList.toggle("on",em)}
 emUI();
 $("sideTabs").addEventListener("click",()=>setTimeout(emUI,0));
-$("sideTabs").addEventListener("click",()=>setTimeout(()=>{sideWide();if(P.side==="ft8")send({cmd:"ft8State"});if(P.side==="qmb")renderQMB();if(P.side==="fm"&&canTune())$("fmRead").click()},0));sideWide();
+$("sideTabs").addEventListener("click",()=>setTimeout(()=>{sideWide();if(P.side==="ft8"||P.side==="ft4")send({cmd:"ft8State"});if(P.side==="qmb")renderQMB();if(P.side==="fm"&&canTune())$("fmRead").click()},0));sideWide();
 
 // ---------------- QMB: 5 banków z opisem ----------------
 function renderQMB(){const q=(serverCfg&&serverCfg.qmb)||[];
@@ -411,13 +411,13 @@ setInterval(renderMiniLog,1500);
 
 // ---------------- Moduły CW / FT8: włączanie (ustawienia radia wg „conf”, powrót po wyłączeniu) ----------------
 function setActive(a){v1.active=a||"";if(serverCfg){serverCfg.modes=serverCfg.modes||{};serverCfg.modes.active=v1.active}
-  tgl("cwOn",v1.active==="cw");tgl("ft8On",v1.active==="ft8");if($("fmOn")){tgl("fmOn",v1.active==="fm");$("fmOn").textContent=lx(v1.active==="fm"?"modOff":"modOn")}$("cwOn").textContent=lx(v1.active==="cw"?"modOff":"modOn");$("ft8On").textContent=lx(v1.active==="ft8"?"modOff":"modOn");
+  tgl("cwOn",v1.active==="cw");window.ftTitle&&ftTitle();if($("fmOn")){tgl("fmOn",v1.active==="fm");$("fmOn").textContent=lx(v1.active==="fm"?"modOff":"modOn")}$("cwOn").textContent=lx(v1.active==="cw"?"modOff":"modOn");
   const mc=$("modeChip");mc.style.display=v1.active?"":"none";mc.textContent=v1.active.toUpperCase();mc.className="chip ok";
   const dig=digitalPL0();
   for(const id of ["xPl","xPl2"]){const el=$(id);if(el){el.disabled=dig;if(dig)el.value=1}}
   if(dig){if($("xPlV"))$("xPlV").textContent="1";if($("xPl2V"))$("xPl2V").textContent="1"}}
 $("cwOn").onclick=()=>{if(!canTune()){showToast(L().cat_needed,true);return}send({cmd:v1.active==="cw"?"modeExit":"modeEnter",value:"cw"})};
-$("ft8On").onclick=()=>{if(!canTune()){showToast(L().cat_needed,true);return}send({cmd:v1.active==="ft8"?"modeExit":"modeEnter",value:"ft8"})};
+$("ft8On").onclick=()=>{if(!canTune()){showToast(L().cat_needed,true);return}send({cmd:v1.active===ftMode?"modeExit":"modeEnter",value:ftMode})}; // 3.2.0: FT8 albo FT4 (ft4tab.js)
 if($("packLogs"))$("packLogs").onclick=()=>send({cmd:"packLogs"});
 function coSend(){const f=Math.max(10,Math.min(3200,Math.round((+$("coF").value||1000)/10)*10));$("coFV").textContent=f+" Hz";catSet("CO01"+String(f).padStart(4,"0")+";")}
 if($("coOn")){$("coOn").onchange=e=>{catSet("CO0000"+(e.target.checked?"01":"00")+";");if(e.target.checked)coSend()};$("coF").addEventListener("input",()=>$("coFV").textContent=$("coF").value+" Hz");$("coF").addEventListener("change",coSend)}
@@ -621,11 +621,11 @@ function ft8St(st){ft8.st=st||{};const s=ft8.st,L2=P.lang==="pl";const ntp=s.ntp
   $("ft8St").innerHTML=(s.dx?`DX <b>${esc(s.dx)}</b> ${esc(s.dxGrid||"")} · ${esc(s.step||"")} · ${L2?"raport":"rpt"} ${esc(s.rptS||"—")}/${esc(s.rptR||"—")}<br>`:"")+
     (s.txMsg?`TX: <b>${esc(s.txMsg)}</b> ${s.sending?`<span class="tx on">${lx("ft8Sending")}</span>`:s.txOn?`<span class="mini">${lx("ft8Wait")} (${s.txOdd?lx("odd"):lx("even")})</span>`:""}`:"")+
     (s.why?`<br><span class="mini">${lx("ft8NoTx")} ${esc(s.why)}</span>`:"")+(s.logged&&s.logged.length?`<br><span class="mini">LOG: ${s.logged.slice(-3).map(esc).join(", ")}</span>`:"")}
-$("ft8CQ").onclick=()=>{if(v1.active!=="ft8"){showToast(lx("needFt8"),true);return}send({cmd:"ft8CQ",odd:ft8.st.txOdd||false})};
+$("ft8CQ").onclick=()=>{if(v1.active!==ftMode){showToast(lx("needFt8").replace("FT8",ftName()),true);return}send({cmd:"ft8CQ",odd:ft8.st.txOdd||false})};
 $("ft8Halt").onclick=()=>send({cmd:"ft8Halt"});
 // 3.0.3 (t991u–t993u): „Dalej” po zakończonym QSO; akcja operatora (mysz, klawiatura, dotyk) kasuje watchdog obecności
 $("ft8Next").onclick=()=>send({cmd:"ft8Next"});
-{let at=0;const alive=()=>{const n=Date.now();if(v1.active==="ft8"&&n-at>15000){at=n;send({cmd:"ft8Alive"})}};["pointerdown","keydown","wheel"].forEach(e=>document.addEventListener(e,alive,{passive:true,capture:true}))}
+{let at=0;const alive=()=>{const n=Date.now();if(isFT(v1.active)&&n-at>15000){at=n;send({cmd:"ft8Alive"})}};["pointerdown","keydown","wheel"].forEach(e=>document.addEventListener(e,alive,{passive:true,capture:true}))}
 $("ft8Pres").onchange=()=>{const n=Math.max(1,Math.min(30,Math.round(+$("ft8Pres").value)||6));$("ft8Pres").value=n;send({cmd:"ft8Cfg",ft8:{Presence:n}})};
 $("rigClock").onclick=()=>send({cmd:"rigClock"});
 $("ft8Ret").onclick=()=>{const v=!(serverCfg&&serverCfg.ft8&&serverCfg.ft8.returnCq);send({cmd:"ft8Cfg",ft8:{ReturnCQ:v}});if(serverCfg&&serverCfg.ft8)serverCfg.ft8.returnCq=v;tgl("ft8Ret",v)};
@@ -862,7 +862,7 @@ const onMsg0=window.onMsg;
 window.onMsg=m=>{onMsg0&&onMsg0(m);
   switch(m.type){
     case "config":fillV1Cfg(m.config);fillSec(m.config);break;
-    case "mode":{const was=v1.active;setActive(m.active);if(m.active&&m.active!==was)showToast(lx(m.active==="cw"?"modeOnCw":m.active==="sstv"?"modeOnSstv":m.active==="fm"?"modeOnFm":"modeOnFt8"));else if(!m.active&&was)showToast(lx("modeOff"));if(m.active==="ft8")send({cmd:"ft8State"});if(m.active==="fm"&&was!=="fm"&&window.fmWant&&window.fmApply){window.fmWant=false;setTimeout(window.fmApply,300)}break}
+    case "mode":{const was=v1.active;setActive(m.active);if(m.active&&m.active!==was)showToast(lx(m.active==="cw"?"modeOnCw":m.active==="sstv"?"modeOnSstv":m.active==="fm"?"modeOnFm":"modeOnFt8").replace(m.active==="ft4"?/FT8(?!\s*conf)/:/^$/,"FT4"));else if(!m.active&&was)showToast(lx("modeOff"));if(isFT(m.active))send({cmd:"ft8State"});if(m.active==="fm"&&was!=="fm"&&window.fmWant&&window.fmApply){window.fmWant=false;setTimeout(window.fmApply,300)}break}
     case "cwRx":cwRx(m);break;
     case "cwSent":cwSent(m);break;
     case "toast":if(m.code==="ptt_err"||m.code==="cw_err")cwQStop();break;

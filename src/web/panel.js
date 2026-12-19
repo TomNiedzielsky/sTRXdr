@@ -94,7 +94,7 @@ function allowLeaveModule(from,to){
   if(from===to)return true;
   const act=serverCfg&&serverCfg.modes&&serverCfg.modes.active||"";
   if(!act)return true;
-  const tab={cw:"cw",ft8:"ft8",sstv:"sstv",psk31:"psk31",rtty:"rtty",js8:"js8",fm:"fm",winlink:"winlink"}[act];
+  const tab={cw:"cw",ft8:"ft8",ft4:"ft4",sstv:"sstv",psk31:"psk31",rtty:"rtty",js8:"js8",fm:"fm",winlink:"winlink"}[act];
   if(tab&&tab===from){
     if(!confirm(lx("leaveMod")))return false;
     send({cmd:"modeExit"});

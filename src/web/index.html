@@ -116,7 +116,16 @@
 </main>
 <div id="sideH" class="sideH"></div>
 <aside id="side">
-  <div class="tabs" id="sideTabs"><button data-v="dx">DX</button><button data-v="audio">AUDIO</button><button data-v="tx">TX</button><button data-v="cw" id="emTab" data-i="emTab">EMISJE</button><button data-v="qmb">QMB</button><button data-v="log">LOG</button><div class="subtabs" id="emTabs"><button data-v="cw">CW</button><button data-v="ft8">FT8</button><button data-v="psk31">PSK31</button><button data-v="rtty">RTTY</button><button data-v="sstv">SSTV</button><button data-v="fm">FM 10 m</button><button data-v="winlink">WINLINK</button></div></div>
+  <div class="tabs" id="sideTabs"><button data-v="dx">DX</button><button data-v="pskr" data-ti="pkrTab">PSKR</button><button data-v="audio">AUDIO</button><button data-v="tx">TX</button><button data-v="cw" id="emTab" data-i="emTab">EMISJE</button><button data-v="qmb">QMB</button><button data-v="log">LOG</button><div class="subtabs" id="emTabs"><button data-v="cw">CW</button><button data-v="ft8">FT8</button><button data-v="ft4">FT4</button><button data-v="psk31">PSK31</button><button data-v="rtty">RTTY</button><button data-v="sstv">SSTV</button><button data-v="fm">FM 10 m</button><button data-v="winlink">WINLINK</button></div></div>
+  <!-- 3.2.0: PSK Reporter / RBN – kto mnie słyszy (pskr.js) -->
+  <div class="pane" id="pane-pskr">
+    <div class="mhd"><b>PSK Reporter · RBN</b><span class="sp"></span><button class="btn sm tog" id="pkrOn" data-i="pkrOn">Włącz</button><button class="btn sm" id="pkrMap" data-ti="pkrMapT">🗺 <span data-i="dxMapB">Mapa</span> <b class="mono" id="pkrMapN"></b></button></div>
+    <p class="hint" id="pkrHintP" data-i="pkrHint" style="margin:6px 8px">Kto na świecie odbiera Twój sygnał.</p>
+    <div class="arow"><span class="seg sm" id="pkrBand"><button data-v="cur" data-i="pkrCur">bieżące pasmo</button><button data-v="all" data-i="pkrAll">wszystkie</button></span><span class="mini" id="pkrSum"></span></div>
+    <div class="mini" id="pkrSt" style="padding:0 8px"></div>
+    <div class="pkrcols mono"><span>UTC</span><span data-i="pkrRx">Odbiorca</span><span>dB</span><span>km</span><span data-i="pkrBandL">Pasmo</span><span data-i="pkrCty">Kraj</span></div>
+    <div class="ft8list mono" id="pkrList"></div>
+  </div>
   <!-- DX -->
   <div class="pane" id="pane-dx">
     <div class="fbar">
@@ -242,7 +251,7 @@
   </div>
   <!-- FT8 -->
   <div class="pane" id="pane-ft8">
-    <div class="mhd"><b>FT8</b><span class="mini mono" id="ft8Clock"></span><span class="sp"></span><button class="btn sm tog" id="ft8On" data-i="modOn">Włącz moduł</button><button class="btn sm" id="ft8MapBtn" data-ti="ft8MapT">🗺 <span data-i="dxMapB">Mapa</span> <b class="mono" id="ft8MapN"></b></button><button class="btn sm" id="ft8ConfBtn" data-i="ft8ConfL">Ustawienia FT8</button></div>
+    <div class="mhd"><b id="ft8Title">FT8</b><span class="mini mono" id="ft8Clock"></span><span class="sp"></span><button class="btn sm tog" id="ft8On" data-i="modOn">Włącz moduł</button><button class="btn sm" id="ft8MapBtn" data-ti="ft8MapT">🗺 <span data-i="dxMapB">Mapa</span> <b class="mono" id="ft8MapN"></b></button><button class="btn sm" id="ft8ConfBtn" data-i="ft8ConfL">Ustawienia FT8</button></div>
     <canvas id="ft8Wf" height="90"></canvas>
     <div class="ft8cols mono"><span>UTC</span><span>dB</span><span>DT</span><span>Hz</span><span data-i="msg">Komunikat</span></div>
     <div class="ft8list mono" id="ft8List"></div>
@@ -251,6 +260,7 @@
     <div class="macros" id="ft8Macros"></div>
   </div>
   <!-- SSTV (1.0.3) -->
+  <div class="pane" id="pane-ft4"></div>
   <div class="pane" id="pane-sstv">
     <div class="mhd"><b>SSTV</b><span class="mini mono" id="sstvSt"></span><span class="sp"></span><button class="btn sm tog" id="sstvOn" data-i="modOn">Włącz moduł</button><button class="btn sm" id="sstvConfBtn" data-i="sstvConfL">Ustawienia SSTV</button></div>
     <div class="sstvBox">
@@ -705,6 +715,8 @@
 <script src="panel.js"></script>
 <script src="sweepui.js"></script>
 <script src="v1.js"></script>
+<script src="ft4tab.js"></script>
+<script src="pskr.js"></script>
 <script src="afgain.js"></script>
 <script src="rfsql.js"></script>
 <script src="slval.js"></script>

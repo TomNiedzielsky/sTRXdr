@@ -52,6 +52,7 @@ type cmdX struct {
 	Radio  *RadioConf  `json:"radio"`  // sTRXdr: Ustawienia → Radio
 	Stats  *StatsSet   `json:"stats"`  // 3.0.5: anonimowe statystyki (stats.go)
 	CatSrv *CatSrvConf `json:"catSrv"` // 3.2.0: serwer CAT (catsrv.go)
+	Pskr   *PskrConf   `json:"pskr"`   // 3.2.0: PSK Reporter / RBN (pskr.go)
 }
 
 // handleCmdX: zwraca true, gdy polecenie obsłużone.
@@ -210,6 +211,16 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		}
 		statsApply(*x.Stats)
 		reply(jsonMsg(map[string]any{"type": "config", "config": PublicConfig(c.Local)}))
+	case "pskrGet": // 3.2.0: kto mnie słyszy (pskr.go)
+		reply(jsonMsg(pskr.msg()))
+	case "pskrCfg":
+		if x.Pskr == nil {
+			return true
+		}
+		on := x.Pskr.On
+		setConfig(func(cc *Config) { cc.Pskr.On = on })
+		pskr.Apply()
+		clients.Broadcast(jsonMsg(pskr.msg()))
 	case "catSrvCfg": // 3.2.0: serwer CAT – włącznik i port, tylko z komputera przy radiu
 		if !c.Local || x.CatSrv == nil {
 			reply(toast("local_only", m.Cmd))
@@ -245,7 +256,7 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		_ = os.MkdirAll(logiDir(), 0o755)
 		openFolder(logiDir())
 	case "modeEnter":
-		if m.Value != "cw" && m.Value != "ft8" && m.Value != "sstv" && m.Value != "psk31" && m.Value != "rtty" && m.Value != "fm" {
+		if m.Value != "cw" && !isFTMode(m.Value) && m.Value != "sstv" && m.Value != "psk31" && m.Value != "rtty" && m.Value != "fm" {
 			return true
 		}
 		go func() {

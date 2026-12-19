@@ -223,6 +223,7 @@ func setupRuntime(h *Hub) {
 	})
 	pttRunOnce.Do(func() { go ptt.Run(nil) }) // jeden watchdog na program (setupRuntime bywa wołane ponownie w testach)
 	setupFT8()
+	setupPskr()
 }
 
 var pttRunOnce sync.Once

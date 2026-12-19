@@ -15,6 +15,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"sq9tn/strxdr/ft8"
@@ -49,6 +50,7 @@ type FT8State struct {
 	Why     string   `json:"why,omitempty"` // dlaczego nie nadaje (warunki radia)
 	NTP     any      `json:"ntp"`
 	Logged  []string `json:"logged,omitempty"`
+	Proto   string   `json:"proto"`          // 3.2.0: „FT8” / „FT4”
 	Next    bool     `json:"next,omitempty"` // 3.0.3 (t991u): QSO zakończone – automat czeka na „Dalej”
 }
 
@@ -72,9 +74,10 @@ type FT8Engine struct {
 	seen      map[int64]map[string]bool
 	pm        sync.Mutex
 	pn        int
-	cqPref    string    // 2.0.2: ostatni wariant CQ / CQ DX / CQ POTA
-	alive     time.Time // 3.0.3 (t992u): ostatnia akcja operatora (watchdog obecności)
-	cqNext    bool      // 2.0.4: po zakończonym QSO wróć do CQ dopiero przy decyzji o następnym slocie (nie w trakcie nadawania)
+	cqPref    string                  // 2.0.2: ostatni wariant CQ / CQ DX / CQ POTA
+	alive     time.Time               // 3.0.3 (t992u): ostatnia akcja operatora (watchdog obecności)
+	proto     atomic.Pointer[ftProto] // 3.2.0: FT8 albo FT4 (ftproto.go)
+	cqNext    bool                    // 2.0.4: po zakończonym QSO wróć do CQ dopiero przy decyzji o następnym slocie (nie w trakcie nadawania)
 }
 
 const (
@@ -161,6 +164,7 @@ func (e *FT8Engine) State() FT8State {
 	defer e.mu.Unlock()
 	s := e.st
 	s.NTP = ntpInfo()
+	s.Proto = e.pr().Name
 	return s
 }
 
@@ -172,21 +176,22 @@ func (e *FT8Engine) Push(pcm []int16) {
 		return
 	}
 	now := e.clock()
-	slot := now.Unix() / 15 * 15
+	slot := e.slotOf(now)
+	n := e.slotN()
 	if slot != e.slot {
 		prev, prevSlot := e.raw, e.slot
 		e.slot = slot
 		// wyrównanie: ile próbek od początku slotu przed tym blokiem
-		pos := int(now.Sub(time.Unix(slot, 0)).Seconds()*16000) - len(pcm)
+		pos := int(now.Sub(e.slotStart(slot)).Seconds()*16000) - len(pcm)
 		if pos < 0 {
 			pos = 0
 		}
-		if pos > 16000*3 { // start w połowie slotu – czekamy na pełny
+		if pos > n/5 { // start w połowie slotu – czekamy na pełny
 			e.raw = nil
 		} else {
-			e.raw = make([]int16, pos, 16000*15)
+			e.raw = make([]int16, pos, n)
 		}
-		if prevSlot != 0 && len(prev) > 16000*11 {
+		if prevSlot != 0 && len(prev) > n*11/15 {
 			// końcowe przejście całego slotu: tylko dekody, których early decode nie znalazł (późne sygnały)
 			e.decStart()
 			go func() { defer e.decEnd(); e.decode(prevSlot, prev, true) }()
@@ -197,9 +202,9 @@ func (e *FT8Engine) Push(pcm []int16) {
 			}
 		}
 	}
-	if e.raw != nil && len(e.raw) < 16000*15 {
+	if e.raw != nil && len(e.raw) < n {
 		e.raw = append(e.raw, pcm...)
-		if e.earlySlot != slot && len(e.raw) >= ft8EarlySamples {
+		if e.earlySlot != slot && len(e.raw) >= e.pr().Early {
 			e.earlySlot = slot
 			snap := e.raw[:len(e.raw):len(e.raw)]
 			e.decStart()
@@ -214,12 +219,13 @@ func (e *FT8Engine) decode(slot int64, raw []int16, final bool) {
 	for i, v := range raw {
 		f[i] = float32(v) / 32768
 	}
+	p := e.pr()
 	s12 := ft8.Resample(f, 16000, ft8.SampleRate)
-	if len(s12) > 15*ft8.SampleRate {
-		s12 = s12[:15*ft8.SampleRate]
+	if mx := int(p.Per.Milliseconds()) * ft8.SampleRate / 1000; len(s12) > mx {
+		s12 = s12[:mx]
 	}
 	t0 := time.Now()
-	dec := ft8.DecodeSlot(s12)
+	dec := p.Decode(s12)
 	me := myCall()
 	band := ""
 	if e.freq != nil {
@@ -244,14 +250,14 @@ func (e *FT8Engine) decode(slot int64, raw []int16, final bool) {
 		if final && dup {
 			continue
 		}
-		m := FT8Msg{Decode: d, Slot: slot, Odd: (slot/15)%2 == 1}
+		m := FT8Msg{Decode: d, Slot: slot, Odd: e.odd(slot)}
 		parseFT8(&m, me)
 		if m.From != "" {
 			if ent, ok := LookupEntity(m.From); ok {
 				m.Cty = ent.Name
 			}
 			if band != "" {
-				m.Dupe = len(logbook.Find(func(q QSO) bool { return q.Call == m.From && q.Band == band && q.Mode == "FT8" })) > 0
+				m.Dupe = len(logbook.Find(func(q QSO) bool { return q.Call == m.From && q.Band == band && q.Mode == p.Name })) > 0
 			}
 		}
 		out = append(out, m)
@@ -263,7 +269,7 @@ func (e *FT8Engine) decode(slot int64, raw []int16, final bool) {
 	if final {
 		tag = " (późne)"
 	}
-	log.Printf("FT8 %s: %d dekodów%s (%d ms)", time.Unix(slot, 0).UTC().Format("150405"), len(out), tag, time.Since(t0).Milliseconds())
+	log.Printf("%s %s: %d dekodów%s (%d ms)", p.Name, e.slotStart(slot).UTC().Format("150405.0"), len(out), tag, time.Since(t0).Milliseconds())
 	e.mu.Lock()
 	e.recent = append(e.recent, out...)
 	if len(e.recent) > 400 {
@@ -579,7 +585,7 @@ func (e *FT8Engine) logLocked() {
 			return
 		}
 	}
-	q := QSO{Call: e.st.DX, Mode: "FT8", RstS: e.st.RptS, RstR: e.st.RptR, Grid: e.st.DXGrid}
+	q := QSO{Call: e.st.DX, Mode: e.pr().Name, RstS: e.st.RptS, RstR: e.st.RptR, Grid: e.st.DXGrid}
 	if e.freq != nil {
 		q.Freq = e.freq() + uint32(e.st.TxHz)
 	}
@@ -617,7 +623,7 @@ func (e *FT8Engine) afterSend(slot int64) {
 // plan: decyzja TX dla slotu (po dekodzie poprzedniego slotu). ok=false → nic nie nadajemy.
 func (e *FT8Engine) plan(slot int64) (msg string, hz int, ok bool) {
 	e.mu.Lock()
-	want := e.active && e.st.TxOn && e.st.TxMsg != "" && ((slot/15)%2 == 1) == e.st.TxOdd
+	want := e.active && e.st.TxOn && e.st.TxMsg != "" && e.odd(slot) == e.st.TxOdd
 	if want && ft8Waiting(e.st.Step) && e.st.Tries >= ft8MaxTx { // watchdog: ft8MaxTx emisji bez odpowiedzi
 		// 3.0.3 (t991u): także przy Auto TX sekwencja staje (wcześniej powrót do CQ) – dalej po „Dalej”
 		e.st.TxOn, e.st.Next = false, true
@@ -648,10 +654,11 @@ func (e *FT8Engine) plan(slot int64) (msg string, hz int, ok bool) {
 func (e *FT8Engine) txLoop() {
 	for {
 		now := ntpNow()
-		next := now.Truncate(15 * time.Second).Add(15 * time.Second)
+		p := e.pr()
+		next := e.slotStart(e.slotOf(now)).Add(p.Per)
 		// decyzja 400 ms przed slotem; audio startuje dopiero 0,5 s po slocie, więc jest zapas
 		time.Sleep(time.Until(next.Add(-400*time.Millisecond - time.Duration(ntpOffsetNs.Load()))))
-		slot := next.Unix()
+		slot := e.slotOf(next)
 		e.waitDecode(600 * time.Millisecond) // early decode kończy się ~1,5 s wcześniej; to tylko zabezpieczenie
 		sent, tried := "", ""
 		msg, hz, ok := e.plan(slot)
@@ -666,7 +673,7 @@ func (e *FT8Engine) txLoop() {
 		// 2.0.4: późny start jak w WSJT-X – jeśli w pierwszych 1,5 s mojego slotu zmieni się wiadomość
 		// (kliknięcie stacji, końcowy dekod poprzedniego slotu, przejście sekwencji), nadaj od razu nową
 		// zamiast dokańczać nieaktualną (np. CQ DX zamiast raportu).
-		for ntpNow().Before(next.Add(ft8LateStart)) {
+		for ntpNow().Before(next.Add(p.Late)) {
 			time.Sleep(100 * time.Millisecond)
 			m, h := e.lateMsg(slot, sent)
 			if m == "" || m == tried {
@@ -693,7 +700,7 @@ func (e *FT8Engine) txLoop() {
 func (e *FT8Engine) lateMsg(slot int64, sent string) (string, int) {
 	e.mu.Lock()
 	defer e.mu.Unlock()
-	if !e.active || !e.st.TxOn || e.st.TxMsg == "" || e.st.TxMsg == sent || ((slot/15)%2 == 1) != e.st.TxOdd {
+	if !e.active || !e.st.TxOn || e.st.TxMsg == "" || e.st.TxMsg == sent || e.odd(slot) != e.st.TxOdd {
 		return "", 0
 	}
 	if (ft8Waiting(e.st.Step) && e.st.Tries >= ft8MaxTx) || e.absentLocked() {
@@ -704,7 +711,8 @@ func (e *FT8Engine) lateMsg(slot int64, sent string) (string, int) {
 
 // emit: koduje i wysyła emisję FT8 do hosta audio (start = chwila rozpoczęcia audio wg zegara NTP).
 func (e *FT8Engine) emit(slot int64, msg string, hz int, start time.Time) bool {
-	tones, err := ft8.Tones(msg)
+	p := e.pr()
+	tones, err := p.Tones(msg)
 	if err != nil {
 		e.mu.Lock()
 		e.st.Why = "nie da się zakodować: " + msg
@@ -712,7 +720,7 @@ func (e *FT8Engine) emit(slot int64, msg string, hz int, start time.Time) bool {
 		e.mu.Unlock()
 		return false
 	}
-	w := ft8.Synth(tones, float64(hz), 16000)
+	w := p.Synth(tones, float64(hz), 16000)
 	pcm := make([]byte, 1+8+2*len(w))
 	pcm[0] = 'T'
 	binary.LittleEndian.PutUint64(pcm[1:], uint64(start.Sub(ntpNow()).Milliseconds())) // opóźnienie startu w ms (zegar NTP)
@@ -733,7 +741,7 @@ func (e *FT8Engine) emit(slot int64, msg string, hz int, start time.Time) bool {
 	}
 	e.afterSend(slot)
 	go func() {
-		time.Sleep(14 * time.Second)
+		time.Sleep(p.TxLen)
 		e.mu.Lock()
 		if e.lastTX == slot {
 			e.st.Sending = false

@@ -64,7 +64,7 @@ func holdDigitalPL0() bool {
 // digitalMode: moduły cyfrowe (DATA-U, PROC LEVEL 1 = PL001 przez cały czas pracy modułu).
 func digitalMode(mode string) bool {
 	switch mode {
-	case "ft8", "sstv", "psk31", "rtty", "winlink":
+	case "ft8", "ft4", "sstv", "psk31", "rtty", "winlink":
 		return true
 	}
 	return false
@@ -84,7 +84,7 @@ func modeConf(mode string) map[string]string {
 	c := getConfig()
 	var m map[string]string
 	switch mode {
-	case "ft8", "winlink": // 2.2.0: Winlink (ARDOP) – te same ustawienia radia co FT8 (DATA-U, modulacja z USB)
+	case "ft8", "ft4", "winlink": // 3.2.0: FT4 jak FT8; 2.2.0: Winlink (ARDOP) – te same ustawienia radia co FT8 (DATA-U, modulacja z USB)
 		m = c.Modes.FT8Conf
 		if len(m) == 0 {
 			m = defaultFT8Conf()
@@ -333,7 +333,8 @@ func ModeEnter(mode string) error {
 	} else {
 		setConfig(func(c *Config) { c.Modes.Active = mode })
 	}
-	if mode == "ft8" {
+	if isFTMode(mode) { // 3.2.0: FT4 = ten sam silnik, inne sloty
+		ft8e.SetProto(mode)
 		ft8e.Start()
 	}
 	if mode == "cw" {
@@ -424,7 +425,7 @@ func ModeExit() {
 
 func modeExitLocked() {
 	c := getConfig()
-	if c.Modes.Active == "ft8" || ft8e.Active() {
+	if isFTMode(c.Modes.Active) || ft8e.Active() {
 		ft8e.Halt()
 		ft8e.Stop()
 	}

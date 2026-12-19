@@ -6,9 +6,9 @@
 // oknie, więc nadawanie działa jak w panelu; EMISJE = bieżący moduł z przełącznikiem w nagłówku kolumny – zmiana modułu
 // przechodzi przez allowLeaveModule (jeden moduł emisji naraz). Decyzja Tomka 18.12: nic samo – zakładka trafia na
 // tablicę tylko po kliknięciu jej przycisku (bez zapamiętywania układu).
-const BOARD_TABS=["dx","audio","tx","em","qmb","log"];
-const BOARD_EMS=["cw","ft8","psk31","rtty","sstv","fm","winlink"]; // moduły emisji z własnym panelem (jak #emTabs)
-function boardNext(list,m){return list.includes(m)?list.filter(x=>x!==m):list.concat(m)} // dodaj / zabierz (kolejność = kolejność kolumn)
+const BOARD_TABS=["audio","dx","pskr","tx","em","qmb","log"]; // 3.2.0: AUDIO zawsze pierwsza (prośba Tomka 19.12), PSK Reporter obok DX
+const BOARD_EMS=["cw","ft8","ft4","psk31","rtty","sstv","fm","winlink"]; // moduły emisji z własnym panelem (jak #emTabs)
+function boardNext(list,m){const l=list.includes(m)?list.filter(x=>x!==m):list.concat(m);return l.includes("audio")?["audio"].concat(l.filter(x=>x!=="audio")):l} // dodaj / zabierz (kolejność kolumn = kolejność kliknięć, AUDIO zawsze pierwsza)
 function boardPane(m,emLast){return m==="em"?(BOARD_EMS.includes(emLast)?emLast:"cw"):m} // „em” = panel bieżącego modułu emisji
 // czy panel zakładki jest widoczny: wybrany w prawym panelu albo leży na tablicy (odświeżanie co sekundę itp.)
 function paneVis(m){if(typeof P!=="undefined"&&P.side===m)return true;const p=typeof document!=="undefined"&&document.getElementById("pane-"+m);return !!(p&&p.closest&&p.closest("#modBoard"))}
@@ -23,7 +23,7 @@ else if(!MODV)window.addEventListener("DOMContentLoaded",()=>{
   const emName=e=>(document.querySelector('#emTabs [data-v="'+e+'"]')||{}).textContent||e;
   const refresh=id=>{if(id==="log"&&typeof loadLog==="function")loadLog();if(id==="qmb"&&typeof renderQMB==="function")renderQMB();
     if(id==="tx"&&typeof renderEqFromX==="function"){renderEqFromX(X());eqUI();drawSwr()}
-    if(id==="ft8")send({cmd:"ft8State"});if(id==="sstv")send({cmd:"sstvList"});if(id==="winlink"&&typeof wlTick==="function")wlTick().then(wlLoadBox)};
+    if(id==="ft8"||id==="ft4")send({cmd:"ft8State"});if(id==="sstv")send({cmd:"sstvList"});if(id==="winlink"&&typeof wlTick==="function")wlTick().then(wlLoadBox)};
   let cur=[],curP=[];
   const firstFree=()=>[...document.querySelectorAll("#sideTabs>button")].find(x=>x.dataset.v&&!x.classList.contains("bdHid")&&!x.classList.contains("modHid"));
   const place=list=>{ // układa tablicę według listy; reszta paneli wraca do prawego panelu

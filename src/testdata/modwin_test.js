@@ -29,7 +29,7 @@ ok(modSnapStep(st,null,T,9000)==="","brak danych z okna modułu");
 for(const t of ["tx","cw","ft8","psk31","rtty","sstv","fm","winlink"])ok(!MOD_TABS.includes(t),"nie do odczepienia: "+t);
 ok(MOD_TABS.includes("audio")&&MOD_TABS.includes("dx"),"AUDIO i DX do odczepienia");
 // etap 2b: tablica zakładek – klik dodaje kolumnę na końcu, drugi klik ją zabiera
-const {boardNext}=require("../web/modboard.js");let L=boardNext([],"dx");L=boardNext(L,"audio");ok(L.join()==="dx,audio","dodaj "+L);
+const {boardNext}=require("../web/modboard.js");let L=boardNext([],"dx");L=boardNext(L,"audio");ok(L.join()==="audio,dx","dodaj – AUDIO zawsze pierwsza (3.2.0) "+L);L=boardNext(L,"log");ok(L.join()==="audio,dx,log","dalej w kolejności kliknięć "+L);L=boardNext(L,"log");
 L=boardNext(L,"dx");ok(L.join()==="audio","zabierz "+L);
 // 3.1.0 (decyzja Tomka 18.12): zakładki SWEEP nie ma w prawym panelu ani wśród modułów; zapisana „sweep” → DX
 {const fs=require("fs"),html=fs.readFileSync(__dirname+"/../web/index.html","utf8"),pj=fs.readFileSync(__dirname+"/../web/panel.js","utf8");
@@ -37,7 +37,8 @@ L=boardNext(L,"dx");ok(L.join()==="audio","zabierz "+L);
  ok(/if\(P\.side==="sweep"\)P\.side="dx";\ntabs\("sideTabs"/.test(pj),"brak przejścia zapisanej zakładki sweep → dx przed tabs()")}
 // prośba Tomka 18.12: tablica – wszystkie zakładki (z TX i EMISJAMI), bez SWEEP; EMISJE = panel bieżącego modułu
 {const {BOARD_TABS,boardPane}=require("../web/modboard.js");
- ok(BOARD_TABS.join()==="dx,audio,tx,em,qmb,log","zakładki tablicy "+BOARD_TABS);
+ ok(BOARD_TABS.join()==="audio,dx,pskr,tx,em,qmb,log","zakładki tablicy (3.2.0: AUDIO pierwsza, PSK Reporter) "+BOARD_TABS);
+ ok(require("../web/modboard.js").BOARD_EMS.includes("ft4"),"FT4 w emisjach tablicy");
  ok(boardPane("em","ft8")==="ft8"&&boardPane("em",undefined)==="cw"&&boardPane("em","dx")==="cw"&&boardPane("tx","ft8")==="tx","panel EMISJI");
  const fs=require("fs"),w=__dirname+"/../web/";for(const [f,re] of [["rtty.js",/paneVis\("rtty"\)/],["v1.js",/paneVis\("cw"\)/],["v1.js",/paneVis\("tx"\)/],["winlink.js",/paneVis\("winlink"\)/]])
   ok(re.test(fs.readFileSync(w+f,"utf8")),"odświeżanie panelu na tablicy: "+f+" "+re)}

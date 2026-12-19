@@ -192,6 +192,8 @@ func adifModeSub(mode string) (string, string) {
 		return "SSB", m
 	case "SSB":
 		return "SSB", ""
+	case "FT4": // ADIF 3.1: FT4 to submode MFSK
+		return "MFSK", "FT4"
 	default:
 		return mode, ""
 	}
