@@ -77,6 +77,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   `web/blackbox.js`, 9 języków, instrukcje PL/EN). Sprawdzone w Chromium ze sztucznym mikrofonem. **Do oceny Tomka na radiu.**
   Później: skrzynka na telefonie, skrót klawiszowy, napisy z mowy (3.3).
 - **Statystyki 18.12 (wgrane):** wykresy w czasie, karta „Dla sponsora” (opis PL/EN), okres do „od początku” – `netlify/lib/wzrost.mts`, `strona/staty/wzrost.js`. Dane w Netlify Blobs (magazyn `staty`) – wgranie strony ich nie kasuje; kod tylko dopisuje.
+- **Źródła wejść (19.12, wgrane za zgodą Tomka):** `srcGroup` w `netlify/lib/staty.mts` (host z `document.referrer` → facebook/google/…/direct), karta „Skąd przychodzą”; bez znaczników `?z=` (decyzja Tomka). Jedno wejście „facebook” 19.12 = test Claude.
 - **Strona dla Google (18.12, wgrane za zgodą Tomka, commit 4460e6a):** `sitemap.xml`, `Sitemap:` w robots.txt, opis JSON-LD
   (`softwareVersion` = latest.json, test w `strona.test.mts`), tytuł/opis ze słowami „ham radio control software”, modele radiów,
   karta „Widmo 3D”. **Search Console założone 18.12** (konto Tomka, prefiks URL, tag HTML w index.html – nie usuwać; sitemap przesłana i odczytana); film YouTube z 3D;
