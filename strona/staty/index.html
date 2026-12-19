@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Prywatna strona statystyk sTRXdr (3.0.5): dane z /api/panel (netlify/functions/panel.mts), wymaga hasła.
-     Wykresy w czasie i karta „Dla sponsora”: wzrost.js. Licznik dzienny (karta na górze): dzien.js.
+     Wykresy w czasie i karta „Dla sponsora”: wzrost.js. Licznik dzienny (karta na górze): dzien.js. Wykres godzinowy: godziny.js.
      Hasło trzymane tylko w tej karcie przeglądarki (sessionStorage). Strona wyłączona z wyszukiwarek. -->
 <html lang="pl">
 <head>
@@ -22,6 +22,7 @@ button,select,input{font:inherit;color:var(--tx);background:var(--card);border:1
 button{cursor:pointer}button:hover{border-color:var(--mut)}
 #login{max-width:360px;margin:12vh auto;display:grid;gap:12px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+#hSel button.on{border-color:var(--web);color:var(--web)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .wide{grid-column:1/-1}
 .tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px}
@@ -66,6 +67,11 @@ pre{white-space:pre-wrap;background:#0b0e12;border:1px solid var(--line);border-
   <div class="grid">
     <div class="card wide"><h2><span class="key" style="background:var(--web)"></span>Wejścia na stronę – dziennie</h2><div id="lnVisit"></div></div>
     <div class="card wide"><h2><span class="key" style="background:var(--dl)"></span>Kliknięcia „Pobierz” na stronie – dziennie</h2><div id="lnDl"></div></div>
+    <div class="card wide"><h2><span class="key" style="background:var(--web)"></span>Wejścia <span class="key" style="background:var(--dl);margin-left:8px"></span>„Pobierz” – o której godzinie</h2>
+      <div id="hSel"><button data-h="today">Dziś</button> <button data-h="yday">Wczoraj</button> <button data-h="all">Cały okres</button> <span class="mut small" id="hSum"></span></div>
+      <div id="hChart"></div>
+      <p class="mut small">Godziny czasu polskiego. Godzinę zapisujemy od 19.12.2026 – starsze wejścia nie wchodzą do tego wykresu.
+        „Cały okres” = suma z okresu wybranego na górze: widać, o której ludzie najczęściej zaglądają.</p></div>
     <div class="card wide"><h2><span class="key" style="background:var(--app)"></span>Działające instalacje programu – dziennie</h2><div id="lnApp"></div></div>
     <div class="card wide"><h2><span class="key" style="background:var(--app)"></span>Wszystkie instalacje – narastająco od początku</h2><div id="lnTotal"></div></div>
   </div>
@@ -90,6 +96,7 @@ pre{white-space:pre-wrap;background:#0b0e12;border:1px solid var(--line);border-
 <div id="tip"></div>
 <script src="wzrost.js"></script>
 <script src="dzien.js"></script>
+<script src="godziny.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -119,7 +126,7 @@ function render(d){
     .map(([n,l])=>`<div class="card tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
   table("tVer",d.app.version);table("tRadio",d.app.radio,radio);table("tOs",d.app.os,sys);table("tCountry",d.app.country,kraj);table("tCrash",d.app.crashes);
   table("tFile",d.web.dlFile,f=>PLIK[f]||f,1);table("tSrc",d.web.visitSrc||[],z=>ZRODLO[z]||z,1);table("tVc",d.web.visitCountry,kraj,1);table("tDc",d.web.dlCountry,kraj,1);
-  renderGrowth(d);renderDaily(d);
+  renderGrowth(d);renderDaily(d);renderHours(d);
   $("tGh").innerHTML=d.github.length?"<table>"+d.github.map(r=>`<tr><td><b>${esc(r.tag)}</b> <span class="mut small">${esc(r.date)}</span><br><span class="mut small">${r.files.map(f=>esc(f[0])+": "+f[1]).join(" · ")}</span></td><td class="v">${r.total}</td></tr>`).join("")+"</table>"
     :'<span class="mut small">brak wydań na GitHubie (albo GitHub chwilowo nie odpowiada)</span>';
 }

@@ -1,13 +1,14 @@
 // panel.mts: dane dla prywatnej strony statystyk (strona/staty/). Wymaga hasła w nagłówku „x-haslo”.
 // W repozytorium jest tylko odcisk SHA-256 hasła (20 losowych znaków – nie do odgadnięcia), samo hasło ma Tomek.
 // Zmiana hasła: nowy odcisk w HASLO_SHA256 i ponowne wgranie strony.
-// Zwraca zestawienie z ostatnich dni (lib/zestawienie.mts) i liczby pobrań z GitHub Releases (pamiętane 30 min).
+// Zwraca zestawienie z ostatnich dni (lib/zestawienie.mts), godziny wejść (lib/godziny.mts) i liczby pobrań z GitHub Releases (pamiętane 30 min).
 import type { Config } from "@netlify/functions"
 import { getStore } from "@netlify/blobs"
 import { createHash, timingSafeEqual } from "node:crypto"
 import { STORE, day } from "../lib/staty.mts"
 import { lastDays, summarize, releasesSummary, dailyRows } from "../lib/zestawienie.mts"
 import { growth } from "../lib/wzrost.mts"
+import { hourly } from "../lib/godziny.mts"
 
 const REPO = "TomNiedzielsky/sTRXdr"
 const START = "2026-12-17" // pierwszy dzień zbierania statystyk (wydanie 3.0.5)
@@ -46,7 +47,7 @@ export default async (req: Request) => {
   const [app, web, gh] = await Promise.all([keys("app/"), keys("web/"), github(store)])
   const sum = summarize(app, web, days), gr = growth(app, days)
   return Response.json(
-    { ...sum, growth: gr, daily: dailyRows(sum, gr.newDaily), github: gh },
+    { ...sum, growth: gr, daily: dailyRows(sum, gr.newDaily), hours: hourly(web, days, new Date()), github: gh },
     { headers: { "cache-control": "no-store" } },
   )
 }

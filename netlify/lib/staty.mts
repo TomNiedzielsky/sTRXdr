@@ -51,13 +51,19 @@ export function srcGroup(host: unknown): string {
   return clean(h, 32) || "direct"
 }
 
+// Godzina (19.12.2026): ostatni człon klucza zaczyna się od „hGG-” (godzina UTC 00–23), np. „h13-<losowe>”.
+// Starsze klucze mają samo losowe UUID (cyfry szesnastkowe, nigdy „h”), więc odczyt daje dla nich godzinę -1.
+const hourTag = (d: Date) => "h" + String(d.getUTCHours()).padStart(2, "0") + "-"
+
 export function hitKey(kind: unknown, file: unknown, cc: unknown, now: Date, rnd: string): string | null {
-  if (kind === "visit") return `web/${day(now)}/visit/${srcGroup(file)}/${country(cc)}/${rnd}`
-  if (kind === "dl" && FILES.includes(String(file))) return `web/${day(now)}/dl/${file}/${country(cc)}/${rnd}`
+  const tail = `${country(cc)}/${hourTag(now)}${rnd}`
+  if (kind === "visit") return `web/${day(now)}/visit/${srcGroup(file)}/${tail}`
+  if (kind === "dl" && FILES.includes(String(file))) return `web/${day(now)}/dl/${file}/${tail}`
   return null
 }
 
 export function parseHitKey(k: string) {
-  const [, d, kind, file, cc] = k.split("/")
-  return { day: d, kind, file, country: cc }
+  const [, d, kind, file, cc, rnd] = k.split("/")
+  const m = /^h(\d\d)-/.exec(rnd || "")
+  return { day: d, kind, file, country: cc, hour: m ? Number(m[1]) : -1 }
 }
