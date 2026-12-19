@@ -3,6 +3,8 @@
 // Zestawy audio (3.2.0): pliki *.sTRXdr z ustawieniami filtrów programu (P.dsp, bez ustawień radia) w folderze
 // „zestawy-audio” obok danych programu. Eksport dopisuje datę i godzinę UTC oraz opis; import czyta listę plików
 // z folderu (także wrzuconych przez użytkownika – wymiana zestawów między ludźmi). UI: web/zestawy.js.
+// 19.12 (prośba Tomka): to samo dla widma 3D – rodzaj „widmo”: folder „zestawy-widma”, typ „zestaw-widma”, pole „widmo”
+// (UI web/spec3dui.js). Typ w pliku rozpoznaje rodzaj: plik widma nie wczyta się jako audio i odwrotnie.
 package main
 
 import (
@@ -25,11 +27,28 @@ const (
 
 // Zestaw: zawartość pliku *.sTRXdr.
 type Zestaw struct {
-	Typ    string          `json:"typ"` // zawsze "zestaw-audio"
+	Typ    string          `json:"typ"` // "zestaw-audio" albo "zestaw-widma"
 	Wersja string          `json:"wersja"`
 	UTC    string          `json:"utc"` // RRRR-MM-DD GG:MM UTC
 	Opis   string          `json:"opis"`
-	DSP    json.RawMessage `json:"dsp"`
+	DSP    json.RawMessage `json:"dsp,omitempty"`   // audio: P.dsp
+	Widmo  json.RawMessage `json:"widmo,omitempty"` // widmo 3D: ustawienia s3…
+}
+
+// zestawRodz: rodzaj zestawu – folder, typ w pliku, początek nazwy pliku.
+type zestawRodz struct{ dir, typ, prefix string }
+
+var zestawRodzaje = map[string]zestawRodz{
+	"audio": {"zestawy-audio", "zestaw-audio", "audio-"},
+	"widmo": {"zestawy-widma", "zestaw-widma", "widmo-"},
+}
+
+// dane: ustawienia z pliku dla danego rodzaju
+func (z *Zestaw) dane(r string) *json.RawMessage {
+	if r == "widmo" {
+		return &z.Widmo
+	}
+	return &z.DSP
 }
 
 type zestawPoz struct {
@@ -38,7 +57,9 @@ type zestawPoz struct {
 	Opis string `json:"opis"`
 }
 
-func zestawyDir() string { return filepath.Join(dataDir(), "zestawy-audio") }
+func zestawyDir() string { return zestawyDirR("audio") }
+
+func zestawyDirR(r string) string { return filepath.Join(dataDir(), zestawRodzaje[r].dir) }
 
 // zestawNazwaOK: sama nazwa pliku z rozszerzeniem .sTRXdr (wielkość liter dowolna), bez ścieżki.
 func zestawNazwaOK(n string) bool {
@@ -46,31 +67,40 @@ func zestawNazwaOK(n string) bool {
 		strings.EqualFold(filepath.Ext(n), zestawExt)
 }
 
-// zestawCzytaj: plik zestawu; błąd, gdy to nie zestaw audio sTRXdr.
-func zestawCzytaj(n string) (Zestaw, error) {
+// zestawCzytaj: plik zestawu audio; błąd, gdy to nie zestaw audio sTRXdr.
+func zestawCzytaj(n string) (Zestaw, error) { return zestawCzytajR("audio", n) }
+
+// zestawCzytajR: plik zestawu danego rodzaju (audio / widmo); inny typ w pliku = błąd.
+func zestawCzytajR(r, n string) (Zestaw, error) {
 	var z Zestaw
 	if !zestawNazwaOK(n) {
 		return z, errors.New("zła nazwa pliku")
 	}
-	b, err := os.ReadFile(filepath.Join(zestawyDir(), n))
+	b, err := os.ReadFile(filepath.Join(zestawyDirR(r), n))
 	if err != nil {
 		return z, err
 	}
-	if len(b) > zestawMax || json.Unmarshal(b, &z) != nil || z.Typ != "zestaw-audio" || len(z.DSP) == 0 || z.DSP[0] != '{' {
+	d := z.dane(r)
+	if len(b) > zestawMax || json.Unmarshal(b, &z) != nil || z.Typ != zestawRodzaje[r].typ || len(*d) == 0 || (*d)[0] != '{' {
+		if r == "widmo" {
+			return z, errors.New("to nie jest zestaw widma sTRXdr")
+		}
 		return z, errors.New("to nie jest zestaw audio sTRXdr")
 	}
 	return z, nil
 }
 
-// zestawyLista: zestawy z folderu, najnowsze najpierw; pliki, które nie są zestawem, pomijamy.
-func zestawyLista() []zestawPoz {
+// zestawyLista: zestawy audio z folderu, najnowsze najpierw; pliki, które nie są zestawem tego rodzaju, pomijamy.
+func zestawyLista() []zestawPoz { return zestawyListaR("audio") }
+
+func zestawyListaR(r string) []zestawPoz {
 	out := []zestawPoz{}
-	es, _ := os.ReadDir(zestawyDir())
+	es, _ := os.ReadDir(zestawyDirR(r))
 	for _, e := range es {
 		if e.IsDir() {
 			continue
 		}
-		if z, err := zestawCzytaj(e.Name()); err == nil {
+		if z, err := zestawCzytajR(r, e.Name()); err == nil {
 			out = append(out, zestawPoz{Plik: e.Name(), UTC: z.UTC, Opis: z.Opis})
 		}
 	}
@@ -85,27 +115,34 @@ func zestawyLista() []zestawPoz {
 
 // zestawZapisz: nowy plik z ustawieniami dsp (obiekt JSON), czasem UTC i opisem; zwraca nazwę pliku.
 func zestawZapisz(dsp []byte, opis string, now time.Time) (string, error) {
+	return zestawZapiszR("audio", dsp, opis, now)
+}
+
+func zestawZapiszR(r string, dsp []byte, opis string, now time.Time) (string, error) {
 	var m map[string]any
 	if len(dsp) > zestawMax || json.Unmarshal(dsp, &m) != nil || len(m) == 0 {
-		return "", errors.New("brak ustawień audio")
+		return "", errors.New("brak ustawień")
 	}
+	rz := zestawRodzaje[r]
 	opis = strings.TrimSpace(opis)
 	if r := []rune(opis); len(r) > 300 {
 		opis = string(r[:300])
 	}
 	now = now.UTC()
-	z := Zestaw{Typ: "zestaw-audio", Wersja: Version, UTC: now.Format("2006-01-02 15:04") + " UTC", Opis: opis, DSP: dsp}
+	z := Zestaw{Typ: rz.typ, Wersja: Version, UTC: now.Format("2006-01-02 15:04") + " UTC", Opis: opis}
+	*z.dane(r) = dsp
 	b, _ := json.MarshalIndent(z, "", " ")
-	if err := os.MkdirAll(zestawyDir(), 0o755); err != nil {
+	dir := zestawyDirR(r)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return "", err
 	}
-	base := "audio-" + now.Format("2006-01-02_1504") + "UTC"
+	base := rz.prefix + now.Format("2006-01-02_1504") + "UTC"
 	for i := 1; ; i++ {
 		n := base + zestawExt
 		if i > 1 {
 			n = fmt.Sprintf("%s-%d%s", base, i, zestawExt)
 		}
-		f, err := os.OpenFile(filepath.Join(zestawyDir(), n), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
+		f, err := os.OpenFile(filepath.Join(dir, n), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
 		if errors.Is(err, os.ErrExist) && i < 100 {
 			continue
 		}
@@ -122,8 +159,17 @@ func zestawZapisz(dsp []byte, opis string, now time.Time) (string, error) {
 
 // handleZestawy: /api/zestawy/lista (GET), /api/zestawy/plik/<nazwa> (GET), /api/zestawy/zapisz?opis= (POST, treść = dsp),
 // /api/zestawy/folder (POST – otwiera folder w systemie). Zapis i folder tylko z tego komputera.
+// ?r=widmo – zestawy widma 3D (bez r: audio, jak dotąd).
 func handleZestawy(w http.ResponseWriter, r *http.Request) {
 	kind, name, _ := strings.Cut(strings.TrimPrefix(r.URL.Path, "/api/zestawy/"), "/")
+	rodz := r.URL.Query().Get("r")
+	if rodz == "" {
+		rodz = "audio"
+	}
+	if _, ok := zestawRodzaje[rodz]; !ok {
+		http.Error(w, "nieznany rodzaj zestawu", http.StatusBadRequest)
+		return
+	}
 	if r.Method != http.MethodGet && !isLocalReq(r) {
 		http.Error(w, "tylko z komputera", http.StatusForbidden)
 		return
@@ -132,9 +178,9 @@ func handleZestawy(w http.ResponseWriter, r *http.Request) {
 	js := func(v any) { w.Header().Set("Content-Type", "application/json"); json.NewEncoder(w).Encode(v) }
 	switch {
 	case kind == "lista" && r.Method == http.MethodGet:
-		js(zestawyLista())
+		js(zestawyListaR(rodz))
 	case kind == "plik" && r.Method == http.MethodGet:
-		z, err := zestawCzytaj(name)
+		z, err := zestawCzytajR(rodz, name)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusNotFound)
 			return
@@ -146,15 +192,15 @@ func handleZestawy(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "za duży zestaw", http.StatusRequestEntityTooLarge)
 			return
 		}
-		n, err := zestawZapisz(b, r.URL.Query().Get("opis"), time.Now())
+		n, err := zestawZapiszR(rodz, b, r.URL.Query().Get("opis"), time.Now())
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
 			return
 		}
-		js(map[string]string{"plik": n, "folder": zestawyDir()})
+		js(map[string]string{"plik": n, "folder": zestawyDirR(rodz)})
 	case kind == "folder" && r.Method == http.MethodPost:
-		_ = os.MkdirAll(zestawyDir(), 0o755)
-		openFolder(zestawyDir())
+		_ = os.MkdirAll(zestawyDirR(rodz), 0o755)
+		openFolder(zestawyDirR(rodz))
 		w.WriteHeader(http.StatusNoContent)
 	default:
 		http.Error(w, "nieznane polecenie", http.StatusBadRequest)

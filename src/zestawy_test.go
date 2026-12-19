@@ -93,3 +93,59 @@ func TestZestawyHTTP(t *testing.T) {
 		t.Fatalf("ścieżka poza folder: %d", w.Code)
 	}
 }
+
+// 19.12 (prośba Tomka): pliki widma i audio rozpoznawane po typie – plik widma nie trafi do audio i odwrotnie,
+// nawet wrzucony do złego folderu.
+func TestZestawRodzaje(t *testing.T) {
+	zestawyTmp(t)
+	now := time.Date(2026, 12, 19, 23, 0, 0, 0, time.UTC)
+	nw, err := zestawZapiszR("widmo", []byte(`{"s3Depth":40,"s3VfoC":"#ff9a3c"}`), "SSB 80 m", now)
+	if err != nil || nw != "widmo-2026-12-19_2300UTC.sTRXdr" {
+		t.Fatalf("zapis widma: %q %v", nw, err)
+	}
+	na, _ := zestawZapisz([]byte(`{"rnn":true}`), "audio", now)
+	bw, _ := os.ReadFile(filepath.Join(zestawyDirR("widmo"), nw))
+	if !strings.Contains(string(bw), `"typ": "zestaw-widma"`) || !strings.Contains(string(bw), `"widmo"`) || strings.Contains(string(bw), `"dsp"`) {
+		t.Fatalf("plik widma: %s", bw)
+	}
+	ba, _ := os.ReadFile(filepath.Join(zestawyDir(), na))
+	if !strings.Contains(string(ba), `"typ": "zestaw-audio"`) || strings.Contains(string(ba), `"widmo"`) {
+		t.Fatalf("plik audio (format bez zmian): %s", ba)
+	}
+	// zamiana folderów: każdy plik wrzucony do cudzego folderu
+	os.WriteFile(filepath.Join(zestawyDir(), "z-widma.sTRXdr"), bw, 0o644)
+	os.WriteFile(filepath.Join(zestawyDirR("widmo"), "z-audio.sTRXdr"), ba, 0o644)
+	if _, err := zestawCzytaj("z-widma.sTRXdr"); err == nil {
+		t.Fatal("plik widma wczytany jako audio")
+	}
+	if _, err := zestawCzytajR("widmo", "z-audio.sTRXdr"); err == nil {
+		t.Fatal("plik audio wczytany jako widmo")
+	}
+	if l := zestawyLista(); len(l) != 1 || l[0].Plik != na {
+		t.Fatalf("lista audio: tylko zestawy audio: %+v", l)
+	}
+	if l := zestawyListaR("widmo"); len(l) != 1 || l[0].Plik != nw || l[0].Opis != "SSB 80 m" {
+		t.Fatalf("lista widma: tylko zestawy widma: %+v", l)
+	}
+	// HTTP: ?r=widmo, nieznany rodzaj odrzucony
+	req := func(m, u string) *httptest.ResponseRecorder {
+		r := httptest.NewRequest(m, u, strings.NewReader(`{"s3Depth":30}`))
+		r.RemoteAddr = "127.0.0.1:5000"
+		r.Host = "127.0.0.1:8712"
+		w := httptest.NewRecorder()
+		handleZestawy(w, r)
+		return w
+	}
+	if w := req("GET", "/api/zestawy/plik/"+nw+"?r=widmo"); w.Code != 200 || !strings.Contains(w.Body.String(), `"s3Depth":40`) {
+		t.Fatalf("plik widma przez HTTP: %d %s", w.Code, w.Body)
+	}
+	if w := req("GET", "/api/zestawy/plik/"+nw); w.Code != http.StatusNotFound {
+		t.Fatalf("plik widma jako audio przez HTTP: %d", w.Code)
+	}
+	if w := req("POST", "/api/zestawy/zapisz?r=widmo&opis=x"); w.Code != 200 || !strings.Contains(w.Body.String(), "zestawy-widma") {
+		t.Fatalf("zapis widma przez HTTP: %d %s", w.Code, w.Body)
+	}
+	if w := req("GET", "/api/zestawy/lista?r=cos"); w.Code != http.StatusBadRequest {
+		t.Fatalf("nieznany rodzaj: %d", w.Code)
+	}
+}

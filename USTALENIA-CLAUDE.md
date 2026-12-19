@@ -153,6 +153,11 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Plan dalej
 
+- **Prośba Tomka 19.12 wieczór: wszystko z 3.2 + instalator Windows (wersja testowa 3.1.3) do testu do ŚRODY 23.12.**
+  Kolejność: zestawy widma (zrobione) → FT4 → RBN/PSKReporter → zdjęcie „beta” → instrukcje → budowa 3.1.3. Flex/IC-705 bez sprzętu i instrukcji CAT – najwyżej beta.
+  **FT4 (Tomek):** po włączeniu modułu przestraja radio na częstotliwość FT4 bieżącego pasma i robi to co FT8 (DATA, we/wy audio, kopia ustawień radia i przywrócenie po wyłączeniu, jeden moduł emisji naraz) + test + bramka „nie zepsuć”.
+  **Instrukcje PL/EN (Tomek):** wszystko, co robimy, ma być w instrukcjach; delikatne (krótkie) opisy każdej funkcji widma 3D; spis treści PDF klikalny (przenosi do strony z tematem) – sprawdzić `docs/pdf.py`.
+
 - **Tempo wydań (decyzja Tomka 18.12):** 3.2.0 bez pośpiechu – ostatnio „codziennie nowa wersja”, ludzie tego nie lubią.
   Pracujemy spokojnie, zbieramy zmiany, publikacja dopiero po całym zakresie i testach Tomka.
   **3.2 (18.12):** instrukcje CAT wszystkich radiów pobrane (FT-710 z yaesu.com; kopia `sTRXdr_AI\4. BACKUP\strxdr\docs`; hosty rigpix.com,
@@ -163,7 +168,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   z folderu (też pliki od kolegów), bierze tylko znane klucze `PD.dsp` o tym samym typie. Zapis/folder tylko z tego komputera.
   Sprawdzone w Chromium. Później: przypisanie zestawu do emisji, galeria na stronie.
   **Zasada Tomka 18.12: nowe przyciski/wiersze NIE na górze paneli** („każdy jest przyzwyczajony”) – zestawy audio na samym dole AUDIO
-  (pod „Nagraj odbiór”). **Zestawy widma** – ta sama zasada (eksport/import/folder, UTC + opis) – w toku.
+  (pod „Nagraj odbiór”). **Zestawy widma zrobione 19.12** (prośba Tomka): okno ⚙ 3D, wiersz „Pliki” ⤒ Eksport / ⤓ Import / 📁 (`zestawy-widma`, typ `zestaw-widma`; `zestawy.go` `?r=widmo`) – pliki widma i audio rozpoznawane po typie, nie mieszają się (test `TestZestawRodzaje`).
   **Decyzja Tomka 18.12: VFO w 3D domyślnie „gruba szklana tafla” (grubość kreski, `s3VfoBw=slab`)**, kreska i szkło pasma odbioru do wyboru.
   Pytania z sieci: HRD + FTDX10 – serwer rigctld HRD nie pomoże (wirtualny COM po 3.2, jeśli popyt); SDR jako sam odbiornik (RTL/FUNcube/SDRplay z dźwiękiem) – dziś nie, SDR tylko widmo.
   **Serwer CAT – wymagania obiecane M. Kleinowi 19.12:** wielu klientów naraz (JTDX + Log4OM), split (Fake It i Rig), PTT przez `ptt.go`, bez nadpisywania ustawień radia, widmo bez przerw; przed wydaniem test z JTDX.

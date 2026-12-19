@@ -72,6 +72,7 @@ else window.addEventListener("DOMContentLoaded", () => {
     const b = e.target.closest("button[data-f]"); if (!b) return;
     try {
       const r = await fetch("/api/zestawy/plik/" + encodeURIComponent(b.dataset.f)); await err(r); const z = await r.json();
+      if (z.typ !== "zestaw-audio") throw new Error(lx("zsBad")); // plik widma (zestaw-widma) nie trafi do audio
       const m = zsMerge(P.dsp, PD.dsp, z.dsp); if (!m.n) throw new Error(lx("zsBad"));
       P.dsp = m.dsp; refresh(); pick.style.display = "none"; showToast(lx("zsLoaded") + (z.opis || b.dataset.f));
     } catch (e) { showToast(e.message) }
