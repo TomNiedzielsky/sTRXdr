@@ -5,7 +5,7 @@
 // Magnes: okno modułu zatrzymane na 0,6 s nad swoim miejscem w głównym oknie wraca do programu. Zamknięcie okna też.
 // Główne okno ↔ okno modułu: BroadcastChannel „strx-mod” (pozycja co 250 ms, puls główne okna co 1 s).
 const MODV=(typeof location!=="undefined"&&new URLSearchParams(location.search).get("mod"))||"";
-const MOD_SNAP_MS=600,MOD_LOST_MS=3000,MOD_TABS=["dx","audio","qmb","log"];
+const MOD_SNAP_MS=600,MOD_LOST_MS=3000,MOD_TABS=["dx","pskr","audio","qmb","log"]; // 3.2.0: PSKR też do odczepienia
 
 // Prostokąt elementu na ekranie (px CSS ekranu): r = getBoundingClientRect, w = okno (screenX, outer*, inner*), z = zoom strony.
 function modScreenRect(r,w,z){z=z||1;const bx=Math.max(0,(w.outerWidth-w.innerWidth*1)/2),by=Math.max(0,w.outerHeight-w.innerHeight-bx);

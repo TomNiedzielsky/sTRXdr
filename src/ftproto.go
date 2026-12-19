@@ -50,8 +50,14 @@ func (e *FT8Engine) pr() *ftProto {
 	return protoFT8
 }
 
-// SetProto: wybór FT8/FT4 przed Start (ModeEnter).
-func (e *FT8Engine) SetProto(mode string) { e.proto.Store(protoOf(mode)) }
+// SetProto: wybór FT8/FT4 przed Start (ModeEnter). Zmiana protokołu czyści listę dekodów (FT8 i FT4 się nie mieszają).
+func (e *FT8Engine) SetProto(mode string) {
+	if old := e.proto.Swap(protoOf(mode)); old != nil && old != protoOf(mode) {
+		e.mu.Lock()
+		e.recent, e.seen, e.earlySlot = nil, nil, 0
+		e.mu.Unlock()
+	}
+}
 
 func (e *FT8Engine) perMs() int64 { return e.pr().Per.Milliseconds() }
 

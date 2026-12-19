@@ -26,8 +26,8 @@ ok(modSnapStep(st,{...P,fs:true},T,9000)==="","pełny ekran – nie przypina");
 ok(modSnapStep(st,{...P,x:1920},T,9000)===""&&st.at===0,"poza miejscem – nic");
 ok(modSnapStep(st,null,T,9000)==="","brak danych z okna modułu");
 // etap 2: zakładki z nadawaniem (TX) i moduły emisji (jeden naraz) zostają w głównym oknie
-for(const t of ["tx","cw","ft8","psk31","rtty","sstv","fm","winlink"])ok(!MOD_TABS.includes(t),"nie do odczepienia: "+t);
-ok(MOD_TABS.includes("audio")&&MOD_TABS.includes("dx"),"AUDIO i DX do odczepienia");
+for(const t of ["tx","cw","ft8","ft4","psk31","rtty","sstv","fm","winlink"])ok(!MOD_TABS.includes(t),"nie do odczepienia: "+t);
+ok(MOD_TABS.includes("audio")&&MOD_TABS.includes("dx")&&MOD_TABS.includes("pskr"),"AUDIO, DX i PSKR do odczepienia");
 // etap 2b: tablica zakładek – klik dodaje kolumnę na końcu, drugi klik ją zabiera
 const {boardNext}=require("../web/modboard.js");let L=boardNext([],"dx");L=boardNext(L,"audio");ok(L.join()==="audio,dx","dodaj – AUDIO zawsze pierwsza (3.2.0) "+L);L=boardNext(L,"log");ok(L.join()==="audio,dx,log","dalej w kolejności kliknięć "+L);L=boardNext(L,"log");
 L=boardNext(L,"dx");ok(L.join()==="audio","zabierz "+L);

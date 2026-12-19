@@ -134,3 +134,18 @@ func TestFT4PlanFreq(t *testing.T) {
 		t.Fatal("FT4: przestrojenie / DATA / FT8 conf")
 	}
 }
+
+// Zmiana FT8 → FT4 czyści listę dekodów (bez mieszania emisji); ta sama emisja – lista zostaje.
+func TestFTProtoSwitchClears(t *testing.T) {
+	e := &FT8Engine{}
+	e.SetProto("ft8")
+	e.recent = []FT8Msg{{From: "DL1ABC"}}
+	e.SetProto("ft8")
+	if len(e.recent) != 1 {
+		t.Fatal("ta sama emisja nie czyści listy")
+	}
+	e.SetProto("ft4")
+	if len(e.recent) != 0 || e.pr().Name != "FT4" {
+		t.Fatalf("FT4: lista %v, proto %s", e.recent, e.pr().Name)
+	}
+}

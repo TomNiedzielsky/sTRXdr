@@ -658,6 +658,9 @@ func (e *FT8Engine) txLoop() {
 		next := e.slotStart(e.slotOf(now)).Add(p.Per)
 		// decyzja 400 ms przed slotem; audio startuje dopiero 0,5 s po slocie, więc jest zapas
 		time.Sleep(time.Until(next.Add(-400*time.Millisecond - time.Duration(ntpOffsetNs.Load()))))
+		if e.pr() != p { // w czasie czekania zmieniono FT8 ↔ FT4 – policz slot od nowa
+			continue
+		}
 		slot := e.slotOf(next)
 		e.waitDecode(600 * time.Millisecond) // early decode kończy się ~1,5 s wcześniej; to tylko zabezpieczenie
 		sent, tried := "", ""
