@@ -242,8 +242,8 @@ func (d *ftdx101Drv) Supports(cmd string) bool {
 	if p.deny[b] {
 		return false
 	}
-	if !p.sub && (b == "SM1" || b == "RM2") {
-		return false // FTDX10/FTDX3000: SM P1 = 0 (Fixed), brak S-metra SUB
+	if !p.sub && (b == "SM1" || b == "RM2" || strings.HasPrefix(b, "AG1")) {
+		return false // FTDX10/FTDX3000/FT-891: SM i AG P1 = 0 (Fixed) – brak S-metra i głośności SUB
 	}
 	if p.fa8 {
 		switch {
@@ -305,7 +305,8 @@ func (d *ftdx101Drv) Encode(cmd string) ([]byte, error) {
 var rxSub atomic.Bool
 
 // subP1: komendy z P1 „0: MAIN Band / 1: SUB Band” (docs/cmd/ftdx101/*.txt), bez VS/FT/FR/FS, SS, EX, BY, ED/EU, LK, VT, ZI, RM.
-var subP1 = map[string]bool{"AG": true, "AN": true, "BC": true, "BD": true, "BP": true, "BU": true, "CN": true, "CO": true, "CT": true,
+// 3.2.0: bez AG – głośność MAIN (AG0) i SUB (AG1) ma osobne suwaki, niezależnie od przycisku MAIN/SUB.
+var subP1 = map[string]bool{"AN": true, "BC": true, "BD": true, "BP": true, "BU": true, "CN": true, "CO": true, "CT": true,
 	"GT": true, "IS": true, "MD": true, "NA": true, "NB": true, "NR": true, "OS": true, "PA": true, "RA": true, "RF": true,
 	"RG": true, "RL": true, "SH": true, "SM": true, "SQ": true}
 

@@ -182,6 +182,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   (Test CAT, Test PTT na sztucznym obciążeniu, split Fake It i Rig), potem M. Klein (IC-7300, JTDX + Log4OM).**
   **Suwak proporcji VFO (prośba Tomka 19.12, zrobione):** Ustawienia → Wygląd „Wielkość VFO-A ↔ VFO-B” – środek = oba 32 px (maksimum), na boki maleje jeden (do 14 px), domyślnie 28 = jak dotąd (32/24 px); `web/vfosize.js`, „Zeruj wygląd” wraca do 28.
   **Mniejsze ekrany (zgoda Tomka 19.12, zrobione):** program układa się jak na dużym ekranie (baza 1600×860) i równo pomniejsza (`web/autoscale.js`); Full HD bez zmian; „Skala interfejsu” = ręczna poprawka; okna modułów bez pomniejszania. Sprawdzone 1920/1440/1366/1280 – bez przewijania w bok.
+  **Głośność radia AF (prośba Tomka 19.12, zrobione):** suwak AF w Odbiornik (radio) obok „Tłumacz”, FTDX101D: M i S w jednej linii, reszta jeden; synchronizacja radio ↔ program przez odpytywanie (`AG0;`/`AG1;`), poza kopią radia. Do sprawdzenia na FTDX101D: czy dźwięk USB w programie zależy od pokrętła AF (menu radia).
   Pomysł Tomka: **auto RF Gain** (obcina zbędny szum) – do omówienia po zestawach.
   Pomysł Tomka 18.12: **konsola użytkowników** (znaki, udostępnione zestawy, proste wiadomości) – po 3.2; zacząć od galerii zestawów.
 - **3.2.0 – zakres (decyzja Tomka 18.12, „to kolejna wersja”):** (1) czarna skrzynka (zrobione, commit af208ef);

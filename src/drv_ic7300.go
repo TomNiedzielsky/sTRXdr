@@ -381,6 +381,8 @@ func (d *ic7300Drv) Supports(cmd string) bool {
 		}
 	case "PR":
 		return len(b) >= 3 && b[2] == '0' // PR0 = kompresor; PR1 (EQ) brak
+	case "AG":
+		return len(b) >= 3 && b[2] == '0' // 3.2.0: głośność tylko MAIN (14 01); AG1 (SUB) nie
 	case "KY":
 		return b == "KY05" || b == "KY00"
 	case "KM":
@@ -688,6 +690,10 @@ func (d *ic7300Drv) Encode(cmd string) ([]byte, error) {
 	case strings.HasPrefix(b, "MG") && len(b) == 5:
 		return f(0x14, append([]byte{0x0B}, bcd2(lvl(atoiDef(b[2:], 0), 100))...)), nil
 	// 3.2.0: RF GAIN i SQL – 14 02 / 14 03, 0000–0255 (IC-7300 Full Manual s. 19-3); kanon FT-710: RG 0–255, SQ 0–100
+	case b == "AG0": // 3.2.0: AF level 14 01, 0000–0255 (IC-7300 Full Manual s. 19-3); kanon AG0 000–255
+		return f(0x14, []byte{0x01}), nil
+	case strings.HasPrefix(b, "AG0") && len(b) == 6:
+		return f(0x14, append([]byte{0x01}, bcd2(lvl(atoiDef(b[3:], 0), 255))...)), nil
 	case b == "RG0":
 		return f(0x14, []byte{0x02}), nil
 	case strings.HasPrefix(b, "RG0") && len(b) == 6:
@@ -919,6 +925,8 @@ func (d *ic7300Drv) answer(cmd byte, p []byte) []string {
 				return []string{fmt.Sprintf("PL%03d", unlvl(l, 10)*10)}
 			case 0x0B:
 				return []string{fmt.Sprintf("MG%03d", unlvl(l, 100))}
+			case 0x01:
+				return []string{fmt.Sprintf("AG0%03d", unlvl(l, 255))}
 			case 0x02:
 				return []string{fmt.Sprintf("RG0%03d", unlvl(l, 255))}
 			case 0x03:

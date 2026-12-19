@@ -34,3 +34,11 @@ Object.assign(window.TX.it,{"vfoSz": "Dimensione VFO-A ↔ VFO-B"});
 Object.assign(window.TX.fr,{"vfoSz": "Taille VFO-A ↔ VFO-B"});
 Object.assign(window.TX.es,{"vfoSz": "Tamaño VFO-A ↔ VFO-B"});
 Object.assign(window.TX.pt,{"vfoSz": "Tamanho VFO-A ↔ VFO-B"});
+// 3.2.0: głośność radia (afgain.js)
+Object.assign(window.TX.de,{"afT": "Lautstärke des Funkgeräts (AF GAIN), M = MAIN, S = SUB. Der Regler am Gerät bewegt den Schieber, der Schieber stellt das Gerät ein."});
+Object.assign(window.TX.ar,{"afT": "مستوى صوت الجهاز (AF GAIN)، M = MAIN، S = SUB. مقبض الجهاز يحرك المنزلق، والمنزلق يضبط الجهاز."});
+Object.assign(window.TX.ru,{"afT": "Громкость радио (AF GAIN), M = MAIN, S = SUB. Ручка на радио двигает ползунок, ползунок настраивает радио."});
+Object.assign(window.TX.it,{"afT": "Volume della radio (AF GAIN), M = MAIN, S = SUB. La manopola della radio muove il cursore, il cursore regola la radio."});
+Object.assign(window.TX.fr,{"afT": "Volume de la radio (AF GAIN), M = MAIN, S = SUB. Le bouton de la radio déplace le curseur, le curseur règle la radio."});
+Object.assign(window.TX.es,{"afT": "Volumen de la radio (AF GAIN), M = MAIN, S = SUB. El mando de la radio mueve el control, el control ajusta la radio."});
+Object.assign(window.TX.pt,{"afT": "Volume do rádio (AF GAIN), M = MAIN, S = SUB. O botão do rádio move o controle, o controle ajusta o rádio."});

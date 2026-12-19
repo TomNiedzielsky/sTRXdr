@@ -33,7 +33,7 @@ func (d *ft710Drv) Supports(cmd string) bool {
 		return atoiDef(b[4:], 99) <= 23 // Table 3: SSB 00–23 (s. 20)
 	case strings.HasPrefix(b, "VT"):
 		return false // VC TUNE tylko FTDX101D
-	case b == "SM1" || b == "RM2":
+	case b == "SM1" || b == "RM2" || strings.HasPrefix(b, "AG1"):
 		return false // FT-710: SM P1 stałe 0, RM P1=2 nie istnieje (CAT OM)
 	}
 	return true

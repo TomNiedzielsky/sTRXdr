@@ -82,6 +82,9 @@ var catRulesX = []catRule{
 	// 3.2.0: suwaki radia w zakładce AUDIO – instrukcja CAT FT-710 2306-C: RG P2 000–255, SQ P2 000–100 (P1 0 Fixed)
 	{regexp.MustCompile(`^RG0([01]\d\d|2[0-4]\d|25[0-5]);$`), "RG RF GAIN 000–255"},
 	{regexp.MustCompile(`^RG0;$`), "RG read"},
+	// 3.2.0: głośność radia – AG P1 0 MAIN / 1 SUB (FTDX101D), P2 000–255 (FT-710 s. 7, FTDX101 s. 7, FT-891 s. 3)
+	{regexp.MustCompile(`^AG[01]([01]\d\d|2[0-4]\d|25[0-5]);$`), "AG AF GAIN 000–255"},
+	{regexp.MustCompile(`^AG[01];$`), "AG read"},
 	{regexp.MustCompile(`^SQ0(0\d\d|100);$`), "SQ SQUELCH LEVEL 000–100"},
 	{regexp.MustCompile(`^SQ0;$`), "SQ read"},
 	{regexp.MustCompile(`^SS05[0-9]0000;$`), "SS SPECTRUM SCOPE P2=5 SPAN"},
@@ -183,7 +186,7 @@ func ansKey(s string) string {
 		if len(s) > 8 {
 			return s[:8]
 		}
-	case "PA", "RA", "NB", "NL", "NR", "RL", "BC", "NA", "GT", "PR", "RG", "SQ":
+	case "PA", "RA", "NB", "NL", "NR", "RL", "BC", "NA", "GT", "PR", "RG", "SQ", "AG":
 		if len(s) > 3 {
 			return s[:3]
 		}
@@ -230,7 +233,7 @@ func answerToSet(ans string) string {
 }
 
 // pollSlow: odczyty stanu przełączników (co ~6. cykl odpytywania RX).
-var pollSlow = []string{"PA0;", "RA0;", "NB0;", "NR0;", "RL0;", "BC0;", "NA0;", "GT0;", "ST;", "FN;", "AC;", "KS;", "BI;", "KR;", "FT;", "SS06;", "SS05;", "PR0;", "PR1;", "PL;", "MG;", "AO;", "NL0;", "IS0;", "CO00;", "CO01;", "RG0;", "SQ0;"}
+var pollSlow = []string{"PA0;", "RA0;", "NB0;", "NR0;", "RL0;", "BC0;", "NA0;", "GT0;", "ST;", "FN;", "AC;", "KS;", "BI;", "KR;", "FT;", "SS06;", "SS05;", "PR0;", "PR1;", "PL;", "MG;", "AO;", "NL0;", "IS0;", "CO00;", "CO01;", "RG0;", "SQ0;", "AG0;", "AG1;"}
 
 // Set: ustawienie z białej listy (kolejka poza nadawaniem).
 func (c *Cat) Set(cmd string) error {

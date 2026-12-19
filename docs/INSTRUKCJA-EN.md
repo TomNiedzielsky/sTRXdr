@@ -437,7 +437,7 @@ The S-meter scale is approximate (radio RM reading: S9 ≈ 130, S9+60 ≈ 255). 
 ## 11. Mode, filter, radio receiver and transmitter
 
 - **Mode:** LSB, USB, CW, AM, FM, DATA, RTTY. **Filter:** radio receiver bandwidth. **Step:** 10, 50, 100, 500 Hz, 1 kHz (wheel and arrow keys). Directly under the step: **FINE / STD / FAST** (radio dial speed).
-- **Receiver (radio)** — radio functions over CAT only: **AGC** (AUTO / FAST / MID / SLOW / OFF), **NB** with level, **DNR** (radio noise reduction) with level, **DNF** (radio auto notch), **NAR** (narrow filter).
+- **Receiver (radio)** — radio functions over CAT only: **AGC** (AUTO / FAST / MID / SLOW / OFF), **NB** with level, **DNR** (radio noise reduction) with level, **DNF** (radio auto notch), **NAR** (narrow filter). Since 3.2.0 the **AF** slider next to the **Translator** button sets the radio volume (AF GAIN); on the FTDX101D there are two sliders side by side: **M** (MAIN) and **S** (SUB), independent of the MAIN/SUB button. Turning the radio knob moves the slider (with a delay of up to a few seconds), the slider sets the radio. Volume is not part of the radio settings backup or the restore after FT8/CW. The slider appears when the radio reports its volume over CAT (Yaesu, Icom, Hamlib).
 - **Transmitter:** **Power** (W) and the **MIC GAIN**, **PROC LEVEL** and **AMC LEVEL** sliders (0–100, as on the radio). ATU and TUNE are on the bottom bar.
 
 The program's filters (AI NR, BPF, ANF…) are in the **AUDIO** tab — they do not duplicate the radio functions. **The availability of items depends on the radio** (e.g. no SHIFT, CONTOUR, APF, NAR and FAST/FINE on the IC-7300; CONTOUR / APF hidden on the FTDX101D) — table in chapter 23.

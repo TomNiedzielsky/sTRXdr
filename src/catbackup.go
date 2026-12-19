@@ -17,7 +17,7 @@ import (
 
 // backupSkip: 3.2.0 – RF GAIN i SQL (suwaki w AUDIO) poza kopią/eksportem: to bieżące ustawienie pokrętła,
 // wczytanie starej kopii nie może np. podkręcić SQL i wyciszyć radia (decyzja Tomka 18.12).
-var backupSkip = map[string]bool{"RG0;": true, "SQ0;": true}
+var backupSkip = map[string]bool{"RG0;": true, "SQ0;": true, "AG0;": true, "AG1;": true}
 
 // backupReads: pełna kopia ustawień zmienianych przez program (przy każdym połączeniu CAT).
 func backupReads() []string {

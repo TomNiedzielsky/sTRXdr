@@ -70,7 +70,7 @@
     <div class="vrow"><span class="lbl">AGC</span><span class="seg sm" id="gtSeg"><button data-v="4">AUTO</button><button data-v="1">FAST</button><button data-v="2">MID</button><button data-v="3">SLOW</button><button data-v="0" data-i="off">WYŁ</button></span></div>
     <div class="vrow"><button class="btn sm tog" id="xNB">NB</button><input type="range" id="xNL" min="0" max="10" class="sm"><button class="btn sm tog" id="xNR">DNR</button><input type="range" id="xRL" min="1" max="15" class="sm"></div>
     <div class="vrow"><button class="btn sm tog" id="xBC">DNF</button><button class="btn sm tog" id="xNA">NAR</button><span class="mini mono" id="rxInfo"></span></div>
-    <div class="vrow"><button class="btn sm tog" id="trOpen" data-ti="trOpenT">🗣 <span data-i="trOpenL">Tłumacz</span></button></div>
+    <div class="vrow"><button class="btn sm tog" id="trOpen" data-ti="trOpenT">🗣 <span data-i="trOpenL">Tłumacz</span></button><span id="afBox" class="afbox" style="display:none"><span class="lbl">AF</span><span id="afM" class="mini">M</span><input type="range" id="xAg0" min="0" max="100" class="sm" data-ti="afT"><span id="afS" class="afsub"><span class="mini">S</span><input type="range" id="xAg1" min="0" max="100" class="sm" data-ti="afT"></span></span></div>
   </div>
   <div class="kcol txc">
     <div class="lbl" data-i="txRadio">Nadajnik</div>
@@ -701,6 +701,7 @@
 <script src="sweepui.js"></script>
 <script src="v1.js"></script>
 <script src="rfsql.js"></script>
+<script src="afgain.js"></script>
 <script src="blackbox.js"></script>
 <script src="zestawy.js"></script>
 <script src="radio.js"></script>

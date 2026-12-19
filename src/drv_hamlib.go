@@ -119,6 +119,10 @@ func hamlibLine(cmd string) (string, bool) {
 		return "+l RF", true
 	case b == "SQ0":
 		return "+l SQL", true
+	case b == "AG0": // 3.2.0: głośność radia – poziom rigctld AF 0–1 (kanon AG0 000–255)
+		return "+l AF", true
+	case strings.HasPrefix(b, "AG0") && len(b) == 6 && isDigits(b[3:]):
+		return fmt.Sprintf("+L AF %.3f", float64(min(atoiDef(b[3:], 0), 255))/255), true
 	case strings.HasPrefix(b, "RG0") && len(b) == 6 && isDigits(b[3:]):
 		return fmt.Sprintf("+L RF %.3f", float64(min(atoiDef(b[3:], 0), 255))/255), true
 	case strings.HasPrefix(b, "SQ0") && len(b) == 6 && isDigits(b[3:]):
@@ -289,6 +293,8 @@ func hamlibAnswer(hdr string, v []string, ours bool) string {
 			return fmt.Sprintf("RM6%03d", hamlibSWRRaw(f))
 		case "RFPOWER":
 			return fmt.Sprintf("PC%03d", int(f*float64(hamlibMaxW())+0.5))
+		case "AF":
+			return fmt.Sprintf("AG0%03d", clamp255(f*255))
 		case "RF":
 			return fmt.Sprintf("RG0%03d", clamp255(f*255))
 		case "SQL":
