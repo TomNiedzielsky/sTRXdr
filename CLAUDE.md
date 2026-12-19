@@ -73,7 +73,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Okno programu (Chrome) | `window*.go`, `hidden*.go` |
 | Tłumacz mowy (whisper.cpp) | `translator.go`; UI `web/tlumacz.js` |
 | Zegar radia, bandplan | `rigclock.go`, `bandplan.go` |
-| UI na PC | `web/index.html`, `web/app.js` (teksty, `esc()`), `web/panel.js`, `web/v1.js`, `web/radio.js`, `web/smeter.js` |
+| UI na PC | `web/index.html`, `web/app.js` (teksty, `esc()`), okienka pytań `web/askdlg.js` (zamiast prompt/confirm – te zatrzymują stronę), `web/panel.js`, `web/v1.js`, `web/radio.js`, `web/smeter.js` |
 | Tłumaczenia | `web/i18n.js` (generowany), teksty PL/EN w `web/app.js` |
 | UI na telefon (PWA) | `web/m/m.js`, `web/m/mapp.js`, `web/m/sw.js` |
 | Budowanie | `src/build.sh`, `build-linux.sh`, `build-mac.sh`, `pakuj.sh`; instalator `instalator/sTRXdr.nsi`; `linux/`, `mac/` |

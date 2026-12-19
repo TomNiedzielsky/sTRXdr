@@ -30,11 +30,11 @@ function fill(){
   if(quick.value!==cur){const o=document.createElement("option");o.value="";o.textContent="—";quick.prepend(o);quick.value=""}
   quick.style.display=rpQuick(list)?"":"none";$("rpUse").disabled=$("rpDel").disabled=!list.length;
 }
-function use(n){if(!n||n===cur)return fill();if(!confirm(fp("rpSwQ",n))){fill();return}send({cmd:"rigProf",op:"use",name:n})}
+function use(n){if(!n||n===cur)return fill();askYes(fp("rpSwQ",n),()=>send({cmd:"rigProf",op:"use",name:n}),fill)}
 $("rpUse").onclick=()=>use(sel.value);
 quick.onchange=()=>use(quick.value);
-$("rpSave").onclick=()=>{const n=prompt(D().rpAsk,cur||"");if(n&&n.trim())send({cmd:"rigProf",op:"save",name:n.trim()})};
-$("rpDel").onclick=()=>{const n=sel.value;if(n&&confirm(fp("rpDelQ",n)))send({cmd:"rigProf",op:"del",name:n})};
+$("rpSave").onclick=()=>askText(D().rpAsk,cur||"",n=>{if(n&&n.trim())send({cmd:"rigProf",op:"save",name:n.trim()})});
+$("rpDel").onclick=()=>{const n=sel.value;if(n)askYes(fp("rpDelQ",n),()=>send({cmd:"rigProf",op:"del",name:n}))};
 const onMsg0=window.onMsg;
 window.onMsg=m=>{onMsg0&&onMsg0(m);if(m.type==="config"&&m.config&&m.config.rigProfs){list=m.config.rigProfs;cur=m.config.rigProf||"";fill()}};
 (window.langHooks=window.langHooks||[]).push(fill);

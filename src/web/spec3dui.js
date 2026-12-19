@@ -51,20 +51,20 @@ const sets=()=>P.s3Sets&&typeof P.s3Sets==="object"?P.s3Sets:(P.s3Sets={});
 function fillSets(sel){const l=win&&win.querySelector('[data-a="list"]');if(!l)return;const cur=sel||l.value;
   l.innerHTML=s3SetNames(sets()).map(n=>`<option>${esc(n)}</option>`).join("");if(cur&&s3SetNames(sets()).includes(cur))l.value=cur}
 function snap(){const o=s3Snap(P,S3D0);if(P.s3d&&+P.specFr)o.s3Fr=+P.specFr;return o}
-function saveSet(){const d=new Date(),def=d.toISOString().slice(0,16).replace("T"," ")+" UTC",n=(prompt(lx("s3SetName"),def)||"").trim().slice(0,40);
-  if(!n)return;if(n in S3SETS0){showToast(lx("s3Ro"),true);return}sets()[n]=snap();save();fillSets(n);showToast(lx("s3Saved")+": "+n)}
+function saveSet(){const d=new Date(),def=d.toISOString().slice(0,16).replace("T"," ")+" UTC";askText(lx("s3SetName"),def,v=>{const n=(v||"").trim().slice(0,40);
+  if(!n)return;if(n in S3SETS0){showToast(lx("s3Ro"),true);return}sets()[n]=snap();save();fillSets(n);showToast(lx("s3Saved")+": "+n)})}
 function loadSet(){const n=win.querySelector('[data-a="list"]').value,set=S3SETS0[n]||sets()[n];if(!set)return;s3Load(P,set,S3D0);
   if(P.s3d&&+set.s3Fr){P.specFr=+set.s3Fr;if(typeof applyLayout==="function")applyLayout()}
   if(window.S3D)S3D.clearTracks();save();fill();if(window.S3VP)S3VP.draw();if(window.S3D&&S3D.apply)S3D.apply();showToast(lx("s3Loaded")+": "+n)}
 function delSet(){const n=win.querySelector('[data-a="list"]').value;if(n in S3SETS0){showToast(lx("s3Ro"),true);return}
-  if(!(n in sets())||!confirm(lx("s3Del")+": "+n+"?"))return;delete sets()[n];save();fillSets()}
+  if(!(n in sets()))return;askYes(lx("s3Del")+": "+n+"?",()=>{delete sets()[n];save();fillSets()})}
 function fill(){if(!win)return;for(const p of S3PAR){if(p.h)continue;const v=p.k==="s3Fr"&&P.s3d?(+P.specFr||p.d):val(p);win.querySelector(`[data-k="${p.k}"]`).value=v;win.querySelector(`[data-v="${p.k}"]`).textContent=fmt(p,v)}
   for(const p of S3OPT)if(!p.h)win.querySelector(`[data-k="${p.k}"]`).value=P[p.k]||p.d}
 function zero(){for(const p of S3PAR)setV(p,p.d);for(const p of S3OPT)P[p.k]=p.d;save();fill();if(window.S3VP)S3VP.draw();if(window.S3D&&S3D.apply)S3D.apply()}
 // tekst do wklejenia ze zrzutem: „Głębia=50; Siła perspektywy=0.35; …”
 function text(){return "sTRXdr 3D: "+S3PAR.map(p=>nm(p)+"="+fmt(p,p.k==="s3Fr"&&P.s3d?(+P.specFr||p.d):val(p))).concat(S3OPT.map(p=>nm(p)+"="+(P[p.k]||p.d))).join("; ")}
 function copy(){const t=text();const ok=()=>showToast(pl()?"Ustawienia 3D skopiowane – wklej je razem ze zrzutem.":"3D settings copied – paste them with the screenshot.");
-  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>prompt("",t));else prompt("",t)}
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>askText("",t,()=>{}));else askText("",t,()=>{})}
 function close(){if(win){win.remove();win=null}}
 window.S3UI={fill,toggle:()=>{if(win)close();else build()},close,text};
 langHooks.push(()=>{if(win){close();build()}});

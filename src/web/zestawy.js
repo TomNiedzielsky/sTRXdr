@@ -52,7 +52,7 @@ else window.addEventListener("DOMContentLoaded", () => {
     save(); host.setDSP(dspParams()); dspLabels(); syncDock();
   }
   document.getElementById("zsExp").onclick = async () => {
-    const opis = prompt(lx("zsOpisQ"), zsAutoOpis()); if (opis === null) return;
+    const opis = await new Promise(ok => askText(lx("zsOpisQ"), zsAutoOpis(), ok)); if (opis === null) return;
     try {
       const r = await fetch("/api/zestawy/zapisz?opis=" + encodeURIComponent(opis), { method: "POST", body: JSON.stringify(P.dsp) });
       if (r.status === 403) throw new Error(lx("zsRemote"));

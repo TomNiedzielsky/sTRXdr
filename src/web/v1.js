@@ -400,7 +400,7 @@ const ctName=c=>P.lang==="pl"?c.name:(CT_EN[c.id]||c.name),ctTr=t=>{if(P.lang===
 function renderContests(){const s=$("ctSel");s.innerHTML=contests.map(c=>`<option value="${esc(c.id)}">${esc(ctName(c))}</option>`).join("");s.value=ctCur.id||(contests[0]&&contests[0].id)||"";
   const c=contests.find(x=>x.id===s.value);s.dataset.tip=c?`${ctName(c)} — ${P.lang==="pl"?"wysyłam":"send"}: ${ctTr(c.exch)||"RST"} · ${P.lang==="pl"?"odbieram":"receive"}: ${ctTr(c.recv)||"RST"}`:""}
 $("ctSel").onchange=e=>{send({cmd:"contestSet",value:e.target.value,exch:""});ctCur={id:e.target.value};renderContests()};
-$("cabBtn").onclick=()=>{const c=prompt(lx("cabCat"),P.cabCat||"");if(c==null)return;P.cabCat=c;save();send({cmd:"contestSet",value:$("ctSel").value,exch:"",cat:c});setTimeout(()=>send({cmd:"cabrillo",cab:""}),200)};
+$("cabBtn").onclick=()=>askText(lx("cabCat"),P.cabCat||"",c=>{if(c==null)return;P.cabCat=c;save();send({cmd:"contestSet",value:$("ctSel").value,exch:"",cat:c});setTimeout(()=>send({cmd:"cabrillo",cab:""}),200)});
 
 // ---------------- Mini-log pod polem znaku (ostatnie QSO) ----------------
 function renderMiniLog(){const l=(typeof logList!=="undefined"?logList:[]).slice(0,3);
@@ -556,7 +556,7 @@ for(const [id,k,f] of [["cwMatch","cwMatchOn","Match"],["cwAbbr","cwAbbrOn","Abb
 const CWM_DEF=[["CQ","CQ CQ DE {MY} {MY} K"],["QRZ?","QRZ? DE {MY} K"],["5NN","{CALL} 5NN 5NN BK"],["TU","TU {CALL} 73 DE {MY} SK"],["AGN","AGN AGN"],["?","?"],["QTH","QTH {GRID} {GRID}"],["73","73 TU SK"]];
 function renderMacros(){const m=P.cwMacros||CWM_DEF;$("cwMacros").innerHTML=m.map((x,i)=>`<button class="btn" data-m="${i}" data-tip="${esc(x[1])} (${esc(lx("macroEd"))})">${esc(x[0])}</button>`).join("")}
 $("cwMacros").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=(P.cwMacros||CWM_DEF).slice(),i=+b.dataset.m;
-  if(e.shiftKey){const v=prompt(m[i][0],m[i][1]);if(v!=null){m[i]=[m[i][0],v.toUpperCase()];P.cwMacros=m;save();renderMacros()}return}cwSend(m[i][1])});
+  if(e.shiftKey){askText(m[i][0],m[i][1],v=>{if(v!=null){m[i]=[m[i][0],v.toUpperCase()];P.cwMacros=m;save();renderMacros()}});return}cwSend(m[i][1])});
 renderMacros();
 function cwSent(m){cwQDone(m.ms);if(cwLive)cwLive.classList.remove("live");cwLive=null;cwTxUntil=Date.now()+(m.ms||0)+600;
   const pend=[...document.querySelectorAll("#cwChat .cwmsg.tx.pending")];const want=(m.text||"").toUpperCase();
@@ -606,7 +606,7 @@ $("ft8Odd").addEventListener("click",e=>{const b=e.target.closest("button");if(b
 function ft8MacroText(t){return t.replace(/\{MY\}/g,myCall()).replace(/\{GRID4\}/g,myGrid().slice(0,4)).replace(/\{CALL\}/g,ft8.st.dx||($("lgCall").value||"").toUpperCase())}
 function renderFt8Macros(){const m=P.ft8Macros||FT8M_DEF;$("ft8Macros").innerHTML=m.map((x,i)=>`<button class="btn" data-m="${i}" data-tip="${esc(x[1])} (${esc(lx("macroEd"))})">${esc(x[0])}</button>`).join("")}
 $("ft8Macros").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=(P.ft8Macros||FT8M_DEF).slice(),i=+b.dataset.m;
-  if(e.shiftKey){const v=prompt(m[i][0],m[i][1]);if(v!=null){m[i]=[m[i][0],v.toUpperCase()];P.ft8Macros=m;save();renderFt8Macros()}return}send({cmd:"ft8Tx",text:ft8MacroText(m[i][1])})});
+  if(e.shiftKey){askText(m[i][0],m[i][1],v=>{if(v!=null){m[i]=[m[i][0],v.toUpperCase()];P.ft8Macros=m;save();renderFt8Macros()}});return}send({cmd:"ft8Tx",text:ft8MacroText(m[i][1])})});
 renderFt8Macros();
 // 2.2.0: czytelny wodospad audio w stylu WSJT-X (wspólny dla FT8 i PSK31): podziałka 0–3000 Hz, paleta WSJT
 // (granat → cyjan → żółty → czerwień), wolny auto-kontrast, widmo 4096 pkt (~11,7 Hz/bin), znaczniki RX (zielony) i TX

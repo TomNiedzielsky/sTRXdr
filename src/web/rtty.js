@@ -28,7 +28,7 @@ const fill=t=>t.replace(/\{MY\}/g,myCall()||"").replace(/\{DX\}/g,dx()||"???");
 function renderMac(){$("rttyMacros").innerHTML=macs().map((m,i)=>'<button class="btn sm" data-rm="'+i+'" data-tip="'+esc(lx("rttyMacT"))+'">'+esc(m[0])+'</button>').join("")}
 $("rttyMacros").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;$("rttyIn").value=fill(macs()[+b.dataset.rm][1]);$("rttyIn").focus()});
 $("rttyMacros").addEventListener("contextmenu",e=>{const b=e.target.closest("[data-rm]");if(!b)return;e.preventDefault();
-  const m=macs().map(x=>x.slice()),i=+b.dataset.rm,v=prompt(lx("rttyMacEd")+" ("+m[i][0]+")",m[i][1]);if(v==null)return;m[i][1]=v.toUpperCase();P.rttyMac=m;save()});
+  const m=macs().map(x=>x.slice()),i=+b.dataset.rm;askText(lx("rttyMacEd")+" ("+m[i][0]+")",m[i][1],v=>{if(v==null)return;m[i][1]=v.toUpperCase();P.rttyMac=m;save()})});
 const on=()=>v1.active==="rtty";
 function cfg(){send({cmd:"rttyCfg",hz:S.hz,rev:!!P.rttyRev,usos:!!P.rttyUsos,sq:(+$("rttySq").value)/100})}
 function st(){tgl("rttyOn",on());$("rttyOn").textContent=lx(on()?"modOff":"modOn");tgl("rttyRev",!!P.rttyRev);tgl("rttyUsos",!!P.rttyUsos);
