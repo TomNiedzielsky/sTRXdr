@@ -87,3 +87,10 @@ Object.assign(window.TX.it,{"afMuteT": "Silenzia il ricevitore (volume della rad
 Object.assign(window.TX.fr,{"afMuteT": "Couper le récepteur (volume de la radio à 0). Cliquez à nouveau pour rétablir le volume précédent."});
 Object.assign(window.TX.es,{"afMuteT": "Silenciar el receptor (volumen de la radio a 0). Haga clic de nuevo para restaurar el volumen anterior."});
 Object.assign(window.TX.pt,{"afMuteT": "Silenciar o recetor (volume do rádio a 0). Clique novamente para repor o volume anterior."});
+Object.assign(window.TX.de,{"rsqT": "RF/SQL-Regler des Funkgeräts: Der Schieberegler folgt dem, was Sie am Gerät drehen (RF Gain oder SQL – je nach Menü), und stellt dasselbe ein."});
+Object.assign(window.TX.ar,{"rsqT": "مقبض RF/SQL في الجهاز: يتبع المنزلق ما تديره في الجهاز (RF Gain أو SQL حسب قائمة الجهاز) ويضبط الشيء نفسه."});
+Object.assign(window.TX.ru,{"rsqT": "Ручка RF/SQL радио: ползунок следует за тем, что вы крутите на радио (RF Gain или SQL – в зависимости от меню), и устанавливает то же самое."});
+Object.assign(window.TX.it,{"rsqT": "Manopola RF/SQL della radio: il cursore segue ciò che giri sulla radio (RF Gain o SQL – secondo il menu) e imposta lo stesso."});
+Object.assign(window.TX.fr,{"rsqT": "Bouton RF/SQL de la radio : le curseur suit ce que vous tournez sur la radio (RF Gain ou SQL – selon le menu) et règle la même chose."});
+Object.assign(window.TX.es,{"rsqT": "Mando RF/SQL de la radio: el control sigue lo que gira en la radio (RF Gain o SQL – según el menú) y ajusta lo mismo."});
+Object.assign(window.TX.pt,{"rsqT": "Botão RF/SQL do rádio: o controlo segue o que roda no rádio (RF Gain ou SQL – conforme o menu) e ajusta o mesmo."});

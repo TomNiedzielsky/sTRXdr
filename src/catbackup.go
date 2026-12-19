@@ -15,9 +15,9 @@ import (
 	"time"
 )
 
-// backupSkip: 3.2.0 – głośność AF poza kopią/eksportem: to bieżące ustawienie pokrętła (wczytanie starej kopii
-// nie może nagle zmienić głośności). 19.12: suwaki RF GAIN / SQL usunięte (decyzja Tomka – w wielu radiach to jedna gałka).
-var backupSkip = map[string]bool{"AG0;": true, "AG1;": true}
+// backupSkip: 3.2.0 – RF GAIN i SQL (suwaki w AUDIO) poza kopią/eksportem: to bieżące ustawienie pokrętła,
+// wczytanie starej kopii nie może np. podkręcić SQL i wyciszyć radia (decyzja Tomka 18.12).
+var backupSkip = map[string]bool{"RG0;": true, "SQ0;": true, "AG0;": true, "AG1;": true}
 
 // backupReads: pełna kopia ustawień zmienianych przez program (przy każdym połączeniu CAT).
 func backupReads() []string {

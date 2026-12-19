@@ -12,7 +12,7 @@
 //
 // Komendy w trybie rozszerzonym „+”: każda odpowiedź to nagłówek „nazwa: argumenty”, wartości i „RPRT n”,
 // więc odpowiedź rozpoznajemy po nagłówku (bez kolejki oczekujących, bez rozjazdu przy zgubionej ramce).
-// Kanoniczne komendy FT-710 → rigctld: FA → f/F, MD0 → m/M, TX → t/T, SM0 → l STRENGTH, RM6 → l SWR, PC → l/L RFPOWER.
+// Kanoniczne komendy FT-710 → rigctld: FA → f/F, MD0 → m/M, TX → t/T, SM0 → l STRENGTH, RM6 → l SWR, PC → l/L RFPOWER, RG0/SQ0 → l/L RF/SQL.
 // Hamlib nie przesyła widma radia (Caps.Scope = "") – wodospad z SDR, sweep albo bez widma.
 // rigctld dla Windows (oficjalne wydanie Hamlib, GPL/LGPL) pobierany na żądanie do %LOCALAPPDATA%\sTRXdr\hamlib\ –
 // nic nie trafia do instalatora; albo rigctld ze wskazanego folderu / z PATH.
@@ -115,10 +115,18 @@ func hamlibLine(cmd string) (string, bool) {
 		return "+l SWR", true
 	case b == "PC":
 		return "+l RFPOWER", true
+	case b == "RG0": // 3.2.0: RF GAIN i SQL – poziomy rigctld RF / SQL 0–1 (kanon FT-710: RG 0–255, SQ 0–100)
+		return "+l RF", true
+	case b == "SQ0":
+		return "+l SQL", true
 	case b == "AG0": // 3.2.0: głośność radia – poziom rigctld AF 0–1 (kanon AG0 000–255)
 		return "+l AF", true
 	case strings.HasPrefix(b, "AG0") && len(b) == 6 && isDigits(b[3:]):
 		return fmt.Sprintf("+L AF %.3f", float64(min(atoiDef(b[3:], 0), 255))/255), true
+	case strings.HasPrefix(b, "RG0") && len(b) == 6 && isDigits(b[3:]):
+		return fmt.Sprintf("+L RF %.3f", float64(min(atoiDef(b[3:], 0), 255))/255), true
+	case strings.HasPrefix(b, "SQ0") && len(b) == 6 && isDigits(b[3:]):
+		return fmt.Sprintf("+L SQL %.3f", float64(min(atoiDef(b[3:], 0), 100))/100), true
 	case strings.HasPrefix(b, "FA") && len(b) == 11 && isDigits(b[2:]):
 		hz, _ := strconv.ParseUint(b[2:], 10, 32)
 		return fmt.Sprintf("+F %d", hz), true
@@ -287,6 +295,10 @@ func hamlibAnswer(hdr string, v []string, ours bool) string {
 			return fmt.Sprintf("PC%03d", int(f*float64(hamlibMaxW())+0.5))
 		case "AF":
 			return fmt.Sprintf("AG0%03d", clamp255(f*255))
+		case "RF":
+			return fmt.Sprintf("RG0%03d", clamp255(f*255))
+		case "SQL":
+			return fmt.Sprintf("SQ0%03d", min(max(int(f*100+0.5), 0), 100))
 		}
 	}
 	return ""

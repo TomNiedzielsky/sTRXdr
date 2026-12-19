@@ -19,7 +19,7 @@ function dicts(file){const s=fs.readFileSync(path.join(W,file),"utf8");ranges[fi
   return s}
 function checkPair(nm,o){for(const k in o.pl)if(!(k in o.en))fail(`${nm}: brak ENG dla ${k}`);for(const k in o.en)if(!(k in o.pl))fail(`${nm}: brak PL dla ${k}`);
   for(const k in o.en)if(typeof o.en[k]==="string"&&PLCH.test(o.en[k]))fail(`${nm}: polskie litery w ENG ${k}: ${o.en[k]}`)}
-const files=["app.js","panel.js","v1.js","sstv.js","psk.js","audio.js","cwqso.js","cwtip.js","pskclean.js","radio.js","v210.js","look.js","smeter.js","prob.js","tlumacz.js","stats.js","uiperf.js","winlink.js","rtty.js","update.js","spec3d.js","spec3dui.js","blackbox.js","zestawy.js","catsrv.js","vfosize.js","afgain.js","hold.js","spec3dvp.js","spec3dsets.js","rigprof.js"],src={};
+const files=["app.js","panel.js","v1.js","sstv.js","psk.js","audio.js","cwqso.js","cwtip.js","pskclean.js","radio.js","v210.js","look.js","smeter.js","prob.js","tlumacz.js","stats.js","uiperf.js","winlink.js","rtty.js","update.js","spec3d.js","spec3dui.js","blackbox.js","zestawy.js","catsrv.js","vfosize.js","afgain.js","hold.js","spec3dvp.js","spec3dsets.js","rigprof.js","rfsql.js"],src={};
 for(const f of files)src[f]=dicts(f);src["m/m.js"]=dicts("m/m.js");src["sdrwiz.js"]=dicts("sdrwiz.js"); // sdrwiz: tylko słownik (teksty kreatora w gałęziach p?…:…)
 checkPair("T",T);
 // --- (2)(3) HTML

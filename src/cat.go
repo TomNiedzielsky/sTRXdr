@@ -679,9 +679,9 @@ func pollRXFor(d Driver) []string { return pollPlanFor(d).list }
 func pollKeep(d Driver, cmd string) bool { return pollPlanFor(d).keep[cmd] }
 
 // pollMid: 2.2.0 – PROC LEVEL, PROC ON/OFF i MIC GAIN (SH0 i PC są już w pollRX ~1/s).
-// 3.1.1 (zgłoszenie Tomka): pokrętło AF (AG0/AG1) też tu – w pollSlow było czytane co ~10 s i suwak „nie szedł”
-// za pokrętłem; teraz co ~2 s (pozycja co 6. cykl × 55 ms × 5 odczytów).
-var pollMid = []string{"PL;", "PR0;", "MG;", "AG0;", "AG1;"}
+// 3.1.1 (zgłoszenie Tomka): pokrętła AF (AG0/AG1), RF GAIN (RG0) i SQL (SQ0) też tu – w pollSlow były czytane
+// co ~10 s i suwak „nie szedł” za pokrętłem; teraz co ~2 s (pozycja co 6. cykl × 55 ms × 7 odczytów).
+var pollMid = []string{"PL;", "PR0;", "MG;", "AG0;", "RG0;", "SQ0;", "AG1;"}
 
 // cwMode: MD CW-U/CW-L – MIC GAIN w CW radio potrafi odrzucić („?;”), więc go wtedy nie czytamy.
 func cwMode(md string) bool { return md == "3" || md == "7" }

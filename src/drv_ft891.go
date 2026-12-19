@@ -2,19 +2,19 @@
 //
 // FT-891 (beta, 3.1.0): profil Yaesu dla sterownika drv_ftdx101.go według „FT-891 CAT Operation Reference Book”
 // (1710-B; notatki w docs/FT-891.md). Tylko komendy o tym samym formacie co FT-710 (lista allow), reszta blokowana:
-// SH/IS (P2 = wł./wył.), SD (4 cyfry), PR (0 = OFF, 1 = ON), RG (000–030), CF (CF000 = „CLAR OFF”), EX (numery 4-cyfrowe),
+// SH/IS (P2 = wł./wył.), SD (4 cyfry), PR (0 = OFF, 1 = ON), RG (000–030, przeliczane z 0–255 od 3.2.0), CF (CF000 = „CLAR OFF”), EX (numery 4-cyfrowe),
 // brak FT, VS, FN, AO, SS, RT, XT, KY STOP. USB = sam CAT (podwójny UART, bez karty dźwiękowej), brak widma przez CAT.
 package main
 
 var prof891 = &yaesuProf{id: "ft891", shMax: -1,
 	allow: map[string]bool{"FA": true, "FB": true, "MD": true, "TX": true, "SM": true, "RM": true, "PC": true, "PL": true,
-		"MG": true, "AG": true, "SQ": true, "ID": true, "IF": true, "RI": true, "AC": true, "AB": true, "BA": true, "SV": true,
+		"MG": true, "AG": true, "SQ": true, "RG": true, "ID": true, "IF": true, "RI": true, "AC": true, "AB": true, "BA": true, "SV": true,
 		"BU": true, "BD": true, "BS": true, "NB": true, "NL": true, "NR": true, "RL": true, "BC": true, "GT": true, "RA": true,
 		"PA": true, "BI": true, "KS": true, "KR": true, "KP": true, "NA": true, "ST": true, "CO": true, "AI": true, "LK": true,
 		"VX": true},
 	// MD: brak A, E, F; RM: brak 8/9 (VDD, temp.); RA/PA: jeden tłumik i jeden przedwzmacniacz; BS: brak 02 (5 MHz).
 	deny: map[string]bool{"MD0A": true, "MD0E": true, "MD0F": true, "RM8": true, "RM9": true, "RA02": true, "RA03": true,
-		"PA02": true, "BS02": true}}
+		"PA02": true, "BS02": true}, rgMax: 30} // RG 000–030 (s. 15) – przeliczane z 0–255
 
 // ft891Caps: podstawowe sterowanie (QRG, emisja, moc, PTT przez CAT, mierniki, NB/DNR/DNF/NAR, AGC, IPO/AMP, ATT).
 func ft891Caps() Caps {

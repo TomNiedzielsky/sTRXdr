@@ -79,9 +79,14 @@ var catRulesX = []catRule{
 	{regexp.MustCompile(`^MG;$`), "MG read"},
 	{regexp.MustCompile(`^AO(0\d\d|100);$`), "AO AMC OUTPUT LEVEL 000–100"},
 	{regexp.MustCompile(`^AO;$`), "AO read"},
+	// 3.2.0: suwaki radia w zakładce AUDIO – instrukcja CAT FT-710 2306-C: RG P2 000–255, SQ P2 000–100 (P1 0 Fixed)
+	{regexp.MustCompile(`^RG0([01]\d\d|2[0-4]\d|25[0-5]);$`), "RG RF GAIN 000–255"},
+	{regexp.MustCompile(`^RG0;$`), "RG read"},
 	// 3.2.0: głośność radia – AG P1 0 MAIN / 1 SUB (FTDX101D), P2 000–255 (FT-710 s. 7, FTDX101 s. 7, FT-891 s. 3)
 	{regexp.MustCompile(`^AG[01]([01]\d\d|2[0-4]\d|25[0-5]);$`), "AG AF GAIN 000–255"},
 	{regexp.MustCompile(`^AG[01];$`), "AG read"},
+	{regexp.MustCompile(`^SQ0(0\d\d|100);$`), "SQ SQUELCH LEVEL 000–100"},
+	{regexp.MustCompile(`^SQ0;$`), "SQ read"},
 	{regexp.MustCompile(`^SS05[0-9]0000;$`), "SS SPECTRUM SCOPE P2=5 SPAN"},
 	{regexp.MustCompile(`^SS06[0-9A]0000;$`), "SS SPECTRUM SCOPE P2=6 MODE (CENTER/CURSOR/FIX)"},
 	{regexp.MustCompile(`^SS0[56];$`), "SS read"},
@@ -181,7 +186,7 @@ func ansKey(s string) string {
 		if len(s) > 8 {
 			return s[:8]
 		}
-	case "PA", "RA", "NB", "NL", "NR", "RL", "BC", "NA", "GT", "PR", "AG":
+	case "PA", "RA", "NB", "NL", "NR", "RL", "BC", "NA", "GT", "PR", "RG", "SQ", "AG":
 		if len(s) > 3 {
 			return s[:3]
 		}
@@ -391,7 +396,7 @@ func (c *Cat) Restore(snap map[string]string) int {
 	n := 0
 	for _, k := range keys {
 		if backupSkip[k+";"] {
-			continue // 3.2.0: głośność AF – zostaje to, co ustawione pokrętłem lub suwakiem (catbackup.go)
+			continue // 3.2.0: RF GAIN / SQL – zostaje to, co ustawione pokrętłem lub suwakiem (catbackup.go)
 		}
 		if prBlocked() && (k == "PR0" || strings.HasPrefix(snap[k], "PR0") && k == "PR0") {
 			continue // PR0 zmienia PROC LEVEL (65→50) – nigdy nie wysyłaj z conf/przywracania

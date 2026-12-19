@@ -31,14 +31,12 @@ console.log("afgain OK");
   const rx = html.slice(html.indexOf('<div class="kcol rx">'));
   assert.ok(!rx.slice(0, rx.indexOf('id="afBox"') + 400).includes('id="trOpen"'), "Tłumacza nie ma przy AF");
   // 19.12: kolejność AGC, NB/DNR, AF, DNF/NAR (na dole); wszystkie w stałych kolumnach (.rxg).
-  // 19.12 wieczór (decyzja Tomka): RF GAIN i SQL wyrzucone – w wielu radiach to jedna gałka (RF/SQL), same kłopoty
+  // 19.12 wieczór (decyzja Tomka): zamiast RF | SQL jeden suwak RF/SQL na całą szerokość (testdata/rfsql_test.js)
   const rxEnd = rx.slice(0, rx.indexOf('<div class="kcol txc">'));
   const at = id => rxEnd.indexOf('id="' + id + '"');
-  const order = ["gtSeg", "xNB", "afBox", "xBC"];
+  const order = ["gtSeg", "xNB", "afBox", "rxRS", "xBC"];
   order.forEach((id, i) => { assert.ok(at(id) > 0, id); if (i) assert.ok(at(order[i - 1]) < at(id), "kolejność: " + order[i - 1] + " przed " + id) });
   assert.ok(/id="afMute0"[^>]*>AF</.test(rxEnd) && rxEnd.includes('id="afMute1"'), "guziki wyciszenia AF");
-  assert.strictEqual((rxEnd.match(/<div class="rxg"/g) || []).length, 3, "3 wiersze w kolumnach: NB|DNR, AF, DNF|NAR");
-  for (const id of ["xRfg", "xRfg2", "xSql", "xSql2", "rxRS", "d-rfsql"]) assert.ok(!html.includes('id="' + id + '"'), "bez suwaków RF/SQL: " + id);
-  assert.ok(!html.includes("rfsql.js"), "rfsql.js usunięty");
-  for (const id of ["xNL", "xRL", "xAg0", "xAg1"]) assert.ok(new RegExp('id="' + id + '"[^>]*data-slv=').test(rxEnd), "wartość przy " + id);
+  assert.strictEqual((rxEnd.match(/<div class="rxg"/g) || []).length, 4, "4 wiersze w kolumnach: NB|DNR, AF, RF/SQL, DNF|NAR");
+    for (const id of ["xNL", "xRL", "xAg0", "xAg1"]) assert.ok(new RegExp('id="' + id + '"[^>]*data-slv=').test(rxEnd), "wartość przy " + id);
 }

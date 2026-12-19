@@ -101,21 +101,10 @@ func TestAFGainNotInBackupOrRestore(t *testing.T) {
 	}
 }
 
-// 3.1.1 (zgłoszenie Tomka): suwak AF nie szedł za pokrętłem radia – odczyt był w pollSlow (~10 s).
+// 3.1.1 (zgłoszenie Tomka): suwaki AF/RF/SQL nie szły za pokrętłem radia – odczyt był w pollSlow (~10 s).
 // Teraz w pollMid: każdy odczyt co najwyżej ~2,5 s (pozycja pollMid co 6. cykl po 55 ms).
-// 19.12 (decyzja Tomka): RF GAIN / SQL wyrzucone – program ich nie czyta i nie ustawia (jedna gałka RF/SQL w wielu radiach).
 func TestKnobPollFast(t *testing.T) {
-	for _, c := range []string{"RG0;", "SQ0;"} {
-		if slices.Contains(pollSlow, c) || slices.Contains(pollMid, c) || slices.Contains(backupReads(), c) {
-			t.Errorf("%s nie może być odpytywane", c)
-		}
-	}
-	for _, s := range []string{"RG0100;", "SQ0050;", "RG0;", "SQ0;"} {
-		if catAllowedSet(s) {
-			t.Errorf("%s – RF GAIN / SQL nie mogą iść do radia", s)
-		}
-	}
-	for _, c := range []string{"AG0;", "AG1;"} {
+	for _, c := range []string{"AG0;", "AG1;", "RG0;", "SQ0;"} {
 		if slices.Contains(pollSlow, c) || !slices.Contains(pollMid, c) {
 			t.Errorf("%s ma być w pollMid (szybko), nie w pollSlow", c)
 		}

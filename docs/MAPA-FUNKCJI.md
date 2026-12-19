@@ -45,7 +45,7 @@ Oznaczenie **(SPR)** = do sprawdzenia na radiu (instrukcja niejednoznaczna albo 
 
 | Funkcja | FT-710 / kanon | FTDX101D | IC-7300 | Uwagi |
 |---|---|---|---|---|
-| AF (głośność) | `AG` 000–255 (s.7) | `AG`, P1 MAIN/SUB (s.7) | `14 01` (s.19-3), 0–255 | 3.2.0: głośność AF MAIN/SUB w panelu Odbiornik (`web/afgain.js`; AG1 tylko FTDX101D, Icom tylko MAIN, Hamlib `l/L AF`). RF GAIN / SQL – suwaki wyrzucone 19.12 (decyzja Tomka: w wielu radiach jedna gałka RF/SQL), program ich nie czyta i nie ustawia |
+| AF (głośność) | `AG` 000–255 (s.7) | `AG`, P1 MAIN/SUB (s.7) | `14 01` (s.19-3), 0–255 | 3.2.0: głośność AF MAIN/SUB w panelu Odbiornik (`web/afgain.js`; AG1 tylko FTDX101D, Icom tylko MAIN, Hamlib `l/L AF`). RF GAIN / SQL (`RG0` 000–255, `SQ0` 000–100; Icom `14 02`/`14 03`; Hamlib `l/L RF`, `SQL`; FTDX3000 SQ 000–255, FT-891 RG 000–030 – `lvlScale`): od 19.12 JEDEN suwak „RF/SQL” (`web/rfsql.js`) – idzie za tym, co ostatnio zmieniło się w radiu |
 | ATT | `RA0x` OFF/6/12/18 dB (s.19) | `RA0x` OFF/6/12/18 dB (s.20) | `11 00/20` OFF/20 dB (s.19-3) | IC: tylko 20 dB |
 | IPO / AMP | `PA0x` IPO/AMP1/AMP2 (s.18) | `PA0x` (s.19) | `16 02 00/01/02` OFF/P.AMP1/P.AMP2 (s.19-3) | |
 | AGC | `GT0x` 0–6 (s.14) | `GT0x` | `16 12 01/02/03` FAST/MID/SLOW (s.19-3) | IC: brak OFF i AUTO |

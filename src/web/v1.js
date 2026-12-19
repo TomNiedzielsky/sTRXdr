@@ -234,6 +234,7 @@ window.onStatus=s=>{onStatus0(s);swUI.update(s.sweep);const r=s.rig||{},x=r.x||{
   const on=k=>(x[k]||"").slice(-1)==="1";tgl("xNB",on("NB0"));tgl("xNR",on("NR0"));tgl("xBC",on("BC0"));tgl("xNA",on("NA0"));$("xDnr").checked=on("NR0");
   const setR=(id,v,vid)=>{if(v!=null&&!isNaN(v)&&!held(id)){$(id).value=v;if(vid)$(vid).textContent=v}};
   setR("xNL",parseInt((x.NL0||"").slice(3),10));setR("xRL",parseInt((x.RL0||"").slice(3),10));setR("xDnrL",parseInt((x.RL0||"").slice(3),10),"xDnrV");
+  if(window.rfsqlUpd)rfsqlUpd(x,setR); // RF GAIN / SQL radia: web/rfsql.js
   if(window.afUpd)afUpd(x,setR); // głośność radia MAIN/SUB: web/afgain.js
   {let pl=parseInt((x.PL||"").slice(2),10);if(digitalPL0())pl=1;setR("xPl",pl,"xPlV");setR("xPl2",pl,"xPl2V")}
   setR("xMg",parseInt((x.MG||"").slice(2),10),"xMgV");setR("xMg2",parseInt((x.MG||"").slice(2),10),"xMg2V");
