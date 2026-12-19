@@ -3,13 +3,13 @@
 // do %LOCALAPPDATA%\sTRXdr\whisper\. Gdy wyłączony – nic nie działa w tle. Fragmenty ~5 s odbioru (bramka energii)
 // idą jako WAV 16 kHz do /api/translator/chunk; tekst (domyślnie po polsku) w dymkach jak w czacie CW/PSK.
 // Własne pływające okno (bez zaciemnienia – panel radia działa normalnie), otwierane przyciskiem pod DNF/NAR.
-Object.assign(T.pl,{tTr:"Tłumacz mowy (Beta)",trOn:"Włącz tłumacza",trOff:"Wyłącz tłumacza",trModel:"Model",trTiny:"tiny – szybki, ~75 MB",trBase:"base – dokładniejszy, ~140 MB",trSmall:"small – najlepszy do SSB, ~190 MB",
+Object.assign(T.pl,{tTr:"Tłumacz mowy",trOn:"Włącz tłumacza",trOff:"Wyłącz tłumacza",trModel:"Model",trTiny:"tiny – szybki, ~75 MB",trBase:"base – dokładniejszy, ~140 MB",trSmall:"small – najlepszy do SSB, ~190 MB",
  trLang:"Język mowy",trAuto:"wykryj sam",trTo:"Tłumacz na",trToNo:"Tylko transkrypcja",trDl:"Pobierz",trReady:"gotowy",trMissing:"nie pobrano",trBin:"Program whisper.cpp",trDling:"Pobieranie",
  trNoRx:"Najpierw uruchom odbiór audio (przycisk audio na górze).",trNeedDl:"Najpierw pobierz program i model (⚙ → Pobierz).",trOffline:"Tłumacz: brak połączenia z programem.",
  trHint:"Opcjonalne: nic nie jest w instalatorze. Pobieranie jednorazowe (program ok. 4 MB z GitHub – whisper.cpp, licencja MIT; model z Hugging Face) do folderu %LOCALAPPDATA%\\sTRXdr\\whisper. Rozpoznawanie mowy działa bez Internetu; przekład na polski wysyła sam tekst do translate.googleapis.com (w trybie bez Internetu zostaje oryginał). Słucha odbioru radia fragmentami ok. 5 s; ciszę pomija.",
  trClear:"Wyczyść",trCfgT:"Ustawienia tłumacza: pobieranie programu i modelu, język mowy",trOpenL:"Tłumacz",trOpenT:"Otwórz okno tłumacza mowy (dymki z przekładem na polski). Okno nie blokuje panelu.",
  trFail:"bez przekładu (brak Internetu lub błąd) – oryginał",trOrig:"oryginał"});
-Object.assign(T.en,{tTr:"Speech translator (Beta)",trOn:"Turn translator on",trOff:"Turn translator off",trModel:"Model",trTiny:"tiny – fast, ~75 MB",trBase:"base – more accurate, ~140 MB",trSmall:"small – best for SSB, ~190 MB",
+Object.assign(T.en,{tTr:"Speech translator",trOn:"Turn translator on",trOff:"Turn translator off",trModel:"Model",trTiny:"tiny – fast, ~75 MB",trBase:"base – more accurate, ~140 MB",trSmall:"small – best for SSB, ~190 MB",
  trLang:"Speech language",trAuto:"detect",trTo:"Translate to",trToNo:"Transcription only",trDl:"Download",trReady:"ready",trMissing:"not downloaded",trBin:"whisper.cpp program",trDling:"Downloading",
  trNoRx:"Start the audio receive first (audio button at the top).",trNeedDl:"Download the program and model first (⚙ → Download).",trOffline:"Translator: no connection to the program.",
  trHint:"Optional: nothing is in the installer. One-time download (program about 4 MB from GitHub – whisper.cpp, MIT licence; model from Hugging Face) to %LOCALAPPDATA%\\sTRXdr\\whisper. Speech recognition works offline; translation to Polish sends only the text to translate.googleapis.com (in offline mode the original stays). Listens to radio receive in ~5 s pieces; silence is skipped.",

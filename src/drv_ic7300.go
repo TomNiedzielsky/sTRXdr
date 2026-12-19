@@ -49,7 +49,7 @@ var icProf7300 = &icProf{id: "ic7300", model: "Icom IC-7300", addr: 0x94,
 	modDec: map[byte]string{0x00: "0", 0x01: "2", 0x02: "0", 0x03: "1", 0x04: "3"},
 	att:    []byte{0x00, 0x20}, attL: []string{"OFF", "20 dB"}, vfoEq: 0xA0, vid: "10C4", pid: []string{"EA60"}}
 
-// IC-7300MK2 (beta): IC-7300MK2 CI-V Reference Guide (2025): domyślny adres B6h; menu 1A 05: USB AF/IF Output > AF Output
+// IC-7300MK2: IC-7300MK2 CI-V Reference Guide (2025): domyślny adres B6h; menu 1A 05: USB AF/IF Output > AF Output
 // Level 00 70, MOD Input > USB MOD Level 00 81, DATA OFF MOD 00 84, DATA MOD 00 85 (00 MIC 01 USB 02 ACC 03 MIC,USB
 // 04 MIC,ACC 05 LAN), Keyer Type 02 24, Dot/Dash Ratio 02 21; brak pozycji „CI-V USB Port Link/Unlink” (USB A/B).
 // ATT 20 dB (11 00/20), 07 A0/B0 i 25/26 (Selected/Unselected VFO) jak w IC-7300.
@@ -58,10 +58,10 @@ var icProf7300MK2 = &icProf{id: "ic7300mk2", model: "Icom IC-7300MK2", addr: 0xB
 	modEnc: map[string]byte{"0": 0x00, "1": 0x01, "2": 0x02, "3": 0x03},
 	modDec: map[byte]string{0x00: "0", 0x01: "1", 0x02: "2", 0x03: "3", 0x04: "0", 0x05: "0"},
 	att:    []byte{0x00, 0x20}, attL: []string{"OFF", "20 dB"}, vfoEq: 0xA0, vid: "0C26",
-	notes: []string{"IC-7300MK2 (beta): port USB (A) = CI-V. Widmo CI-V (27 00) przez USB-C włącza program; prędkości w radiu nie ustawia się (menu prędkości dotyczy tylko gniazda REMOTE).",
+	notes: []string{"IC-7300MK2: port USB (A) = CI-V. Widmo CI-V (27 00) przez USB-C włącza program; prędkości w radiu nie ustawia się (menu prędkości dotyczy tylko gniazda REMOTE).",
 		"Port COM wskaż ręcznie, jeśli program nie wybierze go sam."}}
 
-// IC-7610 (beta): IC-7610 CI-V Reference Guide: domyślny adres 98h; 27 00/14/15 – bajt odbiornika 00 = MAIN (program
+// IC-7610: IC-7610 CI-V Reference Guide: domyślny adres 98h; 27 00/14/15 – bajt odbiornika 00 = MAIN (program
 // steruje tylko MAIN); menu 1A 05: AF Output Level (USB) 00 82, USB MOD Level 00 89, DATA OFF MOD 00 91, DATA1 MOD 00 92
 // (kody jak IC-7300 + 05 LAN), CI-V USB Port 01 15, Key Type 02 31, Dot/Dash Ratio 02 28; ATT 11 00/06/12/18 (BCD dB);
 // 07 B0 = zamiana MAIN/SUB, 07 B1 = MAIN→SUB (brak 07 A0); 25 01 = częstotliwość SUB.
@@ -69,7 +69,7 @@ var icProf7610 = &icProf{id: "ic7610", model: "Icom IC-7610", addr: 0x98,
 	afOut: 0x0082, modLvl: 0x0089, dataOff: 0x0091, dataMod: 0x0092, keyer: 0x0231, ratio: 0x0228, link: 0x0115,
 	modEnc: icProf7300.modEnc, modDec: map[byte]string{0x00: "0", 0x01: "2", 0x02: "0", 0x03: "1", 0x04: "3", 0x05: "0"},
 	att: []byte{0x00, 0x06, 0x12, 0x18}, attL: []string{"OFF", "6 dB", "12 dB", "18 dB"}, vfoEq: 0xB1, vid: "10C4", pid: []string{"EA60"},
-	notes: []string{"IC-7610 (beta): program steruje odbiornikiem MAIN; widmo CI-V z ekranu MAIN (MENU > SET > Connectors > CI-V: CI-V USB Port = Unlink from [REMOTE], CI-V USB Baud Rate = 115200).",
+	notes: []string{"IC-7610: program steruje odbiornikiem MAIN; widmo CI-V z ekranu MAIN (MENU > SET > Connectors > CI-V: CI-V USB Port = Unlink from [REMOTE], CI-V USB Baud Rate = 115200).",
 		"Wyjście IF: IF OUT z tyłu radia (dla zewnętrznego SDR)."}}
 
 var icProfs = map[string]*icProf{"ic7300": icProf7300, "ic7300mk2": icProf7300MK2, "ic7610": icProf7610}

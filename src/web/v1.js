@@ -1,5 +1,4 @@
 "use strict";
-const BETA_OS={darwin:1,linux:1}; // systemy w wersji beta: etykieta wersji „… beta”
 // SPDX-License-Identifier: GPL-3.0-only
 // sTRXdr v1.0 — nowe funkcje okna: VFO-B i pasma pod każdym VFO, IPO/AMP/ATT, przełączniki odbiornika radia,
 // S-metr ze wskazówką, CENTER/FIX (CURSOR usunięty w 1.0.4) i span, FINE/FAST, strojenie z bezwładnością, Split & Pile-up, QMB,
@@ -245,7 +244,7 @@ window.onStatus=s=>{onStatus0(s);swUI.update(s.sweep);const r=s.rig||{},x=r.x||{
   {const si=(x.SS05||"").slice(4,5)||(F?String(F.spanIdx):"");segOn("spanSeg",si==="8"&&P.crop300?"8c":P.hold&&P.holdDbl&&si!==""?holdSpanShown(si):si)}
   $("rxInfo").textContent=r.tuning?"ATU…":"";
   if(r.fb&&bandOf(r.fb))P.bandMemB[bandOf(r.fb)[0]]=r.fb;
-  {const vl=s.version?s.version+(BETA_OS[s.os]?" beta":""):"";$("ver2").textContent=vl;$("verV").textContent=vl||"—"}$("verB").textContent=s.build||"—";
+  {const vl=s.version||"";$("ver2").textContent=vl;$("verV").textContent=vl||"—"}$("verB").textContent=s.build||"—";
   renderEqFromX(x);
 };
 window.splitMark={on:false};

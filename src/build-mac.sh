@@ -1,6 +1,6 @@
 #!/bin/sh
-# Budowanie wersji macOS (beta): jedna binarka uniwersalna (Intel x86_64 + Apple M arm64) w sTRXdr.app
-# → ../paczka/macos/sTRXdr-<wersja>-macOS-beta.zip. Budowa krzyżowa na Linuksie, bez Maca i bez Xcode:
+# Budowanie wersji macOS: jedna binarka uniwersalna (Intel x86_64 + Apple M arm64) w sTRXdr.app
+# → ../paczka/macos/sTRXdr-<wersja>-macOS.zip. Budowa krzyżowa na Linuksie, bez Maca i bez Xcode:
 #   - cgo (moduł FT8, dlopen FTDI): zig cc jako kompilator C i konsolidator (zig pobierany raz do ../mac-work/tools),
 #   - frameworki, których wymaga Go (CoreFoundation, Security, libresolv): tylko pliki .tbd z listą symboli, zrobione
 #     z dyrektyw cgo_import_dynamic w źródłach Go – kodu Apple nie ma w budowie (na Macu działają prawdziwe),
@@ -80,7 +80,7 @@ command -v "$RCS" >/dev/null || { echo "BŁĄD: brak rcodesign (cargo install ap
 $MT info "$APP/Contents/MacOS/sTRXdr" "$V" | tee "$T/info.txt"
 grep -q 'arch=arm64.*podpis=tak' "$T/info.txt" && grep -q 'arch=x86_64' "$T/info.txt" || { echo "BŁĄD: brak architektury albo podpisu arm64"; exit 1; }
 grep -q "ciąg '$V': [1-9]" "$T/info.txt" || { echo "BŁĄD: w binarce nie ma wersji $V"; exit 1; }
-ZIP=$OUT/sTRXdr-$LABEL-macOS-beta.zip
+ZIP=$OUT/sTRXdr-$LABEL-macOS.zip
 rm -f "$ZIP"; $MT zip "$ZIP" "$APP"
 rm -rf "$T" ./-.o   # -.o: śmieć po sondzie cgo (zig cc -o -)
 echo "OK: $ZIP ($(du -h "$ZIP" | cut -f1), program $V, $BD)"

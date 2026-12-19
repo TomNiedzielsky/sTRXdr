@@ -516,19 +516,19 @@ func (d *ftdx101Drv) translate(s string) []string {
 // ssSet101: dozwolone ustawienia SS dla FTDX101D (P1=0 MAIN): SPAN i MODE CENTER/FIX (s. 23).
 var ssSet101 = regexp.MustCompile(`^SS0(5[0-9]|6[4A])0000$`)
 
-// ftdx10Caps: 2.2.2 (beta) – FTDX10 (CAT 2308-F). Brak danych widma przez USB/CAT (SS = tylko ekran radia).
+// ftdx10Caps: 2.2.2 – FTDX10 (CAT 2308-F). Brak danych widma przez USB/CAT (SS = tylko ekran radia).
 func ftdx10Caps() Caps {
 	c := (&ftdx101Drv{p: prof101}).Caps()
 	c.ID, c.Model, c.IDs, c.SSBW = "ftdx10", "Yaesu FTDX10", []string{"0761"}, ft710SSBW
 	c.Has = cloneHas(c.Has, map[string]bool{"subRx": false, "vcTune": false})
 	c.IFOut, c.RFOut, c.IFHz = "", "", 0
-	c.Notes = []string{"FTDX10 (beta): radio nie wysyła danych widma przez USB/CAT. Widmo: zewnętrzny SDR albo sweep S-metrem.",
+	c.Notes = []string{"FTDX10: radio nie wysyła danych widma przez USB/CAT. Widmo: zewnętrzny SDR albo sweep S-metrem.",
 		"W radiu CAT RATE taki jak w programie (38400), port „Enhanced COM Port” z pary CP210x.",
 		"Brak komendy STOP dla odtwarzania pamięci CW (KY) – przerwanie przez BI0 (break-in OFF)."}
 	return c
 }
 
-// ftdx3000Caps: 2.2.2 (beta) – FTDX3000 (CAT 2006-D). Tylko podstawowe sterowanie (lista prof3000.allow), bez widma.
+// ftdx3000Caps: 2.2.2 – FTDX3000 (CAT 2006-D). Tylko podstawowe sterowanie (lista prof3000.allow), bez widma.
 func ftdx3000Caps() Caps {
 	c := (&ftdx101Drv{p: prof101}).Caps()
 	c.ID, c.Model, c.IDs, c.Modes, c.SSBW, c.CWW = "ftdx3000", "Yaesu FTDX3000", []string{"0462"}, "123456789ABCD", nil, nil
@@ -538,7 +538,7 @@ func ftdx3000Caps() Caps {
 		"shift": false, "contour": false, "apf": false, "nar": false, "dnf": false, "nbLevel": false, "fine": false, "amc": false,
 		"split": false, "ftx": true, "clar": true, "meterVdd": true, "meterIdd": true, "fm": true, "psk": false})
 	c.IFOut, c.RFOut, c.IFHz = "", "", 0
-	c.Notes = []string{"FTDX3000 (beta): CAT z 8-cyfrową częstotliwością; podstawowe sterowanie (QRG, emisja, moc, PTT, mierniki). Brak widma przez USB/CAT – zewnętrzny SDR albo sweep S-metrem.",
+	c.Notes = []string{"FTDX3000: CAT z 8-cyfrową częstotliwością; podstawowe sterowanie (QRG, emisja, moc, PTT, mierniki). Brak widma przez USB/CAT – zewnętrzny SDR albo sweep S-metrem.",
 		"W radiu menu 038 CAT RATE = 38400 bps (fabrycznie 4800), port „Enhanced COM Port”."}
 	return c
 }

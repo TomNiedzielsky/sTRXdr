@@ -8,8 +8,8 @@ import (
 )
 
 func TestFT891Profile(t *testing.T) {
-	if !slices.Contains(radioIDs, "ft891") || !betaRadio("ft891") {
-		t.Fatal("FT-891 ma być na liście radiów jako beta")
+	if !slices.Contains(radioIDs, "ft891") || !newRadio("ft891") {
+		t.Fatal("FT-891 ma być na liście radiów (nowy profil)")
 	}
 	d := newDriver("ft891")
 	c := d.Caps()

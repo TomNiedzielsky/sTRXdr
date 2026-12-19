@@ -42,7 +42,7 @@ No web fonts are bundled: the interface uses system fonts (Consolas, Cascadia Mo
 
 ## Build tools (not part of the program)
 
-- **zig** (<https://ziglang.org>, MIT) — only as the C compiler and linker for the macOS (beta) build. Not included in the resulting application. No Apple code or SDK is bundled.
+- **zig** (<https://ziglang.org>, MIT) — only as the C compiler and linker for the macOS build. Not included in the resulting application. No Apple code or SDK is bundled.
 - mingw-w64 (cross compiler for Windows), NSIS (installer), AppImage tools (`appimagetool`, runtime), 7-Zip (version check).
 
 ## Android and Wear OS apps (`android/`)

@@ -169,13 +169,22 @@ func TestRegressionLegacyFrames(t *testing.T) {
 		}
 	}
 	for _, id := range []string{"ft710", "ftdx101d", "ic7300", "hamlib"} {
-		if betaRadio(id) {
-			t.Error(id, "nie jest beta")
+		if newRadio(id) {
+			t.Error(id, "nie jest nowym profilem")
 		}
 	}
 	for _, id := range []string{"ftdx10", "ftdx3000", "ic7300mk2", "ic7610"} {
-		if !betaRadio(id) || newDriver(id).ID() != id {
-			t.Error(id, "powinno być beta z własnym sterownikiem")
+		if !newRadio(id) || newDriver(id).ID() != id {
+			t.Error(id, "powinno być nowym profilem z własnym sterownikiem")
+		}
+	}
+}
+
+// 3.2.0: beta zdjęta – lista radiów w oknie nie ma pola „beta”, opisy profili bez „(beta)”.
+func TestNoBetaLabels(t *testing.T) {
+	for _, id := range radioIDs {
+		if strings.Contains(strings.Join(newDriver(id).Caps().Notes, " "), "(beta)") {
+			t.Error(id, "opis z „(beta)”")
 		}
 	}
 }

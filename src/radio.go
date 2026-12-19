@@ -73,11 +73,11 @@ var (
 	drvCur Driver
 )
 
-// hamlib: 2.2.1 (E8) „Inne radio (Hamlib)”, drv_hamlib.go; 2.2.2 (beta): FTDX10, FTDX3000, IC-7300MK2, IC-7610; 3.1.0 (beta): FT-891
+// hamlib: 2.2.1 (E8) „Inne radio (Hamlib)”, drv_hamlib.go; 2.2.2: FTDX10, FTDX3000, IC-7300MK2, IC-7610; 3.1.0: FT-891 (3.2.0: bez „beta”)
 var radioIDs = []string{"ft710", "ftdx101d", "ftdx10", "ftdx3000", "ft891", "ic7300", "ic7300mk2", "ic7610", "hamlib"}
 
-// betaRadio: profile 2.2.2 – w oknie wyboru z dopiskiem (beta).
-func betaRadio(id string) bool {
+// newRadio: profile dodane w 2.2.2/3.1.0 (do 3.2.0 jako beta) – przy wyborze dostają domyślny adres CI-V.
+func newRadio(id string) bool {
 	switch id {
 	case "ftdx10", "ftdx3000", "ft891", "ic7300mk2", "ic7610":
 		return true
@@ -335,7 +335,7 @@ func switchRadio(c *Config, id string) {
 	}
 	c.Modes.CWConf, c.Modes.FT8Conf, c.Modes.SSTVConf, c.Modes.PSKConf = n.CWConf, n.FT8Conf, n.SSTVConf, n.PSKConf
 	c.Modes.Active, c.Modes.Saved = "", nil
-	if a := civDefault(id); a != 0 && betaRadio(id) && (civDefault(c.Radio.Model) == 0 || c.Radio.CIVAddr == civDefault(c.Radio.Model)) {
+	if a := civDefault(id); a != 0 && newRadio(id) && (civDefault(c.Radio.Model) == 0 || c.Radio.CIVAddr == civDefault(c.Radio.Model)) {
 		c.Radio.CIVAddr = a // 2.2.2: IC-7300MK2 B6h, IC-7610 98h (adres ustawiony ręcznie zostaje)
 	}
 	c.Radio.Model = id
@@ -394,7 +394,7 @@ func radioPublic(c Config) map[string]any {
 	list := []map[string]any{}
 	for _, id := range radioIDs {
 		k := capsOf(id)
-		list = append(list, map[string]any{"id": id, "model": k.Model, "scope": k.Scope, "beta": betaRadio(id), "civ": civDefault(id), "proto": k.Proto, "ifHz": k.IFHz})
+		list = append(list, map[string]any{"id": id, "model": k.Model, "scope": k.Scope, "civ": civDefault(id), "proto": k.Proto, "ifHz": k.IFHz})
 	}
 	return map[string]any{"conf": c.Radio, "caps": capsOf(c.Radio.Model), "list": list, "imported": c.Imported != "", "rxSub": rxSub.Load() && c.Radio.Model == "ftdx101d"}
 }

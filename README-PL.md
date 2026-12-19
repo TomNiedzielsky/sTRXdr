@@ -24,8 +24,8 @@ sTRXdr to jeden program uruchamiany na komputerze przy transceiverze. Otwiera si
 | Yaesu FT-710 (także widmo przez FT4222) | obsługiwany |
 | Yaesu FTDX101D (MAIN/SUB, VC Tune) | obsługiwany |
 | Icom IC-7300 | obsługiwany |
-| Yaesu FTDX10, Yaesu FTDX3000, Icom IC-7300MK2, Icom IC-7610 | beta (czekają na logi od testerów) |
-| Inne transceivery przez Hamlib (`rigctld`) | beta |
+| Yaesu FTDX10, Yaesu FTDX3000, Icom IC-7300MK2, Icom IC-7610 | obsługiwane (oficjalne instrukcje CAT / CI-V) |
+| Inne transceivery przez Hamlib (`rigctld`) | obsługiwane |
 
 Używamy wyłącznie komend z oficjalnych instrukcji CAT / CI-V producentów.
 
@@ -34,8 +34,8 @@ Używamy wyłącznie komend z oficjalnych instrukcji CAT / CI-V producentów.
 | Platforma | Stan | Uwagi |
 |---|---|---|
 | Windows 10 / 11 (64-bit) | wydanie | instalator `sTRXdr-3.0.4-setup.exe` |
-| Linux x86_64 | **beta** | jeden plik AppImage, glibc 2.34+ |
-| macOS 13+ (Intel i Apple M) | **beta** | `sTRXdr.app` w zip, bez płatnego podpisu Apple Developer ID; jeszcze nie sprawdzona na prawdziwym Macu |
+| Linux x86_64 | obsługiwane | jeden plik AppImage, glibc 2.34+ |
+| macOS 13+ (Intel i Apple M) | obsługiwane | `sTRXdr.app` w zip, bez płatnego podpisu Apple Developer ID; jeszcze nie sprawdzona na prawdziwym Macu |
 | Telefon z Androidem | wydanie | panel w WebView, odsłuch w tle, PTT pod przyciskiem głośności, Android Auto (aplikacja multimedialna, bez nadawania) |
 | Zegarek Wear OS | wydanie | koronka / bezel jako pokrętło VFO, S-metr, PTT przytrzymaniem; działa przez aplikację na telefonie |
 
@@ -47,7 +47,7 @@ Gotowe pliki są na <https://strxdr.netlify.app>. To repozytorium zawiera tylko 
 src/          program w Go, interfejs (src/web), skrypty budowy (build.sh, build-linux.sh, build-mac.sh, pakuj.sh)
 android/      aplikacja na telefon, Android Auto i Wear OS (Gradle, Kotlin)
 instalator/   skrypt NSIS instalatora dla Windows
-mac-work/     notatki o wydaniu na macOS (beta)
+mac-work/     notatki o wydaniu na macOS
 docs/         źródła instrukcji obsługi (Markdown, PL i EN; PDF-y są na stronie)
 licencje/     teksty licencji składników;  THIRD-PARTY.md to zestawienie
 ```
@@ -58,8 +58,8 @@ Wszystkie skrypty uruchamia się z folderu `src/`. Program jest napisany w Go (w
 
 - **Testy:** `cd src && CGO_ENABLED=1 go test ./...`
 - **Windows** (budowa krzyżowa na Linuksie; potrzebne `gcc-mingw-w64-x86-64`, `makensis`, `7z`): `./build.sh` buduje `sTRXdr.exe`, instalator NSIS w `../paczka/`, AppImage dla Linuksa i zip dla macOS oraz sprawdza wersję wewnątrz każdego z nich.
-- **Linux AppImage:** `./build-linux.sh` (potrzebne gcc i curl; `LABEL=3.0.0-beta` zmienia tylko nazwę pliku).
-- **macOS (beta):** `./build-mac.sh` buduje na Linuksie uniwersalną (Intel + Apple M) aplikację `sTRXdr.app` przez `zig cc` (zig pobiera się raz do `../mac-work/tools`; nie trzeba Maca ani Xcode).
+- **Linux AppImage:** `./build-linux.sh` (potrzebne gcc i curl; `LABEL=3.2.1` zmienia tylko nazwę pliku).
+- **macOS:** `./build-mac.sh` buduje na Linuksie uniwersalną (Intel + Apple M) aplikację `sTRXdr.app` przez `zig cc` (zig pobiera się raz do `../mac-work/tools`; nie trzeba Maca ani Xcode).
 - **Android:** `cd android` i `./gradlew :app:assembleRelease :wear:assembleRelease` (plik jar Gradle Wrapper jest w repozytorium). Podpis wydania czyta `../android-keys/keystore.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). Tego pliku i klucza **nie ma** w repozytorium; bez nich powstają niepodpisane pliki APK.
 
 Numer wersji jest zapisany w jednym miejscu — `const Version` w `src/main.go`; skrypty budowy przepisują go do zasobów Windows, instalatora i nazw plików.

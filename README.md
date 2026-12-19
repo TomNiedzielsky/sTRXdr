@@ -24,8 +24,8 @@ sTRXdr is a single program that runs on the computer next to the transceiver. It
 | Yaesu FT-710 (including the FT4222 spectrum) | supported |
 | Yaesu FTDX101D (MAIN/SUB, VC Tune) | supported |
 | Icom IC-7300 | supported |
-| Yaesu FTDX10, Yaesu FTDX3000, Icom IC-7300MK2, Icom IC-7610 | beta (waiting for tester logs) |
-| Other transceivers through Hamlib (`rigctld`) | beta |
+| Yaesu FTDX10, Yaesu FTDX3000, Icom IC-7300MK2, Icom IC-7610 | supported (official CAT / CI-V manuals) |
+| Other transceivers through Hamlib (`rigctld`) | supported |
 
 Only commands taken from the official manufacturers' CAT / CI-V manuals are used.
 
@@ -34,8 +34,8 @@ Only commands taken from the official manufacturers' CAT / CI-V manuals are used
 | Platform | Status | Notes |
 |---|---|---|
 | Windows 10 / 11 (64-bit) | release | installer `sTRXdr-3.0.4-setup.exe` |
-| Linux x86_64 | **beta** | one AppImage, glibc 2.34+ |
-| macOS 13+ (Intel and Apple M) | **beta** | `sTRXdr.app` in a zip, not signed with a paid Apple Developer ID; not yet tested on a real Mac |
+| Linux x86_64 | supported | one AppImage, glibc 2.34+ |
+| macOS 13+ (Intel and Apple M) | supported | `sTRXdr.app` in a zip, not signed with a paid Apple Developer ID; not yet tested on a real Mac |
 | Android phone | release | WebView panel, listening in the background, PTT on the volume button, Android Auto (media app, no transmitting) |
 | Wear OS watch | release | crown / bezel as the VFO knob, S-meter, PTT by holding; works through the phone app |
 
@@ -47,7 +47,7 @@ Binary downloads are on <https://strxdr.netlify.app>. This repository contains t
 src/          Go program, web interface (src/web), build scripts (build.sh, build-linux.sh, build-mac.sh, pakuj.sh)
 android/      Android phone app, Android Auto and Wear OS (Gradle, Kotlin)
 instalator/   NSIS script of the Windows installer
-mac-work/     notes on the macOS (beta) release
+mac-work/     notes on the macOS release
 docs/         user manual sources (Markdown, PL and EN; the PDFs are on the website)
 licencje/     texts of third-party licences;  THIRD-PARTY.md is the summary
 ```
@@ -58,8 +58,8 @@ All scripts are run from `src/`. The program is written in Go (see `src/go.mod`)
 
 - **Tests:** `cd src && CGO_ENABLED=1 go test ./...`
 - **Windows** (cross-built on Linux; needs `gcc-mingw-w64-x86-64`, `makensis`, `7z`): `./build.sh` builds `sTRXdr.exe`, the NSIS installer in `../paczka/`, the Linux AppImage and the macOS zip, and checks the version inside each of them.
-- **Linux AppImage:** `./build-linux.sh` (needs gcc, curl; `LABEL=3.0.0-beta` changes only the file name).
-- **macOS (beta):** `./build-mac.sh` cross-builds a universal Intel + Apple M `sTRXdr.app` on Linux with `zig cc` (zig is downloaded once into `../mac-work/tools`; no Mac or Xcode is needed).
+- **Linux AppImage:** `./build-linux.sh` (needs gcc, curl; `LABEL=3.2.1` changes only the file name).
+- **macOS:** `./build-mac.sh` cross-builds a universal Intel + Apple M `sTRXdr.app` on Linux with `zig cc` (zig is downloaded once into `../mac-work/tools`; no Mac or Xcode is needed).
 - **Android:** `cd android` and `./gradlew :app:assembleRelease :wear:assembleRelease` (the Gradle wrapper jar is included). Release signing reads `../android-keys/keystore.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). That file and the key are **not** part of the repository; without them the build produces unsigned APKs.
 
 The version is defined in one place, `const Version` in `src/main.go`; the build scripts copy it into the Windows resources, the installer and the file names.

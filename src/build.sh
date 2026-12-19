@@ -27,6 +27,6 @@ echo "OK: sTRXdr.exe $V ($BD)"
 # Instalator: świeży exe → ../paczka/sTRXdr-inst/, kontrola wersji, makensis, kontrola exe w instalatorze.
 ./pakuj.sh
 # Linux: ta sama wersja, jeden plik AppImage (testy już przeszły wyżej). Zasada: każda budowa = Windows + Linux.
-LABEL="$V-beta" SKIP_TESTS=1 ./build-linux.sh
-# macOS (beta): jedna aplikacja uniwersalna Intel + Apple M w zip (zig cc, bez Maca) – patrz build-mac.sh.
+SKIP_TESTS=1 ./build-linux.sh # 3.2.0: bez „-beta” w nazwie pliku
+# macOS: jedna aplikacja uniwersalna Intel + Apple M w zip (zig cc, bez Maca) – patrz build-mac.sh.
 SKIP_TESTS=1 ./build-mac.sh

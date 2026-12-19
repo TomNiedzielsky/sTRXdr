@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
-// FT-891 (beta, 3.1.0): profil Yaesu dla sterownika drv_ftdx101.go według „FT-891 CAT Operation Reference Book”
+// FT-891 (3.1.0): profil Yaesu dla sterownika drv_ftdx101.go według „FT-891 CAT Operation Reference Book”
 // (1710-B; notatki w docs/FT-891.md). Tylko komendy o tym samym formacie co FT-710 (lista allow), reszta blokowana:
 // SH/IS (P2 = wł./wył.), SD (4 cyfry), PR (0 = OFF, 1 = ON), RG (000–030, przeliczane z 0–255 od 3.2.0), CF (CF000 = „CLAR OFF”), EX (numery 4-cyfrowe),
 // brak FT, VS, FN, AO, SS, RT, XT, KY STOP. USB = sam CAT (podwójny UART, bez karty dźwiękowej), brak widma przez CAT.
@@ -26,7 +26,7 @@ func ft891Caps() Caps {
 		"shift": false, "dnf": true, "fine": false, "amc": false, "ftx": false, "clar": false, "meterVdd": false, "meterIdd": true,
 		"fm": true, "psk": false})
 	c.IFOut, c.RFOut, c.IFHz = "", "", 0
-	c.Notes = []string{"FT-891 (beta): podstawowe sterowanie (QRG, emisja, moc, PTT, mierniki). Brak widma przez USB/CAT – zewnętrzny SDR albo sweep S-metrem.",
+	c.Notes = []string{"FT-891: podstawowe sterowanie (QRG, emisja, moc, PTT, mierniki). Brak widma przez USB/CAT – zewnętrzny SDR albo sweep S-metrem.",
 		"USB w FT-891 to tylko CAT (bez karty dźwiękowej): dźwięk do FT8/PSK/SSTV przez gniazdo DATA z tyłu radia i zewnętrzny interfejs.",
 		"W radiu menu 05-06 CAT RATE = 38400 bps (taki jak w programie), port „Enhanced COM Port”."}
 	return c
