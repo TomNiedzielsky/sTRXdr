@@ -51,7 +51,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | SDR (RTL-SDR, SDRplay) | `sdrsrv.go`, `rtlproc*.go`, `rspshim/`; UI `web/sdrwiz.js` |
 | Audio i kodeki | `audio.go`, `adpcm.go`; UI `web/audio.js`, `web/dsp-worklet.js`, `web/rnnoise-sync.js` |
 | Suwaki RF Gain / SQL radia (3.2.0) | `web/rfsql.js`, reguły `catx.go`, przeliczanie `lvlScale` w `drv_ftdx101.go`; test `drv_rfsql_test.go`, `testdata/rfsql_test.js` |
-| Głośność radia AF (3.2.0: `AG0`/`AG1` MAIN/SUB, SUB tylko FTDX101D; panel Odbiornik obok „Tłumacz”) | `web/afgain.js`, reguły `catx.go`, sterowniki (AG poza `subP1`); test `drv_afgain_test.go`, `testdata/afgain_test.js` |
+| Głośność radia AF (3.2.0: `AG0`/`AG1` MAIN/SUB, SUB tylko FTDX101D; panel Odbiornik pod DNF/NAR; „Tłumacz” w wierszu WIDTH/SHIFT) | `web/afgain.js`, reguły `catx.go`, sterowniki (AG poza `subP1`); test `drv_afgain_test.go`, `testdata/afgain_test.js` |
 | Zestawy audio *.sTRXdr (3.2.0: eksport/import/folder, tylko `P.dsp`) | `zestawy.go` (`/api/zestawy/…`), UI `web/zestawy.js`; testy `zestawy_test.go`, `testdata/zestawy_test.js` |
 | Tryby radia (CW/FT8 wejście-wyjście) | `modes.go` |
 | FT8 | `ft8engine.go`, `ntp.go`, pakiet `ft8/` (C: ft8_lib) |

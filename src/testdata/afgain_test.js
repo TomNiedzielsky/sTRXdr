@@ -19,3 +19,12 @@ afUpd({ AG0: "AG0255", AG1: "AG1000" }, setR); // FTDX101D: MAIN i SUB osobno
 assert.strictEqual(el.afS.style.display, ""); assert.strictEqual(el.afM.style.display, "");
 assert.strictEqual(v.xAg0, 100); assert.strictEqual(v.xAg1, 0, "SUB skręcony do zera");
 console.log("afgain OK");
+// Układ (prośba Tomka 19.12): Tłumacz w wierszu WIDTH/SHIFT, głośność AF na dawnym miejscu Tłumacza (panel Odbiornik)
+{
+  const html = require("fs").readFileSync(__dirname + "/../web/index.html", "utf8");
+  const ws = html.slice(html.indexOf('<div class="kv ws">')); const wsEnd = ws.indexOf("</div>");
+  assert.ok(ws.slice(0, wsEnd).includes('id="trOpen"'), "Tłumacz obok WIDTH/SHIFT");
+  const rx = html.slice(html.indexOf('<div class="kcol rx">'));
+  assert.ok(!rx.slice(0, rx.indexOf('id="afBox"') + 400).includes('id="trOpen"'), "Tłumacza nie ma przy AF");
+  assert.ok(rx.includes('<div class="vrow"><span id="afBox"'), "AF na miejscu Tłumacza");
+}

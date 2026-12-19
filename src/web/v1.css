@@ -313,7 +313,7 @@ header{padding:9px 12px;min-height:56px;align-items:center} /* 2.0.0 p.8: wyższ
 .updbox .row{gap:8px;width:100%;max-width:420px}
 #updSt.bad{color:var(--red)}
 #updNotes{max-width:420px;white-space:pre-wrap;opacity:.85}
-.afbox,.afsub{display:inline-flex;align-items:center;gap:3px}.afbox{margin-left:6px}.afbox .lbl{margin-right:2px}
+.afbox,.afsub{display:inline-flex;align-items:center;gap:3px}.afbox{margin-left:0}.afbox .lbl{margin-right:2px}
 
 /* 3.2.0: widmo 3D bez górnego wykresu (Regulacje 3D → Górny wykres w 3D = ukryj) */
 body.s3ng #specWrap,body.s3ng #splitH{display:none}
