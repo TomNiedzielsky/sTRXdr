@@ -137,4 +137,17 @@ st={tr:[]};{const q=row(()=>{for(let i=30;i<40;i++)bins[i]=210;for(let i=52;i<62
  for(let i=20;i<26;i++)b[i]=140;const z1=s3Bands(b,st1,100,s3Hi("fix",100,150,60),o,{sm:0})[22];
  for(let i=40;i<46;i++)b[i]=250;const z2=s3Bands(b,st2,100,s3Hi("fix",100,250,60),o,{sm:0})[22];
  if(z1!==z2||!z1){console.log("FAIL: przy stałej skali wstęga przesunęła się przez inną stację",z1,z2);fails++}}
+// 19.12 (prośba Tomka): AUTO-HOLD – przez 10 s jak AUTO (największy zakres), potem trzyma; od nowa po zmianie pasma
+{const {s3HoldHi,S3OPT}=require("../web/spec3d.js"),h={};let t=0,r=0;
+ // wiersze widma co 0,25 s; pk = najsilniejsza stacja (średnia krocząca), próg 100
+ const run=(ms,thr,pk,f)=>{for(const e=t+ms;t<e;t+=250)r=s3HoldHi(h,thr,pk,f,1e5,t);return r};
+ if(!S3OPT.find(x=>x.k==="s3Scale").o.some(x=>x[0]==="hold")){console.log("FAIL: brak opcji AUTO-HOLD");fails++}
+ run(3000,100,150,7.0e6);run(3000,100,180,7.0e6);const a=run(3000,100,130,7.0e6); // uczy się: największy zakres 80
+ run(1000,100,130,7.0e6);const b=run(5000,100,250,7.0e6);                        // po 10 s mocna stacja – trzyma 80
+ const c=run(500,110,250,7.02e6);                                                // szum w górę, małe przestrojenie – 110+80
+ if(a!==180||b!==180||c!==190){console.log("FAIL: AUTO-HOLD nie trzyma po 10 s",a,b,c);fails++}
+ const d=run(500,100,250,14.0e6);                                                // inne pasmo – uczy się od nowa
+ if(d!==250){console.log("FAIL: AUTO-HOLD po zmianie pasma",d);fails++}
+ t+=5000;const e=run(250,100,120,14.0e6);                                         // przerwa >2 s (była inna opcja) – od nowa
+ if(e!==120){console.log("FAIL: AUTO-HOLD po przerwie",e);fails++}}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("spec3d OK");
