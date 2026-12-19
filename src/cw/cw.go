@@ -61,6 +61,10 @@ type Decoder struct {
 	sym         strings.Builder
 	out         strings.Builder
 	spaceSent   bool
+	gaps        [gapHist]float64 // ostatnie przerwy po znakach (kropki), gaps.go
+	gapPos      int
+	gapN        int
+	wordTh      float64 // bieżący próg spacji (kropki)
 	// auto-ton
 	hist    []float64
 	histPos int
@@ -164,6 +168,7 @@ func (d *Decoder) replay(held int) {
 	for i := 0; i < d.preN; i++ {
 		buf = append(buf, d.pre[(d.prePos-d.preN+i+len(d.pre))%len(d.pre)])
 	}
+	d.gapN, d.gapPos, d.wordTh = 0, 0, 0 // nowy sygnał – tempo przerw uczymy się od nowa
 	var envs []float64
 	d.phase, d.lpI, d.lpQ, d.l2I, d.l2Q, d.acc, d.accN = 0, 0, 0, 0, 0, 0, 0
 	d.demod(buf, func(e float64) { envs = append(envs, e) })
@@ -387,9 +392,16 @@ func (d *Decoder) mark(n float64) {
 	d.spaceSent = false
 }
 
-// checkGap: przy przerwie – koniec znaku (>2 kropek) lub słowa (>5 kropek).
+// checkGap: przy przerwie – koniec znaku (>2,2 kropki) lub słowa (>wordTh, zwykle 5,5 kropki; gaps.go).
 func (d *Decoder) checkGap(ended bool) {
 	n := float64(d.run)
+	if ended && d.marks > 0 && n > 2.2*d.ditF {
+		d.gapSeen(n / d.ditF)
+		d.wordTh = d.wordGap()
+	}
+	if d.wordTh == 0 {
+		d.wordTh = 5.5
+	}
 	if d.sym.Len() > 0 && n > 2.2*d.ditF {
 		d.chars++
 		if c, ok := morse[d.sym.String()]; ok {
@@ -399,7 +411,7 @@ func (d *Decoder) checkGap(ended bool) {
 		}
 		d.sym.Reset()
 	}
-	if !d.spaceSent && d.sym.Len() == 0 && n > 5.5*d.ditF && d.marks > 0 {
+	if !d.spaceSent && d.sym.Len() == 0 && n > d.wordTh*d.ditF && d.marks > 0 {
 		d.out.WriteByte(' ')
 		d.spaceSent = true
 	}
