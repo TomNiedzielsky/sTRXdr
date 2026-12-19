@@ -435,7 +435,7 @@ if($("openDiag"))$("openDiag").onclick=()=>send({cmd:"openDiag"});
 $("cwConfBtn").onclick=()=>openConf("cw");$("ft8ConfBtn").onclick=()=>openConf("ft8");
 
 // ---------------- CW: czat ----------------
-let abbr={},cwLive=null,cwLastRx=0,cwTxUntil=0,cwDx="",cwRxWpm=0;
+let abbr={},cwLive=null,cwLastRx=0,cwTxUntil=0,cwDx="",cwRxWpm=0,cwProf={},cwLastTurn=null,cwFocus=null,cwFill=false;
 fetch("/api/cw-abbr").then(r=>r.json()).then(a=>{for(const x of a||[])abbr[String(x.abbr).toUpperCase()]=x}).catch(()=>{});
 const CALLRE=/\b([A-Z0-9]{1,3}[0-9][A-Z0-9]{0,3}[A-Z](?:\/[A-Z0-9]+)?)\b/g;
 function cwFmt(t){return cwMark(t,abbr,P.lang==="pl"?"pl":"en",myCall(),P.cwAbbrOn)} // 1.0.8: cwtip.js
@@ -444,13 +444,33 @@ function cwBubble(cls,text,meta){const d=document.createElement("div");d.classNa
   const ch=$("cwChat");while(ch.children.length>200)ch.firstChild.remove();ch.scrollTop=ch.scrollHeight;return d}
 function cwRx(m){
   if(m.wpm>0)cwRxWpm=Math.round(m.wpm);$("cwInfo").textContent=(cwRxWpm?cwRxWpm+" WPM":"")+(m.tone?" · "+m.tone+" Hz":"");
-  if(!m.text||Date.now()<cwTxUntil)return;
-  if(!cwLive||Date.now()-cwLastRx>6000){if(cwLive)cwLive.classList.remove("live");cwLive=cwBubble("rx live","",fmtHM(new Date())+" UTC")}
-  cwLastRx=Date.now();cwLive._t+=m.text;if(cwLive._e){cwLive._e.t=cwLive._t;cwChatSave()}cwLive.innerHTML=cwFmt(cwLive._t)+`<small>${fmtHM(new Date())} UTC${cwRxWpm?" · "+cwRxWpm+" WPM":""}</small>`;$("cwChat").scrollTop=1e9;
-  if(P.cwMatchOn!==false&&cwRxWpm>=8&&cwRxWpm<=40&&Math.abs(cwRxWpm-+$("cwWpm").value)>=2){$("cwWpm").value=cwRxWpm;$("cwWpmV").textContent=cwRxWpm}
-  const t=cwLive._t;const cq=t.match(/CQ\s+(?:CQ\s+)*(?:DE\s+)?([A-Z0-9\/]{3,})/);if(cq&&!cwDx)cwDx=cq[1];
-  const de=t.match(/DE\s+([A-Z0-9\/]{3,})/g);if(de){const c=de[de.length-1].slice(3).trim();if(c!==myCall())cwDx=c}
-  cwHintsRender(t);cwQsoSoon()}
+  if(!m.text||Date.now()<cwTxUntil||(!cwLive&&!/\S/.test(m.text)))return;
+  // 3.2.0: jedna wypowiedź = jedno okienko (cwturns.js): przerwa wg tempa, K/KN/BK na końcu, inny ton/tempo, „X DE Y” innej stacji
+  const now=Date.now(),tone=m.tone||0,ev={now,wpm:cwRxWpm,tone,text:m.text};
+  if(!cwLive||cwNewTurn({t:cwLive._t,wpm:cwLive._wpm,tone:cwLive._tone,last:cwLive._last},ev))cwTurnNew(tone);
+  cwLastRx=now;if(/\S/.test(m.text))cwLive._last=now;cwLive._t+=m.text;
+  if(cwRxWpm)cwLive._wpm=cwRxWpm;if(tone&&(!cwLive._tone||Math.abs(tone-cwLive._tone)<50))cwLive._tone=tone;
+  const at=cwSplitAt(cwLive._t,myCall());
+  if(at>0){const tail=cwLive._t.slice(at);cwLive._t=cwLive._t.slice(0,at);cwTurnUpd(cwLive);cwTurnNew(tone);cwLive._t=tail;cwLive._last=now}
+  cwTurnUpd(cwLive);$("cwChat").scrollTop=1e9;
+  // tempo nadawania: jak korespondent (jego zapamiętane tempo), nie jak dowolna stacja na częstotliwości
+  const pw=cwPartner(),fw=cwLive._w&&cwLive._w.from,tw=pw&&cwProf[pw]&&cwProf[pw].wpm?Math.round(cwProf[pw].wpm):(!pw||fw===pw?cwRxWpm:0);
+  if(P.cwMatchOn!==false&&tw>=8&&tw<=40&&Math.abs(tw-+$("cwWpm").value)>=2){$("cwWpm").value=tw;$("cwWpmV").textContent=tw}
+  if(fw&&fw!==myCall()&&(!pw||fw===pw))cwDx=fw;
+  cwHintsRender(cwLive._t);cwQsoSoon()}
+// nowe okienko odbioru; poprzednie kończy się (profil nadawcy: ton i tempo)
+function cwTurnNew(tone){cwTurnEnd();cwLive=cwBubble("rx live","",fmtHM(new Date())+" UTC");cwLive._prev=cwLastTurn;cwLive._wpm=cwRxWpm;cwLive._tone=tone||0;cwLive._last=Date.now()}
+function cwTurnEnd(){if(!cwLive)return;cwLive.classList.remove("live");const w=cwLive._w;
+  if(w&&w.from){if(!w.guess)cwProfAdd(cwProf,w.from,cwLive._tone,cwLive._wpm);cwLastTurn={k:"rx",from:w.from,to:w.to}}cwLive=null}
+// kto nadaje w okienku: z treści („X DE Y”, CQ), a bez tego – zgadywany (naprzemienność + profil tonu/tempa)
+function cwTurnUpd(b){const my=myCall()||"";let w=cwWho(b._t,my);const pv=b._prev;
+  if(!w.from){const g=cwGuess(cwProf,pv,cwPartner(),{tone:b._tone,wpm:b._wpm},my);if(g)w={from:g,to:"",guess:true}}
+  if(w.from&&!w.to&&pv)w.to=pv.k==="tx"?my:(pv.from&&pv.from!==w.from?pv.from:"");
+  b._w=w;if(b._e){b._e.t=b._t;b._e.fr=w.from||"";b._e.to=w.to||"";b._e.g=!!w.guess;cwChatSave()}
+  if(w.from)b.style.setProperty("--h",cwHue(w.from));
+  b.classList.toggle("dx",!!w.from&&w.from===cwPartner());b.classList.toggle("tome",!!my&&w.to===my);
+  b.innerHTML=cwWhoHtml(w)+cwFmt(b._t)+`<small>${fmtHM(new Date())} UTC${b._wpm?" · "+b._wpm+" WPM":""}${b._tone?" · "+b._tone+" Hz":""}</small>`}
+function cwWhoHtml(w){const l=cwWhoLabel(w);return l?`<div class="cwwho" style="--h:${cwHue(w.from)}">${esc(l)}</div>`:""}
 function cwHintsRender(t){if(P.cwHintsOn===false){$("cwHint").innerHTML="";return}const me=myCall()||"",dx=cwDx||"";const h=[];
   t=t||"";if(/CQ/.test(t)&&dx)h.push(`${dx} DE ${me} K`);
   if(dx&&t.includes(me))h.push(`${dx} DE ${me} TNX 5NN 5NN BK`,`R TNX 5NN ${serverCfg&&serverCfg.station&&serverCfg.station.name?"OP "+serverCfg.station.name.toUpperCase()+" ":""}QTH ${myGrid()||"?"} BK`);
@@ -463,13 +483,18 @@ function cwHintsRender(t){if(P.cwHintsOn===false){$("cwHint").innerHTML="";retur
 let cwQsT=0,cwQAuto="",cwQLog={call:"",rr:"",name:""},cwEs=[],cwSaveT=0,cwChatLoaded=false;
 const cwMode=()=>P.cwMode||"auto";
 function cwPartner(){return ($("cwDxCall").value||"").trim().toUpperCase()}
-function cwChatSave(){clearTimeout(cwSaveT);cwSaveT=setTimeout(()=>send({cmd:"cwChatSave",chat:cwEs.map(e=>({k:e.k,t:e.t||"",ts:e.ts,f:e.f||0,dx:e.dx||"",wpm:e.wpm||0}))}),1500)}
+function cwChatSave(){clearTimeout(cwSaveT);cwSaveT=setTimeout(()=>send({cmd:"cwChatSave",chat:cwEs.map(e=>({k:e.k,t:e.t||"",ts:e.ts,f:e.f||0,dx:e.dx||"",wpm:e.wpm||0,fr:e.fr||"",to:e.to||"",g:!!e.g}))}),1500)}
 function cwEntry(k,t,extra){const e=Object.assign({k,t:t||"",ts:Date.now(),f:Math.round(curVfo()||0)},extra||{});cwEs.push(e);if(cwEs.length>3000)cwEs.shift();cwChatSave();return e}
 function cwSepEl(e){const d=document.createElement("div");d.className="cwsep";d._e=e;d.textContent=cwSepText(e,P.lang==="pl"?"pl":"en");$("cwChat").appendChild(d);return d}
 function cwQsoTexts(){const ms=[...document.querySelectorAll("#cwChat .cwmsg,#cwChat .cwsep")];let rx=[],tx=[],last="",seenTx=false;
+  const pt=cwPartner(),fi=cwFocus?ms.indexOf(cwFocus):-1;
+  // 3.2.0: okienka innych stacji (nie do partnera i nie od niego) nie mieszają się z rozmową z partnerem
+  const other=m=>{const w=m._w||(m._e&&m._e.fr?{from:m._e.fr,to:m._e.to,guess:m._e.g}:null);return !!(pt&&w&&w.from&&!w.guess&&w.from!==pt&&w.to!==pt)};
+  if(fi>=0){for(let i=fi;i<ms.length;i++){const m=ms[i];if(m.classList.contains("tx")){tx.push(m._t||"");last=m._t||"";rx=[]}else if(m.classList.contains("rx")&&(i===fi||!other(m)))rx.push(m._t||"")}
+    return {rx:rx.slice(-3).join(" "),tx:tx.join("  "),last}}
   for(let i=ms.length-1;i>=0;i--){const m=ms[i];if(m.classList.contains("cwsep"))break;
     if(m.classList.contains("tx")){seenTx=true;tx.unshift(m._t||"");if(!last)last=m._t||"";continue}
-    if(!seenTx&&rx.length<3)rx.unshift(m._t||"")}
+    if(!seenTx&&rx.length<3&&!other(m))rx.unshift(m._t||"")}
   return {rx:rx.join(" "),tx:tx.join("  "),last}}
 function cwQsoRender(){const box=$("cwQso");if(P.cwHintsOn===false||cwMode()==="macro"){box.style.display="none";return}
   const {rx,tx,last}=cwQsoTexts(),st=(serverCfg&&serverCfg.station)||{},lang=P.lang==="pl"?"pl":"en",partner=cwPartner();
@@ -481,6 +506,8 @@ function cwQsoRender(){const box=$("cwQso");if(P.cwHintsOn===false||cwMode()==="
   const nd=r.need.map(x=>lx(x==="name"?"cwNeedName":"cwNeedQth"));$("cwQNeed").innerHTML=nd.length?`<a href="#" id="cwQSet">${esc(lx("cwNeed").replace("{x}",nd.join(" / ")))}</a>`:(!partner&&r.dx?esc(lx("cwPickDx")):"");
   // AUTO: propozycja trafia do pola nadawania (tylko gdy puste albo z poprzednią propozycją) – nadaje dopiero NADAJ
   const ci=$("cwIn");if(cwMode()==="auto"&&r.reply&&(ci.value===""||ci.value===cwQAuto)){ci.value=r.reply;cwQAuto=r.reply}
+  // 3.2.0: kliknięty znak – wiadomość dla tej stacji od razu w polu (nadaje dopiero NADAJ / Enter)
+  if(cwFill){cwFill=false;const rp=r.reply||(partner?`${partner} DE ${myCall()||"?"} ${myCall()||"?"} K`:"");if(rp&&cwMode()!=="macro"){ci.value=rp;cwQAuto=rp;ci.focus()}}
   // szybki log: edytowalne podpowiedzi (nie nadpisujemy wpisanych ręcznie)
   const set=(id,k,v)=>{const el=$(id);if(v&&(el.value===""||el.value===cwQLog[k]||(k==="rr"&&/^(59|599)$/.test(el.value)))){el.value=v;cwQLog[k]=v;el.dispatchEvent(new Event("input"));return true}return false};
   const dx=partner||r.dx;if(set("cqCall","call",dx)){v1Lookup(dx)}set("cqRr","rr",r.rst);set("cqName","name",r.name);
@@ -493,7 +520,8 @@ $("cwIn").addEventListener("input",()=>{cwQAuto=""});
 function cwModeUpd(){segOn("cwModeSeg",cwMode());document.body.classList.toggle("cw-macro",cwMode()==="macro");cwQsoRender()}
 $("cwModeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;P.cwMode=b.dataset.v;save();if(P.cwMode!=="auto"&&$("cwIn").value===cwQAuto){$("cwIn").value="";cwQAuto=""}cwModeUpd()});
 // partner: DX CALL / DX NAME
-function cwSetPartner(c){$("cwDxCall").value=c||"";$("cwDxName").value="";cwDx=c||"";cwQLog={call:"",rr:"",name:""};$("cwDxCall").classList.toggle("on",!!c);
+function cwSetPartner(c){if(c!==cwPartner()){for(const [id,k] of [["cqName","name"],["cqRr","rr"]])if($(id).value&&$(id).value===cwQLog[k]){$(id).value="";$(id).dispatchEvent(new Event("input"))}}
+  $("cwDxCall").value=c||"";$("cwDxName").value="";cwDx=c||"";cwQLog={call:"",rr:"",name:""};$("cwDxCall").classList.toggle("on",!!c);
   if(c){$("cqCall").value=c;cwQLog.call=c;$("cqCall").dispatchEvent(new Event("input"));v1Lookup(c)}cwQsoSoon()}
 $("cwDxCall").addEventListener("input",e=>{e.target.value=e.target.value.toUpperCase();cwDx=e.target.value.trim();e.target.classList.toggle("on",!!cwDx);cwQsoSoon()});
 $("cwDxName").addEventListener("input",e=>{e.target.value=e.target.value.toUpperCase();if(!$("cqName").value||$("cqName").value===cwQLog.name){$("cqName").value=e.target.value;cwQLog.name=e.target.value;$("cqName").dispatchEvent(new Event("input"))}});
@@ -508,7 +536,7 @@ $("cqSave").onclick=()=>{$("lgCall").value=$("cqCall").value.toUpperCase();$("lg
 function cwLogClear(){for(const id of ["cqCall","cqName","cqRr"])$(id).value="";$("cqRs").value="599";cwQLog={call:"",rr:"",name:""}}
 $("cqNew").onclick=()=>{cwLogClear();$("lgCall").value="";$("lgName").value="";$("lgQth").value="";dupeCheck()};
 // Koniec QSO: separator, zapis do logu (pytanie, pola wypełnione), czyszczenie partnera
-$("cwEnd").onclick=async()=>{const dx=cwPartner()||($("cqCall").value||"").trim().toUpperCase();if(cwLive){cwLive.classList.remove("live");cwLive=null}
+$("cwEnd").onclick=async()=>{const dx=cwPartner()||($("cqCall").value||"").trim().toUpperCase();cwTurnEnd();cwFocus=null;cwLastTurn=null;
   const e=cwEntry("sep","",{dx});cwSepEl(e);$("cwChat").scrollTop=1e9;
   if(dx&&$("cqCall").value&&await confirmBox(lx("cwSaveT"),lx("cwSaveD").replace("{c}",dx)))$("cqSave").click();
   cwSetPartner("");cwLogClear();if($("cwIn").value===cwQAuto)$("cwIn").value="";cwQAuto="";cwQsoRender()};
@@ -519,20 +547,21 @@ $("cwExp").onclick=async()=>{const txt=cwExportText(cwEs,myCall(),P.lang==="pl"?
   catch(err){if(err&&err.name==="AbortError")return}
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $("cwClrChat").onclick=async()=>{if(!cwEs.length&&!$("cwChat").children.length)return;if(!await confirmBox(lx("cwClrT"),lx("cwClrD")))return;
-  cwEs=[];$("cwChat").innerHTML="";cwLive=null;send({cmd:"cwChatSave",chat:[]});cwQsoRender()};
+  cwEs=[];$("cwChat").innerHTML="";cwLive=null;cwFocus=null;cwLastTurn=null;send({cmd:"cwChatSave",chat:[]});cwQsoRender()};
 // WZNÓW: tekst przerwany STOP TX wraca do pola (nie nadaje sam)
 $("cwContB").onclick=()=>{const m=[...document.querySelectorAll("#cwChat .cwmsg.tx.err")].pop()||[...document.querySelectorAll("#cwChat .cwmsg.tx")].pop();if(m&&m._t){$("cwIn").value=m._t;cwQAuto="";$("cwIn").focus()}};
 // historia z %APPDATA%\sTRXdr
 function cwChatRestore(es){if(cwChatLoaded)return;cwChatLoaded=true;if(!es||!es.length)return;const ch=$("cwChat"),keep=[...ch.children];ch.innerHTML="";cwEs=es.concat(cwEs);
   for(const e of es){if(e.k==="sep"){cwSepEl(e);continue}const d=document.createElement("div");d.className="cwmsg "+(e.k==="tx"?"tx":"rx");
-    d.innerHTML=cwFmt(e.t||"")+`<small>${esc(cwUtcS(e.ts))}${e.f?" · "+(e.f/1e6).toFixed(4)+" MHz":""}</small>`;d._t=e.t;d._e=e;ch.appendChild(d)}
+    if(e.fr)d._w={from:e.fr,to:e.to||"",guess:!!e.g};if(e.fr)d.style.setProperty("--h",cwHue(e.fr));d.innerHTML=(e.fr?cwWhoHtml(d._w):"")+cwFmt(e.t||"")+`<small>${esc(cwUtcS(e.ts))}${e.f?" · "+(e.f/1e6).toFixed(4)+" MHz":""}</small>`;d._t=e.t;d._e=e;ch.appendChild(d)}
   for(const k of keep)ch.appendChild(k);ch.scrollTop=1e9}
 function cwUtcS(ts){const d=new Date(ts);return d.toISOString().slice(0,10)+" "+fmtHM(d)+" UTC"}
 $("cwHint").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.h){$("cwIn").value=b.dataset.h;$("cwIn").focus()}
   else if(b.dataset.log){$("lgCall").value=b.dataset.log;$("lgRs").value="599";$("lgRr").value="599";dupeCheck();v1Lookup(b.dataset.log);$("lgAdd").click();cwDx=""}});
-$("cwChat").addEventListener("click",e=>{const c=e.target.closest(".call");if(c){cwSetPartner(c.dataset.c);$("lgCall").value=c.dataset.c;dupeCheck();cwHintsRender(cwLive&&cwLive._t)}});
+$("cwChat").addEventListener("click",e=>{const c=e.target.closest(".call");if(c){const b=c.closest(".cwmsg");cwSetPartner(c.dataset.c);$("lgCall").value=c.dataset.c;dupeCheck();cwHintsRender(cwLive&&cwLive._t);
+  cwFocus=b&&b.classList.contains("rx")?b:null;cwFill=true;for(const m of document.querySelectorAll("#cwChat .cwmsg.rx"))m.classList.toggle("dx",!!m._w&&m._w.from===c.dataset.c);cwQsoRender()}});
 function cwEstMs(t,wpm){wpm=wpm||22;let u=0;for(const ch of t)u+=ch===" "?7:12;return Math.ceil(u*1200/wpm)+2000}
-function cwShowTx(t){if(cwLive)cwLive.classList.remove("live");cwLive=null;const wpm=+$("cwWpm").value||22;
+function cwShowTx(t){cwTurnEnd();cwFocus=null;const wpm=+$("cwWpm").value||22;const tw=cwWho(t,myCall()||"");cwLastTurn={k:"tx",from:myCall()||"",to:tw.to&&tw.to!=="CQ"?tw.to:(cwPartner()||cwDx)};
   const b=cwBubble("tx pending",t,new Date().toISOString().slice(11,16)+" UTC · "+wpm+" WPM");cwPending=b;
   cwTxUntil=Math.max(cwTxUntil||0,Date.now()+cwEstMs(t,wpm))}
 function cwSend(t){t=(t||"").toUpperCase().replace(/\{MY\}/g,myCall()).replace(/\{CALL\}/g,cwDx||($("lgCall").value||"").toUpperCase()).replace(/\{RST\}/g,"5NN").replace(/\{GRID\}/g,myGrid()).trim();

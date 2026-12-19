@@ -18,6 +18,9 @@ type cwChatEntry struct {
 	F   int64  `json:"f,omitempty"`
 	Dx  string `json:"dx,omitempty"`
 	Wpm int    `json:"wpm,omitempty"`
+	Fr  string `json:"fr,omitempty"` // 3.2.0: kto nadaje (rx)
+	To  string `json:"to,omitempty"` // do kogo
+	G   bool   `json:"g,omitempty"`  // nadawca zgadnięty
 }
 
 const cwChatMax = 3000
