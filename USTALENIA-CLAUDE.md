@@ -1,6 +1,6 @@
 # Ustalenia z Tomkiem (SQ9TN) – praca z Claude
 
-Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-19.
+Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-20.
 Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendację.
 Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd repo): `git log` tego pliku.
 
@@ -56,25 +56,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **3.1.0 OPUBLIKOWANE 18.12.2026** (OK Tomka): `main` = 9408617, GitHub Release `v3.1.0` (9 plików, skrypt `%TEMP%\strx-wydanie-3.1.0\wydaj.ps1` uruchamia Tomek sam – `git credential fill` nie działa z sesji Claude), strona Netlify z czystego folderu (deploy przez narzędzie Netlify MCP + `npx @netlify/mcp`), linki 200, `latest.json` 3.1.0. Pliki: Dysk `sTRXdr/wydanie-3.1.0`, `paczka/release-3.1.0`.
-  (+ `paczka/release-3.1.0-opis.md`), instalator SHA-256 d4c1e0cf…059ad2 na Dysku `sTRXdr/` w 3 częściach (.czesc0-2; stare w koszu);
-  testy + `-race` OK; APK bez zmian (Gradle up-to-date). Tomek chce wrzucić na stronę od razu.
-  APK klucz OK; strona (3.1, FT-891) i `latest.json` gotowe, test strony: numer krótki dla X.Y.0.
-  Decyzja Tomka 18.12: w 3.1.0 okno „⚙ Regulacje 3D” ze WSZYSTKIMI opcjami dla wszystkich („niech każdy ustawi po swojemu”),
-  domyślne = zestaw Tomka 18.12; szkło VFO (`s3VfoBw`) i skala S (`s3SmS`) domyślnie wył.
-  Test Tomka 18.12: **zakładka SWEEP usunięta z prawego panelu PC** (była od 3.0.3; sweep tylko z Ustawień, przyciski nad widmem;
-  telefon bez zmian), commit fd86a50 – **wymaga ponownej budowy 3.1.0** (zebrać uwagi z testu, potem jedna budowa).
-  Test Tomka 18.12: 3D + FIX – stacja przy brzegu obok kreski VFO (perspektywa) → opcja `s3CxV` „Punkt zbiegu – poziomo”:
-  za VFO (domyślnie) / stały, commit ff9ffac. NR AI na FTDX101D „nic nie robi” – podejrzenie: cichy sygnał + AGC; czeka na test kolegi (AGC wył.).
-  Dalej 18.12 (do tej samej budowy): VAD AUTO „walczy, wycina” → bez nauki szumu w czasie mowy (3 ramki → 1,5 s) +
-  poziomy AUTO 10/15/20/30/40 dB (`rnnVadLv` 1–5, domyślnie 20; maks. 40 dB – decyzja Tomka), commit 0cec65c; 3D: kolor dalszej krawędzi
-  szklanej tafli VFO (`s3VfoC2`, domyślnie żółty), tafla już po stronie LSB/USB (passband); tablica zakładek: wszystkie
-  (DX, AUDIO, TX, EMISJE, QMB, LOG; bez SWEEP), EMISJE z przełącznikiem modułów, `paneVis()`, commit 0b68fcb.
-  **Decyzja Tomka 18.12 wieczór: nowe domyślne 3D = jego zestaw** (głębia 53, persp. 0,23, zbieg 50/0, punkt 1,3, jasność 1,75,
-  próg 21, wygł. 2, przerwa 5, brzegi 5, sklejanie 50, VFO szkło `rx` bursztyn #ff9a3c 12 px/35; siatka wył. 52/19/3/×3);
-  nowe opcje: `s3CxV`=za VFO, `s3VfoC2`=biały (żółty za podobny do bursztynu).
-  Test 18.12: odczepione okno „wylatuje na cały ekran” → okno dostaje rozmiar elementu z programu (`&g=` w adresie,
-  `modFixSize` poprawia zmaksymalizowane okno, `modSavedOk` nie przywraca pełnego ekranu, całe okno na ekranie).
+- **3.1.0 OPUBLIKOWANE 18.12.2026** (OK Tomka): `main` = 9408617, Release `v3.1.0`, strona Netlify; szczegóły testów 3D i modułów z 18.12: `git log` tego pliku. Zakładka SWEEP usunięta z prawego panelu PC.
 - **Czarna skrzynka – rozbudowa (18.12, do następnej wersji testowej; prośba Tomka: „ma być dopracowana”):** odsłuch bez live
   (`bbMute` w worklecie, nagrywanie trwa), ■ LIVE, sam powrót po końcu, PTT/wył. audio kończy; okno ▤: pasek 60 s (klik/zaznaczenie),
   0,75×, pętla; **🔒 Zabezpiecz = lista nagrań z opisem (z automatu data/godz. UTC + częstotliwość/emisja)**, ▶/💾/🗑 (`blackbox.go`,
@@ -153,10 +135,12 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Plan dalej
 
-- **Prośba Tomka 19.12 wieczór: wszystko z 3.2 + instalator Windows (wersja testowa 3.1.3) do testu do ŚRODY 23.12.**
-  Kolejność: zestawy widma (zrobione) → FT4 → RBN/PSKReporter → zdjęcie „beta” → instrukcje → budowa 3.1.3. Flex/IC-705 bez sprzętu i instrukcji CAT – najwyżej beta.
-  **FT4 (Tomek):** po włączeniu modułu przestraja radio na częstotliwość FT4 bieżącego pasma i robi to co FT8 (DATA, we/wy audio, kopia ustawień radia i przywrócenie po wyłączeniu, jeden moduł emisji naraz) + test + bramka „nie zepsuć”.
-  **Instrukcje PL/EN (Tomek):** wszystko, co robimy, ma być w instrukcjach; delikatne (krótkie) opisy każdej funkcji widma 3D; spis treści PDF klikalny (przenosi do strony z tematem) – sprawdzić `docs/pdf.py`.
+- **3.2.0 – WERSJA TESTOWA dla Tomka (19/20.12, „zostawiam Cię, zrób rzetelnie wszystko do 3.2”):** FT4 (osobna zakładka
+  EMISJE, przestraja radio jak FT8, sloty 7,5 s, log MFSK/FT4), PSKR (PSK Reporter + RBN, zakładka obok DX, do odczepienia),
+  tablica po odczepionym widmie: AUDIO zawsze pierwsza + PSKR + FT4; „beta” zdjęta z programu i instrukcji (strona/`latest.json`
+  dopiero przy publikacji); instrukcje PL/EN 3.2.0 + opis każdej opcji 3D, PDF z klikalnym spisem i zakładkami (`docs/pdf.py`).
+  **Decyzje Tomka:** darczyńcy dopisani na samym końcu przed budową publiczną; **sumy SHA-256 Tomkowi nie podawać** (sprawdzam sam);
+  po budowie spisać wnioski i pytania. Flex/IC-705 pominięte (brak sprzętu i instrukcji CAT). Przypisanie zestawu audio do emisji – później.
 
 - **Tempo wydań (decyzja Tomka 18.12):** 3.2.0 bez pośpiechu – ostatnio „codziennie nowa wersja”, ludzie tego nie lubią.
   Pracujemy spokojnie, zbieramy zmiany, publikacja dopiero po całym zakresie i testach Tomka.

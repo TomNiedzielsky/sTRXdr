@@ -31,7 +31,7 @@ Po każdej ważnej decyzji Tomasza dopisz ją do `USTALENIA-CLAUDE.md`. Ten plik
 - Szerokie przeszukiwanie albo długie logi zlecaj subagentowi (Explore), żeby wróciło samo podsumowanie.
 - Przy zmianie tematu proponuj Tomaszowi `/clear` (zapisane ustalenia zostaną w plikach).
 
-## Mapa programu (stan 3.0.4 + robocze 3.0.5)
+## Mapa programu (stan 3.2.0)
 
 Backend Go w `src/` (pakiet `main`, moduł `sq9tn/strxdr`), interfejs WWW wbudowany z `src/web/`,
 wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w trybie `--app`.
@@ -54,6 +54,8 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Zestawy audio *.sTRXdr (3.2.0: eksport/import/folder, tylko `P.dsp`) | `zestawy.go` (`/api/zestawy/…`), UI `web/zestawy.js`; testy `zestawy_test.go`, `testdata/zestawy_test.js` |
 | Tryby radia (CW/FT8 wejście-wyjście) | `modes.go` |
 | FT8 | `ft8engine.go`, `ntp.go`, pakiet `ft8/` (C: ft8_lib; druga runda z odejmowaniem `ft8/subtract.go`; bramka „nie zepsuć” `ft8/ft8gate_test.go`) |
+| FT4 (3.2.0: osobna zakładka EMISJE, ten sam silnik co FT8, sloty 7,5 s) | `ftproto.go` (protokół FT8/FT4, sloty), `ft8/ft4.go` (dekoder/nadajnik); UI `web/ft4tab.js` (treść panelu FT8 przenoszona do `#pane-ft4`); testy `ft8/ft4_test.go`, `ft4_timeline_test.go`, `testdata/ft4tab_test.js` |
+| PSKR – kto mnie słyszy (3.2.0: PSK Reporter + RBN, zakładka obok DX) | `pskr.go` (polecenia `pskrGet`/`pskrCfg`, `Config.Pskr`); UI `web/pskr.js`; testy `pskr_test.go`, `testdata/pskr_test.js` |
 | CW | pakiet `cw/`, `cwdtr.go`, `cwchat.go`; UI `web/cwqso.js`, `web/cwtip.js`, podział czatu na wypowiedzi i nadawca (ton/tempo/naprzemienność) `web/cwturns.js` (test `testdata/cwturns_test.js`) |
 | PSK31 / RTTY / SSTV | `pskx.go` + `psk/`, `rttyx.go` + `rtty/`, `sstvx.go` + `sstv/`; UI `web/psk.js`, `web/rtty.js`, `web/sstv.js` |
 | Winlink | `winlink*.go`; UI `web/winlink.js` |
