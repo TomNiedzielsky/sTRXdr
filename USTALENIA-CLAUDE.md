@@ -48,7 +48,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 - Środowisko chmurowe **„sTRXdr”** (otwarte `dl.google.com`, `uploads.github.com`, `api.netlify.com`) – do budowy
   i publikacji zaczynać sesję w nim, nie w „Default”.
 - **Wersje testowe Windows** przekazujemy przez Dysk Google `sTRXdr/` w częściach (`.czesc0-2`, limit złącza ~7 MB),
-  sklejane na PC (`cat`) do `sTRXdr_AI\5. Wersje testowe\X.Y.Z` + kontrola sumy SHA-256.
+  sklejane na PC (`cat`) do `sTRXdr_AI\5. Wersje testowe\X.Y.Z` + kontrola sumy SHA-256. Gdy komputer Tomka podłączony: sklejam sam z `G:\Mój dysk\sTRXdr` (PowerShell), części potem do kosza.
+  **3.1.1 (19.12, sam instalator Windows):** SHA-256 ef2044e5…f0ba, w `5. Wersje testowe\3.1.1`; zakres = wszystko po 3.1.0 (lista w czacie 19.12).
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
