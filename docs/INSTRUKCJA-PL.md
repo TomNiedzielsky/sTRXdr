@@ -995,7 +995,7 @@ Wszystkie zmiany zapisują się **na stałe** (plik `sTRXdr.json` w `%APPDATA%\s
 ### 20.2 Nowe ustawienia w 3.0.2
 
 - **Podbicie głośności** — panel AUDIO, suwak pod głośnością (13.2). Zapis w ustawieniach panelu; domyślnie 0 dB.
-- **Wspierający projekt** — ⚙ Ustawienia → **Wersja**: przewijana lista znaków osób, które postawiły autorowi kawę (tylko znaki wywoławcze). Pod listą jest linia „Chcesz być na tej liście? Kliknij” z ikoną kubka — prowadzi do strony kawy (buycoffee.to). Ta sama lista jest w menu ☰ aplikacji na telefon.
+- **Wspierający projekt** — ⚙ Ustawienia → **Wersja**: przewijana lista znaków osób, które postawiły autorowi kawę (tylko znaki wywoławcze). Pod listą jest linia „Chcesz być na tej liście? Kliknij” z ikoną kubka — prowadzi do strony kawy (buymeacoffee.com). Ta sama lista jest w menu ☰ aplikacji na telefon.
 
 ![Ustawienia — Wersja](zrzuty/pl-ust-ver.png)
 

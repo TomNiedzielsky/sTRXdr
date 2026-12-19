@@ -125,13 +125,13 @@ func pcClientGone(stillLocalPC func() bool) {
 }
 
 // openSystemURL: otwiera adres w domyślnej przeglądarce systemu (nie w oknie sTRXdr).
-// Tylko https://buycoffee.to/sq9tn (zakładka „Kup kawę” i instalator).
+// Tylko https://buymeacoffee.com/strxdr (zakładka „Kup kawę” i instalator).
 func coffeeURLOK(raw string) bool {
 	u, err := url.Parse(raw)
-	if err != nil || u.Scheme != "https" || strings.ToLower(u.Host) != "buycoffee.to" {
+	if err != nil || u.Scheme != "https" || strings.ToLower(u.Host) != "buymeacoffee.com" {
 		return false
 	}
-	return u.Path == "/sq9tn" || u.Path == "/sq9tn/"
+	return u.Path == "/strxdr" || u.Path == "/strxdr/"
 }
 
 // 2.0.0: stałe adresy sterowników FTDI (widmo FT-710 przez USB / przyszłe SDR) – tylko z tej listy.
@@ -160,7 +160,7 @@ func openSystemURL(raw string) error {
 	if !coffeeURLOK(raw) {
 		return fmt.Errorf("niedozwolony adres")
 	}
-	return openDefaultBrowser("https://buycoffee.to/sq9tn")
+	return openDefaultBrowser("https://buymeacoffee.com/strxdr")
 }
 
 // browserArgs: parametry okna Chrome (--app). 3.1.0: --disable-popup-blocking – po starcie program sam otwiera

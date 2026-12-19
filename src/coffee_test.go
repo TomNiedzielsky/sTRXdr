@@ -4,10 +4,10 @@ package main
 import "testing"
 
 func TestCoffeeURLOK(t *testing.T) {
-	if !coffeeURLOK("https://buycoffee.to/sq9tn") || !coffeeURLOK("https://buycoffee.to/sq9tn/") {
+	if !coffeeURLOK("https://buymeacoffee.com/strxdr") || !coffeeURLOK("https://buymeacoffee.com/strxdr/") {
 		t.Fatal("dozwolony adres odrzucony")
 	}
-	for _, u := range []string{"http://buycoffee.to/sq9tn", "https://evil.example/sq9tn", "https://buycoffee.to/other", "https://buycoffee.to.evil/sq9tn", ""} {
+	for _, u := range []string{"http://buymeacoffee.com/strxdr", "https://buycoffee.to/sq9tn", "https://evil.example/sq9tn", "https://buymeacoffee.com/other", "https://buymeacoffee.com.evil/strxdr", ""} {
 		if coffeeURLOK(u) {
 			t.Fatalf("wpuszczono: %s", u)
 		}

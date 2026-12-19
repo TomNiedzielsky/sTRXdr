@@ -228,7 +228,7 @@ FunctionEnd
 Function FinishLeave
   ${NSD_GetState} $CoffeeCheck $0
   ${If} $0 == ${BST_CHECKED}
-    ExecShell "open" "https://buycoffee.to/sq9tn"
+    ExecShell "open" "https://buymeacoffee.com/strxdr"
   ${EndIf}
 FunctionEnd
 

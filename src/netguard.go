@@ -38,7 +38,7 @@ func NetServers() []map[string]string {
 		{"host": "logbook.qrz.com", "what": "QRZ Logbook upload (HTTPS)"},
 		{"host": "pool.ntp.org, tempus1.gum.gov.pl, time.google.com, time.windows.com", "what": "NTP (UDP 123)"},
 		{"host": "translate.googleapis.com", "what": "Speech translator text (HTTPS, only when on)"},
-		{"host": "buycoffee.to", "what": "system browser, only on click"},
+		{"host": "buymeacoffee.com", "what": "system browser, only on click"},
 	}
 }
 
