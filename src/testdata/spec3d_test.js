@@ -125,7 +125,7 @@ st={tr:[]};{const q=row(()=>{for(let i=30;i<40;i++)bins[i]=210;for(let i=52;i<62
  const sp=require("fs").readFileSync(require("path").join(__dirname,"..","web","spec3d.js"),"utf8");
  ok(!/s3Levels\(\)/.test(sp.slice(sp.indexOf("function smScale"),sp.indexOf("function smNowMark"))),"skala S nie zależy od poziomów widma");
  ok(/smNow=\{raw,t:Date\.now\(\)\}/.test(sp)&&/now-smNow\.t>2000/.test(sp),"odczyt S-metra; stary (TX) – bez linii");
- ok(/P\.s3SmS==="on"\?P\.s3SmC\+/.test(sp),"zmiana odczytu / koloru odświeża nakładkę");
+ ok(/P\.s3SmS==="on"\?P\.s3SmHide\+P\.s3SmC\+/.test(sp),"zmiana odczytu / koloru odświeża nakładkę");
  const ui=require("fs").readFileSync(require("path").join(__dirname,"..","web","spec3dui.js"),"utf8");ok(/"s3SmS","s3SmC"/.test(ui),"kolor w oknie obok skali S");}
 // 19.12 (prośba Tomka): skala głębi stała – wstęgi nie pływają, gdy odezwie się inna (mocniejsza) stacja
 {const {s3Hi,S3D0}=require("../web/spec3d.js");
@@ -150,4 +150,23 @@ st={tr:[]};{const q=row(()=>{for(let i=30;i<40;i++)bins[i]=210;for(let i=52;i<62
  if(d!==250){console.log("FAIL: AUTO-HOLD po zmianie pasma",d);fails++}
  t+=5000;const e=run(250,100,120,14.0e6);                                         // przerwa >2 s (była inna opcja) – od nowa
  if(e!==120){console.log("FAIL: AUTO-HOLD po przerwie",e);fails++}}
+// 19.12 (prośba Tomka): linia S-metra chowa się tylko tam, gdzie zasłania ją mocniejsza (bliższa) wstęga – z perspektywą
+{const {s3SmVis,s3SmOcc}=require("../web/spec3dsm.js");const {s3Proj}=require("../web/spec3d.js");
+ const ok=(c,m)=>{if(!c){console.log("BŁĄD:",m);fails++}};
+ // płaska wstęga na głębokości 0,1 między x 400 a 500 (wszystkie wiersze); linia na głębokości 0,02
+ const band=(kb)=>(x,y)=>x>=400&&x<=500?kb:-1,A=1,cx=500,cy=300,kmax=.12,k=.02,y=200;
+ const occ=(x,kb)=>s3SmOcc(x,y,k,kmax,cx,cy,A,band(kb));
+ ok(Math.abs(occ(450,.1)-.1)<1e-9,"wstęga mocniejsza zasłania linię");
+ ok(occ(395,.1)>0,"perspektywa: bliższa wstęga zasłania punkt przesunięty na ekranie (x 395)");
+ ok(occ(600,.1)<0,"poza wstęgą linia widoczna");
+ ok(occ(450,.01)<0,"słabsza (dalsza) wstęga nie zasłania linii");
+ // zasłonięty punkt linii i punkt wstęgi trafiają w ten sam piksel ekranu
+ {const x=420,kr=.1,f=(A/(1-k))*(1-kr)/A,xp=cx+(x-cx)*f,yp=cy+(y-cy)*f,a=s3Proj(x,y,k,cx,cy,A),b=s3Proj(xp,yp,kr,cx,cy,A);
+  ok(Math.abs(a[0]-b[0])<1e-6&&Math.abs(a[1]-b[1])<1e-6,"rzut: ten sam punkt ekranu")}
+ // tylko fragment przecięcia znika, reszta linii zostaje
+ const seg=s3SmVis(300,700,1,x=>occ(x,.1),k);
+ ok(seg.length===2&&seg[0][0]===300&&seg[1][1]===700,"dwa widoczne odcinki po obu stronach wstęgi: "+JSON.stringify(seg));
+ ok(seg[0][1]>385&&seg[0][1]<400&&seg[1][0]>499&&seg[1][0]<503,"luka tylko na wstędze: "+JSON.stringify(seg));
+ ok(JSON.stringify(s3SmVis(300,700,1,()=>-1,k))==="[[300,700]]","bez wstęg – cała linia");
+ const {S3OPT}=require("../web/spec3d.js");ok((S3OPT.find(p=>p.k==="s3SmHide")||{}).d==="on","opcja s3SmHide domyślnie wł. (decyzja Tomka)");}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("spec3d OK");

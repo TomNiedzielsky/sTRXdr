@@ -55,6 +55,7 @@ const S3OPT=[{k:"s3VfoC",n:"VFO – kolor",ne:"VFO – colour",d:"#ff9a3c",c:1,o
  {k:"s3Scale",n:"Skala głębi",ne:"Depth scale",d:"fix",o:[["fix","stała – wstęgi nie pływają, gdy odezwie się inna stacja","fixed – signals do not float when another station appears"],["auto","AUTO – do najsilniejszej stacji (jak dawniej)","AUTO – up to the strongest station (as before)"],["hold","AUTO-HOLD – AUTO przez 10 s, potem trzyma (od nowa po zmianie pasma)","AUTO-HOLD – AUTO for 10 s, then holds (again after band change)"]]},
  {k:"s3SmS",n:"Skala S-metra w głębi (S1…S9+60)",ne:"S-meter scale in depth (S1…S9+60)",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
  {k:"s3SmC",n:"Skala S – kolor linii S-metra",ne:"S scale – S-meter line colour",d:"#5dff8a",c:1,o:[["#5dff8a","zielony","green"],["#ffffff","biały","white"],["#38e8ff","cyjan","cyan"],["#ffd23c","żółty","yellow"],["#ff4d3d","czerwony","red"]]},
+ {k:"s3SmHide",n:"Skala S – linia chowa się za mocniejszymi wstęgami",ne:"S scale – line hides behind stronger bands",d:"on",o:[["on","wł.","on"],["off","wył.","off"]]},
  {k:"s3VfoP",h:1,n:"VFO – położenie w przestrzeni",ne:"VFO – position in space",d:"plane",o:[["plane","cała głębia","whole depth"],["back","w głębi (tył)","deep (back)"],["front","z przodu","in front"]]},
  {k:"s3Lbl",n:"Znaki Clustera przy wstędze",ne:"Cluster calls at the signal",d:"on",o:[["off","wył.","off"],["on","wł.","on"]]},
  {k:"s3CxV",n:"Punkt zbiegu – poziomo",ne:"Vanishing point – horizontal",d:"vfo",o:[["vfo","za VFO (stacja na VFO w tafli VFO)","follows VFO (station on VFO stays in VFO pane)"],["fix","stały (suwak %)","fixed (slider %)"]]},
@@ -135,6 +136,7 @@ const gl=cv.getContext("webgl2",{antialias:false,alpha:false,preserveDrawingBuff
 let prog=null,U={},tD,tM,tL,tZ,top=0,filled=0,base=0,dirty=true,lastKey="";
 let nf=0,sd=0,pk=0; // AUTO 3D: poziom szumu, rozrzut szumu, poziom najsilniejszych wstęg (średnie kroczące)
 const rowB=new Uint8Array(N), rowZ=new Uint8Array(N), trk={tr:[]}, meta=new Float32Array(2);
+const zH=new Uint8Array(RING*N), mH=new Float32Array(RING*2); // kopia głębokości wstęg i zakresu wierszy (chowanie linii S-metra)
 let lastStart=0,lastBw=0;
 // skala S-metra (spec3dsm.js): kalibracja poziomu widma w paśmie odbiornika względem S-metra radia
 
@@ -171,7 +173,7 @@ function init(){if(prog)return true;if(!gl)return false;
   tD=tex(gl.RED,gl.R8,gl.UNSIGNED_BYTE,N,RING);tM=tex(gl.RG,gl.RG32F,gl.FLOAT,1,RING);tL=tex(gl.RGBA,gl.RGBA8,gl.UNSIGNED_BYTE,256,1);tZ=tex(gl.RED,gl.R8,gl.UNSIGNED_BYTE,N,RING);
   for(const n of ["uD","uM","uL","uZ","uN","uRows","uTop","uVis","uSz","uVs","uVsp","uPadL","uCx","uCy","uKmax","uLo","uKc","uRowPx","uPa","uPb","uSeed","uFx","uPt","uBri","uFar","uMtn","uA"])U[n]=gl.getUniformLocation(prog,n);
   clear();return true}
-function clear(){filled=0;base=0;dirty=true;if(!tM)return;gl.bindTexture(gl.TEXTURE_2D,tM);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,1,RING,gl.RG,gl.FLOAT,new Float32Array(RING*2))}
+function clear(){filled=0;base=0;dirty=true;mH.fill(0);if(!tM)return;gl.bindTexture(gl.TEXTURE_2D,tM);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,1,RING,gl.RG,gl.FLOAT,new Float32Array(RING*2))}
 const active=()=>!!P.s3d&&!!prog&&!(typeof isSweep==="function"&&isSweep());
 // wiersz z wfPush (app.js) – te same surowe biny co wodospad
 function push(f,bins){if(!active())return;
@@ -183,6 +185,7 @@ function push(f,bins){if(!active())return;
   gl.bindTexture(gl.TEXTURE_2D,tD);gl.texSubImage2D(gl.TEXTURE_2D,0,0,top,N,1,gl.RED,gl.UNSIGNED_BYTE,rowB);
   gl.bindTexture(gl.TEXTURE_2D,tM);gl.texSubImage2D(gl.TEXTURE_2D,0,0,top,1,1,gl.RG,gl.FLOAT,meta);
   gl.bindTexture(gl.TEXTURE_2D,tZ);gl.texSubImage2D(gl.TEXTURE_2D,0,0,top,N,1,gl.RED,gl.UNSIGNED_BYTE,rowZ);
+  zH.set(rowZ,top*N);mH[2*top]=meta[0];mH[2*top+1]=meta[1];
   filled=Math.min(RING,filled+1);dirty=true}
 // odczyt S-metra (z ramki widma albo ze statusu) do linii na skali S; bez nadawania
 let smNow=null; // ostatni odczyt S-metra radia {raw 0…255, t}
@@ -200,7 +203,7 @@ function geo(){const dpr=devicePixelRatio||1,W=wrap.clientWidth,H=wrap.clientHei
   return {dpr,pw,ph,padL,cx:s3VanX(P.s3CxV||S3D0.s3CxV,hzToX(view.cv,view.cs,view.span,padL,pw),padL,pw,par("s3Cx")/100),cy:ph*par("s3Cy")/100,rowPx:par("s3Row")*(+P.wf||1)*dpr,kmax:par("s3Depth")/100*par("s3Persp"),get A(){return P.s3Anch==="front"?1-this.kmax:1}}}
 function draw(){
   const g=geo(),[lo,hi]=wfLevels();
-  const key=[top,filled,view.cs|0,view.span|0,g.pw,g.ph,P.wf,S3PAR.map(p=>P[p.k]).join(),P.palette,P.lookBg,view.cv|0,curMode,P.s3VfoC,P.s3VfoC2,P.s3VfoBw,P.s3VfoR,passband(curMode).join(),P.s3Fx,P.s3VfoP,P.s3CxV,P.s3Anch,P.s3SmS,P.s3Lbl,P.s3Lbl==="on"?spots.length+"/"+spotNow:"",P.s3Graph,P.s3VfoF,P.s3SmS==="on"?P.s3SmC+(smNow?smNow.raw:"")+"/"+Math.floor(Date.now()/250):"",lo|0,hi|0,hover&&hover.el===wf?hover.x:"",g.cx|0].join("|");
+  const key=[top,filled,view.cs|0,view.span|0,g.pw,g.ph,P.wf,S3PAR.map(p=>P[p.k]).join(),P.palette,P.lookBg,view.cv|0,curMode,P.s3VfoC,P.s3VfoC2,P.s3VfoBw,P.s3VfoR,passband(curMode).join(),P.s3Fx,P.s3VfoP,P.s3CxV,P.s3Anch,P.s3SmS,P.s3Lbl,P.s3Lbl==="on"?spots.length+"/"+spotNow:"",P.s3Graph,P.s3VfoF,P.s3SmS==="on"?P.s3SmHide+P.s3SmC+(smNow?smNow.raw:"")+"/"+Math.floor(Date.now()/250):"",lo|0,hi|0,hover&&hover.el===wf?hover.x:"",g.cx|0].join("|");
   if(key===lastKey&&!dirty)return;lastKey=key;dirty=false;
   for(const c of [cv,ov])if(c.width!==g.pw||c.height!==g.ph){c.width=g.pw;c.height=g.ph}
   const vis=Math.min(filled,Math.ceil(g.ph/g.rowPx)+1);
@@ -277,13 +280,20 @@ function smScale(g,vis){const xb=g.padL+(g.pw-g.padL)*.2,yb=Math.min(vis*g.rowPx
     oc.fillText(t,p[0]+w+3*g.dpr,p[1]+4*g.dpr);oc.fillText(t,q[0]-wq-3*g.dpr-tw,q[1]+4*g.dpr);
     const l0=p[0]+w+6*g.dpr+tw,l1=q[0]-wq-6*g.dpr-tw;
     if(l1>l0){oc.strokeStyle=`rgba(${col},.3)`;oc.setLineDash([4*g.dpr,4*g.dpr]);oc.beginPath();oc.moveTo(l0,p[1]);oc.lineTo(l1,q[1]);oc.stroke();oc.setLineDash([])}}
-  smNowMark(g,P3,R3)}
+  smNowMark(g,P3,R3,xb,xr,yb)}
+// głębokość wstęgi w miejscu (x, y) płaszczyzny odniesienia – ten sam podział na wiersze i biny co shader; −1 = brak wstęgi
+function zAt(g,x,y){const j=Math.round(y/g.rowPx-.5);if(j<0||j>=filled)return -1;const r=(top+j)%RING,ms=mH[2*r],msp=mH[2*r+1];if(msp<=0)return -1;
+  const hz=view.cs-base+(x-g.padL)/(g.pw-g.padL)*view.span,i=Math.floor((hz-ms)/msp*N);if(i<0||i>=N)return -1;
+  const z=zH[r*N+i];return z?(z-1)/254*g.kmax:-1}
 // linia wskazania S-metra programu na obu linijkach; odczyt starszy niż 2 s (np. nadawanie) – bez linii
-function smNowMark(g,P3,R3){const now=Date.now(),dt=smT?Math.min(1,(now-smT)/1000):1;smT=now;
+function smNowMark(g,P3,R3,xb,xr,yb){const now=Date.now(),dt=smT?Math.min(1,(now-smT)/1000):1;smT=now;
   if(!smNow||now-smNow.t>2000){smDisp=null;return}smDisp=s3SmBall(smDisp,smNow.raw,dt,40);
   const k=s3SmDepth(s3SmDbm(smDisp))*g.kmax,p=P3(k),q=R3(k),s=7*g.dpr,txt=s3SmText(Math.round(smDisp));
   const c=/^#[0-9a-f]{6}$/i.test(P.s3SmC)?P.s3SmC:S3D0.s3SmC;oc.fillStyle=oc.strokeStyle=c;oc.lineWidth=2*g.dpr;
-  oc.beginPath();oc.moveTo(p[0],p[1]);oc.lineTo(q[0],q[1]);oc.stroke();
+  oc.beginPath();
+  if(P.s3SmHide==="off")oc.moveTo(p[0],p[1]),oc.lineTo(q[0],q[1]);
+  else for(const [a,b] of s3SmVis(Math.min(xb,xr),Math.max(xb,xr),g.dpr,x=>s3SmOcc(x,yb,k,g.kmax,g.cx,g.cy,g.A,(u,v)=>zAt(g,u,v)),k)){const u=s3Proj(a,yb,k,g.cx,g.cy,g.A),v=s3Proj(b,yb,k,g.cx,g.cy,g.A);oc.moveTo(u[0],u[1]);oc.lineTo(v[0],v[1])}
+  oc.stroke();
   for(const [x,y,d] of [[p[0],p[1],-1],[q[0],q[1],1]]){oc.beginPath();oc.moveTo(x,y);oc.lineTo(x+d*s*1.6,y-s);oc.lineTo(x+d*s*1.6,y+s);oc.closePath();oc.fill()}
   oc.font=`bold ${13*g.dpr}px Consolas,'DejaVu Sans Mono',monospace`;const tw=oc.measureText(txt).width;
   oc.fillStyle="rgba(10,12,16,.85)";oc.fillRect(p[0]-s*1.6-tw-10*g.dpr,p[1]-9*g.dpr,tw+8*g.dpr,18*g.dpr);
