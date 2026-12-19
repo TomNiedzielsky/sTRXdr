@@ -297,9 +297,9 @@ func (d *Decoder) frame(env float64) {
 	if env > d.peak {
 		d.peak += 0.04 * (env - d.peak) // średni poziom znaku, nie szpilki szumu
 	} else {
-		d.peak *= 0.9995
+		d.peak *= 0.998
 	}
-	if env < d.floor || !d.on {
+	if env < d.floor || (!d.on && env < d.floor+0.32*(d.peak-d.floor)) {
 		d.floor += 0.02 * (env - d.floor)
 	}
 	if d.peak < d.floor*1.5 {
@@ -349,7 +349,7 @@ func (d *Decoder) frame(env float64) {
 // minRatio: minimalny stosunek znak/szum do kluczowania (tryb słabych sygnałów: ~4 dB zamiast ~8 dB).
 func (d *Decoder) minRatio() float64 {
 	if d.Weak {
-		return 2.0
+		return 2.2
 	}
 	return 2.5
 }
