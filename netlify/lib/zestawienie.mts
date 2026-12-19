@@ -57,3 +57,11 @@ export function releasesSummary(rel: any[]) {
     return { tag: String(r.tag_name), date: String(r.published_at || "").slice(0, 10), files, total: files.reduce((s, f) => s + f[1], 0) }
   })
 }
+
+// licznik dzienny: wiersze od najnowszego dnia – wejścia, „Pobierz”, nowe instalacje (pierwszy raz w statystykach),
+// działające instalacje. Wejście: wynik summarize() i growth().newDaily dla tych samych dni.
+export function dailyRows(s: ReturnType<typeof summarize>, newDaily: number[]) {
+  return s.days
+    .map((day, i) => ({ day, visits: s.web.visitsDaily[i], dl: s.web.dlDaily[i], newApp: newDaily[i] || 0, app: s.app.daily[i] }))
+    .reverse()
+}

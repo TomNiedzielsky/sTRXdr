@@ -1,7 +1,7 @@
 // Testy liczenia statystyk (node --test netlify/lib/zestawienie.test.mts).
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { lastDays, summarize, releasesSummary } from "./zestawienie.mts"
+import { lastDays, summarize, releasesSummary, dailyRows } from "./zestawienie.mts"
 
 const A = "a".repeat(32), B = "b".repeat(32)
 
@@ -46,4 +46,13 @@ test("GitHub Releases", () => {
   const r = releasesSummary([{ tag_name: "v3.0.5", published_at: "2026-12-20T10:00:00Z", assets: [{ name: "a.exe", download_count: 5 }, { name: "b.apk", download_count: 2 }] }])
   assert.deepEqual(r, [{ tag: "v3.0.5", date: "2026-12-20", files: [["a.exe", 5], ["b.apk", 2]], total: 7 }])
   assert.deepEqual(releasesSummary({ message: "rate limit" } as any), [])
+})
+
+test("licznik dzienny: od najnowszego dnia", () => {
+  const days = lastDays("2026-12-19", 7)
+  const s = summarize([`app/2026-12-19/${A}~3.1.0~windows_amd64~ft710~-~PL`], ["web/2026-12-19/visit/direct/PL/1", "web/2026-12-18/dl/win/PL/2"], days)
+  const r = dailyRows(s, [0, 0, 0, 0, 0, 0, 1])
+  assert.equal(r.length, 7)
+  assert.deepEqual(r[0], { day: "2026-12-19", visits: 1, dl: 0, newApp: 1, app: 1 })
+  assert.deepEqual(r[1], { day: "2026-12-18", visits: 0, dl: 1, newApp: 0, app: 0 })
 })

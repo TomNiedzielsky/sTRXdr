@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Prywatna strona statystyk sTRXdr (3.0.5): dane z /api/panel (netlify/functions/panel.mts), wymaga hasła.
-     Wykresy w czasie i karta „Dla sponsora”: wzrost.js.
+     Wykresy w czasie i karta „Dla sponsora”: wzrost.js. Licznik dzienny (karta na górze): dzien.js.
      Hasło trzymane tylko w tej karcie przeglądarki (sessionStorage). Strona wyłączona z wyszukiwarek. -->
 <html lang="pl">
 <head>
@@ -52,6 +52,11 @@ pre{white-space:pre-wrap;background:#0b0e12;border:1px solid var(--line);border-
     <div><select id="days"><option value="7">7 dni</option><option value="30">30 dni</option><option value="90">90 dni</option><option value="180">180 dni</option><option value="365">rok</option><option value="all" selected>od początku</option></select>
       <button id="reload">Odśwież</button> <button id="logout">Wyloguj</button></div>
   </header>
+  <div class="card wide sp"><h2>Licznik dzienny</h2>
+    <div class="tiles" id="dTiles"></div>
+    <div id="dTable"></div>
+    <p class="mut small">Nowa instalacja = program pierwszy raz wysłał statystyki (kilka minut po uruchomieniu, z internetem).
+      Działająca = program był tego dnia włączony. Dni liczone w UTC (u nas północ UTC = 1:00 w nocy).</p></div>
   <div class="card wide sp"><h2>Dla sponsora</h2>
     <div class="tiles" id="spTiles"></div>
     <pre id="spText"></pre>
@@ -84,6 +89,7 @@ pre{white-space:pre-wrap;background:#0b0e12;border:1px solid var(--line);border-
 </div>
 <div id="tip"></div>
 <script src="wzrost.js"></script>
+<script src="dzien.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -108,12 +114,12 @@ document.addEventListener("mousemove",e=>{const t=e.target.closest&&e.target.clo
 function render(d){
   $("range").textContent=`${d.days[0]} … ${d.days.at(-1)} (UTC)`;
   const crash=d.app.crashes.reduce((s,r)=>s+r[1],0),visits=d.web.visitsDaily.reduce((a,b)=>a+b,0),dl=d.web.dlDaily.reduce((a,b)=>a+b,0);
-  $("tiles").innerHTML=[[d.app.active.d1,"instalacji dziś"],[d.app.active.d7,"instalacji w 7 dni"],[d.app.active.d30,`instalacji w ${d.days.length} dni`],
+  $("tiles").innerHTML=[[d.app.active.d1,"instalacji dziś"],[d.app.active.d7,"instalacji w 7 dni"],...(d.days.length>7?[[d.app.active.d30,`instalacji w ${d.days.length} dni`]]:[]),
     [crash,"awarii w okresie"],[visits,"wejść na stronę"],[dl,"kliknięć „Pobierz”"]]
     .map(([n,l])=>`<div class="card tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
   table("tVer",d.app.version);table("tRadio",d.app.radio,radio);table("tOs",d.app.os,sys);table("tCountry",d.app.country,kraj);table("tCrash",d.app.crashes);
   table("tFile",d.web.dlFile,f=>PLIK[f]||f,1);table("tSrc",d.web.visitSrc||[],z=>ZRODLO[z]||z,1);table("tVc",d.web.visitCountry,kraj,1);table("tDc",d.web.dlCountry,kraj,1);
-  renderGrowth(d);
+  renderGrowth(d);renderDaily(d);
   $("tGh").innerHTML=d.github.length?"<table>"+d.github.map(r=>`<tr><td><b>${esc(r.tag)}</b> <span class="mut small">${esc(r.date)}</span><br><span class="mut small">${r.files.map(f=>esc(f[0])+": "+f[1]).join(" · ")}</span></td><td class="v">${r.total}</td></tr>`).join("")+"</table>"
     :'<span class="mut small">brak wydań na GitHubie (albo GitHub chwilowo nie odpowiada)</span>';
 }

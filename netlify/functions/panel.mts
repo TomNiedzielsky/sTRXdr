@@ -6,7 +6,7 @@ import type { Config } from "@netlify/functions"
 import { getStore } from "@netlify/blobs"
 import { createHash, timingSafeEqual } from "node:crypto"
 import { STORE, day } from "../lib/staty.mts"
-import { lastDays, summarize, releasesSummary } from "../lib/zestawienie.mts"
+import { lastDays, summarize, releasesSummary, dailyRows } from "../lib/zestawienie.mts"
 import { growth } from "../lib/wzrost.mts"
 
 const REPO = "TomNiedzielsky/sTRXdr"
@@ -44,8 +44,9 @@ export default async (req: Request) => {
   // całe listy naraz (jedno zapytanie na rodzaj); „wzrost” potrzebuje historii od początku
   const keys = async (p: string) => (await store.list({ prefix: p })).blobs.map((b) => b.key)
   const [app, web, gh] = await Promise.all([keys("app/"), keys("web/"), github(store)])
+  const sum = summarize(app, web, days), gr = growth(app, days)
   return Response.json(
-    { ...summarize(app, web, days), growth: growth(app, days), github: gh },
+    { ...sum, growth: gr, daily: dailyRows(sum, gr.newDaily), github: gh },
     { headers: { "cache-control": "no-store" } },
   )
 }
