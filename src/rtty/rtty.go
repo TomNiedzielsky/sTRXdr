@@ -117,23 +117,24 @@ func Modulate(text string, lowHz float64, fs int, usos, reverse bool) []float32 
 // Decoder: demodulator RTTY. Filtry: suma bieżąca iloczynów z nośnymi Mark/Space na oknie 3/170 s
 // (zera charakterystyki wypadają dokładnie na drugim tonie – pełne tłumienie sąsiedniego kanału).
 type Decoder struct {
-	fs      float64
-	lowHz   float64
-	Reverse bool
-	USOS    bool
-	Squelch float64 // próg jakości 0–1 (udział energii tonów w całym sygnale); 0 = wyłączony
-	n, pos  int
-	ring    [][5]float64 // ostatnie n iloczynów: Mark I/Q, Space I/Q, energia
-	sum     [5]float64   // sumy bieżące tych samych wielkości
-	ph, w   [2]float64   // faza i krok nośnych Mark (0) i Space (1)
-	spb     float64      // próbek na bit
-	state   int          // 0 = czekam na start, 1 = w znaku
-	t       float64
-	code    byte
-	bit     int
-	last    float64
-	fig     bool
-	q       float64
+	fs       float64
+	lowHz    float64
+	Reverse  bool
+	USOS     bool
+	Squelch  float64 // próg jakości 0–1 (udział energii tonów w całym sygnale); 0 = wyłączony
+	n, pos   int
+	ring     [][5]float64 // ostatnie n iloczynów: Mark I/Q, Space I/Q, energia
+	sum      [5]float64   // sumy bieżące tych samych wielkości
+	ph, w    [2]float64   // faza i krok nośnych Mark (0) i Space (1)
+	spb      float64      // próbek na bit
+	state    int          // 0 = czekam na start, 1 = w znaku
+	t        float64
+	code     byte
+	bit      int
+	last     float64
+	fig      bool
+	q        float64
+	mpk, spk float64 // ATC: obwiednie tonów Mark i Space (zanik selektywny)
 }
 
 // NewDecoder: fs = częstotliwość próbkowania, lowHz = niższy ton (np. 2125 Hz).
@@ -178,7 +179,19 @@ func (d *Decoder) Push(x []float32) string {
 		if d.sum[4] > 1e-9 {
 			d.q = math.Min(1, 2*(pm+ps)/(float64(d.n)*d.sum[4]))
 		}
-		mk := math.Sqrt(pm) - math.Sqrt(ps) // > 0 = Mark
+		am, as := math.Sqrt(pm), math.Sqrt(ps)
+		atk, dec := 80/d.fs, 4/d.fs // ATC: narastanie ~12 ms, opadanie ~0,25 s (niezależnie od próbkowania)
+		if am > d.mpk {
+			d.mpk += atk * (am - d.mpk)
+		} else {
+			d.mpk -= dec * d.mpk
+		}
+		if as > d.spk {
+			d.spk += atk * (as - d.spk)
+		} else {
+			d.spk -= dec * d.spk
+		}
+		mk := am - as - 0.5*(d.mpk-d.spk) // > 0 = Mark; ATC: próg w połowie między obwiedniami tonów
 		if d.Reverse {
 			mk = -mk
 		}
