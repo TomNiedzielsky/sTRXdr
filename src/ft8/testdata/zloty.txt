@@ -40,6 +40,7 @@ testdata/191111_110630.wav	JA2GQT SP7XIF JO91
 testdata/191111_110630.wav	CQ PB5DX JO22
 testdata/191111_110630.wav	JH1AJT W4FGA EM83
 testdata/191111_110630.wav	JL1TZQ R3BV R-18
+testdata/191111_110630.wav	CQ OR18RSX
 testdata/191111_110645.wav	PA3EPP SP8NFO R+01
 testdata/191111_110645.wav	ET3RFG/R IN3ADG -23
 testdata/191111_110645.wav	VK4BLE OH8JK R-17
@@ -88,6 +89,10 @@ testdata/20m_busy/test_01.wav	JO1COV DL4SBF 73
 testdata/20m_busy/test_01.wav	CQ OE8GMQ JN66
 testdata/20m_busy/test_01.wav	PY2DPM ON6UF RR73
 testdata/20m_busy/test_01.wav	JO1COV PA0CAH JO21
+testdata/20m_busy/test_01.wav	JA1FWS HA7CH JN97
+testdata/20m_busy/test_01.wav	CQ HA1BF JN86
+testdata/20m_busy/test_01.wav	F1BHB SP4TXI 73
+testdata/20m_busy/test_01.wav	<...> E77VM R-11
 testdata/20m_busy/test_02.wav	CQ R4HM LO43
 testdata/20m_busy/test_02.wav	DH3JF OR7EG RR73
 testdata/20m_busy/test_02.wav	DJ4TM EA5OL RR73
@@ -107,6 +112,7 @@ testdata/20m_busy/test_02.wav	CQ 7Z1AL LL56
 testdata/20m_busy/test_02.wav	BD8NBG UY7IV R-19
 testdata/20m_busy/test_02.wav	CT3IQ EI8GVB IO63
 testdata/20m_busy/test_02.wav	<...> OM7OM JN98
+testdata/20m_busy/test_02.wav	CQ LZ365BM
 testdata/20m_busy/test_03.wav	CQ IK4LZH JN54
 testdata/20m_busy/test_03.wav	CQ OK6LZ JN99
 testdata/20m_busy/test_03.wav	JA1FWS OK2BV JN89
@@ -119,6 +125,11 @@ testdata/20m_busy/test_03.wav	CQ DL1KDA JO30
 testdata/20m_busy/test_03.wav	CQ E75C JN93
 testdata/20m_busy/test_03.wav	F5CCX SP4TXI KO03
 testdata/20m_busy/test_03.wav	RV6AFG M0XMX IO92
+testdata/20m_busy/test_03.wav	CQ OE8GMQ JN66
+testdata/20m_busy/test_03.wav	R8JA CT3IQ -15
+testdata/20m_busy/test_03.wav	EA2DIC R7NO -25
+testdata/20m_busy/test_03.wav	CQ 4U1A JN88
+testdata/20m_busy/test_03.wav	<...> E77VM R-11
 testdata/20m_busy/test_04.wav	CQ R4HM LO43
 testdata/20m_busy/test_04.wav	JI1TYA I2XYI JN45
 testdata/20m_busy/test_04.wav	SM6CWP JO1COV RR73
@@ -136,6 +147,7 @@ testdata/20m_busy/test_04.wav	<OR18OSB> DL8RCH JN68
 testdata/20m_busy/test_04.wav	BD8NBG UY7IV R-19
 testdata/20m_busy/test_04.wav	CQ MM0IMC IO75
 testdata/20m_busy/test_04.wav	<OR18OSB> OM7OM JN98
+testdata/20m_busy/test_04.wav	CQ TA1NGE KN41
 testdata/20m_busy/test_05.wav	CQ IK4LZH JN54
 testdata/20m_busy/test_05.wav	CQ OR18OSB
 testdata/20m_busy/test_05.wav	RV6AFG M0XMX R+03
@@ -156,6 +168,10 @@ testdata/20m_busy/test_05.wav	CQ F6HUK JN06
 testdata/20m_busy/test_05.wav	UA3NFG RW6PA -09
 testdata/20m_busy/test_05.wav	R8JA CT3IQ RR73
 testdata/20m_busy/test_05.wav	9A9A DH1NAS JO50
+testdata/20m_busy/test_05.wav	ZL2OK F8BBL IN94
+testdata/20m_busy/test_05.wav	CQ IZ5ILK JN63
+testdata/20m_busy/test_05.wav	7Z1AL OK2BV JN89
+testdata/20m_busy/test_05.wav	CQ SP9LKP JO90
 testdata/20m_busy/test_06.wav	UR7HN HB9BIN R+01
 testdata/20m_busy/test_06.wav	CQ R4HM LO43
 testdata/20m_busy/test_06.wav	RX3ASQ TA3AHJ -08
@@ -177,6 +193,9 @@ testdata/20m_busy/test_06.wav	CQ ON2RK JO20
 testdata/20m_busy/test_06.wav	SP9LKP F4VTS JN33
 testdata/20m_busy/test_06.wav	<OR18OSB> DL8RCH JN68
 testdata/20m_busy/test_06.wav	YO7IUN CT3HF -18
+testdata/20m_busy/test_06.wav	CQ DG0OFT JO50
+testdata/20m_busy/test_06.wav	LU5HA UA9TK R-20
+testdata/20m_busy/test_06.wav	CQ DM100ZM
 testdata/20m_busy/test_07.wav	CQ IK4LZH JN54
 testdata/20m_busy/test_07.wav	CQ IZ5ILK JN63
 testdata/20m_busy/test_07.wav	CQ IQ5PJ JN53
@@ -196,6 +215,15 @@ testdata/20m_busy/test_07.wav	CQ G3ZQQ IO82
 testdata/20m_busy/test_07.wav	HB9BIN UR7HN R+00
 testdata/20m_busy/test_07.wav	LY2EW 4U1A RR73
 testdata/20m_busy/test_07.wav	R3FO DL1KDA RR73
+testdata/20m_busy/test_07.wav	R3FO R7NO -16
+testdata/20m_busy/test_07.wav	ZL2OK F8BBL IN94
+testdata/20m_busy/test_07.wav	F4VTS SP9LKP -20
+testdata/20m_busy/test_07.wav	MM0IMC SQ6PZL JO80
+testdata/20m_busy/test_07.wav	CQ OE8GMQ JN66
+testdata/20m_busy/test_07.wav	JO1COV PA0CAH JO21
+testdata/20m_busy/test_07.wav	CQ HA1BF JN86
+testdata/20m_busy/test_07.wav	CQ IU8DMZ JN70
+testdata/20m_busy/test_07.wav	7Z1AL OK2BV JN89
 testdata/20m_busy/test_08.wav	CQ ON2RK JO20
 testdata/20m_busy/test_08.wav	OK6LZ 2E0LDW +06
 testdata/20m_busy/test_08.wav	RX3ASQ TA3AHJ -08
@@ -215,6 +243,7 @@ testdata/20m_busy/test_08.wav	OZ5VO IT9HVZ JM78
 testdata/20m_busy/test_08.wav	<OR18OSB> DL8RCH JN68
 testdata/20m_busy/test_08.wav	RA3TPE TA1NGE RR73
 testdata/20m_busy/test_08.wav	SV2BRA I4WQH JN54
+testdata/20m_busy/test_08.wav	CQ OR7EG JO11
 testdata/20m_busy/test_09.wav	CQ IK4LZH JN54
 testdata/20m_busy/test_09.wav	2E0LDW OK6LZ R-09
 testdata/20m_busy/test_09.wav	CQ IQ5PJ JN53
@@ -233,6 +262,11 @@ testdata/20m_busy/test_09.wav	I4WQH SV2BRA -06
 testdata/20m_busy/test_09.wav	CQ ON6UF JO10
 testdata/20m_busy/test_09.wav	R3FO DL1KDA RR73
 testdata/20m_busy/test_09.wav	CQ CT3IQ IM12
+testdata/20m_busy/test_09.wav	R3FO R7NO -16
+testdata/20m_busy/test_09.wav	CQ HA1BF JN86
+testdata/20m_busy/test_09.wav	9A9A HA5LGO -07
+testdata/20m_busy/test_09.wav	CQ IU8DMZ JN70
+testdata/20m_busy/test_09.wav	ON2RK SP4TXI KO03
 testdata/20m_busy/test_10.wav	CQ DM100ZM
 testdata/20m_busy/test_10.wav	E75C PA3GAE JO21
 testdata/20m_busy/test_10.wav	CQ LZ365BM
@@ -251,6 +285,8 @@ testdata/20m_busy/test_10.wav	OK6LZ 2E0LDW +06
 testdata/20m_busy/test_10.wav	SP9LKP F4VTS 73
 testdata/20m_busy/test_10.wav	<OR18OSB> DL8RCH JN68
 testdata/20m_busy/test_10.wav	SV2BRA I4WQH R-09
+testdata/20m_busy/test_10.wav	CQ OR7EG JO11
+testdata/20m_busy/test_10.wav	CQ 7Z1AL LL56
 testdata/20m_busy/test_11.wav	CQ IQ5PJ JN53
 testdata/20m_busy/test_11.wav	2E0LDW OK6LZ R-04
 testdata/20m_busy/test_11.wav	CQ IK4LZH JN54
@@ -270,6 +306,10 @@ testdata/20m_busy/test_11.wav	PA3GAE E75C +02
 testdata/20m_busy/test_11.wav	<JI1TYA> OR18OSB
 testdata/20m_busy/test_11.wav	CQ G3ZQQ IO82
 testdata/20m_busy/test_11.wav	CQ OE8GMQ JN66
+testdata/20m_busy/test_11.wav	CQ 4U1A JN88
+testdata/20m_busy/test_11.wav	JO1COV IZ7NLM -11
+testdata/20m_busy/test_11.wav	CQ R7NO KN98
+testdata/20m_busy/test_11.wav	JO1COV PA0CAH JO21
 testdata/20m_busy/test_12.wav	E75C PA3GAE R+01
 testdata/20m_busy/test_12.wav	DH1NAS JO1COV RR73
 testdata/20m_busy/test_12.wav	IQ5PJ TA3AHJ -07
@@ -285,6 +325,7 @@ testdata/20m_busy/test_12.wav	ES3AT R4HM -06
 testdata/20m_busy/test_12.wav	4U1A MM0IMC R-03
 testdata/20m_busy/test_12.wav	<OR18OSB> DL8RCH JN68
 testdata/20m_busy/test_12.wav	CQ LZ365BM
+testdata/20m_busy/test_12.wav	OK6LZ 2E0LDW +06
 testdata/20m_busy/test_13.wav	RG0S IQ5PJ -12
 testdata/20m_busy/test_13.wav	CQ IK4LZH JN54
 testdata/20m_busy/test_13.wav	R1CBP IZ5ILK RR73
@@ -307,6 +348,9 @@ testdata/20m_busy/test_13.wav	CQ IU8DMZ JN70
 testdata/20m_busy/test_13.wav	CQ G3ZQQ IO82
 testdata/20m_busy/test_13.wav	9A9A RA9UJP R+04
 testdata/20m_busy/test_13.wav	PH0WAW CT3IQ +05
+testdata/20m_busy/test_13.wav	<...> G3WAG R-15
+testdata/20m_busy/test_13.wav	ON2RK SP4TXI R+14
+testdata/20m_busy/test_13.wav	CQ R7NO KN98
 testdata/20m_busy/test_14.wav	E75C PA3GAE R+02
 testdata/20m_busy/test_14.wav	SP4TXI ON2RK RR73
 testdata/20m_busy/test_14.wav	R2GCT F5CCX RR73
@@ -344,6 +388,10 @@ testdata/20m_busy/test_15.wav	CQ IU8DMZ JN70
 testdata/20m_busy/test_15.wav	PA3GAE E75C RR73
 testdata/20m_busy/test_15.wav	PH0WAW CT3IQ RR73
 testdata/20m_busy/test_15.wav	9A9A RA9UJP 73
+testdata/20m_busy/test_15.wav	DG1BQC HB9CUZ RRR
+testdata/20m_busy/test_15.wav	<9A9A> F6DEO/QRP
+testdata/20m_busy/test_15.wav	ZY50Y <G3WAG> 73
+testdata/20m_busy/test_15.wav	ON2RK SP4TXI 73
 testdata/20m_busy/test_16.wav	<OR18OSB> ON3ONX JO20
 testdata/20m_busy/test_16.wav	E75C PA3GAE 73
 testdata/20m_busy/test_16.wav	CQ RV6AFG KN95
@@ -380,6 +428,7 @@ testdata/20m_busy/test_17.wav	CQ 4U1A JN88
 testdata/20m_busy/test_17.wav	BA7IO EA3ZD JN01
 testdata/20m_busy/test_17.wav	CQ DH1NAS JO50
 testdata/20m_busy/test_17.wav	UA3YPL DL1KDA -06
+testdata/20m_busy/test_17.wav	CQ IU8DMZ JN70
 testdata/20m_busy/test_18.wav	<OR18OSB> ON3ONX JO20
 testdata/20m_busy/test_18.wav	CQ RV6AFG KN95
 testdata/20m_busy/test_18.wav	CQ DM100ZM
@@ -397,6 +446,8 @@ testdata/20m_busy/test_18.wav	CT3IQ RV6ARS KN84
 testdata/20m_busy/test_18.wav	CQ MM0IMC IO75
 testdata/20m_busy/test_18.wav	R8AU F4AGZ JN38
 testdata/20m_busy/test_18.wav	SQ6PZL TA3AHJ RR73
+testdata/20m_busy/test_18.wav	DL1KDA UA3YPL R-11
+testdata/20m_busy/test_18.wav	R8AU EA3YE JN11
 testdata/20m_busy/test_19.wav	CQ IQ5PJ JN53
 testdata/20m_busy/test_19.wav	DG1BQC HB9CUZ RRR
 testdata/20m_busy/test_19.wav	R8JA 4U1A -23
@@ -408,7 +459,7 @@ testdata/20m_busy/test_19.wav	RV6ARS CT3IQ -04
 testdata/20m_busy/test_19.wav	CQ YO9IAB KN25
 testdata/20m_busy/test_19.wav	CQ IK4LZH JN54
 testdata/20m_busy/test_19.wav	CQ 4U1A JN88
-testdata/20m_busy/test_19.wav	<...> IV3KVC JN65
+testdata/20m_busy/test_19.wav	<ZY50Y> IV3KVC JN65
 testdata/20m_busy/test_19.wav	CQ E75C JN93
 testdata/20m_busy/test_19.wav	CQ R8AU MO05
 testdata/20m_busy/test_19.wav	CQ OE8GMQ JN66
@@ -418,6 +469,10 @@ testdata/20m_busy/test_19.wav	CQ ON6UF JO10
 testdata/20m_busy/test_19.wav	DM2DLG UR7HN -16
 testdata/20m_busy/test_19.wav	CQ F5UOU JN06
 testdata/20m_busy/test_19.wav	YC6RMT IK3JLT JN65
+testdata/20m_busy/test_19.wav	CQ IU8DMZ JN70
+testdata/20m_busy/test_19.wav	CQ G3WAG IO82
+testdata/20m_busy/test_19.wav	CQ R7NO KN98
+testdata/20m_busy/test_19.wav	CQ RX6DA KN85
 testdata/20m_busy/test_20.wav	ES3AT R4WZ -19
 testdata/20m_busy/test_20.wav	<...> S51SG JN76
 testdata/20m_busy/test_20.wav	OH3BY DJ1DM R-18
@@ -435,10 +490,11 @@ testdata/20m_busy/test_20.wav	<OR18OSB> DL8RCH JN68
 testdata/20m_busy/test_20.wav	CQ EA5OL IM99
 testdata/20m_busy/test_20.wav	<...> IT9HVZ JM78
 testdata/20m_busy/test_20.wav	CQ 2E0LDW IO70
+testdata/20m_busy/test_20.wav	R2GCT SQ6WZ 73
 testdata/20m_busy/test_21.wav	CQ IK4LZH JN54
 testdata/20m_busy/test_21.wav	CQ IQ5PJ JN53
 testdata/20m_busy/test_21.wav	R8JA 4U1A -23
-testdata/20m_busy/test_21.wav	<...> IV3KVC JN65
+testdata/20m_busy/test_21.wav	<ZY50Y> IV3KVC JN65
 testdata/20m_busy/test_21.wav	BI8DHZ 4U1A -16
 testdata/20m_busy/test_21.wav	EA3YE R8AU -16
 testdata/20m_busy/test_21.wav	JO1COV RA9UJP NO25
@@ -448,12 +504,15 @@ testdata/20m_busy/test_21.wav	CQ E75C JN93
 testdata/20m_busy/test_21.wav	BA7IO EA3ZD JN01
 testdata/20m_busy/test_21.wav	CQ DH1NAS JO50
 testdata/20m_busy/test_21.wav	CQ R7NO KN98
-testdata/20m_busy/test_21.wav	<...> OM7OM R+00
+testdata/20m_busy/test_21.wav	<ZY50Y> OM7OM R+00
 testdata/20m_busy/test_21.wav	BI8DHZ DL1KDA -17
 testdata/20m_busy/test_21.wav	CQ F5UOU JN06
 testdata/20m_busy/test_21.wav	DM2DLG UR7HN -13
 testdata/20m_busy/test_21.wav	CQ F6HUK JN06
 testdata/20m_busy/test_21.wav	RV6ARS CT3IQ RR73
+testdata/20m_busy/test_21.wav	DG1BQC HB9CUZ RRR
+testdata/20m_busy/test_21.wav	CQ RX6DA KN85
+testdata/20m_busy/test_21.wav	CQ SP9LKP JO90
 testdata/20m_busy/test_22.wav	CQ G0OSK IO91
 testdata/20m_busy/test_22.wav	CQ LZ365BM
 testdata/20m_busy/test_22.wav	<...> S51SG JN76
@@ -473,6 +532,7 @@ testdata/20m_busy/test_22.wav	RA9UJP JO1COV -11
 testdata/20m_busy/test_22.wav	DL1GHB MM0IMC -06
 testdata/20m_busy/test_22.wav	CQ EA5OL IM99
 testdata/20m_busy/test_22.wav	R8AU EA3YE R-13
+testdata/20m_busy/test_22.wav	CQ OE8GMQ JN66
 testdata/20m_busy/test_23.wav	CQ IK4LZH JN54
 testdata/20m_busy/test_23.wav	R3KCW IQ5PJ +03
 testdata/20m_busy/test_23.wav	<DM100ZM> OE9KFV JN47
@@ -492,6 +552,10 @@ testdata/20m_busy/test_23.wav	<LZ365BM> ON6UF JO10
 testdata/20m_busy/test_23.wav	YC6RMT IZ7NLM -22
 testdata/20m_busy/test_23.wav	CQ CT3IQ IM12
 testdata/20m_busy/test_23.wav	7Z1AL DF2FE JO51
+testdata/20m_busy/test_23.wav	JA1FWS F8BBL R-15
+testdata/20m_busy/test_23.wav	YC6RMT IK3JLT JN65
+testdata/20m_busy/test_23.wav	<ZY50Y> IV3KVC JN65
+testdata/20m_busy/test_23.wav	JA1FWS OK2BV R-13
 testdata/20m_busy/test_24.wav	CQ R4WZ LO67
 testdata/20m_busy/test_24.wav	<YO7IUN> DM100ZM RR73
 testdata/20m_busy/test_24.wav	<OR18OSB> ON8SS JO10
@@ -512,6 +576,7 @@ testdata/20m_busy/test_24.wav	DH1NAS RZ9WA LO74
 testdata/20m_busy/test_24.wav	CQ F5CCX JN18
 testdata/20m_busy/test_24.wav	CT3IQ EI8GVB IO63
 testdata/20m_busy/test_24.wav	IQ5PJ R3KCW R+01
+testdata/20m_busy/test_24.wav	CQ OE8GMQ JN66
 testdata/20m_busy/test_25.wav	R3KCW IQ5PJ RRR
 testdata/20m_busy/test_25.wav	CQ IK4LZH JN54
 testdata/20m_busy/test_25.wav	JA1FWS RU3OX LO00
@@ -532,6 +597,12 @@ testdata/20m_busy/test_25.wav	CQ E75C JN93
 testdata/20m_busy/test_25.wav	CQ BD8NBG OL36
 testdata/20m_busy/test_25.wav	BA7IO EA3ZD JN01
 testdata/20m_busy/test_25.wav	<LZ365BM> US5IQI KN87
+testdata/20m_busy/test_25.wav	JA1FWS F8BBL R-15
+testdata/20m_busy/test_25.wav	PD0CIF/PHOTO
+testdata/20m_busy/test_25.wav	JA1FWS OK2BV R-13
+testdata/20m_busy/test_25.wav	<LZ365BM> F4AGZ JN38
+testdata/20m_busy/test_25.wav	OR7EG RX3ASQ R-08
+testdata/20m_busy/test_25.wav	CQ SP9LKP JO90
 testdata/20m_busy/test_26.wav	F5UOU RV6AFG R-21
 testdata/20m_busy/test_26.wav	<OR18OSB> DL8RCH JN68
 testdata/20m_busy/test_26.wav	RU3OX DL4GBA JN47
@@ -551,6 +622,7 @@ testdata/20m_busy/test_26.wav	IQ5PJ R3KCW 73
 testdata/20m_busy/test_26.wav	RX3ASQ OR7EG RR73
 testdata/20m_busy/test_26.wav	<IV3KVC> ZY50Y RR73
 testdata/20m_busy/test_26.wav	UA9FGR EA3YE -16
+testdata/20m_busy/test_26.wav	CQ G0OSK IO91
 testdata/20m_busy/test_27.wav	R3KCW IQ5PJ 73
 testdata/20m_busy/test_27.wav	CQ IK4LZH JN54
 testdata/20m_busy/test_27.wav	CQ R8AU MO05
@@ -571,6 +643,9 @@ testdata/20m_busy/test_27.wav	ON2RK YO9IAB KN25
 testdata/20m_busy/test_27.wav	<LZ365BM> F4AGZ R-05
 testdata/20m_busy/test_27.wav	7Z1AL DF2FE JO51
 testdata/20m_busy/test_27.wav	RV6AFG F5UOU RR73
+testdata/20m_busy/test_27.wav	CQ G3WAG IO82
+testdata/20m_busy/test_27.wav	R4WZ ON6UF JO10
+testdata/20m_busy/test_27.wav	CQ SV2BRA KN10
 testdata/20m_busy/test_28.wav	CQ R4WZ LO67
 testdata/20m_busy/test_28.wav	CQ DM100ZM
 testdata/20m_busy/test_28.wav	BD8NBG S51SG JN76
@@ -587,6 +662,7 @@ testdata/20m_busy/test_28.wav	E75C RV6ARS R+03
 testdata/20m_busy/test_28.wav	CQ F1BHB JN09
 testdata/20m_busy/test_28.wav	<F4AGZ> LZ365BM RR73
 testdata/20m_busy/test_28.wav	SV2BRA DJ1DM JN58
+testdata/20m_busy/test_28.wav	CQ G0OSK IO91
 testdata/20m_busy/test_29.wav	CQ R8AU MO05
 testdata/20m_busy/test_29.wav	RA3TPE BD8NBG -18
 testdata/20m_busy/test_29.wav	<...> YO9IAB KN25
@@ -605,6 +681,10 @@ testdata/20m_busy/test_29.wav	LZ365BM <F4AGZ> 73
 testdata/20m_busy/test_29.wav	<LZ365BM> US5IQI KN87
 testdata/20m_busy/test_29.wav	YC6RMT IK3JLT JN65
 testdata/20m_busy/test_29.wav	JA1FWS OK2BV R-13
+testdata/20m_busy/test_29.wav	JA1FWS RU3OX LO00
+testdata/20m_busy/test_29.wav	7Z1AL DF2FE JO51
+testdata/20m_busy/test_29.wav	CQ IU8DMZ JN70
+testdata/20m_busy/test_29.wav	UY7IV CT3IQ RR73
 testdata/20m_busy/test_30.wav	CQ DM100ZM
 testdata/20m_busy/test_30.wav	F5UOU RV6AFG R-21
 testdata/20m_busy/test_30.wav	OH3BY IZ6MPZ R-07
@@ -624,6 +704,9 @@ testdata/20m_busy/test_30.wav	CQ 2E0LDW IO70
 testdata/20m_busy/test_30.wav	CT3IQ UY7IV 73
 testdata/20m_busy/test_30.wav	CQ F5CCX JN18
 testdata/20m_busy/test_30.wav	CQ R4WZ LO67
+testdata/20m_busy/test_30.wav	CQ OE8GMQ JN66
+testdata/20m_busy/test_30.wav	SV2BRA DJ1DM R-08
+testdata/20m_busy/test_30.wav	CQ ON2RK JO20
 testdata/20m_busy/test_31.wav	CQ DH1NAS JO50
 testdata/20m_busy/test_31.wav	CQ IQ5PJ JN53
 testdata/20m_busy/test_31.wav	R4WZ DJ4TM JN47
@@ -644,6 +727,8 @@ testdata/20m_busy/test_31.wav	<LZ365BM> US5IQI R-06
 testdata/20m_busy/test_31.wav	CQ PY5JO GG54
 testdata/20m_busy/test_31.wav	DM2DLG UR7HN -13
 testdata/20m_busy/test_31.wav	RA3TPE BD8NBG -17
+testdata/20m_busy/test_31.wav	CQ HA1BF JN86
+testdata/20m_busy/test_31.wav	ES1KK SP9LKP -13
 testdata/20m_busy/test_32.wav	<OR18OSB> ON8SS JO10
 testdata/20m_busy/test_32.wav	F5UOU RV6AFG R-21
 testdata/20m_busy/test_32.wav	BD8NBG RA3TPE LO25
@@ -666,6 +751,9 @@ testdata/20m_busy/test_32.wav	F4AGZ F5CCX -06
 testdata/20m_busy/test_32.wav	RM3T MM0IMC -18
 testdata/20m_busy/test_32.wav	CQ PA33EUDXF
 testdata/20m_busy/test_32.wav	E75C RA9UJP NO25
+testdata/20m_busy/test_32.wav	BD8NBG DJ2BW -15
+testdata/20m_busy/test_32.wav	G3WAG SP4TXI R-01
+testdata/20m_busy/test_32.wav	CQ DL4SBF JN48
 testdata/20m_busy/test_33.wav	SM3MXR 4U1A R-08
 testdata/20m_busy/test_33.wav	CQ DX G0PQO IO92
 testdata/20m_busy/test_33.wav	CQ IK4LZH JN54
@@ -685,6 +773,9 @@ testdata/20m_busy/test_33.wav	IT9HVZ CT3IQ -02
 testdata/20m_busy/test_33.wav	LZ365BM <US5IQI> 73
 testdata/20m_busy/test_33.wav	PP5AM DM7GBW JO71
 testdata/20m_busy/test_33.wav	F5CCX F4AGZ JN38
+testdata/20m_busy/test_33.wav	CQ HA1BF JN86
+testdata/20m_busy/test_33.wav	SP5QAC F5UOU -11
+testdata/20m_busy/test_33.wav	<PA33EUDXF> OK6LZ JN99
 testdata/20m_busy/test_34.wav	IQ5PJ IZ6MPZ JN63
 testdata/20m_busy/test_34.wav	LY3BES R4WZ RR73
 testdata/20m_busy/test_34.wav	<...> 9A9A -22
@@ -702,6 +793,9 @@ testdata/20m_busy/test_34.wav	JA7GFI DK3BT JO40
 testdata/20m_busy/test_34.wav	CQ LZ365BM
 testdata/20m_busy/test_34.wav	<OR18OSB> DK3WL JO50
 testdata/20m_busy/test_34.wav	RM3T MM0IMC -18
+testdata/20m_busy/test_34.wav	CQ DL4SBF JN48
+testdata/20m_busy/test_34.wav	SV2BRA DJ1DM 73
+testdata/20m_busy/test_34.wav	BD8NBG DJ2BW -15
 testdata/20m_busy/test_35.wav	SP5QAC R8AU MO05
 testdata/20m_busy/test_35.wav	9A9A DJ4TM JN47
 testdata/20m_busy/test_35.wav	CQ DX G0PQO IO92
@@ -721,6 +815,7 @@ testdata/20m_busy/test_35.wav	<PA33EUDXF> OK6LZ JN99
 testdata/20m_busy/test_35.wav	JO1COV PE1OYB JO21
 testdata/20m_busy/test_35.wav	RA3TPE BD8NBG RR73
 testdata/20m_busy/test_35.wav	CQ SQ6PZL JO80
+testdata/20m_busy/test_35.wav	F5CCX F4AGZ JN38
 testdata/20m_busy/test_36.wav	R8AU R6LIG KN97
 testdata/20m_busy/test_36.wav	<...> 9A9A -22
 testdata/20m_busy/test_36.wav	F5UOU RV6AFG R-21
@@ -737,6 +832,7 @@ testdata/20m_busy/test_36.wav	BA7IO EA3ZD JN01
 testdata/20m_busy/test_36.wav	CT3IQ IT9HVZ 73
 testdata/20m_busy/test_36.wav	CQ LZ365BM
 testdata/20m_busy/test_36.wav	<UX0KR> PA33EUDXF RR73
+testdata/20m_busy/test_36.wav	CQ EA5OL IM99
 testdata/20m_busy/test_37.wav	R1AV IQ5PJ -15
 testdata/20m_busy/test_37.wav	CQ DX G0PQO IO92
 testdata/20m_busy/test_37.wav	CQ IK4LZH JN54
@@ -753,6 +849,12 @@ testdata/20m_busy/test_37.wav	JO1COV PE1OYB JO21
 testdata/20m_busy/test_37.wav	CQ G3WAG IO82
 testdata/20m_busy/test_37.wav	PP5AM DM7GBW JO71
 testdata/20m_busy/test_37.wav	CQ DX PD0MNO JO22
+testdata/20m_busy/test_37.wav	CQ HA1BF JN86
+testdata/20m_busy/test_37.wav	<ZY50Y> E77VM R-11
+testdata/20m_busy/test_37.wav	<DM100ZM> US5IQI KN87
+testdata/20m_busy/test_37.wav	R6LIG R8AU -11
+testdata/20m_busy/test_37.wav	<PA33EUDXF> OK6LZ JN99
+testdata/20m_busy/test_37.wav	<PA33EUDXF> RD4AN LN19
 testdata/20m_busy/test_38.wav	CT3IQ EI8GVB IO63
 testdata/20m_busy/test_38.wav	<...> 9A9A -22
 testdata/20m_busy/test_38.wav	RU3OX DL4GBA JN47
@@ -766,6 +868,7 @@ testdata/20m_busy/test_38.wav	BA7IO EA3ZD JN01
 testdata/20m_busy/test_38.wav	<OR18OSB> R3KCW KO90
 testdata/20m_busy/test_38.wav	F4AGZ F5CCX -17
 testdata/20m_busy/test_38.wav	UV5IW IT9HVZ JM78
+testdata/20m_busy/test_38.wav	G0PQO 7Z1AL LL56
 testdata/websdr_test1.wav	LZ1LZ G4UJS IO83
 testdata/websdr_test1.wav	CQ IZ3XJM JN55
 testdata/websdr_test1.wav	2M0OGG RA6ABO KN96
@@ -779,6 +882,7 @@ testdata/websdr_test1.wav	SQ5FBI G3NDC IO91
 testdata/websdr_test1.wav	VK3EVE SQ3MZM -24
 testdata/websdr_test1.wav	CQ EA1ABT IN73
 testdata/websdr_test1.wav	R2EA IZ4OUL R-08
+testdata/websdr_test1.wav	CQ DX Z33Z KN11
 testdata/websdr_test10.wav	OE5WRO SV2BRT KN10
 testdata/websdr_test10.wav	NU2Q OE4RWD R-02
 testdata/websdr_test10.wav	W1OP WA1TGN FN42
@@ -803,6 +907,7 @@ testdata/websdr_test11.wav	R7EL VE9FI FN75
 testdata/websdr_test11.wav	CQ IK4LZH JN54
 testdata/websdr_test11.wav	CQ F8IJV/P IN97
 testdata/websdr_test11.wav	EA8BEV LU3DW -13
+testdata/websdr_test11.wav	CQ YO9HP KN35
 testdata/websdr_test12.wav	IZ2ODN LZ3CQ +03
 testdata/websdr_test12.wav	IW9CTR PY5HT 73
 testdata/websdr_test12.wav	W1OP WA1TGN FN42
@@ -810,6 +915,8 @@ testdata/websdr_test12.wav	CT7AIX WG5D EM62
 testdata/websdr_test12.wav	YO9HP WA6JRZ CM97
 testdata/websdr_test12.wav	CQ PY5EJ GG54
 testdata/websdr_test12.wav	IK2ZDT K3ZK R-14
+testdata/websdr_test12.wav	CQ M0SAS IO82
+testdata/websdr_test12.wav	VE9FI R7EL -12
 testdata/websdr_test13.wav	K2DSW IU8LLZ R-16
 testdata/websdr_test13.wav	CQ 9A7DA JN86
 testdata/websdr_test13.wav	EA8BEV LU3DW RR73
@@ -823,6 +930,8 @@ testdata/websdr_test13.wav	F4DFQ F5LOW IN95
 testdata/websdr_test13.wav	CQ F8IJV/P IN97
 testdata/websdr_test13.wav	CQ 2E0PKK IO90
 testdata/websdr_test13.wav	CQ N2BJ EN61
+testdata/websdr_test13.wav	HNY 2019 73
+testdata/websdr_test13.wav	K3ZK IK2ZDT RR73
 testdata/websdr_test14.wav	DL9UBF KU2M 73
 testdata/websdr_test14.wav	IV3TMM FG8OJ -12
 testdata/websdr_test14.wav	2E0SMX EA7KS -17
@@ -836,6 +945,7 @@ testdata/websdr_test14.wav	G3PXT EA3KU 73
 testdata/websdr_test14.wav	HC2AO IK0FUX -11
 testdata/websdr_test14.wav	MW1BAJ EA3LL JN01
 testdata/websdr_test14.wav	M1BKL VE3EK -06
+testdata/websdr_test14.wav	W2WGK SV1JG R-20
 testdata/websdr_test14_12k.wav	DL9UBF KU2M 73
 testdata/websdr_test14_12k.wav	IV3TMM FG8OJ -12
 testdata/websdr_test14_12k.wav	2E0SMX EA7KS -17
@@ -849,6 +959,7 @@ testdata/websdr_test14_12k.wav	G3PXT EA3KU 73
 testdata/websdr_test14_12k.wav	HC2AO IK0FUX -11
 testdata/websdr_test14_12k.wav	MW1BAJ EA3LL JN01
 testdata/websdr_test14_12k.wav	M1BKL VE3EK -06
+testdata/websdr_test14_12k.wav	W2WGK SV1JG R-20
 testdata/websdr_test15.wav	CQ EA3NW JN11
 testdata/websdr_test15.wav	IS0KNG ZB2IF 73
 testdata/websdr_test15.wav	N2CEP PA7ZZ JO22
@@ -874,6 +985,7 @@ testdata/websdr_test16.wav	KF3CP SV1AVD -24
 testdata/websdr_test16.wav	IV3TMM FG8OJ RR73
 testdata/websdr_test16.wav	M1BKL VE3EK RR73
 testdata/websdr_test16.wav	F1MKC R6DJM RRR
+testdata/websdr_test16.wav	W2WGK SV1JG R-20
 testdata/websdr_test17.wav	I3PVE ZB2IF R+01
 testdata/websdr_test17.wav	CQ PA3GEG JO32
 testdata/websdr_test17.wav	K4BX G3RTE 73
@@ -918,6 +1030,8 @@ testdata/websdr_test2.wav	CQ SV1GN KM17
 testdata/websdr_test2.wav	CQ IT9PQO JM78
 testdata/websdr_test2.wav	S9CT EW8KT KO42
 testdata/websdr_test2.wav	YO8TVD M0JBF IO91
+testdata/websdr_test2.wav	CQ M0OIC IO92
+testdata/websdr_test2.wav	DM8PV GM7VFR RR73
 testdata/websdr_test20.wav	OE9TZV KU2M -20
 testdata/websdr_test20.wav	M6PNP WW1WW -10
 testdata/websdr_test20.wav	ZB2IF OZ6HQ +01
@@ -959,6 +1073,7 @@ testdata/websdr_test4.wav	CQ DL8ALH JN58
 testdata/websdr_test4.wav	UT7IS SV8EUB -12
 testdata/websdr_test4.wav	JH1AJT EA1RT -10
 testdata/websdr_test4.wav	SM2EKA UT7IS KN98
+testdata/websdr_test4.wav	CQ DO8OL JO33
 testdata/websdr_test5.wav	R2ZBK UA3IBD -15
 testdata/websdr_test5.wav	CQ DD2XJ JO53
 testdata/websdr_test5.wav	OM7ZM RW6FY 73
@@ -976,6 +1091,11 @@ testdata/websdr_test5.wav	RA6FSD 4X5MZ RR73
 testdata/websdr_test5.wav	EA8PP UN7IT LO80
 testdata/websdr_test5.wav	CQ RA3QUE KO91
 testdata/websdr_test5.wav	SB7W DL6CHF JO52
+testdata/websdr_test5.wav	CQ UA3YFS KO73
+testdata/websdr_test5.wav	EA2AA S56ECR JN65
+testdata/websdr_test5.wav	UT8UU ON4FG RR73
+testdata/websdr_test5.wav	CQ DO1RPK JO32
+testdata/websdr_test5.wav	CQ ON7PM JO20
 testdata/websdr_test6.wav	CQ DL8ALH JN58
 testdata/websdr_test6.wav	CQ SQ7MRR JO91
 testdata/websdr_test6.wav	JH1AJT EA1RT -10
@@ -996,6 +1116,11 @@ testdata/websdr_test6.wav	4X5MZ RA6FSD 73
 testdata/websdr_test6.wav	CQ DL7ACN JN49
 testdata/websdr_test6.wav	HA1BL EA2AA -09
 testdata/websdr_test6.wav	OM7AZA SV8EUB -11
+testdata/websdr_test6.wav	DL8FBD LZ2KV -16
+testdata/websdr_test6.wav	PE0TS LZ2KV -25
+testdata/websdr_test6.wav	CQ DK2TS JO31
+testdata/websdr_test6.wav	CQ DX DO4TP JO31
+testdata/websdr_test6.wav	CQ E74BYZ JN84
 testdata/websdr_test7.wav	DO8OL S56ECR JN65
 testdata/websdr_test7.wav	DL6WAB DJ0AH +00
 testdata/websdr_test7.wav	SB7W DL6CHF JO52
@@ -1014,6 +1139,10 @@ testdata/websdr_test7.wav	EA8PP DL5OBC JO52
 testdata/websdr_test7.wav	LZ2KV PE0TS 73
 testdata/websdr_test7.wav	CQ DD2XJ JO53
 testdata/websdr_test7.wav	SQ7MRR ON7AN JO20
+testdata/websdr_test7.wav	OE3UKW R7IW LN35
+testdata/websdr_test7.wav	CQ DO6AZ JO50
+testdata/websdr_test7.wav	EA8PP JH0INP PM96
+testdata/websdr_test7.wav	<HF19NY> PA0PIW
 testdata/websdr_test8.wav	SM5NAS OZ0JD RR73
 testdata/websdr_test8.wav	CQ IK2YCW JN55
 testdata/websdr_test8.wav	CQ SP6ZJB JO80
@@ -1032,6 +1161,11 @@ testdata/websdr_test8.wav	UN7IT OM7ZM -20
 testdata/websdr_test8.wav	CQ DX DO4TP JO31
 testdata/websdr_test8.wav	CQ DL7ACN JN49
 testdata/websdr_test8.wav	EA8TH F8DBF 73
+testdata/websdr_test8.wav	PE0TS LZ2KV -25
+testdata/websdr_test8.wav	DL8FBD LZ2KV -16
+testdata/websdr_test8.wav	CQ E74BYZ JN84
+testdata/websdr_test8.wav	CQ DM1YS JO30
+testdata/websdr_test8.wav	SM2EKA SV9FBN KM25
 testdata/websdr_test9.wav	K2DSW IU8LLZ JN70
 testdata/websdr_test9.wav	EA8BEV LU3DW -14
 testdata/websdr_test9.wav	CQ HA5MG JN97
@@ -1046,3 +1180,5 @@ testdata/websdr_test9.wav	CQ IK4LZH JN54
 testdata/websdr_test9.wav	GI7KMC F8IJV/P 73
 testdata/websdr_test9.wav	OE4RWD NU2Q -05
 testdata/websdr_test9.wav	CQ SV2FPI KN10
+testdata/websdr_test9.wav	CQ 9A7DA JN86
+testdata/websdr_test9.wav	F4DFQ F5LOW IN95
