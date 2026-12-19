@@ -113,4 +113,7 @@ st={tr:[]};{const q=row(()=>{for(let i=30;i<40;i++)bins[i]=210;for(let i=52;i<62
  ok(/let px=x,py=y0;if\(t>=0\)\[px,py\]=s3Proj/.test(src)&&!/if\(t<0\)continue/.test(src),"znak bez wstęgi nie znika – idzie na górę");
  ok(/if\(!P\.s3LblV2\)\{P\.s3Lbl="on";P\.s3LblV2=1\}/.test(src),"znaki Clustera włączone raz wszystkim");
  const app=require("fs").readFileSync(__dirname+"/../web/app.js","utf8");ok(/S3D\.spotAt\(evX\(e,el\),evY\(e,el\)\);if\(s3\)\{spotClick\(s3\)/.test(app)&&/function spotClick\(s\)\{[\s\S]{0,200}send\(\{cmd:"mode"/.test(app),"klik w znak = częstotliwość i emisja spotu")}
+// 19.12 (prośba Tomka): „Wysokość wiersza / spadanie” płynnie 0,5–1,0 co 0,05; wielkość punktu i jasność w oknie
+{const m=require("../web/spec3d.js"),r=m.S3PAR.find(p=>p.k==="s3Row"),pt=m.S3PAR.find(p=>p.k==="s3Pt"),br=m.S3PAR.find(p=>p.k==="s3Bri");
+ ok(r.min===0.5&&r.max===1&&r.st===0.05&&r.d===0.5&&!r.h,"wiersz 0,5–1,0 co 0,05");ok(pt&&!pt.h&&br&&!br.h,"punkt i jasność widoczne w oknie")}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("spec3d OK");

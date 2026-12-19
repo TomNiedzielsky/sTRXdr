@@ -23,7 +23,7 @@ const S3PAR=[
  {k:"s3Persp",h:1,n:"Siła perspektywy",ne:"Perspective strength",min:0.05,max:0.6,st:0.01,d:0.23},
  {k:"s3Cx",n:"Punkt zbiegu – poziomo (%)",ne:"Vanishing point – horizontal (%)",min:0,max:100,st:1,d:50},
  {k:"s3Cy",n:"Punkt zbiegu – pionowo (%)",ne:"Vanishing point – vertical (%)",min:-100,max:100,st:1,d:0},
- {k:"s3Row",n:"Wysokość wiersza / spadanie (px)",ne:"Row height / falling (px)",min:0.5,max:8,st:0.5,d:0.5},
+ {k:"s3Row",n:"Wysokość wiersza / spadanie (px)",ne:"Row height / falling (px)",min:0.5,max:1,st:0.05,d:0.5},
  {k:"s3Pt",n:"Wielkość punktu",ne:"Point size",min:0.6,max:3,st:0.02,d:1.3},
  {k:"s3Bri",n:"Jasność",ne:"Brightness",min:0.3,max:2.5,st:0.05,d:1.75},
  {k:"s3Thr",n:"Próg – korekta",ne:"Threshold – correction",min:0,max:60,st:1,d:21},
