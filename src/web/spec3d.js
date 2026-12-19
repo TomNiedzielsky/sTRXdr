@@ -15,46 +15,44 @@ function s3Proj(x,y,k,cx,cy,A=1){const s=A/(1-k);return [cx+(x-cx)*s,cy+(y-cy)*s
 // dopasowywana do „śladu” z poprzednich wierszy (największa wspólna szerokość) i dziedziczy jego głębokość, zmienianą powoli
 // (szybciej w górę, wolno w dół). Ślad żyje s3Ttl wierszy bez sygnału, więc przerwy w CW nie zmieniają głębokości.
 // Wynik: 0 = tło (nie rysujemy), 1…255 = głębokość całej wstęgi. Stan śladów: st={tr:[]}.
-// Regulacje 3D (okno „Regulacje 3D”, spec3dui.js): klucz w P, nazwa PL/ENG, zakres, krok, wartość domyślna (= „Zeruj”).
+// Regulacje 3D (okno „Regulacje 3D”, spec3dui.js; h:1 = schowane w oknie, wartość zostaje z P / zestawu): klucz w P, nazwa PL/ENG, zakres, krok, wartość domyślna (= „Zeruj”).
 // Domyślne = zestaw Tomka 18.12.2026 (wieczór, test 3.1.0) – decyzja Tomka: „to są ustawienia domyślne”.
 // 18.12.2026: domyślne = zestaw SQ9TN pod SSB (sklejanie 30, pamięć 60, VFO tafla) – „dobry kierunek”.
 const S3PAR=[
  {k:"s3Depth",n:"Głębia",ne:"Depth",min:0,max:100,st:1,d:53},
- {k:"s3Persp",n:"Siła perspektywy",ne:"Perspective strength",min:0.05,max:0.6,st:0.01,d:0.23},
+ {k:"s3Persp",h:1,n:"Siła perspektywy",ne:"Perspective strength",min:0.05,max:0.6,st:0.01,d:0.23},
  {k:"s3Cx",n:"Punkt zbiegu – poziomo (%)",ne:"Vanishing point – horizontal (%)",min:0,max:100,st:1,d:50},
  {k:"s3Cy",n:"Punkt zbiegu – pionowo (%)",ne:"Vanishing point – vertical (%)",min:-100,max:100,st:1,d:0},
  {k:"s3Row",n:"Wysokość wiersza / spadanie (px)",ne:"Row height / falling (px)",min:0.5,max:8,st:0.5,d:0.5},
  {k:"s3Pt",n:"Wielkość punktu",ne:"Point size",min:0.6,max:3,st:0.02,d:1.3},
  {k:"s3Bri",n:"Jasność",ne:"Brightness",min:0.3,max:2.5,st:0.05,d:1.75},
  {k:"s3Thr",n:"Próg – korekta",ne:"Threshold – correction",min:0,max:60,st:1,d:21},
- {k:"s3Sig",n:"Próg AUTO (× szum)",ne:"AUTO threshold (× noise)",min:0.5,max:6,st:0.1,d:1.5},
- {k:"s3Sm",n:"Wygładzanie (biny)",ne:"Smoothing (bins)",min:0,max:4,st:1,d:2},
- {k:"s3Gap",n:"Przerwa we wstędze (biny)",ne:"Gap inside a signal (bins)",min:0,max:10,st:1,d:5},
- {k:"s3Edge",n:"Poszerzenie brzegów (biny)",ne:"Edge widening (bins)",min:0,max:5,st:1,d:5},
+ {k:"s3Sig",h:1,n:"Próg AUTO (× szum)",ne:"AUTO threshold (× noise)",min:0.5,max:6,st:0.1,d:1.5},
+ {k:"s3Sm",h:1,n:"Wygładzanie (biny)",ne:"Smoothing (bins)",min:0,max:4,st:1,d:2},
+ {k:"s3Gap",h:1,n:"Przerwa we wstędze (biny)",ne:"Gap inside a signal (bins)",min:0,max:10,st:1,d:5},
+ {k:"s3Edge",h:1,n:"Poszerzenie brzegów (biny)",ne:"Edge widening (bins)",min:0,max:5,st:1,d:5},
  {k:"s3Ttl",n:"Pamięć stacji (wiersze)",ne:"Station memory (rows)",min:1,max:60,st:1,d:60},
- {k:"s3Up",n:"Szybkość zbliżania",ne:"Approach speed",min:0.01,max:1,st:0.01,d:0.01},
- {k:"s3Down",n:"Szybkość oddalania",ne:"Recede speed",min:0.005,max:0.5,st:0.005,d:0.005},
+ {k:"s3Up",h:1,n:"Szybkość zbliżania",ne:"Approach speed",min:0.01,max:1,st:0.01,d:0.01},
+ {k:"s3Down",h:1,n:"Szybkość oddalania",ne:"Recede speed",min:0.005,max:0.5,st:0.005,d:0.005},
  {k:"s3Glue",n:"Sklejanie wstęg w czasie (wiersze, 0 = wył.)",ne:"Join signals over time (rows, 0 = off)",min:0,max:60,st:1,d:50},
  {k:"s3Grid",n:"Siatka głębi (0 = wył.)",ne:"Depth grid (0 = off)",min:0,max:100,st:1,d:0},
- {k:"s3GridR",n:"Siatka – linie poziome co (wiersze)",ne:"Grid – horizontal lines every (rows)",min:5,max:100,st:1,d:52},
- {k:"s3GridV",n:"Siatka – linie pionowe (%)",ne:"Grid – vertical lines (%)",min:0,max:100,st:1,d:19},
- {k:"s3GridZ",n:"Siatka – warstwy w głąb",ne:"Grid – layers in depth",min:1,max:12,st:1,d:3},
- {k:"s3GridX",n:"Siatka – gęstość linii pionowych (×)",ne:"Grid – vertical line density (×)",min:1,max:5,st:1,d:3},
- {k:"s3Sway",n:"Kołysanie – paralaksa (0 = wył.)",ne:"Sway – parallax (0 = off)",min:0,max:100,st:1,d:0},
- {k:"s3Shadow",n:"Cień wstęgi na tle (0 = wył.)",ne:"Signal shadow on the back (0 = off)",min:0,max:100,st:1,d:0},
- {k:"s3Far",n:"Mniejsze punkty w oddali (0 = wył.)",ne:"Smaller points far away (0 = off)",min:0,max:100,st:1,d:0},
- {k:"s3Mtn",n:"Góry – siła jako wysokość (px, 0 = wył.)",ne:"Mountains – strength as height (px, 0 = off)",min:0,max:60,st:1,d:0},
+ {k:"s3GridR",h:1,n:"Siatka – linie poziome co (wiersze)",ne:"Grid – horizontal lines every (rows)",min:5,max:100,st:1,d:52},
+ {k:"s3GridV",h:1,n:"Siatka – linie pionowe (%)",ne:"Grid – vertical lines (%)",min:0,max:100,st:1,d:19},
+ {k:"s3GridZ",h:1,n:"Siatka – warstwy w głąb",ne:"Grid – layers in depth",min:1,max:12,st:1,d:3},
+ {k:"s3GridX",h:1,n:"Siatka – gęstość linii pionowych (×)",ne:"Grid – vertical line density (×)",min:1,max:5,st:1,d:3},
+ {k:"s3Far",h:1,n:"Mniejsze punkty w oddali (0 = wył.)",ne:"Smaller points far away (0 = off)",min:0,max:100,st:1,d:0},
+ {k:"s3Mtn",h:1,n:"Góry – siła jako wysokość (px, 0 = wył.)",ne:"Mountains – strength as height (px, 0 = off)",min:0,max:60,st:1,d:0},
  {k:"s3Fr",n:"Wysokość wykresu (%)",ne:"Graph height (%)",min:10,max:70,st:1,d:10},
  {k:"s3VfoW",n:"VFO – grubość (px)",ne:"VFO – width (px)",min:1,max:30,st:1,d:12},
  {k:"s3VfoA",n:"VFO – przezroczystość",ne:"VFO – opacity",min:0,max:100,st:1,d:35}];
 // c:1 = pełna paleta kolorów (o = podpowiedzi) – prośba Tomka 18.12.2026
 const S3OPT=[{k:"s3VfoC",n:"VFO – kolor",ne:"VFO – colour",d:"#ff9a3c",c:1,o:[["#ff4d3d","czerwony","red"],["#ffffff","biały","white"],["#38e8ff","cyjan","cyan"],["#7dff5a","zielony","green"],["#ff9a3c","bursztyn","amber"]]},
  {k:"s3VfoBw",n:"VFO – szerokość tafli",ne:"VFO – pane width",d:"slab",o:[["line","kreska (grubość w px)","line (width in px)"],["slab","gruba szklana tafla (grubość kreski)","thick glass pane (line width)"],["rx","pasmo odbioru (filtr) – szkło","receive passband (filter) – glass"]]},
- {k:"s3VfoC2",n:"VFO – kolor dalszej krawędzi szklanej tafli",ne:"VFO – colour of the far edge of the glass pane",d:"#ffffff",c:1,o:[["#ffffff","biały","white"],["#ffd23c","żółty","yellow"],["#38e8ff","cyjan","cyan"],["#7dff5a","zielony","green"],["#ff4d3d","czerwony","red"]]},
- {k:"s3VfoR",n:"VFO – ramka szklanej tafli",ne:"VFO – glass pane frame",d:"thin",o:[["thin","delikatna","subtle"],["none","bez ramki","none"]]},
- {k:"s3Anch",n:"Głębia – co stoi w miejscu",ne:"Depth – what stays fixed",d:"back",o:[["back","tył (jak dotąd)","back (as before)"],["front","przód","front"]]},
+ {k:"s3VfoC2",h:1,n:"VFO – kolor dalszej krawędzi szklanej tafli",ne:"VFO – colour of the far edge of the glass pane",d:"#ffffff",c:1,o:[["#ffffff","biały","white"],["#ffd23c","żółty","yellow"],["#38e8ff","cyjan","cyan"],["#7dff5a","zielony","green"],["#ff4d3d","czerwony","red"]]},
+ {k:"s3VfoR",h:1,n:"VFO – ramka szklanej tafli",ne:"VFO – glass pane frame",d:"thin",o:[["thin","delikatna","subtle"],["none","bez ramki","none"]]},
+ {k:"s3Anch",h:1,n:"Głębia – co stoi w miejscu",ne:"Depth – what stays fixed",d:"back",o:[["back","tył (jak dotąd)","back (as before)"],["front","przód","front"]]},
  {k:"s3SmS",n:"Skala S-metra w głębi (kalibrowana S-metrem)",ne:"S-meter scale in depth (calibrated by S-meter)",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
- {k:"s3VfoP",n:"VFO – położenie w przestrzeni",ne:"VFO – position in space",d:"plane",o:[["plane","cała głębia","whole depth"],["back","w głębi (tył)","deep (back)"],["front","z przodu","in front"]]},
+ {k:"s3VfoP",h:1,n:"VFO – położenie w przestrzeni",ne:"VFO – position in space",d:"plane",o:[["plane","cała głębia","whole depth"],["back","w głębi (tył)","deep (back)"],["front","z przodu","in front"]]},
  {k:"s3Lbl",n:"Znaki Clustera przy wstędze",ne:"Cluster calls at the signal",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
  {k:"s3CxV",n:"Punkt zbiegu – poziomo",ne:"Vanishing point – horizontal",d:"vfo",o:[["vfo","za VFO (stacja na VFO w tafli VFO)","follows VFO (station on VFO stays in VFO pane)"],["fix","stały (suwak %)","fixed (slider %)"]]},
  {k:"s3Drag",n:"Punkt zbiegu myszą (Ctrl + przeciągnij)",ne:"Vanishing point by mouse (Ctrl + drag)",d:"on",o:[["off","wył.","off"],["on","wł.","on"]]},
@@ -118,17 +116,16 @@ const smc=typeof s3SmNew==="function"?s3SmNew():null;let smFit=null;
 // Efekty w paśmie odbiornika (uFx): 1 ogień – mocniejsze palą się jaśniej, 2 lód, 3 iskry (migotanie zależne od wiersza).
 const VS=`#version 300 es
 uniform sampler2D uD,uM,uL,uZ;uniform int uN,uRows,uTop,uVis;uniform vec2 uSz;
-uniform float uVs,uVsp,uPadL,uCx,uCy,uKmax,uLo,uKc,uRowPx,uPa,uPb,uSeed,uPt,uBri,uFar,uMtn,uShd,uA;uniform int uFx,uPass;out vec4 vC;
+uniform float uVs,uVsp,uPadL,uCx,uCy,uKmax,uLo,uKc,uRowPx,uPa,uPb,uSeed,uPt,uBri,uFar,uMtn,uA;uniform int uFx;out vec4 vC;
 void main(){int i=gl_VertexID%uN,j=gl_VertexID/uN;gl_PointSize=0.;gl_Position=vec4(2.,2.,2.,1.);
  if(j>=uVis)return;int r=(uTop+j)%uRows;vec2 m=texelFetch(uM,ivec2(0,r),0).rg;float v=texelFetch(uD,ivec2(i,r),0).r*255.;
  float z=texelFetch(uZ,ivec2(i,r),0).r;if(m.y<=0.||z<=0.)return;
  float hz=m.x+(float(i)+.5)/float(uN)*m.y,x=uPadL+(hz-uVs)/uVsp*(uSz.x-uPadL),y=(float(j)+.5)*uRowPx;
  float k=(z*255.-1.)/254.*uKmax,lv=clamp((v-uLo)*uKc,0.,255.);
- y-=lv/255.*uMtn;if(uPass==1){if(k<uKmax*.05)return;k=0.;}float s=uA/(1.-k);
+ y-=lv/255.*uMtn;float s=uA/(1.-k);
  vec2 p=vec2(uCx,uCy)+(vec2(x,y)-vec2(uCx,uCy))*s;
- gl_Position=vec4(p.x/uSz.x*2.-1.,1.-p.y/uSz.y*2.,uPass==1?.9:.5-k,1.);
+ gl_Position=vec4(p.x/uSz.x*2.-1.,1.-p.y/uSz.y*2.,.5-k,1.);
  gl_PointSize=clamp(max(m.y/float(uN)/uVsp*(uSz.x-uPadL),uRowPx)*s*uPt*(uKmax>0.?1.-uFar*.6*(1.-k/uKmax):1.),1.,64.);
- if(uPass==1){vC=vec4(vec3(.28)*uShd,1.);return;}
  vC=texelFetch(uL,ivec2(int(lv),0),0);
  if(uFx>0&&hz>=uPa&&hz<=uPb){float L=dot(vC.rgb,vec3(.3,.5,.2)),h=fract(sin(float(i)*12.9898+(float(r)+uSeed)*78.233)*43758.5453);
   if(uFx==1)vC.rgb=mix(vec3(.85,.12,0.),vec3(1.,.9,.35),L)*(1.+.6*h*L);
@@ -146,7 +143,7 @@ function init(){if(prog)return true;if(!gl)return false;
     if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog))}catch(e){console.error("spec3d",e);prog=null;return false}
   gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
   tD=tex(gl.RED,gl.R8,gl.UNSIGNED_BYTE,N,RING);tM=tex(gl.RG,gl.RG32F,gl.FLOAT,1,RING);tL=tex(gl.RGBA,gl.RGBA8,gl.UNSIGNED_BYTE,256,1);tZ=tex(gl.RED,gl.R8,gl.UNSIGNED_BYTE,N,RING);
-  for(const n of ["uD","uM","uL","uZ","uN","uRows","uTop","uVis","uSz","uVs","uVsp","uPadL","uCx","uCy","uKmax","uLo","uKc","uRowPx","uPa","uPb","uSeed","uFx","uPt","uBri","uFar","uMtn","uShd","uA","uPass"])U[n]=gl.getUniformLocation(prog,n);
+  for(const n of ["uD","uM","uL","uZ","uN","uRows","uTop","uVis","uSz","uVs","uVsp","uPadL","uCx","uCy","uKmax","uLo","uKc","uRowPx","uPa","uPb","uSeed","uFx","uPt","uBri","uFar","uMtn","uA"])U[n]=gl.getUniformLocation(prog,n);
   clear();return true}
 function clear(){filled=0;base=0;dirty=true;if(!tM)return;gl.bindTexture(gl.TEXTURE_2D,tM);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,1,RING,gl.RG,gl.FLOAT,new Float32Array(RING*2))}
 const active=()=>!!P.s3d&&!!prog&&!(typeof isSweep==="function"&&isSweep());
@@ -173,11 +170,10 @@ function s3Levels(){const thr=nf+par("s3Sig")*sd+4+(par("s3Thr")-10);return [thr
 function lut(){if(!tL)return;const a=new Uint8Array(LUT.buffer.slice(0));gl.bindTexture(gl.TEXTURE_2D,tL);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,256,1,gl.RGBA,gl.UNSIGNED_BYTE,a)}
 function geo(){const dpr=devicePixelRatio||1,W=wrap.clientWidth,H=wrap.clientHeight,pw=Math.round(W*dpr),ph=Math.round(H*dpr),padL=SPEC_PADL*dpr;
   // opcja „kołysanie”: punkt zbiegu powoli krąży (okres 8 s) – ruch daje oku najsilniejsze wrażenie głębi (paralaksa); 0 = wył.
-  const sw=par("s3Sway")/100,t=sw?performance.now()/8000*2*Math.PI:0;
-  return {dpr,pw,ph,padL,cx:s3VanX(P.s3CxV||S3D0.s3CxV,hzToX(view.cv,view.cs,view.span,padL,pw),padL,pw,par("s3Cx")/100)+(pw-padL)*sw*.12*Math.sin(t),cy:ph*(par("s3Cy")/100+sw*.12*Math.cos(t)),rowPx:par("s3Row")*(+P.wf||1)*dpr,kmax:par("s3Depth")/100*par("s3Persp"),get A(){return P.s3Anch==="front"?1-this.kmax:1}}}
+  return {dpr,pw,ph,padL,cx:s3VanX(P.s3CxV||S3D0.s3CxV,hzToX(view.cv,view.cs,view.span,padL,pw),padL,pw,par("s3Cx")/100),cy:ph*par("s3Cy")/100,rowPx:par("s3Row")*(+P.wf||1)*dpr,kmax:par("s3Depth")/100*par("s3Persp"),get A(){return P.s3Anch==="front"?1-this.kmax:1}}}
 function draw(){
   const g=geo(),[lo,hi]=wfLevels();
-  const key=[top,filled,view.cs|0,view.span|0,g.pw,g.ph,P.wf,S3PAR.map(p=>P[p.k]).join(),P.palette,P.lookBg,view.cv|0,curMode,P.s3VfoC,P.s3VfoC2,P.s3VfoBw,P.s3VfoR,passband(curMode).join(),P.s3Fx,P.s3VfoP,P.s3CxV,P.s3Anch,P.s3SmS,smFit?Math.round(smFit.a*100)+"/"+Math.round(smFit.b):"",P.s3Lbl,P.s3Lbl==="on"?spots.length+"/"+spotNow:"",lo|0,hi|0,hover&&hover.el===wf?hover.x:"",par("s3Sway")?g.cx|0:"",par("s3Sway")?g.cy|0:""].join("|");
+  const key=[top,filled,view.cs|0,view.span|0,g.pw,g.ph,P.wf,S3PAR.map(p=>P[p.k]).join(),P.palette,P.lookBg,view.cv|0,curMode,P.s3VfoC,P.s3VfoC2,P.s3VfoBw,P.s3VfoR,passband(curMode).join(),P.s3Fx,P.s3VfoP,P.s3CxV,P.s3Anch,P.s3SmS,smFit?Math.round(smFit.a*100)+"/"+Math.round(smFit.b):"",P.s3Lbl,P.s3Lbl==="on"?spots.length+"/"+spotNow:"",lo|0,hi|0,hover&&hover.el===wf?hover.x:"",g.cx|0].join("|");
   if(key===lastKey&&!dirty)return;lastKey=key;dirty=false;
   for(const c of [cv,ov])if(c.width!==g.pw||c.height!==g.ph){c.width=g.pw;c.height=g.ph}
   const vis=Math.min(filled,Math.ceil(g.ph/g.rowPx)+1);
@@ -192,9 +188,8 @@ function draw(){
   gl.uniform1f(U.uRowPx,g.rowPx);const pb=passband(curMode);gl.uniform1f(U.uPa,view.cv-base+pb[0]);gl.uniform1f(U.uPb,view.cv-base+pb[1]);
   gl.uniform1f(U.uSeed,filled);gl.uniform1f(U.uPt,par("s3Pt"));gl.uniform1f(U.uBri,par("s3Bri"));gl.uniform1i(U.uFx,FX[P.s3Fx]||0); // efekt dla wstęg w paśmie odbiornika (przechodzą przez VFO)
   // opcje testowe: mniejsze punkty w oddali, „góry” (siła = wysokość), cień wstęgi na płaszczyźnie odniesienia (osobne przejście, za wstęgami)
-  gl.uniform1f(U.uFar,par("s3Far")/100);gl.uniform1f(U.uMtn,par("s3Mtn")*g.dpr);gl.uniform1f(U.uShd,par("s3Shadow")/100);
-  if(par("s3Shadow")>0){gl.uniform1i(U.uPass,1);gl.drawArrays(gl.POINTS,0,N*vis)}
-  gl.uniform1i(U.uPass,0);gl.drawArrays(gl.POINTS,0,N*vis);
+  gl.uniform1f(U.uFar,par("s3Far")/100);gl.uniform1f(U.uMtn,par("s3Mtn")*g.dpr);
+  gl.drawArrays(gl.POINTS,0,N*vis);
   // opcja „siatka głębi”: linie częstotliwości na płaszczyźnie odniesienia (tył) i na pełnej głębi (przód) + co s3GridR wierszy
   // poprzeczki – oko widzi dwie warstwy i porównuje z nimi wstęgi. 0 = wył. (decyzja Tomka: tylko jako opcja w fazie testów)
   // linie poziome co s3GridR wierszy, linie pionowe osłabiane/wyłączane przez s3GridV (prośba Tomka 18.12.2026: siatka z linii poziomych)

@@ -50,3 +50,11 @@ Object.assign(window.TX.it,{"holdTip": "HOLD: la porzione di banda resta ferma e
 Object.assign(window.TX.fr,{"holdTip": "HOLD : la portion de bande reste fixe et la ligne VFO se déplace dessus (comme CURSOR dans la radio). Au bord, la portion saute. La radio reçoit un span 2× plus large et reste en CENTER ; le programme affiche le span choisi."});
 Object.assign(window.TX.es,{"holdTip": "HOLD: el tramo de banda se queda quieto y la línea VFO se mueve sobre él (como CURSOR en la radio). En el borde el tramo salta. La radio recibe un span 2× más ancho y sigue en CENTER; el programa muestra el span elegido."});
 Object.assign(window.TX.pt,{"holdTip": "HOLD: o trecho da banda fica parado e a linha VFO move-se sobre ele (como CURSOR no rádio). Na borda o trecho salta. O rádio recebe um span 2× mais largo e fica em CENTER; o programa mostra o span escolhido."});
+// 3.2.0: obrazek punktu zbiegu w Regulacjach 3D (spec3dvp.js)
+Object.assign(window.TX.de,{"s3vpHint": "Punkt = Fluchtpunkt (seitlich → fest, Doppelklick → folgt VFO); Quadrat oder Mausrad = Tiefe."});
+Object.assign(window.TX.ar,{"s3vpHint": "النقطة = نقطة التلاشي (جانبًا ← ثابتة، نقر مزدوج ← تتبع VFO)؛ المربع أو عجلة الفأرة = العمق."});
+Object.assign(window.TX.ru,{"s3vpHint": "Точка = точка схода (в сторону → фиксированная, двойной щелчок → за VFO); квадратик или колесо мыши = глубина."});
+Object.assign(window.TX.it,{"s3vpHint": "Punto = punto di fuga (di lato → fisso, doppio clic → segue il VFO); quadratino o rotella = profondità."});
+Object.assign(window.TX.fr,{"s3vpHint": "Point = point de fuite (sur le côté → fixe, double-clic → suit le VFO) ; carré ou molette = profondeur."});
+Object.assign(window.TX.es,{"s3vpHint": "Punto = punto de fuga (de lado → fijo, doble clic → sigue al VFO); cuadradito o rueda = profundidad."});
+Object.assign(window.TX.pt,{"s3vpHint": "Ponto = ponto de fuga (para o lado → fixo, duplo clique → segue o VFO); quadradinho ou roda = profundidade."});

@@ -71,7 +71,7 @@ ok(S3D0.s3GridZ===3&&S3D0.s3GridX===3&&S3D0.s3Anch==="back","siatka 3 warstwy ×
   ok(gap,"sklejanie 30 > pamięć 5: przerwa 20 wierszy wypełniona");ok(s.tr.length===1&&row(true)[24]===z0,"po przerwie ta sama stacja i głębokość");
   for(let r=0;r<31;r++)row(false);ok(s.tr.length===0,"po sklejaniu stacja zapomniana")}
 // kolejne opcje testowe – domyślnie wyłączone; VFO domyślnie jak dotąd (płaszczyzna przez całą głębię)
-ok(S3D0.s3Shadow===0&&S3D0.s3Far===0&&S3D0.s3Mtn===0&&S3D0.s3Lbl==="off"&&S3D0.s3Drag==="on"&&S3D0.s3VfoP==="plane","opcje: cień/oddal/góry/znaki wył., mysz wł., VFO tafla");
+ok(S3D0.s3Far===0&&S3D0.s3Mtn===0&&S3D0.s3Lbl==="off"&&S3D0.s3Drag==="on"&&S3D0.s3VfoP==="plane","opcje: oddal/góry/znaki wył., mysz wł., VFO tafla");
 // znak Clustera przy wstędze: głębokość śladu stacji pod częstotliwością spotu
 {const {s3TrackAt}=require("../web/spec3d.js");const s={tr:[{a:10,b:14,t:.8},{a:40,b:42,t:.3}]};
   ok(s3TrackAt(s,12)===.8&&s3TrackAt(s,43)===.3&&s3TrackAt(s,25)===-1,"ślad pod spotem")}
