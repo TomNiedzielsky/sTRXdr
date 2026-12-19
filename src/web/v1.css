@@ -330,3 +330,8 @@ b.slv{font-weight:600;font-size:11px;min-width:2.6em;text-align:right;white-spac
 body.s3ng #specWrap,body.s3ng #splitH{display:none}
 /* 19.12 wartości EQ TX: dB po prawej w linii podpisu (wysokość bez zmian), Q za suwakiem w tej samej linii */#txEq label:has(input[data-k="1"]){display:grid;grid-template-columns:1fr auto;align-items:center}#txEq label:has(input[data-k="1"]) input{grid-column:1/3;grid-row:2}#txEq label:has(input[data-k="1"]) b.slv{grid-row:1;grid-column:2;min-width:0}#txEq label:has(input[data-k="2"]){display:flex;align-items:center;gap:3px}#txEq label:has(input[data-k="2"]) input{flex:1;min-width:0}#txEq label:has(input[data-k="2"]) b.slv{min-width:1.3em}
 #txEq.eq3{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* 3.1.2 (zgłoszenie IK3CHK): przełącznik MAIN|SUB (FTDX101D) wyraźniejszy; przy SUB znaczek w Odbiorniku i ramka IPO/ATT (outline – nic się nie przesuwa) */
+#rxSelSeg button{padding:3px 10px;font-size:12px}
+body.rxsub #rxSelSeg button.on{background:#0b4f60;color:#fff;box-shadow:inset 0 -2px 0 #38e8ff}
+body.rxsub .kcol.rx>.lbl:first-child::after{content:" · SUB";color:#38e8ff;font-weight:700}
+body.rxsub #paSeg,body.rxsub #raSeg{outline:1px solid #38e8ff;outline-offset:1px}
