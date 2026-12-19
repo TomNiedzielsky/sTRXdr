@@ -177,6 +177,8 @@ The built-in FT-710 spectrum (FT4222H chip) needs two libraries that the **insta
 
 **Check again** shows whether both libraries are present. If they are missing, the installer asks whether to continue without them — then the built-in FT-710 spectrum does not work (CAT, audio and the other spectrum sources do). You can add the library later by copying `LibFT4222-64.dll` into `C:\Program Files\sTRXdr`. For the IC-7300 and FTDX101D this step is skipped.
 
+No need to look for the program folder: the window asking for the library and ⚙ Settings → Radio (next to “Pick the folder with FTDI libraries”) have an **📁 Open program folder** button (3.2) — it opens the folder with `sTRXdr.exe`, where you paste the file.
+
 ### 3.4 Where things are
 
 - Program: `C:\Program Files\sTRXdr` (`sTRXdr.exe`, `odinstaluj.exe`, licences).

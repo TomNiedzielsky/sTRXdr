@@ -6,7 +6,8 @@ import (
 	"runtime"
 )
 
-func openFolder(dir string) {
+// openFolder: folder w Eksploratorze / Finderze / menedżerze plików (zmienna: testy podmieniają).
+var openFolder = func(dir string) {
 	var c *exec.Cmd
 	switch runtime.GOOS {
 	case "windows":

@@ -177,6 +177,8 @@ Widmo wbudowane w FT-710 (układ FT4222H) wymaga dwóch bibliotek, których **in
 
 Przycisk **Sprawdź ponownie** pokazuje, czy obie biblioteki są. Jeśli ich brakuje, instalator pyta, czy kontynuować bez nich — wtedy widmo wbudowane FT-710 nie działa (CAT, audio i pozostałe źródła widma tak). Bibliotekę możesz dołożyć później, kopiując `LibFT4222-64.dll` do `C:\Program Files\sTRXdr`. Dla IC-7300 i FTDX101D ten krok jest pomijany.
 
+Folderu programu nie musisz szukać: w oknie, które prosi o bibliotekę, i w ⚙ Ustawienia → Radio (obok „Wskaż folder z bibliotekami FTDI”) jest przycisk **📁 Otwórz folder programu** (3.2) — otwiera folder z `sTRXdr.exe`, do którego wklejasz plik.
+
 ### 3.4 Gdzie co leży
 
 - Program: `C:\Program Files\sTRXdr` (`sTRXdr.exe`, `odinstaluj.exe`, licencje).

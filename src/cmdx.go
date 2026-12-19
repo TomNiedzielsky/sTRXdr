@@ -235,6 +235,12 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		diagf("(otwarto plik dziennika z Ustawień)")
 		openTextFile(p)
 		reply(jsonMsg(map[string]any{"type": "diagPath", "path": p}))
+	case "openExeDir": // 3.2.0: folder programu (tu kopiuje się LibFT4222-64.dll / ftd2xx.dll) – tylko z komputera przy radiu
+		if !c.Local {
+			reply(toast("local_only", m.Cmd))
+			return true
+		}
+		openFolder(exeDir())
 	case "openLogs":
 		_ = os.MkdirAll(logiDir(), 0o755)
 		openFolder(logiDir())

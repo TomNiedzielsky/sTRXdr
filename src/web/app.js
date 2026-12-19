@@ -33,16 +33,17 @@ function i18nLink(){for(const l in T){if(l==="pl"||l==="en")continue;const d=T[l
 const ZIP="https://ftdichip.com/wp-content/uploads/2025/06/LibFT4222-v1.4.8.zip";
 const PAGE="https://ftdichip.com/products/ft4222h/#tab-downloads_tab";
 const D2XX="https://ftdichip.com/drivers/d2xx-drivers/";
+let helpLast=""; // ostatnia treść okna pomocy (bez przerysowania co 0,5 s)
 function helpHTML(code,lang,dir){
   const pl=lang==="pl";
   const dllSteps=pl?`<p><b>Najprościej:</b> pobierz i rozpakuj LibFT4222, potem ⚙ Ustawienia → Radio → <b>Wskaż folder z bibliotekami FTDI</b> (program sam znajdzie i sprawdzi pliki).</p><ol>
 <li>Pobierz zip biblioteki <b>LibFT4222 dla Windows</b> (wersja 1.4.8), bezpośrednio: <a href="${ZIP}" target="_blank">LibFT4222-v1.4.8.zip</a>. Lista na stronie FTDI (zakładka <i>Downloads</i> → „LibFT4222 Windows Library”): <a href="${PAGE}" target="_blank">${PAGE}</a>.</li>
 <li>Rozpakuj archiwum (np. prawy przycisk → Wypakuj wszystkie).</li>
-<li>Z folderu <code>LibFT4222-v1.4.8\\imports\\LibFT4222\\dll\\amd64</code> skopiuj plik <code>LibFT4222-64.dll</code> do folderu programu <code>C:\\Program Files\\sTRXdr</code> (tam, gdzie leży <code>sTRXdr.exe</code>; u Ciebie: <code>${dir}</code>). Albo w instalatorze wskaż ten plik przyciskiem <b>Wskaż plik…</b> — instalator sam skopiuje go do Program Files.</li>
+<li>Z folderu <code>LibFT4222-v1.4.8\\imports\\LibFT4222\\dll\\amd64</code> skopiuj plik <code>LibFT4222-64.dll</code> do folderu programu <code>C:\\Program Files\\sTRXdr</code> (tam, gdzie leży <code>sTRXdr.exe</code>; u Ciebie: <code>${dir}</code>) ${openDirBtn(pl)}. Albo w instalatorze wskaż ten plik przyciskiem <b>Wskaż plik…</b> — instalator sam skopiuje go do Program Files.</li>
 <li>Kliknij <b>RADIO</b> u góry (albo poczekaj 3 s — program sam spróbuje ponownie).</li></ol>`:`<p><b>Easiest:</b> download and unpack LibFT4222, then ⚙ Settings → Radio → <b>Pick the folder with FTDI libraries</b> (files are found and checked automatically).</p><ol>
 <li>Download the <b>LibFT4222 for Windows</b> zip (version 1.4.8), direct file: <a href="${ZIP}" target="_blank">LibFT4222-v1.4.8.zip</a>. Official list (Downloads → “LibFT4222 Windows Library”): <a href="${PAGE}" target="_blank">${PAGE}</a>.</li>
 <li>Unpack the archive.</li>
-<li>From <code>LibFT4222-v1.4.8\\imports\\LibFT4222\\dll\\amd64</code> copy <code>LibFT4222-64.dll</code> into the program folder <code>C:\\Program Files\\sTRXdr</code> (where <code>sTRXdr.exe</code> is; on this PC: <code>${dir}</code>). Or pick that file in the installer with <b>Pick file…</b> — the installer copies it into Program Files.</li>
+<li>From <code>LibFT4222-v1.4.8\\imports\\LibFT4222\\dll\\amd64</code> copy <code>LibFT4222-64.dll</code> into the program folder <code>C:\\Program Files\\sTRXdr</code> (where <code>sTRXdr.exe</code> is; on this PC: <code>${dir}</code>) ${openDirBtn(pl)}. Or pick that file in the installer with <b>Pick file…</b> — the installer copies it into Program Files.</li>
 <li>Click <b>RADIO</b> (it also retries every 3 s).</li></ol>`;
   const H={
   dll_missing:dllSteps,
@@ -52,8 +53,8 @@ function helpHTML(code,lang,dir){
   dll_32bit:pl?`<p>W folderze jest 32-bitowa wersja biblioteki (z katalogu <code>i386</code>). Ten program jest 64-bitowy.</p>`+dllSteps:`<p>A 32-bit library (from <code>i386</code>) was found; this program is 64-bit.</p>`+dllSteps,
   dll_bad:pl?`<p>Biblioteka nie ma potrzebnych funkcji — pobierz aktualną wersję.</p>`+dllSteps:`<p>The library lacks required functions — get the current version.</p>`+dllSteps,
   d2xx_missing:pl?`<ol><li>Zainstaluj sterownik <b>FTDI D2XX</b> (instalator „CDM… setup executable”): <a href="${D2XX}" target="_blank">${D2XX}</a>, albo zainstaluj pakiet sterowników USB radia ze strony producenta.</li>
-<li>Albo skopiuj <code>ftd2xx.dll</code> z paczki LibFT4222 (<code>imports\\ftd2xx\\dll\\amd64</code>) do folderu programu <code>${dir}</code>.</li>
-<li>Kliknij <b>RADIO</b>.</li></ol>`:`<ol><li>Install the <b>FTDI D2XX</b> driver: <a href="${D2XX}" target="_blank">${D2XX}</a> (or the radio maker's USB driver pack),</li><li>or copy <code>ftd2xx.dll</code> from the LibFT4222 package into <code>${dir}</code>.</li><li>Click <b>RADIO</b>.</li></ol>`,
+<li>Albo skopiuj <code>ftd2xx.dll</code> z paczki LibFT4222 (<code>imports\\ftd2xx\\dll\\amd64</code>) do folderu programu <code>${dir}</code> ${openDirBtn(pl)}.</li>
+<li>Kliknij <b>RADIO</b>.</li></ol>`:`<ol><li>Install the <b>FTDI D2XX</b> driver: <a href="${D2XX}" target="_blank">${D2XX}</a> (or the radio maker's USB driver pack),</li><li>or copy <code>ftd2xx.dll</code> from the LibFT4222 package into <code>${dir}</code> ${openDirBtn(pl)}.</li><li>Click <b>RADIO</b>.</li></ol>`,
   dev_none:pl?`<ol>
 <li>Radio włączone i połączone kablem USB bezpośrednio z komputerem (najlepiej bez huba, dobry kabel).</li>
 <li>W radiu: <b>MENU → OPERATION SETTING → GENERAL → SCU-LAN10 = ON</b>.</li>
@@ -675,7 +676,7 @@ function renderStatus(){
     ch.title=Object.entries(srcs).map(([k,v])=>`${SRCN[k]||k}: ${(Lx.clSt||{})[v.st]||v.st}${v.n?" ("+v.n+")":""}${v.err?" — "+v.err:""}`).join("\n")+(cl.node?"\ntelnet: "+cl.node:""); }
   const tb=canTune(); bandSeg.querySelectorAll("button").forEach(b=>b.disabled=!tb);
   if(s.state==="error"){help.style.display="flex";banner.style.display="none";
-    $("helpBox").innerHTML=`<h2>${Lx.st[s.code]||s.code}</h2>${helpHTML(s.code,P.lang,s.exeDir||".")}${s.detail?`<span class="det">${esc(s.detail)}</span>`:""}`;}
+    {const hh=`<h2>${Lx.st[s.code]||s.code}</h2>${helpHTML(s.code,P.lang,s.exeDir||".")}${s.detail?`<span class="det">${esc(s.detail)}</span>`:""}`;if(hh!==helpLast){helpLast=hh;$("helpBox").innerHTML=hh}}}
   else{help.style.display="none";const note=banner.dataset.note||"";const show=s.state==="wait"||note;
     banner.style.display=show?"block":"none";
     if(s.state==="wait")banner.textContent=(Lx.st[s.code]||s.code)+(s.detail?" — "+s.detail:"")+(s.code==="sync_lost"||s.code==="stalled"?(P.lang==="pl"?" (podczas nadawania to normalne)":" (normal while transmitting)"):"");

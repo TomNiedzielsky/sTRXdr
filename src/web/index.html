@@ -438,7 +438,7 @@
       <div class="row" id="rigClockRow" style="display:none"><button class="btn" id="rigClock" data-i="rigClockB">Ustaw zegar radia</button></div>
       <div class="row" data-radio="ic7300,ftdx101d"><span class="lbl" data-i="drvCP">Sterownik USB (CP210x)</span><button class="btn sm" data-url="https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers">Silicon Labs CP210x</button></div>
       <div class="row" data-radio="ft710"><span class="lbl" data-i="drvL">Sterowniki widma (FTDI)</span><button class="btn sm" data-url="https://ftdichip.com/drivers/d2xx-drivers/">D2XX</button><button class="btn sm" data-url="https://ftdichip.com/products/ft4222h/">LibFT4222</button></div>
-      <div class="row" data-radio="ft710"><button class="btn sm warn" id="ftdiPick" data-i="ftdiPick">Wskaż folder z bibliotekami FTDI</button><input type="file" id="ftdiDir" webkitdirectory multiple style="display:none"><span class="mini" id="ftdiSt"></span></div>
+      <div class="row" data-radio="ft710"><button class="btn sm warn" id="ftdiPick" data-i="ftdiPick">Wskaż folder z bibliotekami FTDI</button><input type="file" id="ftdiDir" webkitdirectory multiple style="display:none"><button class="btn sm" data-open-exe data-i="openExe">📁 Otwórz folder programu</button> <span class="mini" id="ftdiSt"></span></div>
       <p class="hint" data-radio="ft710" data-i="ftdiH">Wskaż rozpakowany folder LibFT4222 (np. LibFT4222-v1.4.8) – program sam znajdzie LibFT4222-64.dll i ftd2xx.dll (64-bit), sprawdzi je i skopiuje do swojego folderu ustawień.</p>
       <p class="hint" data-i="catHintIC" data-radio="ic7300,ic7610">CI-V: w radiu MENU &gt; SET &gt; Connectors &gt; CI-V: CI-V USB Baud Rate taki jak w programie (do widma 115200), CI-V Address 94h (lub jak w Ustawienia → Radio). Bity stopu: 1. Kabel USB: CP2102 (sterownik Silicon Labs CP210x).</p>
       <p class="hint" data-i="catHintMK2" data-radio="ic7300mk2">CI-V przez USB-C: w radiu nie ustawia się prędkości (menu CI-V Baud Rate dotyczy tylko gniazda REMOTE) – w programie zostaw 115200. CI-V Address B6h (lub jak w Ustawienia → Radio). Port: CI-V radia (USB A).</p>
@@ -699,6 +699,7 @@
 <script src="i18n.js"></script>
 <script src="smval.js"></script>
 <script src="autoscale.js"></script>
+<script src="opendir.js"></script>
 <script src="app.js"></script>
 <script src="panel.js"></script>
 <script src="sweepui.js"></script>
