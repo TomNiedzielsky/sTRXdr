@@ -44,6 +44,7 @@ export function summarize(appKeys: string[], webKeys: string[], days: string[]) 
       dlDaily: days.map((d) => dls.filter((h) => h.day === d).length),
       dlFile: tally(dls.map((h) => h.file)),
       visitCountry: tally(visits.map((h) => h.country)),
+      visitSrc: tally(visits.map((h) => h.file).filter((f) => f !== "-")),
       dlCountry: tally(dls.map((h) => h.country)),
     },
   }

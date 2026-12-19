@@ -30,8 +30,29 @@ export function parseAppKey(k: string) {
 // Sygnał ze strony: wejście albo kliknięcie „Pobierz” (z rodzajem pliku).
 export const FILES = ["win", "linux", "mac", "android", "wear", "pdf"]
 
+// Źródło wejścia (19.12.2026): nazwa strony, z której ktoś przyszedł (document.referrer, sam host) → grupa.
+// „direct” = brak źródła (wpisany adres, zakładka, link z komunikatora/aplikacji, która go ukrywa); „-” = stara strona bez tej funkcji.
+const SRC: [RegExp, string][] = [
+  [/(^|\.)(facebook\.com|fb\.com|fb\.me|messenger\.com|instagram\.com)$/, "facebook"],
+  [/(^|\.)google\.[a-z.]+$/, "google"],
+  [/(^|\.)(youtube\.com|youtu\.be)$/, "youtube"],
+  [/(^|\.)(reddit\.com|redd\.it)$/, "reddit"],
+  [/(^|\.)qrz\.com$/, "qrz"],
+  [/(^|\.)eham\.net$/, "eham"],
+  [/(^|\.)(bing\.com|duckduckgo\.com|yahoo\.com|yandex\.[a-z]+|ecosia\.org)$/, "wyszukiwarka"],
+  [/(^|\.)github\.com$/, "github"],
+  [/^strxdr\.netlify\.app$/, "strona"],
+]
+export function srcGroup(host: unknown): string {
+  if (host === undefined) return "-"
+  const h = String(host).toLowerCase().replace(/^www\./, "")
+  if (!h) return "direct"
+  for (const [re, g] of SRC) if (re.test(h)) return g
+  return clean(h, 32) || "direct"
+}
+
 export function hitKey(kind: unknown, file: unknown, cc: unknown, now: Date, rnd: string): string | null {
-  if (kind === "visit") return `web/${day(now)}/visit/-/${country(cc)}/${rnd}`
+  if (kind === "visit") return `web/${day(now)}/visit/${srcGroup(file)}/${country(cc)}/${rnd}`
   if (kind === "dl" && FILES.includes(String(file))) return `web/${day(now)}/dl/${file}/${country(cc)}/${rnd}`
   return null
 }

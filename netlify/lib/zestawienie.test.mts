@@ -36,6 +36,12 @@ test("strona: wejścia i pobrania", () => {
   assert.deepEqual(s.web.visitCountry, [["PL", 2]])
 })
 
+test("strona: źródła wejść (stare wejścia bez źródła pomijane)", () => {
+  const days = lastDays("2026-12-19", 7)
+  const web = ["web/2026-12-19/visit/facebook/PL/1", "web/2026-12-19/visit/facebook/DE/2", "web/2026-12-19/visit/direct/PL/3", "web/2026-12-18/visit/-/PL/4"]
+  assert.deepEqual(summarize([], web, days).web.visitSrc, [["facebook", 2], ["direct", 1]])
+})
+
 test("GitHub Releases", () => {
   const r = releasesSummary([{ tag_name: "v3.0.5", published_at: "2026-12-20T10:00:00Z", assets: [{ name: "a.exe", download_count: 5 }, { name: "b.apk", download_count: 2 }] }])
   assert.deepEqual(r, [{ tag: "v3.0.5", date: "2026-12-20", files: [["a.exe", 5], ["b.apk", 2]], total: 7 }])

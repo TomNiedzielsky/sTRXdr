@@ -1,7 +1,7 @@
 // Testy reguł statystyk (node --test). Uruchamianie: node --test netlify/lib/staty.test.mts
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { appKey, parseAppKey, hitKey, parseHitKey } from "./staty.mts"
+import { appKey, parseAppKey, hitKey, parseHitKey, srcGroup } from "./staty.mts"
 
 const now = new Date("2026-12-17T10:00:00Z")
 const id = "0123456789abcdef0123456789abcdef"
@@ -22,9 +22,25 @@ test("złe lub wrogie dane są odrzucane albo czyszczone", () => {
 })
 
 test("sygnały strony", () => {
-  assert.equal(hitKey("visit", "", "DE", now, "r1"), "web/2026-12-17/visit/-/DE/r1")
+  assert.equal(hitKey("visit", undefined, "DE", now, "r1"), "web/2026-12-17/visit/-/DE/r1")
   assert.equal(hitKey("dl", "win", undefined, now, "r2"), "web/2026-12-17/dl/win/-/r2")
   assert.equal(hitKey("dl", "virus", "PL", now, "r3"), null)
   assert.equal(hitKey("x", "win", "PL", now, "r4"), null)
   assert.deepEqual(parseHitKey("web/2026-12-17/dl/mac/PL/r5"), { day: "2026-12-17", kind: "dl", file: "mac", country: "PL" })
+})
+
+test("źródło wejścia → grupa", () => {
+  assert.equal(hitKey("visit", "m.facebook.com", "PL", now, "r6"), "web/2026-12-17/visit/facebook/PL/r6")
+  assert.equal(hitKey("visit", "", "PL", now, "r7"), "web/2026-12-17/visit/direct/PL/r7")
+  assert.equal(hitKey("visit", undefined, "PL", now, "r8"), "web/2026-12-17/visit/-/PL/r8")
+  assert.equal(srcGroup("l.facebook.com"), "facebook")
+  assert.equal(srcGroup("www.google.pl"), "google")
+  assert.equal(srcGroup("youtu.be"), "youtube")
+  assert.equal(srcGroup("old.reddit.com"), "reddit")
+  assert.equal(srcGroup("www.qrz.com"), "qrz")
+  assert.equal(srcGroup("strxdr.netlify.app"), "strona")
+  assert.equal(srcGroup("www.sp-forum.pl"), "sp-forum.pl")
+  assert.equal(srcGroup("notfacebook.com"), "notfacebook.com")
+  const k = hitKey("visit", "a/b~c..//x", "PL", now, "r9")!
+  assert.equal(k.split("/").length, 6, k) // wrogie dane nie dodają ukośników
 })
