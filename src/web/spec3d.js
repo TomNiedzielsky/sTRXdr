@@ -56,6 +56,7 @@ const S3OPT=[{k:"s3VfoC",n:"VFO – kolor",ne:"VFO – colour",d:"#ff9a3c",c:1,o
  {k:"s3Lbl",n:"Znaki Clustera przy wstędze",ne:"Cluster calls at the signal",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
  {k:"s3CxV",n:"Punkt zbiegu – poziomo",ne:"Vanishing point – horizontal",d:"vfo",o:[["vfo","za VFO (stacja na VFO w tafli VFO)","follows VFO (station on VFO stays in VFO pane)"],["fix","stały (suwak %)","fixed (slider %)"]]},
  {k:"s3Drag",n:"Punkt zbiegu myszą (Ctrl + przeciągnij)",ne:"Vanishing point by mouse (Ctrl + drag)",d:"on",o:[["off","wył.","off"],["on","wł.","on"]]},
+ {k:"s3Graph",n:"Górny wykres w 3D",ne:"Top graph in 3D",d:"on",o:[["on","pokazuj","show"],["off","ukryj (samo 3D)","hide (3D only)"]]},
  {k:"s3Fx",n:"Efekt w paśmie odbiornika",ne:"Effect in receiver passband",d:"off",o:[["off","brak","none"],["fire","ogień","fire"],["ice","lód","ice"],["spark","iskry","sparks"]]}];
 const S3D0={};for(const p of [...S3PAR,...S3OPT])S3D0[p.k]=p.d;
 function s3Bands(bins,st,thr,hi,out,o){o=o||{};const n=bins.length;out.fill(0);
@@ -89,7 +90,9 @@ function s3Shift(st,k){for(const tr of st.tr){tr.a-=k;tr.b-=k}} // strojenie: ś
 // s3VfoX: lewa i prawa krawędź szklanej bryły VFO (px osi). „slab” (prośba Tomka 18.12: jak w pierwszej wersji 3D) = gruba tafla
 // o grubości kreski w na środku VFO; „rx” = pasmo odbioru [pl,pr]. Zawsze co najmniej minW szerokości.
 function s3VfoX(bw,xv,w,pl,pr,minW){if(bw==="slab")return [xv-Math.max(w,minW)/2,xv+Math.max(w,minW)/2];return [pl,Math.max(pl+minW,pr)]}
-if(typeof module!=="undefined")module.exports={s3VfoX,s3Proj,s3Bands,s3Shift,s3TrackAt,s3PlaneX,s3VanX,S3PAR,S3OPT,S3D0};
+// s3SpotAt: prostokąty znaków Clustera [{x,y,w,h,s}] (px CSS) → spot pod punktem (x,y) albo null (3.2.0: klik w znak = częstotliwość spotu)
+function s3SpotAt(rects,x,y){for(const r of rects)if(x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)return r.s;return null}
+if(typeof module!=="undefined")module.exports={s3SpotAt,s3VfoX,s3Proj,s3Bands,s3Shift,s3TrackAt,s3PlaneX,s3VanX,S3PAR,S3OPT,S3D0};
 
 if(typeof document!=="undefined")(function(){
 Object.assign(T.pl,{s3dTip:"Widmo 3D: mocne wstęgi wychodzą do przodu, słabe zostają w głębi. Klik – strojenie jak w wodospadzie.",
@@ -244,11 +247,12 @@ function smScale(g,vis){const [thr,hi]=s3Levels(),xb=g.padL+(g.pw-g.padL)*.2,yb=
     const p=P3(tt*g.kmax),w=6*g.dpr*p[2],red=dbm>-73;oc.strokeStyle=oc.fillStyle=red?"#ff6b5a":"#d8e4ee";
     oc.beginPath();oc.moveTo(p[0]-w,p[1]);oc.lineTo(p[0]+w,p[1]);oc.stroke();oc.fillText(t,p[0]+w+3*g.dpr,p[1]+4*g.dpr)}}
 // opcja: znaki Clustera unoszą się przy wstędze, na jej głębokości (ślad stacji przy częstotliwości spotu)
-function labels(g){if(!spots.length||!lastBw)return;oc.font=`bold ${11*g.dpr}px Consolas,'DejaVu Sans Mono',monospace`;
+let lblRects=[]; // gdzie narysowano znaki Clustera (px CSS), do kliknięcia
+function labels(g){lblRects=[];if(!spots.length||!lastBw)return;oc.font=`bold ${11*g.dpr}px Consolas,'DejaVu Sans Mono',monospace`;
   for(const sp of spots){if(sp.f<view.cs||sp.f>view.cs+view.span||!spotOK(sp))continue;
     const t=s3TrackAt(trk,Math.round((sp.f-lastStart)/lastBw));if(t<0)continue;
     const x=hzToX(sp.f,view.cs,view.span,g.padL,g.pw),[px,py]=s3Proj(x,6*g.rowPx+8*g.dpr,t*g.kmax,g.cx,g.cy,g.A),tw=oc.measureText(sp.c).width+8*g.dpr,h=14*g.dpr;
-    oc.fillStyle="rgba(20,16,10,.8)";oc.strokeStyle="#ffd27a";oc.lineWidth=g.dpr;oc.beginPath();oc.rect(px-tw/2,py,tw,h);oc.fill();oc.stroke();
+    oc.fillStyle="rgba(20,16,10,.8)";oc.strokeStyle="#ffd27a";oc.lineWidth=g.dpr;oc.beginPath();oc.rect(px-tw/2,py,tw,h);oc.fill();oc.stroke();lblRects.push({x:(px-tw/2)/g.dpr,y:py/g.dpr,w:tw/g.dpr,h:h/g.dpr,s:sp});
     oc.fillStyle="#ffd27a";oc.fillText(sp.c,px-tw/2+4*g.dpr,py+11*g.dpr)}}
 // opcja: Ctrl + przeciągnięcie myszą przesuwa punkt zbiegu (bez strojenia)
 let drag=false;
@@ -264,6 +268,7 @@ const btn=$("s3dBtn"),set=$("s3dSetBtn");
 let was=false;
 function apply(){const ok=!!gl&&!(typeof isSweep==="function"&&isSweep());btn.style.display=ok?"":"none";
   const on=active();btn.classList.toggle("on",!!P.s3d);set.style.display=on?"":"none";if(!on&&window.S3UI)S3UI.close();cv.style.display=ov.style.display=on?"block":"none";
+  document.body.classList.toggle("s3ng",on&&P.s3Graph==="off"); // 3.2.0: samo 3D bez górnego wykresu
   if(on&&!was){lut();dirty=true}else if(!on&&was)wfDirtyAll=true;was=on}
 btn.onclick=()=>{if(!P.s3d&&!init()){showToast(lx("s3dNoGl"),true);return}
   P.s3d=!P.s3d;if(P.s3d){P.s3Fr2d=P.specFr;P.specFr=P.s3Fr;clear()}else{P.s3Fr=P.specFr;if(P.s3Fr2d)P.specFr=P.s3Fr2d}
@@ -272,5 +277,5 @@ set.onclick=()=>window.S3UI&&S3UI.toggle();
 if(P.s3d&&!init())P.s3d=false;
 const os=window.onStatus;window.onStatus=m=>{os&&os(m);apply()};
 apply();applyLang();
-window.S3D={on:active,push,draw,lut:()=>{if(active())lut()},clearTracks:()=>{trk.tr=[]}};
+window.S3D={on:active,apply,spotAt:(x,y)=>active()&&P.s3Lbl==="on"?s3SpotAt(lblRects,x,y):null,push,draw,lut:()=>{if(active())lut()},clearTracks:()=>{trk.tr=[]}};
 })();

@@ -479,6 +479,7 @@ for(const el of [spec,wf]){
   el.addEventListener("click",e=>{
     if(!F||dragS.moved)return;
     if((e.ctrlKey||e.altKey)&&evX(e,el)>=SPEC_PADL&&canTune()){window.splitClick&&splitClick(Math.round(xToHz(el,evX(e,el))/10)*10);return}
+    if(el===wf&&window.S3D){const s3=S3D.spotAt(evX(e,el),evY(e,el));if(s3){spotClick(s3);return}} // 3.2.0: znak Clustera w 3D
     if(el===spec)for(const r of spotRects)if(evX(e,el)>=r.x&&evX(e,el)<=r.x+r.w&&evY(e,el)>=r.y&&evY(e,el)<=r.y+r.h){spotClick(r.s);return}
     if(evX(e,el)<SPEC_PADL)return;
     if(window.swUI)swUI.specTap(); // 3.0.3 (t1045u): sweep staje, obraz zamrożony

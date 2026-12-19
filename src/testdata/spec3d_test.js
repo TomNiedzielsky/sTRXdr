@@ -96,4 +96,8 @@ ok(S3D0.s3Far===0&&S3D0.s3Mtn===0&&S3D0.s3Lbl==="off"&&S3D0.s3Drag==="on"&&S3D0.
  ok(o&&o.c&&/^#[0-9a-f]{6}$/i.test(S3D0.s3VfoC2)&&S3D0.s3VfoC2!==S3D0.s3VfoC,"opcja koloru dalszej krawędzi VFO")}
 // domyślne Tomka (wygładzanie 2, przerwa 5, brzegi 5): dwie stacje SSB 3 kHz obok siebie (odstęp 12 binów) nadal osobno
 st={tr:[]};{const q=row(()=>{for(let i=30;i<40;i++)bins[i]=210;for(let i=52;i<62;i++)bins[i]=130},{});ok(q[35]>0&&q[57]>0&&q[35]!==q[57],"domyślne: dwie stacje osobno "+q[35]+" / "+q[57])}
+// 3.2.0: klik w znak Clustera w 3D = spot pod kursorem (częstotliwość spotu, nie miejsce na osi)
+{const {s3SpotAt}=require("../web/spec3d.js");const a={c:"SP9X",f:7074300},b={c:"DL1A",f:7080000};
+  const R=[{x:100,y:50,w:40,h:14,s:a},{x:300,y:80,w:40,h:14,s:b}];
+  ok(s3SpotAt(R,120,57)===a&&s3SpotAt(R,339,93)===b&&s3SpotAt(R,200,57)===null&&s3SpotAt([],1,1)===null,"klik w znak 3D")}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("spec3d OK");
