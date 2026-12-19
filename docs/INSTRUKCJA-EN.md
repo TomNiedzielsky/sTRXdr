@@ -551,7 +551,7 @@ The **3D** button on the bar above the spectrum (next to CENTER/FIX) turns the w
   - **Join signals over time** — joins broken SSB speech into one continuous band (default 50 rows),
   - **Station memory** — how long the program remembers a station that went quiet for a moment (it returns to the same depth),
   - **Threshold** — a correction; the program picks the noise level by itself (AUTO),
-  - **Depth grid**, **S-meter scale in depth** (learns from the radio's S-meter — listen to a few stations; two rulers, the left one and its mirror image on the right, the same S mark joined by a horizontal line), **Depth — what stays fixed** (back / front),
+  - **Depth grid**, **S-meter scale in depth** (fixed scale S1…S9+60; two rulers, the left one and its mirror image on the right, the same S mark joined by a horizontal line; a line in the colour set by **S scale – S-meter line colour** shows the S-meter reading, i.e. what the radio receives right now), **Depth — what stays fixed** (back / front),
   - **Ctrl + mouse drag** on the spectrum moves the vanishing point (perspective).
   - **Vanishing point – horizontal**: by default it **follows the VFO** — the perspective converges on the VFO line, so a station tuned on the chart lies in the VFO pane at every depth, also near the spectrum edges in FIX mode. **Fixed** = the position from the "Vanishing point – horizontal (%)" slider (and from Ctrl + mouse).
   - **Reset** — back to the defaults (tuned for SSB), **Copy settings** — text to send to the author.

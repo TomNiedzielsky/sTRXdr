@@ -551,7 +551,7 @@ Przycisk **3D** na pasku nad widmem (obok CENTER/FIX) zamienia wodospad na przes
   - **Sklejanie wstęg w czasie** — łączy porwaną mowę SSB w jedną ciągłą wstęgę (domyślnie 50 wierszy),
   - **Pamięć stacji** — jak długo program pamięta stację, która na chwilę ucichła (wraca na tę samą głębokość),
   - **Próg** — korekta progu; poziom szumu program i tak dobiera sam (AUTO),
-  - **Siatka głębi**, **Skala S-metra w głębi** (uczy się z S-metra radia — posłuchaj kilku stacji; dwie linijki, lewa i jej lustrzane odbicie po prawej, ten sam znak S łączy pozioma linia), **Głębia — co stoi w miejscu** (tył / przód),
+  - **Siatka głębi**, **Skala S-metra w głębi** (stała skala S1…S9+60; dwie linijki, lewa i jej lustrzane odbicie po prawej, ten sam znak S łączy pozioma linia; linia w kolorze z opcji **Skala S – kolor linii S-metra** pokazuje wskazanie S-metra, czyli to, co radio odbiera teraz), **Głębia — co stoi w miejscu** (tył / przód),
   - **Ctrl + przeciągnięcie myszą** po widmie przesuwa punkt zbiegu (perspektywę).
   - **Punkt zbiegu – poziomo**: domyślnie **za VFO** — perspektywa zbiega się na linii VFO, więc stacja dostrojona na wykresie leży w tafli VFO na każdej głębokości, także przy brzegach widma w trybie FIX. **Stały** = położenie z suwaka „Punkt zbiegu – poziomo (%)” (i z Ctrl + myszy).
   - **Zeruj** — wraca do ustawień domyślnych (dobranych pod SSB), **Kopiuj ustawienia** — tekst do wysłania autorowi.

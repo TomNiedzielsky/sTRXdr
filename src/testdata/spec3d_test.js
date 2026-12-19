@@ -75,13 +75,8 @@ ok(S3D0.s3Far===0&&S3D0.s3Mtn===0&&S3D0.s3Lbl==="on"&&S3D0.s3Drag==="on"&&S3D0.s
 // znak Clustera przy wstędze: głębokość śladu stacji pod częstotliwością spotu
 {const {s3TrackAt}=require("../web/spec3d.js");const s={tr:[{a:10,b:14,t:.8},{a:40,b:42,t:.3}]};
   ok(s3TrackAt(s,12)===.8&&s3TrackAt(s,43)===.3&&s3TrackAt(s,25)===-1,"ślad pod spotem")}
-// skala S-metra: przeliczka jak smeter.js (S9 = 130 → −73 dBm), dopasowanie odtwarza znaną zależność, stała stacja = brak skali
-{const {s3SmDbm,s3SmNew,s3SmAdd,s3SmFit,s3SmLevel}=require("../web/spec3dsm.js");
-  ok(s3SmDbm(0)===-127&&s3SmDbm(130)===-73&&s3SmDbm(255)===-13,"dBm z S-metra");
-  const c=s3SmNew();let seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  for(let i=0;i<400;i++){const lv=60+rnd()*120,dbm=-120+(lv-60)*0.5+(rnd()-.5)*2,raw=dbm<=-73?(dbm+127)/54*130:130+(dbm+73)/60*125;s3SmAdd(c,lv,raw)}
-  const f=s3SmFit(c);ok(f&&near(f.a,0.5,0.03),"nachylenie "+(f&&f.a));ok(f&&near(s3SmLevel(f,-73),154,3),"poziom S9 "+(f&&s3SmLevel(f,-73)));
-  const d=s3SmNew();for(let i=0;i<400;i++)s3SmAdd(d,100+rnd()*2,130);ok(s3SmFit(d)===null,"stała stacja – bez skali");
+// skala S-metra: przeliczka jak smeter.js (S9 = 130 → −73 dBm)
+{const {s3SmDbm}=require("../web/spec3dsm.js");ok(s3SmDbm(0)===-127&&s3SmDbm(130)===-73&&s3SmDbm(255)===-13,"dBm z S-metra");
   const {S3D0}=require("../web/spec3d.js");ok(S3D0.s3SmS==="off","skala S domyślnie wył.")}
 // zgłoszenie Tomka 18.12.2026 (FIX): stacja dostrojona przy brzegu widma, wstęga blisko (k>0) – przy stałym punkcie
 // zbiegu (50%) leży obok kreski VFO; przy punkcie zbiegu „za VFO” zawsze na niej
@@ -116,4 +111,20 @@ st={tr:[]};{const q=row(()=>{for(let i=30;i<40;i++)bins[i]=210;for(let i=52;i<62
 // 19.12 (prośba Tomka): „Wysokość wiersza / spadanie” płynnie 0,5–1,0 co 0,05; wielkość punktu i jasność w oknie
 {const m=require("../web/spec3d.js"),r=m.S3PAR.find(p=>p.k==="s3Row"),pt=m.S3PAR.find(p=>p.k==="s3Pt"),br=m.S3PAR.find(p=>p.k==="s3Bri");
  ok(r.min===0.5&&r.max===1&&r.st===0.05&&r.d===0.5&&!r.h,"wiersz 0,5–1,0 co 0,05");ok(pt&&!pt.h&&br&&!br.h,"punkt i jasność widoczne w oknie")}
+// 19.12 (decyzja Tomka): skala S stała S1…S9+60 (wcześniej skakała z poziomami widma, widać było jeden znak),
+// linia w kolorze z okna ⚙ 3D pokazuje wskazanie S-metra programu (szybko w górę, powoli w dół)
+{const {S3SM_MARKS,s3SmText,s3SmDepth,s3SmBall,s3SmDbm}=require("../web/spec3dsm.js");
+ ok(S3SM_MARKS.map(m=>m[0]).join()==="S1,S3,S5,S7,S9,+20,+40,+60","wszystkie znaki S1…S9+60");
+ ok(s3SmDepth(-121)===0&&s3SmDepth(-13)===1&&s3SmDepth(-73)>0.4&&s3SmDepth(-73)<0.5&&s3SmDepth(-200)===0&&s3SmDepth(0)===1,"stała głębokość znaków");
+ ok(s3SmDepth(s3SmDbm(130))===s3SmDepth(-73),"linia S-metra na tej samej skali co znaki");
+ ok(s3SmText(0)==="S0"&&s3SmText(130)==="S9"&&s3SmText(65)==="S5"&&s3SmText(255)==="S9+60"&&s3SmText(172)==="S9+20","tekst odczytu S");
+ ok(s3SmBall(null,80,0.1)===80&&s3SmBall(80,120,0.1)===120,"wskazanie: szybko w górę");
+ ok(s3SmBall(120,40,0.5,40)===100&&s3SmBall(100,90,1,40)===90,"wskazanie: powoli w dół, nie niżej niż odczyt");
+ const {S3OPT,S3D0}=require("../web/spec3d.js"),o=S3OPT.find(x=>x.k==="s3SmC");
+ ok(o&&o.c===1&&S3D0.s3SmC==="#5dff8a","kolor linii S-metra do wyboru (paleta), domyślnie zielony");
+ const sp=require("fs").readFileSync(require("path").join(__dirname,"..","web","spec3d.js"),"utf8");
+ ok(!/s3Levels\(\)/.test(sp.slice(sp.indexOf("function smScale"),sp.indexOf("function smNowMark"))),"skala S nie zależy od poziomów widma");
+ ok(/smNow=\{raw,t:Date\.now\(\)\}/.test(sp)&&/now-smNow\.t>2000/.test(sp),"odczyt S-metra; stary (TX) – bez linii");
+ ok(/P\.s3SmS==="on"\?P\.s3SmC\+/.test(sp),"zmiana odczytu / koloru odświeża nakładkę");
+ const ui=require("fs").readFileSync(require("path").join(__dirname,"..","web","spec3dui.js"),"utf8");ok(/"s3SmS","s3SmC"/.test(ui),"kolor w oknie obok skali S");}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("spec3d OK");

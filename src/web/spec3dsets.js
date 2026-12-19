@@ -7,7 +7,7 @@ const S3SETS0={
  // zestaw Tomka (SQ9TN) 19.12.2026 – „te ustawienia też fajne”
  "SQ9TN 19.12":{s3Depth:39,s3Persp:0.31,s3Cx:56,s3Cy:55,s3Row:0.5,s3Pt:1.06,s3Bri:1.6,s3Thr:27,s3Sig:2.3,s3Sm:0,s3Gap:3,s3Edge:2,
   s3Ttl:52,s3Up:0.01,s3Down:0.005,s3Glue:50,s3Grid:0,s3GridR:52,s3GridV:19,s3GridZ:3,s3GridX:3,s3Far:0,s3Mtn:0,s3Fr:10,
-  s3VfoW:12,s3VfoA:35,s3VfoC:"#ff9a3c",s3VfoBw:"rx",s3VfoC2:"#ff4d3d",s3VfoR:"thin",s3Anch:"front",s3SmS:"off",s3VfoP:"plane",
+  s3VfoW:12,s3VfoA:35,s3VfoC:"#ff9a3c",s3VfoBw:"rx",s3VfoC2:"#ff4d3d",s3VfoR:"thin",s3Anch:"front",s3SmS:"off",s3SmC:"#5dff8a",s3VfoP:"plane",
   s3Lbl:"on",s3CxV:"fix",s3Drag:"on",s3Fx:"off"}};
 // s3Snap: bieżące ustawienia 3D (klucze z tabeli domyślnych d0) – brak w P = wartość domyślna
 function s3Snap(p,d0){const o={};for(const k in d0)o[k]=p[k]!==undefined?p[k]:d0[k];return o}
