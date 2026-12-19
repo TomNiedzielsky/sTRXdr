@@ -8,6 +8,8 @@ package ft8
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <math.h>
+#define SNR_CAL (-25.8)
 #include <ft8/decode.h>
 #include <ft8/encode.h>
 #include <ft8/message.h>
@@ -34,6 +36,26 @@ static ftx_callsign_hash_interface_t hif={ .lookup_hash=ht_lookup, .save_hash=ht
 
 typedef struct { char text[40]; float snr, dt, freq; } ft8w_res;
 
+// SNR jak w WSJT-X: moc sygnału na nadanych tonach (po zdekodowaniu) względem szumu pasma (mediana wodospadu),
+// przeliczona na pasmo 2500 Hz. Dawniej score*0,5-24 – przy mocnych sygnałach nasycał się na ok. -8 dB.
+static float wf_noise_db(const ftx_waterfall_t* wf){
+  static unsigned long h[256]; memset(h,0,sizeof h);
+  size_t n=(size_t)wf->num_blocks*wf->block_stride, c=0;
+  for(size_t i=0;i<n;i++) h[wf->mag[i]]++;
+  for(int v=0;v<256;v++){ c+=h[v]; if(c*2>=n) return (v-240)*0.5f; }
+  return -120.0f;
+}
+static float cand_snr(const ftx_waterfall_t* wf,const ftx_candidate_t* c,const ftx_message_t* msg,float noise_db){
+  uint8_t tones[FT8_NN]; ft8_encode(msg->payload,tones);
+  int off=((c->time_offset*wf->time_osr+c->time_sub)*wf->freq_osr+c->freq_sub)*wf->num_bins+c->freq_offset;
+  double ps=0; int n=0;
+  for(int k=0;k<FT8_NN;k++){ int b=c->time_offset+k; if(b<0||b>=wf->num_blocks) continue;
+    ps+=pow(10.0,(wf->mag[off+k*wf->block_stride+tones[k]]-240)*0.05); n++; }
+  if(!n) return -24.0f;
+  double pn=pow(10.0,noise_db/10.0)/0.6931; // mediana rozkładu wykładniczego -> średnia
+  double r=ps/n/pn-1.0; if(r<1e-3) r=1e-3;
+  return (float)(10.0*log10(r)+SNR_CAL);
+}
 static int ft8w_decode(const float* sig, int n, ft8w_res* out, int maxOut, float fmin, float fmax){
   monitor_config_t cfg={ .f_min=fmin, .f_max=fmax, .sample_rate=12000, .time_osr=2, .freq_osr=2, .protocol=FTX_PROTOCOL_FT8 };
   monitor_t mon; monitor_init(&mon,&cfg);
@@ -41,6 +63,7 @@ static int ft8w_decode(const float* sig, int n, ft8w_res* out, int maxOut, float
   enum{MAXC=200, MAXD=60};
   ftx_candidate_t cl[MAXC];
   int nc=ftx_find_candidates(&mon.wf,MAXC,cl,10);
+  float noise_db=wf_noise_db(&mon.wf);
   ftx_message_t dec[MAXD]; ftx_message_t* tab[MAXD]; memset(tab,0,sizeof(tab));
   int nd=0;
   for(int k=0;k<nc && nd<maxOut;k++){
@@ -56,7 +79,7 @@ static int ft8w_decode(const float* sig, int n, ft8w_res* out, int maxOut, float
     char text[FTX_MAX_MESSAGE_LENGTH]; ftx_message_offsets_t off;
     if(ftx_message_decode(&msg,&hif,text,&off)!=FTX_MESSAGE_RC_OK) continue;
     strncpy(out[nd].text,text,39); out[nd].text[39]=0;
-    out[nd].snr=c->score*0.5f-24.0f; out[nd].dt=ts-0.5f; out[nd].freq=fr; nd++;
+    out[nd].snr=cand_snr(&mon.wf,c,&msg,noise_db); out[nd].dt=ts-0.5f; out[nd].freq=fr; nd++;
   }
   monitor_free(&mon); ht_age();
   return nd;
