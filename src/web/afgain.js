@@ -3,7 +3,8 @@
 // Do radia kanon AG P1 P2: P1 0 MAIN / 1 SUB, P2 000–255 (FT-710, FTDX101, FT-891; Icom 14 01; Hamlib AF).
 // Suwak SUB (AG1) tylko w radiu z odbiornikiem SUB (FTDX101D); MAIN/SUB niezależne od przycisku MAIN/SUB.
 // Pokrętło w radiu: odpytywanie (pollSlow) przesuwa suwak za pokrętłem; ruch suwaka ustawia radio.
-// Przeliczanie % ↔ 000–255: rfPct/rfRaw z rfsql.js. Grupa pokazuje się dopiero, gdy radio odpowie na odczyt.
+// Przeliczanie % ↔ 000–255: rfPct/rfRaw (19.12: przeniesione z usuniętego rfsql.js – suwaki RF/SQL wyrzucone, decyzja Tomka).
+// Grupa pokazuje się dopiero, gdy radio odpowie na odczyt.
 // 19.12 (prośba Tomka): guzik przed suwakiem jak NB/DNR – wciśnięcie wycisza (AF = 0, ta sama komenda AG),
 // ponowne przywraca zapamiętaną głośność. Guzik świeci, gdy głośność = 0 (też gdy skręcono pokrętło do zera).
 // Jedno VFO: guzik „AF” + suwak na szerokość NB+DNR; dwa: „AF M” | „AF S” w kolumnach NB | DNR.
@@ -14,6 +15,10 @@ if(typeof T!=="undefined"){
   Object.assign(T.en,{afT:"Radio volume (AF GAIN), M = MAIN, S = SUB. The radio knob moves the slider, the slider sets the radio.",
     afMuteT:"Mute the receiver (radio volume to 0). Click again to restore the previous volume."});
 }
+const rfPct=rg=>Math.round(rg*100/255);
+const rfRaw=p=>Math.round(Math.min(Math.max(p,0),100)*255/100);
+const lvl3=v=>String(v).padStart(3,"0");
+const rfVis=(id,on)=>{const e=document.getElementById(id);if(e)e.style.display=on?"":"none"};
 const AF_DEF=30; // głośność po „odcisz”, gdy nic nie zapamiętano (%), ostrożnie – nie za głośno
 // afMuteNext: stan suwaka (%) i zapamiętana głośność → nowa głośność i co zapamiętać.
 function afMuteNext(cur,mem){
@@ -43,4 +48,4 @@ function afUpd(x,setR){
   if(two)setR("xAg1",rfPct(s));
   afLit();
 }
-if(typeof module!=="undefined")module.exports={afUpd,afMuteNext,AF_DEF};
+if(typeof module!=="undefined")module.exports={afUpd,afMuteNext,AF_DEF,rfPct,rfRaw};

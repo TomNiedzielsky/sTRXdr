@@ -71,7 +71,6 @@
     <div class="vrow"><span class="lbl">AGC</span><span class="seg sm" id="gtSeg"><button data-v="4">AUTO</button><button data-v="1">FAST</button><button data-v="2">MID</button><button data-v="3">SLOW</button><button data-v="0" data-i="off">WYŁ</button></span></div>
     <div class="rxg"><button class="btn sm tog c1" id="xNB">NB</button><input type="range" id="xNL" min="0" max="10" class="sm c2" data-slv="num"><b class="mono c3 slv"></b><button class="btn sm tog c4" id="xNR">DNR</button><input type="range" id="xRL" min="1" max="15" class="sm c5" data-slv="num"><b class="mono c6 slv"></b></div>
     <div class="rxg" id="afBox" style="display:none"><button class="btn sm tog c1" id="afMute0" data-ti="afMuteT">AF</button><input type="range" id="xAg0" min="0" max="100" class="sm c2" data-ti="afT" data-slv="pct"><b class="mono c3 slv"></b><span id="afS" class="afsub" style="display:none"><button class="btn sm tog c4" id="afMute1" data-ti="afMuteT">AF S</button><input type="range" id="xAg1" min="0" max="100" class="sm c5" data-ti="afT" data-slv="pct"><b class="mono c6 slv"></b></span></div>
-    <div class="rxg" id="rxRS" style="display:none"><span id="rxRfg" class="afsub" style="display:none"><button class="btn sm lbtn c1" disabled tabindex="-1">RF</button><input type="range" id="xRfg2" min="0" max="100" class="sm c2" data-slv="pct"><b class="mono c3 slv"></b></span><span id="rxSql" class="afsub" style="display:none"><button class="btn sm lbtn c4" disabled tabindex="-1">SQL</button><input type="range" id="xSql2" min="0" max="100" class="sm c5" data-slv="pct"><b class="mono c6 slv"></b></span></div>
     <div class="rxg"><button class="btn sm tog c1" id="xBC">DNF</button><button class="btn sm tog c4" id="xNA">NAR</button><span class="mini mono c56" id="rxInfo"></span></div>
   </div>
   <div class="kcol txc">
@@ -172,9 +171,6 @@
           <label><span data-i="ingain">Wzmocnienie wejścia</span><input type="range" data-k="inGainDb" min="-20" max="30"><b class="mono" data-v="inGainDb"></b></label></div>
         <div class="dsp" id="d-dnr"><label class="chk"><input type="checkbox" id="xDnr"> <b>DNR</b> <span class="mini" data-i="dnrD">w radiu</span></label>
           <label><span data-i="level">Poziom</span><input type="range" id="xDnrL" min="1" max="15"><b class="mono" id="xDnrV"></b></label></div>
-        <div class="dsp" id="d-rfsql" style="display:none"><label class="chk"><b>RF / SQL</b> <span class="mini" data-i="dnrD">w radiu</span></label>
-          <label id="l-rfg"><span>RF Gain %</span><input type="range" id="xRfg" min="0" max="100"><b class="mono" id="xRfgV"></b></label>
-          <label id="l-sql"><span>SQL %</span><input type="range" id="xSql" min="0" max="100"><b class="mono" id="xSqlV"></b></label></div>
         <div class="dsp" id="d-mix"><label><b data-i="mixT">Mikser</b> <span class="mini" data-i="mixD">bez filtrów ↔ z filtrami</span></label>
           <label><span data-i="wet">Udział filtrów</span><input type="range" data-k="dsMix" min="0" max="100"><b class="mono" data-v="dsMix"></b></label></div>
         <div class="dsp eqbox"><label class="chk"><input type="checkbox" data-k="eq"> <b>EQ</b> <span class="mini" data-i="eqD">korektor 10 pasm (±12 dB)</span></label><div class="eq" id="eq"></div><button class="btn sm" id="eqFlat" data-i="eqFlat">zeruj</button></div>
@@ -706,7 +702,6 @@
 <script src="panel.js"></script>
 <script src="sweepui.js"></script>
 <script src="v1.js"></script>
-<script src="rfsql.js"></script>
 <script src="afgain.js"></script>
 <script src="slval.js"></script>
 <script src="blackbox.js"></script>

@@ -5,10 +5,8 @@ const assert = require("assert");
 const el = {};
 const cls = () => { const c = new Set(); return { toggle: (k, on) => on ? c.add(k) : c.delete(k), has: k => c.has(k) } };
 global.document = { getElementById: id => (el[id] = el[id] || { style: { display: "none" }, classList: cls(), value: "50" }) };
-const rf = require("../web/rfsql.js");
-// w przeglądarce rfPct/rfVis są wspólne z rfsql.js (zwykłe skrypty) – tu podajemy je globalnie
-global.rfPct = rf.rfPct; global.rfVis = (id, on) => { document.getElementById(id).style.display = on ? "" : "none" };
-const { afUpd, afMuteNext, AF_DEF } = require("../web/afgain.js");
+const { afUpd, afMuteNext, AF_DEF, rfPct, rfRaw } = require("../web/afgain.js");
+assert.strictEqual(rfPct(255), 100); assert.strictEqual(rfRaw(50), 128); assert.strictEqual(rfRaw(150), 255);
 const v = {}, setR = (id, x) => { v[id] = x };
 afUpd({}, setR);
 assert.strictEqual(el.afBox.style.display, "none", "radio bez AF GAIN – suwaków nie ma");
@@ -32,13 +30,15 @@ console.log("afgain OK");
   assert.ok(ws.slice(0, wsEnd).includes('id="trOpen"'), "Tłumacz obok WIDTH/SHIFT");
   const rx = html.slice(html.indexOf('<div class="kcol rx">'));
   assert.ok(!rx.slice(0, rx.indexOf('id="afBox"') + 400).includes('id="trOpen"'), "Tłumacza nie ma przy AF");
-  // 19.12: kolejność AGC, NB/DNR, AF, RF, SQL, DNF/NAR (na dole); wszystkie w stałych kolumnach (.rxg)
+  // 19.12: kolejność AGC, NB/DNR, AF, DNF/NAR (na dole); wszystkie w stałych kolumnach (.rxg).
+  // 19.12 wieczór (decyzja Tomka): RF GAIN i SQL wyrzucone – w wielu radiach to jedna gałka (RF/SQL), same kłopoty
   const rxEnd = rx.slice(0, rx.indexOf('<div class="kcol txc">'));
   const at = id => rxEnd.indexOf('id="' + id + '"');
-  const order = ["gtSeg", "xNB", "afBox", "rxRS", "xBC"]; // RF | SQL w jednym wierszu – panel nie rośnie
+  const order = ["gtSeg", "xNB", "afBox", "xBC"];
   order.forEach((id, i) => { assert.ok(at(id) > 0, id); if (i) assert.ok(at(order[i - 1]) < at(id), "kolejność: " + order[i - 1] + " przed " + id) });
   assert.ok(/id="afMute0"[^>]*>AF</.test(rxEnd) && rxEnd.includes('id="afMute1"'), "guziki wyciszenia AF");
-  assert.strictEqual((rxEnd.match(/class="btn sm lbtn c[14]" disabled/g) || []).length, 2, "RF i SQL – nieaktywne podpisy");
-  assert.strictEqual((rxEnd.match(/<div class="rxg"/g) || []).length, 4, "4 wiersze w kolumnach (jak dawniej + AF)");
-  for (const id of ["xNL", "xRL", "xAg0", "xAg1", "xRfg2", "xSql2"]) assert.ok(new RegExp('id="' + id + '"[^>]*data-slv=').test(rxEnd), "wartość przy " + id);
+  assert.strictEqual((rxEnd.match(/<div class="rxg"/g) || []).length, 3, "3 wiersze w kolumnach: NB|DNR, AF, DNF|NAR");
+  for (const id of ["xRfg", "xRfg2", "xSql", "xSql2", "rxRS", "d-rfsql"]) assert.ok(!html.includes('id="' + id + '"'), "bez suwaków RF/SQL: " + id);
+  assert.ok(!html.includes("rfsql.js"), "rfsql.js usunięty");
+  for (const id of ["xNL", "xRL", "xAg0", "xAg1"]) assert.ok(new RegExp('id="' + id + '"[^>]*data-slv=').test(rxEnd), "wartość przy " + id);
 }

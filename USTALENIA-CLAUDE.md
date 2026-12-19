@@ -145,14 +145,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 - **Tempo wydań (decyzja Tomka 18.12):** 3.2.0 bez pośpiechu – ostatnio „codziennie nowa wersja”, ludzie tego nie lubią.
   Pracujemy spokojnie, zbieramy zmiany, publikacja dopiero po całym zakresie i testach Tomka.
-  **Kolejność 3.2 (18.12):** najpierw suwaki **SQL i RF Gain** radia w zakładce AUDIO (decyzja Tomka), potem zestawy audio
-  (zapisują całe `P.dsp`, SQL/RF NIE – to ustawienia radia). Formaty: IC-7300 `14 02`/`14 03` 0000–0255 (Full Manual s. 19);
-  FT-891 `RG0` 000–030, `SQ0` 000–100 (CAT 1710-B). **Czeka na instrukcje CAT FT-710, FTDX101, FTDX10, FTDX3000** (brak w sieci –
-  Tomek wrzuca na Dysk `sTRXdr/`). Pokrętło w radiu: wygrywa ostatnia zmiana, suwak programu idzie za odczytem z radia.
-  **Zrobione 18.12:** suwaki RF/SQL (`web/rfsql.js`, %; wiersz tylko gdy radio poda wartość), wszystkie instrukcje CAT pobrane
-  (FT-710 z yaesu.com; hosty rigpix.com, www.ure.es, www.yaesu.com w środowisku). **Decyzje Tomka:** RF/SQL poza kopią
-  i przywracaniem (`backupSkip`); **zestawy audio = tylko filtry programu (`P.dsp`), bez ustawień radia (RF, SQL, DNR)** –
-  ludzie będą się wymieniać zestawami między różnymi radiami. DNR zostaje w kopii radia (przywracanie po FT8/CW).
+  **3.2 (18.12):** instrukcje CAT wszystkich radiów pobrane (FT-710 z yaesu.com; kopia `sTRXdr_AI\4. BACKUP\strxdr\docs`; hosty rigpix.com,
+  www.ure.es, www.yaesu.com). Suwaki RF/SQL zrobione 18.12, **wyrzucone 19.12** (niżej). **Zestawy audio = tylko filtry programu (`P.dsp`),
+  bez ustawień radia (DNR)** – ludzie wymieniają się zestawami między radiami. DNR zostaje w kopii radia (przywracanie po FT8/CW).
   **Zestawy audio zrobione 18.12 (decyzja Tomka):** przyciski ⤒ Eksport / ⤓ Import / 📁 folder na górze AUDIO; pliki `*.sTRXdr`
   (JSON: typ, wersja, utc, opis, dsp) w `dataDir()/zestawy-audio`; eksport = data/godz. UTC + opis od użytkownika; import = lista
   z folderu (też pliki od kolegów), bierze tylko znane klucze `PD.dsp` o tym samym typie. Zapis/folder tylko z tego komputera.
@@ -171,6 +166,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   **HOLD widma (decyzja Tomka 19.12, zrobione):** CURSOR radia nie wraca (ramka nie podaje początku zakresu); przycisk HOLD obok CENTER/FIX = stały wycinek liczony w programie (radio w CENTER; decyzja Tomka: program sam daje radiu span 2× szerszy – SS05 +1, przy wyłączeniu −1 – i pokazuje wybrany span; przeskok przy brzegu 5%), FIX wyłącza HOLD; `web/hold.js`. Do oceny Tomka w wersji testowej.
   **Profile radiostacji (prośba Tomka 19.12, zrobione):** dół Ustawienia → Radio „Zapisz jako profil” / Przełącz / 🗑, szybka lista na górnym pasku obok „Połącz CAT” (tylko przy 2+ profilach – jedno radio = bez zmian); profil = radio, CI-V, widmo/SDR, Hamlib, CAT (port/prędkość/RTS/auto), port CW, RIG/ANT/PWR; profil w użyciu zapisuje się sam przy przełączeniu; blokada przy TX i włączonym module; sweep wymaga ponownej zgody; `rigprof.go`, `web/rigprof.js`. Do oceny Tomka.
   **Regulacje 3D – uproszczenie (decyzje Tomka 19.12):** Kołysanie i Cień wyrzucone z kodu; zostają w oknie: punkt zbiegu poziomo (suwak % + lista – „fajnie widzieć bokiem”), Pamięć stacji, Sklejanie; ok. 17 rzadkich opcji schowanych (`h:1`, wartość zostaje z P); obrazek punktu zbiegu na górze okna (`web/spec3dvp.js`). **Zrobione też 19.12:** grupy opcji, Zestawy (Zapisz/Wczytaj/🗑, `P.s3Sets`, zapisują też schowane; gotowy „SQ9TN 19.12” = zestaw Tomka) + Zeruj; „Górny wykres w 3D” → ukryj (`s3Graph`, klasa `body.s3ng`); klik znaku Clustera w 3D = częstotliwość i emisja spotu (`spotClick`); **19.12 wieczór:** znaki Clustera znów domyślnie wł. (raz włączone wszystkim, `s3LblV2`), przy wstędze albo na samej górze, bez nachodzenia; ramka częstotliwości nad VFO przy samym 3D (`s3VfoF`); skala S lustrzana + linie poziome, **stała S1…S9+60** (decyzja Tomka 19.12: wcześniej skakała z poziomami widma) + linia S-metra w kolorze `s3SmC` (domyślnie zielony, opadanie jak wskazówka), kalibracja usunięta; „Wysokość wiersza” 0,5–1,0 co 0,05. Do oceny Tomka.
+  **Decyzja Tomka 19.12: suwaki RF Gain i SQL WYRZUCONE** (UI, odpytywanie, reguły CAT, sterowniki) – w wielu radiach to jedna gałka RF/SQL („nie ma co kombinować”); głośność AF zostaje.
   Pomysł Tomka: **auto RF Gain** (obcina zbędny szum) – do omówienia po zestawach.
   Pomysł Tomka 18.12: **konsola użytkowników** (znaki, udostępnione zestawy, proste wiadomości) – po 3.2; zacząć od galerii zestawów.
 - **3.2.0 – zakres (decyzja Tomka 18.12, „to kolejna wersja”):** (1) czarna skrzynka (zrobione, commit af208ef);

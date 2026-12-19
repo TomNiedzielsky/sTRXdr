@@ -322,7 +322,7 @@ header{padding:9px 12px;min-height:56px;align-items:center} /* 2.0.0 p.8: wyższ
 .kcol .rxg input[type=range].sm{width:100%;min-width:0;margin:0}
 .kcol .rxg .btn{width:100%;min-width:0;padding-left:0;padding-right:0;flex:none}
 .rxg b.slv{text-align:right;font-size:11px;min-width:0;white-space:nowrap}
-.btn.lbtn[disabled]{opacity:1;cursor:default;pointer-events:none;color:var(--dim)}
+
 b.slv{font-weight:600;font-size:11px;min-width:2.6em;text-align:right;white-space:nowrap}
 
 /* 3.2.0: widmo 3D bez górnego wykresu (Regulacje 3D → Górny wykres w 3D = ukryj) */

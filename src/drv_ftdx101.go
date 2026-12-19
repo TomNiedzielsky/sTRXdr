@@ -92,35 +92,6 @@ type yaesuProf struct {
 	fa8   bool                // FTDX3000: FA/FB/IF z 8 cyframi częstotliwości
 	allow map[string]bool     // nil = wszystkie; inaczej tylko te komendy (2 litery)
 	deny  map[string]bool     // FT-891: całe komendy (np. MD0A, RM8) niedostępne w radiu
-	rgMax int                 // 3.2.0: górna wartość RG w radiu (0 = 255 jak FT-710; FT-891: 30)
-	sqMax int                 // 3.2.0: górna wartość SQ w radiu (0 = 100 jak FT-710; FTDX3000: 255)
-}
-
-// lvlScale: 3.2.0 – RG/SQ: wartość kanoniczna FT-710 (RG 0–255, SQ 0–100) ↔ zakres radia z instrukcji CAT.
-// out = true: do radia; false: odpowiedź radia → kanoniczna. Inne komendy bez zmian.
-func (p *yaesuProf) lvlScale(s string, out bool) string {
-	if len(s) != 6 || s[2] != '0' || !isDigits(s[3:]) {
-		return s
-	}
-	canon, radio := 0, 0
-	switch s[:2] {
-	case "RG":
-		canon, radio = 255, p.rgMax
-	case "SQ":
-		canon, radio = 100, p.sqMax
-	}
-	if radio == 0 || radio == canon {
-		return s
-	}
-	from, to := canon, radio
-	if !out {
-		from, to = radio, canon
-	}
-	v := atoiDef(s[3:], 0)
-	if v > from {
-		v = from
-	}
-	return fmt.Sprintf("%s0%03d", s[:2], (v*to+from/2)/from)
 }
 
 var (
@@ -134,7 +105,7 @@ var (
 		"SM": true, "RM": true, "PC": true, "PL": true, "PR": true, "MG": true, "AG": true, "RG": true, "SQ": true, "ID": true, "IF": true,
 		"RI": true, "AC": true, "FT": true, "VS": true, "AB": true, "BA": true, "SV": true, "BU": true, "BD": true, "BS": true, "NB": true,
 		"NR": true, "RL": true, "BC": true, "GT": true, "RA": true, "PA": true, "BI": true, "KS": true, "KR": true, "KP": true, "CF": true,
-		"AI": true, "LK": true, "VX": true}, sqMax: 255} // SQ 000–255 (s. 16)
+		"AI": true, "LK": true, "VX": true}}
 )
 
 type ftdx101Drv struct {
@@ -349,9 +320,6 @@ func (d *ftdx101Drv) encode0(cmd string) ([]byte, error) {
 	}
 	b := cmdBody(cmd)
 	p := d.prof()
-	if c := p.lvlScale(b, true); c != b {
-		return []byte(c + ";"), nil
-	}
 	if p.fa8 && (strings.HasPrefix(b, "FA") || strings.HasPrefix(b, "FB")) && len(b) == 11 {
 		return []byte(b[:2] + b[3:] + ";"), nil // FTDX3000: FA P1 8 cyfr (s. 9)
 	}
@@ -440,9 +408,6 @@ func (d *ftdx101Drv) Decode(in []byte, emit func(string)) {
 func (d *ftdx101Drv) translate(s string) []string {
 	d.mu.Lock()
 	defer d.mu.Unlock()
-	if c := d.prof().lvlScale(s, false); c != s {
-		return []string{c}
-	}
 	if d.prof().fa8 { // FTDX3000: 8 cyfr częstotliwości → kanoniczne 9 (FA/FB s. 9, IF s. 10)
 		switch {
 		case (strings.HasPrefix(s, "FA") || strings.HasPrefix(s, "FB")) && len(s) == 10:
