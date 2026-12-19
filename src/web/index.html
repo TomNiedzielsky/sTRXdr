@@ -69,9 +69,10 @@
   <div class="kcol rx">
     <div class="lbl" data-i="rxRadio">Odbiornik (radio)</div>
     <div class="vrow"><span class="lbl">AGC</span><span class="seg sm" id="gtSeg"><button data-v="4">AUTO</button><button data-v="1">FAST</button><button data-v="2">MID</button><button data-v="3">SLOW</button><button data-v="0" data-i="off">WYŁ</button></span></div>
-    <div class="vrow"><button class="btn sm tog" id="xNB">NB</button><input type="range" id="xNL" min="0" max="10" class="sm"><button class="btn sm tog" id="xNR">DNR</button><input type="range" id="xRL" min="1" max="15" class="sm"></div>
-    <div class="vrow"><button class="btn sm tog" id="xBC">DNF</button><button class="btn sm tog" id="xNA">NAR</button><span class="mini mono" id="rxInfo"></span></div>
-    <div class="vrow"><span id="afBox" class="afbox" style="display:none"><span class="lbl">AF</span><span id="afM" class="mini">M</span><input type="range" id="xAg0" min="0" max="100" class="sm" data-ti="afT"><span id="afS" class="afsub"><span class="mini">S</span><input type="range" id="xAg1" min="0" max="100" class="sm" data-ti="afT"></span></span></div>
+    <div class="rxg"><button class="btn sm tog c1" id="xNB">NB</button><input type="range" id="xNL" min="0" max="10" class="sm c2" data-slv="num"><b class="mono c3 slv"></b><button class="btn sm tog c4" id="xNR">DNR</button><input type="range" id="xRL" min="1" max="15" class="sm c5" data-slv="num"><b class="mono c6 slv"></b></div>
+    <div class="rxg" id="afBox" style="display:none"><button class="btn sm tog c1" id="afMute0" data-ti="afMuteT">AF</button><input type="range" id="xAg0" min="0" max="100" class="sm c2" data-ti="afT" data-slv="pct"><b class="mono c3 slv"></b><span id="afS" class="afsub" style="display:none"><button class="btn sm tog c4" id="afMute1" data-ti="afMuteT">AF S</button><input type="range" id="xAg1" min="0" max="100" class="sm c5" data-ti="afT" data-slv="pct"><b class="mono c6 slv"></b></span></div>
+    <div class="rxg" id="rxRS" style="display:none"><span id="rxRfg" class="afsub" style="display:none"><button class="btn sm lbtn c1" disabled tabindex="-1">RF</button><input type="range" id="xRfg2" min="0" max="100" class="sm c2" data-slv="pct"><b class="mono c3 slv"></b></span><span id="rxSql" class="afsub" style="display:none"><button class="btn sm lbtn c4" disabled tabindex="-1">SQL</button><input type="range" id="xSql2" min="0" max="100" class="sm c5" data-slv="pct"><b class="mono c6 slv"></b></span></div>
+    <div class="rxg"><button class="btn sm tog c1" id="xBC">DNF</button><button class="btn sm tog c4" id="xNA">NAR</button><span class="mini mono c56" id="rxInfo"></span></div>
   </div>
   <div class="kcol txc">
     <div class="lbl" data-i="txRadio">Nadajnik</div>
@@ -99,8 +100,8 @@
   </div>
   <div class="bar bar2" id="specBar2">
     <span class="grp"><span class="lbl" data-i="levels">Poziomy</span><span class="seg sm" id="autoSeg"><button data-v="1">AUTO</button><button data-v="0" data-i="manual">Ręcznie</button></span></span>
-    <span class="grp rng"><span class="lbl" data-i="lvLo">Poziom</span><input type="range" id="lo" min="0" max="250" value="60"></span>
-    <span class="grp rng"><span class="lbl" data-i="lvHi">Zakres</span><input type="range" id="hi" min="5" max="255" value="200"></span>
+    <span class="grp rng"><span class="lbl" data-i="lvLo">Poziom</span><input type="range" id="lo" min="0" max="250" value="60" data-slv="num"></span>
+    <span class="grp rng"><span class="lbl" data-i="lvHi">Zakres</span><input type="range" id="hi" min="5" max="255" value="200" data-slv="num"></span>
     <span class="grp gr"><span class="lbl" data-i="graph">Wykres</span><span class="seg sm" id="gStyleSeg"><button data-v="line" data-i="gLine">linia</button><button data-v="bars" data-i="gBars">słupki</button></span><select id="gColSel"><option value="auto" data-i="gAuto">auto</option><option value="#ffe2a6" data-i="cCream">krem</option><option value="#38e8ff" data-i="cCyan">cyjan</option><option value="#7dff5a" data-i="cGreen">zielony</option><option value="#ffffff" data-i="cWhite">biały</option><option value="#ff9a3c" data-i="cAmber">bursztyn</option></select></span>
     <span class="grp"><span class="lbl" data-i="palette">Paleta</span><select id="palSel"></select></span>
     <span class="grp"><span class="lbl" data-i="wfspeed">Wodospad</span><span class="seg sm" id="wfSeg"><button data-v="1">×1</button><button data-v="2">×2</button><button data-v="3">×3</button></span></span>
@@ -363,7 +364,7 @@
     <div class="logmini mono" id="logMini"></div>
   </div>
   <div class="dock">
-    <div class="drow"><span class="lbl">RX</span><input type="range" id="dVol" min="0" max="100"><button class="btn sm" id="dMute">🔇</button>
+    <div class="drow"><span class="lbl">RX</span><input type="range" id="dVol" min="0" max="100" data-slv="pct"><button class="btn sm" id="dMute">🔇</button>
       <button class="btn sm tog" id="dRnn">NR AI</button><button class="btn sm tog" id="dAnf">ANF</button><button class="btn sm tog" id="dNb">NB</button></div>
     <div class="drow"><span class="lbl" data-i="bbL">Czarna skrzynka</span><button class="btn sm" id="bbBack" data-ti="bbBackT">⏪ 10 s</button><button class="btn sm" id="bbBack30" data-ti="bbBackT">⏪ 30 s</button><button class="btn sm bblive" id="bbLive" data-ti="bbLiveT" style="display:none">■ LIVE</button><button class="btn sm" id="bbKeepD" data-ti="bbKeepT">🔒</button><button class="btn sm" id="bbOpen" data-ti="bbOpenT">▤</button></div>
     <div class="drow"><span class="lbl">CQ</span><span class="kdock" id="kDock"></span></div>
@@ -532,12 +533,12 @@
 
   <div class="spane" id="sp-look">
     <div class="form">
-      <label><span data-i="lkMix">Jasność (ciemny ↔ jasny)</span><span class="ctl"><input type="range" id="lookMix" min="0" max="100" step="1" style="width:200px"></span></label>
+      <label><span data-i="lkMix">Jasność (ciemny ↔ jasny)</span><span class="ctl"><input type="range" id="lookMix" min="0" max="100" step="1" style="width:200px" data-slv="pct"></span></label>
       <label><span data-i="lkBase">Kolor bazowy tła</span><span class="ctl swrow" id="lookBaseSw"></span></label>
       <label><span data-i="lkAcc">Kolor akcentu</span><span class="ctl swrow" id="lookAccSw"></span></label>
       <label><span data-i="lkBg">Tło widma i wodospadu</span><span class="ctl swrow" id="lookBgSw"></span></label>
       <label><span data-i="lkTxt">Kolor czcionki</span><span class="ctl swrow" id="lookTxtSw"></span></label>
-      <label><span data-i="vfoSz">Wielkość VFO-A ↔ VFO-B</span><span class="ctl"><input type="range" id="vfoSz" min="0" max="100" step="1" list="vfoSzMid" style="width:200px"><datalist id="vfoSzMid"><option value="50"></option></datalist></span></label>
+      <label><span data-i="vfoSz">Wielkość VFO-A ↔ VFO-B</span><span class="ctl"><input type="range" id="vfoSz" min="0" max="100" step="1" list="vfoSzMid" style="width:200px" data-slv="vfo"><datalist id="vfoSzMid"><option value="50"></option></datalist></span></label>
       <div class="row"><button class="btn warn" id="lookReset" data-i="lkReset">Zeruj wygląd</button></div>
       <p class="hint" data-i="lkHint"></p>
     </div>
@@ -707,6 +708,7 @@
 <script src="v1.js"></script>
 <script src="rfsql.js"></script>
 <script src="afgain.js"></script>
+<script src="slval.js"></script>
 <script src="blackbox.js"></script>
 <script src="zestawy.js"></script>
 <script src="radio.js"></script>

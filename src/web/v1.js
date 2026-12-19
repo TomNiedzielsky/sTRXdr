@@ -644,7 +644,7 @@ P.txEqSet=P.txEqSet||"0";
 const eqId=(b,k)=>{const base=P.txEqSet==="1"?311:302;return "030"+String(base+b*3+k)};
 let eqVal=[[0,0,5],[0,0,5],[0,0,5]];
 $("txEq").innerHTML=EQB.map((b,i)=>`<div class="b"><b>${b.n}</b><select data-b="${i}" data-k="0">${b.f.map((f,j)=>`<option value="${j}">${f?f+" Hz":lx("offW")}</option>`).join("")}</select>
-  <label><span class="mini">dB</span><input type="range" min="-20" max="10" data-b="${i}" data-k="1"></label><label><span class="mini">Q</span><input type="range" min="0" max="10" data-b="${i}" data-k="2"></label></div>`).join("");
+  <label><span class="mini">dB</span><input type="range" min="-20" max="10" data-b="${i}" data-k="1" data-slv="db"></label><label><span class="mini">Q</span><input type="range" min="0" max="10" data-b="${i}" data-k="2" data-slv="num"></label></div>`).join("");
 function eqUI(){document.querySelectorAll("#txEq [data-b]").forEach(el=>{const v=eqVal[+el.dataset.b][+el.dataset.k];if(document.activeElement!==el)el.value=v});drawEq();segOn("xEqSet",P.txEqSet)}
 function renderEqFromX(x){if(Date.now()<eqHold)return;let ch=false;for(let b=0;b<3;b++)for(let k=0;k<3;k++){const a=x["EX"+eqId(b,k)];if(a&&a.length>8){const v=parseInt(a.slice(8),10);if(!isNaN(v)&&eqVal[b][k]!==v){eqVal[b][k]=v;ch=true}}}if(ch&&paneVis("tx"))eqUI()}
 // 1.1.0: zmiana EQ (suwak dB/Q, częstotliwość, przeciąganie na wykresie) od razu idzie do radia (EX 03 03 xx,
