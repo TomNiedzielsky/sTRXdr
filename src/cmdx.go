@@ -377,6 +377,12 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 				clients.Broadcast(jsonMsg(map[string]any{"type": "ft8st", "st": ft8e.State()}))
 			}
 		}
+	case "rigProf": // 3.2.0: profile radiostacji (rigprof.go)
+		msg, ok := rigProfCmd(h, c.Local, raw)
+		reply(msg)
+		if ok {
+			reply(jsonMsg(map[string]any{"type": "config", "config": PublicConfig(c.Local)}))
+		}
 	case "radioCfg": // sTRXdr: wybór radia, CI-V, widmo – tylko z komputera przy radiu
 		if !c.Local || x.Radio == nil {
 			reply(toast("local_only", m.Cmd))

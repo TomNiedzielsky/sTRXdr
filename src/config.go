@@ -26,14 +26,8 @@ type Config struct {
 		Spothole bool     `json:"spothole"`
 		MaxAge   int      `json:"maxAgeMin"`
 	} `json:"cluster"`
-	CAT struct {
-		Port        string `json:"port"`
-		Baud        int    `json:"baud"`
-		StopBits    int    `json:"stopBits"`
-		RTS         bool   `json:"rts"` // FT-710/IC-7300 domyślnie WYŁ; FTDX101D (Enhanced) domyślnie WŁ; DTR zawsze WYŁ
-		AutoConnect bool   `json:"autoConnect"`
-	} `json:"cat"`
-	TX struct {
+	CAT CATConf `json:"cat"`
+	TX  struct {
 		Enabled bool `json:"enabled"` // nadawanie z programu: domyślnie WYŁ, włączenie wymaga potwierdzenia
 		MaxSec  int  `json:"maxSec"`  // limit czasu jednego nadawania (s)
 		// ochrona SWR: przerwij nadawanie z programu, gdy SWR > limit (1.5–9.9, domyślnie 4.0)
@@ -128,6 +122,17 @@ type Config struct {
 	UIImport string                `json:"uiImport,omitempty"` // 2.0.0: znacznik przeniesienia ustawień okna z s710dr (okno nadpisuje localStorage raz)
 	Imported string                `json:"imported,omitempty"` // ścieżka pliku s710dr zaimportowanego przy 1. starcie
 	Stats    StatsConf             `json:"stats"`              // 3.0.5: anonimowe statystyki (stats.go)
+	RigProfs []RigProfile          `json:"rigProfs,omitempty"` // 3.2.0: profile radiostacji (rigprof.go)
+	RigProf  string                `json:"rigProf,omitempty"`  // nazwa profilu w użyciu
+}
+
+// CATConf: port i parametry połączenia CAT (też w profilu radiostacji, rigprof.go).
+type CATConf struct {
+	Port        string `json:"port"`
+	Baud        int    `json:"baud"`
+	StopBits    int    `json:"stopBits"`
+	RTS         bool   `json:"rts"` // FT-710/IC-7300 domyślnie WYŁ; FTDX101D (Enhanced) domyślnie WŁ; DTR zawsze WYŁ
+	AutoConnect bool   `json:"autoConnect"`
 }
 
 // StatsConf: 3.0.5 – anonimowe statystyki; wartość zerowa = włączone (domyślnie).
@@ -463,6 +468,7 @@ func PublicConfig(local bool) map[string]any {
 	}
 	if local {
 		m["cat"] = c.CAT
+		m["rigProfs"], m["rigProf"] = rigProfPublic(c), c.RigProf
 	}
 	return m
 }

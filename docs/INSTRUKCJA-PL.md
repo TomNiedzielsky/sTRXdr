@@ -244,6 +244,14 @@ Funkcje, których wybrane radio nie ma, są **ukryte w interfejsie** (np. CONTOU
 
 ![Ustawienia — Radio (IC-7300)](zrzuty/pl-ust-radio-ic7300.png)
 
+**Kilka radiostacji — profile (3.2).** Na dole ⚙ Ustawienia → Radio jest sekcja **Profile radiostacji**. Ustaw pierwsze radio (radio, widmo, port i prędkość w zakładce CAT), kliknij **Zapisz jako profil** i nadaj nazwę, np. „FT-710 dom”. Potem ustaw drugie radio i zapisz je jako kolejny profil. Przełączasz przyciskiem **Przełącz** albo z listy na **górnym pasku obok „Połącz CAT”** (lista pojawia się, gdy masz co najmniej dwa profile). Program pyta o potwierdzenie, rozłącza CAT i łączy się z wybranym radiem.
+
+- Profil pamięta: model radia, adres CI-V, źródło widma i ustawienia SDR, ustawienia Hamlib, port, prędkość i RTS CAT, autopołączenie, port CW oraz RIG/ANT/PWR ze Stacji. Ustawienia modułów (FT8, CW…) program i tak pamięta osobno dla każdego modelu.
+- Zmiany zrobione w profilu, który jest w użyciu (np. inny port), zapisują się w nim same przy przełączeniu na inny profil.
+- Przełączenie jest zablokowane w trakcie nadawania i przy włączonym module (FT8, CW…) — najpierw wyłącz moduł.
+- Sweep S-metrem po przełączeniu trzeba włączyć ponownie (przestraja VFO, więc zawsze wymaga zgody).
+- 🗑 usuwa profil; bieżące ustawienia radia zostają bez zmian. Najwyżej 20 profili.
+
 ### 4.4 Import ustawień z s710dr i praca obu programów
 
 - **Import:** przy **pierwszym** uruchomieniu sTRXdr (gdy nie ma jeszcze własnych ustawień) program sam kopiuje z `%APPDATA%\s710dr` ustawienia (`s710dr.json` → `sTRXdr.json`), log łączności (`s710dr-log.json` → `sTRXdr-log.json`) i nagrania keyera. Pliki s710dr zostają nietknięte. Import robi się **raz**; jeśli sTRXdr ma już swój plik ustawień, nic nie nadpisuje.

@@ -18,7 +18,7 @@
   <span class="sub" id="rigName">FT-710</span>
   <span id="srcBadge" class="badge">—</span>
   <span class="tx" id="tx">TX</span>
-  <span class="chip" id="catChip">CAT</span><button class="btn sm catgo" id="catGo" style="display:none" data-i="catGo">Połącz CAT</button>
+  <span class="chip" id="catChip">CAT</span><button class="btn sm catgo" id="catGo" style="display:none" data-i="catGo">Połącz CAT</button><select id="rpQuick" class="rpq" style="display:none" data-ti="rpQuickTip"></select>
   <span class="chip" id="clChip">DX</span>
   <span class="chip" id="audChip">AUDIO</span>
   <span class="chip" id="remChip">📱 0</span>
@@ -421,6 +421,9 @@
       <ul class="hint" id="rdNotes"></ul>
       <div class="row"><button class="btn warn" id="rdSave" data-i="rdSave">Zapisz i zastosuj</button><span class="mini" id="rdInfo"></span></div>
       <p class="hint" data-i="rdH">Zmiana radia nie wymaga ponownej instalacji. Ustawienia modułów (FT8, PSK31, SSTV, CW) są zapamiętywane osobno dla każdego radia. Funkcje, których wybrane radio nie ma, są ukryte.</p>
+      <h4 data-i="rpT">Profile radiostacji</h4>
+      <div class="row"><select id="rpList"></select> <button class="btn" id="rpUse" data-i="rpUse">Przełącz</button> <button class="btn" id="rpSave" data-i="rpSaveAs">Zapisz jako profil</button> <button class="btn" id="rpDel" data-ti="rpDel">🗑</button></div>
+      <p class="hint" data-i="rpH"></p>
     </div>
   </div>
 
@@ -705,6 +708,7 @@
 <script src="blackbox.js"></script>
 <script src="zestawy.js"></script>
 <script src="radio.js"></script>
+<script src="rigprof.js"></script>
 <script src="sdrwiz.js"></script>
 <script src="sstv.js"></script>
 <script src="pskclean.js"></script>

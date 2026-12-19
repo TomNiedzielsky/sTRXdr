@@ -1,6 +1,6 @@
 # Ustalenia z Tomkiem (SQ9TN) – praca z Claude
 
-Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-18.
+Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-19.
 Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendację.
 Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd repo): `git log` tego pliku.
 
@@ -114,21 +114,11 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   regresja poziom widma w paśmie RX ↔ dBm z S-metra (S9=130), linijka w głąb na 20% szer./60% wys.; do oceny Tomka. **Domyślne 3D = zestaw Tomka 18.12 (SSB)** – ustawione, „Zeruj” wraca do nich.
   Prośba 18.12: tafla VFO szerokości pasma odbioru jak szkło (`s3VfoBw`: kreska/pasmo odbioru, `s3VfoR`: ramka delikatna/brak;
   domyślnie kreska), kolor VFO = pełna paleta (`c:1` w S3OPT → `input type=color`). Opis 3D w instrukcjach: rozdz. 12.6.
-- **Analiza sweepu S-metrem (18.12, symulacja: 80 m, 7 stacji SSB z mową jfk.wav, harmonogram jak `sweep.go`):** ~4,3 pkt/s,
-  punkt odświeżany co ~11 s (50 kHz, krok 1 kHz), 85–90% wierszy wodospadu identycznych (pionowe pasy) – ograniczenie CAT.
-  Na SSB pojedynczy odczyt 60 ms trafia w przerwy mowy → stacje migają/znikają. **Ryzyko AGC:** jeśli S-metr radia
-  opada z AGC po przestrojeniu, puste miejsca zawyżone (FAST ~+1 S, SLOW ~+5 S – pasmo „pełne”). Kodu NIE zmieniono;
-  czeka na sprawdzenie przez Tomka na radiu (AGC SLOW vs FAST przy silnej stacji). Możliwa poprawka: AGC FAST (`GT01;`)
-  na czas porcji. Skrypt symulacji był w scratchpadzie (nietrwały).
-- **Przegląd Hamlib (18.12):** kod poprawny; testy przechodzą, także z prawdziwym rigctld 4.5.5 (`apt install libhamlib-utils`):
-  nowy `drv_hamlib_real_test.go` (13 emisji, moc, PTT, S-metr, strojenie sweepu). **Poprawione (decyzja Tomka 18.12):** (1) moc maks. radia z rigctld
-  `\power2mW` przy połączeniu (Init; brak odpowiedzi = 100 W; ponad moc radia – odmowa jak dotąd); (2) odrzucone PTT →
-  komunikat `hl_ptt_err` we wszystkich oknach (8 języków). Test `drv_hamlib_power_test.go`. Otwarte: rigctld bez `-P`;
-  `TestHamlibSwitchFT710` bywa niestabilny pod obciążeniem (także przed zmianą – start FT-710, MD pusty po 3 s). Zgłoszenie FTDX101 „NR AI szumi”: audio bez zmian od 3.0.3, bramka VAD na 0%.
-- **Bramka VAD AUTO (decyzja Tomka 18.12, zrobione):** `web/vadauto.js` – próg = VAD szumu (średnia+3σ+0,1, 0,35–0,85),
-  głębokość = 40 dB − (mowa − szum) na wejściu bramki (po mikserze), 0–40 dB; przełącznik `rnnVadAuto` (domyślnie wył.),
-  przy suwaku „AUTO −x dB”. Wył. = dźwięk bit w bit jak przed zmianą (sprawdzone). Test: `testdata/vad_test.js` pkt 7.
-  Instrukcje PL/EN 13.2.1. Do oceny Tomka na prawdziwym szumie pasma (syntetyczny biały szum RNNoise usuwa prawie całkiem).
+- **Analiza sweepu S-metrem (18.12):** ~4,3 pkt/s, punkt co ~11 s, na SSB stacje migają (ograniczenie CAT); ryzyko AGC zawyża puste miejsca –
+  możliwa poprawka AGC FAST (`GT01;`) na czas porcji. Kodu nie zmieniono (Tomek: „wszystko działa”).
+- **Przegląd Hamlib (18.12):** kod OK, test z prawdziwym rigctld (`drv_hamlib_real_test.go`, `apt install libhamlib-utils`); moc maks. z `\power2mW`,
+  odrzucone PTT → `hl_ptt_err`. `TestHamlibSwitchFT710` bywa niestabilny pod obciążeniem.
+- **Bramka VAD AUTO (18.12, zrobione):** `web/vadauto.js`, przełącznik `rnnVadAuto` (domyślnie wył. = dźwięk bit w bit jak dawniej), test `vad_test.js` pkt 7.
 - **Decyzja Tomka 18.12 (po /clear):** punkty „do sprawdzenia na radiu” (VAD AUTO, AGC sweepu, PSK31 FTDX, FM 10 m Icom)
   i otwarte zgłoszenia – **zamknięte, „wszystko działa”**. Nowe zadania: (1) **FT-891** (przeniesiony z 3.1.2) – czeka na
   instrukcję CAT – **zrobione 18.12: `drv_ft891.go` (profil `prof891`, lista allow + deny, `ft891Caps`), test `drv_ft891_test.go`, podpowiedź `catHint891` (9 jęz.), instrukcje PL/EN; do sprawdzenia na radiu (nikt z FT-891 jeszcze nie testował)** („FT-891 CAT Operation Reference Book”, 20 s., rigreference.com; pobrać ponownie do scratchpadu w nowej sesji); (2) **odczepiane moduły** – zakładkę (np. AUDIO) i widmo
@@ -146,16 +136,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   (`--disable-popup-blocking` w `browserArgs`, `window.go`, test `window_args_test.go`); drugi monitor: przy pierwszym odczepieniu
   `getScreenDetails()` (zgoda Chrome „zarządzanie oknami”); zamknięcie modułu X = zapomnij, zamknięcie głównego okna = zapamiętaj.
   Pełnego ekranu nie przywracamy (wymaga kliknięcia). Instrukcje PL/EN: 12.7. **Do sprawdzenia przez Tomka na 2 monitorach.**
-- **Zgłoszenie SQ9PG (Paweł, 18.12): macOS + IC-7300MK2** – brak wodospadu, reszta działa; program zaleca prędkość CI-V,
-  której nie ma w menu radia. **Poprawione 18.12** (instrukcja CI-V MK2 z northcom.se: USB-C, prędkość tylko dla [REMOTE],
-  brak Unlink): osobne podpowiedzi MK2 (`catHintMK2`, `scMk2`, `icScopeNoData`), test `drv_ic7300mk2_hint_test.go`.
-  Format danych widma 27 00 w MK2 = IC-7300 (11 części, 475 pkt) – przyczyna braku wodospadu nieznana, **czeka na
-  dziennik CAT od Pawła** (i czy w programie wybrany model „IC-7300MK2”). Zdjęcie od Pawła 18.12: menu MK2 „CI-V Baud Rate”
-  = 4800 / 9600 / 19200 / Auto (u niego Auto) – zgodne z instrukcją (prędkość tylko dla [REMOTE]); poprawione podpowiedzi pasują.
-  Dziennik Pawła 18.12 (3.0.5, macOS, model MK2, port `/dev/cu.usbmodem1103`, 19200): **radio nie odpowiada** (fa=0, md/id puste,
-  lastRx 168 s). Trop: port USB (B) (fabrycznie RTTY Decode) zamiast USB (A) = CI-V. Poproszony o drugi port (`…1101`). **Potwierdził 18.12: port 1101 (USB A, 0C26:0052) – częstotliwość działa, wodospadu nadal brak.** Parser ramek MK2 sprawdzony testem `drv_ic7300_scope_test.go` (475 pkt OK) → radio najpewniej nie wysyła 27 00; prośba do Pawła: CI-V Transceive = ON, widmo widoczne na ekranie radia. Auto-wybór portu: bez zapisanego portu program już wybiera …1101 (sortowanie nazw) – zmiana niepotrzebna. Paweł: Transceive ON – nadal brak widma; **MENU radia znika po ~0,5 s przy połączonym programie** → poprawione: ponowienie co 2 s wysyła tylko 27 11 01 (bez 27 10 01 „Scope ON”). Atrapa MK2: w odpytywaniu same odczyty. Czekamy na `~/Library/Application Support/sTRXdr/sTRXdr-diag.txt` (surowe bajty z 2 min po połączeniu). **Decyzja Tomka 18.12: bez budowy wersji testowej, dopóki nie przyjdzie ten dziennik.** **Dziennik przyszedł 18.12 – PRZYCZYNA ZNALEZIONA:** radio wysyła widmo (11 części), ale w trybie SCROLL-C (02) podaje krawędzie (14,137–14,337 MHz), a program brał je za środek+span → zakres ujemny → odrzucone. Poprawka w `scopeData` (SCROLL-C = krawędzie, chyba że druga liczba < pierwszej), test z prawdziwą ramką `TestIC7300MK2ScrollCEdges`. To samo dotyczyłoby IC-7300 w SCROLL-C. **Paweł potwierdził 18.12: po przełączeniu widma w radiu na CENTER wodospad „działa elegancko” (3.0.5) – przyczyna potwierdzona; poprawka SCROLL-C trafi do następnej wersji.**
-  Jeśli potwierdzi – auto-wybór portu A dla MK2 na macOS (z testem). Instrukcje producenta pobieramy z rigreference.com / northcom.se (hosty dodane do środowiska
-  „sTRXdr”), trzymamy poza repo (scratchpad).
+- **Zgłoszenie SQ9PG (macOS + IC-7300MK2, 18.12) – ROZWIĄZANE:** port USB A (CI-V); widmo w SCROLL-C podaje krawędzie zamiast środka+spanu →
+  poprawka `scopeData` + test `TestIC7300MK2ScrollCEdges` (trafi do następnej wersji); ponawianie tylko 27 11 01 (MENU nie znika); podpowiedzi MK2.
+  Instrukcje producenta: rigreference.com / northcom.se (hosty w środowisku „sTRXdr”), poza repo.
 
 ## Plan dalej
 
@@ -185,6 +168,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   **Mniejsze ekrany (zgoda Tomka 19.12, zrobione):** program układa się jak na dużym ekranie (baza 1600×860) i równo pomniejsza (`web/autoscale.js`); Full HD bez zmian; „Skala interfejsu” = ręczna poprawka; okna modułów bez pomniejszania. Sprawdzone 1920/1440/1366/1280 – bez przewijania w bok.
   **Głośność radia AF (prośba Tomka 19.12, zrobione):** suwak AF w Odbiornik (radio) obok „Tłumacz”, FTDX101D: M i S w jednej linii, reszta jeden; synchronizacja radio ↔ program przez odpytywanie (`AG0;`/`AG1;`), poza kopią radia. Do sprawdzenia na FTDX101D: czy dźwięk USB w programie zależy od pokrętła AF (menu radia).
   **HOLD widma (decyzja Tomka 19.12, zrobione):** CURSOR radia nie wraca (ramka nie podaje początku zakresu); przycisk HOLD obok CENTER/FIX = stały wycinek liczony w programie (radio w CENTER; decyzja Tomka: program sam daje radiu span 2× szerszy – SS05 +1, przy wyłączeniu −1 – i pokazuje wybrany span; przeskok przy brzegu 5%), FIX wyłącza HOLD; `web/hold.js`. Do oceny Tomka w wersji testowej.
+  **Profile radiostacji (prośba Tomka 19.12, zrobione):** dół Ustawienia → Radio „Zapisz jako profil” / Przełącz / 🗑, szybka lista na górnym pasku obok „Połącz CAT” (tylko przy 2+ profilach – jedno radio = bez zmian); profil = radio, CI-V, widmo/SDR, Hamlib, CAT (port/prędkość/RTS/auto), port CW, RIG/ANT/PWR; profil w użyciu zapisuje się sam przy przełączeniu; blokada przy TX i włączonym module; sweep wymaga ponownej zgody; `rigprof.go`, `web/rigprof.js`. Do oceny Tomka.
   **Regulacje 3D – uproszczenie (decyzje Tomka 19.12):** Kołysanie i Cień wyrzucone z kodu; zostają w oknie: punkt zbiegu poziomo (suwak % + lista – „fajnie widzieć bokiem”), Pamięć stacji, Sklejanie; ok. 17 rzadkich opcji schowanych (`h:1`, wartość zostaje z P); obrazek punktu zbiegu na górze okna (`web/spec3dvp.js`). **Zrobione też 19.12:** grupy opcji, Zestawy (Zapisz/Wczytaj/🗑, `P.s3Sets`, zapisują też schowane; gotowy „SQ9TN 19.12” = zestaw Tomka) + Zeruj; „Górny wykres w 3D” → ukryj (`s3Graph`, klasa `body.s3ng`); klik znaku Clustera w 3D = częstotliwość spotu (`S3D.spotAt`). Do oceny Tomka.
   Pomysł Tomka: **auto RF Gain** (obcina zbędny szum) – do omówienia po zestawach.
   Pomysł Tomka 18.12: **konsola użytkowników** (znaki, udostępnione zestawy, proste wiadomości) – po 3.2; zacząć od galerii zestawów.

@@ -244,6 +244,14 @@ Functions the selected radio lacks are **hidden in the interface** (e.g. CONTOUR
 
 ![Settings — Radio (IC-7300)](zrzuty/en-ust-radio-ic7300.png)
 
+**Several transceivers — profiles (3.2).** At the bottom of ⚙ Settings → Radio there is a **Radio profiles** section. Set up the first radio (radio, spectrum, port and speed in the CAT tab), click **Save as profile** and give it a name, e.g. “FT-710 home”. Then set up the second radio and save it as another profile. Switch with the **Switch** button or from the list on the **top bar next to “Connect CAT”** (the list appears once you have at least two profiles). The program asks for confirmation, disconnects CAT and connects to the chosen radio.
+
+- A profile keeps: radio model, CI-V address, spectrum source and SDR settings, Hamlib settings, CAT port, speed and RTS, auto-connect, CW port and RIG/ANT/PWR from Station. Module settings (FT8, CW…) are already kept separately for each model.
+- Changes made in the profile in use (e.g. a different port) are saved into it automatically when you switch to another profile.
+- Switching is blocked while transmitting and while a module (FT8, CW…) is on — turn the module off first.
+- The S-meter sweep must be turned on again after switching (it retunes the VFO, so it always needs consent).
+- 🗑 deletes a profile; the current radio settings stay as they are. At most 20 profiles.
+
 ### 4.4 Importing s710dr settings and running both programs
 
 - **Import:** on the **first** start of sTRXdr (when it has no settings of its own yet) the program copies from `%APPDATA%\s710dr` the settings (`s710dr.json` → `sTRXdr.json`), the QSO log (`s710dr-log.json` → `sTRXdr-log.json`) and the keyer recordings. The s710dr files stay untouched. The import happens **once**; if sTRXdr already has its settings file, nothing is overwritten.
