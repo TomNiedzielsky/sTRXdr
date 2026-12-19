@@ -53,7 +53,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Głośność radia AF (3.2.0: `AG0`/`AG1` MAIN/SUB, SUB tylko FTDX101D; panel Odbiornik: kolumny `.rxg` NB|DNR, AF (guzik = wycisz), RF/SQL (jeden suwak, `web/rfsql.js`: idzie za RG0/SQ0 – co ostatnio zmienione w radiu; test `testdata/rfsql_test.js`, `drv_rfsql_test.go`), DNF|NAR; „Tłumacz” w wierszu WIDTH/SHIFT; wartości przy suwakach: `web/slval.js` (`data-slv`), test `testdata/slval_test.js`) | `web/afgain.js`, reguły `catx.go`, sterowniki (AG poza `subP1`); test `drv_afgain_test.go`, `testdata/afgain_test.js` |
 | Zestawy audio *.sTRXdr (3.2.0: eksport/import/folder, tylko `P.dsp`) | `zestawy.go` (`/api/zestawy/…`), UI `web/zestawy.js`; testy `zestawy_test.go`, `testdata/zestawy_test.js` |
 | Tryby radia (CW/FT8 wejście-wyjście) | `modes.go` |
-| FT8 | `ft8engine.go`, `ntp.go`, pakiet `ft8/` (C: ft8_lib) |
+| FT8 | `ft8engine.go`, `ntp.go`, pakiet `ft8/` (C: ft8_lib; druga runda z odejmowaniem `ft8/subtract.go`; bramka „nie zepsuć” `ft8/ft8gate_test.go`) |
 | CW | pakiet `cw/`, `cwdtr.go`, `cwchat.go`; UI `web/cwqso.js`, `web/cwtip.js`, podział czatu na wypowiedzi i nadawca (ton/tempo/naprzemienność) `web/cwturns.js` (test `testdata/cwturns_test.js`) |
 | PSK31 / RTTY / SSTV | `pskx.go` + `psk/`, `rttyx.go` + `rtty/`, `sstvx.go` + `sstv/`; UI `web/psk.js`, `web/rtty.js`, `web/sstv.js` |
 | Winlink | `winlink*.go`; UI `web/winlink.js` |
