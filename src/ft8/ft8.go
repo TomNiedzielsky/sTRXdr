@@ -34,7 +34,7 @@ static void ht_age(void){
 }
 static ftx_callsign_hash_interface_t hif={ .lookup_hash=ht_lookup, .save_hash=ht_add };
 
-typedef struct { char text[40]; float snr, dt, freq; } ft8w_res;
+typedef struct { char text[40]; float snr, dt, freq; uint8_t tones[FT8_NN]; } ft8w_res;
 
 // SNR jak w WSJT-X: moc sygnału na nadanych tonach (po zdekodowaniu) względem szumu pasma (mediana wodospadu),
 // przeliczona na pasmo 2500 Hz. Dawniej score*0,5-24 – przy mocnych sygnałach nasycał się na ok. -8 dB.
@@ -56,7 +56,7 @@ static float cand_snr(const ftx_waterfall_t* wf,const ftx_candidate_t* c,const f
   double r=ps/n/pn-1.0; if(r<1e-3) r=1e-3;
   return (float)(10.0*log10(r)+SNR_CAL);
 }
-static int ft8w_decode(const float* sig, int n, ft8w_res* out, int maxOut, float fmin, float fmax){
+static int ft8w_decode(const float* sig, int n, ft8w_res* out, int maxOut, float fmin, float fmax, int age){
   monitor_config_t cfg={ .f_min=fmin, .f_max=fmax, .sample_rate=12000, .time_osr=2, .freq_osr=2, .protocol=FTX_PROTOCOL_FT8 };
   monitor_t mon; monitor_init(&mon,&cfg);
   for(int p=0;p+mon.block_size<=n;p+=mon.block_size) monitor_process(&mon,sig+p);
@@ -79,9 +79,9 @@ static int ft8w_decode(const float* sig, int n, ft8w_res* out, int maxOut, float
     char text[FTX_MAX_MESSAGE_LENGTH]; ftx_message_offsets_t off;
     if(ftx_message_decode(&msg,&hif,text,&off)!=FTX_MESSAGE_RC_OK) continue;
     strncpy(out[nd].text,text,39); out[nd].text[39]=0;
-    out[nd].snr=cand_snr(&mon.wf,c,&msg,noise_db); out[nd].dt=ts-0.5f; out[nd].freq=fr; nd++;
+    out[nd].snr=cand_snr(&mon.wf,c,&msg,noise_db); out[nd].dt=ts-0.5f; out[nd].freq=fr; ft8_encode(msg.payload,out[nd].tones); nd++;
   }
-  monitor_free(&mon); ht_age();
+  monitor_free(&mon); if(age) ht_age(); // druga runda (age=0) nie postarza tablicy znaków
   return nd;
 }
 static int ft8w_encode(const char* text, uint8_t* tones){
@@ -117,6 +117,8 @@ var mu sync.Mutex // ft8_lib używa wspólnej tablicy hash – jedno wywołanie 
 const SampleRate = 12000
 
 // DecodeSlot: dekoduje ~15 s audio 12 kHz (mono float, zakres ±1). Pasmo 100–3000 Hz.
+// 3.2: po pierwszej rundzie zdekodowane sygnały są odejmowane (subtract.go) i reszta dekodowana jeszcze raz –
+// wyniki pierwszej rundy zostają bez zmian, druga tylko dopisuje nowe stacje (bramka: ft8gate_test.go).
 func DecodeSlot(sig []float32) []Decode {
 	if len(sig) < SampleRate*5 {
 		return nil
@@ -124,12 +126,56 @@ func DecodeSlot(sig []float32) []Decode {
 	mu.Lock()
 	defer mu.Unlock()
 	const max = 60
+	r1 := decodeOnce(sig, max, true)
+	out := make([]Decode, 0, len(r1))
+	seen := map[string]bool{}
+	for _, r := range r1 {
+		out = append(out, r.d)
+		seen[r.d.Text] = true
+	}
+	if len(r1) == 0 || len(out) >= max {
+		return out
+	}
+	res := append([]float32(nil), sig...)
+	for _, r := range r1 {
+		subtract(res, r.tones, r.f, r.dt+0.5-candLag)
+	}
+	for _, r := range decodeOnce(res, max-len(out), false) {
+		if !seen[r.d.Text] {
+			out = append(out, r.d)
+			seen[r.d.Text] = true
+		}
+	}
+	return out
+}
+
+// candLag: czas kandydata ft8_lib jest późniejszy od prawdziwego początku sygnału o ok. 0,15 s (zmierzone, ±0,04 s siatki);
+// do odejmowania liczy się prawdziwy początek – refine szuka dalej ±60 ms.
+const candLag = 0.15
+
+type raw struct {
+	d     Decode
+	tones []byte
+	f, dt float64 // bez zaokrągleń (do odejmowania)
+}
+
+// decodeOnce: jedna runda ft8_lib; age=false – bez postarzania tablicy skróconych znaków (druga runda tego samego okna)
+func decodeOnce(sig []float32, max int, age bool) []raw {
 	res := make([]C.ft8w_res, max)
-	n := int(C.ft8w_decode((*C.float)(unsafe.Pointer(&sig[0])), C.int(len(sig)), &res[0], max, 100, 3000))
-	out := make([]Decode, 0, n)
+	a := C.int(0)
+	if age {
+		a = 1
+	}
+	n := int(C.ft8w_decode((*C.float)(unsafe.Pointer(&sig[0])), C.int(len(sig)), &res[0], C.int(max), 100, 3000, a))
+	out := make([]raw, 0, n)
 	for i := 0; i < n; i++ {
 		r := res[i]
-		out = append(out, Decode{Text: C.GoString(&r.text[0]), SNR: math.Round(float64(r.snr)), DT: math.Round(float64(r.dt)*10) / 10, Freq: math.Round(float64(r.freq))})
+		t := make([]byte, 79)
+		for k := range t {
+			t[k] = byte(r.tones[k])
+		}
+		out = append(out, raw{d: Decode{Text: C.GoString(&r.text[0]), SNR: math.Round(float64(r.snr)), DT: math.Round(float64(r.dt)*10) / 10, Freq: math.Round(float64(r.freq))},
+			tones: t, f: float64(r.freq), dt: float64(r.dt)})
 	}
 	return out
 }
