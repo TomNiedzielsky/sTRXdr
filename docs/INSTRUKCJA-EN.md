@@ -1,16 +1,33 @@
-# sTRXdr 3.1.0 — user manual
+# sTRXdr 3.2.0 — user manual
 
 **Console for Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 and Icom IC-7300, IC-7300MK2, IC-7610 transceivers (and others via Hamlib) · a program by SQ9TN**
 
-Spectrum and waterfall (from the radio, an SDR or an S-meter sweep) with Peak Hold and colour palettes, full CAT / CI-V control, receive with DSP filters, transmitting from the computer microphone, CW, FT8, PSK31, SSTV and FM 10 m modules, an optional speech translator, a contest log, and operation over the internet (server at the radio, client: a second computer or a phone).
+Spectrum and waterfall (from the radio, an SDR or an S-meter sweep) with Peak Hold and colour palettes, a 3D spectrum, full CAT / CI-V control, receive with DSP filters, transmitting from the computer microphone, CW, FT8, FT4, PSK31, RTTY, SSTV, Winlink and FM 10 m modules, “who hears me” reports (PSK Reporter, RBN), an optional speech translator, a contest log, and operation over the internet (server at the radio, client: a second computer or a phone).
 
 Items marked **“to be confirmed”** have to be checked on your radio — see the tester questionnaires (chapter 26). Contact the author: **sq9tn.cq@gmail.com** (also from the program: ⚙ Settings → Contact).
+
+**What is new in version 3.2.0** (details in the chapters in brackets):
+
+- **FT4** — a new tab in MODES next to FT8: a faster mode (7.5 s periods) with the same automation as FT8 (CQ, Auto TX, sequence, log). Switching the module on retunes the radio to the FT4 frequency of the band and sets it up as for FT8 (17.8).
+- **PSKR — who hears me** — a tab next to DX: stations around the world that receive your signal (PSK Reporter for FT8/FT4/PSK/RTTY, RBN for CW), with distance, report and a map (13.7).
+- **CAT server** — sTRXdr together with JTDX, WSJT-X and Log4OM on one radio (6.3).
+- **Black box** — the last 60 s of receive always at hand, playback, protected recordings with a description (15).
+- **Audio presets and 3D spectrum presets in files** — export, import and a folder for swapping with friends; the program tells audio and spectrum files apart by itself (13.2, 12.6).
+- **3D spectrum**: the S-meter line hides behind stronger bands, fixed S1…S9+60 scale, depth scale fixed / AUTO / AUTO-HOLD, a tidier 3D Adjustments window with a picture and presets, a short description of every option (12.6).
+- **FT8**: a second decoding pass (subtracting decoded stations) — about 13% more decodes, weak stations next to strong ones; a correct SNR report also for strong signals (17.2).
+- **CW**: a decoder more robust to noise and fading (QSB), correct word spacing with Farnsworth sending (stretched gaps); the chat splits text into turns and recognises who is sending (17.1).
+- **RTTY**: better reception when one tone fades (ATC) (17.6).
+- **Receiver**: **AF** (radio volume) and **RF/SQL** sliders that follow the radio knobs; a clear **MAIN | SUB** switch on the FTDX101D (11).
+- **Spectrum HOLD**, **station profiles** (several radios), a **VFO-A ↔ VFO-B size** slider, fitting the window to smaller screens (12.4, 4.3, 12.5, 4.5).
+- **Tab board** (after detaching the spectrum): also PSKR and FT4; AUDIO always in the first column (12.7).
+- **No more “beta”**: the FTDX10, FTDX3000, FT-891, IC-7300MK2, IC-7610 radios, the Hamlib profile and the Linux and macOS versions are a full part of the program (4.6, 29, 31).
+- **The PDF table of contents is clickable** — clicking a chapter jumps to its page; the PDF reader also shows chapter bookmarks on the left.
 
 **What is new in version 3.1.0:**
 
 - **3D spectrum** — the **3D** button next to CENTER/FIX: the waterfall as a landscape in depth, gluing of SSB station ribbons, VFO glass, S-meter scale in depth, the **⚙ 3D settings** window (12.6).
 - **Detachable windows** — the spectrum and the DX, AUDIO, QMB and LOG tabs can be moved to a separate window (e.g. to a second monitor), the spectrum also to full screen; the program remembers where they were (12.7).
-- **Yaesu FT-891 (beta)** — a new model with CAT control; spectrum from an external SDR (4.6).
+- **Yaesu FT-891** — a new model with CAT control; spectrum from an external SDR (4.6).
 - **VAD gate AUTO** — the gate threshold and depth follow the band noise automatically, levels 10 / 15 / 20 / 30 / 40 dB (13.2.1).
 - **Tab board** — while the spectrum is in a separate window, any tabs can be laid out side by side in its place: DX, AUDIO, TX, MODES, QMB, LOG (12.7).
 - The **SWEEP** tab is gone from the right panel on the computer — the S-meter sweep is switched on in ⚙ Settings → Radio (12.3).
@@ -99,9 +116,9 @@ Items marked **“to be confirmed”** have to be checked on your radio — see 
 26. Tester questionnaires
 27. Program files, licences
 28. Troubleshooting
-29. The Linux version (beta)
+29. The Linux version
 30. Android apps: phone, Android Auto and Wear OS
-31. The macOS version (beta)
+31. The macOS version
 
 </div>
 
@@ -120,7 +137,7 @@ Items marked **“to be confirmed”** have to be checked on your radio — see 
 
 Common features: a large spectrum and waterfall with Peak Hold, a virtual VFO knob, receive with the program's DSP filters, transmitting from the computer microphone (PTT only by holding), the **CW (chat), FT8, PSK31, SSTV, FM 10 m** modules, a log with ADIF/Cabrillo export and QRZ, DX cluster, and **operation over the internet** (server at the radio, client: a second computer or a phone).
 
-The two newer radios (FTDX101D, IC-7300) were programmed solely from the official Yaesu and Icom manuals — the author does not have them at hand, so **some things have to be confirmed on your radio**. They are marked **“to be confirmed”** in this manual and have separate items in the tester questionnaire (chapter 26). The program runs on Windows 10 / 11 (64-bit) and, as beta versions, also on Linux x86_64 (chapter 29) and on macOS (chapter 31); for remote operation there are apps for Android, Android Auto and Wear OS (chapter 30).
+The two newer radios (FTDX101D, IC-7300) were programmed solely from the official Yaesu and Icom manuals — the author does not have them at hand, so **some things have to be confirmed on your radio**. They are marked **“to be confirmed”** in this manual and have separate items in the tester questionnaire (chapter 26). The program runs on Windows 10 / 11 (64-bit) and also on Linux x86_64 (chapter 29) and on macOS (chapter 31); for remote operation there are apps for Android, Android Auto and Wear OS (chapter 30).
 
 **What the program does not do:** no JS8, no control through the ACC cable / SCU-LAN10 (FTDX101D — only a code skeleton, see chapter 23), it sends nothing to the DX cluster, and it transmits nothing without your consent in the settings.
 
@@ -130,7 +147,7 @@ The two newer radios (FTDX101D, IC-7300) were programmed solely from the officia
 
 ## 2. Requirements
 
-- **Computer:** Windows 10 or 11, 64-bit, **or Linux x86_64** (beta, chapter 29), **or macOS 13 or newer** on a Mac with an Intel or Apple M processor (beta, chapter 31). **Chrome** (recommended), Chromium or Edge — the program opens in its own window without browser bars.
+- **Computer:** Windows 10 or 11, 64-bit, **or Linux x86_64** (chapter 29), **or macOS 13 or newer** on a Mac with an Intel or Apple M processor (chapter 31). **Chrome** (recommended), Chromium or Edge — the program opens in its own window without browser bars.
 - **Radio** with a USB cable (ordinary USB A–B) connected to the computer. Radio USB driver: **Silicon Labs CP210x** (from the Yaesu / Icom website; chapter 6).
 - **For the FT-710 spectrum:** the FTDI D2XX driver and the LibFT4222-64.dll library (chapter 3.3). The IC-7300 and FTDX101D need nothing extra for CAT and audio.
 - **Internet** (optional): NTP time for FT8, DX cluster, QRZ / HamQTH, and above all remote operation (Tailscale — chapter 19). The “No internet connections” switch (⚙ Settings → Phone / Internet) turns off all outgoing connections of the program.
@@ -141,7 +158,7 @@ The two newer radios (FTDX101D, IC-7300) were programmed solely from the officia
 
 ## 3. Installation
 
-The program is installed **only with the installer** `sTRXdr-3.1.0-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
+The program is installed **only with the installer** `sTRXdr-3.2.0-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
 
 ### 3.1 Step by step
 
@@ -197,7 +214,7 @@ No need to look for the program folder: the window asking for the library and �
 
 ### 3.6 Linux, macOS and the Android apps
 
-On Linux you run the program from an AppImage file — chapter 29. On a Mac you unzip the file and drag the sTRXdr app to the Applications folder — chapter 31. Both are beta versions. The phone, Android Auto and Wear OS apps are downloaded as APK files from the program website and installed from outside the store — chapter 30.
+On Linux you run the program from an AppImage file — chapter 29. On a Mac you unzip the file and drag the sTRXdr app to the Applications folder — chapter 31. The phone, Android Auto and Wear OS apps are downloaded as APK files from the program website and installed from outside the store — chapter 30.
 
 ---
 
@@ -236,7 +253,7 @@ Without a radio you can see everything in **DEMO** mode (the RADIO/DEMO button i
 
 ⚙ Settings → **Radio**:
 
-1. **Radio:** Yaesu FT-710 / FTDX101D / FTDX10 *(beta)* / FTDX3000 *(beta)* / FT-891 *(beta)*, Icom IC-7300 / IC-7300MK2 *(beta)* / IC-7610 *(beta)* or **Other radio (Hamlib)** (4.6).
+1. **Radio:** Yaesu FT-710 / FTDX101D / FTDX10 / FTDX3000 / FT-891, Icom IC-7300 / IC-7300MK2 / IC-7610 or **Other radio (Hamlib)** (4.6).
 2. *(IC-7300 only)* **CI-V address (hex):** default 94h (in the radio: MENU → SET → Connectors → CI-V → CI-V Address). It must be the same in the radio and in the program.
 3. *(FTDX101D only)* **VC TUNE:** the “Set VC TUNE on connect” field (VT command — experimental, **to be confirmed on the radio**) and separately MAIN / SUB. It works only if you have the VC-Tune installed.
 4. **Spectrum and waterfall:** the spectrum source (chapter 12).
@@ -264,9 +281,9 @@ Functions the selected radio lacks are **hidden in the interface** (e.g. CONTOUR
 
 Element size: ⚙ Settings → Appearance → **Interface scale** and **Side panel width** (also drag the vertical line between the spectrum and the panel; the horizontal line changes the spectrum/waterfall proportion). Everything is saved permanently.
 
-### 4.6 Beta radios and the "Other radio (Hamlib)" profile
+### 4.6 The FTDX10, FTDX3000, FT-891, IC-7300MK2, IC-7610 radios and the "Other radio (Hamlib)" profile
 
-**FTDX10, FTDX3000, FT-891, IC-7300MK2 and IC-7610** are supported in **beta**: commands come from the manufacturer's official CAT / CI-V manuals, but not everything has been checked on a real radio. Please report every mismatch (24.2).
+**FTDX10, FTDX3000, FT-891, IC-7300MK2 and IC-7610** are fully supported since version 3.2.0 (earlier as beta): commands come from the manufacturer's official CAT / CI-V manuals. If anything behaves differently from the radio, please report it (24.2); fixes go into the next versions.
 
 - **FTDX10** — test radio. It sends no spectrum over USB; get spectrum and waterfall from an **external SDR** (e.g. after adding a hardware IF output), from the **S-meter sweep**, or run without spectrum. CAT: 38400, Enhanced COM.
 - **FTDX3000** — CAT over USB (Enhanced COM); spectrum from an external SDR (the radio has IF / RX OUT) or the S-meter sweep.
@@ -558,6 +575,36 @@ The **3D** button on the bar above the spectrum (next to CENTER/FIX) turns the w
   - **Vanishing point – horizontal**: by default it **follows the VFO** — the perspective converges on the VFO line, so a station tuned on the chart lies in the VFO pane at every depth, also near the spectrum edges in FIX mode. **Fixed** = the position from the "Vanishing point – horizontal (%)" slider (and from Ctrl + mouse).
   - **Reset** — back to the defaults (tuned for SSB), **Copy settings** — text to send to the author.
 - **DX Cluster** calls are on the small graph at the top — a click tunes the VFO.
+
+**Every option of the 3D Adjustments window — in one sentence:**
+
+| Option | What it does |
+|---|---|
+| **Depth** | How far into the distance the picture reaches — more = a stronger sense of space. |
+| **Vanishing point – horizontal** (behind VFO / fixed) and **(%)** | Where the perspective lines meet horizontally: behind the VFO line or at a fixed place from the slider. |
+| **Vanishing point – vertical (%)** | At what height the perspective meets; 0 = at the very top. |
+| **Vanishing point with the mouse** | Ctrl + drag on the spectrum moves the vanishing point. |
+| **Row height / fall speed** | How fast the picture falls down — less = slower and a longer history on screen. |
+| **Point size** | Thickness of the dots the bands are made of. |
+| **Brightness** | Brightness of the whole 3D picture. |
+| **Threshold – correction** | The noise limit: higher = less “clutter”, lower = weaker stations show (the program measures the noise by itself anyway). |
+| **Depth scale** (fixed / AUTO / AUTO-HOLD) | What a band's depth depends on: the station's own strength (fixed), the strongest station in the spectrum (AUTO), or AUTO for 10 s and then a fixed measure (AUTO-HOLD). |
+| **Fixed scale – depth range** | With the fixed scale: how strong a station (above noise) is already at the very front. |
+| **Station memory** | How many rows a station keeps its depth when it goes quiet for a moment. |
+| **Gluing bands in time** | Joins broken-up SSB speech into one continuous band; 0 = off. |
+| **Depth grid** | A faint grid that helps judge depth; 0 = none. |
+| **Graph height (%)** | Height of the small spectrum graph above the 3D picture. |
+| **Top graph in 3D** | Show or hide the small graph — when hidden, 3D fills the whole height. |
+| **Frequency above the VFO** | A frequency box above the VFO line when the top graph is hidden. |
+| **VFO – colour / thickness / transparency** | Look of the VFO plane in depth. |
+| **VFO – pane width** | A thin line, a thick glass pane, or glass as wide as the receive passband (filter). |
+| **S-meter scale in depth** | An S1…S9+60 ruler on both sides of the picture — you see at once how strong a band is. |
+| **S scale – S-meter line colour** | Colour of the line that shows the radio's current S-meter reading. |
+| **S scale – line hides behind stronger bands** (3.2, on by default) | The S-meter line disappears only where a nearer (stronger) band covers it — the rest of the line stays visible. |
+| **Cluster calls at the band** | DX Cluster calls next to their bands; a click tunes the radio. |
+| **Effect in the receive passband** | A decorative effect (fire, ice, sparks) in the passband you are listening to. |
+| **Presets / Files / Reset / Copy settings** | Saving and loading your own settings, swapping files with friends, back to defaults, settings text for the author. |
+
 - 3D needs a graphics card with **WebGL2** (any modern computer). It is not available with the spectrum from the **S-meter sweep**.
 
 ---
@@ -567,7 +614,7 @@ The **3D** button on the bar above the spectrum (next to CENTER/FIX) turns the w
 - **Spectrum:** the **⧉** button on the spectrum bar. Click it, or grab it and drag it out of the program window: the spectrum opens in a separate window you can move to another monitor. In the spectrum window: **⛶** full screen (Esc exits), **⤓** dock back.
 - **Right-panel tabs:** DX, AUDIO, QMB and LOG have the same **⧉** button on the tab bar. The **TX and MODES** tabs stay in the main window: they contain transmit buttons, and mode modules always run one at a time (to start another, turn the previous one off).
 - **Magnet:** drag the window over its place in the program (the spectrum over the spectrum area, a tab over the right panel). The place lights up green. Hold the window still for half a second and the module returns to its place. Closing the window with its X button also brings it back.
-- **Tab board:** while the spectrum is in a separate window, its place shows "Place tabs here" buttons. Tabs you click are laid out side by side in equal columns; **✕** returns a tab to the right panel. Nothing is placed automatically. All tabs can be chosen: DX, AUDIO, **TX**, **MODES**, QMB, LOG. The board is in the main window, so transmitting works as in the panel; at the top of the MODES column you pick the module (CW, FT8, PSK31…) — still only one module runs at a time.
+- **Tab board:** while the spectrum is in a separate window, its place shows "Place tabs here" buttons. Tabs you click are laid out side by side in equal columns; **✕** returns a tab to the right panel. Nothing is placed automatically. All tabs can be chosen: AUDIO, DX, **PSKR**, **TX**, **MODES**, QMB, LOG. Columns follow the order of your clicks, but **AUDIO is always first** (3.2). The board is in the main window, so transmitting works as in the panel; at the top of the MODES column you pick the module (CW, FT8, FT4, PSK31…) — still only one module runs at a time.
 - **Module windows do not play audio, use the microphone or transmit.** Audio stays in the main window, also when AUDIO is in a separate window (its sliders and meters work as usual). Settings changed in one window show up in the other at once.
 - **Remembered layout:** the program remembers which windows were detached and where they were. On the next start it opens them in the same places (full screen is not restored; use ⛶). The first time you detach on a computer with several monitors, Chrome may ask about **window management**: click "Allow" so windows also return to the second monitor. Closing the main window closes all module windows.
 
@@ -628,6 +675,23 @@ The speech translator recognises speech in the received audio (e.g. an SSB conve
 - The audio source is the **radio audio input** chosen in ⚙ Settings → Audio — without it the translator has nothing to listen to.
 - To remove the translator: close the program and delete the folder `%LOCALAPPDATA%\sTRXdr\whisper`.
 - Speech recognition loads the processor — on a weaker computer choose the smaller model. It works best on clean, loud speech; in noise and QSB it makes more mistakes.
+
+### 13.7 PSKR — who hears me (3.2)
+
+The **PSKR** tab (next to DX) shows **which stations around the world receive your signal**. The data come from two free services:
+
+- **PSK Reporter** — reports from digital-mode programs (WSJT-X, JTDX, sTRXdr…) for **FT8, FT4, PSK, RTTY**. The program asks for new reports **every 5 minutes** (as the service requests), covering the last hour.
+- **RBN (Reverse Beacon Network)** — automatic CW receivers (“skimmers”) all over the world; **CW** reports arrive **live**.
+
+How to use it:
+
+1. Enter your callsign in ⚙ Settings → Station and QRZ (and your locator — then the program computes the distance).
+2. In the **PSKR** tab click **Enable**. The program sends **only your callsign** to these services. Disabling stops the downloads. The tab is off by default.
+3. Call CQ (FT8, FT4, CW…). After a while the table shows the receivers: **UTC** (when they heard you), **Receiver** (callsign; green = RBN skimmer), **dB** (how strong you are there), **km** (distance from your locator), **Band** and mode, **Country**.
+4. **current band / all** — band filter. Above the table: the number of stations and the farthest one. Below the buttons: the status of both services (✓ and the time of the latest data, or an error).
+5. **🗺 Map** — the world map window with the stations that hear you (for RBN skimmers without a locator — the centre of the country).
+
+Reports older than 60 minutes disappear. The PSKR tab can also be detached to a separate window or placed on the tab board (12.7).
 
 ---
 
@@ -693,14 +757,14 @@ The speech translator recognises speech in the received audio (e.g. an SSB conve
 
 ## 17. Modules — the MODES tab
 
-The **MODES** tab in the side panel contains the modules: **CW**, **FT8**, **PSK31**, **SSTV**, **FM 10 m**. **One module is active at a time.**
+The **MODES** tab in the side panel contains the modules: **CW**, **FT8**, **FT4**, **PSK31**, **RTTY**, **SSTV**, **FM 10 m**, **WINLINK**. **One module is active at a time** — switching another one on first switches the previous one off (the radio returns to its settings).
 
 ![MODES — FT8](zrzuty/en-bok-ft8.png)
 
 Rules common to the modules:
 - **Switch module on** — the program **remembers the present radio settings** and applies the “Module settings” (an editable list: ⚙ Settings → *CW / FT8 / PSK31 / SSTV conf*, or the **FT8 / PSK31 / SSTV settings** button in the module — **Save** permanently, **Defaults**). The list is for the current radio; each radio has its own.
 - **Switch module off** — the radio returns to the remembered settings (phone mode, frequency, power, PROC / COMP). If the program were interrupted midway (e.g. a power cut), it restores them on the next connection.
-- The digital modules (FT8, PSK31, SSTV) transmit through the same PTT mechanism as the microphone: transmit consent, time limit, SWR protection, **Stop TX**. They transmit only when the radio is in **DATA** mode and the DATA modulation source is **USB** — if not, the reason is shown under the panel.
+- The digital modules (FT8, FT4, PSK31, RTTY, SSTV) transmit through the same PTT mechanism as the microphone: transmit consent, time limit, SWR protection, **Stop TX**. They transmit only when the radio is in **DATA** mode and the DATA modulation source is **USB** — if not, the reason is shown under the panel.
 - The radio's **PROC / COMP** is set to **0** (off) for the whole time a digital module works and is restored only when the module is switched off — also after Auto TX, “Transmit”, Stop TX, a power change and QSY.
 - **Power:** only with the program's top **POWER** slider (a module has no separate power slider). Entering FT8 sets **40 W**, PSK31 — 30 W, SSTV — 25 W (values from the “Module settings”; after the module is switched off the previous power returns). **To be confirmed on the radio:** that the radio really sets these values and restores the previous ones (questionnaire, F8–F12).
 
@@ -722,9 +786,10 @@ The CW module works like a messenger: **what you receive appears as bubbles on t
 5. Modes: **AUTO** — the suggestion is typed into the send field (it does not overwrite text you typed); **MANUAL** — the suggestion is only shown, the **to box** button inserts it; **MACRO** — no suggestions, macros only. **Nothing is ever sent by itself** — only **SEND** or **Enter** transmits (with the TX time limit, watchdog and SWR protection). **STOP TX** stops sending, **CONTINUE** puts the stopped text back into the field.
 6. **Match** (on) — your sending speed follows the other station's speed (8–40 WPM). The **WPM** slider sets it manually.
 7. **Quick log** under the send field: **Call**, **Name**, **Rcvd** (RST received), **Sent** (RST sent), frequency and UTC time — filled in with suggestions from the conversation (you can edit them); **SAVE** logs the QSO, **NEW** clears the fields. The same data is in the log bar at the bottom of the window.
-8. **End QSO** — a line with UTC time, call and frequency appears in the chat, the program offers to log the QSO and starts the next contact. **⤓ TXT** saves the whole chat (all QSOs, received and sent, separators, UTC times, frequency) to a .txt file (UTF-8, Desktop by default, name sTRXdr-CW-YYYYMMDD-HHMM.txt). **✕** clears the chat (with confirmation). The chat is kept after a program restart.
-9. **Macros**: CQ, QRZ?, 5NN, TU, AGN, ?, QTH, 73 — click to send. **Shift+click** edits a macro. Variables: `{MY}` your call, `{CALL}` the other call, `{RST}`, `{GRID}`.
-10. **Disable module** (or close the program) — the radio **returns to the settings from before CW** (phone).
+8. **Turns** (3.2): received text is split into separate bubbles — a new bubble starts after a longer pause, after an ending such as K / KN / BK / SK, or when the sender changes. The program recognises the sender from the text (“DE SP5ABC”), from the tone pitch and from the speed — everyone sends a little differently, so a conversation of two stations does not merge into one text. Clicking a call in a bubble sets it as the other station.
+9. **End QSO** — a line with UTC time, call and frequency appears in the chat, the program offers to log the QSO and starts the next contact. **⤓ TXT** saves the whole chat (all QSOs, received and sent, separators, UTC times, frequency) to a .txt file (UTF-8, Desktop by default, name sTRXdr-CW-YYYYMMDD-HHMM.txt). **✕** clears the chat (with confirmation). The chat is kept after a program restart.
+10. **Macros**: CQ, QRZ?, 5NN, TU, AGN, ?, QTH, 73 — click to send. **Shift+click** edits a macro. Variables: `{MY}` your call, `{CALL}` the other call, `{RST}`, `{GRID}`.
+11. **Disable module** (or close the program) — the radio **returns to the settings from before CW** (phone).
 
 #### 17.1.3 CW on FTDX101D and FTDX10 — the second USB port (CW port)
 
@@ -771,6 +836,8 @@ The module is good for a free conversation: type sentences and press Enter — l
 - **Weak-signal mode:** detection thresholds relative to the noise (SNR) and a wider tone range. Enable it when a station is barely audible; leave it off for strong signals.
 - **Before / After the filter** — where the decoder takes its audio: **before** the program’s filters (BPF, NR from the AUDIO tab) or **after** them. It concerns the **program’s filters**, not the radio’s. Default is “before” (the full signal); choose “after” when a narrower program filter helps cut off a neighbouring station.
 - For very weak signals a narrower radio filter and a matching tone help (the radio’s sidetone = the decoder tone).
+- **Noise and fading (3.2):** the decoder tells characters from noise better and does not lose letters when the signal fades (QSB). In plain noise, with no station, it does not print random letters.
+- **Farnsworth (3.2):** many stations send letters fast but with stretched gaps between them (e.g. 25 WPM letters with 15 WPM spacing). The decoder learns the gaps a station makes, so word spaces come out right (earlier such text broke into single letters).
 
 ---
 
@@ -812,7 +879,8 @@ Only when all of these hold at once: transmitting from the program is enabled, *
 #### 17.2.5 Hints
 - The **ALC** level in FT8 should be zero or minimal — too strong a signal from the computer distorts. Reduce the USB modulation level in the radio (FT-710 USB MOD GAIN, IC-7300 USB MOD Level) or the power.
 - Call stations with a good SNR. Transmit on a free frequency.
-- The decoder (ft8_lib) hears fewer of the weakest stations than WSJT-X (about 60% of WSJT-X decodes in tests), but all the clearly audible ones.
+- **Two decoding passes (3.2):** after the first pass the program “subtracts” the decoded stations from the period recording and searches again — weak stations hidden next to strong ones come out. In tests on 77 recordings: about 13% more decodes (about 70% of what WSJT-X decodes), no previously decoded station was lost, and decoding finishes in time before your transmission.
+- **SNR report** (3.2) computed as in WSJT-X — strong stations also get a true report (earlier all strong ones got about −08).
 
 ### 17.3 PSK31
 
@@ -853,6 +921,7 @@ MODES → **RTTY** (45.45 Bd, 170 Hz shift, ITA2 code). RTTY uses the same radio
 3. **REV** — reversed polarity (Mark ↔ Space) when text is garbled. **USOS** — unshift on space (standard).
 4. Transmit: type text or click a **macro** (right click = edit; `{MY}` = my call, `{DX}` = the other station). PTT watchdog and TX time limit apply.
 5. **To log** — saves the QSO with mode RTTY (RST 599).
+6. **Tone fading (3.2):** when one of the tones (Mark or Space) briefly weakens or disappears (fading on long paths), the decoder adapts by itself (ATC) — fewer wrong letters.
 
 ### 17.7 Winlink
 
@@ -866,6 +935,17 @@ MODES → **WINLINK** — radio e-mail via **Pat** (client) and **ardopcf** (ARD
 Non-ASCII letters in the body are replaced with Latin ones (Winlink uses ISO-8859-1). Another module, disabling the module or closing the program stops Pat and ardopcf.
 
 ---
+
+### 17.8 FT4 (3.2)
+
+**FT4** is FT8's faster sibling: the same messages (call, locator, report, RR73), but periods last **7.5 s** instead of 15 s, so a QSO is twice as fast. It is used in contests and in good conditions; the signal is wider (about 90 Hz) and needs somewhat stronger reception than FT8.
+
+1. **MODES → FT4 → Enable module**. The program remembers the radio settings, sets the radio up as for FT8 (the same **FT8 settings**: DATA-U, modulation from USB, PROC off, power from the module settings) and **retunes the radio to the FT4 frequency of the current band**: **3.575 · 7.0475 · 10.140 · 14.080 · 18.104 · 21.140 · 24.919 · 28.180 · 50.318 MHz** (on 160 and 60 m the radio stays on its frequency).
+2. The FT4 panel looks and works like FT8 (17.2): decode list, small waterfall, **CQ**, **Auto TX**, **Next**, **Back to CQ**, **Stop TX**, TX Hz, even / odd period, macros. The same safeguards: transmit consent, NTP, DATA mode, the transmission and operator-presence watchdogs.
+3. The QSO is logged with mode **FT4** (in the ADIF file as MFSK / FT4, as the standard requires).
+4. **Disable module** — the radio returns to its settings and frequency from before FT4. Switching FT8 (or another module) on while FT4 is on first switches FT4 off.
+
+FT8 and FT4 share one panel — the tab you select decides which module the **Enable module** button starts.
 
 ## 18. Contests and Cabrillo
 
@@ -1082,9 +1162,9 @@ The program hides in the interface the functions that a radio lacks or that cann
 | 11 m (27 MHz) range | per radio | per radio | the radio may not transmit outside the amateur bands — a radio limitation |
 | VDD / IDD meters | yes | yes | yes |
 
-**Beta radios and Hamlib (summary):**
+**FTDX10, FTDX3000, IC-7300MK2, IC-7610 and Hamlib (summary):**
 
-| Area | FTDX10 *(beta)* | FTDX3000 *(beta)* | IC-7300MK2 *(beta)* | IC-7610 *(beta)* | Hamlib |
+| Area | FTDX10 | FTDX3000 | IC-7300MK2 | IC-7610 | Hamlib |
 |---|---|---|---|---|---|
 | Connection | CAT, 38400, Enhanced COM | CAT, Enhanced COM | CI-V, address B6h | CI-V, address 98h | rigctld (own or host:port) |
 | Spectrum | **none over USB** — external SDR (e.g. hardware IF output) / sweep | external SDR (IF / RX OUT) / sweep | from the radio (CI-V 27) | from the radio (CI-V 27) | none — SDR / sweep |
@@ -1475,11 +1555,11 @@ A false positive — how to restore the file and add an exception: chapter 25.
 
 See the symptom table (24.1). If it does not help, report the problem (24.2) and attach the ZIP log (24.3) — describe step by step what you clicked and what happened.
 
-## 29. The Linux version (beta)
+## 29. The Linux version
 
 The Linux version works just like Windows: the same interface, CAT / CI-V, sound from the USB card, spectrum and waterfall, modules, log, remote operation and updating. Only the installation and the USB permissions differ.
 
-The Linux version is a **beta**: it works, but it has been tested less than the Windows version. Please report problems to the author (24.2) with the `sTRXdr-diag.txt` log.
+The Linux version has the same features as the Windows version (no beta label since 3.2.0). Please report problems to the author (24.2) with the `sTRXdr-diag.txt` log.
 
 ### 29.1 Requirements
 
@@ -1489,9 +1569,9 @@ The Linux version is a **beta**: it works, but it has been tested less than the 
 
 ### 29.2 Running it
 
-1. Download `sTRXdr-3.0.2-beta-x86_64.AppImage` from the program website (strxdr.netlify.app).
-2. Make the file executable: `chmod +x sTRXdr-3.0.2-beta-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
-3. Run it: `./sTRXdr-3.0.2-beta-x86_64.AppImage`. FUSE is not needed.
+1. Download `sTRXdr-3.2.0-x86_64.AppImage` from the program website (strxdr.netlify.app).
+2. Make the file executable: `chmod +x sTRXdr-3.2.0-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
+3. Run it: `./sTRXdr-3.2.0-x86_64.AppImage`. FUSE is not needed.
 4. Then as in chapter 4: choose the transceiver, ⚙ Settings → CAT (the port, e.g. `/dev/ttyUSB0`) and Audio.
 
 The program exits when you close its window.
@@ -1588,11 +1668,11 @@ The Wear OS app is new. If something does not work on your watch, report it to t
 
 ---
 
-## 31. The macOS version (beta)
+## 31. The macOS version
 
 The macOS version works just like Windows: the same interface, CAT / CI-V, sound from the USB card, spectrum and waterfall (including the FT-710), the CW, FT8, PSK31, SSTV and FM 10 m modules, log, remote operation and updating. It is one app for Macs with **Intel** and **Apple M** processors.
 
-The macOS version is a **beta**: the author has no Mac, so it has not yet been checked on a real computer with a transceiver. Please report problems to the author (24.2) with the `sTRXdr-diag.txt` log (31.4), your Mac model and macOS version.
+The macOS version (no beta label since 3.2.0) is built the same way as the others; the author has no Mac, so feedback on how it works for you is especially welcome. Please report problems to the author (24.2) with the `sTRXdr-diag.txt` log (31.4), your Mac model and macOS version.
 
 ### 31.1 Requirements
 
@@ -1602,7 +1682,7 @@ The macOS version is a **beta**: the author has no Mac, so it has not yet been c
 
 ### 31.2 Installation
 
-1. Download `sTRXdr-3.0.2-macOS-beta.zip` from the program website (strxdr.netlify.app).
+1. Download `sTRXdr-3.2.0-macOS.zip` from the program website (strxdr.netlify.app).
 2. Unzip it and drag **sTRXdr** to the **Applications** folder. The app has to be in Applications, not in Downloads — otherwise the built-in updater will not work.
 
 ### 31.3 First launch
@@ -1631,7 +1711,7 @@ Only needed once; updates installed by the built-in updater do not ask again. Th
 
 - **Check for updates** (⚙ Settings → Version) downloads the new version and replaces the app in Applications.
 - The Windows installer and drivers from chapters 3 and 6 are not needed.
-- Winlink and the speech translator (downloaded from the program) are not available in the macOS beta.
+- Winlink and the speech translator (downloaded from the program) are not available in the macOS version.
 - The program window is a browser window; sTRXdr does not show its own icon in the Dock.
 
 ---

@@ -1,16 +1,33 @@
-# sTRXdr 3.1.0 — instrukcja obsługi
+# sTRXdr 3.2.0 — instrukcja obsługi
 
 **Konsola do transceiverów Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 i Icom IC-7300, IC-7300MK2, IC-7610 (oraz innych przez Hamlib) · program SQ9TN**
 
-Widmo i wodospad (z radia, SDR albo przemiatanie S-metrem) z Peak Hold i paletami kolorów, pełne sterowanie CAT / CI-V, odbiór z filtrami DSP, nadawanie z mikrofonu komputera, moduły CW, FT8, PSK31, SSTV i FM 10 m, opcjonalny tłumacz mowy, log z zawodami, praca przez internet (serwer przy radiu, klient: drugi komputer lub telefon).
+Widmo i wodospad (z radia, SDR albo przemiatanie S-metrem) z Peak Hold i paletami kolorów, widmo 3D, pełne sterowanie CAT / CI-V, odbiór z filtrami DSP, nadawanie z mikrofonu komputera, moduły CW, FT8, FT4, PSK31, RTTY, SSTV, Winlink i FM 10 m, raporty „kto mnie słyszy” (PSK Reporter, RBN), opcjonalny tłumacz mowy, log z zawodami, praca przez internet (serwer przy radiu, klient: drugi komputer lub telefon).
 
 Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radiu — patrz ankiety dla testerów (rozdział 26). Kontakt z autorem: **sq9tn.cq@gmail.com** (także z programu: ⚙ Ustawienia → Kontakt).
+
+**Nowości w wersji 3.2.0** (szczegóły w rozdziałach w nawiasach):
+
+- **FT4** — nowa zakładka w EMISJE obok FT8: szybsza emisja (okresy 7,5 s), ten sam automat co FT8 (CQ, Auto TX, sekwencja, log). Włączenie modułu przestraja radio na częstotliwość FT4 pasma i ustawia je jak do FT8 (17.8).
+- **PSKR — kto mnie słyszy** — zakładka obok DX: stacje na świecie, które odbierają Twój sygnał (PSK Reporter dla FT8/FT4/PSK/RTTY, RBN dla CW), z odległością, raportem i mapą (13.7).
+- **Serwer CAT** — sTRXdr razem z JTDX, WSJT-X i Log4OM na jednym radiu (6.3).
+- **Czarna skrzynka** — ostatnie 60 s odbioru zawsze pod ręką, odsłuch, zabezpieczone nagrania z opisem (15).
+- **Zestawy audio i zestawy widma 3D w plikach** — eksport, import i folder do wymiany z kolegami; pliki audio i widma program rozpoznaje sam (13.2, 12.6).
+- **Widmo 3D**: linia S-metra chowa się za mocniejszymi wstęgami, stała skala S1…S9+60, skala głębi stała / AUTO / AUTO-HOLD, uporządkowane okno Regulacje 3D z obrazkiem i zestawami, krótki opis każdej opcji (12.6).
+- **FT8**: druga runda dekodowania (odejmowanie odebranych stacji) — o ok. 13% więcej dekodów, słabe stacje obok mocnych; poprawny raport SNR także dla mocnych sygnałów (17.2).
+- **CW**: dekoder odporniejszy na szum i zaniki (QSB), poprawne odstępy między wyrazami przy nadawaniu Farnsworth (wydłużone przerwy); czat dzieli tekst na wypowiedzi i rozpoznaje, kto nadaje (17.1).
+- **RTTY**: lepszy odbiór przy zanikach jednego z tonów (ATC) (17.6).
+- **Odbiornik**: suwaki **AF** (głośność radia) i **RF/SQL**, idą za gałkami radia; na FTDX101D wyraźny przełącznik **MAIN | SUB** (11).
+- **HOLD widma**, **profile radiostacji** (kilka radiów), suwak **wielkości VFO-A ↔ VFO-B**, dopasowanie okna do mniejszych ekranów (12.4, 4.3, 12.5, 4.5).
+- **Tablica zakładek** (po odczepieniu widma): także PSKR i FT4; AUDIO zawsze w pierwszej kolumnie (12.7).
+- **Koniec „beta”**: radia FTDX10, FTDX3000, FT-891, IC-7300MK2, IC-7610, profil Hamlib oraz wersje na Linuksa i macOS są pełnoprawną częścią programu (4.6, 29, 31).
+- **Spis treści w PDF jest klikalny** — kliknięcie rozdziału przenosi na jego stronę; po lewej w czytniku PDF są też zakładki rozdziałów.
 
 **Nowości w wersji 3.1.0:**
 
 - **Widmo 3D** — przycisk **3D** obok CENTER/FIX: wodospad jako krajobraz w głąb, sklejanie wstęg stacji SSB, tafla VFO, skala S-metra w głębi, okno **⚙ Regulacje 3D** (12.6).
 - **Odczepiane okna** — widmo i zakładki DX, AUDIO, QMB, LOG można przenieść do osobnego okna (np. na drugi monitor), widmo także na pełny ekran; program pamięta ich położenie (12.7).
-- **Yaesu FT-891 (beta)** — nowy model, sterowanie CAT; widmo z zewnętrznego SDR (4.6).
+- **Yaesu FT-891** — nowy model, sterowanie CAT; widmo z zewnętrznego SDR (4.6).
 - **Bramka VAD AUTO** — próg i głębokość bramki dobierane samoczynnie do szumu pasma, poziomy 10 / 15 / 20 / 30 / 40 dB (13.2.1).
 - **Tablica zakładek** — gdy widmo jest w osobnym oknie, w jego miejscu można ułożyć obok siebie dowolne zakładki: DX, AUDIO, TX, EMISJE, QMB, LOG (12.7).
 - Zakładka **SWEEP** zniknęła z prawego panelu na komputerze — sweep S-metrem włącza się w ⚙ Ustawienia → Radio (12.3).
@@ -71,7 +88,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 
 **Spis treści**
 
-1. Co to jest sTRXdr 3.1.0
+1. Co to jest sTRXdr 3.2.0
 2. Wymagania
 3. Instalacja
 4. Kolejność uruchamiania, wybór radia i pierwsze uruchomienie
@@ -99,16 +116,16 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 26. Ankiety dla testerów
 27. Pliki programu, licencje
 28. Rozwiązywanie problemów
-29. Wersja na Linuksa (beta)
+29. Wersja na Linuksa
 30. Aplikacje na Androida: telefon, Android Auto i Wear OS
-31. Wersja na macOS (beta)
+31. Wersja na macOS
 
 </div>
 
 ---
 
 
-## 1. Co to jest sTRXdr 3.1.0
+## 1. Co to jest sTRXdr 3.2.0
 
 **sTRXdr** to konsola do transceiverów krótkofalowych w przeglądarce Chrome (okno programu). Obsługuje **trzy radia**:
 
@@ -120,7 +137,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 
 Wspólne funkcje: duże widmo i wodospad z Peak Hold, wirtualne pokrętło VFO, odbiór z filtrami DSP programu, nadawanie z mikrofonu komputera (PTT tylko przez przytrzymanie), moduły **CW (czat), FT8, PSK31, SSTV, FM 10 m**, log z eksportem ADIF/Cabrillo i QRZ, klaster DX, oraz **praca przez internet** (serwer przy radiu, klient: drugi komputer albo telefon).
 
-Dwa radia (FTDX101D, IC-7300) zostały oprogramowane wyłącznie na podstawie oficjalnych instrukcji Yaesu i Icom — autor nie ma ich do dyspozycji, więc **pewne rzeczy trzeba potwierdzić na Twoim radiu**. Są one w tej instrukcji oznaczone **„do potwierdzenia”**, a w pliku z pytaniami dla testera (rozdział 26) mają osobne pozycje. Program działa na Windows 10 / 11 (64-bit), a w wersjach beta także na Linuksie x86_64 (rozdział 29) i na macOS (rozdział 31); do pracy zdalnej są aplikacje na Androida, Android Auto i Wear OS (rozdział 30).
+Dwa radia (FTDX101D, IC-7300) zostały oprogramowane wyłącznie na podstawie oficjalnych instrukcji Yaesu i Icom — autor nie ma ich do dyspozycji, więc **pewne rzeczy trzeba potwierdzić na Twoim radiu**. Są one w tej instrukcji oznaczone **„do potwierdzenia”**, a w pliku z pytaniami dla testera (rozdział 26) mają osobne pozycje. Program działa na Windows 10 / 11 (64-bit), a także na Linuksie x86_64 (rozdział 29) i na macOS (rozdział 31); do pracy zdalnej są aplikacje na Androida, Android Auto i Wear OS (rozdział 30).
 
 **Czego program nie robi:** nie ma JS8, nie ma sterowania przez kabel ACC / SCU-LAN10 (FTDX101D — tylko szkielet, patrz rozdział 23), nie wysyła niczego do klastra DX, nie nadaje nic bez Twojej zgody w ustawieniach.
 
@@ -130,7 +147,7 @@ Dwa radia (FTDX101D, IC-7300) zostały oprogramowane wyłącznie na podstawie of
 
 ## 2. Wymagania
 
-- **Komputer:** Windows 10 lub 11, 64-bit, **albo Linux x86_64** (beta, rozdział 29), **albo macOS 13 lub nowszy** na komputerze Mac z procesorem Intel lub Apple M (beta, rozdział 31). Przeglądarka **Chrome** (zalecana), Chromium albo Edge — program otwiera się w osobnym oknie bez pasków przeglądarki.
+- **Komputer:** Windows 10 lub 11, 64-bit, **albo Linux x86_64** (rozdział 29), **albo macOS 13 lub nowszy** na komputerze Mac z procesorem Intel lub Apple M (rozdział 31). Przeglądarka **Chrome** (zalecana), Chromium albo Edge — program otwiera się w osobnym oknie bez pasków przeglądarki.
 - **Radio** z kablem USB (zwykły kabel USB A–B) połączone z komputerem. Sterownik USB radia: **Silicon Labs CP210x** (z witryny Yaesu / Icom; rozdział 6).
 - **Dla widma FT-710:** sterownik FTDI D2XX i biblioteka LibFT4222-64.dll (rozdział 3.3). Dla IC-7300 i FTDX101D nic dodatkowego nie jest potrzebne do CAT i audio.
 - **Internet** (nieobowiązkowy): czas NTP dla FT8, klaster DX, QRZ / HamQTH, a przede wszystkim praca zdalna (Tailscale — rozdział 19). Przełącznik „Bez połączeń z internetem” (⚙ Ustawienia → Telefon / Internet) wyłącza wszystkie połączenia wychodzące programu.
@@ -141,7 +158,7 @@ Dwa radia (FTDX101D, IC-7300) zostały oprogramowane wyłącznie na podstawie of
 
 ## 3. Instalacja
 
-Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.1.0-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
+Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.2.0-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
 
 ### 3.1 Krok po kroku
 
@@ -197,7 +214,7 @@ Folderu programu nie musisz szukać: w oknie, które prosi o bibliotekę, i w �
 
 ### 3.6 Linux, macOS i aplikacje na Androida
 
-Na Linuksie program uruchamiasz z pliku AppImage — rozdział 29. Na Macu rozpakowujesz zip i przeciągasz aplikację sTRXdr do folderu Programy — rozdział 31. Obie wersje to wersje beta. Aplikacje na telefon, Android Auto i zegarek Wear OS pobierasz jako pliki APK ze strony programu i instalujesz spoza sklepu — rozdział 30.
+Na Linuksie program uruchamiasz z pliku AppImage — rozdział 29. Na Macu rozpakowujesz zip i przeciągasz aplikację sTRXdr do folderu Programy — rozdział 31. Aplikacje na telefon, Android Auto i zegarek Wear OS pobierasz jako pliki APK ze strony programu i instalujesz spoza sklepu — rozdział 30.
 
 ---
 
@@ -236,7 +253,7 @@ Bez radia możesz wszystko obejrzeć w trybie **DEMO** (przycisk RADIO/DEMO w na
 
 ⚙ Ustawienia → **Radio**:
 
-1. **Radio:** Yaesu FT-710 / FTDX101D / FTDX10 *(beta)* / FTDX3000 *(beta)* / FT-891 *(beta)*, Icom IC-7300 / IC-7300MK2 *(beta)* / IC-7610 *(beta)* albo **Inne radio (Hamlib)** (4.6).
+1. **Radio:** Yaesu FT-710 / FTDX101D / FTDX10 / FTDX3000 / FT-891, Icom IC-7300 / IC-7300MK2 / IC-7610 albo **Inne radio (Hamlib)** (4.6).
 2. *(tylko IC-7300)* **Adres CI-V (hex):** domyślnie 94h (w radiu: MENU → SET → Connectors → CI-V → CI-V Address). Musi być taki sam w radiu i w programie.
 3. *(tylko FTDX101D)* **VC TUNE:** pole „Ustaw VC TUNE przy połączeniu” (komenda VT — eksperymentalne, **do potwierdzenia na radiu**) oraz osobno MAIN / SUB. Działa tylko, jeśli masz zainstalowany VC-Tune.
 4. **Widmo i wodospad:** źródło widma (rozdział 12).
@@ -264,9 +281,9 @@ Funkcje, których wybrane radio nie ma, są **ukryte w interfejsie** (np. CONTOU
 
 Rozmiar elementów: ⚙ Ustawienia → Wygląd → **Skala interfejsu** i **Szerokość panelu bocznego** (przeciągnij też pionową linię między widmem a panelem; poziomą linią zmienisz proporcję widmo/wodospad). Wszystko zapisuje się na stałe.
 
-### 4.6 Radia w fazie beta i profil „Inne radio (Hamlib)”
+### 4.6 Radia FTDX10, FTDX3000, FT-891, IC-7300MK2, IC-7610 i profil „Inne radio (Hamlib)”
 
-Modele **FTDX10, FTDX3000, FT-891, IC-7300MK2 i IC-7610** są obsługiwane w **fazie beta**: komendy pochodzą z oficjalnych instrukcji CAT / CI-V producenta, ale nie wszystko było sprawdzone na prawdziwym radiu. Zgłoś każdą niezgodność (24.2).
+Modele **FTDX10, FTDX3000, FT-891, IC-7300MK2 i IC-7610** są od wersji 3.2.0 pełnoprawnie obsługiwane (wcześniej jako beta): komendy pochodzą z oficjalnych instrukcji CAT / CI-V producenta. Gdyby coś działało inaczej niż w radiu — zgłoś to (24.2), poprawki trafiają do kolejnych wersji.
 
 - **FTDX10** — radio testowe. Nie wysyła widma przez USB; widmo i wodospad uzyskasz z **zewnętrznego SDR** (np. po dołożeniu sprzętowego wyjścia IF), z **przemiatania S-metrem** albo bez widma. CAT: 38400, Enhanced COM.
 - **FTDX3000** — CAT przez USB (Enhanced COM); widmo z zewnętrznego SDR (radio ma wyjście IF / RX OUT) albo przemiatanie S-metrem.
@@ -558,6 +575,36 @@ Przycisk **3D** na pasku nad widmem (obok CENTER/FIX) zamienia wodospad na przes
   - **Punkt zbiegu – poziomo**: domyślnie **za VFO** — perspektywa zbiega się na linii VFO, więc stacja dostrojona na wykresie leży w tafli VFO na każdej głębokości, także przy brzegach widma w trybie FIX. **Stały** = położenie z suwaka „Punkt zbiegu – poziomo (%)” (i z Ctrl + myszy).
   - **Zeruj** — wraca do ustawień domyślnych (dobranych pod SSB), **Kopiuj ustawienia** — tekst do wysłania autorowi.
 - Znaki z **DX Clustera** są na małym wykresie u góry — kliknięcie stroi VFO.
+
+**Każda opcja okna Regulacje 3D — w jednym zdaniu:**
+
+| Opcja | Co robi |
+|---|---|
+| **Głębia** | Jak daleko w głąb sięga obraz — więcej = mocniejsze wrażenie przestrzeni. |
+| **Punkt zbiegu – poziomo** (za VFO / stały) i **(%)** | Gdzie w poziomie zbiegają się linie perspektywy: za kreską VFO albo w stałym miejscu z suwaka. |
+| **Punkt zbiegu – pionowo (%)** | Na jakiej wysokości zbiega się perspektywa; 0 = na samej górze. |
+| **Punkt zbiegu myszą** | Ctrl + przeciągnięcie po widmie przesuwa punkt zbiegu. |
+| **Wysokość wiersza / spadanie** | Jak szybko obraz spada w dół — mniej = wolniej i dłuższa historia na ekranie. |
+| **Wielkość punktu** | Grubość kropek, z których zbudowane są wstęgi. |
+| **Jasność** | Jasność całego obrazu 3D. |
+| **Próg – korekta** | Granica szumu: wyżej = mniej „śmieci”, niżej = widać słabsze stacje (szum program i tak mierzy sam). |
+| **Skala głębi** (stała / AUTO / AUTO-HOLD) | Od czego zależy głębokość wstęgi: od siły samej stacji (stała), od najsilniejszej stacji w widmie (AUTO) albo AUTO przez 10 s i potem stała miarka (AUTO-HOLD). |
+| **Skala stała – zakres głębi** | Przy skali stałej: jak mocna stacja (ponad szum) stoi już na samym przodzie. |
+| **Pamięć stacji** | Ile wierszy stacja trzyma swoją głębokość, gdy na chwilę ucichnie. |
+| **Sklejanie wstęg w czasie** | Łączy porwaną mowę SSB w jedną ciągłą wstęgę; 0 = wyłączone. |
+| **Siatka głębi** | Delikatna siatka, która pomaga ocenić głębię; 0 = brak. |
+| **Wysokość wykresu (%)** | Wysokość małego wykresu widma nad obrazem 3D. |
+| **Górny wykres w 3D** | Pokaż albo ukryj mały wykres — po ukryciu 3D zajmuje całą wysokość. |
+| **Częstotliwość nad VFO** | Ramka z częstotliwością nad kreską VFO, gdy górny wykres jest ukryty. |
+| **VFO – kolor / grubość / przezroczystość** | Wygląd płaszczyzny VFO w głębi. |
+| **VFO – szerokość tafli** | Cienka kreska, gruba szklana tafla albo szkło szerokości pasma odbioru (filtra). |
+| **Skala S-metra w głębi** | Linijka S1…S9+60 po obu stronach obrazu — od razu widać, jak mocna jest wstęga. |
+| **Skala S – kolor linii S-metra** | Kolor linii, która pokazuje bieżące wskazanie S-metra radia. |
+| **Skala S – linia chowa się za mocniejszymi wstęgami** (3.2, domyślnie wł.) | Linia S-metra znika tylko tam, gdzie zasłania ją bliższa (mocniejsza) wstęga — reszta linii zostaje widoczna. |
+| **Znaki Clustera przy wstędze** | Znaki stacji z DX Clustera przy ich wstęgach; kliknięcie stroi radio. |
+| **Efekt w paśmie odbiornika** | Ozdobny efekt (ogień, lód, iskry) w paśmie, którego słuchasz. |
+| **Zestawy / Pliki / Zeruj / Kopiuj ustawienia** | Zapis i wczytanie własnych ustawień, wymiana plików z kolegami, powrót do domyślnych, tekst ustawień dla autora. |
+
 - 3D wymaga karty graficznej z **WebGL2** (każdy współczesny komputer). Przy widmie ze **sweepu S-metrem** 3D jest niedostępne.
 
 ---
@@ -567,7 +614,7 @@ Przycisk **3D** na pasku nad widmem (obok CENTER/FIX) zamienia wodospad na przes
 - **Widmo:** przycisk **⧉** na pasku widma. Kliknij go albo chwyć i wyciągnij poza okno programu: widmo otworzy się w osobnym oknie, które przeniesiesz na inny monitor. W oknie widma: **⛶** pełny ekran (Esc wychodzi), **⤓** przypięcie z powrotem.
 - **Zakładki prawego panelu:** DX, AUDIO, QMB i LOG mają ten sam przycisk **⧉** na pasku zakładek. Zakładki **TX i EMISJE** zostają w głównym oknie: są w nich przyciski nadawania, a moduły emisji działają zawsze pojedynczo (żeby włączyć inny, trzeba wyłączyć poprzedni).
 - **Magnes:** przeciągnij okno nad jego miejsce w programie (widmo nad pole widma, zakładkę nad prawy panel). Miejsce podświetli się na zielono. Zatrzymaj okno na pół sekundy, a moduł wróci na swoje miejsce. Zamknięcie okna krzyżykiem też go przywraca.
-- **Tablica zakładek:** gdy widmo jest w osobnym oknie, w jego miejscu pojawiają się przyciski „Ułóż tutaj zakładki”. Kliknięte zakładki układają się obok siebie w równych kolumnach, **✕** odkłada zakładkę do prawego panelu. Nic nie układa się samo. Do wyboru są wszystkie zakładki: DX, AUDIO, **TX**, **EMISJE**, QMB, LOG. Tablica jest w głównym oknie, więc nadawanie działa jak w panelu; w kolumnie EMISJE u góry wybierasz moduł (CW, FT8, PSK31…) — nadal działa tylko jeden moduł naraz.
+- **Tablica zakładek:** gdy widmo jest w osobnym oknie, w jego miejscu pojawiają się przyciski „Ułóż tutaj zakładki”. Kliknięte zakładki układają się obok siebie w równych kolumnach, **✕** odkłada zakładkę do prawego panelu. Nic nie układa się samo. Do wyboru są wszystkie zakładki: AUDIO, DX, **PSKR**, **TX**, **EMISJE**, QMB, LOG. Kolumny stoją w kolejności klikania, ale **AUDIO jest zawsze pierwsza** (3.2). Tablica jest w głównym oknie, więc nadawanie działa jak w panelu; w kolumnie EMISJE u góry wybierasz moduł (CW, FT8, FT4, PSK31…) — nadal działa tylko jeden moduł naraz.
 - **Okna modułów nie grają, nie słuchają mikrofonu i nie nadają.** Dźwięk zostaje w głównym oknie, także gdy AUDIO jest w osobnym oknie (suwaki i mierniki działają normalnie). Ustawienia zmienione w jednym oknie od razu widać w drugim.
 - **Zapamiętanie:** program pamięta, które okna były odczepione i gdzie stały. Po ponownym uruchomieniu otwiera je w tych samych miejscach (pełnego ekranu nie przywraca, włącz go przyciskiem ⛶). Przy pierwszym odczepieniu na komputerze z kilkoma monitorami Chrome może zapytać o **zarządzanie oknami**: kliknij „Zezwól”, wtedy okna wracają też na drugi monitor. Zamknięcie głównego okna zamyka wszystkie okna modułów.
 
@@ -628,6 +675,23 @@ Tłumacz mowy rozpoznaje mowę z odbieranego dźwięku (np. rozmowę SSB w obcym
 - Źródłem dźwięku jest **wejście audio radia** wybrane w ⚙ Ustawienia → Audio — bez niego tłumacz nie ma czego słuchać.
 - Usunięcie tłumacza: zamknij program i skasuj folder `%LOCALAPPDATA%\sTRXdr\whisper`.
 - Rozpoznawanie mowy obciąża procesor — na słabszym komputerze wybierz model mniejszy. Najlepiej działa na czystej, głośnej mowie; w szumie i QSB myli się częściej.
+
+### 13.7 PSKR — kto mnie słyszy (3.2)
+
+Zakładka **PSKR** (obok DX) pokazuje, **które stacje na świecie odbierają Twój sygnał**. Dane pochodzą z dwóch darmowych serwisów:
+
+- **PSK Reporter** — raporty z programów cyfrowych (WSJT-X, JTDX, sTRXdr…) dla **FT8, FT4, PSK, RTTY**. Program pyta o nowe raporty **co 5 minut** (o tyle prosi serwis), z ostatniej godziny.
+- **RBN (Reverse Beacon Network)** — automatyczne odbiorniki CW („skimmery”) na całym świecie; raporty **CW** przychodzą **na żywo**.
+
+Jak używać:
+
+1. Wpisz swój znak w ⚙ Ustawienia → Stacja i QRZ (i lokator — wtedy program liczy odległość).
+2. W zakładce **PSKR** kliknij **Włącz**. Program wysyła do tych serwisów **tylko Twój znak**. Wyłączenie zatrzymuje pobieranie. Domyślnie zakładka jest wyłączona.
+3. Zawołaj CQ (FT8, FT4, CW…). Po chwili w tabeli pojawiają się odbiorcy: **UTC** (kiedy Cię słyszał), **Odbiorca** (znak; zielony = skimmer RBN), **dB** (jak mocno Cię słyszy), **km** (odległość od Twojego lokatora), **Pasmo** i emisja, **Kraj**.
+4. **bieżące pasmo / wszystkie** — filtr pasma. Nad tabelą: liczba stacji i najdalsza z nich. Pod przyciskami stan obu serwisów (✓ i godzina ostatnich danych albo błąd).
+5. **🗺 Mapa** — okno mapy świata ze stacjami, które Cię słyszą (dla skimmerów RBN bez lokatora — środek kraju).
+
+Raporty starsze niż 60 minut znikają. Zakładkę PSKR można też odczepić do osobnego okna albo ułożyć na tablicy zakładek (12.7).
 
 ---
 
@@ -693,14 +757,14 @@ Tłumacz mowy rozpoznaje mowę z odbieranego dźwięku (np. rozmowę SSB w obcym
 
 ## 17. Moduły — zakładka EMISJE
 
-Zakładka **EMISJE** w panelu bocznym zawiera moduły: **CW**, **FT8**, **PSK31**, **SSTV**, **FM 10 m**. Aktywny jest **jeden moduł naraz**.
+Zakładka **EMISJE** w panelu bocznym zawiera moduły: **CW**, **FT8**, **FT4**, **PSK31**, **RTTY**, **SSTV**, **FM 10 m**, **WINLINK**. Aktywny jest **jeden moduł naraz** — włączenie innego najpierw wyłącza poprzedni (radio wraca do swoich ustawień).
 
 ![EMISJE — FT8](zrzuty/pl-bok-ft8.png)
 
 Wspólne zasady modułów:
 - **Włącz moduł** — program **zapamiętuje obecne ustawienia radia** i ustawia „Ustawienia modułu” (lista edytowalna: ⚙ Ustawienia → *Ustawienia CW / FT8 / SSTV*, albo przycisk **Ustawienia FT8 / PSK31 / SSTV** w module — **Zapisz** na stałe, **Domyślne**). Lista dotyczy bieżącego radia; dla każdego radia jest osobna.
 - **Wyłącz moduł** — radio wraca do zapamiętanych ustawień (fonia, częstotliwość, moc, PROC / COMP). Gdyby program został przerwany w trakcie (np. brak prądu), przywróci je przy następnym połączeniu.
-- Cyfrowe moduły (FT8, PSK31, SSTV) nadają przez ten sam mechanizm PTT co mikrofon: zgoda na nadawanie, limit czasu, ochrona SWR, **Stop TX**. Nadają tylko, gdy radio jest w trybie **DATA** i źródłem modulacji DATA jest **USB** — jeśli nie, pod panelem pojawia się powód.
+- Cyfrowe moduły (FT8, FT4, PSK31, RTTY, SSTV) nadają przez ten sam mechanizm PTT co mikrofon: zgoda na nadawanie, limit czasu, ochrona SWR, **Stop TX**. Nadają tylko, gdy radio jest w trybie **DATA** i źródłem modulacji DATA jest **USB** — jeśli nie, pod panelem pojawia się powód.
 - **PROC / COMP** radia jest na czas pracy modułu cyfrowego ustawiony na **0** (wył.) i przywracany dopiero przy wyłączeniu modułu — także po Auto TX, „Nadaj”, Stop TX, zmianie mocy i QSY.
 - **Moc:** wyłącznie górnym suwakiem **MOC** programu (nie ma osobnego suwaka mocy w module). Wejście w FT8 ustawia **40 W**, PSK31 — 30 W, SSTV — 25 W (to wartości z „Ustawień modułu”; po wyłączeniu modułu wraca poprzednia moc). **Do potwierdzenia na radiu:** czy radio rzeczywiście ustawia te wartości i czy przywraca poprzednie (ankieta, F8–F12).
 
@@ -722,9 +786,10 @@ Moduł CW działa jak komunikator: **to, co odbierasz, pojawia się jako dymki p
 5. Tryby: **AUTO** — propozycja wpisuje się do pola nadawania (nie nadpisuje tekstu wpisanego ręcznie); **RĘCZNIE** — propozycja jest tylko pokazana, przycisk **do pola** ją wstawia; **MAKRA** — bez propozycji, same makra. **Nic nie jest nadawane samo** — nadaje dopiero **NADAJ** albo **Enter** (z limitem nadawania, watchdogiem i ochroną SWR). **STOP TX** przerywa nadawanie, **WZNÓW** wstawia przerwany tekst z powrotem do pola.
 6. **Dopasuj** (włączone) — Twoja prędkość nadawania dopasowuje się do prędkości korespondenta (8–40 WPM). Suwak **WPM** — ręcznie.
 7. **Szybki log** pod polem nadawania: **Znak**, **Imię**, **Otrz.** (RST otrzymany), **Nad.** (RST nadany), częstotliwość i czas UTC — pola są wypełniane podpowiedziami z rozmowy (można je poprawić); **ZAPISZ** zapisuje QSO, **NOWE** czyści pola. Te same dane są w pasku logu na dole okna.
-8. **Koniec QSO** — w rozmowie pojawia się linia z czasem UTC, znakiem i częstotliwością, program pyta o zapis QSO do logu i zaczyna nową łączność. **⤓ TXT** zapisuje całą rozmowę (wszystkie QSO, odebrane i nadane, separatory, czasy UTC, częstotliwość) do pliku .txt (UTF-8, domyślnie na Pulpicie, nazwa sTRXdr-CW-RRRRMMDD-GGMM.txt). **✕** czyści rozmowę (z potwierdzeniem). Rozmowa jest pamiętana po restarcie programu.
-9. **Makra**: CQ, QRZ?, 5NN, TU, AGN, ?, QTH, 73 — klik wysyła. **Shift+klik** edytuje makro. Zmienne: `{MY}` Twój znak, `{CALL}` znak korespondenta, `{RST}`, `{GRID}`.
-10. **Wyłącz moduł** (albo zamknij program) — radio **wraca do ustawień sprzed CW** (fonia).
+8. **Wypowiedzi** (3.2): odbierany tekst dzieli się na osobne dymki — nowy dymek zaczyna się po dłuższej przerwie, po zakończeniu typu K / KN / BK / SK albo gdy zmieni się nadawca. Program rozpoznaje nadawcę z treści („DE SP5ABC”), z wysokości tonu i z tempa — każda osoba nadaje trochę inaczej, więc rozmowa dwóch stacji nie zlewa się w jeden tekst. Kliknięcie znaku w dymku wpisuje go jako korespondenta.
+9. **Koniec QSO** — w rozmowie pojawia się linia z czasem UTC, znakiem i częstotliwością, program pyta o zapis QSO do logu i zaczyna nową łączność. **⤓ TXT** zapisuje całą rozmowę (wszystkie QSO, odebrane i nadane, separatory, czasy UTC, częstotliwość) do pliku .txt (UTF-8, domyślnie na Pulpicie, nazwa sTRXdr-CW-RRRRMMDD-GGMM.txt). **✕** czyści rozmowę (z potwierdzeniem). Rozmowa jest pamiętana po restarcie programu.
+10. **Makra**: CQ, QRZ?, 5NN, TU, AGN, ?, QTH, 73 — klik wysyła. **Shift+klik** edytuje makro. Zmienne: `{MY}` Twój znak, `{CALL}` znak korespondenta, `{RST}`, `{GRID}`.
+11. **Wyłącz moduł** (albo zamknij program) — radio **wraca do ustawień sprzed CW** (fonia).
 
 #### 17.1.3 CW na FTDX101D i FTDX10 — drugi port USB (Port CW)
 
@@ -771,6 +836,8 @@ Moduł nadaje się do swobodnej rozmowy: piszesz zdania i Enter — tekst jest d
 - **Tryb słabych sygnałów:** progi wykrywania liczone względem szumu (SNR) i szerszy zakres tonu. Włącz, gdy stacja ledwo słychać; przy mocnych sygnałach zostaw wyłączony.
 - **Przed / Za filtrem** — skąd dekoder bierze dźwięk: **przed** filtrami programu (BPF, NR z zakładki AUDIO) czy **za** nimi. Dotyczy **filtrów programu**, nie filtrów radia. Domyślnie „przed” (pełny sygnał); „za” wybierz, gdy węższy filtr programu pomaga odciąć sąsiednią stację.
 - Przy bardzo słabych sygnałach pomaga węższy filtr w radiu i zgodność tonu (ton boczny radia = ton w dekoderze).
+- **Szum i zaniki (3.2):** dekoder lepiej odróżnia znaki od szumu i nie gubi liter, gdy sygnał faluje (QSB). W samym szumie, bez stacji, nie wypisuje przypadkowych liter.
+- **Farnsworth (3.2):** wiele stacji nadaje litery szybko, ale z wydłużonymi przerwami między nimi (np. 25 WPM z przerwami jak przy 15 WPM). Dekoder uczy się, jakie przerwy robi dana stacja, i dzięki temu dobrze stawia odstępy między wyrazami (dawniej taki tekst dzielił się na pojedyncze litery).
 
 ---
 
@@ -812,7 +879,8 @@ Tylko gdy jednocześnie: nadawanie z programu jest włączone, **Auto TX** włą
 #### 17.2.5 Wskazówki
 - Poziom **ALC** przy FT8 powinien być zerowy lub minimalny — za mocny sygnał z komputera zniekształca. Zmniejsz poziom modulacji USB w radiu (FT-710 USB MOD GAIN, IC-7300 USB MOD Level) albo moc.
 - Wywołuj stacje z dobrym SNR. Nadawaj na wolnej częstotliwości.
-- Dekoder (ft8_lib) odbiera mniej najsłabszych stacji niż WSJT-X (w testach ok. 60% dekodów WSJT-X), ale wszystkie dobrze słyszalne.
+- **Dwie rundy dekodowania (3.2):** po pierwszym przejściu program „odejmuje” odebrane stacje z nagrania okresu i szuka jeszcze raz — wtedy wychodzą słabe stacje schowane obok mocnych. W testach na 77 nagraniach: o ok. 13% więcej dekodów (ok. 70% tego, co dekoduje WSJT-X), żadna wcześniej odbierana stacja nie zginęła, a dekodowanie mieści się w czasie przed Twoim nadawaniem.
+- **Raport SNR** (3.2) liczony jak w WSJT-X — także mocne stacje dostają prawdziwy raport (dawniej wszystkie silne miały ok. −08).
 
 ### 17.3 PSK31
 
@@ -853,6 +921,7 @@ EMISJE → **RTTY** (45,45 Bd, przesuw 170 Hz, kod ITA2). RTTY używa tych samyc
 3. **REV** — odwrócona polaryzacja (Mark ↔ Space), gdy tekst jest nieczytelny. **USOS** — po spacji powrót na litery (standard).
 4. Nadawanie: wpisz tekst albo kliknij **makro** (prawy klik = edycja; `{MY}` = mój znak, `{DX}` = korespondent). Obowiązują watchdog PTT i limit czasu TX.
 5. **Do logu** — zapis QSO z emisją RTTY (RST 599).
+6. **Zaniki tonu (3.2):** gdy jeden z tonów (Mark albo Space) na chwilę słabnie albo znika (zaniki na długich trasach), dekoder sam się do tego dostosowuje (ATC) — mniej błędnych liter.
 
 ### 17.7 Winlink
 
@@ -866,6 +935,17 @@ EMISJE → **WINLINK** — poczta radiowa przez **Pat** (klient) i **ardopcf** (
 Polskie litery w treści są zamieniane na łacińskie (Winlink używa ISO-8859-1). Inny moduł, wyłączenie modułu albo zamknięcie programu kończą Pat i ardopcf.
 
 ---
+
+### 17.8 FT4 (3.2)
+
+**FT4** to szybsza siostra FT8: te same komunikaty (znak, lokator, raport, RR73), ale okresy trwają **7,5 s** zamiast 15 s, więc łączność jest dwa razy szybsza. Używana w zawodach i przy dobrych warunkach; sygnał jest szerszy (ok. 90 Hz) i potrzebuje trochę silniejszego odbioru niż FT8.
+
+1. Zakładka **EMISJE → FT4 → Włącz moduł**. Program zapamiętuje ustawienia radia, ustawia je jak do FT8 (te same **Ustawienia FT8**: DATA-U, modulacja z USB, PROC wył., moc z ustawień modułu) i **przestraja radio na częstotliwość FT4 bieżącego pasma**: **3,575 · 7,0475 · 10,140 · 14,080 · 18,104 · 21,140 · 24,919 · 28,180 · 50,318 MHz** (na 160 i 60 m radio zostaje na swojej częstotliwości).
+2. Panel FT4 wygląda i działa jak FT8 (17.2): lista dekodów, mały wodospad, **CQ**, **Auto TX**, **Dalej**, **Wróć do CQ**, **Stop TX**, TX Hz, okres parz. / nieparz., makra. Te same zabezpieczenia: zgoda na nadawanie, NTP, tryb DATA, watchdog emisji i obecności operatora.
+3. Łączność zapisuje się w logu z emisją **FT4** (w pliku ADIF jako MFSK / FT4, jak wymaga standard).
+4. **Wyłącz moduł** — radio wraca do ustawień i częstotliwości sprzed FT4. Włączenie FT8 (albo innego modułu) przy włączonym FT4 najpierw wyłącza FT4.
+
+FT8 i FT4 korzystają z jednego panelu — zakładka, którą wybierzesz, decyduje, który moduł włącza przycisk **Włącz moduł**.
 
 ## 18. Zawody i Cabrillo
 
@@ -1082,9 +1162,9 @@ Program ukrywa w interfejsie funkcje, których dane radio nie ma lub których ni
 | Zakres 11 m (27 MHz) | wg radia | wg radia | radio może nie nadawać poza pasmami amatorskimi — to ograniczenie radia |
 | Meter VDD / IDD | tak | tak | tak |
 
-**Radia beta i Hamlib (skrót):**
+**Radia FTDX10, FTDX3000, IC-7300MK2, IC-7610 i Hamlib (skrót):**
 
-| Obszar | FTDX10 *(beta)* | FTDX3000 *(beta)* | IC-7300MK2 *(beta)* | IC-7610 *(beta)* | Hamlib |
+| Obszar | FTDX10 | FTDX3000 | IC-7300MK2 | IC-7610 | Hamlib |
 |---|---|---|---|---|---|
 | Połączenie | CAT, 38400, Enhanced COM | CAT, Enhanced COM | CI-V, adres B6h | CI-V, adres 98h | rigctld (własny lub host:port) |
 | Widmo | **brak po USB** — zewnętrzny SDR (np. sprzętowe wyjście IF) / sweep | zewnętrzny SDR (IF / RX OUT) / sweep | z radia (CI-V 27) | z radia (CI-V 27) | brak — SDR / sweep |
@@ -1475,11 +1555,11 @@ Fałszywy alarm — jak przywrócić plik i dodać wyjątek: rozdział 25.
 
 Zajrzyj do tabeli objawów (24.1). Jeśli to nie pomoże, zgłoś problem (24.2) i dołącz dziennik w ZIP (24.3) — napisz krok po kroku, co kliknąłeś i co się stało.
 
-## 29. Wersja na Linuksa (beta)
+## 29. Wersja na Linuksa
 
 Wersja na Linuksa działa tak samo jak na Windows: ten sam interfejs, CAT / CI-V, dźwięk z karty USB, widmo i wodospad, moduły, log, praca zdalna i aktualizacja. Różnią się tylko instalacja i uprawnienia do USB.
 
-Wersja na Linuksa jest **wersją beta**: działa, ale jest mniej przetestowana niż wersja na Windows. Błędy zgłaszaj autorowi (24.2) z dziennikiem `sTRXdr-diag.txt`.
+Wersja na Linuksa ma te same funkcje co wersja na Windows (od 3.2.0 bez oznaczenia beta). Błędy zgłaszaj autorowi (24.2) z dziennikiem `sTRXdr-diag.txt`.
 
 ### 29.1 Wymagania
 
@@ -1489,9 +1569,9 @@ Wersja na Linuksa jest **wersją beta**: działa, ale jest mniej przetestowana n
 
 ### 29.2 Uruchomienie
 
-1. Pobierz `sTRXdr-3.0.2-beta-x86_64.AppImage` ze strony programu (strxdr.netlify.app).
-2. Nadaj plikowi prawo uruchamiania: `chmod +x sTRXdr-3.0.2-beta-x86_64.AppImage` (albo w menedżerze plików: Właściwości → Zezwól na wykonywanie pliku).
-3. Uruchom: `./sTRXdr-3.0.2-beta-x86_64.AppImage`. FUSE nie jest potrzebny.
+1. Pobierz `sTRXdr-3.2.0-x86_64.AppImage` ze strony programu (strxdr.netlify.app).
+2. Nadaj plikowi prawo uruchamiania: `chmod +x sTRXdr-3.2.0-x86_64.AppImage` (albo w menedżerze plików: Właściwości → Zezwól na wykonywanie pliku).
+3. Uruchom: `./sTRXdr-3.2.0-x86_64.AppImage`. FUSE nie jest potrzebny.
 4. Dalej tak samo jak w rozdziale 4: wybór transceivera, ⚙ Ustawienia → CAT (port, np. `/dev/ttyUSB0`) i Audio.
 
 Program kończy pracę razem z zamknięciem swojego okna.
@@ -1588,11 +1668,11 @@ Aplikacja na Wear OS jest nowa. Jeśli coś nie działa na Twoim zegarku, zgło�
 
 ---
 
-## 31. Wersja na macOS (beta)
+## 31. Wersja na macOS
 
 Wersja na macOS działa tak samo jak na Windows: ten sam interfejs, CAT / CI-V, dźwięk z karty USB, widmo i wodospad (także FT-710), moduły CW, FT8, PSK31, SSTV i FM 10 m, log, praca zdalna i aktualizacja. To jedna aplikacja dla komputerów Mac z procesorem **Intel** i **Apple M**.
 
-Wersja na macOS jest **wersją beta**: autor nie ma Maca, więc nie została jeszcze sprawdzona na prawdziwym komputerze z transceiverem. Błędy zgłaszaj autorowi (24.2) z dziennikiem `sTRXdr-diag.txt` (31.4) i opisem modelu Maca oraz wersji macOS.
+Wersja na macOS (od 3.2.0 bez oznaczenia beta) jest budowana tak samo jak pozostałe; autor nie ma Maca, więc szczególnie prosi o informacje, jak działa u Ciebie. Błędy zgłaszaj autorowi (24.2) z dziennikiem `sTRXdr-diag.txt` (31.4) i opisem modelu Maca oraz wersji macOS.
 
 ### 31.1 Wymagania
 
@@ -1602,7 +1682,7 @@ Wersja na macOS jest **wersją beta**: autor nie ma Maca, więc nie została jes
 
 ### 31.2 Instalacja
 
-1. Pobierz `sTRXdr-3.0.2-macOS-beta.zip` ze strony programu (strxdr.netlify.app).
+1. Pobierz `sTRXdr-3.2.0-macOS.zip` ze strony programu (strxdr.netlify.app).
 2. Rozpakuj zip i przeciągnij **sTRXdr** do folderu **Programy** (Applications). Aplikacja musi leżeć w Programach, a nie w Pobranych — inaczej nie zadziała wbudowana aktualizacja.
 
 ### 31.3 Pierwsze uruchomienie
@@ -1631,7 +1711,7 @@ Wystarczy raz; kolejne wersje pobrane przez wbudowaną aktualizację nie pytają
 
 - **Sprawdź aktualizacje** (⚙ Ustawienia → Wersja) pobiera nową wersję i podmienia aplikację w Programach.
 - Instalator i sterowniki Windows z rozdziałów 3 i 6 nie są potrzebne.
-- Winlink i tłumacz mowy (pobierane z programu) w wersji beta na macOS nie są dostępne.
+- Winlink i tłumacz mowy (pobierane z programu) w wersji na macOS nie są dostępne.
 - Okno programu to okno przeglądarki; sTRXdr nie pokazuje własnej ikony w Docku.
 
 ---

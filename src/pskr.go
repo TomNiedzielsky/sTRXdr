@@ -46,6 +46,7 @@ type pskrSvc struct {
 	reps  map[string]*HeardRep
 	st    map[string]SrcState
 	stop  chan struct{}
+	me    string // znak, o który pytamy
 	dirty bool
 	bcast func(v any)
 }
@@ -127,7 +128,7 @@ func (p *pskrSvc) Apply() {
 		return
 	}
 	stop := make(chan struct{})
-	p.stop = stop
+	p.stop, p.me = stop, call
 	p.st = map[string]SrcState{"pskr": {St: "connecting"}, "rbn": {St: "connecting"}}
 	p.dirty = true
 	p.mu.Unlock()
@@ -140,6 +141,8 @@ func (p *pskrSvc) Apply() {
 	go p.pollPSKR(stop, call)
 	go p.rbn(stop, call)
 }
+
+func (p *pskrSvc) call() string { p.mu.Lock(); defer p.mu.Unlock(); return p.me }
 
 // loop: rozsyła zmiany najwyżej co 2 s (RBN potrafi dać kilkadziesiąt spotów naraz).
 func (p *pskrSvc) loop() {

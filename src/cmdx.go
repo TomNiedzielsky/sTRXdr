@@ -469,6 +469,9 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 			set(&cc.Station.Pwr, l.Pwr, 6)
 			set(&cc.Station.WX, l.WX, 24)
 		})
+		if l.Call != nil && getConfig().Pskr.On && pskr.call() != myCall() {
+			pskr.Apply() // 3.2.0: PSKR pyta o nowy znak
+		}
 		reply(toast("saved", ""))
 	case "lookupTest":
 		if !local() {
