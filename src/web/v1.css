@@ -135,8 +135,8 @@ table.conf td{padding:2px 6px}table.conf input{width:100%}
 #bkList .bk{display:flex;gap:8px;align-items:center;padding:3px 0;border-top:1px solid var(--line);font-size:12px}
 #wzBody{min-height:180px;font-size:13px}
 #wzBody select{width:100%}
-@media (max-width:1500px){.info.top{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:1100px){.logbar{grid-template-columns:1fr}.logbar .dock,.pttbox{border-left:0;padding-left:0}}
+body.w1500 .info.top{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.w1100 .logbar{grid-template-columns:1fr}body.w1100 .logbar .dock,body.w1100 .pttbox{border-left:0;padding-left:0}
 /* 1.0.3: druga linia paska widma – wszystkie kontrolki widma ZAWSZE w jednej linii (bez zawijania),
    każda kontrolka z etykietą tuż obok, grupy rozdzielone separatorem; przy wąskim oknie kontrolki się zagęszczają. */
 .bar.bar2{flex:none;flex-wrap:nowrap;gap:0;min-width:0;overflow:hidden;container-type:inline-size;container-name:sbar}

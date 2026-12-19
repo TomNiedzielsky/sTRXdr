@@ -262,14 +262,14 @@ window.splitMark={on:false};
 window.splitClick=hz=>{send({cmd:"tuneB",hz});if((X().ST||"").slice(-1)!=="1")catSet("ST1;");showToast(lx("splitOn")+" "+(hz/1e6).toFixed(4)+" MHz")};
 
 // ---------------- Linie podziału: widmo/wodospad i panel boczny; skala interfejsu ----------------
-function applyLayout(){const r=document.documentElement.style;r.setProperty("--logh",P.logH?P.logH+"px":"auto");r.setProperty("--specfr",P.specFr);r.setProperty("--sidew",P.sideW+"px");document.body.style.zoom=(P.uiScale/100)}
+function applyLayout(){const r=document.documentElement.style;r.setProperty("--logh",P.logH?P.logH+"px":"auto");r.setProperty("--specfr",P.specFr);r.setProperty("--sidew",P.sideW+"px");applyZoom()}
 applyLayout();
 {let drag=null;
  $("splitH").addEventListener("pointerdown",e=>{drag={k:"spec",y:e.clientY,v:P.specFr,h:$("specWrap").parentElement.clientHeight};e.target.setPointerCapture(e.pointerId)});
  $("sideH").addEventListener("pointerdown",e=>{drag={k:"side",x:e.clientX,v:P.sideW};e.target.setPointerCapture(e.pointerId)});
  $("splitL").addEventListener("pointerdown",e=>{drag={k:"log",y:e.clientY,v:P.logH||$("logbar").offsetHeight};e.target.setPointerCapture(e.pointerId)});
  $("splitL").addEventListener("dblclick",()=>{P.logH=0;applyLayout();save()});
- window.addEventListener("pointermove",e=>{if(!drag)return;const z=P.uiScale/100;
+ window.addEventListener("pointermove",e=>{if(!drag)return;const z=uiZoom();
    if(drag.k==="log"){P.logH=Math.round(Math.max(60,Math.min(520,drag.v-(e.clientY-drag.y)/z)));applyLayout();return}
    if(drag.k==="spec")P.specFr=Math.max(15,Math.min(85,drag.v+(e.clientY-drag.y)/z/drag.h*100));else P.sideW=Math.max(260,Math.min(900,drag.v-(e.clientX-drag.x)/z));applyLayout()});
  window.addEventListener("pointerup",()=>{if(drag){drag=null;save()}});}
@@ -327,7 +327,7 @@ document.querySelectorAll("[title]").forEach(e=>{e.dataset.tip=e.title;e.removeA
 {let tT=0,tEl=null;const tip=$("tip");
  document.addEventListener("mouseover",e=>{if(e.target.closest&&e.target.closest("#cwChat abbr")){clearTimeout(tT);tEl=null;return} // skróty CW: osobna, szybka podpowiedź niżej
   const el=e.target.closest("[id],[data-tip]");if(el===tEl)return;tEl=el;clearTimeout(tT);tip.style.display="none";if(!el||P.tips===false)return;
-   tT=setTimeout(()=>{const t=el.dataset.tip||((TIPS[P.lang]||{})[el.id]||TIPS.en[el.id]||TIPS.pl[el.id]);if(!t)return;tip.textContent=t;tip.style.display="block";const r=el.getBoundingClientRect(),z=P.uiScale/100;
+   tT=setTimeout(()=>{const t=el.dataset.tip||((TIPS[P.lang]||{})[el.id]||TIPS.en[el.id]||TIPS.pl[el.id]);if(!t)return;tip.textContent=t;tip.style.display="block";const r=el.getBoundingClientRect(),z=uiZoom();
      let x=r.left*z,y=r.bottom*z+6;if(y+60>innerHeight)y=r.top*z-tip.offsetHeight-6;tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-4,x))+"px";tip.style.top=Math.max(4,y)+"px"},2000)});
  document.addEventListener("mousedown",()=>{clearTimeout(tT);tip.style.display="none"});}
 
@@ -337,7 +337,7 @@ document.querySelectorAll("[title]").forEach(e=>{e.dataset.tip=e.title;e.removeA
 // wyłączały też słownik. Teraz: 250 ms, pozycja od kursora myszy, odporne na przerysowanie, klik/dotyk też.
 {const tip=$("tip"),chat=$("cwChat");let cur=null,tm=0,mx=0,my=0;
  const txt=a=>{const w=a.textContent.trim(),x=abbr[w.toUpperCase()];return x?cwTipText(w,x,P.lang==="pl"?"pl":"en"):(a.dataset.tip||"")};
- const place=()=>{const z=(P.uiScale||100)/100;let x=mx+12,y=my+18;const w=tip.offsetWidth*z,h=tip.offsetHeight*z;
+ const place=()=>{const z=uiZoom();let x=mx+12,y=my+18;const w=tip.offsetWidth*z,h=tip.offsetHeight*z;
    if(y+h+6>innerHeight)y=my-h-10;x=Math.min(innerWidth-w-4,x);tip.style.left=Math.max(4,x)/z+"px";tip.style.top=Math.max(4,y)/z+"px"};
  const show=a=>{const t=txt(a);if(!t)return;tip.textContent=t;tip.style.display="block";place()};
  const hide=()=>{cur=null;clearTimeout(tm);tip.style.display="none"};

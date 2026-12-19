@@ -155,12 +155,6 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   lastRx 168 s). Trop: port USB (B) (fabrycznie RTTY Decode) zamiast USB (A) = CI-V. Poproszony o drugi port (`…1101`). **Potwierdził 18.12: port 1101 (USB A, 0C26:0052) – częstotliwość działa, wodospadu nadal brak.** Parser ramek MK2 sprawdzony testem `drv_ic7300_scope_test.go` (475 pkt OK) → radio najpewniej nie wysyła 27 00; prośba do Pawła: CI-V Transceive = ON, widmo widoczne na ekranie radia. Auto-wybór portu: bez zapisanego portu program już wybiera …1101 (sortowanie nazw) – zmiana niepotrzebna. Paweł: Transceive ON – nadal brak widma; **MENU radia znika po ~0,5 s przy połączonym programie** → poprawione: ponowienie co 2 s wysyła tylko 27 11 01 (bez 27 10 01 „Scope ON”). Atrapa MK2: w odpytywaniu same odczyty. Czekamy na `~/Library/Application Support/sTRXdr/sTRXdr-diag.txt` (surowe bajty z 2 min po połączeniu). **Decyzja Tomka 18.12: bez budowy wersji testowej, dopóki nie przyjdzie ten dziennik.** **Dziennik przyszedł 18.12 – PRZYCZYNA ZNALEZIONA:** radio wysyła widmo (11 części), ale w trybie SCROLL-C (02) podaje krawędzie (14,137–14,337 MHz), a program brał je za środek+span → zakres ujemny → odrzucone. Poprawka w `scopeData` (SCROLL-C = krawędzie, chyba że druga liczba < pierwszej), test z prawdziwą ramką `TestIC7300MK2ScrollCEdges`. To samo dotyczyłoby IC-7300 w SCROLL-C. **Paweł potwierdził 18.12: po przełączeniu widma w radiu na CENTER wodospad „działa elegancko” (3.0.5) – przyczyna potwierdzona; poprawka SCROLL-C trafi do następnej wersji.**
   Jeśli potwierdzi – auto-wybór portu A dla MK2 na macOS (z testem). Instrukcje producenta pobieramy z rigreference.com / northcom.se (hosty dodane do środowiska
   „sTRXdr”), trzymamy poza repo (scratchpad).
-- **Otwarte zgłoszenia (zamknięte 18.12, zapis historyczny):** FT-710 wyłącza się (zgł. 2) – czekamy na dziennik użytkownika (`2. User Jakis\ustalenia.txt`).
-  macOS mikrofon: poprawione w 3.0.5 (Info.plist + podpis ad hoc); **plan B czeka na zgodę Tomka**: uruchamianie okna
-  przez `open -n -a` (commit 1648361), najpierw test SQ7OTH – tylko jeśli problem wróci.
-  PSK31 TX na FTDX101D/FTDX10: w kodzie = FT8 (test `TestFTDXPSKLikeFT8`); Tomek ma sprawdzić na radiu, czy FT8 nadaje,
-  karta TX = „USB Audio CODEC”, MOD SOURCE/REAR SELECT = USB.
-  Na liście kontrolnej 3.1.0: przemiennik FM 10 m na Icomie (poprawka 3.0.5, test `drv_ic7300_rpt_test.go`).
 
 ## Plan dalej
 
@@ -187,6 +181,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   instrukcje PL/EN 6.3; testy (też prawdziwy `rigctl` 4.5.5, apt `libhamlib-utils`). **Do sprawdzenia przez Tomka: JTDX/WSJT-X + FT-710
   (Test CAT, Test PTT na sztucznym obciążeniu, split Fake It i Rig), potem M. Klein (IC-7300, JTDX + Log4OM).**
   **Suwak proporcji VFO (prośba Tomka 19.12, zrobione):** Ustawienia → Wygląd „Wielkość VFO-A ↔ VFO-B” – środek = oba 32 px (maksimum), na boki maleje jeden (do 14 px), domyślnie 28 = jak dotąd (32/24 px); `web/vfosize.js`, „Zeruj wygląd” wraca do 28.
+  **Mniejsze ekrany (zgoda Tomka 19.12, zrobione):** program układa się jak na dużym ekranie (baza 1600×860) i równo pomniejsza (`web/autoscale.js`); Full HD bez zmian; „Skala interfejsu” = ręczna poprawka; okna modułów bez pomniejszania. Sprawdzone 1920/1440/1366/1280 – bez przewijania w bok.
   Pomysł Tomka: **auto RF Gain** (obcina zbędny szum) – do omówienia po zestawach.
   Pomysł Tomka 18.12: **konsola użytkowników** (znaki, udostępnione zestawy, proste wiadomości) – po 3.2; zacząć od galerii zestawów.
 - **3.2.0 – zakres (decyzja Tomka 18.12, „to kolejna wersja”):** (1) czarna skrzynka (zrobione, commit af208ef);

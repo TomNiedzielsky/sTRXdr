@@ -221,13 +221,13 @@ select.ell{flex:1 1 220px;min-width:0;max-width:100%;width:100%;text-overflow:el
 .mbox h3{margin:4px 0 10px;color:var(--amber)}
 table.keys{border-collapse:collapse;font-size:12px}table.keys td{padding:3px 10px;border-top:1px solid var(--line)}
 kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px;background:var(--panel2);font-family:inherit}
-@media (max-width:1250px){.meters{min-width:0;grid-template-columns:repeat(3,minmax(70px,1fr))}aside{width:300px}}
+body.w1250 .meters{min-width:0;grid-template-columns:repeat(3,minmax(70px,1fr))}body.w1250 aside{width:300px}
 /* v0.3: nagłówek w jednej linii (bez zawijania przy 1366–1600 px) */
 header{flex-wrap:nowrap;min-width:0}
 header .chip{white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
 header .seg button,header .btn{white-space:nowrap}
-@media (max-width:1600px){header .sub{display:none}header .chip{max-width:180px}header .btn,header .seg button{padding-left:8px;padding-right:8px}}
-@media (max-width:1250px){header{flex-wrap:wrap}}
+body.w1600 header .sub{display:none}body.w1600 header .chip{max-width:180px}body.w1600 header .btn,body.w1600 header .seg button{padding-left:8px;padding-right:8px}
+body.w1250 header{flex-wrap:wrap}
 /* sTRXdr */
 .beta{display:inline-block;margin-left:6px;padding:0 5px;border:1px solid var(--amber);border-radius:3px;color:var(--amber);font-size:9px;font-weight:700;letter-spacing:1px;line-height:14px;vertical-align:middle}
 .gpl{font-size:9px;color:var(--dim);opacity:.5;text-decoration:none;margin-right:4px}.gpl:hover{opacity:1}
