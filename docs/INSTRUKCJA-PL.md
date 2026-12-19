@@ -521,6 +521,7 @@ Na widmie: **czerwony kursor** = częstotliwość VFO; **jaśniejsze pole przy k
 - **Kolor akcentu** — kolor przycisków, wskaźników i podświetleń.
 - **Suwak ciemny ↔ jasny + kolor bazowy** — jeden suwak ustawia jasność całego interfejsu od ciemnego do jasnego; kolor bazowy nadaje mu odcień. Zakres suwaka jest ograniczony tak, że tekst **pozostaje czytelny**. Dotyczy też tarczy S-metra.
 - **Peak Hold z kolorami** — ślad szczytów (PEAK, 12.4) ma własny kolor (⚙ Wygląd → *kolor Peak Hold*). Możesz też włączyć **szczyty-kropki**: nad widmem pojawiają się małe kropki wskazujące najwyższe szczyty, które opadają powoli — łatwo zauważyć krótkie, słabe sygnały.
+- **Wielkość VFO-A ↔ VFO-B** (3.2) — suwak proporcji wyświetlaczy częstotliwości: na środku obie cyfry są równe, w lewo większy VFO-A, w prawo większy VFO-B (jeden rośnie, drugi maleje). Domyślnie lekko w lewo — jak dotąd. Podwójne kliknięcie suwaka wraca do domyślnego.
 - **Zeruj wygląd** — przycisk przywracający **wszystkie** kolory i ustawienia wyglądu do fabrycznych (ciemny motyw, domyślne tło, akcent i Peak Hold). Nie rusza ustawień radia, audio ani logu. Gdy „popsujesz kolory” — to jest pierwszy krok (28.11).
 - Przełączniki **PL / ENG** i **motyw ciemny / jasny** są w oknie głównym; wygląd zapamiętuje się na stałe razem z ustawieniami.
 

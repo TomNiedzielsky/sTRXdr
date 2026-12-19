@@ -59,6 +59,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Winlink | `winlink*.go`; UI `web/winlink.js` |
 | DX Cluster, mapa, dane korespondenta | `cluster.go` (spoty, źródła), `clusterparse.go` (parsery), `dxmap.go`, `lookup.go`, `cty.dat` |
 | Log QSO, ADIF, zawody | `logbook.go`, `logbook210.go`, `contest.go` |
+| Suwak proporcji VFO-A ↔ VFO-B (3.2.0, Ustawienia → Wygląd, `P.vfoSz`, domyślnie 36) | `web/vfosize.js` (zmienne CSS `--fA/--fB/--cA/--cB` w `web/v1.css`); test `testdata/vfosize_test.js` |
 | Widmo 3D (3.1.0, WebGL2) | `web/spec3d.js` (okno regulacji `web/spec3dui.js`, skala S `web/spec3dsm.js`) (haki w `app.js`: `wfPush`, `loop`, `buildLUT`); test `testdata/spec3d_test.js` |
 | Odczepiane moduły (3.1.0: okno `?mod=spec`, magnes, pełny ekran) | `web/modwin.js`, `web/modboard.js` (tablica zakładek w miejscu widma), `web/modwin.css`; strażnicy audio/PTT w `web/panel.js` (`MODV`); test `testdata/modwin_test.js` |
 | Czarna skrzynka (60 s odbioru, odsłuch bez live, zabezpieczone nagrania z opisem) | bufor `audio.go` (`BlackBox`), `blackbox.go` (`/api/bb/…`); UI `web/blackbox.js`, wyciszenie `bbMute` w `web/dsp-worklet.js`; testy `blackbox_test.go`, `testdata/blackbox_test.js` |

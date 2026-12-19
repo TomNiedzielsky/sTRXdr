@@ -26,3 +26,11 @@ Object.assign(window.TX.it,{"csH":"Server CAT per altri programmi","csOn":"Attiv
 Object.assign(window.TX.fr,{"csH":"Serveur CAT pour d’autres programmes","csOn":"Activer le serveur CAT (Hamlib NET rigctl)","csPort":"Port TCP","csHint":"JTDX, WSJT-X, Log4OM et autres : radio « Hamlib NET rigctl », adresse 127.0.0.1:4532, PTT : CAT. Le programme pilote la radio via sTRXdr – le spectre reste. L’émission doit être activée dans Paramètres → Émission. Cet ordinateur uniquement.","csRun":"En marche : 127.0.0.1:{p} · programmes connectés : {n}","csErr":"Impossible d’ouvrir le port {p} (utilisé par un autre programme, p. ex. rigctld) : {e}"});
 Object.assign(window.TX.es,{"csH":"Servidor CAT para otros programas","csOn":"Activar servidor CAT (Hamlib NET rigctl)","csPort":"Puerto TCP","csHint":"JTDX, WSJT-X, Log4OM y otros: radio «Hamlib NET rigctl», dirección 127.0.0.1:4532, PTT: CAT. El programa controla la radio a través de sTRXdr – el espectro se mantiene. La transmisión debe estar activada en Ajustes → Transmisión. Solo este ordenador.","csRun":"En marcha: 127.0.0.1:{p} · programas conectados: {n}","csErr":"No se puede abrir el puerto {p} (lo usa otro programa, p. ej. rigctld): {e}"});
 Object.assign(window.TX.pt,{"csH":"Servidor CAT para outros programas","csOn":"Ativar servidor CAT (Hamlib NET rigctl)","csPort":"Porta TCP","csHint":"JTDX, WSJT-X, Log4OM e outros: rádio «Hamlib NET rigctl», endereço 127.0.0.1:4532, PTT: CAT. O programa controla o rádio através do sTRXdr – o espetro mantém-se. A transmissão tem de estar ativada em Configurações → Transmissão. Só este computador.","csRun":"A funcionar: 127.0.0.1:{p} · programas ligados: {n}","csErr":"Não é possível abrir a porta {p} (usada por outro programa, p. ex. rigctld): {e}"});
+// 3.2.0: suwak proporcji VFO (vfosize.js)
+Object.assign(window.TX.de,{"vfoSz": "Größe VFO-A ↔ VFO-B"});
+Object.assign(window.TX.ar,{"vfoSz": "حجم VFO-A ↔ VFO-B"});
+Object.assign(window.TX.ru,{"vfoSz": "Размер VFO-A ↔ VFO-B"});
+Object.assign(window.TX.it,{"vfoSz": "Dimensione VFO-A ↔ VFO-B"});
+Object.assign(window.TX.fr,{"vfoSz": "Taille VFO-A ↔ VFO-B"});
+Object.assign(window.TX.es,{"vfoSz": "Tamaño VFO-A ↔ VFO-B"});
+Object.assign(window.TX.pt,{"vfoSz": "Tamanho VFO-A ↔ VFO-B"});
