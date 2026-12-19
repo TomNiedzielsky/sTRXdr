@@ -71,7 +71,7 @@ ok(S3D0.s3GridZ===3&&S3D0.s3GridX===3&&S3D0.s3Anch==="back","siatka 3 warstwy ×
   ok(gap,"sklejanie 30 > pamięć 5: przerwa 20 wierszy wypełniona");ok(s.tr.length===1&&row(true)[24]===z0,"po przerwie ta sama stacja i głębokość");
   for(let r=0;r<31;r++)row(false);ok(s.tr.length===0,"po sklejaniu stacja zapomniana")}
 // kolejne opcje testowe – domyślnie wyłączone; VFO domyślnie jak dotąd (płaszczyzna przez całą głębię)
-ok(S3D0.s3Far===0&&S3D0.s3Mtn===0&&S3D0.s3Lbl==="off"&&S3D0.s3Drag==="on"&&S3D0.s3VfoP==="plane","opcje: oddal/góry/znaki wył., mysz wł., VFO tafla");
+ok(S3D0.s3Far===0&&S3D0.s3Mtn===0&&S3D0.s3Lbl==="on"&&S3D0.s3Drag==="on"&&S3D0.s3VfoP==="plane","opcje: oddal/góry wył., znaki Clustera wł. (19.12), mysz wł., VFO tafla");
 // znak Clustera przy wstędze: głębokość śladu stacji pod częstotliwością spotu
 {const {s3TrackAt}=require("../web/spec3d.js");const s={tr:[{a:10,b:14,t:.8},{a:40,b:42,t:.3}]};
   ok(s3TrackAt(s,12)===.8&&s3TrackAt(s,43)===.3&&s3TrackAt(s,25)===-1,"ślad pod spotem")}
@@ -100,4 +100,17 @@ st={tr:[]};{const q=row(()=>{for(let i=30;i<40;i++)bins[i]=210;for(let i=52;i<62
 {const {s3SpotAt}=require("../web/spec3d.js");const a={c:"SP9X",f:7074300},b={c:"DL1A",f:7080000};
   const R=[{x:100,y:50,w:40,h:14,s:a},{x:300,y:80,w:40,h:14,s:b}];
   ok(s3SpotAt(R,120,57)===a&&s3SpotAt(R,339,93)===b&&s3SpotAt(R,200,57)===null&&s3SpotAt([],1,1)===null,"klik w znak 3D")}
+// 19.12 (prośby Tomka): ramka częstotliwości nad VFO przy samym 3D, lustrzana skala S, znaki Clustera bez wstęgi na górze
+{const m=require("../web/spec3d.js"),src=require("fs").readFileSync(__dirname+"/../web/spec3d.js","utf8");
+ ok(m.s3FmtHz(7074000)==="7.074.000"&&m.s3FmtHz(14195050)==="14.195.050"&&m.s3FmtHz(475500)==="0.475.500","częstotliwość jak na wyświetlaczu");
+ const o=m.S3OPT.find(x=>x.k==="s3VfoF");ok(o&&o.d==="on"&&!o.h,"opcja „Częstotliwość nad VFO” w oknie, domyślnie wł.");
+ ok(/function vfoFreqOn\(\)\{return P\.s3Graph==="off"&&P\.s3VfoF!=="off"\}/.test(src),"ramka tylko bez górnego wykresu");
+ const pl=36,pw=1636,xl=pl+(pw-pl)*.2;ok(Math.abs(m.s3Mirror(xl,pl,pw)-(pl+(pw-pl)*.8))<1e-9,"lustro 20% → 80%");
+ ok(/setLineDash/.test(src.slice(src.indexOf("function smScale"),src.indexOf("let lblRects"))),"pozioma linia łączy znaki S");
+ {const R=[{x:100,y:4,w:80,h:17}],y1=m.s3Bump(R,120,4,50,14,4);R.push({x:120,y:y1,w:50,h:14});const y2=m.s3Bump(R,130,4,50,14,4);
+  ok(y1===36&&y2===52&&m.s3Bump(R,400,4,50,14,4)===4,"znaki i ramka VFO nie nachodzą – piętro niżej");
+  ok(m.s3Bump([{x:0,y:0,w:999,h:999}],10,4,20,14,3)===4+3*16,"najwyżej n pięter")}
+ ok(/let px=x,py=y0;if\(t>=0\)\[px,py\]=s3Proj/.test(src)&&!/if\(t<0\)continue/.test(src),"znak bez wstęgi nie znika – idzie na górę");
+ ok(/if\(!P\.s3LblV2\)\{P\.s3Lbl="on";P\.s3LblV2=1\}/.test(src),"znaki Clustera włączone raz wszystkim");
+ const app=require("fs").readFileSync(__dirname+"/../web/app.js","utf8");ok(/S3D\.spotAt\(evX\(e,el\),evY\(e,el\)\);if\(s3\)\{spotClick\(s3\)/.test(app)&&/function spotClick\(s\)\{[\s\S]{0,200}send\(\{cmd:"mode"/.test(app),"klik w znak = częstotliwość i emisja spotu")}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("spec3d OK");

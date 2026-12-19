@@ -545,12 +545,13 @@ The **3D** button on the bar above the spectrum (next to CENTER/FIX) turns the w
 - **3D bar** (appears when 3D is on): depth, threshold, VFO look, effect in the receiver passband (fire / ice / sparks).
 - **⚙ 3D — 3D adjustments:** all settings in one window, with the value next to each slider. The most important:
   - **Groups and presets** (3.2): settings are grouped (Depth and perspective, Image, Stations, VFO, Grid and effects). **Presets**: **Save** (name, by default the UTC date), **Load** from the list, 🗑 delete; a preset keeps all 3D settings, hidden ones too. The list has a built-in preset **SQ9TN 19.12**. **Reset** returns to the defaults.
-  - **Top graph in 3D → hide (3D only)**: the 3D spectrum takes the full height. Clicking a **Cluster call** in 3D tunes the radio exactly to the spot frequency.
+  - **Top graph in 3D → hide (3D only)**: the 3D spectrum takes the full height. A frame with the frequency then sits at the top of the VFO (option **Frequency above VFO**, on/off).
+  - **Cluster calls** (on by default) stick to their signal ribbon; when the ribbon is not visible they sit at the very top of the waterfall. Clicking a call tunes the radio to the frequency and mode of the station.
   - **Picture at the top of the window** (3.2): a 3D diagram — drag the **dot** (vanishing point; sideways = “fixed” mode, double-click = back to “follows VFO”), the **square** on the front corner or the **mouse wheel** = depth. The window shows only settings that really change the image; rarely used ones are hidden and keep their value.
   - **Join signals over time** — joins broken SSB speech into one continuous band (default 50 rows),
   - **Station memory** — how long the program remembers a station that went quiet for a moment (it returns to the same depth),
   - **Threshold** — a correction; the program picks the noise level by itself (AUTO),
-  - **Depth grid**, **S-meter scale in depth** (learns from the radio's S-meter — listen to a few stations), **Depth — what stays fixed** (back / front),
+  - **Depth grid**, **S-meter scale in depth** (learns from the radio's S-meter — listen to a few stations; two rulers, the left one and its mirror image on the right, the same S mark joined by a horizontal line), **Depth — what stays fixed** (back / front),
   - **Ctrl + mouse drag** on the spectrum moves the vanishing point (perspective).
   - **Vanishing point – horizontal**: by default it **follows the VFO** — the perspective converges on the VFO line, so a station tuned on the chart lies in the VFO pane at every depth, also near the spectrum edges in FIX mode. **Fixed** = the position from the "Vanishing point – horizontal (%)" slider (and from Ctrl + mouse).
   - **Reset** — back to the defaults (tuned for SSB), **Copy settings** — text to send to the author.

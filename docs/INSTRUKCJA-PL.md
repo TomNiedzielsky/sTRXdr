@@ -545,12 +545,13 @@ Przycisk **3D** na pasku nad widmem (obok CENTER/FIX) zamienia wodospad na przes
 - **Pasek 3D** (pojawia się po włączeniu 3D): głębia, próg, wygląd VFO, efekt w paśmie odbiornika (ogień / lód / iskry).
 - **⚙ 3D — Regulacje 3D:** wszystkie ustawienia w jednym oknie, z wartością przy każdym suwaku. Najważniejsze:
   - **Grupy i zestawy** (3.2): ustawienia są w grupach (Głębia i perspektywa, Obraz, Stacje, VFO, Siatka i efekty). **Zestawy**: **Zapisz** (nazwa, domyślnie data UTC), **Wczytaj** z listy, 🗑 usuń; zestaw pamięta wszystkie ustawienia 3D, także schowane. Na liście jest gotowy zestaw **SQ9TN 19.12**. **Zeruj** wraca do ustawień domyślnych.
-  - **Górny wykres w 3D → ukryj (samo 3D)**: widmo 3D zajmuje całą wysokość. Kliknięcie **znaku Clustera** w 3D stroi radio dokładnie na częstotliwość spotu.
+  - **Górny wykres w 3D → ukryj (samo 3D)**: widmo 3D zajmuje całą wysokość. Wtedy na górze VFO stoi ramka z częstotliwością (opcja **Częstotliwość nad VFO**, wł./wył.).
+  - **Znaki Clustera** (domyślnie wł.) są przyklejone do swojej wstęgi; gdy wstęgi nie widać, stoją na samej górze wodospadu. Kliknięcie znaku stroi radio na częstotliwość i emisję korespondenta.
   - **Obrazek na górze okna** (3.2): schemat 3D — przeciągnij **kropkę** (punkt zbiegu; w bok = tryb „stały”, podwójne kliknięcie = znowu „za VFO”), **kwadracik** na rogu przodu albo **kółko myszy** = głębia. Okno pokazuje tylko ustawienia, które naprawdę zmieniają obraz; rzadko używane są schowane i zachowują swoją wartość.
   - **Sklejanie wstęg w czasie** — łączy porwaną mowę SSB w jedną ciągłą wstęgę (domyślnie 50 wierszy),
   - **Pamięć stacji** — jak długo program pamięta stację, która na chwilę ucichła (wraca na tę samą głębokość),
   - **Próg** — korekta progu; poziom szumu program i tak dobiera sam (AUTO),
-  - **Siatka głębi**, **Skala S-metra w głębi** (uczy się z S-metra radia — posłuchaj kilku stacji), **Głębia — co stoi w miejscu** (tył / przód),
+  - **Siatka głębi**, **Skala S-metra w głębi** (uczy się z S-metra radia — posłuchaj kilku stacji; dwie linijki, lewa i jej lustrzane odbicie po prawej, ten sam znak S łączy pozioma linia), **Głębia — co stoi w miejscu** (tył / przód),
   - **Ctrl + przeciągnięcie myszą** po widmie przesuwa punkt zbiegu (perspektywę).
   - **Punkt zbiegu – poziomo**: domyślnie **za VFO** — perspektywa zbiega się na linii VFO, więc stacja dostrojona na wykresie leży w tafli VFO na każdej głębokości, także przy brzegach widma w trybie FIX. **Stały** = położenie z suwaka „Punkt zbiegu – poziomo (%)” (i z Ctrl + myszy).
   - **Zeruj** — wraca do ustawień domyślnych (dobranych pod SSB), **Kopiuj ustawienia** — tekst do wysłania autorowi.

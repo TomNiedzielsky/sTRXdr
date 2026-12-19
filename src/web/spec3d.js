@@ -53,10 +53,11 @@ const S3OPT=[{k:"s3VfoC",n:"VFO – kolor",ne:"VFO – colour",d:"#ff9a3c",c:1,o
  {k:"s3Anch",h:1,n:"Głębia – co stoi w miejscu",ne:"Depth – what stays fixed",d:"back",o:[["back","tył (jak dotąd)","back (as before)"],["front","przód","front"]]},
  {k:"s3SmS",n:"Skala S-metra w głębi (kalibrowana S-metrem)",ne:"S-meter scale in depth (calibrated by S-meter)",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
  {k:"s3VfoP",h:1,n:"VFO – położenie w przestrzeni",ne:"VFO – position in space",d:"plane",o:[["plane","cała głębia","whole depth"],["back","w głębi (tył)","deep (back)"],["front","z przodu","in front"]]},
- {k:"s3Lbl",n:"Znaki Clustera przy wstędze",ne:"Cluster calls at the signal",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
+ {k:"s3Lbl",n:"Znaki Clustera przy wstędze",ne:"Cluster calls at the signal",d:"on",o:[["off","wył.","off"],["on","wł.","on"]]},
  {k:"s3CxV",n:"Punkt zbiegu – poziomo",ne:"Vanishing point – horizontal",d:"vfo",o:[["vfo","za VFO (stacja na VFO w tafli VFO)","follows VFO (station on VFO stays in VFO pane)"],["fix","stały (suwak %)","fixed (slider %)"]]},
  {k:"s3Drag",n:"Punkt zbiegu myszą (Ctrl + przeciągnij)",ne:"Vanishing point by mouse (Ctrl + drag)",d:"on",o:[["off","wył.","off"],["on","wł.","on"]]},
  {k:"s3Graph",n:"Górny wykres w 3D",ne:"Top graph in 3D",d:"on",o:[["on","pokazuj","show"],["off","ukryj (samo 3D)","hide (3D only)"]]},
+ {k:"s3VfoF",n:"Częstotliwość nad VFO (bez górnego wykresu)",ne:"Frequency above VFO (without top graph)",d:"on",o:[["on","wł.","on"],["off","wył.","off"]]},
  {k:"s3Fx",n:"Efekt w paśmie odbiornika",ne:"Effect in receiver passband",d:"off",o:[["off","brak","none"],["fire","ogień","fire"],["ice","lód","ice"],["spark","iskry","sparks"]]}];
 const S3D0={};for(const p of [...S3PAR,...S3OPT])S3D0[p.k]=p.d;
 function s3Bands(bins,st,thr,hi,out,o){o=o||{};const n=bins.length;out.fill(0);
@@ -92,7 +93,15 @@ function s3Shift(st,k){for(const tr of st.tr){tr.a-=k;tr.b-=k}} // strojenie: ś
 function s3VfoX(bw,xv,w,pl,pr,minW){if(bw==="slab")return [xv-Math.max(w,minW)/2,xv+Math.max(w,minW)/2];return [pl,Math.max(pl+minW,pr)]}
 // s3SpotAt: prostokąty znaków Clustera [{x,y,w,h,s}] (px CSS) → spot pod punktem (x,y) albo null (3.2.0: klik w znak = częstotliwość spotu)
 function s3SpotAt(rects,x,y){for(const r of rects)if(x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)return r.s;return null}
-if(typeof module!=="undefined")module.exports={s3SpotAt,s3VfoX,s3Proj,s3Bands,s3Shift,s3TrackAt,s3PlaneX,s3VanX,S3PAR,S3OPT,S3D0};
+// s3FmtHz: częstotliwość VFO jak na wyświetlaczu (7074000 → „7.074.000”) – ramka nad VFO przy samym 3D (prośba Tomka 19.12)
+function s3FmtHz(hz){hz=Math.round(+hz||0);const m=Math.floor(hz/1e6),k=Math.floor(hz/1e3)%1000,h=hz%1000;return m+"."+String(k).padStart(3,"0")+"."+String(h).padStart(3,"0")}
+// s3Mirror: lustrzane odbicie x względem środka wodospadu (padL…pw) – druga linijka skali S-metra po prawej (prośba Tomka 19.12)
+function s3Mirror(x,padL,pw){return padL+pw-x}
+// s3Bump: znak Clustera (i ramka częstotliwości VFO) nie nachodzą na siebie – gdy miejsce zajęte, znak schodzi o piętro
+// niżej (h + 2 px), najwyżej n pięter. rects: już postawione [{x,y,w,h}] (px). Zwraca y.
+function s3Bump(rects,x,y,w,h,n){const hit=yy=>rects.some(r=>x<r.x+r.w+2&&x+w+2>r.x&&yy<r.y+r.h+2&&yy+h+2>r.y);
+  for(let i=0;i<n&&hit(y);i++)y+=h+2;return y}
+if(typeof module!=="undefined")module.exports={s3FmtHz,s3Mirror,s3Bump,s3SpotAt,s3VfoX,s3Proj,s3Bands,s3Shift,s3TrackAt,s3PlaneX,s3VanX,S3PAR,S3OPT,S3D0};
 
 if(typeof document!=="undefined")(function(){
 Object.assign(T.pl,{s3dTip:"Widmo 3D: mocne wstęgi wychodzą do przodu, słabe zostają w głębi. Klik – strojenie jak w wodospadzie.",
@@ -105,6 +114,7 @@ const FX={off:0,fire:1,ice:2,spark:3};
 const PR={};for(const p of S3PAR)PR[p.k]=p;
 function par(k){const p=PR[k],v=+P[k];return Number.isFinite(v)?Math.max(p.min,Math.min(p.max,v)):p.d}
 for(const k in DEF3)if(P[k]===undefined)P[k]=DEF3[k];
+if(!P.s3LblV2){P.s3Lbl="on";P.s3LblV2=1} // 19.12 (decyzja Tomka): znaki Clustera w 3D znów widoczne – raz włączamy wszystkim
 const RING=512, wrap=$("wfWrap");
 const cv=document.createElement("canvas"), ov=document.createElement("canvas");
 for(const c of [cv,ov]){c.style.cssText="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none";wrap.insertBefore(c,$("wfTime"))}
@@ -176,7 +186,7 @@ function geo(){const dpr=devicePixelRatio||1,W=wrap.clientWidth,H=wrap.clientHei
   return {dpr,pw,ph,padL,cx:s3VanX(P.s3CxV||S3D0.s3CxV,hzToX(view.cv,view.cs,view.span,padL,pw),padL,pw,par("s3Cx")/100),cy:ph*par("s3Cy")/100,rowPx:par("s3Row")*(+P.wf||1)*dpr,kmax:par("s3Depth")/100*par("s3Persp"),get A(){return P.s3Anch==="front"?1-this.kmax:1}}}
 function draw(){
   const g=geo(),[lo,hi]=wfLevels();
-  const key=[top,filled,view.cs|0,view.span|0,g.pw,g.ph,P.wf,S3PAR.map(p=>P[p.k]).join(),P.palette,P.lookBg,view.cv|0,curMode,P.s3VfoC,P.s3VfoC2,P.s3VfoBw,P.s3VfoR,passband(curMode).join(),P.s3Fx,P.s3VfoP,P.s3CxV,P.s3Anch,P.s3SmS,smFit?Math.round(smFit.a*100)+"/"+Math.round(smFit.b):"",P.s3Lbl,P.s3Lbl==="on"?spots.length+"/"+spotNow:"",lo|0,hi|0,hover&&hover.el===wf?hover.x:"",g.cx|0].join("|");
+  const key=[top,filled,view.cs|0,view.span|0,g.pw,g.ph,P.wf,S3PAR.map(p=>P[p.k]).join(),P.palette,P.lookBg,view.cv|0,curMode,P.s3VfoC,P.s3VfoC2,P.s3VfoBw,P.s3VfoR,passband(curMode).join(),P.s3Fx,P.s3VfoP,P.s3CxV,P.s3Anch,P.s3SmS,smFit?Math.round(smFit.a*100)+"/"+Math.round(smFit.b):"",P.s3Lbl,P.s3Lbl==="on"?spots.length+"/"+spotNow:"",P.s3Graph,P.s3VfoF,lo|0,hi|0,hover&&hover.el===wf?hover.x:"",g.cx|0].join("|");
   if(key===lastKey&&!dirty)return;lastKey=key;dirty=false;
   for(const c of [cv,ov])if(c.width!==g.pw||c.height!==g.ph){c.width=g.pw;c.height=g.ph}
   const vis=Math.min(filled,Math.ceil(g.ph/g.rowPx)+1);
@@ -222,6 +232,7 @@ function draw(){
   if(vp!=="front"){oc.lineWidth=w;oc.strokeStyle=col(a+.35);ln(x0,y0,xb,yb)}
   if(vp!=="back"){oc.lineWidth=vp==="front"?w:Math.max(g.dpr,w/2);oc.strokeStyle=col(vp==="front"?a+.35:a*.8);ln(xt,yt,xf,yf)}
   if(P.s3Lbl==="on")labels(g)}
+  if(vfoFreqOn())vfoFreq(g);
   if(hover&&hover.el===wf){oc.strokeStyle="rgba(255,255,255,.35)";oc.beginPath();oc.moveTo(hover.x*g.dpr,0);oc.lineTo(hover.x*g.dpr,g.ph);oc.stroke()}
 }
 // opcja: tafla VFO jak szkło – bryła przez całą głębię, szerokość pasma odbioru (filtr, np. 3,2 kHz) albo grubość kreski (s3VfoX),
@@ -242,18 +253,38 @@ function glass(g,y1,col,a,xl,xr){
 function smScale(g,vis){const [thr,hi]=s3Levels(),xb=g.padL+(g.pw-g.padL)*.2,yb=Math.min(vis*g.rowPx,g.ph)*.6,P3=k=>s3Proj(xb,yb,k,g.cx,g.cy,g.A);
   oc.font=`bold ${11*g.dpr}px Consolas,'DejaVu Sans Mono',monospace`;oc.lineWidth=g.dpr;
   if(!smFit){const p=P3(0);oc.fillStyle="rgba(200,210,220,.7)";oc.fillText(P.lang==="pl"?"S: kalibracja – słuchaj stacji…":"S: calibrating – listen to stations…",p[0],p[1]);return}
-  const a=P3(0),b=P3(g.kmax);oc.strokeStyle="rgba(200,210,220,.35)";oc.beginPath();oc.moveTo(a[0],a[1]);oc.lineTo(b[0],b[1]);oc.stroke();
+  // 19.12 (prośba Tomka): druga linijka – lustrzane odbicie względem środka wodospadu, ten sam znak S po obu stronach łączy pozioma linia
+  const xr=s3Mirror(xb,g.padL,g.pw),R3=k=>s3Proj(xr,yb,k,g.cx,g.cy,g.A);
+  oc.strokeStyle="rgba(200,210,220,.35)";for(const Q of [P3,R3]){const a=Q(0),b=Q(g.kmax);oc.beginPath();oc.moveTo(a[0],a[1]);oc.lineTo(b[0],b[1]);oc.stroke()}
   for(const [t,dbm] of S3SM_MARKS){const tt=(s3SmLevel(smFit,dbm)-thr)/Math.max(1,hi-thr);if(tt<0||tt>1)continue;
-    const p=P3(tt*g.kmax),w=6*g.dpr*p[2],red=dbm>-73;oc.strokeStyle=oc.fillStyle=red?"#ff6b5a":"#d8e4ee";
-    oc.beginPath();oc.moveTo(p[0]-w,p[1]);oc.lineTo(p[0]+w,p[1]);oc.stroke();oc.fillText(t,p[0]+w+3*g.dpr,p[1]+4*g.dpr)}}
+    const p=P3(tt*g.kmax),q=R3(tt*g.kmax),w=6*g.dpr*p[2],wq=6*g.dpr*q[2],red=dbm>-73,tw=oc.measureText(t).width,col=red?"255,107,90":"216,228,238";
+    oc.strokeStyle=oc.fillStyle=`rgb(${col})`;
+    oc.beginPath();oc.moveTo(p[0]-w,p[1]);oc.lineTo(p[0]+w,p[1]);oc.moveTo(q[0]-wq,q[1]);oc.lineTo(q[0]+wq,q[1]);oc.stroke();
+    oc.fillText(t,p[0]+w+3*g.dpr,p[1]+4*g.dpr);oc.fillText(t,q[0]-wq-3*g.dpr-tw,q[1]+4*g.dpr);
+    const l0=p[0]+w+6*g.dpr+tw,l1=q[0]-wq-6*g.dpr-tw;
+    if(l1>l0){oc.strokeStyle=`rgba(${col},.35)`;oc.setLineDash([4*g.dpr,4*g.dpr]);oc.beginPath();oc.moveTo(l0,p[1]);oc.lineTo(l1,q[1]);oc.stroke();oc.setLineDash([])}}}
 // opcja: znaki Clustera unoszą się przy wstędze, na jej głębokości (ślad stacji przy częstotliwości spotu)
 let lblRects=[]; // gdzie narysowano znaki Clustera (px CSS), do kliknięcia
+// 19.12 (prośba Tomka): znak przyklejony do swojej wstęgi; gdy wstęgi nie widać – na samej górze wodospadu (pod ramką
+// częstotliwości VFO, piętra bez nachodzenia). Klik w znak = częstotliwość i emisja korespondenta (spotClick w app.js).
 function labels(g){lblRects=[];if(!spots.length||!lastBw)return;oc.font=`bold ${11*g.dpr}px Consolas,'DejaVu Sans Mono',monospace`;
+  const h=14*g.dpr,y0=3*g.dpr,fr=vfoFreqOn()?vfoFreqRect(g):null,put=fr?[fr]:[];
   for(const sp of spots){if(sp.f<view.cs||sp.f>view.cs+view.span||!spotOK(sp))continue;
-    const t=s3TrackAt(trk,Math.round((sp.f-lastStart)/lastBw));if(t<0)continue;
-    const x=hzToX(sp.f,view.cs,view.span,g.padL,g.pw),[px,py]=s3Proj(x,6*g.rowPx+8*g.dpr,t*g.kmax,g.cx,g.cy,g.A),tw=oc.measureText(sp.c).width+8*g.dpr,h=14*g.dpr;
+    const t=s3TrackAt(trk,Math.round((sp.f-lastStart)/lastBw)),x=hzToX(sp.f,view.cs,view.span,g.padL,g.pw),tw=oc.measureText(sp.c).width+8*g.dpr;
+    let px=x,py=y0;if(t>=0)[px,py]=s3Proj(x,6*g.rowPx+8*g.dpr,t*g.kmax,g.cx,g.cy,g.A);
+    py=s3Bump(put,px-tw/2,py,tw,h,4);put.push({x:px-tw/2,y:py,w:tw,h});
     oc.fillStyle="rgba(20,16,10,.8)";oc.strokeStyle="#ffd27a";oc.lineWidth=g.dpr;oc.beginPath();oc.rect(px-tw/2,py,tw,h);oc.fill();oc.stroke();lblRects.push({x:(px-tw/2)/g.dpr,y:py/g.dpr,w:tw/g.dpr,h:h/g.dpr,s:sp});
     oc.fillStyle="#ffd27a";oc.fillText(sp.c,px-tw/2+4*g.dpr,py+11*g.dpr)}}
+// ramka z częstotliwością na górze VFO – tylko przy samym 3D (górny wykres ukryty), opcja s3VfoF w „Regulacjach 3D”
+function vfoFreqOn(){return P.s3Graph==="off"&&P.s3VfoF!=="off"}
+// położenie ramki (px płótna) albo null, gdy VFO poza widokiem
+function vfoFreqRect(g){const xv=hzToX(view.cv,view.cs,view.span,g.padL,g.pw);if(!(xv>=g.padL&&xv<=g.pw))return null;
+  oc.font=`bold ${12*g.dpr}px Consolas,'DejaVu Sans Mono',monospace`;const tw=oc.measureText(s3FmtHz(view.cv)).width+12*g.dpr;
+  return {x:Math.max(g.padL,Math.min(g.pw-tw,xv-tw/2)),y:2*g.dpr,w:tw,h:17*g.dpr}}
+function vfoFreq(g){const r=vfoFreqRect(g);if(!r)return;const t=s3FmtHz(view.cv);oc.font=`bold ${12*g.dpr}px Consolas,'DejaVu Sans Mono',monospace`;
+  const c=/^#[0-9a-f]{6}$/i.test(P.s3VfoC)?P.s3VfoC:S3D0.s3VfoC,{x,y,w:tw,h}=r;
+  oc.fillStyle="rgba(12,10,8,.85)";oc.strokeStyle=c;oc.lineWidth=g.dpr;oc.beginPath();oc.rect(x,y,tw,h);oc.fill();oc.stroke();
+  oc.fillStyle=c;oc.fillText(t,x+6*g.dpr,y+12.5*g.dpr)}
 // opcja: Ctrl + przeciągnięcie myszą przesuwa punkt zbiegu (bez strojenia)
 let drag=false;
 const dragPos=e=>{const r=wrap.getBoundingClientRect(),padL=SPEC_PADL;
