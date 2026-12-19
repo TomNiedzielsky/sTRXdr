@@ -51,6 +51,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   i publikacji zaczynać sesję w nim, nie w „Default”.
 - **Wersje testowe Windows** przekazujemy przez Dysk Google `sTRXdr/` w częściach (`.czesc0-2`, limit złącza ~7 MB),
   sklejane na PC (`cat`) do `sTRXdr_AI\5. Wersje testowe\X.Y.Z` + kontrola sumy SHA-256. Gdy komputer Tomka podłączony: sklejam sam z `G:\Mój dysk\sTRXdr` (PowerShell), części potem do kosza.
+  **3.1.2 (19.12 wieczór, sam instalator Windows):** SHA-256 9233a46a…305566, Dysk `sTRXdr/3.1.2` (3 części); + skala głębi 3D stała/AUTO/AUTO-HOLD (10 s), kawa wg języka.
   **3.1.1 (19.12, sam instalator Windows):** SHA-256 ef2044e5…f0ba, w `5. Wersje testowe\3.1.1`; zakres = wszystko po 3.1.0 (lista w czacie 19.12).
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
