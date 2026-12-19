@@ -228,7 +228,12 @@ FunctionEnd
 Function FinishLeave
   ${NSD_GetState} $CoffeeCheck $0
   ${If} $0 == ${BST_CHECKED}
-    ExecShell "open" "https://buymeacoffee.com/strxdr"
+    ; po polsku buycoffee.to (BLIK, przelew), inne języki buymeacoffee.com (karta)
+    ${If} $LANGUAGE == ${LANG_POLISH}
+      ExecShell "open" "https://buycoffee.to/sq9tn"
+    ${Else}
+      ExecShell "open" "https://buymeacoffee.com/strxdr"
+    ${EndIf}
   ${EndIf}
 FunctionEnd
 

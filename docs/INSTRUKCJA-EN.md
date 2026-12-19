@@ -1009,7 +1009,7 @@ All changes are saved **permanently** (the `sTRXdr.json` file in `%APPDATA%\sTRX
 ### 20.2 New settings in 3.0.2
 
 - **Volume boost** — the AUDIO panel, a slider under the volume (13.2). Stored in the panel settings; default 0 dB.
-- **Project supporters** — ⚙ Settings → **Version**: a scrollable list of the callsigns of people who bought the author a coffee (callsigns only). Under the list there is the line “Want to be on this list? Click” with a cup icon — it opens the coffee page (buymeacoffee.com). The same list is in the ☰ menu of the phone app.
+- **Project supporters** — ⚙ Settings → **Version**: a scrollable list of the callsigns of people who bought the author a coffee (callsigns only). Under the list there is the line “Want to be on this list? Click” with a cup icon — it opens the coffee page (buymeacoffee.com – card; in the Polish interface buycoffee.to with BLIK). The same list is in the ☰ menu of the phone app.
 
 ![Settings — Version](zrzuty/en-ust-ver.png)
 

@@ -54,3 +54,11 @@ test("dla wyszukiwarek: sitemap, robots.txt, JSON-LD", () => {
 test("tag weryfikacji Google Search Console", () => {
   assert.ok(html.includes('<meta name="google-site-verification" content="eKkHGC536nGFlRtUZMQ-NSKuUDtZxKqSv7HXc9YHFIA">'))
 })
+
+// Decyzja Tomka 19.12: kawa po polsku = buycoffee.to (BLIK), po angielsku = buymeacoffee.com (karta)
+test("kubki kawy: polski → buycoffee.to, angielski → buymeacoffee.com", () => {
+  const cups = [...html.matchAll(/<a [^>]*href="https:\/\/(?:buymeacoffee\.com|buycoffee\.to)[^"]*"[^>]*>/g)].map((m) => m[0])
+  assert.ok(cups.length >= 3, "za mało kubków: " + cups.length)
+  for (const a of cups) assert.ok(a.includes("data-coffee"), "kubek bez data-coffee (nie zmieni się z językiem): " + a)
+  assert.match(html, /a\.href = l==='en' \? 'https:\/\/buymeacoffee\.com\/strxdr' : 'https:\/\/buycoffee\.to\/sq9tn'/)
+})

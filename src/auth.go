@@ -208,7 +208,7 @@ func jsonErr(w http.ResponseWriter, code int, msg string) {
 // publiczne ścieżki dla niezalogowanych zdalnych klientów
 func publicPath(p string) bool {
 	switch p {
-	case "/login.html", "/api/login", "/api/ping", "/api/whoami", "/m/manifest.webmanifest", "/m/sw.js", "/m/icon-192.png", "/m/icon-512.png", "/m/icon-mask.png", "/m/m.css", "/favicon.ico":
+	case "/login.html", "/api/login", "/api/ping", "/api/whoami", "/m/manifest.webmanifest", "/m/sw.js", "/m/icon-192.png", "/m/icon-512.png", "/m/icon-mask.png", "/m/m.css", "/favicon.ico", "/supporters.js":
 		return true
 	}
 	return false

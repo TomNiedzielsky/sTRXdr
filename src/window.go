@@ -125,14 +125,24 @@ func pcClientGone(stillLocalPC func() bool) {
 }
 
 // openSystemURL: otwiera adres w domyślnej przeglądarce systemu (nie w oknie sTRXdr).
-// Tylko https://buymeacoffee.com/strxdr (zakładka „Kup kawę” i instalator).
-func coffeeURLOK(raw string) bool {
+// Tylko dwie strony kawy (zakładka „Kup kawę”): po polsku buycoffee.to/sq9tn (BLIK), inne języki buymeacoffee.com/strxdr.
+var coffeeURLs = map[string]string{"buycoffee.to": "/sq9tn", "buymeacoffee.com": "/strxdr"}
+
+// coffeeURL: adres do otwarcia albo "" (niedozwolony). Otwieramy stały adres z listy, nie tekst od klienta.
+func coffeeURL(raw string) string {
 	u, err := url.Parse(raw)
-	if err != nil || u.Scheme != "https" || strings.ToLower(u.Host) != "buymeacoffee.com" {
-		return false
+	if err != nil || u.Scheme != "https" {
+		return ""
 	}
-	return u.Path == "/strxdr" || u.Path == "/strxdr/"
+	h := strings.ToLower(u.Host)
+	p, ok := coffeeURLs[h]
+	if !ok || (u.Path != p && u.Path != p+"/") {
+		return ""
+	}
+	return "https://" + h + p
 }
+
+func coffeeURLOK(raw string) bool { return coffeeURL(raw) != "" }
 
 // 2.0.0: stałe adresy sterowników FTDI (widmo FT-710 przez USB / przyszłe SDR) – tylko z tej listy.
 var driverURLs = []string{
@@ -157,10 +167,11 @@ func openSystemURL(raw string) error {
 			return openDefaultBrowser(u)
 		}
 	}
-	if !coffeeURLOK(raw) {
+	c := coffeeURL(raw)
+	if c == "" {
 		return fmt.Errorf("niedozwolony adres")
 	}
-	return openDefaultBrowser("https://buymeacoffee.com/strxdr")
+	return openDefaultBrowser(c)
 }
 
 // browserArgs: parametry okna Chrome (--app). 3.1.0: --disable-popup-blocking – po starcie program sam otwiera
