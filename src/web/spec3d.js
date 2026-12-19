@@ -31,6 +31,7 @@ const S3PAR=[
  {k:"s3Sm",h:1,n:"Wygładzanie (biny)",ne:"Smoothing (bins)",min:0,max:4,st:1,d:2},
  {k:"s3Gap",h:1,n:"Przerwa we wstędze (biny)",ne:"Gap inside a signal (bins)",min:0,max:10,st:1,d:5},
  {k:"s3Edge",h:1,n:"Poszerzenie brzegów (biny)",ne:"Edge widening (bins)",min:0,max:5,st:1,d:5},
+ {k:"s3Rng",n:"Skala stała – zakres głębi (nad szumem)",ne:"Fixed scale – depth range (above noise)",min:20,max:200,st:1,d:60},
  {k:"s3Ttl",n:"Pamięć stacji (wiersze)",ne:"Station memory (rows)",min:1,max:60,st:1,d:60},
  {k:"s3Up",h:1,n:"Szybkość zbliżania",ne:"Approach speed",min:0.01,max:1,st:0.01,d:0.01},
  {k:"s3Down",h:1,n:"Szybkość oddalania",ne:"Recede speed",min:0.005,max:0.5,st:0.005,d:0.005},
@@ -51,6 +52,7 @@ const S3OPT=[{k:"s3VfoC",n:"VFO – kolor",ne:"VFO – colour",d:"#ff9a3c",c:1,o
  {k:"s3VfoC2",h:1,n:"VFO – kolor dalszej krawędzi szklanej tafli",ne:"VFO – colour of the far edge of the glass pane",d:"#ffffff",c:1,o:[["#ffffff","biały","white"],["#ffd23c","żółty","yellow"],["#38e8ff","cyjan","cyan"],["#7dff5a","zielony","green"],["#ff4d3d","czerwony","red"]]},
  {k:"s3VfoR",h:1,n:"VFO – ramka szklanej tafli",ne:"VFO – glass pane frame",d:"thin",o:[["thin","delikatna","subtle"],["none","bez ramki","none"]]},
  {k:"s3Anch",h:1,n:"Głębia – co stoi w miejscu",ne:"Depth – what stays fixed",d:"back",o:[["back","tył (jak dotąd)","back (as before)"],["front","przód","front"]]},
+ {k:"s3Scale",n:"Skala głębi",ne:"Depth scale",d:"fix",o:[["fix","stała – wstęgi nie pływają, gdy odezwie się inna stacja","fixed – signals do not float when another station appears"],["auto","AUTO – do najsilniejszej stacji (jak dawniej)","AUTO – up to the strongest station (as before)"]]},
  {k:"s3SmS",n:"Skala S-metra w głębi (S1…S9+60)",ne:"S-meter scale in depth (S1…S9+60)",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
  {k:"s3SmC",n:"Skala S – kolor linii S-metra",ne:"S scale – S-meter line colour",d:"#5dff8a",c:1,o:[["#5dff8a","zielony","green"],["#ffffff","biały","white"],["#38e8ff","cyjan","cyan"],["#ffd23c","żółty","yellow"],["#ff4d3d","czerwony","red"]]},
  {k:"s3VfoP",h:1,n:"VFO – położenie w przestrzeni",ne:"VFO – position in space",d:"plane",o:[["plane","cała głębia","whole depth"],["back","w głębi (tył)","deep (back)"],["front","z przodu","in front"]]},
@@ -94,6 +96,10 @@ function s3Shift(st,k){for(const tr of st.tr){tr.a-=k;tr.b-=k}} // strojenie: ś
 function s3VfoX(bw,xv,w,pl,pr,minW){if(bw==="slab")return [xv-Math.max(w,minW)/2,xv+Math.max(w,minW)/2];return [pl,Math.max(pl+minW,pr)]}
 // s3SpotAt: prostokąty znaków Clustera [{x,y,w,h,s}] (px CSS) → spot pod punktem (x,y) albo null (3.2.0: klik w znak = częstotliwość spotu)
 function s3SpotAt(rects,x,y){for(const r of rects)if(x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)return r.s;return null}
+// s3Hi: górny koniec skali głębi (najbliżej widza). „auto” = do najsilniejszej stacji w widmie – gdy odezwie się mocna stacja,
+// wszystkie inne cofają się w głąb (pływanie). „fix” (prośba Tomka 19.12: „niech będą na stałe”) = stały zakres nad progiem szumu:
+// głębokość zależy tylko od siły danej stacji. rng w jednostkach widma radia (jak próg).
+function s3Hi(mode,thr,pk,rng){return mode==="auto"?Math.max(thr+15,pk):thr+Math.max(15,rng)}
 // s3FmtHz: częstotliwość VFO jak na wyświetlaczu (7074000 → „7.074.000”) – ramka nad VFO przy samym 3D (prośba Tomka 19.12)
 function s3FmtHz(hz){hz=Math.round(+hz||0);const m=Math.floor(hz/1e6),k=Math.floor(hz/1e3)%1000,h=hz%1000;return m+"."+String(k).padStart(3,"0")+"."+String(h).padStart(3,"0")}
 // s3Mirror: lustrzane odbicie x względem środka wodospadu (padL…pw) – druga linijka skali S-metra po prawej (prośba Tomka 19.12)
@@ -102,7 +108,7 @@ function s3Mirror(x,padL,pw){return padL+pw-x}
 // niżej (h + 2 px), najwyżej n pięter. rects: już postawione [{x,y,w,h}] (px). Zwraca y.
 function s3Bump(rects,x,y,w,h,n){const hit=yy=>rects.some(r=>x<r.x+r.w+2&&x+w+2>r.x&&yy<r.y+r.h+2&&yy+h+2>r.y);
   for(let i=0;i<n&&hit(y);i++)y+=h+2;return y}
-if(typeof module!=="undefined")module.exports={s3FmtHz,s3Mirror,s3Bump,s3SpotAt,s3VfoX,s3Proj,s3Bands,s3Shift,s3TrackAt,s3PlaneX,s3VanX,S3PAR,S3OPT,S3D0};
+if(typeof module!=="undefined")module.exports={s3Hi,s3FmtHz,s3Mirror,s3Bump,s3SpotAt,s3VfoX,s3Proj,s3Bands,s3Shift,s3TrackAt,s3PlaneX,s3VanX,S3PAR,S3OPT,S3D0};
 
 if(typeof document!=="undefined")(function(){
 Object.assign(T.pl,{s3dTip:"Widmo 3D: mocne wstęgi wychodzą do przodu, słabe zostają w głębi. Klik – strojenie jak w wodospadzie.",
@@ -179,7 +185,7 @@ function smSample(f){const rg=typeof status!=="undefined"&&status&&status.rig||{
 // AUTO 3D (zawsze włączone, niezależne od „Poziomy” wykresu): próg tuż nad szumem, zakres do najsilniejszych wstęg
 function autoLv(bins){const s=Array.from(bins).sort((a,b)=>a-b),p50=s[N>>1],p75=s[(N*3)>>2],mx=s[N-3],a=nf?0.92:0;
   nf=nf*a+p50*(1-a);sd=sd*a+Math.max(1,p75-p50)*(1-a);pk=pk*a+mx*(1-a)}
-function s3Levels(){const thr=nf+par("s3Sig")*sd+4+(par("s3Thr")-10);return [thr,Math.max(thr+15,pk)]}
+function s3Levels(){const thr=nf+par("s3Sig")*sd+4+(par("s3Thr")-10);return [thr,s3Hi(P.s3Scale||S3D0.s3Scale,thr,pk,par("s3Rng"))]}
 function lut(){if(!tL)return;const a=new Uint8Array(LUT.buffer.slice(0));gl.bindTexture(gl.TEXTURE_2D,tL);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,256,1,gl.RGBA,gl.UNSIGNED_BYTE,a)}
 function geo(){const dpr=devicePixelRatio||1,W=wrap.clientWidth,H=wrap.clientHeight,pw=Math.round(W*dpr),ph=Math.round(H*dpr),padL=SPEC_PADL*dpr;
   // opcja „kołysanie”: punkt zbiegu powoli krąży (okres 8 s) – ruch daje oku najsilniejsze wrażenie głębi (paralaksa); 0 = wył.

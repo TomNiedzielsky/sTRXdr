@@ -127,4 +127,14 @@ st={tr:[]};{const q=row(()=>{for(let i=30;i<40;i++)bins[i]=210;for(let i=52;i<62
  ok(/smNow=\{raw,t:Date\.now\(\)\}/.test(sp)&&/now-smNow\.t>2000/.test(sp),"odczyt S-metra; stary (TX) – bez linii");
  ok(/P\.s3SmS==="on"\?P\.s3SmC\+/.test(sp),"zmiana odczytu / koloru odświeża nakładkę");
  const ui=require("fs").readFileSync(require("path").join(__dirname,"..","web","spec3dui.js"),"utf8");ok(/"s3SmS","s3SmC"/.test(ui),"kolor w oknie obok skali S");}
+// 19.12 (prośba Tomka): skala głębi stała – wstęgi nie pływają, gdy odezwie się inna (mocniejsza) stacja
+{const {s3Hi,S3D0}=require("../web/spec3d.js");
+ if(S3D0.s3Scale!=="fix"){console.log("FAIL: domyślnie skala stała");fails++}
+ if(s3Hi("fix",100,150,60)!==160||s3Hi("fix",100,250,60)!==160){console.log("FAIL: stała skala zależy od najsilniejszej stacji");fails++}
+ if(s3Hi("auto",100,250,60)!==250||s3Hi("auto",100,105,60)!==115){console.log("FAIL: AUTO jak dawniej");fails++}
+ // ta sama stacja (poziom 140) – głębokość taka sama, czy obok gra słaba, czy mocna stacja
+ const st1={tr:[]},st2={tr:[]},o=new Uint8Array(64),b=new Uint8Array(64).fill(80);
+ for(let i=20;i<26;i++)b[i]=140;const z1=s3Bands(b,st1,100,s3Hi("fix",100,150,60),o,{sm:0})[22];
+ for(let i=40;i<46;i++)b[i]=250;const z2=s3Bands(b,st2,100,s3Hi("fix",100,250,60),o,{sm:0})[22];
+ if(z1!==z2||!z1){console.log("FAIL: przy stałej skali wstęga przesunęła się przez inną stację",z1,z2);fails++}}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("spec3d OK");

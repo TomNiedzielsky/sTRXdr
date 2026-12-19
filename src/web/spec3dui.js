@@ -11,7 +11,7 @@ Object.assign(T.pl,{s3gDepth:"Głębia i perspektywa",s3gLook:"Obraz",s3gSt:"Sta
 Object.assign(T.en,{s3gDepth:"Depth and perspective",s3gLook:"Image",s3gSt:"Stations",s3gVfo:"VFO",s3gFx:"Grid and effects",
   s3Sets:"Presets",s3Save:"Save",s3Load:"Load",s3Del:"Delete",s3SetName:"Preset name:",s3Saved:"Preset saved",s3Loaded:"Preset loaded",s3Ro:"A built-in preset cannot be deleted"});
 // grupy opcji w oknie (klucze spoza listy trafiają do ostatniej grupy)
-const S3GRP=[["s3gDepth",["s3Depth","s3Cx","s3Cy","s3CxV","s3Drag","s3Row"]],["s3gLook",["s3Pt","s3Bri","s3Thr","s3Fr","s3Graph"]],
+const S3GRP=[["s3gDepth",["s3Depth","s3Scale","s3Rng","s3Cx","s3Cy","s3CxV","s3Drag","s3Row"]],["s3gLook",["s3Pt","s3Bri","s3Thr","s3Fr","s3Graph"]],
   ["s3gSt",["s3Ttl","s3Glue","s3Lbl","s3SmS","s3SmC"]],["s3gVfo",["s3VfoC","s3VfoBw","s3VfoW","s3VfoA"]],["s3gFx",["s3Grid","s3Fx"]]];
 Object.assign(T.en,{s3vpHint:"Dot = vanishing point (sideways → fixed, double-click → follows VFO); square or mouse wheel = depth."});
 const st=document.createElement("style");
