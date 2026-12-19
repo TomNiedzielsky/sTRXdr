@@ -95,7 +95,7 @@ $("gtSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)
 $("fnSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)catSet("FN"+b.dataset.v+";")});
 $("scopeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!isSweep())catSet("SS06"+b.dataset.v+"0000;")});
 // 1.0.3: „300k (z 500k)” – radio dostaje oficjalny span 500k (SS05 8), program przycina widok do 300 kHz (viewwin.js)
-$("spanSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v,c=v==="8c";P.crop300=c;cropSt.abs=null;save();catSet("SS05"+(c?"8":v)+"0000;");segOn("spanSeg",v)});
+$("spanSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v,c=v==="8c";if(c&&window.holdSet)holdSet(false,false);P.crop300=c;cropSt.abs=null;save();catSet("SS05"+(c?"8":P.hold&&P.holdDbl?holdSpanUp(v):v)+"0000;");segOn("spanSeg",v)}); // 3.2.0: HOLD – radio 2× szerzej (hold.js)
 function applyCropKhz(){const el=$("cropKhz");if(!el)return;let k=Math.max(50,Math.min(500,+el.value||300));el.value=k;P.cropKhz=k;if(typeof setCropHz==="function")setCropHz(k*1000);save()}
 if($("cropKhz")){if(P.cropKhz)$("cropKhz").value=P.cropKhz;$("cropKhz").addEventListener("change",()=>{applyCropKhz();if(!P.crop300){$("spanSeg").querySelector('[data-v="8c"]')&&$("spanSeg").querySelector('[data-v="8c"]').click()}})}
 
@@ -238,7 +238,7 @@ window.onStatus=s=>{onStatus0(s);swUI.update(s.sweep);const r=s.rig||{},x=r.x||{
   tgl("xEqOn",(x.PR1||"").slice(-1)==="2");tgl("atuBtn",atuOn());
   const ssm=(x.SS06||"").slice(4,5)||(F?["4","7","A"][F.fam]:"");segOn("scopeSeg",ssm==="3"?"4":ssm==="6"?"7":ssm==="9"?"A":ssm);
   coFromX(x);fmFromX(x);
-  {const si=(x.SS05||"").slice(4,5)||(F?String(F.spanIdx):"");segOn("spanSeg",si==="8"&&P.crop300?"8c":si)}
+  {const si=(x.SS05||"").slice(4,5)||(F?String(F.spanIdx):"");segOn("spanSeg",si==="8"&&P.crop300?"8c":P.hold&&P.holdDbl&&si!==""?holdSpanShown(si):si)}
   $("rxInfo").textContent=r.tuning?"ATU…":"";
   if(r.fb&&bandOf(r.fb))P.bandMemB[bandOf(r.fb)[0]]=r.fb;
   {const vl=s.version?s.version+(BETA_OS[s.os]?" beta":""):"";$("ver2").textContent=vl;$("verV").textContent=vl||"—"}$("verB").textContent=s.build||"—";

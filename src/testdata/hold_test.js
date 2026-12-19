@@ -20,3 +20,8 @@ assert.deepStrictEqual(holdWin({ s: 7090000, sp: 20000 }, 7100000, st), { s: 709
 // skok pasma → wycinek wokół nowego VFO
 assert.strictEqual(holdWin({ s: 14190000, sp: 20000 }, 14200000, st).s, 14195000);
 console.log("hold OK");
+// span: przycisk → radio o stopień szerzej (najwyżej 1M = 9), radio → podświetlony przycisk o stopień niżej
+const { holdSpanUp, holdSpanShown } = require("../web/hold.js");
+assert.deepStrictEqual(["3", "5", "8", "9"].map(holdSpanUp), ["4", "6", "9", "9"]);
+assert.deepStrictEqual(["4", "6", "9", "0"].map(holdSpanShown), ["3", "5", "8", "0"]);
+console.log("hold span OK");

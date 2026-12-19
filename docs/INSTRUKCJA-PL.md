@@ -505,7 +505,7 @@ FTDX101D **nie wysyła danych widma przez USB ani CAT**. Dane widma ma tylko mag
 
 Pasek nad widmem (od lewej):
 - **CENTER / FIX** — tryb widma radia (FT-710; CURSOR nie jest obsługiwany — program przełącza radio na CENTER). CENTER: VFO na środku; FIX: stały zakres. IC-7300: ustawiasz na radiu.
-- **HOLD** (obok CENTER/FIX) — wycinek pasma stoi w miejscu, a kreska VFO jeździ po nim jak w trybie CURSOR radia; gdy dojdzie do brzegu, wycinek przeskakuje (VFO znowu na środku). Widać połowę wybranego spanu (np. span 100k → 50 kHz na ekranie), żeby oś była zawsze dokładna. Radio zostaje w CENTER; kliknięcie FIX wyłącza HOLD. Działa z każdym źródłem widma.
+- **HOLD** (obok CENTER/FIX) — wycinek pasma stoi w miejscu, a kreska VFO jeździ po nim jak w trybie CURSOR radia; gdy dojdzie do brzegu, wycinek przeskakuje (VFO znowu na środku). Program sam ustawia w radiu span 2× szerszy (np. wybierasz 50k → radio 100k), a na ekranie programu widać wybrany span; po wyłączeniu HOLD radio wraca do poprzedniego spanu. Radio cały czas jest w CENTER (jego ekran pokazuje szerszy obraz z VFO na środku); kliknięcie FIX wyłącza HOLD. Działa z każdym źródłem widma.
 - **Span** 10 k … 1 M (FT-710). Dla SDR — szerokość z ustawień Radio. Dla IC-7300 — na radiu.
 - **PEAK** (WYŁ / 10 s / Opada / ∞) — ślad szczytów (Peak Hold), **Reset**.
 - **Uśrednianie** (WYŁ, 2, 4, 8, 16, 32) — wygładzenie wykresu.
