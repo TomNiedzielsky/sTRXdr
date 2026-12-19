@@ -1,12 +1,13 @@
 /* sTRXdr v1.0 – układ: górny panel (VFO A/B z pasmami, S-metr, emisja, odbiornik, nadajnik), widmo + panel boczny, log na dole */
 body{padding:5px 5px 12px;gap:5px}
-.info.top{display:grid;grid-template-columns:minmax(var(--mA,210px),var(--cA,1.25fr)) minmax(var(--mB,190px),var(--cB,1.1fr)) minmax(250px,1.35fr) minmax(250px,1.3fr) minmax(190px,1fr) minmax(170px,.9fr);gap:10px;align-items:start;padding:6px 10px}
+.info.top{display:grid;grid-template-columns:minmax(210px,1.25fr) minmax(190px,1.1fr) minmax(250px,1.35fr) minmax(250px,1.3fr) minmax(190px,1fr) minmax(170px,.9fr);gap:10px;align-items:start;padding:6px 10px}
 .vcol,.mcol,.kcol{display:flex;flex-direction:column;gap:4px;min-width:0}
 .lcd .lbl{display:flex;align-items:center;gap:6px}
 .lcd .opm{color:var(--amber);font-size:12px;letter-spacing:.06em}
 .lcd.b .freq{font-size:24px;color:var(--cyan);text-shadow:0 0 10px rgba(56,232,255,.35)}
 .lcd .freq{cursor:ew-resize;user-select:none}
-#vfo{font-size:var(--fA,32px)}#vfob{font-size:var(--fB,24px)} /* 3.2.0: suwak proporcji VFO (vfosize.js) */
+/* 3.2.0: suwak proporcji VFO (vfosize.js) – zmienia tylko cyfry; wysokość wiersza stała (jak przy 32/24 px), więc belki stoją w miejscu */
+#vfo{font-size:var(--fA,32px);line-height:43.2px}#vfob{font-size:var(--fB,24px);line-height:32.4px}#vfo small{line-height:normal}
 .seg.bands{display:grid;grid-template-columns:repeat(6,1fr);border-radius:5px}
 .seg.bands button{padding:2px 0;font-size:11px;border-left:0!important;border-top:1px solid var(--line)}
 .seg.bands button:nth-child(-n+6){border-top:0}

@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // 3.2.0: Ustawienia → Wygląd – suwak proporcji wyświetlaczy częstotliwości VFO-A / VFO-B (prośba Tomka 19.12).
-// Środek (50) = obie cyfry równe; w lewo – VFO-A większy, VFO-B mniejszy; w prawo – odwrotnie. Suma wielkości stała.
-// Domyślnie 36 = wygląd sprzed zmiany (VFO-A 32 px, VFO-B 24 px). Szerokość kolumn rośnie razem z cyframi.
+// Środek (50) = obie cyfry po 32 px (dawny VFO-A) – to maksimum. W lewo VFO-A zostaje 32 px, VFO-B maleje (do 14 px);
+// w prawo odwrotnie. Domyślnie 28 = wygląd sprzed zmiany (VFO-A 32 px, VFO-B 24 px). Kolumny i belki zostają na miejscu – zmienia się tylko wielkość cyfr (prośba Tomka).
 // Test: testdata/vfosize_test.js.
 "use strict";
-const VFO_SZ_DEF = 36;
-// vfoSizes: położenie suwaka 0–100 → wielkości cyfr (px) i szerokości kolumn (fr, min px) obu VFO.
+const VFO_SZ_DEF = 28;
+// vfoSizes: położenie suwaka 0–100 → wielkości cyfr obu VFO (px).
 function vfoSizes(v) {
   v = Math.min(100, Math.max(0, v != null && Number.isFinite(+v) ? +v : VFO_SZ_DEF));
-  const fA = Math.round(56 * (0.75 - v / 200)), fB = 56 - fA;
-  return { fA, fB, cA: +(1.25 * fA / 32).toFixed(3), cB: +(1.1 * fB / 24).toFixed(3), mA: Math.round(210 * fA / 32), mB: Math.round(190 * fB / 24) };
+  const small = (d) => Math.round(32 - 0.36 * d); // 0,36 px na krok suwaka: 50 kroków = 32 → 14 px
+  const fA = v > 50 ? small(v - 50) : 32, fB = v < 50 ? small(50 - v) : 32;
+  return { fA, fB };
 }
 if (typeof module !== "undefined") module.exports = { vfoSizes, VFO_SZ_DEF };
 if (typeof document !== "undefined") {
@@ -18,8 +19,6 @@ if (typeof document !== "undefined") {
   const vfoSzApply = () => {
     const s = vfoSizes(P.vfoSz), st = document.documentElement.style;
     st.setProperty("--fA", s.fA + "px"); st.setProperty("--fB", s.fB + "px");
-    st.setProperty("--cA", s.cA + "fr"); st.setProperty("--cB", s.cB + "fr");
-    st.setProperty("--mA", s.mA + "px"); st.setProperty("--mB", s.mB + "px");
     const r = $("vfoSz"); if (r) r.value = P.vfoSz ?? VFO_SZ_DEF;
   };
   const r = $("vfoSz");

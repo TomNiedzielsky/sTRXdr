@@ -521,7 +521,7 @@ On the spectrum: the **red cursor** = the VFO frequency; the **lighter area at t
 - **Accent colour** — the colour of buttons, indicators and highlights.
 - **Dark ↔ light slider + base colour** — one slider sets the brightness of the whole interface from dark to light; the base colour gives it a tint. The slider range is limited so that text **stays readable**. It also applies to the S-meter dial.
 - **Peak Hold with colours** — the maxima trace (PEAK, 12.4) has its own colour (⚙ Appearance → *Peak Hold colour*). You can also enable **peak dots**: small dots above the spectrum mark the highest peaks and fall slowly — short, weak signals are easy to notice.
-- **VFO-A ↔ VFO-B size** (3.2) — a slider for the proportions of the frequency displays: in the middle both are equal, to the left VFO-A is bigger, to the right VFO-B is bigger (one grows, the other shrinks). By default slightly to the left — as before. Double-click the slider to return to the default.
+- **VFO-A ↔ VFO-B size** (3.2) — a slider for the proportions of the frequency displays: in the middle both have full (maximum) size, to the left VFO-B shrinks, to the right VFO-A shrinks. By default slightly to the left — as before. Double-click the slider to return to the default.
 - **Reset appearance** — a button that restores **all** colours and appearance settings to the factory ones (dark theme, default background, accent and Peak Hold). It does not touch the radio, audio or log settings. When you have “spoiled the colours” — this is the first step (28.11).
 - The **PL / ENG** and **dark / light theme** switches are in the main window; the appearance is stored permanently with the settings.
 

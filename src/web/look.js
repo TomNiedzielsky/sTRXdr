@@ -13,7 +13,7 @@ const LOOK={
  bg:["","#000000","#14161a","#061226","#04140c","#1a0608","#120a1e"],
  txt:["","#ffffff","#f2eee6","#ffd9a0","#c8f7c0","#bfeaff","#ffc6c0","#e0d0ff","#c8c8c8"], // 2.2.2: kolor czcionki (--txt)
  pk:["#38e8ff","#ff4fd8","#ffffff","#7dff5a","#ffe34d","#ff9a3c","#ff4d4d","#4d9dff","#b48cff"]};
-const LOOKDEF={themeMix:0,lookBase:"",lookAcc:"",lookBg:"",lookTxt:"",pkCol:"#38e8ff",pkStyle:"line",palette:"sdr",glow:true,smStyle:1,vfoSz:36}; // vfoSz: vfosize.js (VFO_SZ_DEF)
+const LOOKDEF={themeMix:0,lookBase:"",lookAcc:"",lookBg:"",lookTxt:"",pkCol:"#38e8ff",pkStyle:"line",palette:"sdr",glow:true,smStyle:1,vfoSz:28}; // vfoSz: vfosize.js (VFO_SZ_DEF)
 for(const k of ["lookBase","lookAcc","lookBg","lookTxt","pkStyle"])if(P[k]==null)P[k]=LOOKDEF[k];
 function lookApply(){const st=document.documentElement.style,t=window.themeMix||0,light=document.documentElement.dataset.theme==="light";
   if(P.lookBase)for(const k of ["bg","panel","panel2","line","btn","lcd"])st.setProperty("--"+k,thMix(thMix(THV[k][0],THV[k][1],t),P.lookBase,light?.10:.18));
