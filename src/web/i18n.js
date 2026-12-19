@@ -42,3 +42,11 @@ Object.assign(window.TX.it,{"afT": "Volume della radio (AF GAIN), M = MAIN, S = 
 Object.assign(window.TX.fr,{"afT": "Volume de la radio (AF GAIN), M = MAIN, S = SUB. Le bouton de la radio déplace le curseur, le curseur règle la radio."});
 Object.assign(window.TX.es,{"afT": "Volumen de la radio (AF GAIN), M = MAIN, S = SUB. El mando de la radio mueve el control, el control ajusta la radio."});
 Object.assign(window.TX.pt,{"afT": "Volume do rádio (AF GAIN), M = MAIN, S = SUB. O botão do rádio move o controle, o controle ajusta o rádio."});
+// 3.2.0: HOLD (stały wycinek widma, hold.js)
+Object.assign(window.TX.de,{"holdTip": "HOLD: Der Bandausschnitt steht still, die VFO-Linie bewegt sich darüber (wie CURSOR im Funkgerät). Am Rand springt der Ausschnitt. Angezeigt wird die Hälfte des gewählten Spans (z. B. 100k → 50 kHz). Das Funkgerät bleibt in CENTER."});
+Object.assign(window.TX.ar,{"holdTip": "HOLD: يبقى جزء النطاق ثابتًا وخط VFO يتحرك عليه (مثل CURSOR في الجهاز). عند الحافة يقفز الجزء. يُعرض نصف الامتداد المختار (مثلًا 100k ← 50 kHz). يبقى الجهاز في CENTER."});
+Object.assign(window.TX.ru,{"holdTip": "HOLD: участок диапазона стоит на месте, линия VFO движется по нему (как CURSOR в радио). У края участок перескакивает. Показана половина выбранного span (напр. 100k → 50 kHz). Радио остаётся в CENTER."});
+Object.assign(window.TX.it,{"holdTip": "HOLD: la porzione di banda resta ferma e la linea VFO si muove su di essa (come CURSOR nella radio). Al bordo la porzione salta. Mostra metà dello span scelto (es. 100k → 50 kHz). La radio resta in CENTER."});
+Object.assign(window.TX.fr,{"holdTip": "HOLD : la portion de bande reste fixe et la ligne VFO se déplace dessus (comme CURSOR dans la radio). Au bord, la portion saute. Affiche la moitié du span choisi (ex. 100k → 50 kHz). La radio reste en CENTER."});
+Object.assign(window.TX.es,{"holdTip": "HOLD: el tramo de banda se queda quieto y la línea VFO se mueve sobre él (como CURSOR en la radio). En el borde el tramo salta. Muestra la mitad del span elegido (p. ej. 100k → 50 kHz). La radio sigue en CENTER."});
+Object.assign(window.TX.pt,{"holdTip": "HOLD: o trecho da banda fica parado e a linha VFO move-se sobre ele (como CURSOR no rádio). Na borda o trecho salta. Mostra metade do span escolhido (ex. 100k → 50 kHz). O rádio fica em CENTER."});

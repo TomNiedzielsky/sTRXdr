@@ -62,6 +62,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Log QSO, ADIF, zawody | `logbook.go`, `logbook210.go`, `contest.go` |
 | Suwak proporcji VFO-A ↔ VFO-B (3.2.0, Ustawienia → Wygląd, `P.vfoSz`, domyślnie 28) | `web/vfosize.js` (zmienne CSS `--fA/--fB` w `web/v1.css`, kolumny bez zmian); test `testdata/vfosize_test.js` |
 | Dopasowanie do mniejszych ekranów (3.2.0: zoom = `P.uiScale` × min(1, okno/1600×860); klasy `body.w1600/w1500/w1250/w1100` zamiast `@media`) | `web/autoscale.js` (`applyZoom`, `uiZoom` – woła `applyLayout` w `v1.js`); test `testdata/autoscale_test.js` |
+| HOLD widma (3.2.0: „kursor” w programie, radio w CENTER, wycinek = pół spanu, przeskok przy brzegu; CURSOR radia nie podaje początku zakresu) | `web/hold.js` (hak w `app.js` przy `viewWin`); test `testdata/hold_test.js` |
 | Widmo 3D (3.1.0, WebGL2) | `web/spec3d.js` (okno regulacji `web/spec3dui.js`, skala S `web/spec3dsm.js`) (haki w `app.js`: `wfPush`, `loop`, `buildLUT`); test `testdata/spec3d_test.js` |
 | Odczepiane moduły (3.1.0: okno `?mod=spec`, magnes, pełny ekran) | `web/modwin.js`, `web/modboard.js` (tablica zakładek w miejscu widma), `web/modwin.css`; strażnicy audio/PTT w `web/panel.js` (`MODV`); test `testdata/modwin_test.js` |
 | Czarna skrzynka (60 s odbioru, odsłuch bez live, zabezpieczone nagrania z opisem) | bufor `audio.go` (`BlackBox`), `blackbox.go` (`/api/bb/…`); UI `web/blackbox.js`, wyciszenie `bbMute` w `web/dsp-worklet.js`; testy `blackbox_test.go`, `testdata/blackbox_test.js` |

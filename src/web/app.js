@@ -285,8 +285,10 @@ function onFrame(buf){
   // animacja widoku: od bieżącej (interpolowanej) pozycji do nowej
   const cv=haveData?view.cv:f.vfoA;
   if(typeof setCropHz==="function")setCropHz((+P.cropKhz||300)*1000);
-  const crop=!!(P.crop300&&f.spanIdx===8), vw=zoomWin(viewWin(f,KAX,crop,cropSt),f); // wycinek z oficjalnego 500 kHz; 2.0.0: powiększenie programu
+  const crop=!!(P.crop300&&f.spanIdx===8), hold=!!(window.holdOn&&holdOn(f)), w0=viewWin(f,KAX,crop,cropSt); // wycinek z oficjalnego 500 kHz
+  const vw=hold?holdWin(w0,f.vfoA,holdSt):zoomWin(w0,f); // 3.2.0: HOLD = stały wycinek (hold.js); 2.0.0: powiększenie programu
   if(!crop)cropSt.abs=null;
+  if(!hold&&window.holdSt)holdSt.s=null;
   if(window.swUI)swUI.view(vw.s,vw.s+vw.sp); // 3.0.3: zakres sweepu = widoczny wycinek
   const vst=vw.s;
   const cs2=haveData?view.cs:vst;

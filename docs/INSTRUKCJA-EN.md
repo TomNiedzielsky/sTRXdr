@@ -505,6 +505,7 @@ The FTDX101D **does not send spectrum data over USB or CAT**. The spectrum data 
 
 The bar above the spectrum (from the left):
 - **CENTER / FIX** — the radio spectrum mode (FT-710; CURSOR is not supported — the program switches the radio to CENTER). CENTER: VFO in the middle; FIX: a fixed range. IC-7300: set on the radio.
+- **HOLD** (next to CENTER/FIX) — the band slice stays still and the VFO line moves across it, like the radio's CURSOR mode; when it reaches the edge, the slice jumps (VFO back in the middle). It shows half of the selected span (e.g. span 100k → 50 kHz on screen), so the axis is always accurate. The radio stays in CENTER; clicking FIX turns HOLD off. Works with every spectrum source.
 - **Span** 10 k … 1 M (FT-710). For an SDR — the width from the Radio settings. For the IC-7300 — on the radio.
 - **PEAK** (OFF / 10 s / Decay / ∞) — the maxima trace (Peak Hold), **Reset**.
 - **Averaging** (OFF, 2, 4, 8, 16, 32) — smooths the chart.
