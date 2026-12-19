@@ -105,7 +105,11 @@ $("xDnr").onchange=e=>catSet("NR0"+(e.target.checked?"1":"0")+";");
 $("xST").onclick=()=>onOff("ST","ST");$("xSV").onclick=()=>catSet("SV;");$("xAB").onclick=()=>catSet("AB;");
 // 1.0.10: wartość obok suwaka zmienia się od razu przy przesuwaniu (input), komenda do radia po 200 ms; osobny licznik na suwak
 // 1.1.0: po zmianie suwaka odczyty z radia przez 3 s nie cofają go (radio potwierdza z opóźnieniem)
-const uiHold={};const held=id=>Date.now()<(uiHold[id]||0);
+// 3.1.1 (zgłoszenie Tomka): suwak po kliknięciu zostaje „aktywny” (fokus) – dawniej przez to przestawał iść za pokrętłem
+// radia, aż ktoś kliknął gdzie indziej. Teraz odczyt z radia blokuje tylko trzymany przycisk myszy (i 3 s po ruchu).
+let ptrDown=false;document.addEventListener("pointerdown",()=>{ptrDown=true},true);
+for(const e of["pointerup","pointercancel"])document.addEventListener(e,()=>{ptrDown=false},true);
+const uiHold={};const held=id=>Date.now()<(uiHold[id]||0)||(ptrDown&&document.activeElement===$(id));
 const sliT={};const slider=(id,fmt,vid,twin)=>{
   const paint=v=>{uiHold[id]=Date.now()+3000;if(twin)uiHold[twin]=uiHold[id];if(vid)$(vid).textContent=v;if(twin&&$(twin))$(twin).value=v;if(twin){const tv=$(twin+"V");if(tv)tv.textContent=v}};
   const later=v=>{clearTimeout(sliT[id]);sliT[id]=setTimeout(()=>catSet(fmt(v)),200)};
@@ -228,7 +232,7 @@ window.onStatus=s=>{onStatus0(s);swUI.update(s.sweep);const r=s.rig||{},x=r.x||{
   let gt=(x.GT0||"").slice(3,4);if("456".includes(gt)&&gt)gt="4";segOn("gtSeg",gt);
   segOn("fnSeg",(x.FN||"").slice(2,3));
   const on=k=>(x[k]||"").slice(-1)==="1";tgl("xNB",on("NB0"));tgl("xNR",on("NR0"));tgl("xBC",on("BC0"));tgl("xNA",on("NA0"));$("xDnr").checked=on("NR0");
-  const setR=(id,v,vid)=>{if(v!=null&&!isNaN(v)&&document.activeElement!==$(id)&&!held(id)){$(id).value=v;if(vid)$(vid).textContent=v}};
+  const setR=(id,v,vid)=>{if(v!=null&&!isNaN(v)&&!held(id)){$(id).value=v;if(vid)$(vid).textContent=v}};
   setR("xNL",parseInt((x.NL0||"").slice(3),10));setR("xRL",parseInt((x.RL0||"").slice(3),10));setR("xDnrL",parseInt((x.RL0||"").slice(3),10),"xDnrV");
   if(window.rfsqlUpd)rfsqlUpd(x,setR); // RF GAIN / SQL radia: web/rfsql.js
   if(window.afUpd)afUpd(x,setR); // głośność radia MAIN/SUB: web/afgain.js

@@ -23,7 +23,7 @@ func TestAFGainCatRules(t *testing.T) {
 			t.Errorf("%s poza instrukcją CAT – ma być zablokowane", s)
 		}
 	}
-	if !slices.Contains(pollSlow, "AG0;") || !slices.Contains(pollSlow, "AG1;") {
+	if !slices.Contains(pollMid, "AG0;") || !slices.Contains(pollMid, "AG1;") {
 		t.Fatal("AG0;/AG1; mają być odpytywane (suwak idzie za pokrętłem radia)")
 	}
 	if ansKey("AG0128") != "AG0" || ansKey("AG1050") != "AG1" {
@@ -98,5 +98,18 @@ func TestAFGainNotInBackupOrRestore(t *testing.T) {
 		if strings.HasPrefix(q, "AG") {
 			t.Errorf("przywracanie wysłało %s", q)
 		}
+	}
+}
+
+// 3.1.1 (zgłoszenie Tomka): suwaki AF/RF/SQL nie szły za pokrętłem radia – odczyt był w pollSlow (~10 s).
+// Teraz w pollMid: każdy odczyt co najwyżej ~2,5 s (pozycja pollMid co 6. cykl po 55 ms).
+func TestKnobPollFast(t *testing.T) {
+	for _, c := range []string{"AG0;", "AG1;", "RG0;", "SQ0;"} {
+		if slices.Contains(pollSlow, c) || !slices.Contains(pollMid, c) {
+			t.Errorf("%s ma być w pollMid (szybko), nie w pollSlow", c)
+		}
+	}
+	if per := time.Duration(len(pollMid)*6) * 55 * time.Millisecond; per > 2500*time.Millisecond {
+		t.Errorf("odczyt pokrętła co %v – za rzadko", per)
 	}
 }

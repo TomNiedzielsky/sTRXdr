@@ -23,7 +23,7 @@ func TestRFSQLCatRules(t *testing.T) {
 			t.Errorf("%s poza instrukcją CAT – ma być zablokowane", s)
 		}
 	}
-	if !slices.Contains(pollSlow, "RG0;") || !slices.Contains(pollSlow, "SQ0;") {
+	if !slices.Contains(pollMid, "RG0;") || !slices.Contains(pollMid, "SQ0;") {
 		t.Fatal("RG0; i SQ0; mają być odpytywane (suwak idzie za pokrętłem radia)")
 	}
 	if ansKey("RG0128") != "RG0" || ansKey("SQ0050") != "SQ0" {

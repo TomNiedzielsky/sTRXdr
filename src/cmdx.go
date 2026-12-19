@@ -602,7 +602,7 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		log.Printf("CAT: program steruje odbiornikiem %s", strings.ToUpper(m.Value))
 		go func() { // odczyt wartości wybranego odbiornika
 			r := []string{"FA;", "FB;", "MD0;", "SH0;", "SM0;"}
-			cat.ReadNow(append(r, pollSlow...), 4*time.Second)
+			cat.ReadNow(append(append(r, pollSlow...), pollMid...), 4*time.Second)
 		}()
 		reply(jsonMsg(map[string]any{"type": "rxSel", "value": m.Value}))
 	case "openRadioDone": // 2.0.0: Ustawienia → Radio pokazane przy pierwszym uruchomieniu

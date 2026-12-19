@@ -233,7 +233,7 @@ func answerToSet(ans string) string {
 }
 
 // pollSlow: odczyty stanu przełączników (co ~6. cykl odpytywania RX).
-var pollSlow = []string{"PA0;", "RA0;", "NB0;", "NR0;", "RL0;", "BC0;", "NA0;", "GT0;", "ST;", "FN;", "AC;", "KS;", "BI;", "KR;", "FT;", "SS06;", "SS05;", "PR0;", "PR1;", "PL;", "MG;", "AO;", "NL0;", "IS0;", "CO00;", "CO01;", "RG0;", "SQ0;", "AG0;", "AG1;"}
+var pollSlow = []string{"PA0;", "RA0;", "NB0;", "NR0;", "RL0;", "BC0;", "NA0;", "GT0;", "ST;", "FN;", "AC;", "KS;", "BI;", "KR;", "FT;", "SS06;", "SS05;", "PR0;", "PR1;", "PL;", "MG;", "AO;", "NL0;", "IS0;", "CO00;", "CO01;"}
 
 // Set: ustawienie z białej listy (kolejka poza nadawaniem).
 func (c *Cat) Set(cmd string) error {
