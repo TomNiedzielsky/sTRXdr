@@ -118,7 +118,8 @@ func main() {
 		logConfigChange(cf) // punkt odniesienia dla zmian ustawień
 	}
 	go statLoop(5 * time.Minute)
-	go statsLoop() // 3.0.5: anonimowe statystyki raz na dobę (stats.go)
+	catSrvApply(getConfig().CatSrv) // 3.2.0: serwer CAT (udawany rigctld)
+	go statsLoop()                  // 3.0.5: anonimowe statystyki raz na dobę (stats.go)
 	go hangLoop(2 * time.Second)
 	h.st.OS = runtime.GOOS
 	setupRuntime(h)

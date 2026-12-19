@@ -248,3 +248,4 @@ a.thxLink,a.thxLink:visited{color:var(--txt);text-decoration:underline}
 [dir=rtl] .lcd,[dir=rtl] .freq,[dir=rtl] .mono,[dir=rtl] #specWrap,[dir=rtl] #wfWrap,[dir=rtl] .smeter2,[dir=rtl] canvas,
 [dir=rtl] input[type=range],[dir=rtl] input[type=number],[dir=rtl] .clock,[dir=rtl] #spanSeg,[dir=rtl] #scopeSeg{direction:ltr}
 [dir=rtl] .lcd .lbl{direction:rtl;text-align:right}
+#csSt.bad{color:var(--red)}

@@ -49,8 +49,9 @@ type cmdX struct {
 		WPM, LeadSpaces    *int
 		Hints, Abbr, Match *bool
 	} `json:"cw"`
-	Radio *RadioConf `json:"radio"` // sTRXdr: Ustawienia → Radio
-	Stats *StatsSet  `json:"stats"` // 3.0.5: anonimowe statystyki (stats.go)
+	Radio  *RadioConf  `json:"radio"`  // sTRXdr: Ustawienia → Radio
+	Stats  *StatsSet   `json:"stats"`  // 3.0.5: anonimowe statystyki (stats.go)
+	CatSrv *CatSrvConf `json:"catSrv"` // 3.2.0: serwer CAT (catsrv.go)
 }
 
 // handleCmdX: zwraca true, gdy polecenie obsłużone.
@@ -208,6 +209,15 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 			return true
 		}
 		statsApply(*x.Stats)
+		reply(jsonMsg(map[string]any{"type": "config", "config": PublicConfig(c.Local)}))
+	case "catSrvCfg": // 3.2.0: serwer CAT – włącznik i port, tylko z komputera przy radiu
+		if !c.Local || x.CatSrv == nil {
+			reply(toast("local_only", m.Cmd))
+			return true
+		}
+		v := *x.CatSrv
+		setConfig(func(cc *Config) { cc.CatSrv = CatSrvConf{On: v.On, Port: v.port()} })
+		catSrvApply(getConfig().CatSrv)
 		reply(jsonMsg(map[string]any{"type": "config", "config": PublicConfig(c.Local)}))
 	case "packLogs":
 		p, err := packLogs()

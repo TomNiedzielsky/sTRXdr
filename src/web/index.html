@@ -444,6 +444,11 @@
       <p class="hint" data-i="catHintDX" data-radio="ftdx101d">FTDX101D: port „Enhanced COM Port” z pary CP210x; w radiu CAT RATE (EX030111) taki jak w programie (38400). Bity stopu: 2 (wg instrukcji CAT). DTR zawsze wyłączone.</p>
       <p class="hint" data-radio="hamlib" data-i="catHintHL">Hamlib: model radia, port COM i prędkość ustawiasz w Ustawienia → Radio (pola portu powyżej są dla transceiverów natywnych). Połącz CAT uruchamia rigctld albo łączy z zewnętrznym rigctld.</p>
       <p class="hint" data-radio="ft710" data-i="catHint">Port „Enhanced COM Port” z pary CP210x. Program używa wyłącznie udokumentowanych poleceń CAT FT-710 (lista w INSTRUKCJI). DTR zawsze wyłączone.</p>
+      <h4 data-i="csH">Serwer CAT dla innych programów</h4>
+      <label class="chk"><input type="checkbox" id="csOn"> <span data-i="csOn">Włącz serwer CAT (Hamlib NET rigctl)</span></label>
+      <label><span data-i="csPort">Port TCP</span><span class="ctl"><input id="csPort" class="mono" size="6" value="4532"></span></label>
+      <p class="mini mono" id="csSt"></p>
+      <p class="hint" data-i="csHint">JTDX, WSJT-X, Log4OM i inne: radio „Hamlib NET rigctl”, adres 127.0.0.1:4532, PTT: CAT. Program steruje radiem przez sTRXdr – widmo zostaje. Nadawanie musi być włączone w Ustawienia → Nadawanie. Tylko ten komputer.</p>
     </div>
   </div>
 
@@ -715,6 +720,7 @@
 <script src="updask.js"></script>
 <script src="update.js"></script>
 <script src="stats.js"></script>
+<script src="catsrv.js"></script>
 <script src="uiperf.js"></script>
 <script src="supporters.js"></script>
 </body>

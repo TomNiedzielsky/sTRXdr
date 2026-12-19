@@ -463,6 +463,9 @@ func (t *tailBuf) last() string {
 func hamlibDial(h HamlibConf) (*hamlibPort, string, error) {
 	if h.Mode == "external" {
 		addr := net.JoinHostPort(h.Host, strconv.Itoa(h.TCPPort))
+		if catSrvIsSelf(h.Host, h.TCPPort) { // 3.2.0: to port serwera CAT sTRXdr, nie rigctld
+			return nil, "rigctld " + addr, fmt.Errorf("rigctld %s: to port serwera CAT sTRXdr – zmień port / this is the sTRXdr CAT server port – change the port", addr)
+		}
 		c, err := net.DialTimeout("tcp", addr, 3*time.Second)
 		if err != nil {
 			return nil, "rigctld " + addr, fmt.Errorf("rigctld %s: brak połączenia / no connection (%v)", addr, err)

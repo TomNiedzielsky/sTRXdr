@@ -369,6 +369,17 @@ Po połączeniu program **zapisuje kopię ustawień radia** (z datą) — przy k
 
 ![Ustawienia — CAT](zrzuty/pl-ust-cat.png)
 
+### 6.3 Serwer CAT – sTRXdr razem z JTDX, WSJT-X, Log4OM (3.2)
+
+Port COM radia może mieć otwarty tylko jeden program. Serwer CAT pozwala pracować w JTDX, WSJT-X, Log4OM i innych programach **razem z sTRXdr**: one sterują radiem przez sTRXdr, a sTRXdr dalej pokazuje widmo i wodospad.
+
+1. sTRXdr: ⚙ Ustawienia → **CAT** → na dole **Włącz serwer CAT** (port 4532). Pod spodem pojawi się „Działa: 127.0.0.1:4532”.
+2. Nadawanie z innego programu: ⚙ Ustawienia → **Nadawanie** → nadawanie włączone (te same zabezpieczenia co w sTRXdr: limit czasu, ochrona SWR).
+3. W drugim programie (np. JTDX / WSJT-X → Settings → Radio): **Rig: Hamlib NET rigctl**, **Network Server: 127.0.0.1:4532**, **PTT Method: CAT**, Split: *Fake It* albo *Rig*. Kliknij **Test CAT**, potem **Test PTT**.
+4. Log4OM v2: Ustawienia CAT → **Hamlib**, radio *Hamlib NET rigctl*, adres 127.0.0.1, port 4532.
+
+Kilka programów może być połączonych naraz (np. JTDX i Log4OM). Serwer przekazuje tylko częstotliwość, emisję, split i PTT – innych ustawień radia nie zmienia. Dźwięk do FT8 drugi program bierze z karty dźwiękowej radia jak dotąd (USB Audio CODEC). Serwer działa tylko na tym komputerze (127.0.0.1). Jeśli pojawi się „Nie mogę otworzyć portu”, port zajmuje inny program (np. rigctld) – zamknij go albo wpisz inny port w obu programach.
+
 ---
 
 ## 7. Dźwięk (audio z radia i do radia)

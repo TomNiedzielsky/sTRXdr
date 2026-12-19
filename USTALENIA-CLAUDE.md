@@ -182,6 +182,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   **Decyzja Tomka 18.12: VFO w 3D domyślnie „gruba szklana tafla” (grubość kreski, `s3VfoBw=slab`)**, kreska i szkło pasma odbioru do wyboru.
   Pytania z sieci: HRD + FTDX10 – serwer rigctld HRD nie pomoże (wirtualny COM po 3.2, jeśli popyt); SDR jako sam odbiornik (RTL/FUNcube/SDRplay z dźwiękiem) – dziś nie, SDR tylko widmo.
   **Serwer CAT – wymagania obiecane M. Kleinowi 19.12:** wielu klientów naraz (JTDX + Log4OM), split (Fake It i Rig), PTT przez `ptt.go`, bez nadpisywania ustawień radia, widmo bez przerw; przed wydaniem test z JTDX.
+  **Serwer CAT zrobiony 19.12 (start na prośbę Tomka):** `catsrv.go` + `catsrvcmd.go`, włącznik na dole Ustawienia → CAT (port 4532),
+  instrukcje PL/EN 6.3; testy (też prawdziwy `rigctl` 4.5.5, apt `libhamlib-utils`). **Do sprawdzenia przez Tomka: JTDX/WSJT-X + FT-710
+  (Test CAT, Test PTT na sztucznym obciążeniu, split Fake It i Rig), potem M. Klein (IC-7300, JTDX + Log4OM).**
   Pomysł Tomka: **auto RF Gain** (obcina zbędny szum) – do omówienia po zestawach.
   Pomysł Tomka 18.12: **konsola użytkowników** (znaki, udostępnione zestawy, proste wiadomości) – po 3.2; zacząć od galerii zestawów.
 - **3.2.0 – zakres (decyzja Tomka 18.12, „to kolejna wersja”):** (1) czarna skrzynka (zrobione, commit af208ef);

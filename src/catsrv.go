@@ -1,0 +1,270 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// 3.2.0: serwer CAT – sTRXdr udaje rigctld (Hamlib NET rigctl, TCP, domyślnie 127.0.0.1:4532).
+// JTDX, WSJT-X, Log4OM i inne programy wybierają radio „Hamlib NET rigctl” i sterują radiem PRZEZ sTRXdr,
+// a sTRXdr dalej trzyma port COM, widmo i wodospad.
+// Polecenia: catsrvcmd.go. Zasady (obietnica dla użytkowników 19.12.2026):
+//   - wielu klientów naraz; odczyty z pamięci stanu (bez dodatkowego ruchu CAT – widmo bez przerw),
+//   - częstotliwość, emisja, split (Fake It i Rig: ST / VFO B),
+//   - PTT wyłącznie przez kontroler PTT (ptt.go: nadawanie włączone w Ustawieniach, limit czasu, watchdog),
+//   - żadnych innych ustawień radia (szerokość filtra z polecenia M pomijamy, poziomy/funkcje – „nieobsługiwane”),
+//   - nic nie wysyłamy do radia, gdy wartość już jest taka sama.
+//
+// Tylko 127.0.0.1 – z sieci nikt nie wejdzie.
+package main
+
+import (
+	"bufio"
+	"errors"
+	"fmt"
+	"io"
+	"log"
+	"net"
+	"sync"
+	"time"
+)
+
+const (
+	catSrvOwner       = "catsrv" // właściciel PTT w kontrolerze PTT
+	catSrvDefaultPort = 4532     // domyślny port rigctld (JTDX/WSJT-X: „localhost:4532”)
+)
+
+// catSrvMaxKey: twarde TX0, gdyby klient zawiesił się z PTT (dłużej niż najdłuższa sensowna sesja TX).
+var catSrvMaxKey = 3 * time.Minute
+
+// CatSrvConf: ustawienia serwera CAT (Config.CatSrv).
+type CatSrvConf struct {
+	On   bool `json:"on"`
+	Port int  `json:"port,omitempty"` // 0 = 4532
+}
+
+func (c CatSrvConf) port() int {
+	if c.Port <= 0 || c.Port > 65535 {
+		return catSrvDefaultPort
+	}
+	return c.Port
+}
+
+// CatSrvState: stan serwera dla okna (Status.CatSrv).
+type CatSrvState struct {
+	On      bool   `json:"on"`
+	Port    int    `json:"port"`
+	Clients int    `json:"clients"`
+	Err     string `json:"err,omitempty"`
+}
+
+type catServer struct {
+	ln      net.Listener
+	stop    chan struct{}
+	wg      sync.WaitGroup
+	mu      sync.Mutex
+	clients int
+	keyer   int // numer połączenia, które trzyma PTT (0 = nikt)
+	since   time.Time
+	nextID  int
+}
+
+var catSrv struct {
+	sync.Mutex
+	s    *catServer
+	port int
+	err  string
+}
+
+// catSrvApply: włącz/wyłącz serwer zgodnie z ustawieniami (start programu i zmiana w Ustawieniach).
+func catSrvApply(c CatSrvConf) {
+	catSrv.Lock()
+	defer catSrv.Unlock()
+	if s := catSrv.s; s != nil && (!c.On || catSrv.port != c.port()) {
+		s.close()
+		catSrv.s = nil
+	}
+	catSrv.err = ""
+	if !c.On || catSrv.s != nil {
+		return
+	}
+	s, err := startCatServer(fmt.Sprintf("127.0.0.1:%d", c.port()))
+	if err != nil {
+		catSrv.err = err.Error()
+		log.Printf("serwer CAT: nie mogę otworzyć portu %d: %v", c.port(), err)
+		return
+	}
+	catSrv.s, catSrv.port = s, c.port()
+	log.Printf("serwer CAT: nasłuch 127.0.0.1:%d (Hamlib NET rigctl)", catSrv.port)
+}
+
+// catSrvState: nil, gdy serwer wyłączony w Ustawieniach.
+func catSrvState() *CatSrvState {
+	conf := getConfig().CatSrv
+	if !conf.On {
+		return nil
+	}
+	catSrv.Lock()
+	defer catSrv.Unlock()
+	st := &CatSrvState{On: catSrv.s != nil, Port: conf.port(), Err: catSrv.err}
+	if s := catSrv.s; s != nil {
+		s.mu.Lock()
+		st.Clients = s.clients
+		s.mu.Unlock()
+	}
+	return st
+}
+
+// catSrvIsSelf: czy adres to nasz własny serwer CAT (Hamlib „zewnętrzny rigctld” nie może łączyć się sam ze sobą).
+func catSrvIsSelf(host string, port int) bool {
+	catSrv.Lock()
+	on, p := catSrv.s != nil, catSrv.port
+	catSrv.Unlock()
+	if !on || port != p {
+		return false
+	}
+	if host == "localhost" {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && (ip.IsLoopback() || ip.IsUnspecified())
+}
+
+func startCatServer(addr string) (*catServer, error) {
+	ln, err := net.Listen("tcp", addr)
+	if err != nil {
+		return nil, err
+	}
+	s := &catServer{ln: ln, stop: make(chan struct{})}
+	s.wg.Add(1)
+	go func() {
+		defer s.wg.Done()
+		for {
+			c, err := ln.Accept()
+			if err != nil {
+				return
+			}
+			s.mu.Lock()
+			s.nextID++
+			id := s.nextID
+			s.clients++
+			s.mu.Unlock()
+			s.wg.Add(1)
+			go func() { defer s.wg.Done(); s.serve(c, id) }()
+		}
+	}()
+	return s, nil
+}
+
+func (s *catServer) port() int { return s.ln.Addr().(*net.TCPAddr).Port }
+
+// close: koniec serwera – rozłącza klientów, PTT zawsze puszczone.
+func (s *catServer) close() {
+	select {
+	case <-s.stop:
+	default:
+		close(s.stop)
+	}
+	s.ln.Close()
+	s.release(0, "serwer CAT wyłączony")
+	s.wg.Wait()
+}
+
+func (s *catServer) serve(c net.Conn, id int) {
+	defer func() {
+		s.release(id, "serwer CAT: klient rozłączony") // zerwane połączenie = puść PTT
+		s.mu.Lock()
+		s.clients--
+		s.mu.Unlock()
+		c.Close()
+	}()
+	done := make(chan struct{})
+	defer close(done)
+	go func() {
+		select {
+		case <-s.stop:
+			c.Close()
+		case <-done:
+		}
+	}()
+	sc := bufio.NewScanner(c)
+	for sc.Scan() {
+		resp, quit := s.exec(sc.Text(), id)
+		if quit {
+			return
+		}
+		if _, err := io.WriteString(c, resp+"\n"); err != nil {
+			return
+		}
+	}
+}
+
+func (s *catServer) keyed(id int) bool {
+	s.mu.Lock()
+	k := s.keyer
+	s.mu.Unlock()
+	st := ptt.State()
+	return k != 0 && (id == 0 || k == id) && st.On && st.Owner == catSrvOwner
+}
+
+// setPTT: kluczowanie przez kontroler PTT sTRXdr. Serwer sam podtrzymuje „beat”, dopóki klient trzyma PTT.
+// Drugi klient nie przejmie nadawania, dopóki pierwszy nie puści.
+func (s *catServer) setPTT(id int, on bool) error {
+	if !on {
+		s.release(id, "serwer CAT: PTT puszczone")
+		return nil
+	}
+	select {
+	case <-s.stop:
+		return errors.New("serwer CAT wyłączony")
+	default:
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if p := ptt.State(); s.keyer != 0 && !(p.On && p.Owner == catSrvOwner) {
+		s.keyer = 0 // PTT wyłączył ktoś inny (watchdog, SWR, operator) – zaczynamy od nowa
+	}
+	if s.keyer != 0 && s.keyer != id {
+		return errTXBusyPTT
+	}
+	if err := ptt.Press(catSrvOwner, "keyer"); err != nil {
+		return err
+	}
+	if s.keyer == id {
+		return nil
+	}
+	s.keyer, s.since = id, time.Now()
+	go s.hold(id, s.since)
+	return nil
+}
+
+// release: puść PTT, jeśli trzyma je to połączenie (id 0 = każde).
+func (s *catServer) release(id int, why string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.keyer == 0 || (id != 0 && s.keyer != id) {
+		return
+	}
+	s.keyer = 0
+	ptt.Release(catSrvOwner, why)
+}
+
+// hold: beat co 150 ms jednej sesji TX; koniec przy T 0, rozłączeniu, wyłączeniu serwera albo po catSrvMaxKey.
+func (s *catServer) hold(id int, since time.Time) {
+	t := time.NewTicker(150 * time.Millisecond)
+	defer t.Stop()
+	for {
+		select {
+		case <-s.stop:
+			return
+		case <-t.C:
+		}
+		s.mu.Lock()
+		same := s.keyer == id && s.since.Equal(since)
+		s.mu.Unlock()
+		if !same {
+			return
+		}
+		if time.Since(since) > catSrvMaxKey {
+			log.Printf("serwer CAT: PTT dłużej niż %v – wyłączam nadawanie", catSrvMaxKey)
+			s.release(id, "serwer CAT: limit kluczowania")
+			return
+		}
+		ptt.Beat(catSrvOwner)
+	}
+}

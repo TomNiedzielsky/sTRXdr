@@ -85,6 +85,7 @@ type Config struct {
 		Active   string            `json:"active,omitempty"`   // cw / ft8 – gdy program padł w trybie, przywróć przy starcie
 		Saved    map[string]string `json:"saved,omitempty"`    // ustawienia radia sprzed wejścia w tryb
 	} `json:"modes"`
+	CatSrv  CatSrvConf  `json:"catSrv"`  // 3.2.0: serwer CAT (catsrv.go)
 	Winlink WinlinkConf `json:"winlink"` // 2.2.0: Winlink (Pat + ardopcf, pobierane na żądanie)
 	SSTV    struct {
 		LastMode string `json:"lastMode,omitempty"` // tryb ostatnio odebranego obrazu (domyślny do nadawania)
@@ -442,6 +443,7 @@ func PublicConfig(local bool) map[string]any {
 			"trustedProxies": c.Remote.TrustedProxies, "sessionDays": c.Remote.SessionDays, "mode": c.Remote.Mode, "serverUrl": c.Remote.ServerURL},
 		"net":      map[string]any{"offline": c.Net.Offline, "servers": NetServers()},
 		"stats":    map[string]any{"off": c.Stats.Off, "seen": c.Stats.Seen},
+		"catSrv":   map[string]any{"on": c.CatSrv.On, "port": c.CatSrv.port()},
 		"ui":       c.UI,
 		"uiImport": c.UIImport,
 		"station":  c.Station,

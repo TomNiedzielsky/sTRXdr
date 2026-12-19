@@ -369,6 +369,17 @@ After connecting, the program **saves a backup of the radio settings** (with a d
 
 ![Settings — CAT](zrzuty/en-ust-cat.png)
 
+### 6.3 CAT server – sTRXdr together with JTDX, WSJT-X, Log4OM (3.2)
+
+Only one program can open the radio's COM port. The CAT server lets you work in JTDX, WSJT-X, Log4OM and other programs **together with sTRXdr**: they control the radio through sTRXdr, and sTRXdr keeps showing the spectrum and waterfall.
+
+1. sTRXdr: ⚙ Settings → **CAT** → at the bottom **Enable CAT server** (port 4532). Below it you will see “Running: 127.0.0.1:4532”.
+2. Transmitting from another program: ⚙ Settings → **Transmit** → transmit enabled (the same protections as in sTRXdr: time limit, SWR guard).
+3. In the other program (e.g. JTDX / WSJT-X → Settings → Radio): **Rig: Hamlib NET rigctl**, **Network Server: 127.0.0.1:4532**, **PTT Method: CAT**, Split: *Fake It* or *Rig*. Click **Test CAT**, then **Test PTT**.
+4. Log4OM v2: CAT settings → **Hamlib**, radio *Hamlib NET rigctl*, address 127.0.0.1, port 4532.
+
+Several programs can be connected at once (e.g. JTDX and Log4OM). The server passes only frequency, mode, split and PTT – it does not change other radio settings. The other program takes FT8 audio from the radio's sound card as before (USB Audio CODEC). The server works on this computer only (127.0.0.1). If you see “Cannot open port”, another program (e.g. rigctld) uses the port – close it or enter another port in both programs.
+
 ---
 
 ## 7. Audio (from and to the radio)

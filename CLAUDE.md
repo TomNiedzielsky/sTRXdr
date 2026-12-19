@@ -46,6 +46,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | CAT Yaesu, port, autopołączenie | `cat.go`, `catx.go`, `catbackup.go` (kopia ustawień radia), `catauto.go`, `catprobe.go`, `catmodem*.go`, `portenum*.go`, `ioreg.go` |
 | PTT (jedyne kluczowanie TX) | `ptt.go`; ochrona SWR `swrguard.go`; suwaki `setguard.go` |
 | Polecenia z okna/telefonu (WebSocket) | `cmdx.go`, `hub.go` (stan co 0,5 s), `clients.go` |
+| Serwer CAT (3.2.0: udawany rigctld, 127.0.0.1:4532, JTDX/WSJT-X/Log4OM) | `catsrv.go` (start, klienci, PTT), `catsrvcmd.go` (polecenia, `dump_state`); UI `web/catsrv.js` (dół Ustawienia → CAT); test `catsrv_test.go` (też z prawdziwym `rigctl`) |
 | Widmo i wodospad | `ft4222*.go`, `ftdilib.go`, `scopesrc.go`, `sources.go`, `frame.go`, `scu_acc.go` |
 | SDR (RTL-SDR, SDRplay) | `sdrsrv.go`, `rtlproc*.go`, `rspshim/`; UI `web/sdrwiz.js` |
 | Audio i kodeki | `audio.go`, `adpcm.go`; UI `web/audio.js`, `web/dsp-worklet.js`, `web/rnnoise-sync.js` |
