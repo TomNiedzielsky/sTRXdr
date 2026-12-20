@@ -929,7 +929,7 @@ MODES → **WINLINK** — radio e-mail via **Pat** (client) and **ardopcf** (ARD
 
 1. **Winlink account** is created on the first connection — most reliably once with the free **Winlink Express** (callsign, password, password-recovery e-mail, locator) and one **Telnet** session. Then enter the same password in sTRXdr (**Winlink password**).
 2. **Winlink settings:** callsign, locator, RMS gateway, **Gateway frequency (kHz)** — enter the dial frequency (DATA-U), i.e. channel centre minus 1.5 kHz.
-3. **Radio sound card** — part of the card name from the Windows list, common to input and output. Depending on the radio and Windows it is e.g. **USB Audio CODEC** or **USB Audio Device** (see the session log — ardopcf prints the device list).
+3. **Radio sound card** — pick it from the list of sound cards in the computer. The card set in AUDIO as "Output to the radio" is first on the list, marked **★ radio**, and is selected automatically if you have not changed this field. Depending on the radio and Windows it is e.g. **USB Audio CODEC** or **USB Audio Device**. If the card is not on the list, choose **✎ Other…** and type part of its name (Linux: also e.g. `plughw:1,0`; the session log shows the device list printed by ardopcf).
 4. **Connect:** *Telnet* (internet, no radio — a good first test) or *ARDOP* (over the air). Messages: **Outbox**, **Sent**, inbox; **Full Pat ↗** opens the full Pat interface.
 
 Non-ASCII letters in the body are replaced with Latin ones (Winlink uses ISO-8859-1). Another module, disabling the module or closing the program stops Pat and ardopcf.
@@ -1534,7 +1534,7 @@ A false positive — how to restore the file and add an exception: chapter 25.
 
 <div class="sym" markdown="1">**Symptom:** the session log shows `ERROR: playbackdevice = 'USB AUDIO CODEC' not found` and ardopcf stops; or `400 AccountDoesNotExist`.</div>
 <div class="cause" markdown="1">**Cause:** the name in "Radio sound card" does not match the Windows device names (e.g. the card is called *USB Audio Device*); the Winlink account does not exist yet.</div>
-<div class="fix" markdown="1">**Fix:** copy from the log the part of the name common to the radio input and output (e.g. **USB Audio Device**), save and re-enable the module. Create the account once with Winlink Express (Telnet) — 17.7. Telnet works even without a sound card.</div>
+<div class="fix" markdown="1">**Fix:** pick the radio card from the list (**★ radio**) or use **✎ Other…** to type, from the log, the part of the name common to the radio input and output (e.g. **USB Audio Device**), save and re-enable the module. Create the account once with Winlink Express (Telnet) — 17.7. Telnet works even without a sound card.</div>
 
 ### 28.18 Hamlib: no connection to the radio
 

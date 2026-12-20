@@ -49,7 +49,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Serwer CAT (3.2.0: udawany rigctld, 127.0.0.1:4532, JTDX/WSJT-X/Log4OM) | `catsrv.go` (start, klienci, PTT), `catsrvcmd.go` (polecenia, `dump_state`); UI `web/catsrv.js` (dół Ustawienia → CAT); test `catsrv_test.go` (też z prawdziwym `rigctl`) |
 | Widmo i wodospad | `ft4222*.go`, `ftdilib.go` (przycisk „📁 Otwórz folder programu”: `web/opendir.js`, polecenie `openExeDir`), `scopesrc.go`, `sources.go`, `frame.go`, `scu_acc.go` |
 | SDR (RTL-SDR, SDRplay) | `sdrsrv.go`, `rtlproc*.go`, `rspshim/`; UI `web/sdrwiz.js` |
-| Audio i kodeki | `audio.go`, `adpcm.go`; UI `web/audio.js`, `web/dsp-worklet.js`, `web/rnnoise-sync.js` |
+| Audio i kodeki | `audio.go`, `adpcm.go`; UI `web/audio.js`, `web/dsp-worklet.js`, `web/rnnoise-sync.js`; wyjście na wybraną kartę (też Firefox) `web/sinkout.js` |
 | Głośność radia AF (3.2.0: `AG0`/`AG1` MAIN/SUB, SUB tylko FTDX101D; panel Odbiornik: kolumny `.rxg` NB|DNR, AF (guzik = wycisz), RF/SQL (jeden suwak, `web/rfsql.js`: idzie za RG0/SQ0 – co ostatnio zmienione w radiu; test `testdata/rfsql_test.js`, `drv_rfsql_test.go`), DNF|NAR; „Tłumacz” w wierszu WIDTH/SHIFT; wartości przy suwakach: `web/slval.js` (`data-slv`), test `testdata/slval_test.js`) | `web/afgain.js`, reguły `catx.go`, sterowniki (AG poza `subP1`); test `drv_afgain_test.go`, `testdata/afgain_test.js` |
 | Zestawy audio *.sTRXdr (3.2.0: eksport/import/folder, tylko `P.dsp`) | `zestawy.go` (`/api/zestawy/…`), UI `web/zestawy.js`; testy `zestawy_test.go`, `testdata/zestawy_test.js` |
 | Tryby radia (CW/FT8 wejście-wyjście) | `modes.go` |
@@ -58,7 +58,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | PSKR – kto mnie słyszy (3.2.0: PSK Reporter + RBN, zakładka obok DX) | `pskr.go` (polecenia `pskrGet`/`pskrCfg`, `Config.Pskr`); UI `web/pskr.js`; testy `pskr_test.go`, `testdata/pskr_test.js` |
 | CW | pakiet `cw/`, `cwdtr.go`, `cwchat.go`; UI `web/cwqso.js`, `web/cwtip.js`, podział czatu na wypowiedzi i nadawca (ton/tempo/naprzemienność) `web/cwturns.js` (test `testdata/cwturns_test.js`) |
 | PSK31 / RTTY / SSTV | `pskx.go` + `psk/`, `rttyx.go` + `rtty/`, `sstvx.go` + `sstv/`; UI `web/psk.js`, `web/rtty.js`, `web/sstv.js` |
-| Winlink | `winlink*.go`; UI `web/winlink.js` |
+| Winlink | `winlink*.go`; UI `web/winlink.js`, lista kart dla ardopcf `web/wlcard.js` (test `testdata/wlcard_test.js`) |
 | DX Cluster, mapa, dane korespondenta | `cluster.go` (spoty, źródła), `clusterparse.go` (parsery), `dxmap.go`, `lookup.go`, `cty.dat` |
 | Log QSO, ADIF, zawody | `logbook.go`, `logbook210.go`, `contest.go` |
 | Suwak proporcji VFO-A ↔ VFO-B (3.2.0, Ustawienia → Wygląd, `P.vfoSz`, domyślnie 28) | `web/vfosize.js` (zmienne CSS `--fA/--fB` w `web/v1.css`, kolumny bez zmian); test `testdata/vfosize_test.js` |

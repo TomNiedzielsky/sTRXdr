@@ -255,6 +255,7 @@ function fillDevSelects(){
   for(const id of ["txOut","aTxOut"])fillSel(id,withSaved("txOut",devs.outputs),pickDev(withSaved("txOut",devs.outputs),P.txOut),[["",lx("none")]]);
   txOutWarn();
   const mic=devs.inputs.find(d=>d.deviceId===(P.txMic||(mics[0]&&mics[0].deviceId)));$("micName").textContent=mic?mic.label:"—";
+  if(typeof wlAudioFill==="function")wlAudioFill(); // Winlink: lista kart (web/wlcard.js)
 }
 const DEVKEY={aIn:"aIn",aOut:"aOut",txMic:"txMic",txOut:"txOut",aTxOut:"txOut"};
 // 2.2.0 (t607): kontrola „Wyjście do radia” – znak ! przy polu (Audio i Nadawanie), blokada FT8/PSK przy złej karcie.

@@ -929,7 +929,7 @@ EMISJE → **WINLINK** — poczta radiowa przez **Pat** (klient) i **ardopcf** (
 
 1. **Konto Winlink** zakłada się przy pierwszym połączeniu — najpewniej raz przez darmowy **Winlink Express** (znak, hasło, e-mail do odzyskiwania hasła, lokator) i jedną sesję **Telnet**. Potem to samo hasło wpisz w sTRXdr (**Hasło Winlink**).
 2. **Ustawienia Winlink:** znak, lokator, bramka RMS, **Częstotliwość bramki (kHz)** — wpisz częstotliwość „dial” (DATA-U), czyli środek kanału minus 1,5 kHz.
-3. **Karta dźwiękowa radia** — fragment nazwy karty z listy Windows, wspólny dla wejścia i wyjścia. Zależnie od radia i Windows jest to np. **USB Audio CODEC** albo **USB Audio Device** (zobacz dziennik sesji — ardopcf wypisuje listę urządzeń).
+3. **Karta dźwiękowa radia** — wybierz z listy kart w komputerze. Karta ustawiona w AUDIO jako „Wyjście do radia” jest na początku listy ze znakiem **★ radio** i wybiera się sama, gdy nie zmieniałeś tego pola. Zależnie od radia i Windows jest to np. **USB Audio CODEC** albo **USB Audio Device**. Gdy karty nie ma na liście, wybierz **✎ Inna…** i wpisz fragment nazwy (Linux: także np. `plughw:1,0`; dziennik sesji pokazuje listę urządzeń, którą wypisuje ardopcf).
 4. **Połącz:** *Telnet* (internet, bez radia — dobry pierwszy test) albo *ARDOP* (przez radio). Wiadomości: **Do wysłania**, **Wysłane**, skrzynka odbiorcza; **Pełny Pat ↗** otwiera pełny interfejs Pat.
 
 Polskie litery w treści są zamieniane na łacińskie (Winlink używa ISO-8859-1). Inny moduł, wyłączenie modułu albo zamknięcie programu kończą Pat i ardopcf.
@@ -1534,7 +1534,7 @@ Fałszywy alarm — jak przywrócić plik i dodać wyjątek: rozdział 25.
 
 <div class="sym" markdown="1">**Objaw:** w dzienniku sesji `ERROR: playbackdevice = 'USB AUDIO CODEC' not found` i ardopcf się zatrzymuje; albo `400 AccountDoesNotExist`.</div>
 <div class="cause" markdown="1">**Przyczyna:** nazwa karty w „Karta dźwiękowa radia” nie pasuje do nazw w Windows (np. karta nazywa się *USB Audio Device*); konto Winlink jeszcze nie istnieje.</div>
-<div class="fix" markdown="1">**Naprawa:** przepisz z dziennika fragment nazwy wspólny dla wejścia i wyjścia radia (np. **USB Audio Device**), zapisz i włącz moduł ponownie. Konto załóż raz przez Winlink Express (Telnet) — 17.7. Telnet działa także bez karty dźwiękowej.</div>
+<div class="fix" markdown="1">**Naprawa:** wybierz z listy kartę radia (**★ radio**) albo przez **✎ Inna…** wpisz z dziennika fragment nazwy wspólny dla wejścia i wyjścia radia (np. **USB Audio Device**), zapisz i włącz moduł ponownie. Konto załóż raz przez Winlink Express (Telnet) — 17.7. Telnet działa także bez karty dźwiękowej.</div>
 
 ### 28.18 Hamlib: brak połączenia z radiem
 

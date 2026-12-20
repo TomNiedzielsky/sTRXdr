@@ -27,7 +27,7 @@ if(!P.wlVia)P.wlVia="ardop";
 async function wlApi(p,opt){const r=await fetch("/api/winlink/"+p,opt);const t=await r.text();if(!r.ok)throw new Error(t.trim()||("HTTP "+r.status));try{return JSON.parse(t)}catch(e){return t}}
 const wlOnNow=()=>!!(WL.st&&WL.st.on);
 function wlFill(){const c=WL.st&&WL.st.conf;if(!c||WL.filled)return;WL.filled=true;
-  $("wlCall").value=c.call||"";$("wlGrid").value=c.grid||"";$("wlGw").value=c.gateway||"";$("wlFreq").value=c.freq||"";$("wlBw").value=String(c.bw||500);$("wlAudio").value=c.audio||"";
+  $("wlCall").value=c.call||"";$("wlGrid").value=c.grid||"";$("wlGw").value=c.gateway||"";$("wlFreq").value=c.freq||"";$("wlBw").value=String(c.bw||500);wlAudioFill(c.audio||""); // web/wlcard.js
   $("wlPass").value="";$("wlPass").placeholder=c.passSet?lx("wlPassSet"):""}
 const wlFreqN=v=>String(v||"").trim().replace(",",".");
 const wlFreqOK=f=>/^\d+(\.\d+)?$/.test(f)&&+f>0;
@@ -82,10 +82,11 @@ async function wlLoadBox(){const L0=$("wlList");if(!wlOnNow()){L0.innerHTML='<p 
       try{const full=await wlApi("pat/mailbox/"+WL.box+"/"+encodeURIComponent(m.MID));b.textContent=full.Body||"";b.hidden=false}catch(e){showToast(e.message,true)}};
     L0.appendChild(el)}}
 async function wlSaveConf(){const body={call:$("wlCall").value.trim(),grid:$("wlGrid").value.trim(),gateway:$("wlGw").value.trim(),freq:wlFreqN($("wlFreq").value),
-  bw:+$("wlBw").value,audio:$("wlAudio").value.trim(),pass:$("wlPass").value};
+  bw:+$("wlBw").value,audio:String($("wlAudio").value||"").trim(),pass:$("wlPass").value};
   try{WL.st=await wlApi("conf",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});WL.filled=false;wlRender();showToast(lx("wlSaved"))}catch(e){showToast(e.message,true)}}
 async function wlToggle(){if(!WL.st)return;
   if(!wlOnNow()&&!(WL.st.pat&&WL.st.ardop)){showToast(lx("wlNeedDl"),true);return}
+  if(!wlOnNow()&&WL.filled&&$("wlAudio").value&&$("wlAudio").value!==(WL.st.conf||{}).audio)await wlSaveConf(); // karta z listy (np. ★ radio) zapisana przed startem ardopcf
   try{const j=await wlApi(wlOnNow()?"stop":"start",{method:"POST"});WL.st=j;if(j.fail)showToast(j.fail,true)}catch(e){showToast(e.message,true)}
   wlRender();await wlLogPull();setTimeout(wlLoadBox,800);wlSched()}
 async function wlConnect(){const s=WL.st;if(!wlOnNow()){showToast(lx("wlNeedOn"),true);return}
@@ -102,7 +103,7 @@ async function wlQueue(){const to=$("wlTo").value.trim(),sub=$("wlSubj").value.t
   try{await wlApi("pat/mailbox/out",{method:"POST",body:fd});showToast(lx("wlQueued"));$("wlTo").value=$("wlSubj").value=$("wlBody").value="";$("wlCompose").hidden=true;WL.box="out";segOn("wlBox","out");wlLoadBox()}
   catch(e){showToast(e.message,true)}}
 if($("wlOn")){
-  $("wlOn").onclick=wlToggle;$("wlSave").onclick=wlSaveConf;$("wlGo").onclick=wlConnect;
+  $("wlOn").onclick=wlToggle;$("wlAudio").onchange=wlAudioChange;$("wlSave").onclick=wlSaveConf;$("wlGo").onclick=wlConnect;
   $("wlGwSel").onchange=wlGwPick;$("wlGwAdd").onclick=wlGwAdd;$("wlGwDel").onclick=wlGwDel;
   $("wlDl").onclick=async()=>{try{const j=await wlApi("download",{method:"POST"});WL.st=j;if(j.fail)showToast(j.fail,true)}catch(e){showToast(lx("wlOffline"),true)}wlRender();wlSched()};
   $("wlVia").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;P.wlVia=b.dataset.v;save();segOn("wlVia",P.wlVia)});
