@@ -29,7 +29,7 @@ Dla Claude: kolejne kroki wydania nowej wersji (od 3.0.5). Budowa tylko na „bu
       (ustawienia zostają)”.
 
 ## 3. Strona (`strona/`) – zanim cokolwiek wgrasz
-- [ ] Zapytaj Tomka, czy zrzut ekranu na stronie (`assets/hero-*.webp`, `og-*.jpg`) jest aktualny.
+- [ ] Zapytaj Tomka, czy zrzut ekranu na stronie (`assets/hero-*.webp`, `og-*.png` – plansza reklamowa, nie sam zrzut) jest aktualny.
 - [ ] `strona/index.html`: numer wersji w tekstach, `title`/`og:title`/`twitter:title`, nazwy plików w linkach, `softwareVersion` w JSON-LD
       `https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/<plik>`.
 - [ ] `strona/latest.json`: `version`, `date`, `notes` i te same nazwy plików.

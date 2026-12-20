@@ -59,7 +59,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 - **3.2.0 OPUBLIKOWANE 20.12.2026** („budujemy i wydajemy” Tomka): `main` = a58fbd8 = tag v3.2.0 (tag tworzy Release – z chmury nie da się wypchnąć),
   Release 9 plików (sumy sprawdzone po pobraniu z GitHuba), strona Netlify (narzędzie Netlify MCP z czystego folderu), linki 206/200.
   Pliki: `paczka/release-3.2.0`; Dysk **`sTRXdr/wydanie-3.2.0`** (uwaga: wersje testowe są w `sTRXdr/Wersje testowe/X.Y.Z`, nie w `sTRXdr/X.Y.Z`).
-  Nowy zrzut ekranu na stronie 20.12 (`strona/assets/hero-3.2.webp`, `og-3.2.jpg` – od Tomka).
+  Nowy zrzut ekranu na stronie 20.12 (`strona/assets/hero-3.2.webp`, `og-3.2.png` = plansza reklamowa (logo, napisy, plakietki) z nowym zrzutem – Tomek chce planszę, nie sam zrzut).
   Wspierający dopisani: SQ5MGD (na stronie poprawione 20.12; **w programie `web/supporters.js` poprawione w kodzie – trafi do najbliższej aktualizacji, nie przebudowujemy 3.2.0**, decyzja Tomka), SQ9PQK, Ari Sepänmäki, Mirek Przybylski. Android 3.2.0/3020000 (Maven 429 → init script z lustrem).
 - **3.1.0 OPUBLIKOWANE 18.12.2026** (OK Tomka): `main` = 9408617, Release `v3.1.0`, strona Netlify; szczegóły testów 3D i modułów z 18.12: `git log` tego pliku. Zakładka SWEEP usunięta z prawego panelu PC.
 - **Czarna skrzynka – rozbudowa (18.12, do następnej wersji testowej; prośba Tomka: „ma być dopracowana”):** odsłuch bez live
