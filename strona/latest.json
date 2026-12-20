@@ -1,19 +1,19 @@
 {
-  "version": "3.1.0",
-  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.1.0-setup.exe",
-  "sha256": "304c7fe68a9e0c6b7e6040938c3c9ef1a83202edca8a2551434d036e8f3018c3",
+  "version": "3.2.0",
+  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.2.0-setup.exe",
+  "sha256": "aade5150b7ba66a3e7493c356f16b89f94705eea22c573650a5e5e357b1878d1",
   "linux": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.1.0-beta-x86_64.AppImage",
-    "sha256": "937f81d6a6d290a45039e2910bdc263957fe38d4466e1166b7e04be1fe5029af"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.2.0-x86_64.AppImage",
+    "sha256": "362f00cc5d4c8e72cf60535b5f0db832c9580cfd97c834b5017207aceeaf09e9"
   },
   "mac": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.1.0-macOS-beta.zip",
-    "sha256": "5106f3c89a27666a43fa7efa87c0abe10e652a52cd881c3ebe622ec8a14e50e4"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.2.0-macOS.zip",
+    "sha256": "23ad699eefd9aa0ab7020b44265b67ea14372dc13bf9f6c4b1beaba4559a8575"
   },
   "android": {
-    "version": "3.1.0",
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.1.0.apk"
+    "version": "3.2.0",
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.2.0.apk"
   },
-  "date": "2026-12-18",
-  "notes": "Widmo 3D; odczepiane okna (widmo i zakładki na drugim monitorze, tablica zakładek); Yaesu FT-891 (beta); bramka VAD AUTO z poziomami; Icom: wodospad w trybie SCROLL (IC-7300MK2) i wejście do MENU radia; Hamlib: moc radia i komunikat PTT. / 3D spectrum; detachable windows (spectrum and tabs on a second monitor, tab board); Yaesu FT-891 (beta); VAD gate AUTO with levels; Icom: waterfall in SCROLL scope mode (IC-7300MK2) and radio MENU access; Hamlib: radio power and PTT message."
+  "date": "2026-12-20",
+  "notes": "FT4; PSK Reporter i RBN (kto mnie słyszy); serwer CAT dla JTDX/WSJT-X/Log4OM; czarna skrzynka (60 s odbioru); zestawy audio i widma do wymiany; profile radiostacji; HOLD widma; suwaki AF i RF/SQL; dopasowanie do mniejszych ekranów; IC-7610: przełącznik MAIN/SUB; koniec wersji beta (Linux, macOS, nowe radia). / FT4; PSK Reporter and RBN (who hears me); CAT server for JTDX/WSJT-X/Log4OM; black box (60 s of receive); shareable audio and spectrum presets; radio profiles; spectrum HOLD; AF and RF/SQL sliders; fits smaller screens; IC-7610: MAIN/SUB switch; beta label removed (Linux, macOS, new radios)."
 }
