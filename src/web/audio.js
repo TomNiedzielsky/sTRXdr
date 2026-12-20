@@ -126,7 +126,7 @@ class S710Host {
   startRX(opts) { const p = (this._rxq || Promise.resolve()).then(() => this._startRX(opts)); this._rxq = p.catch(() => { }); return p; }
   async _startRX(opts) { // opts: {silent, inDev, outDev, dsp}
     await this.stopRX();
-    let ctx = null;
+    let ctx = null, sink = null;
     try {
       ctx = new AudioContext({ sampleRate: 48000, latencyHint: "interactive" });
       await ctx.audioWorklet.addModule("dsp-worklet.js");
@@ -136,8 +136,8 @@ class S710Host {
         stream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: opts.inDev ? { exact: opts.inDev } : undefined, echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 2, sampleRate: 48000 } });
         src = ctx.createMediaStreamSource(stream); src.connect(node);
       }
-      node.connect(ctx.destination);
-      if (opts.outDev && ctx.setSinkId) { try { await ctx.setSinkId(opts.outDev); } catch (e) { this.h.toast("Audio: " + e.message, true); } }
+      sink = await sinkOut(ctx, opts.outDev, m => this.h.toast(m, true)); // web/sinkout.js (Firefox: zapas przez <audio>)
+      node.connect(sink.dest);
       node.port.onmessage = (e) => {
         const m = e.data;
         if (m.t === "m") this.h.onMeters && this.h.onMeters(m);
@@ -145,18 +145,20 @@ class S710Host {
         else if (m.t === "ready") { this.rnn = m.rnn; this.h.onState && this.h.onState(); }
         else if (m.t === "err") this.h.toast(m.m, true);
       };
-      this.rx = { ctx, node, stream, src };
+      this.rx = { ctx, node, stream, src, sink };
       this.setDSP(Object.assign({}, opts.dsp));
       if (ctx.state === "suspended") { try { await ctx.resume(); } catch (e) { } }
       this.state.rx = ctx.state === "running" ? "on" : "suspended"; this.state.err = "";
-    } catch (e) { try { if (ctx && (!this.rx || this.rx.ctx !== ctx)) ctx.close(); } catch (e2) { } this.state.rx = "error"; this.state.err = String(e.message || e); this.h.toast("RX audio: " + this.state.err, true); }
+    } catch (e) { try { if (ctx && (!this.rx || this.rx.ctx !== ctx)) ctx.close(); if (sink && (!this.rx || this.rx.sink !== sink)) sink.close(); } catch (e2) { } this.state.rx = "error"; this.state.err = String(e.message || e); this.h.toast("RX audio: " + this.state.err, true); }
     this.h.onState && this.h.onState();
   }
-  async resume() { for (const c of [this.rx && this.rx.ctx, this.tx && this.tx.ctx]) if (c && c.state === "suspended") { try { await c.resume(); } catch (e) { } } if (this.rx) this.state.rx = this.rx.ctx.state === "running" ? "on" : "suspended"; this.h.onState && this.h.onState(); }
+  async resume() { for (const c of [this.rx && this.rx.ctx, this.tx && this.tx.ctx]) if (c && c.state === "suspended") { try { await c.resume(); } catch (e) { } }
+    for (const o of [this.rx, this.tx]) if (o && o.sink) o.sink.play(); // Firefox: <audio> też może czekać na kliknięcie
+    if (this.rx) this.state.rx = this.rx.ctx.state === "running" ? "on" : "suspended"; this.h.onState && this.h.onState(); }
   async stopRX() {
     if (!this.rx) return; const r = this.rx; this.rx = null;
     try { r.node.port.postMessage({ t: "set", p: { mute: true } }); r.node.disconnect(); } catch (e) { }
-    try { r.stream && r.stream.getTracks().forEach(t => t.stop()); await r.ctx.close(); } catch (e) { }
+    try { r.sink && r.sink.close(); r.stream && r.stream.getTracks().forEach(t => t.stop()); await r.ctx.close(); } catch (e) { }
     this.state.rx = "off";
   }
   setDSP(p) { Object.assign(this.dsp, p); if (this.rx) this.rx.node.port.postMessage({ t: "set", p: Object.assign({}, this.dsp, { send16: this.send16 }) }); }
@@ -168,11 +170,11 @@ class S710Host {
   startTX(opts) { const p = (this._txq || Promise.resolve()).then(() => this._startTX(opts)); this._txq = p.catch(() => { }); return p; }
   async _startTX(opts) { // opts: {outDev (kodek FT-710), micDev, micGain, txHP, txLP, txComp}
     await this.stopTX();
-    let ctx = null;
+    let ctx = null, sink = null;
     try {
       ctx = new AudioContext({ sampleRate: 48000, latencyHint: "interactive" });
       await ctx.audioWorklet.addModule("dsp-worklet.js");
-      if (opts.outDev && ctx.setSinkId) { try { await ctx.setSinkId(opts.outDev); } catch (e) { this.h.toast("Audio: " + e.message, true); } }
+      sink = await sinkOut(ctx, opts.outDev, m => this.h.toast(m, true)); // modulacja: kodek radia także w Firefoksie
       if (ctx.state === "suspended") { try { await ctx.resume(); } catch (e) { } }
       const gate = ctx.createGain(); gate.gain.value = 0;
       const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = opts.txHP || 120; hp.Q.value = 0.7;
@@ -202,14 +204,14 @@ class S710Host {
       // emisje cyfrowe (FT8/PSK31/RTTY/SSTV): prosto do wyjścia, bez filtra pasma TX i kompresora (jak WSJT-X) – ta sama bramka PTT co keyer
       const digGate = ctx.createGain(); digGate.gain.value = 0; digGate.connect(out);
       // monitor (podsłuch nadawania w słuchawkach PC – opcjonalny)
-      this.tx = { ctx, gate, micGate, remGate, keyGate, digGate, player, micStream, cap, out, micGain, comp, hp, lp, outDev: opts.outDev || "", micDev: opts.micDev || "" };
+      this.tx = { ctx, sink, gate, micGate, remGate, keyGate, digGate, player, micStream, cap, out, micGain, comp, hp, lp, outDev: opts.outDev || "", micDev: opts.micDev || "" };
       if (ctx.state === "suspended") { try { await ctx.resume(); } catch (e) { } }
       this.state.tx = ctx.state === "running" ? "on" : (ctx.state === "suspended" ? "suspended" : "on"); this.state.txErr = "";
       if (this._lastPtt) this.applyPTT(this._lastPtt, this._myId); // tor odtworzony w trakcie PTT (np. keyer) – bramki jak trzeba
-    } catch (e) { try { if (ctx && (!this.tx || this.tx.ctx !== ctx)) ctx.close(); } catch (e2) { } this.state.tx = "error"; this.state.txErr = String(e.message || e); this.h.toast("TX audio: " + this.state.txErr, true); }
+    } catch (e) { try { if (ctx && (!this.tx || this.tx.ctx !== ctx)) ctx.close(); if (sink && (!this.tx || this.tx.sink !== sink)) sink.close(); } catch (e2) { } this.state.tx = "error"; this.state.txErr = String(e.message || e); this.h.toast("TX audio: " + this.state.txErr, true); }
     this.h.onState && this.h.onState();
   }
-  async stopTX() { if (!this.tx) return; const t = this.tx; this.tx = null; try { t.micStream && t.micStream.getTracks().forEach(x => x.stop()); await t.ctx.close(); } catch (e) { } this.state.tx = "off"; }
+  async stopTX() { if (!this.tx) return; const t = this.tx; this.tx = null; try { t.sink && t.sink.close(); t.micStream && t.micStream.getTracks().forEach(x => x.stop()); await t.ctx.close(); } catch (e) { } this.state.tx = "off"; }
   setTxParams(p) { if (!this.tx) return; const t = this.tx, now = t.ctx.currentTime;
     if (p.micGain != null) t.micGain.gain.setTargetAtTime(Math.pow(10, p.micGain / 20), now, 0.02);
     if (p.txHP) t.hp.frequency.value = p.txHP; if (p.txLP) t.lp.frequency.value = p.txLP;
@@ -234,7 +236,7 @@ class S710Host {
   _txOutLink(open) {
     const t = this.tx; if (!t) return;
     clearTimeout(t._linkT);
-    if (open) { if (!t._linked) { try { t.out.connect(t.ctx.destination); } catch (e) { } t._linked = true; } }
+    if (open) { if (!t._linked) { try { t.out.connect(t.sink ? t.sink.dest : t.ctx.destination); } catch (e) { } t._linked = true; } }
     else if (t._linked) t._linkT = setTimeout(() => { if (this.tx === t && t._linked) { try { t.out.disconnect(); } catch (e) { } t._linked = false; } }, 60);
   }
   remoteMic(buf) { if (!this.tx) return; const d = S710A.decodeFrame(buf); this.tx.player.port.postMessage({ t: "pcm", d: d.f, rate: d.rate }, [d.f.buffer]); }

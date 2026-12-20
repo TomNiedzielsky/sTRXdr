@@ -1204,6 +1204,7 @@ Obszerny opis typowych kłopotów krok po kroku (objaw → przyczyna → naprawa
 | Windows Defender kasuje `sTRXdr.exe` | Fałszywy alarm — rozdział 25. |
 | Transceiver Yaesu nie reaguje po długiej pracy komputera | Reset zasilania transceivera — rozdział 28.20. |
 | Linux: brak dostępu do portu CAT lub widma | Grupa dialout, reguła udev — rozdział 29.4. |
+| Linux: radio nadaje, ale bez modulacji; odsłuch i modulacja idą na głośniki komputera | Program otworzył się w Firefoksie. Zainstaluj Chrome albo Chromium i uruchom program ponownie — rozdział 29.1. |
 | macOS: „nie można sprawdzić twórcy” przy pierwszym uruchomieniu | Pierwsze uruchomienie — rozdział 31.3. |
 | macOS: brak portu CAT | Port `/dev/cu.SLAB_USBtoUART`, sterownik CP210x — rozdział 31.5. |
 | macOS: brak mikrofonu / dźwięku | Zgoda macOS na mikrofon dla przeglądarki — rozdział 31.5. |
@@ -1565,6 +1566,7 @@ Wersja na Linuksa ma te same funkcje co wersja na Windows (od 3.2.0 bez oznaczen
 
 - Komputer **x86_64** (bez Raspberry Pi) z systemem z biblioteką **glibc 2.34 lub nowszą**: Ubuntu 22.04+, Debian 12+, Fedora 35+ albo nowsze.
 - Przeglądarka **Chrome, Chromium, Edge lub Brave** — program otwiera okno w trybie „--app”; gdy nie znajdzie żadnej z nich, otwiera domyślną przeglądarkę.
+- **Zainstaluj Chrome albo Chromium** (np. Arch: `sudo pacman -S chromium`, Ubuntu/Debian: `sudo apt install chromium` albo Google Chrome ze strony Google). Bez nich program otworzy się w Firefoksie, a Firefox do wersji 3.2.0 wysyła cały dźwięk tylko na **domyślną kartę** systemu: modulacja nie dochodzi do radia (nadaje bez dźwięku), a w głośnikach komputera może powstać sprzężenie. Od następnej aktualizacji wybór kart działa także w Firefoksie, ale zalecany zostaje Chrome/Chromium.
 - Transceiver z kablem USB. CAT to port `/dev/ttyUSB*` lub `/dev/ttyACM*` (program wykrywa go po VID/PID), dźwięk to karta USB transceivera widoczna w systemie.
 
 ### 29.2 Uruchomienie

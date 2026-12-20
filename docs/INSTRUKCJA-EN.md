@@ -1204,6 +1204,7 @@ An extended step-by-step description of typical troubles (symptom → cause → 
 | Windows Defender deletes `sTRXdr.exe` | A false positive — chapter 25. |
 | A Yaesu transceiver does not respond after the computer has run a long time | Power-reset the transceiver — chapter 28.20. |
 | Linux: no access to the CAT port or the scope | The dialout group, the udev rule — chapter 29.4. |
+| Linux: the radio transmits but without modulation; RX audio and modulation go to the computer speakers | The program opened in Firefox. Install Chrome or Chromium and start the program again — chapter 29.1. |
 | macOS: “cannot verify the developer” on first launch | First launch — chapter 31.3. |
 | macOS: no CAT port | Port `/dev/cu.SLAB_USBtoUART`, CP210x driver — chapter 31.5. |
 | macOS: no microphone / sound | macOS microphone permission for the browser — chapter 31.5. |
@@ -1565,6 +1566,7 @@ The Linux version has the same features as the Windows version (no beta label si
 
 - An **x86_64** computer (no Raspberry Pi) running a system with **glibc 2.34 or newer**: Ubuntu 22.04+, Debian 12+, Fedora 35+ or newer.
 - **Chrome, Chromium, Edge or Brave** — the program opens its window in “--app” mode; if it finds none of them, it opens the default browser.
+- **Install Chrome or Chromium** (e.g. Arch: `sudo pacman -S chromium`, Ubuntu/Debian: `sudo apt install chromium`, or Google Chrome from Google). Without them the program opens in Firefox, and up to version 3.2.0 Firefox sends all audio only to the system's **default sound card**: the modulation does not reach the radio (it transmits without audio) and the computer speakers may howl with feedback. From the next update the sound card choice also works in Firefox, but Chrome/Chromium remains recommended.
 - A transceiver with a USB cable. CAT is the `/dev/ttyUSB*` or `/dev/ttyACM*` port (the program detects it by VID/PID); sound is the transceiver's USB card visible in the system.
 
 ### 29.2 Running it

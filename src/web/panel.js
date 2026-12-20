@@ -269,7 +269,7 @@ window.txDataGuard=o=>{if(!TXDATA(o)||P.txOutAny)return true;const c=txOutChk();
 async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}}
 function devSelChange(e){const el=e.target;el.title=el.selectedOptions[0]?el.selectedOptions[0].textContent:"";P[DEVKEY[el.id]]=el.value;rememberDev(DEVKEY[el.id]);save();
   if(DEVKEY[el.id]==="txOut")fillDevSelects();else txOutWarn();
-  if(el.id==="aOut"&&host.rx&&host.rx.ctx&&host.rx.ctx.setSinkId){host.rx.ctx.setSinkId(el.value||"").catch(err=>showToast("Audio: "+err.message,true))}
+  if(el.id==="aOut"&&host.rx&&host.rx.sink)host.rx.sink.set(el.value||"") // web/sinkout.js: Chrome i Firefox
   if(DEVKEY[el.id]==="txOut"||el.id==="txMic")applyTxAudio({force:true})}
 for(const id of ["aIn","aOut","txMic","txOut","aTxOut"])$(id).addEventListener("change",e=>{devSelChange(e);audioDiag("wybor "+id)});
 $("aRefresh").onclick=()=>refreshDevices(true);
