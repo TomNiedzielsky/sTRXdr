@@ -56,6 +56,11 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
+- **3.2.0 PUBLICZNE (20.12, „budujemy i wydajemy” Tomka):** `main` = a58fbd8 (tagu nie da się wypchnąć z chmury – tworzy go Release),
+  pliki `paczka/release-3.2.0`, Dysk `sTRXdr/wydanie-3.2.0` (części + `wydaj.ps1`: skleja, sprawdza sumy, Release szkic → pliki → publikacja).
+  Wspierający dopisani: SW5MGD, SQ9PQK, Ari Sepänmäki, Mirek Przybylski. Android `gradle.properties` 3.2.0/3020000 (lustro Maven: init script).
+  Po „wydanie jest” Tomka: wgrać stronę (latest.json 3.2.0 + sumy), sprawdzić linki.
+
 - **3.1.0 OPUBLIKOWANE 18.12.2026** (OK Tomka): `main` = 9408617, Release `v3.1.0`, strona Netlify; szczegóły testów 3D i modułów z 18.12: `git log` tego pliku. Zakładka SWEEP usunięta z prawego panelu PC.
 - **Czarna skrzynka – rozbudowa (18.12, do następnej wersji testowej; prośba Tomka: „ma być dopracowana”):** odsłuch bez live
   (`bbMute` w worklecie, nagrywanie trwa), ■ LIVE, sam powrót po końcu, PTT/wył. audio kończy; okno ▤: pasek 60 s (klik/zaznaczenie),
