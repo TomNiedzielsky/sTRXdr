@@ -608,8 +608,8 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 			c.codec = byte(m.Codec)
 			c.mu.Unlock()
 		}
-	case "rxSel": // 2.0.0: FTDX101D – MAIN/SUB (czym steruje program); bez VS i FT
-		if getConfig().Radio.Model != "ftdx101d" {
+	case "rxSel": // 2.0.0: FTDX101D, 3.2.0: IC-7610 – MAIN/SUB (czym steruje program); bez VS i FT
+		if !subModel(getConfig().Radio.Model) {
 			return true
 		}
 		rxSub.Store(m.Value == "sub")

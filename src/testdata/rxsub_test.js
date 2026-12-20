@@ -8,7 +8,7 @@ const radio = web("radio.js"), css = web("v1.css");
 // 1. Klasa body.rxsub ustawiana przy kliknięciu i przy stanie z serwera (tylko FTDX101D)
 assert.ok(/function rxSubMark\(v\)\{document\.body\.classList\.toggle\("rxsub",v==="sub"\)\}/.test(radio), "rxSubMark");
 assert.ok(/send\(\{cmd:"rxSel",value:b\.dataset\.v\}\)[^\n]*rxSubMark\(b\.dataset\.v\)/.test(radio), "klik MAIN|SUB → znaczek");
-assert.ok(/r\.rxSub&&id==="ftdx101d"\?"sub":"main"[^\n]*rxSubMark\(v\)/.test(radio), "stan z serwera → znaczek (inne radia = MAIN)");
+assert.ok(/r\.rxSub&&\(id==="ftdx101d"\|\|id==="ic7610"\)\?"sub":"main"[^\n]*rxSubMark\(v\)/.test(radio), "stan z serwera → znaczek (inne radia = MAIN)");
 
 // 2. Działanie rxSubMark na udawanym body
 const cls = new Set(), document = { body: { classList: { toggle: (c, on) => on ? cls.add(c) : cls.delete(c) } } };

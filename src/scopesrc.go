@@ -534,7 +534,7 @@ func sdrSession(stop <-chan struct{}, h *Hub) error {
 // mainVFO: częstotliwość odbiornika MAIN (widmo SDR z IF OUT MAIN); w trybie SUB kanoniczne FB = MAIN.
 func mainVFO() uint32 {
 	st := rigState()
-	if rxSub.Load() && getConfig().Radio.Model == "ftdx101d" && st.FB != 0 {
+	if rxSub.Load() && subModel(getConfig().Radio.Model) && st.FB != 0 {
 		return st.FB
 	}
 	return st.FA

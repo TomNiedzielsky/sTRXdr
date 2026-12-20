@@ -396,5 +396,5 @@ func radioPublic(c Config) map[string]any {
 		k := capsOf(id)
 		list = append(list, map[string]any{"id": id, "model": k.Model, "scope": k.Scope, "civ": civDefault(id), "proto": k.Proto, "ifHz": k.IFHz})
 	}
-	return map[string]any{"conf": c.Radio, "caps": capsOf(c.Radio.Model), "list": list, "imported": c.Imported != "", "rxSub": rxSub.Load() && c.Radio.Model == "ftdx101d"}
+	return map[string]any{"conf": c.Radio, "caps": capsOf(c.Radio.Model), "list": list, "imported": c.Imported != "", "rxSub": rxSub.Load() && subModel(c.Radio.Model)}
 }

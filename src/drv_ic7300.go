@@ -69,7 +69,7 @@ var icProf7610 = &icProf{id: "ic7610", model: "Icom IC-7610", addr: 0x98,
 	afOut: 0x0082, modLvl: 0x0089, dataOff: 0x0091, dataMod: 0x0092, keyer: 0x0231, ratio: 0x0228, link: 0x0115,
 	modEnc: icProf7300.modEnc, modDec: map[byte]string{0x00: "0", 0x01: "2", 0x02: "0", 0x03: "1", 0x04: "3", 0x05: "0"},
 	att: []byte{0x00, 0x06, 0x12, 0x18}, attL: []string{"OFF", "6 dB", "12 dB", "18 dB"}, vfoEq: 0xB1, vid: "10C4", pid: []string{"EA60"},
-	notes: []string{"IC-7610: program steruje odbiornikiem MAIN; widmo CI-V z ekranu MAIN (MENU > SET > Connectors > CI-V: CI-V USB Port = Unlink from [REMOTE], CI-V USB Baud Rate = 115200).",
+	notes: []string{"IC-7610: przełącznik MAIN|SUB przy VFO-A wybiera odbiornik, którym steruje program (nowość 3.2.0 – prosimy o zgłoszenie, czy działa); nadawanie i widmo CI-V zawsze z MAIN (MENU > SET > Connectors > CI-V: CI-V USB Port = Unlink from [REMOTE], CI-V USB Baud Rate = 115200).",
 		"Wyjście IF: IF OUT z tyłu radia (dla zewnętrznego SDR)."}}
 
 var icProfs = map[string]*icProf{"ic7300": icProf7300, "ic7300mk2": icProf7300MK2, "ic7610": icProf7610}
@@ -107,6 +107,7 @@ type ic7300Drv struct {
 	scEnd    uint32
 	scCenter bool
 	scMax    int
+	w29      bool // 3.2.0: IC-7610 w trybie SUB – frame() dodaje 29 01 (drv_ic7610sub.go)
 }
 
 func newIC7300(addr byte) *ic7300Drv { return newIcom(icProf7300, addr) }
@@ -194,6 +195,9 @@ func ic7300Caps() Caps {
 // ---------- ramki ----------
 
 func (d *ic7300Drv) frame(cmd byte, data []byte) []byte {
+	if d.w29 && wrap29(cmd, data) {
+		data, cmd = append([]byte{0x01, cmd}, data...), 0x29
+	}
 	b := []byte{0xFE, 0xFE, d.addr, civCtl, cmd}
 	b = append(b, data...)
 	return append(b, 0xFD)
@@ -418,6 +422,13 @@ func (d *ic7300Drv) Encode(cmd string) ([]byte, error) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 	b := cmdBody(cmd)
+	if d.sub7610() { // 3.2.0: IC-7610 – program steruje odbiornikiem SUB
+		if out, ok, err := d.encodeSub7610(b); ok {
+			return out, err
+		}
+		d.w29 = true
+		defer func() { d.w29 = false }()
+	}
 	f := d.frame
 	cat := func(fr ...[]byte) []byte {
 		var o []byte
@@ -810,7 +821,14 @@ func (d *ic7300Drv) Decode(in []byte, emit func(string)) {
 		if (dst != civCtl && dst != 0x00) || src != d.addr { // echo naszych ramek (dst = radio) i obce adresy pomijamy
 			continue
 		}
-		for _, s := range d.answer(fr[4], fr[5:len(fr)-1]) {
+		cmd, p := fr[4], fr[5:len(fr)-1]
+		if d.sub7610() {
+			var ok bool
+			if cmd, p, ok = subIn7610(cmd, p); !ok {
+				continue
+			}
+		}
+		for _, s := range d.answer(cmd, p) {
 			emit(s)
 		}
 	}
@@ -880,6 +898,8 @@ func (d *ic7300Drv) answer(cmd byte, p []byte) []string {
 				return []string{"MD0" + m}
 			}
 		}
+	case 0x26:
+		return d.answer26(p)
 	case 0x0F:
 		if len(p) == 1 {
 			d.split = p[0] == 1
