@@ -641,6 +641,8 @@ renderFt8Macros();
 // (czerwony) z szerokością pasma, krzyżyk z dokładną częstotliwością pod myszą; klik = wybór częstotliwości.
 const WSJT_LUT=(()=>{const st=[[0,[0,6,40]],[.3,[0,40,150]],[.5,[0,190,255]],[.7,[255,255,70]],[.87,[255,140,0]],[1,[255,40,20]]],o=[];
   for(let i=0;i<256;i++){const t=i/255;let k=1;while(k<st.length-1&&st[k][0]<t)k++;const [t0,A]=st[k-1],[t1,B]=st[k],u=(t-t0)/(t1-t0);o.push(A.map((v,j)=>Math.round(v+(B[j]-v)*u)))}return o})();
+// 3.2.0: wodospad rysowany, gdy panel widać – w prawym panelu albo na tablicy (paneVis, modboard.js); side = zakładka lub lista (FT8 i FT4 mają ten sam panel)
+const wfVis=s=>[].concat(s).some(m=>typeof paneVis==="function"?paneVis(m):P.side===m);
 function audioWf(cv,side,marks,onPick,pre){const RH=16,FMAX=3000,wf=document.createElement("canvas"),wc=wf.getContext("2d"),c=cv.getContext("2d");let lastSp=null,hov=null,gain=20;
   const dpr=()=>Math.max(1,Math.min(2,devicePixelRatio||1)),hzX=hz=>hz/FMAX*cv.width;
   const size=()=>{const r=dpr(),W=Math.round(cv.clientWidth*r),H=Math.round(cv.clientHeight*r);if(!W||!H)return false;
@@ -663,10 +665,10 @@ function audioWf(cv,side,marks,onPick,pre){const RH=16,FMAX=3000,wf=document.cre
       c.strokeStyle=mk.col;c.globalAlpha=.6;c.setLineDash([4*r,4*r]);c.beginPath();c.moveTo(Math.round(x0)+.5,rh);c.lineTo(Math.round(x0)+.5,H);c.stroke();c.setLineDash([]);c.globalAlpha=1}
     if(hov!=null){const x=Math.round(hzX(hov))+.5;c.strokeStyle="rgba(255,255,255,.75)";c.beginPath();c.moveTo(x,rh);c.lineTo(x,H);c.stroke();
       const t=pre+": "+hov+" Hz",w=c.measureText(t).width+8*r,tx=Math.min(W-w-2,Math.max(2,x+6*r));c.fillStyle="rgba(0,0,0,.82)";c.fillRect(tx,rh+3*r,w,14*r);c.fillStyle="#fff";c.fillText(t,tx+4*r,rh+5*r)}}
-  setInterval(()=>{if(P.side!==side||!size())return;if(aMeters&&aMeters.sp&&aMeters.sp!==lastSp){lastSp=aMeters.sp;row(aMeters)}draw()},120);
+  setInterval(()=>{if(!wfVis(side)||!size())return;if(aMeters&&aMeters.sp&&aMeters.sp!==lastSp){lastSp=aMeters.sp;row(aMeters)}draw()},120);
   const hzAt=e=>Math.max(0,Math.min(FMAX,Math.round(evX(e,cv)/cv.clientWidth*FMAX/10)*10));
   cv.addEventListener("mousemove",e=>{hov=hzAt(e)});cv.addEventListener("mouseleave",()=>{hov=null});cv.addEventListener("click",e=>onPick(hzAt(e)))}
-audioWf($("ft8Wf"),"ft8",()=>{const dx=ft8.st.dx,rx=dx&&[...ft8.rows].reverse().find(d=>d.from===dx);
+audioWf($("ft8Wf"),["ft8","ft4"],()=>{const dx=ft8.st.dx,rx=dx&&[...ft8.rows].reverse().find(d=>d.from===dx);
   return [rx?{hz:rx.f,bw:50,col:"#3fb950"}:{},{hz:+$("ft8Hz").value||1500,bw:50,col:"#ff4d3d"}]},
   hz=>{$("ft8Hz").value=Math.max(200,Math.min(2900,hz));$("ft8Hz").onchange({target:$("ft8Hz")})},"TX");
 
