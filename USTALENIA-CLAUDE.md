@@ -56,11 +56,10 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **3.2.0 PUBLICZNE (20.12, „budujemy i wydajemy” Tomka):** `main` = a58fbd8 (tagu nie da się wypchnąć z chmury – tworzy go Release),
-  pliki `paczka/release-3.2.0`, Dysk `sTRXdr/wydanie-3.2.0` (części + `wydaj.ps1`: skleja, sprawdza sumy, Release szkic → pliki → publikacja).
-  Wspierający dopisani: SW5MGD, SQ9PQK, Ari Sepänmäki, Mirek Przybylski. Android `gradle.properties` 3.2.0/3020000 (lustro Maven: init script).
-  Po „wydanie jest” Tomka: wgrać stronę (latest.json 3.2.0 + sumy), sprawdzić linki.
-
+- **3.2.0 OPUBLIKOWANE 20.12.2026** („budujemy i wydajemy” Tomka): `main` = a58fbd8 = tag v3.2.0 (tag tworzy Release – z chmury nie da się wypchnąć),
+  Release 9 plików (sumy sprawdzone po pobraniu z GitHuba), strona Netlify (narzędzie Netlify MCP z czystego folderu), linki 206/200.
+  Pliki: `paczka/release-3.2.0`; Dysk **`sTRXdr/wydanie-3.2.0`** (uwaga: wersje testowe są w `sTRXdr/Wersje testowe/X.Y.Z`, nie w `sTRXdr/X.Y.Z`).
+  Wspierający dopisani: SW5MGD, SQ9PQK, Ari Sepänmäki, Mirek Przybylski. Android 3.2.0/3020000 (Maven 429 → init script z lustrem).
 - **3.1.0 OPUBLIKOWANE 18.12.2026** (OK Tomka): `main` = 9408617, Release `v3.1.0`, strona Netlify; szczegóły testów 3D i modułów z 18.12: `git log` tego pliku. Zakładka SWEEP usunięta z prawego panelu PC.
 - **Czarna skrzynka – rozbudowa (18.12, do następnej wersji testowej; prośba Tomka: „ma być dopracowana”):** odsłuch bez live
   (`bbMute` w worklecie, nagrywanie trwa), ■ LIVE, sam powrót po końcu, PTT/wył. audio kończy; okno ▤: pasek 60 s (klik/zaznaczenie),
@@ -82,7 +81,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   (`softwareVersion` = latest.json, test w `strona.test.mts`), tytuł/opis ze słowami „ham radio control software”, modele radiów,
   karta „Widmo 3D”. **Search Console założone 18.12** (konto Tomka, prefiks URL, tag HTML w index.html – nie usuwać; sitemap przesłana i odczytana); film YouTube z 3D;
   ogłoszenie 3.2.0 na reddit r/amateurradio, eHam/QRZ, grupach FB radiów. Ewentualnie własna domena.
-- **Ostatnie wydanie publiczne: 3.1.0 (18.12.2026).** Porządki w `2. aktualizacje` zrobione 18.12 (zrobione → `_zrobione 3.1.0`; otwarte: nowe radia Flex + IC-705, SCU-LAN10, audio).
+- **Ostatnie wydanie publiczne: 3.2.0 (20.12.2026)**; wcześniej 3.1.0 (18.12.2026). Porządki w `2. aktualizacje` zrobione 18.12 (zrobione → `_zrobione 3.1.0`; otwarte: nowe radia Flex + IC-705, SCU-LAN10, audio).
   Zakres 3.1.0: widmo 3D (C1–C3), przesuwane okienka, „Co nowego”, opis 3D w instrukcjach PL/EN. Instalator do
   `sTRXdr_AI\5. Wersje testowe`, potem porządki w `_ 2. aktualizacje` (pokazać listę przed usunięciem).
 - **Widmo 3D** (gałąź `claude/amazing-gates-uh7sos`; `web/spec3d.js`, okno „⚙ 3D” `web/spec3dui.js`, tabela `S3PAR`/`S3OPT`):
