@@ -129,7 +129,7 @@ st={tr:[]};{const q=row(()=>{for(let i=30;i<40;i++)bins[i]=210;for(let i=52;i<62
  const ui=require("fs").readFileSync(require("path").join(__dirname,"..","web","spec3dui.js"),"utf8");ok(/"s3SmS","s3SmC"/.test(ui),"kolor w oknie obok skali S");}
 // 19.12 (prośba Tomka): skala głębi stała – wstęgi nie pływają, gdy odezwie się inna (mocniejsza) stacja
 {const {s3Hi,S3D0}=require("../web/spec3d.js");
- if(S3D0.s3Scale!=="fix"){console.log("FAIL: domyślnie skala stała");fails++}
+ if(S3D0.s3Scale!=="hold"){console.log("FAIL: domyślnie skala AUTO-HOLD (decyzja Tomka 21.12)");fails++}
  if(s3Hi("fix",100,150,60)!==160||s3Hi("fix",100,250,60)!==160){console.log("FAIL: stała skala zależy od najsilniejszej stacji");fails++}
  if(s3Hi("auto",100,250,60)!==250||s3Hi("auto",100,105,60)!==115){console.log("FAIL: AUTO jak dawniej");fails++}
  // ta sama stacja (poziom 140) – głębokość taka sama, czy obok gra słaba, czy mocna stacja
@@ -149,7 +149,14 @@ st={tr:[]};{const q=row(()=>{for(let i=30;i<40;i++)bins[i]=210;for(let i=52;i<62
  const d=run(500,100,250,14.0e6);                                                // inne pasmo – uczy się od nowa
  if(d!==250){console.log("FAIL: AUTO-HOLD po zmianie pasma",d);fails++}
  t+=5000;const e=run(250,100,120,14.0e6);                                         // przerwa >2 s (była inna opcja) – od nowa
- if(e!==120){console.log("FAIL: AUTO-HOLD po przerwie",e);fails++}}
+ if(e!==120){console.log("FAIL: AUTO-HOLD po przerwie",e);fails++}
+ // 21.12: nadawanie 30 s (status co 0,5 s) – miarka zostaje, choć po nim odzywa się mocniejsza stacja
+ const {s3HoldKeep}=require("../web/spec3d.js");run(11000,100,160,14.0e6);
+ for(let i=0;i<60;i++){t+=500;s3HoldKeep(h,t)}
+ const g=run(500,100,240,14.0e6);if(g!==160){console.log("FAIL: AUTO-HOLD po nadawaniu",g);fails++}
+ // nadawanie w trakcie pomiaru nie zjada 10 s pomiaru
+ const k={};s3HoldHi(k,100,120,7e6,1e5,0);for(let x=500;x<=20000;x+=500)s3HoldKeep(k,x);
+ if(s3HoldHi(k,100,180,7e6,1e5,20250)!==180){console.log("FAIL: AUTO-HOLD: PTT skróciło pomiar");fails++}}
 // 19.12 (prośba Tomka): linia S-metra chowa się tylko tam, gdzie zasłania ją mocniejsza (bliższa) wstęga – z perspektywą
 {const {s3SmVis,s3SmOcc}=require("../web/spec3dsm.js");const {s3Proj}=require("../web/spec3d.js");
  const ok=(c,m)=>{if(!c){console.log("BŁĄD:",m);fails++}};

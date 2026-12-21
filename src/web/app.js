@@ -272,6 +272,7 @@ function onFrame(buf){
   const s=Array.from(f.bins).sort((x,y)=>x-y); const p10=s[85], p50=s[425], mx=s[N-1];
   const txq=txQuiet(txFl,tx||!!(catState&&(catState.tx>0||catState.radioTx)),now); // nadawanie + 0,6 s po nim: poziomy stoją (txfloor.js)
   if(!txq)floorEst=floorEst*0.9+p50*0.1;
+  else window.S3D&&S3D.txKeep(); // AUTO-HOLD trzyma miarkę przez nadawanie
   // obecnie wyświetlana (interpolowana) linia -> punkt startowy nowej interpolacji
   const t=haveData?Math.min(1,(now-tFrame)/frameIv):1;
   for(let i=0;i<N;i++)dispA[i]=dispA[i]+(dispB[i]-dispA[i])*t;
@@ -663,7 +664,8 @@ function renderStatus(){
     b.classList.toggle("on",on);
   }); if(s.source==="replay")$("replayBtn").style.display="";
   $("dumpInfo").textContent=s.dumping?`${Lx.dumping} ${s.dumpLeft}`:(s.dumpFile?`${Lx.saved} ${s.dumpFile}`:""); $("dump").disabled=s.dumping;
-  catState=s.rig; maxAge=P.fAge?+P.fAge:(s.maxAge||30);
+  catState=s.rig; if(catState&&(catState.tx>0||catState.radioTx))window.S3D&&S3D.txKeep(); // też gdy radio przy TX nie śle widma
+  maxAge=P.fAge?+P.fAge:(s.maxAge||30);
   if(F)updInfo(F,!!(F.flags&1)||!!(catState&&(catState.tx>0||catState.radioTx)));
   else paintVfo();
   const cc=$("catChip"); if(s.cat&&s.cat.connected){const ok=s.cat.lastRx>=0&&s.cat.lastRx<2000;cc.className="chip "+(ok?"ok":"wait");cc.textContent="CAT "+s.cat.port+(ok?(s.cat.idNote?" ⚠":" ✓"):" …");cc.title=(ok?"":Lx.catNoRx+(s.cat.err?" — "+s.cat.err:""))+(s.cat.idNote?(ok?"":" — ")+s.cat.idNote:"")}

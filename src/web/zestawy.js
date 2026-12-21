@@ -18,10 +18,29 @@ function zsMerge(cur, def, inc) {
   }
   return { dsp, n };
 }
+// Gotowe zestawy (21.12, prośba Tomka: 4 przykładowe – po przełączeniu słychać i widać zasadę działania). Zawsze na górze
+// listy Import, poza plikami. Wczytanie: filtry od wartości domyślnych + zestaw; zostają poziomy zależne od radia
+// i komputera (ZS_KEEP: wzmocnienie wejścia, podbicie wyjścia, miks) – inaczej przełączenie zestawu zmieniałoby głośność.
+const ZS_KEEP = ["inGainDb", "boostDb", "dsMix"];
+const ZS0 = {
+  clean: { n:"Czysta fonia", ne:"Clean phone", o:"SSB na co dzień: RNNoise usuwa szum, filtr 200–2800 Hz, AGC średnie.", oe:"Everyday SSB: RNNoise removes noise, 200–2800 Hz filter, medium AGC.",
+    dsp: { rnn: true, rnnMix: 90, rnnPasses: 1, bp: true, lo: 200, hi: 2800, agc: true, agcSpeed: "med" } },
+  dx: { n:"DX w szumie", ne:"Weak DX", o:"Słaby sygnał: RNNoise 2×, wąski filtr 300–2400 Hz, redukcja szumu SNR, NB, podbicie 1–2,5 kHz dla zrozumiałości, AGC wolne.", oe:"Weak signal: RNNoise 2×, narrow 300–2400 Hz filter, SNR noise reduction, NB, 1–2.5 kHz boost for intelligibility, slow AGC.",
+    dsp: { rnn: true, rnnMix: 100, rnnPasses: 2, snr: true, snrStr: 60, nb: true, bp: true, lo: 300, hi: 2400, agc: true, agcSpeed: "slow", agcMax: 30, eq: true, eqG: [-6, -3, 0, 0, 0, 2, 3, 4, 3, 0] } },
+  natural: { n:"Naturalny dźwięk", ne:"Natural sound", o:"Bez odszumiania, szeroki filtr 100–3000 Hz – dźwięk prawie prosto z radia. Do mocnych stacji i do porównania z innymi zestawami.", oe:"No noise reduction, wide 100–3000 Hz filter – sound almost straight from the radio. For strong stations and to compare with other presets.",
+    dsp: { rnn: false, bp: true, lo: 100, hi: 3000, agc: true, agcSpeed: "slow" } },
+  cw: { n:"CW wąsko", ne:"Narrow CW", o:"Telegrafia: filtr 350–1000 Hz wokół tonu CW, AGC szybkie, NB na trzaski, bez RNNoise (zniekształca kropki).", oe:"CW: 350–1000 Hz filter around the CW tone, fast AGC, NB against clicks, no RNNoise (it distorts dots).",
+    dsp: { rnn: false, bp: true, lo: 350, hi: 1000, nb: true, agc: true, agcSpeed: "fast" } } };
+const zsName = (id, pl) => pl ? ZS0[id].n : ZS0[id].ne, zsOpis = (id, pl) => pl ? ZS0[id].o : ZS0[id].oe;
+// zsPreset: nowe P.dsp z gotowego zestawu id (cur = bieżące P.dsp, def = PD.dsp)
+function zsPreset(cur, def, id) {
+  const base = {}; for (const k in def) if (!ZS_KEEP.includes(k)) base[k] = def[k];
+  return zsMerge(zsMerge(cur, def, base).dsp, def, ZS0[id].dsp).dsp;
+}
 // zsAutoOpis: początek opisu podpowiadany przy eksporcie – data i godzina UTC.
 const zsAutoOpis = (d = new Date()) => d.toISOString().slice(0, 16).replace("T", " ") + " UTC – ";
 
-if (typeof module !== "undefined") module.exports = { zsMerge, zsAutoOpis };
+if (typeof module !== "undefined") module.exports = { zsMerge, zsAutoOpis, zsPreset, ZS0, ZS_KEEP };
 else window.addEventListener("DOMContentLoaded", () => {
   if (typeof MODV !== "undefined" && MODV) return; // okno odczepionego modułu: zestawy tylko w głównym oknie
   Object.assign(T.pl,{ zsL: "Zestaw audio", zsExp: "⤒ Eksport", zsExpT: "Zapisz bieżące ustawienia filtrów do pliku .sTRXdr (data UTC + opis)",
@@ -39,7 +58,7 @@ else window.addEventListener("DOMContentLoaded", () => {
   const st = document.createElement("style");
   st.textContent = "#zsRow{flex-wrap:wrap}#zsPick{flex-basis:100%;max-height:240px;overflow-y:auto;border:1px solid var(--line);border-radius:4px;margin-top:4px}" +
     "#zsPick button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;padding:5px 8px;cursor:pointer}" +
-    "#zsPick button:hover{background:var(--line)}#zsPick .t{color:var(--dim);font-size:11px;font-family:Consolas,'DejaVu Sans Mono',monospace;display:block}";
+    "#zsPick button:hover{background:var(--line)}#zsPick .t{color:var(--dim);font-size:11px;font-family:Consolas,'DejaVu Sans Mono',monospace;display:block}#zsPick .o{color:var(--dim);font-size:11px;display:block;line-height:1.3}";
   document.head.appendChild(st);
   const pick = document.getElementById("zsPick");
   const err = async r => { if (!r.ok) throw new Error((await r.text()).trim() || r.status) };
@@ -62,13 +81,17 @@ else window.addEventListener("DOMContentLoaded", () => {
   document.getElementById("zsImp").onclick = async () => {
     if (pick.style.display !== "none") { pick.style.display = "none"; return }
     try {
+      const pl = P.lang === "pl"; // gotowe zestawy na górze, z opisem działania
+      pick.innerHTML = Object.keys(ZS0).map(id => `<button data-z="${id}">★ ${esc(zsName(id, pl))}<span class="o">${esc(zsOpis(id, pl))}</span></button>`).join("");
       const r = await fetch("/api/zestawy/lista"); await err(r); const l = await r.json();
-      pick.innerHTML = l.length ? l.map(z => `<button data-f="${esc(z.plik)}">${esc(z.opis || z.plik)}<span class="t">${esc(z.utc || "")} · ${esc(z.plik)}</span></button>`).join("")
+      pick.innerHTML += l.length ? l.map(z => `<button data-f="${esc(z.plik)}">${esc(z.opis || z.plik)}<span class="t">${esc(z.utc || "")} · ${esc(z.plik)}</span></button>`).join("")
         : `<div class="mini" style="padding:6px">${esc(lx("zsNone"))}</div>`;
       pick.style.display = "";
     } catch (e) { showToast(e.message) }
   };
   pick.onclick = async e => {
+    const zb = e.target.closest("button[data-z]");
+    if (zb) { const id = zb.dataset.z; P.dsp = zsPreset(P.dsp, PD.dsp, id); refresh(); pick.style.display = "none"; showToast(lx("zsLoaded") + zsName(id, P.lang === "pl")); return }
     const b = e.target.closest("button[data-f]"); if (!b) return;
     try {
       const r = await fetch("/api/zestawy/plik/" + encodeURIComponent(b.dataset.f)); await err(r); const z = await r.json();

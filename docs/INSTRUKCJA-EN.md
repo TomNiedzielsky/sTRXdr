@@ -559,20 +559,20 @@ On the spectrum: the **red cursor** = the VFO frequency; the **lighter area at t
 The **3D** button on the bar above the spectrum (next to CENTER/FIX) turns the waterfall into a spatial view of the band. It works best on **SSB (voice)**.
 
 - **How to read it:** a small spectrum graph stays at the top and signals “fall” down over time below it. **Signal strength = depth**: strong stations come forward, weak ones stay in the background. A whole station lies at one depth, so it is easy to compare which one is stronger.
-- **VFO plane** — a semi-transparent pane where you listen. In the ⚙ 3D window: **colour** (full palette), width, opacity; the option **“VFO – pane width: receive passband”** (amber, 12 px) turns it into a glass pane as wide as the receiver filter (e.g. 3.2 kHz) — with a subtle frame or none. The setting **“thick glass pane (line width)”** (the default) draws a glass wall into the depth right at the VFO line, as thick as the “VFO – width” slider. The pane lies on the side of the VFO you listen to: **LSB to the left**, **USB to the right**. The **far edge** of the glass has its own colour (white by default, selectable: “VFO – colour of the far edge of the glass pane”), so the depth of the pane is clear at a glance.
+- **VFO plane** — a semi-transparent pane where you listen. In the ⚙ 3D window: **colour** (full palette), width, opacity; the option **“VFO – shape: passband”** (amber, 12 px) turns it into a glass pane as wide as the receiver filter (e.g. 3.2 kHz) — with a subtle frame or none. The setting **“pane”** (the default) draws a glass wall into the depth right at the VFO line, as thick as the “VFO – width” slider. The pane lies on the side of the VFO you listen to: **LSB to the left**, **USB to the right**. The **far edge** of the glass has its own colour (white by default, selectable: “VFO – colour of the far edge of the glass pane”), so the depth of the pane is clear at a glance.
 - **3D bar** (appears when 3D is on): depth, threshold, VFO look, effect in the receiver passband (fire / ice / sparks).
 - **⚙ 3D — 3D adjustments:** all settings in one window, with the value next to each slider. The most important:
-  - **Groups and presets** (3.2): settings are grouped (Depth and perspective, Image, Stations, VFO, Grid and effects). **Presets**: **Save** (name, by default the UTC date), **Load** from the list, 🗑 delete; a preset keeps all 3D settings, hidden ones too. The list has a built-in preset **SQ9TN 19.12**. **Reset** returns to the defaults. The **Files** row: **⤒ Export** saves the current 3D settings to a **.sTRXdr** file (UTC date + description), **⤓ Import** loads a preset from the list, **📁** opens the `zestawy-widma` folder — put a file from a friend or from the website there. The program tells spectrum and audio files apart: a spectrum preset will not load in AUDIO and vice versa.
-  - **Top graph in 3D → hide (3D only)**: the 3D spectrum takes the full height. A frame with the frequency then sits at the top of the VFO (option **Frequency above VFO**, on/off).
+  - **Groups and presets** (3.2): settings are grouped (Depth and perspective, Image, Stations, VFO, Grid and effects). **Presets**: **Save** (name, by default the UTC date), **Load** from the list, 🗑 delete; a preset keeps all 3D settings, hidden ones too. The list has built-in presets, each with a short description below the list: **Calm phone** (SSB, ribbons stay in place), **DX tunnel** (strong perspective, grid, S scale), **Flight over the band** (3D only, station strength also shown as height), **Busy band** (contests, CW, FT8 – quick response) and **SQ9TN 19.12**. **Reset** returns to the defaults. The **Files** row: **⤒ Export** saves the current 3D settings to a **.sTRXdr** file (UTC date + description), **⤓ Import** loads a preset from the list, **📁** opens the `zestawy-widma` folder — put a file from a friend or from the website there. The program tells spectrum and audio files apart: a spectrum preset will not load in AUDIO and vice versa.
+  - **Top graph in 3D → hide**: the 3D spectrum takes the full height. A frame with the frequency then sits at the top of the VFO (option **Frequency above VFO**, on/off).
   - **Cluster calls** (on by default) stick to their signal ribbon; when the ribbon is not visible they sit at the very top of the waterfall. Clicking a call tunes the radio to the frequency and mode of the station.
   - **Picture at the top of the window** (3.2): a 3D diagram — drag the **dot** (vanishing point; sideways = “fixed” mode, double-click = back to “follows VFO”), the **square** on the front corner or the **mouse wheel** = depth. The window shows only settings that really change the image; rarely used ones are hidden and keep their value.
-  - **Depth scale** (3.1.2) — **fixed** (default): a ribbon's depth depends only on that station's strength, so ribbons do not float when a stronger station appears; the **“Fixed scale – depth range”** slider = how strong a station must be to reach the very front. **AUTO** = as before: the front is the strongest station in the spectrum. **AUTO-HOLD** = AUTO for 10 s, then it holds that scale (again after a band change or a big retune).
-  - **Join signals over time** — joins broken SSB speech into one continuous band (default 50 rows),
+  - **Depth scale** — **AUTO-HOLD** (default): for 10 s the program measures the strongest station, then it holds that scale, so ribbons stay at their depths and use the whole depth; transmitting does not reset it, a new measurement starts after a band change or a big retune. **Fixed**: a ribbon's depth depends only on that station's strength, so ribbons do not float when a stronger station appears; the **“Depth range”** slider = how strong a station must be to reach the very front. **AUTO** = as before: the front is the strongest station in the spectrum.
+  - **Join signals** — joins broken SSB speech into one continuous band (default 50 rows),
   - **Station memory** — how long the program remembers a station that went quiet for a moment (it returns to the same depth),
   - **Threshold** — a correction; the program picks the noise level by itself (AUTO),
-  - **Depth grid**, **S-meter scale in depth** (fixed scale S1…S9+60; two rulers, the left one and its mirror image on the right, the same S mark joined by a horizontal line; a line in the colour set by **S scale – S-meter line colour** shows the S-meter reading, i.e. what the radio receives right now), **Depth — what stays fixed** (back / front),
+  - **Depth grid**, **S-meter scale** (fixed scale S1…S9+60; two rulers, the left one and its mirror image on the right, the same S mark joined by a horizontal line; a line in the colour set by **S scale – line colour** shows the S-meter reading, i.e. what the radio receives right now), **Depth — what stays fixed** (back / front),
   - **Ctrl + mouse drag** on the spectrum moves the vanishing point (perspective).
-  - **Vanishing point – horizontal**: by default it **follows the VFO** — the perspective converges on the VFO line, so a station tuned on the chart lies in the VFO pane at every depth, also near the spectrum edges in FIX mode. **Fixed** = the position from the "Vanishing point – horizontal (%)" slider (and from Ctrl + mouse).
+  - **Vanishing point – mode**: by default it **follows the VFO** — the perspective converges on the VFO line, so a station tuned on the chart lies in the VFO pane at every depth, also near the spectrum edges in FIX mode. **Fixed** = the position from the "Vanishing point – horizontal (%)" slider (and from Ctrl + mouse).
   - **Reset** — back to the defaults (tuned for SSB), **Copy settings** — text to send to the author.
 - **DX Cluster** calls are on the small graph at the top — a click tunes the VFO.
 
@@ -581,28 +581,29 @@ The **3D** button on the bar above the spectrum (next to CENTER/FIX) turns the w
 | Option | What it does |
 |---|---|
 | **Depth** | How far into the distance the picture reaches — more = a stronger sense of space. |
-| **Vanishing point – horizontal** (behind VFO / fixed) and **(%)** | Where the perspective lines meet horizontally: behind the VFO line or at a fixed place from the slider. |
+| **Vanishing point – mode** (follows VFO / fixed) and **horizontal (%)** | Where the perspective lines meet horizontally: behind the VFO line or at a fixed place from the slider. |
 | **Vanishing point – vertical (%)** | At what height the perspective meets; 0 = at the very top. |
 | **Vanishing point with the mouse** | Ctrl + drag on the spectrum moves the vanishing point. |
-| **Row height / fall speed** | How fast the picture falls down — less = slower and a longer history on screen. |
+| **Row height** | How fast the picture falls down — less = slower and a longer history on screen. |
 | **Point size** | Thickness of the dots the bands are made of. |
 | **Brightness** | Brightness of the whole 3D picture. |
+| **Mountains** | Pulls bands up by signal strength and gives them a texture; 0 = off. |
 | **Threshold – correction** | The noise limit: higher = less “clutter”, lower = weaker stations show (the program measures the noise by itself anyway). |
-| **Depth scale** (fixed / AUTO / AUTO-HOLD) | What a band's depth depends on: the station's own strength (fixed), the strongest station in the spectrum (AUTO), or AUTO for 10 s and then a fixed measure (AUTO-HOLD). |
-| **Fixed scale – depth range** | With the fixed scale: how strong a station (above noise) is already at the very front. |
+| **Depth scale** (AUTO-HOLD / Fixed / AUTO) | What a band's depth depends on: AUTO for 10 s and then a held measure (AUTO-HOLD, default), the station's own strength (Fixed), or the strongest station in the spectrum (AUTO). |
+| **Depth range** | With the fixed scale: how strong a station (above noise) is already at the very front. |
 | **Station memory** | How many rows a station keeps its depth when it goes quiet for a moment. |
-| **Gluing bands in time** | Joins broken-up SSB speech into one continuous band; 0 = off. |
+| **Join signals** | Joins broken-up SSB speech into one continuous band; 0 = off. |
 | **Depth grid** | A faint grid that helps judge depth; 0 = none. |
 | **Graph height (%)** | Height of the small spectrum graph above the 3D picture. |
 | **Top graph in 3D** | Show or hide the small graph — when hidden, 3D fills the whole height. |
 | **Frequency above the VFO** | A frequency box above the VFO line when the top graph is hidden. |
 | **VFO – colour / thickness / transparency** | Look of the VFO plane in depth. |
-| **VFO – pane width** | A thin line, a thick glass pane, or glass as wide as the receive passband (filter). |
-| **S-meter scale in depth** | An S1…S9+60 ruler on both sides of the picture — you see at once how strong a band is. |
-| **S scale – S-meter line colour** | Colour of the line that shows the radio's current S-meter reading. |
-| **S scale – line hides behind stronger bands** (3.2, on by default) | The S-meter line disappears only where a nearer (stronger) band covers it — the rest of the line stays visible. |
-| **Cluster calls at the band** | DX Cluster calls next to their bands; a click tunes the radio. |
-| **Effect in the receive passband** | A decorative effect (fire, ice, sparks) in the passband you are listening to. |
+| **VFO – shape** | A thin line, a thick glass pane, or glass as wide as the receive passband (filter). |
+| **S-meter scale** | An S1…S9+60 ruler on both sides of the picture — you see at once how strong a band is. |
+| **S scale – line colour** | Colour of the line that shows the radio's current S-meter reading. |
+| **S scale – line hiding** (on by default) | The S-meter line disappears only where a nearer (stronger) band covers it — the rest of the line stays visible. |
+| **Cluster calls** | DX Cluster calls next to their bands; a click tunes the radio. |
+| **RX passband effect** | A decorative effect (fire, ice, sparks) in the passband you are listening to. |
 | **Presets / Files / Reset / Copy settings** | Saving and loading your own settings, swapping files with friends, back to defaults, settings text for the author. |
 
 - 3D needs a graphics card with **WebGL2** (any modern computer). It is not available with the spectrum from the **S-meter sweep**.
@@ -635,7 +636,7 @@ Spot sources: Telnet, DX Summit, HamQTH, Spothole (POTA/SOTA). Filters: mode, ba
 - **AI NR** (RNNoise neural network): *Strength / mix*, *Passes* 1× / 2×, *VAD gate*, *VAD hangover*, *VAD lookahead*.
 - **Mixer — filters / no filters**: how much of the filtered signal and how much of the original (e.g. 50/50). 100% = filtered only.
 - **Radio DNR** with level (a radio function, also available here).
-- **Audio preset** (since 3.2.0) — buttons at the bottom of the AUDIO tab (the “Audio preset” row): **⤒ Export** saves the current program filter settings to a **.sTRXdr** file (the program adds the UTC date and time, you can add a description, e.g. band, mode, callsign); **⤓ Import** lists the presets and loads the one you pick; **📁** opens the presets folder (`zestawy-audio` in the program data folder). To use a .sTRXdr file from a friend, just put it into that folder. A preset holds only the program filters — no radio settings (RF, SQL, DNR) — so it fits any radio.
+- **Audio preset** (since 3.2.0) — buttons at the bottom of the AUDIO tab (the “Audio preset” row): **⤒ Export** saves the current program filter settings to a **.sTRXdr** file (the program adds the UTC date and time, you can add a description, e.g. band, mode, callsign); **⤓ Import** lists the presets and loads the one you pick; at the top there are 4 built-in ones (★) with a description: **Clean phone**, **Weak DX**, **Natural sound**, **Narrow CW** (a built-in preset does not change input gain, boost or mix); **📁** opens the presets folder (`zestawy-audio` in the program data folder). To use a .sTRXdr file from a friend, just put it into that folder. A preset holds only the program filters — no radio settings (RF, SQL, DNR) — so it fits any radio.
 - **Spectral NR**, **BPF** (presets SSB, SSB-N, CW, AM, DATA and Low/High sliders), **NB**, **ANF**, manual **NOTCH**, **Equaliser**, **AGC**.
 
 #### 13.2.1 DSP filters and the VAD gate — in brief

@@ -23,7 +23,7 @@ const S3PAR=[
  {k:"s3Persp",h:1,n:"Siła perspektywy",ne:"Perspective strength",min:0.05,max:0.6,st:0.01,d:0.23},
  {k:"s3Cx",n:"Punkt zbiegu – poziomo (%)",ne:"Vanishing point – horizontal (%)",min:0,max:100,st:1,d:50},
  {k:"s3Cy",n:"Punkt zbiegu – pionowo (%)",ne:"Vanishing point – vertical (%)",min:-100,max:100,st:1,d:0},
- {k:"s3Row",n:"Wysokość wiersza / spadanie (px)",ne:"Row height / falling (px)",min:0.5,max:1,st:0.05,d:0.5},
+ {k:"s3Row",n:"Wysokość wiersza (px)",ne:"Row height (px)",t:"Jak szybko obraz spada w głąb",te:"How fast the picture falls into depth",min:0.5,max:1,st:0.05,d:0.5},
  {k:"s3Pt",n:"Wielkość punktu",ne:"Point size",min:0.6,max:3,st:0.02,d:1.3},
  {k:"s3Bri",n:"Jasność",ne:"Brightness",min:0.3,max:2.5,st:0.05,d:1.75},
  {k:"s3Thr",n:"Próg – korekta",ne:"Threshold – correction",min:0,max:60,st:1,d:21},
@@ -31,38 +31,38 @@ const S3PAR=[
  {k:"s3Sm",h:1,n:"Wygładzanie (biny)",ne:"Smoothing (bins)",min:0,max:4,st:1,d:2},
  {k:"s3Gap",h:1,n:"Przerwa we wstędze (biny)",ne:"Gap inside a signal (bins)",min:0,max:10,st:1,d:5},
  {k:"s3Edge",h:1,n:"Poszerzenie brzegów (biny)",ne:"Edge widening (bins)",min:0,max:5,st:1,d:5},
- {k:"s3Rng",n:"Skala stała – zakres głębi (nad szumem)",ne:"Fixed scale – depth range (above noise)",min:20,max:200,st:1,d:60},
+ {k:"s3Rng",n:"Zakres głębi",ne:"Depth range",t:"Skala stała: jak mocna stacja stoi już na samym przodzie (nad szumem)",te:"Fixed scale: how strong a station must be to stand right at the front (above noise)",min:20,max:200,st:1,d:60},
  {k:"s3Ttl",n:"Pamięć stacji (wiersze)",ne:"Station memory (rows)",min:1,max:60,st:1,d:60},
  {k:"s3Up",h:1,n:"Szybkość zbliżania",ne:"Approach speed",min:0.01,max:1,st:0.01,d:0.01},
  {k:"s3Down",h:1,n:"Szybkość oddalania",ne:"Recede speed",min:0.005,max:0.5,st:0.005,d:0.005},
- {k:"s3Glue",n:"Sklejanie wstęg w czasie (wiersze, 0 = wył.)",ne:"Join signals over time (rows, 0 = off)",min:0,max:60,st:1,d:50},
- {k:"s3Grid",n:"Siatka głębi (0 = wył.)",ne:"Depth grid (0 = off)",min:0,max:100,st:1,d:0},
+ {k:"s3Glue",n:"Sklejanie wstęg",ne:"Join signals",t:"Ile wierszy wstęga trzyma się mimo przerw w mowie (0 = wył.)",te:"How many rows a signal holds through speech gaps (0 = off)",min:0,max:60,st:1,d:50},
+ {k:"s3Grid",n:"Siatka głębi",ne:"Depth grid",t:"Jasność siatki (0 = wył.)",te:"Grid brightness (0 = off)",min:0,max:100,st:1,d:0},
  {k:"s3GridR",h:1,n:"Siatka – linie poziome co (wiersze)",ne:"Grid – horizontal lines every (rows)",min:5,max:100,st:1,d:52},
  {k:"s3GridV",h:1,n:"Siatka – linie pionowe (%)",ne:"Grid – vertical lines (%)",min:0,max:100,st:1,d:19},
  {k:"s3GridZ",h:1,n:"Siatka – warstwy w głąb",ne:"Grid – layers in depth",min:1,max:12,st:1,d:3},
  {k:"s3GridX",h:1,n:"Siatka – gęstość linii pionowych (×)",ne:"Grid – vertical line density (×)",min:1,max:5,st:1,d:3},
  {k:"s3Far",h:1,n:"Mniejsze punkty w oddali (0 = wył.)",ne:"Smaller points far away (0 = off)",min:0,max:100,st:1,d:0},
- {k:"s3Mtn",h:1,n:"Góry – siła jako wysokość (px, 0 = wył.)",ne:"Mountains – strength as height (px, 0 = off)",min:0,max:60,st:1,d:0},
+ {k:"s3Mtn",n:"Góry",ne:"Mountains",t:"Wyciąga wstęgi w górę według siły sygnału – powstaje na nich faktura (px, 0 = wył.)",te:"Pulls signals up by strength, giving them a texture (px, 0 = off)",min:0,max:60,st:1,d:0},
  {k:"s3Fr",n:"Wysokość wykresu (%)",ne:"Graph height (%)",min:10,max:70,st:1,d:10},
  {k:"s3VfoW",n:"VFO – grubość (px)",ne:"VFO – width (px)",min:1,max:30,st:1,d:12},
  {k:"s3VfoA",n:"VFO – przezroczystość",ne:"VFO – opacity",min:0,max:100,st:1,d:35}];
 // c:1 = pełna paleta kolorów (o = podpowiedzi) – prośba Tomka 18.12.2026
 const S3OPT=[{k:"s3VfoC",n:"VFO – kolor",ne:"VFO – colour",d:"#ff9a3c",c:1,o:[["#ff4d3d","czerwony","red"],["#ffffff","biały","white"],["#38e8ff","cyjan","cyan"],["#7dff5a","zielony","green"],["#ff9a3c","bursztyn","amber"]]},
- {k:"s3VfoBw",n:"VFO – szerokość tafli",ne:"VFO – pane width",d:"slab",o:[["line","kreska (grubość w px)","line (width in px)"],["slab","gruba szklana tafla (grubość kreski)","thick glass pane (line width)"],["rx","pasmo odbioru (filtr) – szkło","receive passband (filter) – glass"]]},
+ {k:"s3VfoBw",n:"VFO – kształt",ne:"VFO – shape",d:"slab",o:[["line","kreska","line","grubość z suwaka VFO – grubość","width from the VFO – width slider"],["slab","tafla","pane","gruba szklana tafla o grubości kreski","thick glass pane, line width"],["rx","pasmo odbioru","passband","szkło na szerokość filtra odbioru","glass as wide as the receive filter"]]},
  {k:"s3VfoC2",h:1,n:"VFO – kolor dalszej krawędzi szklanej tafli",ne:"VFO – colour of the far edge of the glass pane",d:"#ffffff",c:1,o:[["#ffffff","biały","white"],["#ffd23c","żółty","yellow"],["#38e8ff","cyjan","cyan"],["#7dff5a","zielony","green"],["#ff4d3d","czerwony","red"]]},
  {k:"s3VfoR",h:1,n:"VFO – ramka szklanej tafli",ne:"VFO – glass pane frame",d:"thin",o:[["thin","delikatna","subtle"],["none","bez ramki","none"]]},
- {k:"s3Anch",h:1,n:"Głębia – co stoi w miejscu",ne:"Depth – what stays fixed",d:"back",o:[["back","tył (jak dotąd)","back (as before)"],["front","przód","front"]]},
- {k:"s3Scale",n:"Skala głębi",ne:"Depth scale",d:"fix",o:[["fix","stała – wstęgi nie pływają, gdy odezwie się inna stacja","fixed – signals do not float when another station appears"],["auto","AUTO – do najsilniejszej stacji (jak dawniej)","AUTO – up to the strongest station (as before)"],["hold","AUTO-HOLD – AUTO przez 10 s, potem trzyma (od nowa po zmianie pasma)","AUTO-HOLD – AUTO for 10 s, then holds (again after band change)"]]},
- {k:"s3SmS",n:"Skala S-metra w głębi (S1…S9+60)",ne:"S-meter scale in depth (S1…S9+60)",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
- {k:"s3SmC",n:"Skala S – kolor linii S-metra",ne:"S scale – S-meter line colour",d:"#5dff8a",c:1,o:[["#5dff8a","zielony","green"],["#ffffff","biały","white"],["#38e8ff","cyjan","cyan"],["#ffd23c","żółty","yellow"],["#ff4d3d","czerwony","red"]]},
- {k:"s3SmHide",n:"Skala S – linia chowa się za mocniejszymi wstęgami",ne:"S scale – line hides behind stronger bands",d:"on",o:[["on","wł.","on"],["off","wył.","off"]]},
+ {k:"s3Anch",h:1,n:"Głębia – co stoi w miejscu",ne:"Depth – what stays fixed",d:"back",o:[["back","tył","back"],["front","przód","front"]]},
+ {k:"s3Scale",n:"Skala głębi",ne:"Depth scale",d:"hold",o:[["hold","AUTO-HOLD","AUTO-HOLD","przez 10 s mierzy najsilniejszą stację, potem trzyma wstęgi na swoich głębokościach w całej głębi (od nowa po zmianie pasma)","measures the strongest station for 10 s, then holds signals at their depths across the whole depth (again after band change)"],["fix","Stała","Fixed","głębokość zależy tylko od siły stacji (suwak Zakres głębi)","depth depends only on station strength (Depth range slider)"],["auto","AUTO","AUTO","przód = najsilniejsza stacja teraz; wstęgi pływają, gdy odezwie się mocniejsza","front = strongest station now; signals float when a stronger one appears"]]},
+ {k:"s3SmS",n:"Skala S-metra",ne:"S-meter scale",t:"Linijka S1…S9+60 w głębi",te:"S1…S9+60 ruler in depth",d:"off",o:[["off","wył.","off"],["on","wł.","on"]]},
+ {k:"s3SmC",n:"Skala S – kolor linii",ne:"S scale – line colour",d:"#5dff8a",c:1,o:[["#5dff8a","zielony","green"],["#ffffff","biały","white"],["#38e8ff","cyjan","cyan"],["#ffd23c","żółty","yellow"],["#ff4d3d","czerwony","red"]]},
+ {k:"s3SmHide",n:"Skala S – chowanie linii",ne:"S scale – line hiding",t:"Linia S-metra chowa się za mocniejszymi wstęgami",te:"The S-meter line hides behind stronger signals",d:"on",o:[["on","wł.","on"],["off","wył.","off"]]},
  {k:"s3VfoP",h:1,n:"VFO – położenie w przestrzeni",ne:"VFO – position in space",d:"plane",o:[["plane","cała głębia","whole depth"],["back","w głębi (tył)","deep (back)"],["front","z przodu","in front"]]},
- {k:"s3Lbl",n:"Znaki Clustera przy wstędze",ne:"Cluster calls at the signal",d:"on",o:[["off","wył.","off"],["on","wł.","on"]]},
- {k:"s3CxV",n:"Punkt zbiegu – poziomo",ne:"Vanishing point – horizontal",d:"vfo",o:[["vfo","za VFO (stacja na VFO w tafli VFO)","follows VFO (station on VFO stays in VFO pane)"],["fix","stały (suwak %)","fixed (slider %)"]]},
- {k:"s3Drag",n:"Punkt zbiegu myszą (Ctrl + przeciągnij)",ne:"Vanishing point by mouse (Ctrl + drag)",d:"on",o:[["off","wył.","off"],["on","wł.","on"]]},
- {k:"s3Graph",n:"Górny wykres w 3D",ne:"Top graph in 3D",d:"on",o:[["on","pokazuj","show"],["off","ukryj (samo 3D)","hide (3D only)"]]},
- {k:"s3VfoF",n:"Częstotliwość nad VFO (bez górnego wykresu)",ne:"Frequency above VFO (without top graph)",d:"on",o:[["on","wł.","on"],["off","wył.","off"]]},
- {k:"s3Fx",n:"Efekt w paśmie odbiornika",ne:"Effect in receiver passband",d:"off",o:[["off","brak","none"],["fire","ogień","fire"],["ice","lód","ice"],["spark","iskry","sparks"]]}];
+ {k:"s3Lbl",n:"Znaki Clustera",ne:"Cluster calls",d:"on",o:[["off","wył.","off"],["on","wł.","on"]]},
+ {k:"s3CxV",n:"Punkt zbiegu – tryb",ne:"Vanishing point – mode",d:"vfo",o:[["vfo","za VFO","follows VFO","stacja na VFO zostaje w tafli VFO","station on VFO stays in the VFO pane"],["fix","stały","fixed","położenie z suwaka %","position from the % slider"]]},
+ {k:"s3Drag",n:"Punkt zbiegu myszą",ne:"Vanishing point by mouse",t:"Ctrl + przeciągnij na widmie",te:"Ctrl + drag on the spectrum",d:"on",o:[["off","wył.","off"],["on","wł.","on"]]},
+ {k:"s3Graph",n:"Górny wykres w 3D",ne:"Top graph in 3D",d:"on",o:[["on","pokazuj","show"],["off","ukryj","hide"]]},
+ {k:"s3VfoF",n:"Częstotliwość nad VFO",ne:"Frequency above VFO",t:"Gdy górny wykres jest ukryty",te:"When the top graph is hidden",d:"on",o:[["on","wł.","on"],["off","wył.","off"]]},
+ {k:"s3Fx",n:"Efekt w paśmie RX",ne:"RX passband effect",d:"off",o:[["off","brak","none"],["fire","ogień","fire"],["ice","lód","ice"],["spark","iskry","sparks"]]}];
 const S3D0={};for(const p of [...S3PAR,...S3OPT])S3D0[p.k]=p.d;
 function s3Bands(bins,st,thr,hi,out,o){o=o||{};const n=bins.length;out.fill(0);
   const R=o.sm??S3D0.s3Sm,GAP=o.gap??S3D0.s3Gap,E=o.edge??S3D0.s3Edge,TTL=o.ttl??S3D0.s3Ttl,UP=o.up??S3D0.s3Up,DOWN=o.down??S3D0.s3Down,G=o.glue??S3D0.s3Glue,LIFE=Math.max(TTL,G);
@@ -107,6 +107,9 @@ function s3Hi(mode,thr,pk,rng){return mode==="auto"?Math.max(thr+15,pk):thr+Math
 function s3HoldHi(h,thr,pk,start,span,now,ms=10000){
   if(h.t0==null||now-h.last>2000||Math.abs(start-h.s)>span||Math.abs(span-h.w)>1){h.t0=now;h.s=start;h.w=span;h.r=15}
   h.last=now;if(now-h.t0<ms)h.r=Math.max(h.r,pk-thr);return thr+h.r}
+// s3HoldKeep: nadawanie to nie przerwa – wiersze wtedy nie dochodzą, a miarka AUTO-HOLD ma zostać (inaczej po każdym PTT > 2 s
+// pomiar szedłby od nowa i wstęgi zmieniałyby głębokość). Czas nadawania nie liczy się też do 10 s pomiaru.
+function s3HoldKeep(h,now){const d=now-h.last;if(h.t0==null||d>2000)return;h.t0+=d;h.last=now}
 // s3FmtHz: częstotliwość VFO jak na wyświetlaczu (7074000 → „7.074.000”) – ramka nad VFO przy samym 3D (prośba Tomka 19.12)
 function s3FmtHz(hz){hz=Math.round(+hz||0);const m=Math.floor(hz/1e6),k=Math.floor(hz/1e3)%1000,h=hz%1000;return m+"."+String(k).padStart(3,"0")+"."+String(h).padStart(3,"0")}
 // s3Mirror: lustrzane odbicie x względem środka wodospadu (padL…pw) – druga linijka skali S-metra po prawej (prośba Tomka 19.12)
@@ -115,7 +118,7 @@ function s3Mirror(x,padL,pw){return padL+pw-x}
 // niżej (h + 2 px), najwyżej n pięter. rects: już postawione [{x,y,w,h}] (px). Zwraca y.
 function s3Bump(rects,x,y,w,h,n){const hit=yy=>rects.some(r=>x<r.x+r.w+2&&x+w+2>r.x&&yy<r.y+r.h+2&&yy+h+2>r.y);
   for(let i=0;i<n&&hit(y);i++)y+=h+2;return y}
-if(typeof module!=="undefined")module.exports={s3Hi,s3HoldHi,s3FmtHz,s3Mirror,s3Bump,s3SpotAt,s3VfoX,s3Proj,s3Bands,s3Shift,s3TrackAt,s3PlaneX,s3VanX,S3PAR,S3OPT,S3D0};
+if(typeof module!=="undefined")module.exports={s3Hi,s3HoldHi,s3HoldKeep,s3FmtHz,s3Mirror,s3Bump,s3SpotAt,s3VfoX,s3Proj,s3Bands,s3Shift,s3TrackAt,s3PlaneX,s3VanX,S3PAR,S3OPT,S3D0};
 
 if(typeof document!=="undefined")(function(){
 Object.assign(T.pl,{s3dTip:"Widmo 3D: mocne wstęgi wychodzą do przodu, słabe zostają w głębi. Klik – strojenie jak w wodospadzie.",
@@ -128,7 +131,7 @@ const FX={off:0,fire:1,ice:2,spark:3};
 const PR={};for(const p of S3PAR)PR[p.k]=p;
 function par(k){const p=PR[k],v=+P[k];return Number.isFinite(v)?Math.max(p.min,Math.min(p.max,v)):p.d}
 for(const k in DEF3)if(P[k]===undefined)P[k]=DEF3[k];
-if(!P.s3LblV2){P.s3Lbl="on";P.s3LblV2=1} // 19.12 (decyzja Tomka): znaki Clustera w 3D znów widoczne – raz włączamy wszystkim
+if(!P.s3LblV2){P.s3Lbl="on";P.s3LblV2=1}
 const RING=512, wrap=$("wfWrap");
 const cv=document.createElement("canvas"), ov=document.createElement("canvas");
 for(const c of [cv,ov]){c.style.cssText="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none";wrap.insertBefore(c,$("wfTime"))}
@@ -343,5 +346,5 @@ set.onclick=()=>window.S3UI&&S3UI.toggle();
 if(P.s3d&&!init())P.s3d=false;
 const os=window.onStatus;window.onStatus=m=>{os&&os(m);apply()};
 apply();applyLang();
-window.S3D={on:active,apply,spotAt:(x,y)=>active()&&P.s3Lbl==="on"?s3SpotAt(lblRects,x,y):null,push,draw,lut:()=>{if(active())lut()},clearTracks:()=>{trk.tr=[]}};
+window.S3D={on:active,apply,spotAt:(x,y)=>active()&&P.s3Lbl==="on"?s3SpotAt(lblRects,x,y):null,push,draw,lut:()=>{if(active())lut()},clearTracks:()=>{trk.tr=[]},txKeep:()=>s3HoldKeep(hold,Date.now())};
 })();
