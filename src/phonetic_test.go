@@ -46,3 +46,22 @@ func TestCallsFromText(t *testing.T) {
 		t.Errorf("kraj: %+v", g)
 	}
 }
+
+// przesłyszane cyfry dają znak „do sprawdzenia”, a podpowiedź powtórzona przez whispera na szumie nie daje żadnego
+func TestCallsMisheard(t *testing.T) {
+	if g := CallsFromText("QRZ this is India Kilo free Charlie Hotel Kilo, go ahead", nil); len(g) != 1 || g[0].Call != "IK3CHK" || g[0].Sure != 1 {
+		t.Fatalf("free = 3: %+v", g)
+	}
+	if g := CallsFromText("this is Sierra Papa to Charlie Hotel Alpha, Golf 4X-ray Yankee Zulu", nil); len(g) != 2 || g[0].Call != "SP2CHA" || g[1].Call != "G4XYZ" {
+		t.Fatalf("to = 2, 4X-ray: %+v", g)
+	}
+	if g := CallsFromText("name is Tom, hotel alpha five Juliett in the aroma", nil); len(g) != 1 || g[0].Sure != 1 {
+		t.Fatalf("ucięty znak nie może być pewny: %+v", g)
+	}
+	if g := CallsFromText("thanks for the report, waiting for you", nil); len(g) != 0 {
+		t.Fatalf("zwykła mowa: %+v", g)
+	}
+	if g := CallsFromText(foniaPrompt+" Delta Lima one Alfa Bravo Charlie", nil); len(g) != 0 {
+		t.Fatalf("powtórzona podpowiedź: %+v", g)
+	}
+}

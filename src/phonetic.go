@@ -66,6 +66,9 @@ var phonWords = func() map[string]string {
 	return m
 }()
 
+// typowe przesłyszenia cyfr w ciągu liter („India Kilo free Charlie”) – jakość phFuzzy, więc znak najwyżej „do sprawdzenia”
+var phonMis = map[string]string{"won": "1", "to": "2", "too": "2", "free": "3", "for": "4", "fore": "4", "ate": "8", "nain": "9", "nina": "9", "nin": "9", "third": "3", "fifth": "5", "sixth": "6", "ninth": "9"}
+
 // słowa, które kończą ciąg liter (skróty i wyrazy z łączności, które inaczej udawałyby litery znaku)
 var phonStop = func() map[string]bool {
 	m := map[string]bool{}
@@ -143,7 +146,7 @@ func editDist(a, b string) int {
 
 // phonRuns: tekst → ciągi kolejnych elementów literowania.
 func phonRuns(text string) [][]phonEl {
-	text = strings.NewReplacer("x-ray", "xray", "X-ray", "xray", "X-Ray", "xray", "x ray", "xray", "X ray", "xray").Replace(text)
+	text = strings.NewReplacer("x-ray", " xray", "X-ray", " xray", "X-Ray", " xray", "x ray", " xray", "X ray", " xray").Replace(text)
 	toks := strings.FieldsFunc(text, func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) })
 	var out [][]phonEl
 	var cur []phonEl
@@ -153,12 +156,18 @@ func phonRuns(text string) [][]phonEl {
 		}
 		cur = nil
 	}
-	for _, t := range toks {
+	for i, t := range toks {
 		low := diacr.Replace(strings.ToLower(t))
 		up := strings.ToUpper(low)
 		ascii := strings.Trim(up, "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789") == ""
 		digit := strings.ContainsAny(up, "0123456789")
+		mis := ""
+		if len(cur) > 0 && i+1 < len(toks) && phonWords[diacr.Replace(strings.ToLower(toks[i+1]))] != "" { // tylko między słowami literowania
+			mis = phonMis[low]
+		}
 		switch {
+		case mis != "":
+			cur = append(cur, phonEl{mis, phFuzzy})
 		case phonStop[low]:
 			flush()
 		case phonWords[low] != "":
@@ -238,6 +247,9 @@ func phonSplit(r []phonEl) []phonHit {
 
 // CallsFromText: znaki z tekstu; near = znaki z klastra przy tej częstotliwości (potwierdzają, a także poprawiają jedną pomyłkę).
 func CallsFromText(text string, near []string) []CallGuess {
+	if strings.Contains(strings.ToLower(text), "bravo charlie delta echo") { // whisper na szumie powtarza podpowiedź (foniaPrompt)
+		return nil
+	}
 	type acc struct {
 		n, best int
 		full    bool
@@ -303,6 +315,8 @@ func CallsFromText(text string, near []string) []CallGuess {
 		a := got[c]
 		switch {
 		case fixed[c]:
+		case len(callTail(c)) < 3: // jedna litera po cyfrze to zwykle znak ucięty przez zanik
+			weak = append(weak, c)
 		case a.n >= 2:
 			add(c, 2, "repeat")
 		case a.full:

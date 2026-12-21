@@ -19,19 +19,19 @@ func TestTranslatorPolish(t *testing.T) {
 	oldURL, oldRun := trURL, trRunner
 	defer func() { trURL, trRunner = oldURL, oldRun }()
 	trURL = srv.URL
-	trRunner = func(wav []byte, model, lang string, translate bool) (string, error) {
+	trRunner = func(wav []byte, model, lang string, translate, spell bool) (string, error) {
 		if translate {
 			t.Fatal("dla PL nie wolno używać whisper --translate")
 		}
 		return "Good morning, this is SQ9TN", nil
 	}
-	txt, orig, note, err := trChunk(nil, "base", "auto", "pl")
+	txt, orig, note, err := trChunk(nil, "base", "auto", "pl", false)
 	if err != nil || txt != "Dzień dobry, tu SQ9TN" || orig != "Good morning, this is SQ9TN" || note != "" || gotTL != "pl" || gotQ != orig {
 		t.Fatalf("PL: %q %q %q %v (tl=%q q=%q)", txt, orig, note, err, gotTL, gotQ)
 	}
 	// sama transkrypcja – bez zapytań
 	gotTL = ""
-	if txt, _, _, _ := trChunk(nil, "base", "auto", ""); txt != "Good morning, this is SQ9TN" || gotTL != "" {
+	if txt, _, _, _ := trChunk(nil, "base", "auto", "", false); txt != "Good morning, this is SQ9TN" || gotTL != "" {
 		t.Fatalf("transkrypcja: %q tl=%q", txt, gotTL)
 	}
 	// tryb bez internetu: oryginał + uwaga trFail
@@ -41,7 +41,7 @@ func TestTranslatorPolish(t *testing.T) {
 	cfgMu.Unlock()
 	defer func() { cfgMu.Lock(); cfg.Net.Offline = prev; cfgMu.Unlock() }()
 	gotTL = ""
-	txt, _, note, err = trChunk(nil, "base", "auto", "pl")
+	txt, _, note, err = trChunk(nil, "base", "auto", "pl", false)
 	if err != nil || txt != "Good morning, this is SQ9TN" || note != "trFail" || gotTL != "" {
 		t.Fatalf("offline: %q %q %v tl=%q", txt, note, err, gotTL)
 	}

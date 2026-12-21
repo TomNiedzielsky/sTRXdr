@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // 2.2.0 (t632): 10 stylow S-metra (sama skala S). Styl 1 = dotychczasowy S-metr z v1.js (drawNeedle, bez zmian).
-// Klik w lewa/prawa polowe tarczy = poprzedni/nastepny styl (P.smStyle 1..10, "Zeruj wyglad" wraca do 1).
+// 3.3.0: style 11-20 (ze szklem) sa w smglass.js.
+// Klik w lewa/prawa polowe tarczy = poprzedni/nastepny styl (P.smStyle 1..20, "Zeruj wyglad" wraca do 1).
 // Wspolne klocki: ramka, tarcza, luk skali, wskazowka, linijka segmentow, odczyt; kazdy styl = warstwa stala (cache) + ruchoma.
 Object.assign(T.pl,{smStyle:"S-metr",smS1:"Bazowy (protoplasta)",smS2:"Bursztyn Yaesu",smS3:"Niebieski Icom",smS4:"Vintage",smS5:"Studyjny hybrydowy",
  smS6:"Linijka LED",smS7:"Neon VU",smS8:"SDR Pro",smS9:"Zielony VFD",smS10:"OLED minimalny"});
 Object.assign(T.en,{smStyle:"S-meter",smS1:"Base (original)",smS2:"Yaesu amber",smS3:"Icom blue",smS4:"Vintage",smS5:"Studio hybrid",
  smS6:"LED bar",smS7:"Neon VU",smS8:"SDR Pro",smS9:"Green VFD",smS10:"Minimal OLED"});
 (()=>{
-const N=10,S9=130/255,PI=Math.PI,SANS='"Segoe UI",Arial,sans-serif',SERIF='"DejaVu Serif",Georgia,serif',MONO='Consolas,"DejaVu Sans Mono",monospace';
+const N=20,S9=130/255,PI=Math.PI,SANS='"Segoe UI",Arial,sans-serif',SERIF='"DejaVu Serif",Georgia,serif',MONO='Consolas,"DejaVu Sans Mono",monospace';
 const pS=s=>130*s/9/255,pD=d=>(130+125*d/60)/255,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const MK=[["1",pS(1)],["3",pS(3)],["5",pS(5)],["7",pS(7)],["9",pS(9)],["+20",pD(20)],["+40",pD(40)],["+60",pD(60)]];
 const TK=[];for(let i=1;i<=18;i++)TK.push([pS(i/2),i%2?0:(i/2)%2?2:1]);for(let d=5;d<=60;d+=5)TK.push([pD(d),[20,40,60].includes(d)?2:d%10?0:1]);
@@ -163,8 +164,10 @@ const ST=[null,null,
 
 // ---------------- rysowanie: styl 1 = oryginal, 2..10 = warstwy z cache
 const draw1=drawNeedle;let cache=null;
-drawNeedle=function(){const st=P.smStyle|0,s=ST[st];if(!s)return draw1();
-  const cv=$("smNeedle"),c=cv.getContext("2d"),dpr=(devicePixelRatio||1)*(window.smScale||1),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+drawNeedle=function(){const st=P.smStyle|0,s=ST[st],cv=$("smNeedle"),dpr=(devicePixelRatio||1)*(window.smScale||1);
+  if(st>10&&st<=N){if(!smDial)smDial={W:0};SMG.draw(cv,st-11,nP,smPos(smPk),smAvg,dpr);return}
+  if(!s)return draw1();
+  const c=cv.getContext("2d"),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
   if(!smDial)smDial={W:0}; // smAnim w v1.js rysuje tylko przy ruchu wskazowki, gdy smDial jest ustawiony
   const key=st+"|"+W+"|"+H+"|"+dpr;

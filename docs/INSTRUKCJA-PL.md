@@ -457,6 +457,8 @@ Od góry:
 - **Pasek** pod wskazówką z **kropką**, która zostaje na najwyższym wychyleniu przez ok. 2 s i powoli opada.
 - **PO / SWR / ALC / COMP** pod spodem — paski z opisem minimum i maksimum (PO 0–100 W, SWR 1–3+, ALC 0–MAX, COMP 0–30 dB). Działają przy nadawaniu.
 
+**Wygląd S-metra:** kliknij prawą połowę tarczy — następny styl, lewą — poprzedni; nazwa i numer pokazują się na chwilę. Do wyboru jest 20 stylów. Od wersji 3.3 doszło 10 ze szklaną szybką: Fortepian, Żarówka, Błękit hi-fi, Magiczne oko, Nixie, Lotniczy, Bulaj, Karbon, Szklana rurka i Porcelana (numery 11–20). Styl działa też w osobnym oknie S-metra (12.7).
+
 Skala S-metra jest przybliżona (odczyt RM z radia: S9 ≈ 130, S9+60 ≈ 255). Porównaj z radiem — szczegóły w rozdziale 24.
 
 ---
@@ -616,7 +618,7 @@ Przycisk **3D** na pasku nad widmem (obok CENTER/FIX) zamienia wodospad na przes
 - **Zakładki prawego panelu:** DX, AUDIO, QMB i LOG mają ten sam przycisk **⧉** na pasku zakładek. Zakładki **TX i EMISJE** zostają w głównym oknie: są w nich przyciski nadawania, a moduły emisji działają zawsze pojedynczo (żeby włączyć inny, trzeba wyłączyć poprzedni).
 - **Magnes:** przeciągnij okno nad jego miejsce w programie (widmo nad pole widma, zakładkę nad prawy panel). Miejsce podświetli się na zielono. Zatrzymaj okno na pół sekundy, a moduł wróci na swoje miejsce. Zamknięcie okna krzyżykiem też go przywraca.
 - **Tablica zakładek:** gdy widmo jest w osobnym oknie, w jego miejscu pojawiają się przyciski „Ułóż tutaj zakładki”. Kliknięte zakładki układają się obok siebie w równych kolumnach, **✕** odkłada zakładkę do prawego panelu. Nic nie układa się samo. Do wyboru są wszystkie zakładki: AUDIO, DX, **PSKR**, **TX**, **EMISJE**, QMB, LOG. Kolumny stoją w kolejności klikania, ale **AUDIO jest zawsze pierwsza** (3.2). Tablica jest w głównym oknie, więc nadawanie działa jak w panelu; w kolumnie EMISJE u góry wybierasz moduł (CW, FT8, FT4, PSK31…) — nadal działa tylko jeden moduł naraz.
-- **S-metr:** przycisk **⧉** obok S-metra otwiera duży S-metr z linijką S i wskaźnikami PO, SWR, ALC i COMP w osobnym oknie — na przykład na drugim monitorze, **⛶** = pełny ekran. S-metr w programie zostaje na swoim miejscu. Kliknięcie w tarczę zmienia jej styl, ponowne kliknięcie ⧉ zamyka okno.
+- **S-metr:** przycisk **⧉** obok S-metra otwiera duży S-metr z linijką S i wskaźnikami PO, SWR, ALC i COMP w osobnym oknie — na przykład na drugim monitorze, **⛶** = pełny ekran. Okno zawsze trzyma proporcje miernika: gdy zmienisz jego szerokość albo wysokość, drugi wymiar dopasuje się sam. S-metr w programie zostaje na swoim miejscu. Kliknięcie w tarczę zmienia jej styl, ponowne kliknięcie ⧉ zamyka okno.
 - **Okna modułów nie grają, nie słuchają mikrofonu i nie nadają.** Dźwięk zostaje w głównym oknie, także gdy AUDIO jest w osobnym oknie (suwaki i mierniki działają normalnie). Ustawienia zmienione w jednym oknie od razu widać w drugim.
 - **Zapamiętanie:** program pamięta, które okna były odczepione i gdzie stały. Po ponownym uruchomieniu otwiera je w tych samych miejscach (pełnego ekranu nie przywraca, włącz go przyciskiem ⛶). Przy pierwszym odczepieniu na komputerze z kilkoma monitorami Chrome może zapytać o **zarządzanie oknami**: kliknij „Zezwól”, wtedy okna wracają też na drugi monitor. Zamknięcie głównego okna zamyka wszystkie okna modułów.
 

@@ -46,7 +46,7 @@ async function trSend(f32){const rms=Math.sqrt(f32.reduce((a,v)=>a+v*v,0)/f32.le
   if(rms<Math.max(0.004,TR.floor*2.2)){TR.floor=0.9*TR.floor+0.1*rms;return} // bramka energii: cisza/szum pomijane
   const fn=!!(window.FONIA&&FONIA.want()); // 3.3.0: asystent fonii (fonia.js) słucha tą samą drogą – jedno rozpoznanie dla obu
   if(TR.busy||!TR.on&&!fn)return;TR.busy=true;
-  try{const q=new URLSearchParams(TR.on?{model:P.trModel,lang:P.trLang,to:P.trTo||""}:{model:FONIA.model(),lang:P.fnLang||"auto",to:""});
+  try{const q=new URLSearchParams(TR.on?{model:P.trModel,lang:P.trLang,to:P.trTo||""}:{model:FONIA.model(),lang:P.fnLang||"auto",to:""});if(fn)q.set("fn","1"); // podpowiedź literowania dla whispera
     const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),65000); // 2.2.2: zawieszone zapytanie nie może zablokować TR.busy na stałe
     let j;try{const r=await fetch("/api/translator/chunk?"+q,{method:"POST",body:S710A.wavEncode(f32,16000),signal:ac.signal});j=await r.json()}finally{clearTimeout(tm)}
     if(fn&&!j.busy)FONIA.heard(j);if(j.text){$("trErr").textContent="";if(TR.on)trBubble(j)}else if(j.err&&!j.busy){$("trErr").textContent=j.err}}

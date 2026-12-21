@@ -7,7 +7,10 @@
 const SMW=372,SMH=206;
 // skala sceny: cała mieści się w oknie w×h z marginesem 3%
 function smFit(w,h){return Math.max(.2,Math.min(w/SMW,h/SMH)*.97)}
-if(typeof module!=="undefined")module.exports={smFit,SMW,SMH};
+// okno zawsze w proporcjach sceny (prośba Tomka 21.12): po zmianie z pw×ph na w×h zostaje wymiar, który ruszono bardziej; mw×mh = najwięcej na ekranie
+function smSnap(w,h,pw,ph,mw,mh){const r=SMW/SMH;if(Math.abs(w-pw)>=Math.abs(h-ph)*r)h=w/r;else w=h*r;
+  const k=Math.min(1,mw/w,mh/h);return [Math.round(w*k),Math.round(h*k)]}
+if(typeof module!=="undefined")module.exports={smFit,smSnap,SMW,SMH};
 else window.addEventListener("DOMContentLoaded",()=>{
   if(MODV&&MODV!=="smeter")return;
   Object.assign(T.pl,{smOut:"S-metr w osobnym oknie (np. na drugi monitor); ponowne kliknięcie zamyka"});
@@ -26,6 +29,12 @@ else window.addEventListener("DOMContentLoaded",()=>{
     fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
     const fit=()=>{const k=smFit(innerWidth,innerHeight);window.smScale=k;stage.style.transform=`translate(-50%,-50%) scale(${k})`;smDial=null};
     addEventListener("resize",fit);fit();
+    let pw=innerWidth,ph=innerHeight,tm=0,done="";
+    const snap=()=>{const w=innerWidth,h=innerHeight,bw=outerWidth-w,bh=outerHeight-h;
+      if(document.fullscreenElement||outerWidth>=screen.availWidth&&outerHeight>=screen.availHeight)return; // pełny ekran / zmaksymalizowane: na środku
+      const [a,b]=smSnap(w,h,pw,ph,screen.availWidth-bw,screen.availHeight-bh),k=[w,h,a,b].join();pw=a;ph=b;
+      if(Math.abs(a-w)+Math.abs(b-h)>2&&k!==done){done=k;resizeBy(a-w,b-h)}}; // done: system nie pozwolił – nie próbuj w kółko
+    addEventListener("resize",()=>{clearTimeout(tm);tm=setTimeout(snap,250)});tm=setTimeout(snap,400);
     let hb=Date.now(),last="";bc.onmessage=e=>{const m=e.data||{};if(m.t==="hb")hb=Date.now();if(m.t==="dock"&&m.mod==="smeter")window.close()};
     setInterval(()=>{if(Date.now()-hb>MOD_LOST_MS){window.close();return} // główne okno zamknięte
       if(document.fullscreenElement)return;const g={x:screenX,y:screenY,w:innerWidth,h:innerHeight},k=JSON.stringify(g);

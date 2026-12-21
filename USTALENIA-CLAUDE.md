@@ -60,6 +60,10 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   Guzik 🗣 włącz/wyłącz + ⚙ ustawienia na dole (decyzja Tomka 21.12), znaki z mowy, napisy w czarnej skrzynce, podpisy stacji na wykresie/3D,
   lista znaków 🔔 (PC, telefon, zegarek, auto). DXCC pominięte. Zasady: pewny znak sam podpisuje stację, do logu tylko po kliknięciu (auto = opcja, domyślnie wył.);
   po starcie zawsze wyłączony; klik w powiadomienie przestraja, więc jest u góry, z dala od PTT. Sprawdzone w Chromium z podstawionym whisperem.
+  **Próba prawdziwego whispera 21.12 (mowa syntetyczna espeak, nie radio):** bez podpowiedzi literowania 0 znaków z 72 → dodane `foniaPrompt` (`--prompt`): czysto small 11/24, base 8/24; z szumem small 8/24, base 5/24; fałszywe „pewne” small 2 z 48;
+  znak z jedną literą po cyfrze nigdy nie jest „pewny” (ucięty). Skuteczność na żywym SSB NIEZNANA – poprosić Tomka o 2–3 nagrania z czarnej skrzynki.
+- **S-metry ze szkłem (Tomek 21.12: „biorę wszystkie”) – ZROBIONE:** 10 nowych stylów 11–20 (`web/smglass.js`), stare 1–10 bez zmian. Osobne okno S-metra
+  trzyma proporcje miernika („ma być proporcjonalne, bez skalowania”): po zmianie rozmiaru drugi wymiar dopasowuje się sam (`smSnap` w `web/smwin.js`).
 
 - **STAN 21.12.2026 (przed `/clear`) – TU ZACZNIJ:** po wydaniu 3.2.0 na gałęzi `claude/amazing-gates-uh7sos` (wypchnięta, `main` bez zmian) czekają:
   PTT a jasność 3D/linia (75bd466), 3D + zestawy + „Góry” + zgodność plików 3.2 (6ce9eed), czarna skrzynka i okno S-metra (65cdb49), wcześniej

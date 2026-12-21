@@ -302,9 +302,13 @@ var reLang = func(s string) string { // kod języka whisper (auto, pl, en, de, �
 	return s
 }
 
-// trRun: WAV (16 kHz mono) → tekst; translate = tłumaczenie na angielski (--translate).
-func trRun(wav []byte, model, lang string, translate bool) (string, error) {
-	out, err := whisperRun(wav, model, lang, translate, 60*time.Second, "-nt")
+// trRun: WAV (16 kHz mono) → tekst; translate = tłumaczenie na angielski (--translate), spell = podpowiedź literowania (asystent fonii).
+func trRun(wav []byte, model, lang string, translate, spell bool) (string, error) {
+	args := []string{"-nt"}
+	if spell {
+		args = append(args, "--prompt", foniaPrompt)
+	}
+	out, err := whisperRun(wav, model, lang, translate, 60*time.Second, args...)
 	if err != nil {
 		return "", err
 	}
@@ -481,12 +485,12 @@ var trRunner = trRun // podmieniane w testach
 
 // trChunk: tekst fragmentu wg celu: "en" – whisper --translate; "" – sama transkrypcja; inny (pl…) – transkrypcja + trTranslate.
 // note = "trFail", gdy tłumaczenie się nie udało (wtedy text = oryginał).
-func trChunk(wav []byte, model, lang, to string) (text, orig, note string, err error) {
+func trChunk(wav []byte, model, lang, to string, spell bool) (text, orig, note string, err error) {
 	to = reLang(to)
 	if to == "auto" {
 		to = ""
 	}
-	orig, err = trRunner(wav, model, lang, to == "en")
+	orig, err = trRunner(wav, model, lang, to == "en", spell)
 	if err != nil || orig == "" || to == "" || to == "en" || to == reLang(lang) {
 		return orig, "", "", err
 	}
@@ -533,7 +537,7 @@ func handleTranslator(w http.ResponseWriter, r *http.Request) {
 		if q.Get("tr") == "1" { // zgodność wstecz
 			to = "en"
 		}
-		txt, orig, note, err := trChunk(wav, q.Get("model"), q.Get("lang"), to)
+		txt, orig, note, err := trChunk(wav, q.Get("model"), q.Get("lang"), to, q.Get("fn") == "1")
 		if err != nil {
 			json.NewEncoder(w).Encode(map[string]any{"err": err.Error(), "busy": err == errBusyTr})
 			return

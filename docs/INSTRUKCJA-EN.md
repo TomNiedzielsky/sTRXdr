@@ -457,6 +457,8 @@ From the top:
 - **Bar** under the needle with a **dot** that stays at the highest reading for about 2 s and then slowly falls.
 - **PO / SWR / ALC / COMP** below — bars with minimum and maximum labels (PO 0–100 W, SWR 1–3+, ALC 0–MAX, COMP 0–30 dB). Active while transmitting.
 
+**S-meter look:** click the right half of the dial for the next style, the left half for the previous one; its name and number show for a moment. There are 20 styles. Version 3.3 adds 10 with a glass cover: Grand piano, Light bulb, Hi-fi blue, Magic eye, Nixie, Aviation, Porthole, Carbon, Glass tube and Porcelain (numbers 11–20). The style also works in the separate S-meter window (12.7).
+
 The S-meter scale is approximate (radio RM reading: S9 ≈ 130, S9+60 ≈ 255). Compare with the radio — see chapter 24.
 
 ---
@@ -616,7 +618,7 @@ The **3D** button on the bar above the spectrum (next to CENTER/FIX) turns the w
 - **Right-panel tabs:** DX, AUDIO, QMB and LOG have the same **⧉** button on the tab bar. The **TX and MODES** tabs stay in the main window: they contain transmit buttons, and mode modules always run one at a time (to start another, turn the previous one off).
 - **Magnet:** drag the window over its place in the program (the spectrum over the spectrum area, a tab over the right panel). The place lights up green. Hold the window still for half a second and the module returns to its place. Closing the window with its X button also brings it back.
 - **Tab board:** while the spectrum is in a separate window, its place shows "Place tabs here" buttons. Tabs you click are laid out side by side in equal columns; **✕** returns a tab to the right panel. Nothing is placed automatically. All tabs can be chosen: AUDIO, DX, **PSKR**, **TX**, **MODES**, QMB, LOG. Columns follow the order of your clicks, but **AUDIO is always first** (3.2). The board is in the main window, so transmitting works as in the panel; at the top of the MODES column you pick the module (CW, FT8, FT4, PSK31…) — still only one module runs at a time.
-- **S-meter:** the **⧉** button next to the S-meter opens a large S-meter with the S bar and the PO, SWR, ALC and COMP meters in a separate window — for example on a second monitor, **⛶** = full screen. The S-meter in the program stays in place. Clicking the dial changes its style, clicking ⧉ again closes the window.
+- **S-meter:** the **⧉** button next to the S-meter opens a large S-meter with the S bar and the PO, SWR, ALC and COMP meters in a separate window — for example on a second monitor, **⛶** = full screen. The window always keeps the proportions of the meter: when you change its width or height, the other one follows. The S-meter in the program stays in place. Clicking the dial changes its style, clicking ⧉ again closes the window.
 - **Module windows do not play audio, use the microphone or transmit.** Audio stays in the main window, also when AUDIO is in a separate window (its sliders and meters work as usual). Settings changed in one window show up in the other at once.
 - **Remembered layout:** the program remembers which windows were detached and where they were. On the next start it opens them in the same places (full screen is not restored; use ⛶). The first time you detach on a computer with several monitors, Chrome may ask about **window management**: click "Allow" so windows also return to the second monitor. Closing the main window closes all module windows.
 
