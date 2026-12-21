@@ -133,6 +133,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   poprawka `scopeData` + test `TestIC7300MK2ScrollCEdges` (trafi do następnej wersji); ponawianie tylko 27 11 01 (MENU nie znika); podpowiedzi MK2.
   Instrukcje producenta: rigreference.com / northcom.se (hosty w środowisku „sTRXdr”), poza repo.
 
+- **Nowa aplikacja „Droga do QSO” – nauka CW (21.12, prośba Tomka, osobna od sTRXdr):** https://cw-sq9tn.netlify.app (Netlify `cw-sq9tn`, publiczna, „Powered by SQ9TN”). Klucz na 1 przycisk (spacja) lub 2 (strzałki, iambic A/B, ultimatic; lewy/prawy Ctrl = przejściówki USB), lekcje Kocha 20 WPM z przerwami Farnswortha, skojarzenia słowne (zgodność z kodem sprawdzana testem), trening, gry (deszcz, strzelnica, łowca znaków, pile-up, QSO), ocena rytmu, 6 języków (PL/EN/DE/ES/IT/FR) z instrukcją, postępy w przeglądarce + zapis/wczytanie pliku. Źródła poza repo sTRXdr (do decyzji Tomka: osobne repo). Inspiracja: MorseLAB SP8KM (hamhobby.pl), CW Academy, LCWO, Morse Mania.
+
 ## Plan dalej
 
 - **3.2.0 – WERSJA TESTOWA dla Tomka (19/20.12, „zostawiam Cię, zrób rzetelnie wszystko do 3.2”):** FT4 (osobna zakładka
