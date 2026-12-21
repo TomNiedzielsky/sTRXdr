@@ -198,7 +198,7 @@ const dispA=new Float32Array(N), dispB=new Float32Array(N), disp=new Float32Arra
 let tFrame=0, frameIv=90, haveData=false;
 const peak=new Float32Array(N); let buckets=[]; const peakInf=new Float32Array(N); let lastDecayT=0;
 let view={s0:0,s1:0,v0:0,v1:0,span:0}; // animacja widoku: start od->do, VFO od->do
-let autoLo=70,autoHi=170, floorEst=80;
+let autoLo=70,autoHi=170, floorEst=80; const txFl={}; // stan txQuiet
 let spots=[], spotNow=Date.now(), maxAge=30, spotRects=[], hlSpot=null;
 let hover=null, lastTuneHz=0, lastTuneT=0, wheelAcc=0, tunePend=null, tuneTimer=0, tuneSrcLast="";
 let catState=null, dragS={on:false,moved:false};
@@ -270,7 +270,8 @@ function onFrame(buf){
   const now=performance.now(), tx=!!(f.flags&1), span=f.end-f.start, binHz=span/N;
   // percentyle (poziom szumu, maksimum)
   const s=Array.from(f.bins).sort((x,y)=>x-y); const p10=s[85], p50=s[425], mx=s[N-1];
-  floorEst=floorEst*0.9+p50*0.1;
+  const txq=txQuiet(txFl,tx||!!(catState&&(catState.tx>0||catState.radioTx)),now); // nadawanie + 0,6 s po nim: poziomy stoją (txfloor.js)
+  if(!txq)floorEst=floorEst*0.9+p50*0.1;
   // obecnie wyświetlana (interpolowana) linia -> punkt startowy nowej interpolacji
   const t=haveData?Math.min(1,(now-tFrame)/frameIv):1;
   for(let i=0;i<N;i++)dispA[i]=dispA[i]+(dispB[i]-dispA[i])*t;
@@ -296,7 +297,7 @@ function onFrame(buf){
   view={s0:reset||vw.sp!==view.span?vst:cs2,s1:vst,v0:reset?f.vfoA:cv,v1:f.vfoA,span:vw.sp,cs:reset||vw.sp!==view.span?vst:cs2,cv};
   if(haveData){const iv=now-tFrame; if(iv>5&&iv<1000)frameIv=frameIv*0.85+iv*0.15}
   tFrame=now; haveData=true;
-  if(!tx){
+  if(!txq){
     updPeak(dispB,now);
     autoLo=autoLo*0.93+(p10-10)*0.07; autoHi=autoHi*0.93+Math.max(p10+55,mx+22)*0.07;
     wfPush(f,raw);
