@@ -25,6 +25,7 @@ class FakeWorklet { constructor() { const n = node("worklet"); n.port = { postMe
 const ctx = { window: {}, navigator: {}, console, setTimeout, clearTimeout, setInterval: () => 0, clearInterval() { }, lx: k => k,
   AudioContext: FakeCtx, AudioWorkletNode: FakeWorklet, fetch: async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(8) }) };
 vm.createContext(ctx);
+vm.runInContext(fs.readFileSync("web/sinkout.js", "utf8"), ctx); // jak w index.html: sinkout.js przed audio.js
 vm.runInContext(fs.readFileSync("web/audio.js", "utf8") + "\n;this.S710Host=S710Host;", ctx);
 
 // czy z węzła a da się dojść do b; przez = rodzaje węzłów po drodze
