@@ -56,6 +56,11 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
+- **3.3 „Asystent fonii” – KOD GOTOWY 21.12 (prośba Tomka: „zrób wszystko do 3.3, jutro będziemy budować”); wersja w kodzie nadal 3.2.0, nic nie budowane.**
+  Guzik 🗣 włącz/wyłącz + ⚙ ustawienia na dole (decyzja Tomka 21.12), znaki z mowy, napisy w czarnej skrzynce, podpisy stacji na wykresie/3D,
+  lista znaków 🔔 (PC, telefon, zegarek, auto). DXCC pominięte. Zasady: pewny znak sam podpisuje stację, do logu tylko po kliknięciu (auto = opcja, domyślnie wył.);
+  po starcie zawsze wyłączony; klik w powiadomienie przestraja, więc jest u góry, z dala od PTT. Sprawdzone w Chromium z podstawionym whisperem.
+
 - **STAN 21.12.2026 (przed `/clear`) – TU ZACZNIJ:** po wydaniu 3.2.0 na gałęzi `claude/amazing-gates-uh7sos` (wypchnięta, `main` bez zmian) czekają:
   PTT a jasność 3D/linia (75bd466), 3D + zestawy + „Góry” + zgodność plików 3.2 (6ce9eed), czarna skrzynka i okno S-metra (65cdb49), wcześniej
   Winlink/karta, Firefox `sinkout`, IC-7610 SUB, wspierający. Testy JS i Go przechodzą; **na radiu nic z tego niesprawdzone, wersja nadal 3.2.0, nic nie budowane.**

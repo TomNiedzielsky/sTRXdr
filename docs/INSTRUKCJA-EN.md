@@ -695,6 +695,20 @@ How to use it:
 
 Reports older than 60 minutes disappear. The PSKR tab can also be detached to a separate window or placed on the tab board (12.7).
 
+### 13.8 Phone assistant (3.3)
+
+The assistant listens to the receiver (SSB, AM, FM), recognises speech and lists the **callsigns it hears**. It runs on your computer — no audio is sent to the Internet. It uses the same program and model as the Speech translator (13.6), downloaded once.
+
+- **🗣 Phone assistant** (at the bottom, next to the black box) — turns the assistant on and off. When on, it is lit and opens a small window with the list of calls. **✕** hides the window but the assistant keeps listening; click the button again to turn it off. After the program starts the assistant is always off, and when off it does not load the computer.
+- **⚙** next to it — settings: labelling stations on the spectrum, putting a certain call into an empty log field (off by default), showing calls to be checked, speech language, the model and its download. The **small** model is best for SSB.
+- **Green call** = certain: fully spelled, heard several times, or present in the Cluster on this frequency. The station gets a green label on the graph and in 3D by itself (for 30 min or as long as set for spots). **Amber with “?”** = to be checked.
+- **Clicking a call** puts it in the log (with the station data) and labels the station. **✕** next to a call removes the label.
+- In the **black box** the **📝 Captions** button turns the selected part into text and looks for calls in it. Clicking a sentence plays the recording from that point. It also works for kept recordings and when the assistant is off.
+
+> Speech recognition makes mistakes with noise and fading. Always check the call by ear before you log a QSO.
+
+**🔔 Call list** (bottom of the DX tab or the assistant settings) — enter the calls you are waiting for, e.g. `SQ9TN, 3Y*` (asterisk = start of a call). When the station appears in the Cluster you get a notification on the computer (a click tunes the radio), on the phone, on the watch and in Android Auto (in the line below the frequency). The same station on the same band and mode — at most once every 30 minutes. Empty list = off. It works when at least one Cluster source is on; the phone must be connected to the program.
+
 ---
 
 ## 14. Log at the bottom, station data, export

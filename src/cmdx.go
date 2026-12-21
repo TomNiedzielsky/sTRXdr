@@ -53,6 +53,7 @@ type cmdX struct {
 	Stats  *StatsSet   `json:"stats"`  // 3.0.5: anonimowe statystyki (stats.go)
 	CatSrv *CatSrvConf `json:"catSrv"` // 3.2.0: serwer CAT (catsrv.go)
 	Pskr   *PskrConf   `json:"pskr"`   // 3.2.0: PSK Reporter / RBN (pskr.go)
+	Watch  []string    `json:"watch"`  // 3.3.0: lista znaków (watch.go)
 }
 
 // handleCmdX: zwraca true, gdy polecenie obsłużone.
@@ -221,6 +222,14 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		setConfig(func(cc *Config) { cc.Pskr.On = on })
 		pskr.Apply()
 		clients.Broadcast(jsonMsg(pskr.msg()))
+	case "watchCfg": // 3.3.0: lista znaków do powiadomień (watch.go)
+		l := cleanWatch(x.Watch)
+		setConfig(func(cc *Config) { cc.Watch = l })
+		reply(toast("saved", ""))
+	case "foniaMark": // 3.3.0: podpisz stację na widmie znakiem usłyszanym na fonii (fonia.go)
+		foniaMark(m.Value, m.Hz)
+	case "foniaDel":
+		cluster.Del(strings.ToUpper(m.Value), foniaSrc)
 	case "catSrvCfg": // 3.2.0: serwer CAT – włącznik i port, tylko z komputera przy radiu
 		if !c.Local || x.CatSrv == nil {
 			reply(toast("local_only", m.Cmd))

@@ -125,6 +125,7 @@ type Config struct {
 	RigProfs []RigProfile          `json:"rigProfs,omitempty"` // 3.2.0: profile radiostacji (rigprof.go)
 	RigProf  string                `json:"rigProf,omitempty"`  // nazwa profilu w użyciu
 	Pskr     PskrConf              `json:"pskr"`               // 3.2.0: PSK Reporter / RBN – kto mnie słyszy (pskr.go)
+	Watch    []string              `json:"watch,omitempty"`    // 3.3.0: lista znaków do powiadomień (watch.go)
 }
 
 // CATConf: port i parametry połączenia CAT (też w profilu radiostacji, rigprof.go).
@@ -451,6 +452,7 @@ func PublicConfig(local bool) map[string]any {
 		"stats":    map[string]any{"off": c.Stats.Off, "seen": c.Stats.Seen},
 		"catSrv":   map[string]any{"on": c.CatSrv.On, "port": c.CatSrv.port()},
 		"pskr":     c.Pskr,
+		"watch":    c.Watch,
 		"ui":       c.UI,
 		"uiImport": c.UIImport,
 		"station":  c.Station,

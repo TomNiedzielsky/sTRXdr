@@ -695,6 +695,20 @@ Jak używać:
 
 Raporty starsze niż 60 minut znikają. Zakładkę PSKR można też odczepić do osobnego okna albo ułożyć na tablicy zakładek (12.7).
 
+### 13.8 Asystent fonii (3.3)
+
+Asystent słucha odbioru (SSB, AM, FM), rozpoznaje mowę i wypisuje **usłyszane znaki wywoławcze**. Działa na Twoim komputerze — dźwięk nie jest wysyłany do Internetu. Używa tego samego programu i modelu co Tłumacz mowy (13.6), pobieranego jeden raz.
+
+- **🗣 Asystent fonii** (na dole, obok czarnej skrzynki) — włącza i wyłącza asystenta. Włączony świeci i otwiera okienko z listą znaków. **✕** chowa okienko, ale asystent słucha dalej; wyłącza go ponowne kliknięcie guzika. Po starcie programu asystent jest zawsze wyłączony, a wyłączony nie obciąża komputera.
+- **⚙** obok — ustawienia: podpisywanie stacji na widmie, wpisywanie pewnego znaku do pustego pola logu (domyślnie wyłączone), pokazywanie znaków do sprawdzenia, język mowy, model i jego pobranie. Do SSB najlepszy jest model **small**.
+- **Zielony znak** = pewny: przeliterowany w całości, usłyszany kilka razy albo obecny w Clusterze na tej częstotliwości. Stacja sama dostaje zielony podpis na wykresie i w 3D (na 30 min lub tyle, ile ustawiono dla spotów). **Bursztynowy ze znakiem „?”** = do sprawdzenia.
+- **Kliknięcie znaku** wpisuje go do logu (z danymi korespondenta) i podpisuje stację. **✕** przy znaku usuwa podpis.
+- W **czarnej skrzynce** guzik **📝 Napisy** zamienia zaznaczony fragment na tekst i szuka w nim znaków. Kliknięcie zdania odtwarza nagranie od tego miejsca. Działa też dla zabezpieczonych nagrań i gdy asystent jest wyłączony.
+
+> Rozpoznawanie mowy przy szumie i zanikach się myli. Znak zawsze sprawdź uchem, zanim zapiszesz QSO.
+
+**🔔 Lista znaków** (dół zakładki DX albo ustawienia asystenta) — wpisz znaki, na które czekasz, np. `SQ9TN, 3Y*` (gwiazdka = początek znaku). Gdy stacja pojawi się w Clusterze, zobaczysz powiadomienie na komputerze (kliknięcie przestraja radio), w telefonie, na zegarku i w Android Auto (w wierszu pod częstotliwością). Ta sama stacja na tym samym paśmie i emisji — najwyżej raz na 30 minut. Pusta lista = wyłączone. Działa, gdy włączone jest choć jedno źródło Clustera; telefon musi być połączony z programem.
+
 ---
 
 ## 14. Log na dole okna, dane korespondenta, eksport

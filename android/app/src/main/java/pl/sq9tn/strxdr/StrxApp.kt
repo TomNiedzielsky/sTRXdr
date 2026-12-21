@@ -19,6 +19,7 @@ class StrxApp : Application() {
             val ch = NotificationChannel(CHANNEL, getString(R.string.notif_channel), NotificationManager.IMPORTANCE_LOW)
             ch.setShowBadge(false)
             getSystemService(NotificationManager::class.java).createNotificationChannel(ch)
+            AlertNotif.channel(this)
         }
     }
 

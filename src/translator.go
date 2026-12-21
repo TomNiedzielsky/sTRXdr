@@ -304,6 +304,21 @@ var reLang = func(s string) string { // kod języka whisper (auto, pl, en, de, �
 
 // trRun: WAV (16 kHz mono) → tekst; translate = tłumaczenie na angielski (--translate).
 func trRun(wav []byte, model, lang string, translate bool) (string, error) {
+	out, err := whisperRun(wav, model, lang, translate, 60*time.Second, "-nt")
+	if err != nil {
+		return "", err
+	}
+	var lines []string
+	for _, l := range strings.Split(out, "\n") {
+		if l = strings.TrimSpace(l); l != "" && !strings.HasPrefix(l, "[BLANK_AUDIO]") {
+			lines = append(lines, l)
+		}
+	}
+	return strings.Join(lines, " "), nil
+}
+
+// whisperRun: jedno uruchomienie whisper-cli (naraz tylko jedno) → surowe wyjście. Wspólne dla tłumacza i asystenta fonii (fonia.go).
+func whisperRun(wav []byte, model, lang string, translate bool, limit time.Duration, extra ...string) (string, error) {
 	file, ok := whisperModels[model]
 	mp := filepath.Join(whisperDir(), file)
 	if !ok || !fileOK(mp, 10<<20) || !fileOK(whisperExe(), 100<<10) {
@@ -320,11 +335,11 @@ func trRun(wav []byte, model, lang string, translate bool) (string, error) {
 	defer os.Remove(tmp.Name())
 	tmp.Write(wav)
 	tmp.Close()
-	args := []string{"-m", mp, "-f", tmp.Name(), "-l", reLang(lang), "-nt", "-np", "-t", "4"}
+	args := append([]string{"-m", mp, "-f", tmp.Name(), "-l", reLang(lang), "-np", "-t", "4"}, extra...)
 	if translate {
 		args = append(args, "-tr")
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), limit)
 	defer cancel()
 	cmd := hidden(exec.CommandContext(ctx, whisperExe(), args...))
 	cmd.Dir = whisperDir()
@@ -332,13 +347,7 @@ func trRun(wav []byte, model, lang string, translate bool) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("whisper-cli: %v", err)
 	}
-	var lines []string
-	for _, l := range strings.Split(string(out), "\n") {
-		if l = strings.TrimSpace(l); l != "" && !strings.HasPrefix(l, "[BLANK_AUDIO]") {
-			lines = append(lines, l)
-		}
-	}
-	return strings.Join(lines, " "), nil
+	return string(out), nil
 }
 
 var errBusyTr = errors.New("poprzedni fragment jeszcze się tłumaczy")
@@ -529,7 +538,11 @@ func handleTranslator(w http.ResponseWriter, r *http.Request) {
 			json.NewEncoder(w).Encode(map[string]any{"err": err.Error(), "busy": err == errBusyTr})
 			return
 		}
-		json.NewEncoder(w).Encode(map[string]any{"text": txt, "orig": orig, "note": note})
+		heard := orig // znaki szukamy w tym, co usłyszano, nie w przekładzie
+		if heard == "" {
+			heard = txt
+		}
+		json.NewEncoder(w).Encode(map[string]any{"text": txt, "orig": orig, "note": note, "calls": foniaLive(heard, time.Now())})
 	default:
 		http.NotFound(w, r)
 	}

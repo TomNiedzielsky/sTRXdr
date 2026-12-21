@@ -26,6 +26,7 @@
     <string name="retry">Retry</string>
     <string name="disconnect">Disconnect</string>
     <string name="notif_channel">Radio connection</string>
+    <string name="notif_alerts">Call list alerts</string>
     <string name="link_down">No connection to sTRXdr</string>
     <string name="on_air">ON AIR</string>
     <string name="step">step</string>

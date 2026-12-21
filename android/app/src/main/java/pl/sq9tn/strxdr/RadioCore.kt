@@ -49,6 +49,11 @@ object RadioCore : Session.Listener, PttController.Out {
 
     var audioOn = false; private set
     val step: Int get() = Prefs.step
+    /** Ostatnie powiadomienie z listy znaków; pokazywane w aucie i na zegarku przez ALERT_MS. */
+    @Volatile var alert: SpotAlert? = null; private set
+    @Volatile private var alertAt = 0L
+    const val ALERT_MS = 20_000L
+    fun freshAlert(): SpotAlert? = alert?.takeIf { System.currentTimeMillis() - alertAt < ALERT_MS }
 
     fun init(c: Context) {
         app = c.applicationContext
@@ -127,6 +132,7 @@ object RadioCore : Session.Listener, PttController.Out {
         val prev = state
         state = state.apply(m)
         ptt.maxSec = state.pttMaxSec
+        SpotAlert.parse(m)?.let { alert = it; alertAt = System.currentTimeMillis(); AlertNotif.show(app, it); emit("alert", it.text()) }
         if (t == "toast") emit("toast", (m.optString("code") + " " + m.optString("detail")).trim())
         if (t == "toast" && m.optString("code") == "auth_lost") onAuthLost()
         // serwer wyłączył nasze PTT (watchdog, limit, SWR…) – puść lokalnie, mikrofon off

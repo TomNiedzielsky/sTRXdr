@@ -24,6 +24,7 @@
     <string name="retry">Réessayer</string>
     <string name="disconnect">Déconnecter</string>
     <string name="notif_channel">Liaison radio</string>
+    <string name="notif_alerts">Liste d\'indicatifs</string>
     <string name="link_down">Pas de connexion à sTRXdr</string>
     <string name="on_air">ÉMISSION</string>
     <string name="step">pas</string>

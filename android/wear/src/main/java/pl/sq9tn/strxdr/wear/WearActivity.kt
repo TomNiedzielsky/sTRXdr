@@ -114,6 +114,7 @@ class WearActivity : ComponentActivity() {
         var acc by remember { mutableFloatStateOf(0f) }
         var msg by remember { mutableStateOf<String?>(null) }
         LaunchedEffect(msg) { if (msg != null) { delay(2500); msg = null } }
+        LaunchedEffect(st.at) { if (st.alert.isNotEmpty() && !held) { msg = "🔔 " + st.alert; view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS) } }
         LaunchedEffect(Unit) { fr.requestFocus() }
         LaunchedEffect(held) { while (held && isActive) { link.cmd("beat"); delay(150) } }
         val s = st

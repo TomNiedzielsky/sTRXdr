@@ -137,6 +137,7 @@
     <div class="dxCols mono"><span>kHz</span><span data-i="call">Znak</span><span>UTC</span></div>
     <div id="dxList"></div>
     <div class="dxFoot" id="dxFoot"></div>
+    <div class="arow"><button class="btn sm" id="wtBtn" data-i="wtBtn" data-ti="wtBtnT">🔔 Lista znaków</button><span class="mini" id="wtN" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span></div>
   </div>
   <!-- AUDIO -->
   <div class="pane" id="pane-audio">
@@ -373,7 +374,7 @@
   <div class="dock">
     <div class="drow"><span class="lbl">RX</span><input type="range" id="dVol" min="0" max="100" data-slv="pct"><button class="btn sm" id="dMute">🔇</button>
       <button class="btn sm tog" id="dRnn">NR AI</button><button class="btn sm tog" id="dAnf">ANF</button><button class="btn sm tog" id="dNb">NB</button></div>
-    <div class="drow"><button class="btn sm" id="bbOpen" data-ti="bbOpenT">⏺ <span data-i="bbL">Czarna skrzynka</span> · 60 s</button></div>
+    <div class="drow"><button class="btn sm" id="bbOpen" data-ti="bbOpenT">⏺ <span data-i="bbL">Czarna skrzynka</span> · 60 s</button><button class="btn sm tog" id="fnOn" data-ti="fnOnT">🗣 <span data-i="fnL">Asystent fonii</span></button><button class="btn sm" id="fnCfgB" data-ti="fnCfgT">⚙</button></div>
     <div class="drow"><span class="lbl">CQ</span><span class="kdock" id="kDock"></span></div>
   </div>
   <div class="pttbox">
@@ -683,6 +684,24 @@
 <div id="assignOv" class="modal"><div class="mbox small"><h3 data-i="assignT">Naciśnij klawisz, przycisk myszy lub pedał…</h3><p class="mini" data-i="assignD">Esc = anuluj</p></div></div>
 <div id="confirmOv" class="modal"><div class="mbox small"><h3 id="cfT"></h3><p id="cfD"></p><div class="row"><button class="btn warn" id="cfYes"></button><button class="btn" id="cfNo"></button></div></div></div>
 <div id="kbHelp" class="modal"><div class="mbox"><div class="mhead"><b data-i="shortcuts">Skróty klawiszowe</b><span class="sp"></span><button class="btn sm" onclick="this.closest('.modal').classList.remove('on')">✕</button></div><table class="keys mono" id="kbTable"></table></div></div>
+<!-- 3.3.0: asystent fonii (fonia.js) -->
+<div id="fnWin" class="fwin" hidden>
+  <div class="fwhead"><b>🗣 <span data-i="fnL">Asystent fonii</span></b><span class="mini" id="fnState"></span><span class="sp"></span><button class="btn sm" id="fnSetB" data-ti="fnCfgT">⚙</button><button class="btn sm" id="fnX">✕</button></div>
+  <div class="fwbody">
+    <div class="trcfg" id="fnCfg" hidden>
+      <label class="chk"><input type="checkbox" id="fnMark"> <span data-i="fnMarkL">Podpisuj stacje na widmie (tylko pewne znaki)</span></label>
+      <label class="chk"><input type="checkbox" id="fnLog"> <span data-i="fnLogL">Wpisuj pewny znak do logu, gdy pole znaku jest puste</span></label>
+      <label class="chk"><input type="checkbox" id="fnMay"> <span data-i="fnMayL">Pokazuj też znaki do sprawdzenia</span></label>
+      <div class="row"><span data-i="trLang">Język mowy</span><select id="fnLang"><option value="auto" data-i="trAuto">wykryj sam</option><option value="pl">polski</option><option value="en">English</option><option value="de">Deutsch</option><option value="uk">українська</option><option value="ru">русский</option><option value="it">italiano</option><option value="fr">français</option><option value="es">español</option><option value="pt">português</option><option value="cs">čeština</option></select></div>
+      <div class="row"><span data-i="trModel">Model</span><select id="fnModel"><option value="tiny" data-i="trTiny">tiny</option><option value="base" data-i="trBase">base</option><option value="small" data-i="trSmall">small</option></select><button class="btn sm warn" id="fnDl" data-i="trDl">Pobierz</button></div>
+      <p class="mini mono" id="fnSt"></p>
+      <div class="row"><button class="btn sm" id="fnWt" data-i="wtBtn">🔔 Lista znaków</button></div>
+      <p class="hint" data-i="fnHint"></p>
+    </div>
+    <span class="mini" id="fnErr" style="color:var(--red)"></span>
+    <div class="fnlist" id="fnList"></div>
+  </div>
+</div>
 <div id="trWin" class="fwin" hidden>
   <div class="fwhead"><b data-i="tTr">Tłumacz mowy</b><span class="sp"></span><button class="btn sm" id="trCfgB" data-ti="trCfgT">⚙</button><button class="btn sm" id="trX">✕</button></div>
   <div class="fwbody">
@@ -746,6 +765,7 @@
 <script src="spec3dsets.js"></script>
 <script src="spec3dui.js"></script>
 <script src="tlumacz.js"></script>
+<script src="fonia.js"></script>
 <script src="wlcard.js"></script>
 <script src="winlink.js"></script>
 <script src="updask.js"></script>

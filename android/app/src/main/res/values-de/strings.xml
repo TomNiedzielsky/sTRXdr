@@ -24,6 +24,7 @@
     <string name="retry">Erneut</string>
     <string name="disconnect">Trennen</string>
     <string name="notif_channel">Funkverbindung</string>
+    <string name="notif_alerts">Rufzeichenliste</string>
     <string name="link_down">Keine Verbindung zu sTRXdr</string>
     <string name="on_air">SENDEN</string>
     <string name="step">Schritt</string>

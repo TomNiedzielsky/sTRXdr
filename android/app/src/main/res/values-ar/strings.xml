@@ -24,6 +24,7 @@
     <string name="retry">إعادة</string>
     <string name="disconnect">قطع الاتصال</string>
     <string name="notif_channel">اتصال الراديو</string>
+    <string name="notif_alerts">قائمة النداءات</string>
     <string name="link_down">لا اتصال بـ sTRXdr</string>
     <string name="on_air">إرسال</string>
     <string name="step">الخطوة</string>

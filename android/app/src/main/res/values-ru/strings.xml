@@ -24,6 +24,7 @@
     <string name="retry">Повторить</string>
     <string name="disconnect">Отключить</string>
     <string name="notif_channel">Связь с радио</string>
+    <string name="notif_alerts">Список позывных</string>
     <string name="link_down">Нет связи с sTRXdr</string>
     <string name="on_air">ПЕРЕДАЧА</string>
     <string name="step">шаг</string>

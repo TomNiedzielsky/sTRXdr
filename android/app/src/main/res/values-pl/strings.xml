@@ -24,6 +24,7 @@
     <string name="retry">Ponów</string>
     <string name="disconnect">Rozłącz</string>
     <string name="notif_channel">Połączenie z radiem</string>
+    <string name="notif_alerts">Lista znaków</string>
     <string name="link_down">Brak połączenia z sTRXdr</string>
     <string name="on_air">NADAJESZ</string>
     <string name="step">krok</string>

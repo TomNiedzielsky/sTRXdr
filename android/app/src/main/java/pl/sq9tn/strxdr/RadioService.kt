@@ -86,6 +86,7 @@ class RadioService : MediaBrowserServiceCompat(), RadioCore.Listener {
     override fun onEvent(code: String, detail: String) {
         if (code == "disconnected") h.post { update(true); stopFg() }
         if (code == "step" || code == "audio") h.post { update(true) }
+        if (code == "alert") { h.post { update(true) }; h.postDelayed({ update(true) }, RadioCore.ALERT_MS + 500) } // auto, ekran blokady
     }
 
     private fun update(now: Boolean) {
@@ -105,6 +106,7 @@ class RadioService : MediaBrowserServiceCompat(), RadioCore.Listener {
     private fun line2(s: RadioState): String = when {
         !s.link -> getString(R.string.link_down)
         s.onAir -> getString(R.string.on_air)
+        RadioCore.freshAlert() != null -> "🔔 " + RadioCore.freshAlert()?.text().orEmpty()
         else -> Radio.modeName(s.md) + " · " + Radio.sText(s.sm) + " · " + getString(R.string.step) + " " + Radio.stepLabel(RadioCore.step)
     }
 

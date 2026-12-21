@@ -24,6 +24,7 @@
     <string name="retry">Riprova</string>
     <string name="disconnect">Disconnetti</string>
     <string name="notif_channel">Connessione radio</string>
+    <string name="notif_alerts">Lista nominativi</string>
     <string name="link_down">Nessuna connessione a sTRXdr</string>
     <string name="on_air">IN ONDA</string>
     <string name="step">passo</string>

@@ -311,8 +311,8 @@ function labels(g){lblRects=[];if(!spots.length||!lastBw)return;oc.font=`bold ${
     const t=s3TrackAt(trk,Math.round((sp.f-lastStart)/lastBw)),x=hzToX(sp.f,view.cs,view.span,g.padL,g.pw),tw=oc.measureText(sp.c).width+8*g.dpr;
     let px=x,py=y0;if(t>=0)[px,py]=s3Proj(x,6*g.rowPx+8*g.dpr,t*g.kmax,g.cx,g.cy,g.A);
     py=s3Bump(put,px-tw/2,py,tw,h,4);put.push({x:px-tw/2,y:py,w:tw,h});
-    oc.fillStyle="rgba(20,16,10,.8)";oc.strokeStyle="#ffd27a";oc.lineWidth=g.dpr;oc.beginPath();oc.rect(px-tw/2,py,tw,h);oc.fill();oc.stroke();lblRects.push({x:(px-tw/2)/g.dpr,y:py/g.dpr,w:tw/g.dpr,h:h/g.dpr,s:sp});
-    oc.fillStyle="#ffd27a";oc.fillText(sp.c,px-tw/2+4*g.dpr,py+11*g.dpr)}}
+    const col=window.FONIA?spotCol(sp,FONIA.watch()):"#ffd27a";oc.fillStyle="rgba(20,16,10,.8)";oc.strokeStyle=col;oc.lineWidth=g.dpr;oc.beginPath();oc.rect(px-tw/2,py,tw,h);oc.fill();oc.stroke();lblRects.push({x:(px-tw/2)/g.dpr,y:py/g.dpr,w:tw/g.dpr,h:h/g.dpr,s:sp});
+    oc.fillStyle=col;oc.fillText(sp.c,px-tw/2+4*g.dpr,py+11*g.dpr)}}
 // ramka z częstotliwością na górze VFO – tylko przy samym 3D (górny wykres ukryty), opcja s3VfoF w „Regulacjach 3D”
 function vfoFreqOn(){return P.s3Graph==="off"&&P.s3VfoF!=="off"}
 // położenie ramki (px płótna) albo null, gdy VFO poza widokiem

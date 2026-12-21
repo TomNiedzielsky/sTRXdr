@@ -30,7 +30,7 @@ window.addEventListener("DOMContentLoaded",()=>{
   function liveMute(on){if(typeof host==="undefined")return;if(host.rx)host.setDSP({bbMute:on});else host.dsp.bbMute=false}
 
   // ---- odtwarzanie ----
-  function setSrc(s){pause();if(src)URL.revokeObjectURL(src.url);src=s;err="";if(!s){a=b=pos=0;el.removeAttribute("src");el.load();render();return}
+  function setSrc(s){pause();setTimeout(fnShow,0);if(src)URL.revokeObjectURL(src.url);src=s;err="";if(!s){a=b=pos=0;el.removeAttribute("src");el.load();render();return}
     s.d=s.pcm.length/BB_SR;s.env=bbEnv(s.pcm,Math.round(s.span*BB_SR),BB_ENV);s.url=URL.createObjectURL(new Blob([bbWav(s.pcm)],{type:"audio/wav"}));
     a=0;b=s.d;pos=0;el.src=s.url;render()}
   // zatrzymaj wykres: migawka ostatnich 60 s (nagrywanie trwa dalej)
@@ -62,9 +62,13 @@ window.addEventListener("DOMContentLoaded",()=>{
   // ---- zabezpieczone nagrania ----
   const cut=()=>bbWav(src.pcm.subarray(Math.floor(a*BB_SR),Math.ceil(b*BB_SR)));
   async function keep(){if(!await freeze())return;try{const t0=new Date(src.t0+a*1000);
-      const q="utc="+encodeURIComponent(t0.toISOString().replace(/\.\d+Z$/,"Z"))+"&desc="+encodeURIComponent(src.id?src.desc:bbDescAuto(t0,src.fa,src.md));
+      const q="utc="+encodeURIComponent(t0.toISOString().replace(/\.\d+Z$/,"Z"))+"&desc="+encodeURIComponent(src.id?src.desc:bbDescAuto(t0,src.fa,src.md)+fnCall());
       const r=await fetch("/api/bb/keep?"+q,{method:"POST",body:cut()});if(!r.ok)throw new Error(await r.text());
       newId=(await r.json()).id;await loadList();showToast(lx("bbKept"))}catch(e){fail(e)}}
+  // 3.3.0: napisy i znaki z zaznaczonego fragmentu (web/fonia.js)
+  async function txt(){if(!await freeze()||src.fn&&src.fn.busy)return;const s=src,off=a;s.fn={busy:true};fnShow();s.fn=await FONIA.run(cut(),off,s.fa);if(src===s)fnShow()}
+  function fnShow(){const e=win&&win.querySelector(".fn");if(e)FONIA.show(e,src&&src.fn,t=>{seek(t);play()})}
+  const fnCall=()=>{const c=src.fn&&src.fn.calls&&src.fn.calls.find(g=>g.sure>1);return c?" · "+c.call:""};
   async function save(){if(!await freeze())return;const u=URL.createObjectURL(new Blob([cut()],{type:"audio/wav"})),l=document.createElement("a");
     l.href=u;l.download="sTRXdr-"+new Date(src.t0+a*1000).toISOString().slice(0,19).replace(/:/g,"").replace("T","-")+".wav";l.click();setTimeout(()=>URL.revokeObjectURL(u),10000)}
   async function loadList(){try{list=await (await fetch("/api/bb/list")).json()}catch(e){list=[]}renderList()}
@@ -85,10 +89,10 @@ window.addEventListener("DOMContentLoaded",()=>{
     win.innerHTML=`<div class="hd"><span>⏺ ${esc(lx("bbL"))}</span><span class="nm"></span><button class="btn sm" data-a="x">✕</button></div><canvas id="bbCv"></canvas>`+
       `<div class="bar">${bt("rew","bbRewT","⏪ 10 s")}${bt("pp","bbPlayT","▶","pp")}${bt("fwd","bbFwdT","10 s ⏩")}<div class="tm"><span></span><small></small></div>`+
       `<span class="spd" title="${esc(lx("bbSpeedT"))}">${[0.5,0.75,1].map(v=>`<button class="btn tog" data-a="spd" data-v="${v}">${String(v).replace(".",P.lang==="en"?".":",")}×</button>`).join("")}</span>`+
-      `${bt("loop","bbLoopT","🔁","tog")}<span class="sp"></span>${bt("live","bbLiveT",esc(lx("bbLive")))}${bt("keep","bbKeepT",esc(lx("bbKeep")),"warn")}${bt("save","bbDl","💾 WAV")}</div>`+
+      `${bt("loop","bbLoopT","🔁","tog")}<span class="sp"></span>${bt("live","bbLiveT",esc(lx("bbLive")))}${bt("keep","bbKeepT",esc(lx("bbKeep")),"warn")}${bt("save","bbDl","💾 WAV")}${bt("txt","fnBtnT",esc(lx("fnBtn")))}</div><div class="fn"></div>`+
       `<div class="mini">${esc(lx("bbHow"))}</div><div class="ls"></div>`;
     win.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t)return;const k=t.dataset.a,row=t.closest(".it");t.blur();
-      if(k==="x")close();else if(k==="pp")toggle();else if(k==="rew")jump(-10);else if(k==="fwd")jump(10);else if(k==="live")live();else if(k==="keep")keep();else if(k==="save")save();
+      if(k==="x")close();else if(k==="pp")toggle();else if(k==="rew")jump(-10);else if(k==="fwd")jump(10);else if(k==="live")live();else if(k==="keep")keep();else if(k==="save")save();else if(k==="txt")txt();
       else if(k==="loop")loop=!loop;else if(k==="spd"){speed=+t.dataset.v;el.playbackRate=speed}
       else if(k==="pi")open1(row.dataset.id);else if(k==="del")del(row.dataset.id);render()});
     win.addEventListener("change",e=>{const row=e.target.closest(".it");if(row&&e.target.tagName==="INPUT")setDesc(row.dataset.id,e.target.value)});
@@ -97,7 +101,7 @@ window.addEventListener("DOMContentLoaded",()=>{
     hd.addEventListener("pointerdown",e=>{if(e.target.dataset.a)return;const r=win.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top};hd.setPointerCapture(e.pointerId)});
     hd.addEventListener("pointermove",e=>{if(!m)return;const z=uiZoom();Object.assign(win.style,{transform:"none",bottom:"auto",left:Math.max(0,e.clientX-m.x)/z+"px",top:Math.max(0,e.clientY-m.y)/z+"px"})});
     hd.addEventListener("pointerup",()=>{m=null});
-    wave(win.querySelector("#bbCv"));document.body.appendChild(win);loadList();envGet();render()}
+    wave(win.querySelector("#bbCv"));document.body.appendChild(win);loadList();envGet();render();fnShow()}
   // wykres: klik / przeciąganie = odtwarzanie od kreski, pas na dole = uchwyty fragmentu
   function wave(cv){let g=null; // {m:"pos"|"a"|"b", f, on} – trwa przeciąganie
     const F=e=>{const r=cv.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))};

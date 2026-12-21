@@ -23,6 +23,7 @@ object WearHub : RadioCore.Listener {
     private val h = Handler(Looper.getMainLooper())
     private var pending = false
     private var why = ""
+    private var alert = ""
 
     fun onCmd(c: Context, node: String, j: JSONObject) {
         subs[node] = System.currentTimeMillis()
@@ -45,7 +46,8 @@ object WearHub : RadioCore.Listener {
     override fun onEvent(code: String, detail: String) {
         if (code == "tx") why = detail
         if (code == "txCut") why = "CUT"
-        if (code in setOf("tx", "txCut", "step", "audio", "ptt", "disconnected", "connErr")) schedule()
+        if (code == "alert") alert = detail
+        if (code in setOf("tx", "txCut", "step", "audio", "ptt", "disconnected", "connErr", "alert")) schedule()
     }
 
     private fun schedule() {
@@ -62,8 +64,8 @@ object WearHub : RadioCore.Listener {
         val j = JSONObject().put("link", s.link).put("conn", RadioCore.connecting).put("cat", s.cat).put("fa", s.fa).put("md", s.md)
             .put("sm", s.sm).put("po", s.po).put("tx", s.onAir).put("mine", s.mine).put("since", s.pttSince).put("max", s.pttMaxSec)
             .put("step", RadioCore.step).put("audio", RadioCore.audioOn).put("block", s.txBlock()?.name ?: "")
-            .put("prof", RadioCore.profile?.title ?: (Prefs.current()?.title ?: "")).put("hasProf", Prefs.current() != null).put("why", why)
-        why = ""
+            .put("prof", RadioCore.profile?.title ?: (Prefs.current()?.title ?: "")).put("hasProf", Prefs.current() != null).put("why", why).put("alert", alert)
+        why = ""; alert = ""
         val b = j.toString().toByteArray()
         val mc = Wearable.getMessageClient(c)
         for (n in subs.keys) try { mc.sendMessage(n, STATE, b) } catch (_: Exception) {}
