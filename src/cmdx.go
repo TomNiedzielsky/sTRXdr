@@ -212,6 +212,10 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		}
 		statsApply(*x.Stats)
 		reply(jsonMsg(map[string]any{"type": "config", "config": PublicConfig(c.Local)}))
+	case "thanksCfg": // 3.3.0: „Tak” / „Nie” w słowie od autora (web/thanks.js) – tylko z komputera przy radiu
+		if v := m.Value; c.Local && (v == "yes" || v == "no") {
+			setConfig(func(cc *Config) { cc.Thanks = v })
+		}
 	case "pskrGet": // 3.2.0: kto mnie słyszy (pskr.go)
 		reply(jsonMsg(pskr.msg()))
 	case "pskrCfg":

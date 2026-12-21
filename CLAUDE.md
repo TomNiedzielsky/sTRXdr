@@ -74,6 +74,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Lista znaków 🔔 (3.3.0: powiadomienie z Clustera na PC, telefon, zegarek, auto; wiadomość `alert`) | `watch.go` (`Config.Watch`, `watchCfg`, hak w `cluster.Add`); UI `web/fonia.js`, `web/m/m.js`; Android `core/SpotAlert.kt`, `AlertNotif.kt`, `WearHub.kt`; testy w `fonia_test.go` |
 | Sweep S-metra, SWR sweep | `sweep.go`, `swr.go`; UI `web/sweepui.js` |
 | Auto-aktualizacja | `updater*.go`; UI `web/update.js`, `web/updask.js` |
+| Słowo od autora z pytaniem o kawę (3.3.0: raz po instalacji/aktualizacji; Tak/Nie = koniec, Później = przy następnym starcie) | `web/thanks.js`, `Config.Thanks`, polecenie `thanksCfg` w `cmdx.go`; testy `thanks_test.go`, `testdata/thanks_test.js` |
 | Anonimowe statystyki (3.0.5) | `stats.go` (raz na dobę, `Config.Stats`, polecenie `statsCfg`); UI `web/stats.js` |
 | Dziennik, diagnostyka, awarie, watchdog | `applog.go`, `diag.go`, `logi.go`, `crashlog.go`, `hang.go` |
 | Okno programu (Chrome) | `window*.go`, `hidden*.go` |

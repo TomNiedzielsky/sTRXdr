@@ -62,6 +62,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   po starcie zawsze wyłączony; klik w powiadomienie przestraja, więc jest u góry, z dala od PTT. Sprawdzone w Chromium z podstawionym whisperem.
   **Próba prawdziwego whispera 21.12 (mowa syntetyczna espeak, nie radio):** bez podpowiedzi literowania 0 znaków z 72 → dodane `foniaPrompt` (`--prompt`): czysto small 11/24, base 8/24; z szumem small 8/24, base 5/24; fałszywe „pewne” small 2 z 48;
   znak z jedną literą po cyfrze nigdy nie jest „pewny” (ucięty). Skuteczność na żywym SSB NIEZNANA – poprosić Tomka o 2–3 nagrania z czarnej skrzynki.
+- **Słowo od autora przy pierwszym uruchomieniu (prośba Tomka 21.12) – ZROBIONE:** `web/thanks.js`, 9 języków (język programu), po instalacji i aktualizacji;
+  Tak → kawa (`coffeeURL`: po polsku buycoffee, reszta buymeacoffee), Tak/Nie = nigdy więcej, Później = każde następne uruchomienie. Całe okno bez przewijania.
+  Czeka na zamknięcie kreatora/Ustawień i nie wyskakuje przy nadawaniu; tylko na komputerze (nie telefon).
 - **S-metry ze szkłem (Tomek 21.12: „biorę wszystkie”) – ZROBIONE:** 10 nowych stylów 11–20 (`web/smglass.js`), stare 1–10 bez zmian. Osobne okno S-metra
   trzyma proporcje miernika („ma być proporcjonalne, bez skalowania”): po zmianie rozmiaru drugi wymiar dopasowuje się sam (`smSnap` w `web/smwin.js`).
 
