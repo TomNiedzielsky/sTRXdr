@@ -201,6 +201,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   Poza 3.2 (później): profile radiów, rotor, SCU-LAN10, doradca pasma, płynny S-metr Wear.
 - **3.3.0 (decyzja Tomka 18.12):** „Asystent fonii”: napis z mowy (whisper) do fragmentu z czarnej skrzynki (cofanie odbioru JUŻ JEST: `audio.go` bb 60 s, ⏪ 10/30 s), znak z fonii
   → podświetlenie + dane + pole logu, podpisane stacje na wodospadzie/3D, powiadomienia na zegarku/w aucie (nowy DXCC, lista znaków).
+  **Decyzja Tomka 21.12: DXCC (lista zaliczonych krajów, „nowy DXCC”) czeka – do przemyślenia, nie zaczynać.** Stan: import ADIF jest,
+  liczenia krajów z logu i potwierdzeń (LoTW) w programie brak.
 
 
 ## Pułapki
