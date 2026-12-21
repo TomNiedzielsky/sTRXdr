@@ -30,7 +30,7 @@ function modFixSize(g,cur,av){if(!g||!(g.w>0)||!(g.h>0))return null;const W=Math
 function modSavedOk(g,av){return !!(g&&g.w&&g.h&&!(g.w>=av.w*0.95&&g.h>=av.h*0.9))}
 if(typeof module!=="undefined")module.exports={modScreenRect,modOver,modSnapStep,MOD_SNAP_MS,MOD_TABS,modFixSize,modSavedOk};
 else{
-  if(MODV)document.body.classList.add("modv","modv-"+(MODV==="spec"?"spec":"tab"));
+  if(MODV)document.body.classList.add("modv","modv-"+(MODV==="spec"?"spec":MODV==="smeter"?"sm":"tab"));
   window.addEventListener("DOMContentLoaded",()=>{
     Object.assign(T.pl,{modOut:"Odczep widmo do osobnego okna (kliknij albo wyciągnij poza okno)",modOutTab:"Odczep tę zakładkę do osobnego okna (kliknij albo wyciągnij poza okno)",
       modPh:"Widmo jest w osobnym oknie",modPhHot:"Puść, aby przypiąć",modBack:"Przywróć widmo",modFs:"Pełny ekran (Esc – wyjście)",
@@ -43,7 +43,7 @@ else{
     window.addEventListener("storage",e=>{if(e.key!=="sTRXdr"||!e.newValue)return;const side=P.side;try{Object.assign(P,JSON.parse(e.newValue))}catch(_){return}P.side=side;
       (window.SEGU||[]).forEach(f=>f());$("lo").value=P.lo;$("hi").value=P.hi;$("palSel").value=P.palette;buildLUT();window.applyLayout&&applyLayout();
       if(!MODV&&typeof host!=="undefined"){host.setDSP(dspParams());syncDock()}}); // AUDIO w osobnym oknie – dźwięk gra w głównym
-    if(MODV)modChild(bc);else modMain(bc);
+    if(!MODV)modMain(bc);else if(MODV!=="smeter")modChild(bc); // S-metr: smwin.js
     applyLang();
   });
 }

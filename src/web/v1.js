@@ -182,7 +182,7 @@ function smDialDraw(W,H,dpr){
 }
 let nP=0,nV=0,nT=0,nDrawn=-1;
 function drawNeedle(){
-  const cv=$("smNeedle"),c=cv.getContext("2d"),dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+  const cv=$("smNeedle"),c=cv.getContext("2d"),dpr=(devicePixelRatio||1)*(window.smScale||1),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
   if(!smDial||smDial.W!==W||smDial.H!==H||smDial.dpr!==dpr){smDial=smDialDraw(W,H,dpr);smDial.W=W;smDial.H=H;smDial.dpr=dpr}
   const d=smDial;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.drawImage(d.cv,0,0);c.setTransform(dpr,0,0,dpr,0,0);
@@ -306,7 +306,7 @@ const TIPS={pl:{
  lo:"Poziom: dolna granica widma i wodospadu (szum). Przesunięcie przełącza na Ręcznie.",hi:"Zakres: górna granica widma i wodospadu (wysokość wykresu). Przesunięcie przełącza na Ręcznie.",gStyleSeg:"Wykres widma: linia albo mikro-słupki.",gColSel:"Kolor wykresu widma.",palSel:"Paleta wodospadu.",wfSeg:"Prędkość wodospadu.",
  spec:"Klik – strojenie. Ctrl+klik – split (VFO-B). Klik w znak spotu – znak do logu. Kółko – strojenie.",wf:"Klik – strojenie. Ctrl+klik – split (VFO-B).",splitH:"Przeciągnij, aby zmienić proporcje widma i wodospadu.",sideH:"Przeciągnij, aby zmienić szerokość panelu bocznego.",
  lgCall:"Znak korespondenta – dane (kraj, strefy, imię, QTH) pobierają się same.",ctSel:"Zawody (zwykły log albo wybrane zawody – numeracja, duplikaty, Cabrillo).",lgExp:"Eksport: plik ADIF na Pulpit; z kluczem API także do QRZ Logbook.",
- bbBack:"Czarna skrzynka: odsłuchaj ostatnie 10 s odbioru.",bbBack30:"Odsłuchaj ostatnie 30 s.",bbSave:"Zapisz ostatnie 60 s do pliku WAV (folder nagrania).",kDock:"Komunikaty głosowe (F1–F4).",
+ bbSave:"Zapisz ostatnie 60 s do pliku WAV (folder nagrania).",kDock:"Komunikaty głosowe (F1–F4).",
  pttDock:"PTT – nadawanie tylko przy trzymaniu (przycisk, klawisz lub pedał).",tuneBtn:"Strojenie skrzynki antenowej.",atuBtn:"Skrzynka antenowa: włącz / wyłącz.",dVol:"Głośność odbioru.",
  cwIn:"Wpisz tekst i naciśnij Enter – radio nada go swoim kluczem CW.",cwMatch:"Dopasuj moją prędkość do prędkości korespondenta.",cwAbbr:"Tłumacz skróty CW w rozmowie.",cwRaw:"WŁ (domyślnie): dekoder CW słucha dźwięku z radia przed filtrami zakładki AUDIO. WYŁ: dekoduje to, co słyszysz po filtrach (NR, NOTCH, pasmo).",cwHints:"Podpowiedzi, co nadać.",
  ft8Wf:"Wodospad audio 0–3 kHz (jak w WSJT-X). Zielony znacznik = RX (korespondent), czerwony = TX (50 Hz). Najedź, by zobaczyć dokładną częstotliwość; kliknij wolne miejsce, aby ustawić TX.",ft8CQ:"Wywołaj CQ.",ft8Auto:"Automatyczne nadawanie. Dopóki włączone, program nadaje; po 5 emisjach bez odpowiedzi wraca do CQ (ostatni wariant). Wyłączenie albo Stop TX kończy nadawanie.",ft8Halt:"Zatrzymaj nadawanie FT8.",
@@ -322,7 +322,7 @@ const TIPS={pl:{
  lo:"Floor: bottom level of spectrum and waterfall (noise). Moving it switches to Manual.",hi:"Range: top level of spectrum and waterfall (graph height). Moving it switches to Manual.",gStyleSeg:"Spectrum graph: line or micro bars.",gColSel:"Spectrum graph colour.",palSel:"Waterfall palette.",wfSeg:"Waterfall speed.",
  spec:"Click – tune. Ctrl+click – split (VFO-B). Click a spot call – to the log. Wheel – tune.",wf:"Click – tune. Ctrl+click – split (VFO-B).",splitH:"Drag to change the spectrum / waterfall ratio.",sideH:"Drag to change the side panel width.",
  lgCall:"Callsign – country, zones, name, QTH are looked up automatically.",ctSel:"Contest (plain log or a contest – serials, dupes, Cabrillo).",lgExp:"Export: ADIF file on the Desktop; with an API key also to QRZ Logbook.",
- bbBack:"Black box: replay the last 10 s of receive audio.",bbBack30:"Replay the last 30 s.",bbSave:"Save the last 60 s to a WAV file.",kDock:"Voice messages (F1–F4).",
+ bbSave:"Save the last 60 s to a WAV file.",kDock:"Voice messages (F1–F4).",
  pttDock:"PTT – transmit only while held (button, key or pedal).",tuneBtn:"Tune the antenna tuner.",atuBtn:"Antenna tuner on/off.",dVol:"Receive volume.",
  cwIn:"Type and press Enter – the radio sends it with its CW keyer.",cwMatch:"Match my speed to the other station.",cwAbbr:"Translate CW abbreviations.",cwRaw:"ON (default): the CW decoder listens to radio audio before the AUDIO tab filters. OFF: it decodes what you hear after the filters (NR, NOTCH, band-pass).",cwHints:"Suggestions what to send.",
  ft8Wf:"Audio waterfall 0–3 kHz (WSJT-X style). Green marker = RX (the other station), red = TX (50 Hz). Hover to see the exact frequency; click a free spot to set TX.",ft8CQ:"Call CQ.",ft8Auto:"Automatic transmit. While on, the program keeps transmitting; after 5 unanswered emissions it returns to CQ (last variant). Turning it off or Stop TX ends transmitting.",ft8Halt:"Stop FT8 transmit.",

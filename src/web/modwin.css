@@ -32,3 +32,14 @@ body.modv-tab #side{display:flex!important;width:auto;flex:1}
 #sideTabs .bdHid{display:none}
 .bdSub{display:flex;flex-wrap:wrap;gap:2px;padding:3px 6px;border-bottom:1px solid var(--line)}.bdSub .btn{flex:1}
 #modBoard .seg{flex-wrap:wrap}
+/* 21.12: S-metr w osobnym oknie (?mod=smeter, smwin.js) – scena 372×206 px skalowana do okna */
+#smOutBtn{position:absolute;top:0;right:-8px;padding:1px 5px;z-index:3}
+body.modv-sm{zoom:1!important;padding:0;overflow:hidden}
+body.modv-sm>*:not(#smBig):not(#toast){display:none!important}
+#smBig{position:fixed;inset:0;background:var(--bg)}
+#smBig>.btn{position:absolute;top:8px;right:8px;opacity:0;transition:opacity .2s}#smBig:hover>.btn{opacity:.8}
+#smBig .stage{position:absolute;left:50%;top:50%;width:372px;height:206px;box-sizing:border-box;padding:4px 10px;display:flex;flex-direction:column;justify-content:space-between}
+#smBig #smNeedle{width:330px;height:112px;aspect-ratio:auto}
+#smBig .meters{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;width:100%;min-width:0;margin:0}
+#smBig #meters .mtr{gap:6px;opacity:1}#smBig #meters .mtr .lbl{width:42px}#smBig #meters .mtr .mbar{width:auto;flex:1;height:13px}
+#smBig #meters .mtr .mv{width:44px;font-size:12px;text-align:right;white-space:nowrap}

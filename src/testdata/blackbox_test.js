@@ -4,25 +4,33 @@
 // Uruchomienie: node testdata/blackbox_test.js
 const fs = require("fs"), os = require("os"), path = require("path"), assert = require("assert");
 const root = path.join(__dirname, "..");
-const { bbSel, bbF2S, bbS2F, bbDescAuto, bbStep, bbEnv, bbWav, bbPcm } = require("../web/blackbox.js");
+const { bbF2S, bbS2F, bbGrip, bbTrim, bbFmtT, bbDescAuto, bbStep, bbEnv, bbWav, bbPcm } = require("../web/blackbox.js");
 
-// zaznaczenie: kolejność przeciągania bez znaczenia; pasek zawsze 60 s, krótsza migawka dosunięta do prawej
-assert.deepStrictEqual(bbSel(0.75, 0.25, 60), { a: 15, b: 45 });
-assert.deepStrictEqual(bbSel(0.25, 1, 30), { a: 0, b: 30 }, "20 s po starcie: lewa część paska pusta");
+// wykres zawsze 60 s, krótsza migawka dosunięta do prawej; nagranie = jego własna długość
 assert.strictEqual(bbF2S(0.75, 30), 15);
 assert.strictEqual(bbS2F(15, 30), 0.75);
+assert.strictEqual(bbF2S(0.25, 30), 0, "lewa część wykresu pusta → początek materiału");
+assert.strictEqual(bbF2S(0.5, 12, 12), 6);
+assert.strictEqual(bbS2F(6, 12, 12), 0.5);
+// uchwyty fragmentu: bliższy uchwyt, nie mijają się, nie wychodzą poza materiał
+assert.strictEqual(bbGrip(10, 50, 20), "a"); assert.strictEqual(bbGrip(10, 50, 40), "b");
+assert.deepStrictEqual(bbTrim(10, 50, "a", 20, 60), { a: 20, b: 50 });
+assert.deepStrictEqual(bbTrim(10, 50, "a", 59, 60), { a: 49.7, b: 50 });
+assert.deepStrictEqual(bbTrim(10, 50, "b", 0, 60), { a: 10, b: 10.3 });
+assert.deepStrictEqual(bbTrim(10, 50, "b", 99, 60), { a: 10, b: 60 });
+assert.strictEqual(bbFmtT(65.25), "1:05.2"); assert.strictEqual(bbFmtT(-1), "0:00.0");
 // opis: data i godzina UTC, częstotliwość i emisja
 const d = new Date(Date.UTC(2026, 11, 18, 19, 42, 5));
 assert.strictEqual(bbDescAuto(d, 14205000, "USB"), "2026-12-18 19:42:05 UTC · 14.205 MHz USB");
 assert.strictEqual(bbDescAuto(d, 0, ""), "2026-12-18 19:42:05 UTC", "bez radia: sama data");
 // krok odtwarzania
-const S = o => Object.assign({ ptt: false, rxOn: true, ended: false, pos: 1, b: 10, loop: false }, o);
+const S = o => Object.assign({ ptt: false, rxLost: false, ended: false, pos: 1, b: 10, loop: false }, o);
 assert.strictEqual(bbStep(S({})), "", "gra dalej");
 assert.strictEqual(bbStep(S({ pos: 10 })), "stop", "koniec fragmentu → na żywo");
 assert.strictEqual(bbStep(S({ ended: true })), "stop", "koniec pliku → na żywo");
 assert.strictEqual(bbStep(S({ pos: 10, loop: true })), "loop", "pętla");
 assert.strictEqual(bbStep(S({ ptt: true, loop: true })), "stop", "PTT zawsze kończy (także pętlę)");
-assert.strictEqual(bbStep(S({ rxOn: false })), "stop", "wyłączony odbiór audio kończy");
+assert.strictEqual(bbStep(S({ rxLost: true })), "stop", "wyłączony odbiór audio kończy");
 // kształt dźwięku = blackbox.go (TestBBEnvelope)
 let pcm = new Int16Array(16000).fill(32767);
 assert.deepStrictEqual(Array.from(bbEnv(pcm, 32000, 4)), [0, 0, 255, 255]);

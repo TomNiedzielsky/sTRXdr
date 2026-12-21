@@ -67,7 +67,8 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | HOLD widma (3.2.0: „kursor” w programie, radio w CENTER, radio dostaje span 2× szerszy, przeskok przy brzegu; CURSOR radia nie podaje początku zakresu) | `web/hold.js` (hak w `app.js` przy `viewWin`); test `testdata/hold_test.js` |
 | Widmo 3D (3.1.0, WebGL2) | `web/spec3d.js` (okno regulacji `web/spec3dui.js`, obrazek punktu zbiegu `web/spec3dvp.js`, zestawy `web/spec3dsets.js`, skala S `web/spec3dsm.js`; `h:1` w S3PAR/S3OPT = schowane w oknie) (haki w `app.js`: `wfPush`, `loop`, `buildLUT`); test `testdata/spec3d_test.js`; zgodność plików z 3.2.0: `testdata/zgodnosc32_test.js` |
 | Odczepiane moduły (3.1.0: okno `?mod=spec`, magnes, pełny ekran) | `web/modwin.js`, `web/modboard.js` (tablica zakładek w miejscu widma), `web/modwin.css`; strażnicy audio/PTT w `web/panel.js` (`MODV`); test `testdata/modwin_test.js` |
-| Czarna skrzynka (60 s odbioru, odsłuch bez live, zabezpieczone nagrania z opisem) | bufor `audio.go` (`BlackBox`), `blackbox.go` (`/api/bb/…`); UI `web/blackbox.js`, wyciszenie `bbMute` w `web/dsp-worklet.js`; testy `blackbox_test.go`, `testdata/blackbox_test.js` |
+| S-metr w osobnym oknie (⧉ obok S-metra, `?mod=smeter`, `P.smWin`) | `web/smwin.js`, układ w `web/modwin.css`, ostrość `window.smScale` w `drawNeedle`; test `testdata/smwin_test.js` |
+| Czarna skrzynka (60 s odbioru, odsłuch bez live, zabezpieczone nagrania z opisem) | bufor `audio.go` (`BlackBox`), `blackbox.go` (`/api/bb/…`); UI: odtwarzacz `web/bbplayer.js` (guzik `#bbOpen`), obliczenia i teksty `web/blackbox.js`, wyciszenie `bbMute` w `web/dsp-worklet.js`; testy `blackbox_test.go`, `testdata/blackbox_test.js` |
 | Sweep S-metra, SWR sweep | `sweep.go`, `swr.go`; UI `web/sweepui.js` |
 | Auto-aktualizacja | `updater*.go`; UI `web/update.js`, `web/updask.js` |
 | Anonimowe statystyki (3.0.5) | `stats.go` (raz na dobę, `Config.Stats`, polecenie `statsCfg`); UI `web/stats.js` |

@@ -164,7 +164,7 @@ const ST=[null,null,
 // ---------------- rysowanie: styl 1 = oryginal, 2..10 = warstwy z cache
 const draw1=drawNeedle;let cache=null;
 drawNeedle=function(){const st=P.smStyle|0,s=ST[st];if(!s)return draw1();
-  const cv=$("smNeedle"),c=cv.getContext("2d"),dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+  const cv=$("smNeedle"),c=cv.getContext("2d"),dpr=(devicePixelRatio||1)*(window.smScale||1),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
   if(!smDial)smDial={W:0}; // smAnim w v1.js rysuje tylko przy ruchu wskazowki, gdy smDial jest ustawiony
   const key=st+"|"+W+"|"+H+"|"+dpr;
