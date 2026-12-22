@@ -104,6 +104,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   `feeder-trace-sq9tn`, `anteny`; pominięte `formneart` i `formnejuliagenerator` (nie krótkofalarskie). Nowa strona z narzędziem = dopisać kartę i adres w `netlify/lib/strona.test.mts`.
 - **Licznik kliknięć w kawę (prośba Tomka 22.12: „na stronie i w programie”) – WGRANY z 3.3.0, działa:** miejsca strona/okno/program/telefon + kraj, bez numeru instalacji,
   wspólny wyłącznik ze statystykami (`coffeehit.go`, karty ☕ w `/staty/`). Ekran PIN nie liczy. Licznik jest w drugiej budowie testowej 3.3.0 (22.12 14:02 UTC); poranna (`…-rano.exe`) go nie ma. Zanim strona zostanie wgrana, serwer odrzuca te zgłoszenia – przy wydaniu wgrać stronę od razu.
+- **DO ZROBIENIA przy najbliższej aktualizacji strony (prośba Tomka 22.12, „na razie nic nie zmieniaj”):** panel `/staty/` – okienka z krajami i modelami radia mają mieć stałą wysokość i przewijać się w środku,
+  żeby cała strona była krótsza. Nie wgrywać osobno (Tomek oszczędza limit Netlify) – razem z usunięciem obrazka 3D.
 - **Statystyki 17–22.12 (odczyt za zgodą Tomka):** 192 instalacje w 34 krajach (PL 41, US 26, GB 16), FT-710 113, IC-7300 33, 2 awarie; 1328 wejść, 685 „Pobierz”, połowa z Facebooka, Google 8. Hasło panelu: w historii rozmowy z 17.12, nie zapisywać w repo.
 - **Post na FB (22.12):** post o 3D (przejazd VFO przez 80 m) był bardzo popularny, też poza krótkofalowcami; propozycja kolejnego: „The Longest Nights of the Year” (80 m w dzień i w nocy w 3D).
   Kawy z zagranicy: zero, ale link Buy Me a Coffee w programie dopiero od 3.2.0 (20.12) – ocenić ok. miesiąc po 3.3; tytuł strony BMC do poprawienia przez Tomka.
