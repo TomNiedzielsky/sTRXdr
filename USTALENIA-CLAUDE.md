@@ -71,7 +71,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   trzyma proporcje miernika („ma być proporcjonalne, bez skalowania”): po zmianie rozmiaru drugi wymiar dopasowuje się sam (`smSnap` w `web/smwin.js`).
 
 - **STAN 22.12.2026 – TU ZACZNIJ: 3.3.0 WERSJA TESTOWA ZBUDOWANA (tylko Windows, „budujemy wersję testową 3.3 dla Windows”).**
-  Gałąź `claude/amazing-gates-uh7sos`, `main` bez zmian. Aktualny instalator (z licznikiem kawy): `paczka/sTRXdr-3.3.0-setup.exe`, Dysk `sTRXdr/Wersje testowe/3.3.0 z licznikiem kawy` (`.czesc0-2`, skleić na PC); folder `3.3.0` = wersja poranna, nieaktualna.
+  Gałąź `claude/amazing-gates-uh7sos`, `main` bez zmian. Aktualny instalator (z licznikiem kawy): `paczka/sTRXdr-3.3.0-setup.exe`, na PC Tomka sklejony i sprawdzony: `sTRXdr_AI\5. Wersje testowe\3.3.0` (22.12); na Dysku folder `Wersje testowe/3.3.0` = wersja poranna, nieaktualna.
   Zakres: asystent fonii, lista znaków, S-metry 11–20, okno z kawą + poprawki po 3.2.0 (PTT a jasność 3D, 3D i zestawy, czarna skrzynka, okno S-metra,
   Winlink/karta, Firefox `sinkout`, IC-7610 SUB, wspierający). „Nowości” i numery w instrukcjach PL/EN oraz `docs/ARCHITEKTURA.md` już na 3.3.0; **PDF nie zrobione** (przy wydaniu).
   Okno z kawą sprawdzone na żywo w Chromium (pokazuje się, po „Nie” nie wraca). **Na radiu nic niesprawdzone.** Linux/macOS/Android/Wear nie budowane.
