@@ -83,3 +83,16 @@ test("inne narzędzia: link w menu i cztery strony SQ9TN", () => {
   for (const s of ["cw-sq9tn", "sq9tn-cluster", "feeder-trace-sq9tn", "anteny"])
     assert.ok(sek.includes(`href="https://${s}.netlify.app/"`), "brak narzędzia: " + s)
 })
+
+// Karta „Dla sponsora” (22.12.2026): „użytkownicy w N krajach” = kraje instalacji, bez krajów samych wejść na stronę
+test("karta dla sponsora: kraje tylko z instalacji", () => {
+  const js = readFileSync(new URL("../../strona/staty/wzrost.js", import.meta.url), "utf8")
+  const facts = new Function(js + ";return sponsorFacts")()
+  const f = facts({
+    days: ["2026-12-22"], github: [],
+    app: { active: { d7: 3, d30: 3 }, country: [["PL", 2], ["US", 1], ["-", 1]] },
+    web: { visitsDaily: [9], dlDaily: [1], visitCountry: [["PL", 4], ["DE", 3], ["IN", 2]] },
+    growth: { totalEver: 3, newDaily: [3], brand: [], crashFree: { ok: 3, active: 3 }, newest: { v: "3.2.0", on: 3, of: 3 }, retention: { base: 0, kept: 0 } },
+  })
+  assert.equal(f.countries, 2)
+})

@@ -47,7 +47,7 @@ function lineChart(el, days, vals, color, withAvg) {
 function sponsorFacts(d) {
   const g = d.growth, sum = (v) => v.reduce((a, b) => a + b, 0);
   const ghAll = d.github.reduce((s, r) => s + r.total, 0);
-  const countries = new Set([...d.app.country, ...d.web.visitCountry].map((r) => r[0]).filter((c) => c !== "-")).size;
+  const countries = d.app.country.filter((r) => r[0] !== "-").length; // tylko instalacje, bez samych wejść na stronę
   const br = g.brand.filter((r) => r[0] !== "-"), brSum = br.reduce((s, r) => s + r[1], 0);
   return {
     totalEver: g.totalEver, active30: d.app.active.d30, active7: d.app.active.d7, countries,
@@ -82,7 +82,7 @@ Statystyki anonimowe: bez IP, znaku i ciasteczek.`;
 function renderGrowth(d) {
   const f = sponsorFacts(d), g = d.growth;
   $("spTiles").innerHTML = [
-    [fmt(f.totalEver), "instalacji od początku"], [fmt(f.active30), `aktywnych w ${f.period} dni`], [f.countries, "krajów"],
+    [fmt(f.totalEver), "instalacji od początku"], [fmt(f.active30), `aktywnych w ${f.period} dni`], [f.countries, "krajów (instalacje)"],
     [fmt(f.ghAll), "pobrań z GitHuba (razem)"], [f.crashFree, "instalacji bez awarii"],
     [f.onNewest, `na najnowszej wersji${f.newest.v ? " " + esc(f.newest.v) : ""}`],
     [f.keptBase ? f.kept : "–", "wraca po tygodniu" + (f.keptBase ? ` (z ${f.keptBase})` : " (za mało danych)")],
