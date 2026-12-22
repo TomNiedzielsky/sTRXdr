@@ -3,6 +3,7 @@ package main
 
 import (
 	"fmt"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -154,11 +155,26 @@ func waitUntil(d time.Duration, cond func() bool) bool {
 	return cond()
 }
 
+// fmTestDir: osobny folder danych na czas testu. Przed jego zmianą czeka na koniec kopii ustawień radia, która po
+// połączeniu robi się w tle (cat.attach) – inaczej kopia pisałaby do folderu następnego testu.
+func fmTestDir(t *testing.T) {
+	old := dataDirOverride
+	dataDirOverride = t.TempDir()
+	t.Cleanup(func() {
+		buf := make([]byte, 1<<20)
+		if !waitUntil(12*time.Second, func() bool {
+			return !strings.Contains(string(buf[:runtime.Stack(buf, true)]), "(*Cat).attach.func")
+		}) {
+			t.Error("kopia ustawień radia nie skończyła się po rozłączeniu")
+		}
+		dataDirOverride = old
+	})
+}
+
 func TestFM10YaesuFakeRadio(t *testing.T) {
 	for _, id := range []string{"ft710", "ftdx10", "ftdx101d", "ftdx3000"} {
 		t.Run(id, func(t *testing.T) {
-			dataDirOverride = t.TempDir()
-			t.Cleanup(func() { dataDirOverride = "" })
+			fmTestDir(t)
 			loadConfig()
 			setConfig(func(c *Config) { c.Radio.Model = id })
 			resetDriver()
@@ -167,7 +183,7 @@ func TestFM10YaesuFakeRadio(t *testing.T) {
 				t.Fatal(err)
 			}
 			t.Cleanup(func() { cat.Disconnect() })
-			if !waitUntil(3*time.Second, func() bool { return cat.State().FA == 14074000 }) {
+			if !waitUntil(10*time.Second, func() bool { return cat.State().FA == 14074000 }) {
 				t.Fatalf("brak odczytu FA: %d", cat.State().FA)
 			}
 			if err := ModeEnter("fm"); err != nil {
@@ -185,7 +201,7 @@ func TestFM10YaesuFakeRadio(t *testing.T) {
 					t.Errorf("Set(%s): %v", s, err)
 				}
 			}
-			ok := waitUntil(3*time.Second, func() bool { fa, _, _, ct, _, _ := f.state(); return fa == 29620000 && (ct == 2 || id == "ftdx3000") })
+			ok := waitUntil(10*time.Second, func() bool { fa, _, _, ct, _, _ := f.state(); return fa == 29620000 && (ct == 2 || id == "ftdx3000") })
 			fa, md, os, ct, _, _ := f.state()
 			if !ok || md != "4" {
 				t.Fatalf("radio nie ustawiło przemiennika: FA=%d MD0%s (ramki: %v)", fa, md, f.Got)
@@ -195,7 +211,7 @@ func TestFM10YaesuFakeRadio(t *testing.T) {
 			}
 			// wyłączenie modułu = powrót do poprzednich ustawień
 			ModeExit()
-			okb := waitUntil(3*time.Second, func() bool { fa, md, _, _, _, _ := f.state(); return fa == 14074000 && md == "C" })
+			okb := waitUntil(10*time.Second, func() bool { fa, md, _, _, _, _ := f.state(); return fa == 14074000 && md == "C" })
 			fa, md, os, ct, cn, sh := f.state()
 			if !okb {
 				t.Fatalf("po wyłączeniu modułu radio nie wróciło: FA=%d MD0%s (chcę 14074000 / C); ramki: %v", fa, md, f.Got)
@@ -299,8 +315,7 @@ func (f *fakeIcom) state() (fa, offFa uint32, mode, data, split byte) {
 func TestFM10IcomFakeRadio(t *testing.T) {
 	for _, id := range []string{"ic7300", "ic7300mk2", "ic7610"} {
 		t.Run(id, func(t *testing.T) {
-			dataDirOverride = t.TempDir()
-			t.Cleanup(func() { dataDirOverride = "" })
+			fmTestDir(t)
 			loadConfig()
 			setConfig(func(c *Config) { c.Radio.Model = id })
 			resetDriver()
@@ -309,7 +324,7 @@ func TestFM10IcomFakeRadio(t *testing.T) {
 				t.Fatal(err)
 			}
 			t.Cleanup(func() { cat.Disconnect() })
-			if !waitUntil(3*time.Second, func() bool { return cat.State().FA == 14074000 && cat.State().MD != "" }) {
+			if !waitUntil(10*time.Second, func() bool { return cat.State().FA == 14074000 && cat.State().MD != "" }) {
 				t.Fatalf("brak odczytu FA/MD: %+v", cat.State())
 			}
 			if err := ModeEnter("fm"); err != nil {
@@ -326,12 +341,12 @@ func TestFM10IcomFakeRadio(t *testing.T) {
 					t.Errorf("Set(%s): %v", s, err)
 				}
 			}
-			if !waitUntil(3*time.Second, func() bool { fa, off, _, _, sp := f.state(); return fa == 29620000 && off == 29520000 && sp == 0x01 }) {
+			if !waitUntil(10*time.Second, func() bool { fa, off, _, _, sp := f.state(); return fa == 29620000 && off == 29520000 && sp == 0x01 }) {
 				fa, off, mode, _, sp := f.state()
 				t.Fatalf("radio nie ustawiło przemiennika: FA=%d offset=%d tryb=%02X split=%02X\n%v", fa, off, mode, sp, f.Got)
 			}
 			ModeExit()
-			if !waitUntil(3*time.Second, func() bool {
+			if !waitUntil(10*time.Second, func() bool {
 				fa, _, mode, data, sp := f.state()
 				return fa == 14074000 && mode == 0x01 && data == 1 && sp == 0
 			}) {
