@@ -126,7 +126,7 @@ type Config struct {
 	RigProf  string                `json:"rigProf,omitempty"`  // nazwa profilu w użyciu
 	Pskr     PskrConf              `json:"pskr"`               // 3.2.0: PSK Reporter / RBN – kto mnie słyszy (pskr.go)
 	Watch    []string              `json:"watch,omitempty"`    // 3.3.0: lista znaków do powiadomień (watch.go)
-	Thanks   string                `json:"thanks,omitempty"`   // 3.3.0: odpowiedź na słowo od autora: "" = jeszcze nie (pokazuj), "yes" / "no" = nie pokazuj więcej (web/thanks.js)
+	Thanks   string                `json:"thanks,omitempty"`   // 3.3.0: wersja (X.Y), w której odpowiedziano na słowo od autora (thanks.go)
 }
 
 // CATConf: port i parametry połączenia CAT (też w profilu radiostacji, rigprof.go).
@@ -473,7 +473,7 @@ func PublicConfig(local bool) map[string]any {
 	}
 	if local {
 		m["cat"] = c.CAT
-		m["thanks"] = c.Thanks
+		m["thanks"] = thanksAsk(Version, c.Thanks)
 		m["rigProfs"], m["rigProf"] = rigProfPublic(c), c.RigProf
 	}
 	return m

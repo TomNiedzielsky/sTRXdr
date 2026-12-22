@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// 3.3.0 (prośba Tomka 21.12): słowo od autora z pytaniem o kawę – po instalacji i po aktualizacji, w języku programu.
-// Tak = strona z kawą (coffeeURL z supporters.js: Polska / reszta świata) i Nie = koniec na zawsze (Config.Thanks, thanksCfg);
+// 3.3.0 (prośba Tomka 21.12): słowo od autora z pytaniem o kawę – po instalacji i po aktualizacji do nieparzystej wersji
+// (3.3, 3.5… – decyduje thanks.go), w języku programu.
+// Tak = strona z kawą (coffeeURL z supporters.js: Polska / reszta świata) i Nie = spokój do następnej nieparzystej wersji (Config.Thanks, thanksCfg);
 // Później = znów przy następnym uruchomieniu. Tylko główne okno na komputerze; czeka, aż zamkną się inne okna i skończy nadawanie.
 // Test: testdata/thanks_test.js.
 "use strict";
@@ -25,5 +26,5 @@ function show(){sessionStorage.setItem(KEY,"1");
   document.body.appendChild(w);text();fit();w.firstChild.focus()} // fokus na okienku, nie na „Tak” – spacja (PTT) niczego nie wybierze
 // pokaż, gdy przez 3 s nic innego nie jest otwarte (kreator, Ustawienia, „Co nowego”) i radio nie nadaje
 function wait(){clearInterval(timer);timer=setInterval(()=>{calm=document.querySelector(".modal.on")||rig&&rig.tx>0?0:calm+1;if(calm>=3){clearInterval(timer);show()}},1000)}
-const om=window.onMsg;window.onMsg=m=>{om&&om(m);if(m.type!=="config"||!m.config||m.config.thanks!==""||MODV||timer||sessionStorage.getItem(KEY))return;wait()};
+const om=window.onMsg;window.onMsg=m=>{om&&om(m);if(m.type!=="config"||!m.config||m.config.thanks!==true||MODV||timer||sessionStorage.getItem(KEY))return;wait()};
 })();

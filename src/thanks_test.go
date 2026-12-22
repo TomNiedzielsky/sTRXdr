@@ -1,9 +1,23 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Odpowiedź na słowo od autora (web/thanks.js): zapisuje ją tylko komputer przy radiu i tylko „yes”/„no”;
-// telefon nie dostaje pola „thanks”, więc niczego nie pokazuje.
+// Słowo od autora: w każdej nieparzystej wersji, odpowiedź obowiązuje w tej wersji; odpowiada tylko komputer przy radiu.
 package main
 
 import "testing"
+
+func TestThanksAsk(t *testing.T) {
+	for _, c := range []struct {
+		v, answered string
+		want        bool
+	}{
+		{"3.3.0", "", true}, {"3.3.0", "3.3", false}, {"3.3.1", "3.3", false}, // poprawka tej samej wersji nie pyta drugi raz
+		{"3.4.0", "", false}, {"3.4.0", "3.3", false}, {"3.2.1", "", false},
+		{"3.5.0", "3.3", true}, {"3.11.0", "3.9", true}, {"4.1.0", "3.9", true}, {"4.0.0", "", false}, {"dev", "", false},
+	} {
+		if g := thanksAsk(c.v, c.answered); g != c.want {
+			t.Errorf("wersja %s, odpowiedź w %q: %v", c.v, c.answered, g)
+		}
+	}
+}
 
 func TestThanksCfg(t *testing.T) {
 	cfgMu.Lock()
@@ -21,11 +35,15 @@ func TestThanksCfg(t *testing.T) {
 	if g := do(true, "later"); g != "" {
 		t.Fatalf("„później” nie jest zapisywane: %q", g)
 	}
-	if v, ok := PublicConfig(true)["thanks"]; !ok || v != "" {
-		t.Fatalf("okno na komputerze ma dostać puste pole: %v %v", v, ok)
+	want, odd := verSeries(Version)
+	if v := PublicConfig(true)["thanks"]; v != odd {
+		t.Fatalf("wersja %s: thanks = %v", Version, v)
 	}
-	if g := do(true, "no"); g != "no" {
-		t.Fatalf("nie = koniec: %q", g)
+	if g := do(true, "no"); g != want {
+		t.Fatalf("odpowiedź zapisuje wersję: %q", g)
+	}
+	if PublicConfig(true)["thanks"] != false {
+		t.Fatal("po odpowiedzi nie pokazuj")
 	}
 	if _, ok := PublicConfig(false)["thanks"]; ok {
 		t.Fatal("telefon nie dostaje pola thanks")
