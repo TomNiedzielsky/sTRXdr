@@ -9,13 +9,13 @@ const tip=p=>{const t=pl()?p.t:p.te;return t?` title="${esc(t)}"`:""}; // dymek 
 Object.assign(T.pl,{s3vpHint:"Kropka = punkt zbiegu (w bok → stały, 2× klik → za VFO); kwadracik albo kółko myszy = głębia."});
 Object.assign(T.pl,{s3gDepth:"Głębia i perspektywa",s3gLook:"Obraz",s3gSt:"Stacje",s3gVfo:"VFO",s3gFx:"Siatka i efekty",
   s3Sets:"Zestawy",s3Save:"Zapisz",s3Load:"Wczytaj",s3Del:"Usuń",s3SetName:"Nazwa zestawu:",s3Saved:"Zestaw zapisany",s3Loaded:"Zestaw wczytany",s3Ro:"Gotowego zestawu nie można usunąć",
-  s3Files:"Pliki",s3Exp:"⤒ Eksport",s3ExpT:"Zapisz bieżące ustawienia 3D do pliku .sTRXdr (data UTC + opis) – do wymiany z innymi",s3Imp:"⤓ Import",s3ImpT:"Wczytaj zestaw widma z folderu zestawów widma",
-  s3DirT:"Otwórz folder zestawów widma (tu wrzuć plik od kolegi albo pobrany ze strony)",s3Opis:"Opis zestawu (np. pasmo, emisja, znak):",s3None:"Brak zestawów widma – najpierw Eksport albo wrzuć plik .sTRXdr do folderu (📁).",
+  s3Files:"Pliki",s3Exp:"⤒ Eksport",s3ExpT:"Zapisz bieżące ustawienia 3D do pliku .sTRXdr pod własną nazwą – do wymiany z innymi",s3Imp:"⤓ Import",s3ImpT:"Wczytaj zestaw widma z folderu zestawów widma",
+  s3DirT:"Otwórz folder zestawów widma (tu wrzuć plik od kolegi albo pobrany ze strony)",s3Opis:"Nazwa pliku (np. SSB 80 m wieczorem). Puste pole = data i godzina UTC:",s3None:"Brak zestawów widma – najpierw Eksport albo wrzuć plik .sTRXdr do folderu (📁).",
   s3Bad:"To nie jest zestaw widma sTRXdr",s3Remote:"Zestawy zapisuje się na komputerze z programem"});
 Object.assign(T.en,{s3gDepth:"Depth and perspective",s3gLook:"Image",s3gSt:"Stations",s3gVfo:"VFO",s3gFx:"Grid and effects",
   s3Sets:"Presets",s3Save:"Save",s3Load:"Load",s3Del:"Delete",s3SetName:"Preset name:",s3Saved:"Preset saved",s3Loaded:"Preset loaded",s3Ro:"A built-in preset cannot be deleted",
-  s3Files:"Files",s3Exp:"⤒ Export",s3ExpT:"Save the current 3D settings to a .sTRXdr file (UTC date + description) – to share with others",s3Imp:"⤓ Import",s3ImpT:"Load a spectrum preset from the spectrum presets folder",
-  s3DirT:"Open the spectrum presets folder (put a file from a friend or from the website here)",s3Opis:"Preset description (e.g. band, mode, callsign):",s3None:"No spectrum presets – use Export first or put a .sTRXdr file into the folder (📁).",
+  s3Files:"Files",s3Exp:"⤒ Export",s3ExpT:"Save the current 3D settings to a .sTRXdr file under your own name – to share with others",s3Imp:"⤓ Import",s3ImpT:"Load a spectrum preset from the spectrum presets folder",
+  s3DirT:"Open the spectrum presets folder (put a file from a friend or from the website here)",s3Opis:"File name (e.g. SSB 80 m evening). Empty = UTC date and time:",s3None:"No spectrum presets – use Export first or put a .sTRXdr file into the folder (📁).",
   s3Bad:"This is not an sTRXdr spectrum preset",s3Remote:"Presets are saved on the computer running the program"});
 // grupy opcji w oknie (klucze spoza listy trafiają do ostatniej grupy)
 const S3GRP=[["s3gDepth",["s3Depth","s3Scale","s3Rng","s3Cx","s3Cy","s3CxV","s3Drag","s3Row"]],["s3gLook",["s3Pt","s3Bri","s3Mtn","s3Thr","s3Fr","s3Graph"]],
@@ -75,7 +75,7 @@ function delSet(){const n=win.querySelector('[data-a="list"]').value;if(n in S3S
 const zerr=async r=>{if(r.status===403)throw new Error(lx("s3Remote"));if(!r.ok)throw new Error((await r.text()).trim()||r.status)};
 function apply3(set){if(P.s3d&&+set.s3Fr){P.specFr=+set.s3Fr;if(typeof applyLayout==="function")applyLayout()}
   if(window.S3D)S3D.clearTracks();save();fill();if(window.S3VP)S3VP.draw();if(window.S3D&&S3D.apply)S3D.apply()}
-function fExp(){const def=new Date().toISOString().slice(0,16).replace("T"," ")+" UTC – ";askText(lx("s3Opis"),def,async v=>{if(v===null)return;
+function fExp(){askText(lx("s3Opis"),"",async v=>{if(v===null)return;
   try{const r=await fetch("/api/zestawy/zapisz?r=widmo&opis="+encodeURIComponent(v),{method:"POST",body:JSON.stringify(snap())});await zerr(r);showToast(lx("s3Saved")+": "+(await r.json()).plik)}catch(e){showToast(e.message,true)}})}
 async function fImp(){const pk=win.querySelector(".pick");if(pk.style.display!=="none"){pk.style.display="none";return}
   try{const r=await fetch("/api/zestawy/lista?r=widmo");await zerr(r);const l=await r.json();

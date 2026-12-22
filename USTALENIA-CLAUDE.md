@@ -73,6 +73,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   **OPUBLIKOWANE:** `main` = 0bb36f7 = tag v3.3.0, Release 9 plików (sumy sprawdzone po pobraniu), strona Netlify z „Inne narzędzia” i licznikiem kawy wgrana i sprawdzona. Jedyne kliknięcie „strona/US” z 22.12 to test Claude – nie liczyć.
   Na PC Tomka oficjalny instalator: `5. Wersje testowe\3.3.0\sTRXdr-3.3.0-setup-OFICJALNA.exe` (obok stary testowy z tym samym numerem – program sam go nie zaktualizuje). Przy wydaniu stronę wgrać zaraz po Release: stare linki przestają wtedy działać.
   Testy z `-race` bez wyścigów. **Na radiu niepotwierdzone przez Tomka** (lista do sprawdzenia niżej). Nowi wspierający od 3.2: brak (Tomek 22.12).
+- **Eksport zestawów widma i audio (zgłoszenie Tomka 22.12, po wydaniu 3.3.0) – POPRAWIONE w kodzie, do następnej wersji:** plik nazywa się tak, jak wpisze użytkownik (`zestawPlik` w `zestawy.go`), puste pole = data UTC; zmienia wcześniejszą decyzję „data w nazwie”. Niezbudowane.
 - **Wcześniej 22.12: 3.3.0 WERSJA TESTOWA ZBUDOWANA (tylko Windows, „budujemy wersję testową 3.3 dla Windows”).**
   Gałąź `claude/amazing-gates-uh7sos`, `main` bez zmian. Aktualny instalator (z licznikiem kawy): `paczka/sTRXdr-3.3.0-setup.exe`, na PC Tomka sklejony i sprawdzony: `sTRXdr_AI\5. Wersje testowe\3.3.0` (22.12); na Dysku folder `Wersje testowe/3.3.0` = wersja poranna, nieaktualna.
   Zakres: lista znaków, S-metry 11–20, okno z kawą + poprawki po 3.2.0 (PTT a jasność 3D, 3D i zestawy, czarna skrzynka, okno S-metra,

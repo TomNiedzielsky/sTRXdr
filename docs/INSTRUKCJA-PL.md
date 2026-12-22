@@ -622,7 +622,7 @@ Gotowy zestaw nie zmienia wybranego przez Ciebie koloru VFO.
 ![Regulacje widma 3D](zrzuty/pl-3d-okno.png)
 
 - **Obrazek na górze** to schemat sceny. Przeciągnij **kropkę** (punkt zbiegu perspektywy; w bok = tryb „stały”, podwójne kliknięcie = znowu „za VFO”), a **kwadracikiem** na rogu albo **kółkiem myszy** ustaw głębię. Pionowa kreska pokazuje, gdzie stoi **VFO**, a nie środek widma — w trybie FIX i HOLD może więc być z boku.
-- **Zapisz** zapamiętuje ustawienia pod nazwą **w programie** (lista Zestawy). Pliku w folderze wtedy nie ma. **⤒ Eksport** tworzy **plik .sTRXdr**, który możesz wysłać koledze; **📁** otwiera folder `zestawy-widma` z tymi plikami, a **⤓ Import** wczytuje plik z tego folderu. Pliki widma i audio program rozpoznaje sam.
+- **Zapisz** zapamiętuje ustawienia pod nazwą **w programie** (lista Zestawy). Pliku w folderze wtedy nie ma. **⤒ Eksport** tworzy **plik .sTRXdr** o wpisanej przez Ciebie nazwie (puste pole = data i godzina UTC), który możesz wysłać koledze; **📁** otwiera folder `zestawy-widma` z tymi plikami, a **⤓ Import** wczytuje plik z tego folderu. Pliki widma i audio program rozpoznaje sam.
 - **Zeruj** wraca do ustawień domyślnych, **Kopiuj ustawienia** daje tekst do wysłania autorowi. 🗑 usuwa własny zestaw z listy.
 
 **Częste pytania**
@@ -693,7 +693,7 @@ Gotowy zestaw nie zmienia wybranego przez Ciebie koloru VFO.
 - **NR AI** (sieć neuronowa RNNoise): *Siła / mieszanie*, *Przejścia* 1× / 2×, *Bramka VAD*, *Podtrzymanie VAD*, *Wyprzedzenie VAD*.
 - **Mikser — filtry / bez filtrów**: ile sygnału po filtrach, a ile oryginału (np. 50/50). 100% = tylko po filtrach.
 - **DNR radia** z regulacją poziomu (funkcja radia, dostępna też tutaj).
-- **Zestaw audio** (od 3.2.0) — przyciski na dole zakładki AUDIO (wiersz „Zestaw audio”): **⤒ Eksport** zapisuje bieżące ustawienia filtrów programu do pliku **.sTRXdr** (program sam wpisuje datę i godzinę UTC, możesz dopisać opis, np. pasmo, emisję, znak); **⤓ Import** pokazuje listę zestawów i wczytuje wybrany; na górze listy są 4 gotowe (★) z opisem działania: **Czysta fonia**, **DX w szumie**, **Naturalny dźwięk**, **CW wąsko** (gotowy zestaw nie zmienia wzmocnienia wejścia, podbicia ani miksu); **📁** otwiera folder zestawów (`zestawy-audio` w folderze danych programu). Plik .sTRXdr od kolegi wystarczy wrzucić do tego folderu. Zestaw zawiera tylko filtry programu — bez ustawień radia (RF, SQL, DNR), więc pasuje do każdego radia.
+- **Zestaw audio** (od 3.2.0) — przyciski na dole zakładki AUDIO (wiersz „Zestaw audio”): **⤒ Eksport** zapisuje bieżące ustawienia filtrów programu do pliku **.sTRXdr** (plik nazywa się tak, jak wpiszesz, np. „SSB 80 m wieczorem”; puste pole = data i godzina UTC); **⤓ Import** pokazuje listę zestawów i wczytuje wybrany; na górze listy są 4 gotowe (★) z opisem działania: **Czysta fonia**, **DX w szumie**, **Naturalny dźwięk**, **CW wąsko** (gotowy zestaw nie zmienia wzmocnienia wejścia, podbicia ani miksu); **📁** otwiera folder zestawów (`zestawy-audio` w folderze danych programu). Plik .sTRXdr od kolegi wystarczy wrzucić do tego folderu. Zestaw zawiera tylko filtry programu — bez ustawień radia (RF, SQL, DNR), więc pasuje do każdego radia.
 - **NR spektralny**, **BPF** (z presetami SSB, SSB-N, CW, AM, DATA i suwakami Dół/Góra), **NB**, **ANF**, **NOTCH** ręczny, **Korektor**, **AGC**.
 - **Wzmocnienie wejścia** (w ramce AGC) — głośność sygnału przed filtrami. Działa zawsze, także przy wyłączonym AGC; gdy AGC jest włączone, samo wyrównuje głośność, więc zmianę słabo słychać.
 

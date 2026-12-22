@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -24,12 +25,15 @@ func TestZestawZapiszILista(t *testing.T) {
 	zestawyTmp(t)
 	now := time.Date(2026, 12, 18, 22, 15, 0, 0, time.FixedZone("CET", 3600))
 	n, err := zestawZapisz([]byte(`{"rnn":true,"lo":300}`), "  80 m wieczorem, SQ9TN  ", now)
-	if err != nil || n != "audio-2026-12-18_2115UTC.sTRXdr" {
-		t.Fatalf("nazwa %q (%v) – data i godzina UTC w nazwie", n, err)
+	if err != nil || n != "80 m wieczorem, SQ9TN.sTRXdr" {
+		t.Fatalf("nazwa %q (%v) – plik ma się nazywać tak, jak wpisał użytkownik", n, err)
 	}
-	n2, err := zestawZapisz([]byte(`{"rnn":false}`), "", now)
-	if err != nil || n2 != "audio-2026-12-18_2115UTC-2.sTRXdr" {
-		t.Fatalf("drugi zapis w tej samej minucie nie może nadpisać pierwszego: %q %v", n2, err)
+	if d, err := zestawZapisz([]byte(`{"rnn":false}`), " ", now); err != nil || d != "audio-2026-12-18_2115UTC.sTRXdr" {
+		t.Fatalf("bez nazwy: data i godzina UTC, jest %q %v", d, err)
+	}
+	n2, err := zestawZapisz([]byte(`{"rnn":false}`), "80 m wieczorem, SQ9TN", now)
+	if err != nil || n2 != "80 m wieczorem, SQ9TN-2.sTRXdr" {
+		t.Fatalf("drugi zapis pod tą samą nazwą nie może nadpisać pierwszego: %q %v", n2, err)
 	}
 	z, err := zestawCzytaj(n)
 	if err != nil || z.UTC != "2026-12-18 21:15 UTC" || z.Opis != "80 m wieczorem, SQ9TN" || z.Wersja != Version {
@@ -44,7 +48,7 @@ func TestZestawZapiszILista(t *testing.T) {
 	os.WriteFile(filepath.Join(zestawyDir(), "zly.sTRXdr"), []byte(`{"typ":"cos-innego","dsp":{}}`), 0o644)
 	os.WriteFile(filepath.Join(zestawyDir(), "notatki.txt"), []byte(`x`), 0o644)
 	l := zestawyLista()
-	if len(l) != 3 || l[0].Plik != "Janek SP7.STRXDR" || l[0].Opis != "od Janka" {
+	if len(l) != 4 || l[0].Plik != "Janek SP7.STRXDR" || l[0].Opis != "od Janka" {
 		t.Fatalf("lista (najnowsze najpierw, bez śmieci): %+v", l)
 	}
 	if _, err := zestawZapisz([]byte(`[1,2]`), "", now); err == nil {
@@ -61,6 +65,23 @@ func TestZestawNazwy(t *testing.T) {
 	for _, n := range []string{"", "../a.sTRXdr", `..\a.sTRXdr`, "x/a.sTRXdr", "a.txt", ".sTRXdr", "C:a.sTRXdr"} {
 		if zestawNazwaOK(n) {
 			t.Errorf("%q ma być odrzucona", n)
+		}
+	}
+}
+
+// 22.12 (zgłoszenie Tomka): wpisana nazwa = nazwa pliku; znaki zakazane w Windows nie mogą zepsuć zapisu.
+func TestZestawPlik(t *testing.T) {
+	for in, want := range map[string]string{
+		"lapse": "lapse", "Żółty tunel 40/80 m": "Żółty tunel 40-80 m", `a<b>:"c\|?*`: "a-b---c----", "moj.sTRXdr": "moj", "v1.2": "v1.2",
+		"../../x": "-..-x", "koniec. ": "koniec", "": "", " . ": "", "///": "", "con": "_con", "COM1.x": "_COM1.x", "a\nb": "a-b",
+		strings.Repeat("ż", 200): strings.Repeat("ż", 80),
+	} {
+		got := zestawPlik(in)
+		if got != want {
+			t.Errorf("%q → %q, ma być %q", in, got, want)
+		}
+		if got != "" && !zestawNazwaOK(got+zestawExt) {
+			t.Errorf("%q: takiego pliku program potem nie wczyta", got)
 		}
 	}
 }
@@ -100,7 +121,7 @@ func TestZestawRodzaje(t *testing.T) {
 	zestawyTmp(t)
 	now := time.Date(2026, 12, 19, 23, 0, 0, 0, time.UTC)
 	nw, err := zestawZapiszR("widmo", []byte(`{"s3Depth":40,"s3VfoC":"#ff9a3c"}`), "SSB 80 m", now)
-	if err != nil || nw != "widmo-2026-12-19_2300UTC.sTRXdr" {
+	if err != nil || nw != "SSB 80 m.sTRXdr" {
 		t.Fatalf("zapis widma: %q %v", nw, err)
 	}
 	na, _ := zestawZapisz([]byte(`{"rnn":true}`), "audio", now)
@@ -136,10 +157,10 @@ func TestZestawRodzaje(t *testing.T) {
 		handleZestawy(w, r)
 		return w
 	}
-	if w := req("GET", "/api/zestawy/plik/"+nw+"?r=widmo"); w.Code != 200 || !strings.Contains(w.Body.String(), `"s3Depth":40`) {
+	if w := req("GET", "/api/zestawy/plik/"+url.PathEscape(nw)+"?r=widmo"); w.Code != 200 || !strings.Contains(w.Body.String(), `"s3Depth":40`) {
 		t.Fatalf("plik widma przez HTTP: %d %s", w.Code, w.Body)
 	}
-	if w := req("GET", "/api/zestawy/plik/"+nw); w.Code != http.StatusNotFound {
+	if w := req("GET", "/api/zestawy/plik/"+url.PathEscape(nw)); w.Code != http.StatusNotFound {
 		t.Fatalf("plik widma jako audio przez HTTP: %d", w.Code)
 	}
 	if w := req("POST", "/api/zestawy/zapisz?r=widmo&opis=x"); w.Code != 200 || !strings.Contains(w.Body.String(), "zestawy-widma") {

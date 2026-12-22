@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 // Zestawy audio (3.2.0): pliki *.sTRXdr z ustawieniami filtrów programu (P.dsp, bez ustawień radia) w folderze
-// „zestawy-audio” obok danych programu. Eksport dopisuje datę i godzinę UTC oraz opis; import czyta listę plików
+// „zestawy-audio” obok danych programu. Plik nazywa się tak, jak wpisał użytkownik (bez nazwy: data UTC); czas UTC jest w środku; import czyta listę plików
 // z folderu (także wrzuconych przez użytkownika – wymiana zestawów między ludźmi). UI: web/zestawy.js.
 // 19.12 (prośba Tomka): to samo dla widma 3D – rodzaj „widmo”: folder „zestawy-widma”, typ „zestaw-widma”, pole „widmo”
 // (UI web/spec3dui.js). Typ w pliku rozpoznaje rodzaj: plik widma nie wczyta się jako audio i odwrotnie.
@@ -18,6 +18,7 @@ import (
 	"sort"
 	"strings"
 	"time"
+	"unicode"
 )
 
 const (
@@ -113,6 +114,34 @@ func zestawyListaR(r string) []zestawPoz {
 	return out
 }
 
+// zestawPlik: nazwa wpisana przez użytkownika → nazwa pliku bez rozszerzenia, dozwolona w Windows, Linuksie i macOS
+// ("" = nie ma z czego zrobić nazwy). Znaki zakazane w Windows („40/80 m”) zamieniamy na „-”.
+func zestawPlik(opis string) string {
+	n := strings.Map(func(c rune) rune {
+		if c < ' ' || c == 0x7f || c == unicode.ReplacementChar || strings.ContainsRune(`<>:"/\|?*`, c) {
+			return '-'
+		}
+		return c
+	}, opis)
+	if strings.EqualFold(filepath.Ext(n), zestawExt) { // ktoś dopisał rozszerzenie sam
+		n = n[:len(n)-len(zestawExt)]
+	}
+	if c := []rune(n); len(c) > 80 {
+		n = string(c[:80])
+	}
+	n = strings.TrimRight(strings.TrimLeft(n, ". "), ". ")
+	if strings.Trim(n, "- ") == "" {
+		return ""
+	}
+	// nazwy urządzeń Windows (CON, NUL, COM1…) nie mogą być nazwą pliku, także z kropką po nich
+	switch d, _, _ := strings.Cut(strings.ToUpper(n), "."); strings.TrimSpace(d) {
+	case "CON", "PRN", "AUX", "NUL", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
+		"LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9":
+		n = "_" + n
+	}
+	return n
+}
+
 // zestawZapisz: nowy plik z ustawieniami dsp (obiekt JSON), czasem UTC i opisem; zwraca nazwę pliku.
 func zestawZapisz(dsp []byte, opis string, now time.Time) (string, error) {
 	return zestawZapiszR("audio", dsp, opis, now)
@@ -136,7 +165,10 @@ func zestawZapiszR(r string, dsp []byte, opis string, now time.Time) (string, er
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return "", err
 	}
-	base := rz.prefix + now.Format("2006-01-02_1504") + "UTC"
+	base := zestawPlik(opis) // nazwa od użytkownika (prośba Tomka 22.12); bez nazwy – data i godzina UTC
+	if base == "" {
+		base = rz.prefix + now.Format("2006-01-02_1504") + "UTC"
+	}
 	for i := 1; ; i++ {
 		n := base + zestawExt
 		if i > 1 {

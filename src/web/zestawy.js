@@ -1,4 +1,4 @@
-// Zestawy audio (3.2.0): przyciski w zakładce AUDIO – Eksport (plik *.sTRXdr z datą UTC i opisem), Import (lista
+// Zestawy audio (3.2.0): przyciski w zakładce AUDIO – Eksport (plik *.sTRXdr o nazwie wpisanej przez użytkownika), Import (lista
 // zestawów z folderu) i Folder (otwiera folder zestawów w systemie). Zestaw = tylko filtry programu (P.dsp),
 // bez ustawień radia (RF, SQL, DNR) – decyzja Tomka 18.12: ludzie wymieniają się zestawami między różnymi radiami.
 // Serwer: zestawy.go (/api/zestawy/…). Test: testdata/zestawy_test.js.
@@ -37,19 +37,17 @@ function zsPreset(cur, def, id) {
   const base = {}; for (const k in def) if (!ZS_KEEP.includes(k)) base[k] = def[k];
   return zsMerge(zsMerge(cur, def, base).dsp, def, ZS0[id].dsp).dsp;
 }
-// zsAutoOpis: początek opisu podpowiadany przy eksporcie – data i godzina UTC.
-const zsAutoOpis = (d = new Date()) => d.toISOString().slice(0, 16).replace("T", " ") + " UTC – ";
 
-if (typeof module !== "undefined") module.exports = { zsMerge, zsAutoOpis, zsPreset, ZS0, ZS_KEEP };
+if (typeof module !== "undefined") module.exports = { zsMerge, zsPreset, ZS0, ZS_KEEP };
 else window.addEventListener("DOMContentLoaded", () => {
   if (typeof MODV !== "undefined" && MODV) return; // okno odczepionego modułu: zestawy tylko w głównym oknie
-  Object.assign(T.pl,{ zsL: "Zestaw audio", zsExp: "⤒ Eksport", zsExpT: "Zapisz bieżące ustawienia filtrów do pliku .sTRXdr (data UTC + opis)",
+  Object.assign(T.pl,{ zsL: "Zestaw audio", zsExp: "⤒ Eksport", zsExpT: "Zapisz bieżące ustawienia filtrów do pliku .sTRXdr pod własną nazwą",
     zsImp: "⤓ Import", zsImpT: "Wczytaj zestaw z folderu zestawów", zsDir: "📁", zsDirT: "Otwórz folder zestawów (tu wrzuć plik .sTRXdr od kolegi)",
-    zsOpisQ: "Opis zestawu (np. pasmo, emisja, znak):", zsSaved: "Zestaw zapisany: ", zsNone: "Brak zestawów – najpierw Eksport albo wrzuć plik .sTRXdr do folderu (📁).",
+    zsOpisQ: "Nazwa pliku (np. SSB 80 m wieczorem). Puste pole = data i godzina UTC:", zsSaved: "Zestaw zapisany: ", zsNone: "Brak zestawów – najpierw Eksport albo wrzuć plik .sTRXdr do folderu (📁).",
     zsLoaded: "Wczytano zestaw: ", zsBad: "To nie jest zestaw audio sTRXdr", zsList: "Wybierz zestaw", zsRemote: "Zestawy zapisuje się na komputerze z programem" });
-  Object.assign(T.en,{ zsL: "Audio preset", zsExp: "⤒ Export", zsExpT: "Save the current filter settings to a .sTRXdr file (UTC date + description)",
+  Object.assign(T.en,{ zsL: "Audio preset", zsExp: "⤒ Export", zsExpT: "Save the current filter settings to a .sTRXdr file under your own name",
     zsImp: "⤓ Import", zsImpT: "Load a preset from the presets folder", zsDir: "📁", zsDirT: "Open the presets folder (put a .sTRXdr file from a friend here)",
-    zsOpisQ: "Preset description (e.g. band, mode, callsign):", zsSaved: "Preset saved: ", zsNone: "No presets – use Export first or put a .sTRXdr file into the folder (📁).",
+    zsOpisQ: "File name (e.g. SSB 80 m evening). Empty = UTC date and time:", zsSaved: "Preset saved: ", zsNone: "No presets – use Export first or put a .sTRXdr file into the folder (📁).",
     zsLoaded: "Preset loaded: ", zsBad: "This is not an sTRXdr audio preset", zsList: "Choose a preset", zsRemote: "Presets are saved on the computer running the program" });
   const row = document.getElementById("zsRow"); if (!row) return;
   row.innerHTML = `<span class="lbl">${esc(lx("zsL"))}</span><button class="btn sm" id="zsExp" title="${esc(lx("zsExpT"))}">${esc(lx("zsExp"))}</button>` +
@@ -71,7 +69,7 @@ else window.addEventListener("DOMContentLoaded", () => {
     save(); host.setDSP(dspParams()); dspLabels(); syncDock();
   }
   document.getElementById("zsExp").onclick = async () => {
-    const opis = await new Promise(ok => askText(lx("zsOpisQ"), zsAutoOpis(), ok)); if (opis === null) return;
+    const opis = await new Promise(ok => askText(lx("zsOpisQ"), "", ok)); if (opis === null) return;
     try {
       const r = await fetch("/api/zestawy/zapisz?opis=" + encodeURIComponent(opis), { method: "POST", body: JSON.stringify(P.dsp) });
       if (r.status === 403) throw new Error(lx("zsRemote"));
