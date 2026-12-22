@@ -167,6 +167,10 @@ func useRadio(t *testing.T, model string, h HamlibConf) {
 	old := getConfig().Radio
 	setConfig(func(c *Config) { c.Radio.Model, c.Radio.Hamlib = model, h })
 	resetDriver()
+	// ślad po PTT z poprzedniego testu: przez 2 s po nadawaniu program pyta o wskaźniki TX zamiast o emisję
+	cat.mu.Lock()
+	cat.keyOffAt = time.Time{}
+	cat.mu.Unlock()
 	t.Cleanup(func() {
 		cat.Disconnect()
 		setConfig(func(c *Config) { c.Radio = old })

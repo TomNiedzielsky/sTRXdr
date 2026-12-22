@@ -65,8 +65,8 @@ func TestPlanOnEnterForAllModes(t *testing.T) {
 // 2.0.3: FT8/PSK31/SSTV wchodzą z PROC LEVEL 1 (PL001; PL000 radio odrzuca), CW bez zmian; stare conf z PL000 są podnoszone do PL001; PR nigdy.
 func TestDigitalModesSetPL000(t *testing.T) {
 	loadConfig()
-	old := getConfig().Radio.Model
-	defer func() { setConfig(func(c *Config) { c.Radio.Model = old }); resetDriver() }()
+	old, oldModes := getConfig().Radio.Model, getConfig().Modes
+	defer func() { setConfig(func(c *Config) { c.Radio.Model, c.Modes = old, oldModes }); resetDriver() }()
 	setConfig(func(c *Config) { c.Radio.Model = "ftdx101d" })
 	resetDriver()
 	setConfig(func(c *Config) {
