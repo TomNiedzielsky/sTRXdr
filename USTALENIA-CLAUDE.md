@@ -78,11 +78,10 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   Testy z `-race` bez wyścigów. **Na radiu niepotwierdzone przez Tomka** (lista do sprawdzenia niżej). Nowi wspierający od 3.2: brak (Tomek 22.12).
 - **STAN 22.12 wieczór:** Tomek testuje 3.3.0 na radiu („na razie testujemy”), nic nie jest w toku. Nie budować i nie wydawać bez jego słowa; poprawki zbierać na gałęzi
   `claude/amazing-gates-uh7sos` do następnej wersji. Po wydaniu 3.3.0 wpadły już 2 kawy (22.12). Za kilka dni: odczyt statystyk i kliknięć w kawę.
-- **Widmo spóźnione 1–2 s po minimalizacji (zgłoszenie Tomka 22.12, FT-710, Win 11; też 21.12) – POPRAWIONE, w wersji testowej 3.3.1 (tylko Windows, 22.12), na radiu niesprawdzone:** cyfry (CAT) dobre, F5 nie pomaga,
+- **Widmo spóźnione 1–2 s po minimalizacji (zgłoszenie Tomka 22.12, FT-710, Win 11; też 21.12) – POPRAWIONE w 3.3.1, POTWIERDZONE PRZEZ TOMKA 22.12 (FT-710: po minimalizacji i po całkowitym przykryciu bez opóźnień, płynnie):** cyfry (CAT) dobre, F5 nie pomaga,
   przycisk RADIO pomaga, „niepełne odczyty” 0 → zaległość w odbiorze FT4222/USB; dokładny mechanizm nieustalony (podejrzenie: puste odczyty po przekroczeniu 100 ms, liczone teraz w dzienniku). Trzy zabezpieczenia: Windows nie spowalnia programu
   (`nothrottle_windows.go`); po powrocie po ≥30 s w tle program sam otwiera widmo od nowa (pomysł Tomka, `web/scopeback.js`); spóźnienie ≥0,8 s względem CAT = ponowne otwarcie, najwyżej raz na minutę (`scopelag.go`, wpis „widmo spóźnione o…”).
-  Obserwacja Tomka (22.12, jeszcze na 3.3.0, dwa monitory): okno widoczne, ale nieaktywne = bez opóźnień; psuje minimalizacja. Całkowite przykrycie innym oknem niesprawdzone (wtedy zadziała tylko czujnik, nie `scopeback.js`).
-  Po budowie: Tomek minimalizuje na 10 min, wraca, kręci gałką. Do tego czasu: nie minimalizować albo kliknąć RADIO.
+  Obserwacja Tomka (22.12, jeszcze na 3.3.0, dwa monitory): okno widoczne, ale nieaktywne = bez opóźnień; psuje minimalizacja. Dziennik z próby: okno 3× schowane po ok. 3–5 min, przykryte okno Chrome też zgłasza jako schowane, więc `scopeback.js` działa w obu przypadkach; czujnik `scopelag.go` się nie odezwał. Nie wiadomo, które z zabezpieczeń pomogło.
   Osobno: watchdog nie zapisuje już wolnej pracy tłumacza jako „ZAWIESZENIE” (19:30–20:07 działał, choć Tomek go nie włącza – przyczyna nieustalona).
 - **3.3.1 – WERSJA TESTOWA dla Tomka (22.12, „Budujemy 3.3.1 testową”), tylko Windows, bez publikacji:** `paczka/sTRXdr-3.3.1-setup.exe`; zakres: spóźnione widmo, nazwy plików przy eksporcie, watchdog a tłumacz. Pełne testy i `-race` OK.
   Android, strona, `latest.json` i instrukcje zostają na 3.3.0.
