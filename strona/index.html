@@ -80,7 +80,7 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 .brand img{width:32px;height:32px;display:block}
 .brand .v{font:600 11px var(--mono);color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 45%,transparent);border-radius:999px;padding:1px 7px;margin-left:2px}
 nav{display:flex;gap:22px;margin-left:auto;font-size:14.5px}
-nav a{color:var(--mut)}
+nav a{color:var(--mut);white-space:nowrap}
 nav a:hover{color:var(--tx);text-decoration:none}
 .coffee-nav{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--amber)!important;white-space:nowrap}
 .coffee-nav svg{width:19px;height:19px;flex:none}
@@ -174,7 +174,7 @@ h2{margin:8px 0 0;font-size:clamp(26px,3.2vw,34px);line-height:1.2;letter-spacin
 .step p{margin:0;color:var(--mut);font-size:15px}
 .dl{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 
-.support{padding:0 0 64px}
+.support{padding:64px 0}
 .supcard{display:flex;align-items:center;gap:26px;padding:28px 32px;border-radius:16px;border:1px solid color-mix(in srgb,var(--amber) 38%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--amber) 9%,var(--card)),var(--card) 60%);box-shadow:var(--shadow)}
 .supcard .cup{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:var(--amber);background:color-mix(in srgb,var(--amber) 13%,transparent);border:1px solid color-mix(in srgb,var(--amber) 30%,transparent)}
 .supcard .cup svg{width:32px;height:32px}
@@ -183,7 +183,7 @@ h2{margin:8px 0 0;font-size:clamp(26px,3.2vw,34px);line-height:1.2;letter-spacin
 .suptxt p{margin:0;color:var(--mut);font-size:15.5px}
 .suptxt a{font-weight:700;font-family:var(--mono);color:var(--amber)}
 .btn.coffee{flex:none;background:linear-gradient(180deg,var(--amber2),var(--amber));color:#1a1206;box-shadow:0 10px 26px -12px var(--amber)}
-@media (max-width:720px){.support{padding:0 0 48px}.supcard{flex-direction:column;text-align:center;gap:16px;padding:26px 20px}.btn.coffee{width:100%;justify-content:center}}
+@media (max-width:720px){.support{padding:48px 0}.supcard{flex-direction:column;text-align:center;gap:16px;padding:26px 20px}.btn.coffee{width:100%;justify-content:center}}
 .fb{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--dim);text-decoration:none;transition:color .15s}
 .fb svg{width:22px;height:22px;flex:none;color:#1877f2;transition:transform .15s}
 .fb:hover{color:var(--amber)}
@@ -229,6 +229,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
 
 @media (max-width:960px){
   .grid,.dls{grid-template-columns:repeat(2,1fr)}
+  nav{gap:14px;font-size:13.5px}
+  .brand .v{display:none}
+  .bar{gap:12px}
 }
 @media (max-width:720px){
   nav{display:flex;margin-left:auto;padding-left:10px}
@@ -270,6 +273,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
       <a href="#funkcje"><span data-pl>Funkcje</span><span data-en>Features</span></a>
       <a href="#start"><span data-pl>Szybki start</span><span data-en>Quick start</span></a>
       <a href="#pobierz"><span data-pl>Pobierz</span><span data-en>Download</span></a>
+      <a href="#narzedzia"><span data-pl>Inne narzędzia</span><span data-en>Other tools</span></a>
       <a class="coffee-nav" data-coffee href="https://buymeacoffee.com/strxdr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-1.6h1.5a.9.9 0 0 0 0-1.8H17V9zM7 2.5c.8.8.8 1.7 0 2.5M10.5 2.5c.8.8.8 1.7 0 2.5M14 2.5c.8.8.8 1.7 0 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect x="3" y="20.3" width="15" height="1.7" rx=".8" fill="currentColor"/></svg><span data-pl>Postaw kawę</span><span data-en>Buy me a coffee</span></a>
     </nav>
     <div class="ctl">
@@ -463,6 +467,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
             <li><span data-pl>Nie zostawiaj stacji na automatycznym nadawaniu (FT8 i inne emisje cyfrowe) bez nadzoru operatora.</span><span data-en>Do not leave the station transmitting automatically (FT8 and other digital modes) without operator supervision.</span></li>
             <li><span data-pl>Widmo FT-710 wymaga bibliotek FTDI dla macOS (LibFT4222 i D2XX) — wskazujesz je w programie (Ustawienia → Radio); opis w instrukcji.</span><span data-en>The FT-710 scope needs the FTDI libraries for macOS (LibFT4222 and D2XX) — you point to them in the program (Settings → Radio); see the manual.</span></li>
           </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="narzedzia" class="alt">
+    <div class="wrap">
+      <div class="shead">
+        <div class="kicker"><span data-pl>Od SQ9TN</span><span data-en>By SQ9TN</span></div>
+        <h2><span data-pl>Inne narzędzia</span><span data-en>Other tools</span></h2>
+        <p><span data-pl>Darmowe strony dla krótkofalowców. Działają w przeglądarce, bez instalacji.</span><span data-en>Free web tools for radio amateurs. They run in the browser, nothing to install.</span></p>
+      </div>
+      <div class="dls">
+        <div class="dlc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h3M10 12h.01M13 12h4M20 12h.01"/><path d="M4 17h6M13 17h.01M16 17h4M4 7h2M9 7h.01M12 7h8"/></svg></div><h3><span data-pl>Droga do QSO</span><span data-en>Road to QSO</span></h3><p><span data-pl>Nauka telegrafii w formie gry: lekcje metodą Kocha, melodie znaków, nadawanie z klawiatury jak kluczem, pile-up i symulowane łączności. 6 języków.</span><span data-en>Learn Morse code as a game: Koch-method lessons, character melodies, sending from the keyboard like a key, pile-ups and simulated contacts. 6 languages.</span></p><a class="btn sec" href="https://cw-sq9tn.netlify.app/" target="_blank" rel="noopener"><span data-pl>Otwórz</span><span data-en>Open</span></a></div>
+        <div class="dlc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></div><h3>Super Cluster</h3><p><span data-pl>Spoty DX z kilku źródeł w jednej tabeli: filtry pasm i emisji, odległość od Ciebie, orientacyjna ocena propagacji, eksport CSV.</span><span data-en>DX spots from several sources in one table: band and mode filters, distance from you, an indicative propagation estimate, CSV export.</span></p><a class="btn sec" href="https://sq9tn-cluster.netlify.app/" target="_blank" rel="noopener"><span data-pl>Otwórz</span><span data-en>Open</span></a></div>
+        <div class="dlc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="9" width="6" height="6" rx="1.5"/><path d="M8.5 12H14M14 12l5-7M19 5v14M16 19h6"/></svg></div><h3>Feeder Trace</h3><p><span data-pl>Ile mocy dociera do anteny? Ułóż tor z kabli, złączy i przełączników, a zobaczysz straty, SWR przy radiu i EIRP. Dane 87 kabli i linii.</span><span data-en>How much power reaches the antenna? Build the line from cables, connectors and switches to see the losses, SWR at the radio and EIRP. Data for 87 cables and lines.</span></p><a class="btn sec" href="https://feeder-trace-sq9tn.netlify.app/" target="_blank" rel="noopener"><span data-pl>Otwórz</span><span data-en>Open</span></a></div>
+        <div class="dlc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19l6-7 4 4 4-6 6 9z"/><path d="M4 5h16" stroke-dasharray="2.5 2.5"/></svg></div><h3><span data-pl>Widoczność anten</span><span data-en>Antenna line of sight</span></h3><p><span data-pl>Czy dwie anteny się „widzą”? Profil terenu między dwoma punktami z krzywizną Ziemi i strefą Fresnela, od 20 m do 23 cm.</span><span data-en>Can two antennas “see” each other? A terrain profile between two points with Earth curvature and the Fresnel zone, from 20 m to 23 cm.</span></p><a class="btn sec" href="https://anteny.netlify.app/" target="_blank" rel="noopener"><span data-pl>Otwórz</span><span data-en>Open</span></a></div>
       </div>
     </div>
   </section>

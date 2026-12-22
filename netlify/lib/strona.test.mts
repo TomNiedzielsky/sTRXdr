@@ -62,3 +62,11 @@ test("kubki kawy: polski → buycoffee.to, angielski → buymeacoffee.com", () =
   for (const a of cups) assert.ok(a.includes("data-coffee"), "kubek bez data-coffee (nie zmieni się z językiem): " + a)
   assert.match(html, /a\.href = l==='en' \? 'https:\/\/buymeacoffee\.com\/strxdr' : 'https:\/\/buycoffee\.to\/sq9tn'/)
 })
+
+// Sekcja „Inne narzędzia” (prośba Tomka 22.12.2026): wszystkie krótkofalarskie strony SQ9TN z Netlify + link w menu
+test("inne narzędzia: link w menu i cztery strony SQ9TN", () => {
+  assert.ok(html.includes('<a href="#narzedzia">'), "brak linku w menu")
+  const sek = html.match(/<section id="narzedzia"[\s\S]*?<\/section>/)?.[0] ?? ""
+  for (const s of ["cw-sq9tn", "sq9tn-cluster", "feeder-trace-sq9tn", "anteny"])
+    assert.ok(sek.includes(`href="https://${s}.netlify.app/"`), "brak narzędzia: " + s)
+})
