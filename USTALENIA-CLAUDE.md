@@ -60,7 +60,6 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   podpisy stacji z mowy, opisy. Nie wracać, nie prosić o nagrania SSB. Stary kod: `git show d289baa:src/fonia.go`. Tłumacz = kod jak w 3.2. **Zostaje lista znaków 🔔** (`watch.go`, `web/watch.js`; dół zakładki DX).
 - **Siatka głębi 3D od nowa (prośba Tomka 22.12: „ma się ustawiać do perspektywy, linie czytelne”) – ZROBIONE:** `web/spec3dgrid.js`: ściana + podłoga (sufit, gdy punkt zbiegu niżej), linie na częstotliwościach
   z wykresu, zbieżne do punktu zbiegu, zasłaniane przez wstęgi. Domyślnie nadal wył. (suwak „Siatka głębi”). Sprawdzone na danych testowych; do oceny Tomka na radiu.
-  **Obie zmiany są tylko w kodzie – w instalatorze testowym z 22.12 14:02 jeszcze stary asystent i stara siatka; nowa budowa na „budujemy”.**
 - **Słowo od autora przy pierwszym uruchomieniu (prośba Tomka 21.12) – ZROBIONE:** `web/thanks.js`, 9 języków (język programu), po instalacji i aktualizacji;
   Tak → kawa (`coffeeURL`: po polsku buycoffee, reszta buymeacoffee), Tak/Nie = spokój w tej wersji, Później = każde następne uruchomienie. Całe okno bez przewijania.
   Czeka na zamknięcie kreatora/Ustawień i nie wyskakuje przy nadawaniu; tylko na komputerze (nie telefon).
@@ -71,6 +70,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 - **3.3.0 – WYDANIE PUBLICZNE 22.12.2026 („robimy wersje dla ludzi” Tomka) – TU ZACZNIJ:** pliki `paczka/release-3.3.0`, opis `paczka/release-3.3.0-opis.md`; Android/Wear 3.3.0/3030000.
   Ostatnie zmiany: gotowe zestawy 3D nie ruszają koloru VFO, obrazek ⚙ 3D odświeża kreskę też w trybie stałym, dymek „Wzmocnienie wejścia”, rozdział 12.6 od nowa ze zrzutami (dane testowe), sekcja „Co nowego” na stronie.
+  **OPUBLIKOWANE:** `main` = 0bb36f7 = tag v3.3.0, Release 9 plików (sumy sprawdzone po pobraniu), strona Netlify z „Inne narzędzia” i licznikiem kawy wgrana i sprawdzona. Jedyne kliknięcie „strona/US” z 22.12 to test Claude – nie liczyć.
+  Na PC Tomka oficjalny instalator: `5. Wersje testowe\3.3.0\sTRXdr-3.3.0-setup-OFICJALNA.exe` (obok stary testowy z tym samym numerem – program sam go nie zaktualizuje). Przy wydaniu stronę wgrać zaraz po Release: stare linki przestają wtedy działać.
   Testy z `-race` bez wyścigów. **Na radiu niepotwierdzone przez Tomka** (lista do sprawdzenia niżej). Nowi wspierający od 3.2: brak (Tomek 22.12).
 - **Wcześniej 22.12: 3.3.0 WERSJA TESTOWA ZBUDOWANA (tylko Windows, „budujemy wersję testową 3.3 dla Windows”).**
   Gałąź `claude/amazing-gates-uh7sos`, `main` bez zmian. Aktualny instalator (z licznikiem kawy): `paczka/sTRXdr-3.3.0-setup.exe`, na PC Tomka sklejony i sprawdzony: `sTRXdr_AI\5. Wersje testowe\3.3.0` (22.12); na Dysku folder `Wersje testowe/3.3.0` = wersja poranna, nieaktualna.
@@ -80,9 +81,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   **Niestabilne testy naprawione 22.12 (błędy były w testach, nie w programie):** ustawienia FT8 zostawiane przez `TestDigitalModesSetPL000`, ślad po PTT przed
   `TestHamlibSwitchFT710`, folder danych i za krótki czas w `TestFM10*`. `TestCWSendNoTX1` nie udało się już wywołać.
   **Otwarte:** tłumaczenia okna z kawą niesprawdzone przez rodzimych użytkowników.
-- **Strona – sekcja „Inne narzędzia” (prośba Tomka 22.12) – ZROBIONA w kodzie, NIE WGRANA. Decyzja Tomka 22.12: wgrać dopiero razem z oficjalnym wydaniem 3.3, nie wcześniej:** link w menu + 4 strony SQ9TN: `cw-sq9tn`, `sq9tn-cluster`,
+- **Strona – sekcja „Inne narzędzia” (prośba Tomka 22.12) – WGRANA z 3.3.0 (22.12):** link w menu + 4 strony SQ9TN: `cw-sq9tn`, `sq9tn-cluster`,
   `feeder-trace-sq9tn`, `anteny`; pominięte `formneart` i `formnejuliagenerator` (nie krótkofalarskie). Nowa strona z narzędziem = dopisać kartę i adres w `netlify/lib/strona.test.mts`.
-- **Licznik kliknięć w kawę (prośba Tomka 22.12: „na stronie i w programie”) – ZROBIONY w kodzie, wgrać razem z 3.3:** miejsca strona/okno/program/telefon + kraj, bez numeru instalacji,
+- **Licznik kliknięć w kawę (prośba Tomka 22.12: „na stronie i w programie”) – WGRANY z 3.3.0, działa:** miejsca strona/okno/program/telefon + kraj, bez numeru instalacji,
   wspólny wyłącznik ze statystykami (`coffeehit.go`, karty ☕ w `/staty/`). Ekran PIN nie liczy. Licznik jest w drugiej budowie testowej 3.3.0 (22.12 14:02 UTC); poranna (`…-rano.exe`) go nie ma. Zanim strona zostanie wgrana, serwer odrzuca te zgłoszenia – przy wydaniu wgrać stronę od razu.
 - **Statystyki 17–22.12 (odczyt za zgodą Tomka):** 192 instalacje w 34 krajach (PL 41, US 26, GB 16), FT-710 113, IC-7300 33, 2 awarie; 1328 wejść, 685 „Pobierz”, połowa z Facebooka, Google 8. Hasło panelu: w historii rozmowy z 17.12, nie zapisywać w repo.
 - **Post na FB (22.12):** post o 3D (przejazd VFO przez 80 m) był bardzo popularny, też poza krótkofalowcami; propozycja kolejnego: „The Longest Nights of the Year” (80 m w dzień i w nocy w 3D).
@@ -115,7 +116,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   (`softwareVersion` = latest.json, test w `strona.test.mts`), tytuł/opis ze słowami „ham radio control software”, modele radiów,
   karta „Widmo 3D”. **Search Console założone 18.12** (konto Tomka, prefiks URL, tag HTML w index.html – nie usuwać; sitemap przesłana i odczytana); film YouTube z 3D;
   ogłoszenie 3.2.0 na reddit r/amateurradio, eHam/QRZ, grupach FB radiów. Ewentualnie własna domena.
-- **Ostatnie wydanie publiczne: 3.2.0 (20.12.2026)**; wcześniej 3.1.0 (18.12.2026). Porządki w `2. aktualizacje` zrobione 18.12 (zrobione → `_zrobione 3.1.0`; otwarte: nowe radia Flex + IC-705, SCU-LAN10, audio).
+- **Ostatnie wydanie publiczne: 3.3.0 (22.12.2026)**; wcześniej 3.2.0 (20.12.2026), 3.1.0 (18.12.2026). Porządki w `2. aktualizacje` zrobione 18.12 (zrobione → `_zrobione 3.1.0`; otwarte: nowe radia Flex + IC-705, SCU-LAN10, audio).
   Zakres 3.1.0: widmo 3D (C1–C3), przesuwane okienka, „Co nowego”, opis 3D w instrukcjach PL/EN. Instalator do
   `sTRXdr_AI\5. Wersje testowe`, potem porządki w `_ 2. aktualizacje` (pokazać listę przed usunięciem).
 
