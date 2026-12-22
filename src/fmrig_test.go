@@ -167,6 +167,7 @@ func fmTestDir(t *testing.T) {
 		}) {
 			t.Error("kopia ustawień radia nie skończyła się po rozłączeniu")
 		}
+		cat.State() // blokada cat.mu: kopia bierze ją po odczycie folderu, więc zmiana niżej jest na pewno po nim (-race)
 		dataDirOverride = old
 	})
 }
