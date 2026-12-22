@@ -33,3 +33,31 @@ func TestOpenExeDirCmd(t *testing.T) {
 		t.Fatalf("folder: %v, oczekiwany %s", got, exeDir())
 	}
 }
+
+// 22.12: okno folderu na wierzchu – wybór właściwego okna Eksploratora.
+func TestPickFolderWindow(t *testing.T) {
+	dir := "/dane/zestawy-audio"
+	before := map[uintptr]string{1: "Dokumenty", 2: "zestawy-audio"}
+	with := func(h uintptr, title string) map[uintptr]string {
+		m := map[uintptr]string{1: "Dokumenty", 2: "zestawy-audio"}
+		m[h] = title
+		return m
+	}
+	for _, c := range []struct {
+		name string
+		now  map[uintptr]string
+		want uintptr
+	}{
+		{"jeszcze nic nowego", before, 0},
+		{"nowe okno", with(3, "zestawy-audio – Eksplorator plików"), 3},
+		{"nowe okno jeszcze bez tytułu", with(3, ""), 3},
+		{"karta w istniejącym oknie", with(1, "Zestawy-Audio"), 1},
+	} {
+		if got := pickFolderWindow(before, c.now, dir); got != c.want {
+			t.Errorf("%s: %d, ma być %d", c.name, got, c.want)
+		}
+	}
+	if got := pickFolderWindow(nil, before, dir); got != 2 {
+		t.Errorf("folder już otwarty: %d, ma być 2", got)
+	}
+}

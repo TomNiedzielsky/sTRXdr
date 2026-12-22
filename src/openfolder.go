@@ -3,7 +3,9 @@ package main
 
 import (
 	"os/exec"
+	"path/filepath"
 	"runtime"
+	"strings"
 )
 
 // openFolder: folder w Eksploratorze / Finderze / menedżerze plików (zmienna: testy podmieniają).
@@ -11,13 +13,33 @@ var openFolder = func(dir string) {
 	var c *exec.Cmd
 	switch runtime.GOOS {
 	case "windows":
-		c = exec.Command("explorer", dir)
+		up := raiseFolder(dir)
+		_ = exec.Command("explorer", dir).Start()
+		go up()
+		return
 	case "darwin":
 		c = exec.Command("open", dir)
 	default:
 		c = exec.Command("xdg-open", dir)
 	}
 	_ = c.Start()
+}
+
+// pickFolderWindow: okno Eksploratora do podniesienia – nowe albo takie, które właśnie przeszło na ten folder (karta);
+// 0 = jeszcze go nie ma. Okna: uchwyt → tytuł. Pierwszeństwo ma okno z nazwą folderu w tytule.
+func pickFolderWindow(before, now map[uintptr]string, dir string) uintptr {
+	name := strings.ToLower(filepath.Base(dir))
+	var other uintptr
+	for h, title := range now {
+		old, was := before[h]
+		if strings.Contains(strings.ToLower(title), name) && (!was || old != title) {
+			return h
+		}
+		if !was {
+			other = h
+		}
+	}
+	return other
 }
 
 // openTextFile: Notatnik na Windows (plik .txt), na innych systemach domyślny program.

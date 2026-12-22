@@ -47,12 +47,13 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | PTT (jedyne kluczowanie TX) | `ptt.go`; ochrona SWR `swrguard.go`; suwaki `setguard.go` |
 | Polecenia z okna/telefonu (WebSocket) | `cmdx.go`, `hub.go` (stan co 0,5 s), `clients.go` |
 | Serwer CAT (3.2.0: udawany rigctld, 127.0.0.1:4532, JTDX/WSJT-X/Log4OM) | `catsrv.go` (start, klienci, PTT), `catsrvcmd.go` (polecenia, `dump_state`); UI `web/catsrv.js` (dół Ustawienia → CAT); test `catsrv_test.go` (też z prawdziwym `rigctl`) |
-| Widmo i wodospad (poziomy stoją przy TX: `web/txfloor.js`, test `testdata/txfloor_test.js`) | `ft4222*.go`, `ftdilib.go` (przycisk „📁 Otwórz folder programu”: `web/opendir.js`, polecenie `openExeDir`), `scopesrc.go`, `sources.go`, `frame.go`, `scu_acc.go` |
+| Widmo i wodospad (poziomy stoją przy TX: `web/txfloor.js`, test `testdata/txfloor_test.js`) | `ft4222*.go` (`ftIO` pamięć dla biblioteki, `scopeGuard` po awarii), `ftdilib.go` (przycisk „📁 Otwórz folder programu”: `web/opendir.js`, polecenie `openExeDir`), `scopesrc.go`, `sources.go`, `frame.go`, `scu_acc.go` |
 | Widmo spóźnione po minimalizacji (FT-710: ponowne otwarcie FT4222) | `scopelag.go` (pomiar CAT ↔ ramka), `nothrottle_windows.go` (Windows 11 nie spowalnia), `web/scopeback.js` (po powrocie „RADIO” samo); testy `scopelag_test.go`, `testdata/scopeback_test.js` |
 | SDR (RTL-SDR, SDRplay) | `sdrsrv.go`, `rtlproc*.go`, `rspshim/`; UI `web/sdrwiz.js` |
 | Audio i kodeki | `audio.go`, `adpcm.go`; UI `web/audio.js`, `web/dsp-worklet.js`, `web/rnnoise-sync.js`; wyjście na wybraną kartę (też Firefox) `web/sinkout.js` |
 | Głośność radia AF (3.2.0: `AG0`/`AG1` MAIN/SUB, SUB tylko FTDX101D; panel Odbiornik: kolumny `.rxg` NB|DNR, AF (guzik = wycisz), RF/SQL (jeden suwak, `web/rfsql.js`: idzie za RG0/SQ0 – co ostatnio zmienione w radiu; test `testdata/rfsql_test.js`, `drv_rfsql_test.go`), DNF|NAR; „Tłumacz” w wierszu WIDTH/SHIFT; wartości przy suwakach: `web/slval.js` (`data-slv`), test `testdata/slval_test.js`) | `web/afgain.js`, reguły `catx.go`, sterowniki (AG poza `subP1`); test `drv_afgain_test.go`, `testdata/afgain_test.js` |
 | Zestawy audio *.sTRXdr (3.2.0: eksport/import/folder, tylko `P.dsp`) | `zestawy.go` (`/api/zestawy/…`), UI `web/zestawy.js`; testy `zestawy_test.go`, `testdata/zestawy_test.js` |
+| Otwieranie folderów 📁 (na Windows okno na wierzch) | `openfolder.go`, `openfolder_windows.go`; test `openfolder_test.go` |
 | Tryby radia (CW/FT8 wejście-wyjście) | `modes.go` |
 | FT8 | `ft8engine.go`, `ntp.go`, pakiet `ft8/` (C: ft8_lib; druga runda z odejmowaniem `ft8/subtract.go`; bramka „nie zepsuć” `ft8/ft8gate_test.go`) |
 | FT4 (3.2.0: osobna zakładka EMISJE, ten sam silnik co FT8, sloty 7,5 s) | `ftproto.go` (protokół FT8/FT4, sloty), `ft8/ft4.go` (dekoder/nadajnik); UI `web/ft4tab.js` (treść panelu FT8 przenoszona do `#pane-ft4`); testy `ft8/ft4_test.go`, `ft4_timeline_test.go`, `testdata/ft4tab_test.js` |

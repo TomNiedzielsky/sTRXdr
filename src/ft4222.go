@@ -27,7 +27,9 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"runtime/debug"
 	"strings"
+	"sync"
 	"time"
 	"unsafe"
 )
@@ -153,8 +155,31 @@ func (l *ftdiLib) listDevices() (int, []string) {
 }
 
 type ftDev struct {
-	l *ftdiLib
-	h uintptr
+	l  *ftdiLib
+	h  uintptr
+	io *ftIO
+}
+
+// ftIO: pamięć, do której pisze biblioteka FTDI. Awaria 3.3.1 (22.12): w trakcie odczytu, po kilku ponownych otwarciach,
+// ktoś nadpisał stos programu – podejrzenie: spóźniony zapis biblioteki do bufora sprzed zamknięcia, już oddanego
+// i użytego ponownie. Dlatego każde otwarcie ma własną pamięć, której program nigdy nie zwalnia (ftKeep, ok. 4 KB).
+type ftIO struct {
+	buf [FrameSize]byte
+	h   uintptr
+	got uint16
+}
+
+var (
+	ftKeepMu sync.Mutex
+	ftKeep   []*ftIO
+)
+
+func newFtIO() *ftIO {
+	io := &ftIO{}
+	ftKeepMu.Lock()
+	ftKeep = append(ftKeep, io)
+	ftKeepMu.Unlock()
+	return io
 }
 
 // open: otwarcie FT4222. Najpierw kontrola zależna od systemu (Linux: układ w sysfs i prawo do
@@ -167,8 +192,9 @@ func (l *ftdiLib) open() (*ftDev, string, string) {
 }
 
 func (l *ftdiLib) openRaw() (*ftDev, string, string) {
-	var h uintptr
-	r, _, _ := l.openEx.Call(uintptr(unsafe.Pointer(&ftDesc[0])), ftOpenByDescription, uintptr(unsafe.Pointer(&h)))
+	io := newFtIO()
+	r, _, _ := l.openEx.Call(uintptr(unsafe.Pointer(&ftDesc[0])), ftOpenByDescription, uintptr(unsafe.Pointer(&io.h)))
+	h := io.h
 	if st := uint32(r); st != ftOK {
 		n, names := l.listDevices()
 		detail := fmt.Sprintf("FT_OpenEx(\"FT4222 A\") = %d; urządzeń FTDI: %d %s", st, n, strings.Join(names, ", "))
@@ -187,7 +213,7 @@ func (l *ftdiLib) openRaw() (*ftDev, string, string) {
 			return nil, "dev_none", detail
 		}
 	}
-	d := &ftDev{l, h}
+	d := &ftDev{l, h, io}
 	if r, _, _ := l.setTimeouts.Call(h, readTimeoutMs, writeTimeoutMs); uint32(r) != ftOK {
 		d.close()
 		return nil, "spi_init", fmt.Sprintf("FT_SetTimeouts = %d", uint32(r))
@@ -211,10 +237,10 @@ func (d *ftDev) read(buf []byte) (int, uint32) {
 	if len(buf) == 0 {
 		return 0, ftOK
 	}
-	var got uint16
+	d.io.got = 0
 	r, _, _ := d.l.spiRead.Call(d.h, uintptr(unsafe.Pointer(&buf[0])), uintptr(uint16(len(buf))),
-		uintptr(unsafe.Pointer(&got)), 0 /* isEndTransaction = false, jak wfview */)
-	return int(got), uint32(r)
+		uintptr(unsafe.Pointer(&d.io.got)), 0 /* isEndTransaction = false, jak wfview */)
+	return min(int(d.io.got), len(buf)), uint32(r)
 }
 
 func (d *ftDev) close() {
@@ -268,7 +294,7 @@ func (RadioSource) Run(stop <-chan struct{}, h *Hub) {
 			continue
 		}
 		h.SetState("wait", "opened", "")
-		gone := readLoop(stop, h, l, &dev)
+		gone := scopeGuard(func() bool { return readLoop(stop, h, l, &dev) })
 		dev.close()
 		if !gone {
 			return // zatrzymane przez użytkownika
@@ -279,9 +305,21 @@ func (RadioSource) Run(stop <-chan struct{}, h *Hub) {
 	}
 }
 
+// scopeGuard: błąd programu w odbiorze widma nie wyłącza całego programu (radio, CAT, audio) – wpis do dziennika
+// i widmo otwierane od nowa (true).
+func scopeGuard(loop func() bool) (again bool) {
+	defer func() {
+		if e := recover(); e != nil {
+			log.Printf("AWARIA odbioru widma: %v – otwieram FT4222 od nowa\n%s", e, debug.Stack())
+			again = true
+		}
+	}()
+	return loop()
+}
+
 // readLoop: zwraca true, gdy urządzenie trzeba otworzyć od nowa (zniknęło), false przy stop.
 func readLoop(stop <-chan struct{}, h *Hub, l *ftdiLib, devp **ftDev) bool {
-	buf := make([]byte, FrameSize)
+	buf := (*devp).io.buf[:]
 	have := 0
 	consecErr, badInRow := 0, 0
 	var frames uint64
@@ -303,6 +341,7 @@ func readLoop(stop <-chan struct{}, h *Hub, l *ftdiLib, devp **ftDev) bool {
 			return false
 		}
 		*devp = d
+		buf = d.io.buf[:] // nowe otwarcie = nowa pamięć (ftIO)
 		have, consecErr, badInRow = 0, 0, 0
 		lastOK, opened = time.Now(), time.Now()
 		empty, busy = 0, 0
