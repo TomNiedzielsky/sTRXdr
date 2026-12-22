@@ -30,7 +30,7 @@ Dla Claude: kolejne kroki wydania nowej wersji (od 3.0.5). Budowa tylko na „bu
 
 ## 3. Strona (`strona/`) – zanim cokolwiek wgrasz
 - [ ] 3.3.0: razem z wydaniem idzie nowa sekcja „Inne narzędzia” (gotowa w `strona/index.html`; decyzja Tomka 22.12.2026). Razem z nią idzie licznik kliknięć w kawę: po wgraniu kliknąć kubek na stronie i sprawdzić kartę ☕ w `/staty/`.
-- [ ] Każde nowe zdjęcie lub zrzut (strona, instrukcje, opis wydania) najpierw pokaż Tomkowi – bez jego zgody nie wrzucać.
+- [ ] Każde nowe zdjęcie lub zrzut (strona, opis wydania, posty) najpierw pokaż Tomkowi – bez jego zgody nie wrzucać. Instrukcje: bez pytania, byle obrazek dobrze tłumaczył opis.
 - [ ] Zapytaj Tomka, czy zrzut ekranu na stronie (`assets/hero-*.webp`, plansza udostępniania `og-3.0.4.png` zostaje – decyzja Tomka 20.12) jest aktualny.
 - [ ] `strona/index.html`: numer wersji w tekstach, `title`/`og:title`/`twitter:title`, nazwy plików w linkach, `softwareVersion` w JSON-LD
       `https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/<plik>`.
