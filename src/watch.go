@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Lista znaków (3.3.0): powiadomienie, gdy stacja z listy pojawi się w DX Clusterze – na komputerze, telefonie, zegarku i w aucie.
 // Wpis = znak („SQ9TN”) albo początek z gwiazdką („3Y*”). Ta sama stacja na tym samym paśmie i emisji – najwyżej raz na 30 min.
-// Wiadomość do wszystkich okien: {"type":"alert","c":znak,"f":Hz,"md":emisja,"b":pasmo}. UI: web/fonia.js, web/m/m.js, android RadioCore.
+// Wiadomość do wszystkich okien: {"type":"alert","c":znak,"f":Hz,"md":emisja,"b":pasmo}. UI: web/watch.js, web/m/m.js, android RadioCore.
 package main
 
 import (

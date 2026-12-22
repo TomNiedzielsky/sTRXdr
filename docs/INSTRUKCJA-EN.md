@@ -8,12 +8,10 @@ Items marked **“to be confirmed”** have to be checked on your radio — see 
 
 **What is new in version 3.3.0** (details in the chapters in brackets):
 
-- **Phone assistant** — the **🗣** button at the bottom: the program listens to the receiver, lists the call signs it hears and labels stations on the spectrum and in 3D. Off by default (13.8).
-- **📝 Subtitles in the black box** — a selected part of the recording turned into text (13.8, 15).
 - **🔔 Call sign list** — a notification on the computer, phone, watch and in Android Auto when a station from the list appears in the Cluster (13.8).
 - **Black box** — a new player under one large button: waveform, seeking, slower playback, loop, WAV export (15).
 - **S-meter** — 10 new styles with a glass cover, and a separate S-meter window (⧉) with PO / SWR / ALC / COMP (11, 12.7).
-- **3D spectrum** — no longer brightens while transmitting, AUTO-HOLD by default, ready-made 3D and audio presets (12.6, 13.2).
+- **3D spectrum** — a new depth grid that follows the perspective, no longer brightens while transmitting, AUTO-HOLD by default, ready-made 3D and audio presets (12.6, 13.2).
 - **Winlink** — the radio sound card is picked from a list (17.7).
 - **IC-7610** — a **MAIN | SUB** receiver switch (11).
 - **Firefox** — choosing the monitor and modulation sound card works in this browser too (29.1).
@@ -607,7 +605,7 @@ The **3D** button on the bar above the spectrum (next to CENTER/FIX) turns the w
 | **Depth range** | With the fixed scale: how strong a station (above noise) is already at the very front. |
 | **Station memory** | How many rows a station keeps its depth when it goes quiet for a moment. |
 | **Join signals** | Joins broken-up SSB speech into one continuous band; 0 = off. |
-| **Depth grid** | A faint grid that helps judge depth; 0 = none. |
+| **Depth grid** | A back wall and a floor made of lines at the frequencies labelled on the graph; the floor lines run into the depth towards the vanishing point, just like the signals. Nearer stations hide the grid; 0 = none. |
 | **Graph height (%)** | Height of the small spectrum graph above the 3D picture. |
 | **Top graph in 3D** | Show or hide the small graph — when hidden, 3D fills the whole height. |
 | **Frequency above the VFO** | A frequency box above the VFO line when the top graph is hidden. |
@@ -709,19 +707,9 @@ How to use it:
 
 Reports older than 60 minutes disappear. The PSKR tab can also be detached to a separate window or placed on the tab board (12.7).
 
-### 13.8 Phone assistant (3.3)
+### 13.8 Call list 🔔 (3.3)
 
-The assistant listens to the receiver (SSB, AM, FM), recognises speech and lists the **callsigns it hears**. It runs on your computer — no audio is sent to the Internet. It uses the same program and model as the Speech translator (13.6), downloaded once.
-
-- **🗣 Phone assistant** (at the bottom, next to the black box) — turns the assistant on and off. When on, it is lit and opens a small window with the list of calls. **✕** hides the window but the assistant keeps listening; click the button again to turn it off. After the program starts the assistant is always off, and when off it does not load the computer.
-- **⚙** next to it — settings: labelling stations on the spectrum, putting a certain call into an empty log field (off by default), showing calls to be checked, speech language, the model and its download. The **small** model is best for SSB.
-- **Green call** = certain: fully spelled, heard several times, or present in the Cluster on this frequency. The station gets a green label on the graph and in 3D by itself (for 30 min or as long as set for spots). **Amber with “?”** = to be checked.
-- **Clicking a call** puts it in the log (with the station data) and labels the station. **✕** next to a call removes the label.
-- In the **black box** the **📝 Captions** button turns the selected part into text and looks for calls in it. Clicking a sentence plays the recording from that point. It also works for kept recordings and when the assistant is off.
-
-> Speech recognition makes mistakes with noise and fading. Always check the call by ear before you log a QSO.
-
-**🔔 Call list** (bottom of the DX tab or the assistant settings) — enter the calls you are waiting for, e.g. `SQ9TN, 3Y*` (asterisk = start of a call). When the station appears in the Cluster you get a notification on the computer (a click tunes the radio), on the phone, on the watch and in Android Auto (in the line below the frequency). The same station on the same band and mode — at most once every 30 minutes. Empty list = off. It works when at least one Cluster source is on; the phone must be connected to the program.
+**🔔 Call list** (bottom of the DX tab) — enter the calls you are waiting for, e.g. `SQ9TN, 3Y*` (asterisk = start of a call). When the station appears in the Cluster you get a notification on the computer (a click tunes the radio), on the phone, on the watch and in Android Auto (in the line below the frequency). The same station on the same band and mode — at most once every 30 minutes. Stations from the list have a red label on the graph and in the 3D spectrum. Empty list = off. It works when at least one Cluster source is on; the phone must be connected to the program.
 
 ---
 

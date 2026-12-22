@@ -8,12 +8,10 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 
 **Nowości w wersji 3.3.0** (szczegóły w rozdziałach w nawiasach):
 
-- **Asystent fonii** — guzik **🗣** na dole: program słucha odbioru, wypisuje usłyszane znaki wywoławcze i podpisuje stacje na wykresie i w widmie 3D. Domyślnie wyłączony (13.8).
-- **📝 Napisy w czarnej skrzynce** — zaznaczony fragment nagrania zamieniony na tekst (13.8, 15).
 - **🔔 Lista znaków** — powiadomienie na komputerze, w telefonie, na zegarku i w Android Auto, gdy stacja z listy pojawi się w Clusterze (13.8).
 - **Czarna skrzynka** — nowy odtwarzacz pod jednym dużym guzikiem: wykres, przewijanie, wolniejsze odtwarzanie, pętla, zapis WAV (15).
 - **S-metr** — 10 nowych stylów ze szklaną szybką oraz osobne okno S-metra (⧉) z PO / SWR / ALC / COMP (11, 12.7).
-- **Widmo 3D** — nie jaśnieje przy nadawaniu, AUTO-HOLD domyślnie, gotowe zestawy 3D i audio (12.6, 13.2).
+- **Widmo 3D** — nowa siatka głębi zgodna z perspektywą, obraz nie jaśnieje przy nadawaniu, AUTO-HOLD domyślnie, gotowe zestawy 3D i audio (12.6, 13.2).
 - **Winlink** — karta dźwiękowa radia wybierana z listy (17.7).
 - **IC-7610** — przełącznik odbiornika **MAIN | SUB** (11).
 - **Firefox** — wybór karty odsłuchu i modulacji działa także w tej przeglądarce (29.1).
@@ -607,7 +605,7 @@ Przycisk **3D** na pasku nad widmem (obok CENTER/FIX) zamienia wodospad na przes
 | **Zakres głębi** | Przy skali stałej: jak mocna stacja (ponad szum) stoi już na samym przodzie. |
 | **Pamięć stacji** | Ile wierszy stacja trzyma swoją głębokość, gdy na chwilę ucichnie. |
 | **Sklejanie wstęg** | Łączy porwaną mowę SSB w jedną ciągłą wstęgę; 0 = wyłączone. |
-| **Siatka głębi** | Delikatna siatka, która pomaga ocenić głębię; 0 = brak. |
+| **Siatka głębi** | Ściana w tle i podłoga z linii na częstotliwościach podpisanych na wykresie; linie podłogi biegną w głąb do punktu zbiegu, tak jak wstęgi. Bliższe stacje zasłaniają siatkę; 0 = brak. |
 | **Wysokość wykresu (%)** | Wysokość małego wykresu widma nad obrazem 3D. |
 | **Górny wykres w 3D** | Pokaż albo ukryj mały wykres — po ukryciu 3D zajmuje całą wysokość. |
 | **Częstotliwość nad VFO** | Ramka z częstotliwością nad kreską VFO, gdy górny wykres jest ukryty. |
@@ -709,19 +707,9 @@ Jak używać:
 
 Raporty starsze niż 60 minut znikają. Zakładkę PSKR można też odczepić do osobnego okna albo ułożyć na tablicy zakładek (12.7).
 
-### 13.8 Asystent fonii (3.3)
+### 13.8 Lista znaków 🔔 (3.3)
 
-Asystent słucha odbioru (SSB, AM, FM), rozpoznaje mowę i wypisuje **usłyszane znaki wywoławcze**. Działa na Twoim komputerze — dźwięk nie jest wysyłany do Internetu. Używa tego samego programu i modelu co Tłumacz mowy (13.6), pobieranego jeden raz.
-
-- **🗣 Asystent fonii** (na dole, obok czarnej skrzynki) — włącza i wyłącza asystenta. Włączony świeci i otwiera okienko z listą znaków. **✕** chowa okienko, ale asystent słucha dalej; wyłącza go ponowne kliknięcie guzika. Po starcie programu asystent jest zawsze wyłączony, a wyłączony nie obciąża komputera.
-- **⚙** obok — ustawienia: podpisywanie stacji na widmie, wpisywanie pewnego znaku do pustego pola logu (domyślnie wyłączone), pokazywanie znaków do sprawdzenia, język mowy, model i jego pobranie. Do SSB najlepszy jest model **small**.
-- **Zielony znak** = pewny: przeliterowany w całości, usłyszany kilka razy albo obecny w Clusterze na tej częstotliwości. Stacja sama dostaje zielony podpis na wykresie i w 3D (na 30 min lub tyle, ile ustawiono dla spotów). **Bursztynowy ze znakiem „?”** = do sprawdzenia.
-- **Kliknięcie znaku** wpisuje go do logu (z danymi korespondenta) i podpisuje stację. **✕** przy znaku usuwa podpis.
-- W **czarnej skrzynce** guzik **📝 Napisy** zamienia zaznaczony fragment na tekst i szuka w nim znaków. Kliknięcie zdania odtwarza nagranie od tego miejsca. Działa też dla zabezpieczonych nagrań i gdy asystent jest wyłączony.
-
-> Rozpoznawanie mowy przy szumie i zanikach się myli. Znak zawsze sprawdź uchem, zanim zapiszesz QSO.
-
-**🔔 Lista znaków** (dół zakładki DX albo ustawienia asystenta) — wpisz znaki, na które czekasz, np. `SQ9TN, 3Y*` (gwiazdka = początek znaku). Gdy stacja pojawi się w Clusterze, zobaczysz powiadomienie na komputerze (kliknięcie przestraja radio), w telefonie, na zegarku i w Android Auto (w wierszu pod częstotliwością). Ta sama stacja na tym samym paśmie i emisji — najwyżej raz na 30 minut. Pusta lista = wyłączone. Działa, gdy włączone jest choć jedno źródło Clustera; telefon musi być połączony z programem.
+**🔔 Lista znaków** (dół zakładki DX) — wpisz znaki, na które czekasz, np. `SQ9TN, 3Y*` (gwiazdka = początek znaku). Gdy stacja pojawi się w Clusterze, zobaczysz powiadomienie na komputerze (kliknięcie przestraja radio), w telefonie, na zegarku i w Android Auto (w wierszu pod częstotliwością). Ta sama stacja na tym samym paśmie i emisji — najwyżej raz na 30 minut. Na wykresie i w widmie 3D stacje z listy mają czerwony podpis. Pusta lista = wyłączone. Działa, gdy włączone jest choć jedno źródło Clustera; telefon musi być połączony z programem.
 
 ---
 

@@ -66,9 +66,7 @@ func (c *Cluster) Add(s *Spot) {
 	}
 	s.Band = BandOf(khz)
 	key := fmt.Sprintf("%s|%d", s.Call, (s.Freq+500)/1000)
-	if s.Src != foniaSrc {
-		watchSpot(*s) // 3.3.0: lista znaków (watch.go)
-	}
+	watchSpot(*s) // 3.3.0: lista znaków (watch.go)
 	c.mu.Lock()
 	old, ok := c.spots[key]
 	switch {
@@ -150,32 +148,6 @@ func (c *Cluster) setSrc(name string, f func(s *SrcState)) {
 	c.mu.Unlock()
 }
 
-// Near: znaki ze spotów w odległości do ±tol Hz (bez własnych podpisów asystenta fonii).
-func (c *Cluster) Near(hz, tol uint32) []string {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	var out []string
-	for _, s := range c.spots {
-		if s.Src != foniaSrc && s.Freq+tol >= hz && s.Freq <= hz+tol {
-			out = append(out, s.Call)
-		}
-	}
-	sort.Strings(out)
-	return out
-}
-
-// Del: usuwa podpis asystenta fonii (✕ przy znaku).
-func (c *Cluster) Del(call string, src string) {
-	c.mu.Lock()
-	for k, s := range c.spots {
-		if s.Src == src && s.Call == call {
-			delete(c.spots, k)
-			c.ver++
-		}
-	}
-	c.mu.Unlock()
-}
-
 func (c *Cluster) ClearSrc(src string) {
 	c.mu.Lock()
 	for k, s := range c.spots {
@@ -199,8 +171,7 @@ func (c *Cluster) Restart(cf Config) {
 		c.st.Srcs[n] = SrcState{St: "off"}
 	}
 	// spoty z wyłączonych źródeł znikają
-	en := map[string]bool{"telnet": cf.Cluster.Telnet, "dxsummit": cf.Cluster.DXSummit, "hamqth": cf.Cluster.HamQTH, "spothole": cf.Cluster.Spothole,
-		foniaSrc: true} // podpisy z asystenta fonii zostają (fonia.go)
+	en := map[string]bool{"telnet": cf.Cluster.Telnet, "dxsummit": cf.Cluster.DXSummit, "hamqth": cf.Cluster.HamQTH, "spothole": cf.Cluster.Spothole}
 	for k, s := range c.spots {
 		if !en[s.Src] {
 			delete(c.spots, k)

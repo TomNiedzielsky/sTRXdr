@@ -44,13 +44,12 @@ function trBubble(j){const c=$("trChat"),el=document.createElement("div");el.cla
   c.appendChild(el);while(c.children.length>200)c.firstChild.remove();c.scrollTop=c.scrollHeight}
 async function trSend(f32){const rms=Math.sqrt(f32.reduce((a,v)=>a+v*v,0)/f32.length);
   if(rms<Math.max(0.004,TR.floor*2.2)){TR.floor=0.9*TR.floor+0.1*rms;return} // bramka energii: cisza/szum pomijane
-  const fn=!!(window.FONIA&&FONIA.want()); // 3.3.0: asystent fonii (fonia.js) słucha tą samą drogą – jedno rozpoznanie dla obu
-  if(TR.busy||!TR.on&&!fn)return;TR.busy=true;
-  try{const q=new URLSearchParams(TR.on?{model:P.trModel,lang:P.trLang,to:P.trTo||""}:{model:FONIA.model(),lang:P.fnLang||"auto",to:""});if(fn)q.set("fn","1"); // podpowiedź literowania dla whispera
+  if(TR.busy)return;TR.busy=true;
+  try{const q=new URLSearchParams({model:P.trModel,lang:P.trLang,to:P.trTo||""});
     const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),65000); // 2.2.2: zawieszone zapytanie nie może zablokować TR.busy na stałe
     let j;try{const r=await fetch("/api/translator/chunk?"+q,{method:"POST",body:S710A.wavEncode(f32,16000),signal:ac.signal});j=await r.json()}finally{clearTimeout(tm)}
-    if(fn&&!j.busy)FONIA.heard(j);if(j.text){$("trErr").textContent="";if(TR.on)trBubble(j)}else if(j.err&&!j.busy){$("trErr").textContent=j.err}}
-  catch(e){$("trErr").textContent=lx("trOffline");if(fn)FONIA.heard({err:lx("trOffline")})}finally{TR.busy=false}}
+    if(j.text){$("trErr").textContent="";trBubble(j)}else if(j.err&&!j.busy){$("trErr").textContent=j.err}}
+  catch(e){$("trErr").textContent=lx("trOffline")}finally{TR.busy=false}}
 function trDetach(){try{TR.sp&&TR.sp.disconnect();TR.z&&TR.z.disconnect();TR.rx&&TR.rx.node.disconnect(TR.sp)}catch(e){}TR.sp=TR.z=TR.rx=null;TR.buf=[];TR.n=0}
 function trAttach(){const rx=host&&host.rx;if(!rx||!rx.ctx||!rx.node)return false;if(TR.rx===rx)return true;trDetach();
   const ctx=rx.ctx,step=Math.max(1,Math.round(ctx.sampleRate/16000)),sp=ctx.createScriptProcessor(4096,1,1),z=ctx.createGain();z.gain.value=0;
@@ -58,13 +57,10 @@ function trAttach(){const rx=host&&host.rx;if(!rx||!rx.ctx||!rx.node)return fals
     for(let i=0;i<o.length;i++){let a=0;for(let k=0;k<step;k++)a+=x[i*step+k];o[i]=a/step}
     TR.buf.push(o);TR.n+=o.length;if(TR.n>=5*16000){const f=new Float32Array(TR.n);let p=0;for(const b of TR.buf){f.set(b,p);p+=b.length}TR.buf=[];TR.n=0;trSend(f)}};
   rx.node.connect(sp);sp.connect(z);z.connect(ctx.destination);Object.assign(TR,{rx,sp,z});return true}
-// 3.3.0: odbiór dźwięku wspólny dla tłumacza i asystenta fonii – działa, dopóki choć jeden jest włączony
-function trListen(){const on=TR.on||!!(window.FONIA&&FONIA.on);clearInterval(TR.watch);if(!on){trDetach();return true}
-  if(!trAttach())return false;TR.watch=setInterval(()=>{if(host.rx!==TR.rx)trAttach()},2000);return true}
-function trToggle(){if(TR.on){TR.on=false;trListen();trRender();return}
+function trToggle(){if(TR.on){TR.on=false;clearInterval(TR.watch);trDetach();trRender();return}
   const s=TR.st;if(!s||!s.bin||!(s.models&&s.models[P.trModel])){showToast(lx("trNeedDl"),true);$("trCfg").hidden=false;return}
-  TR.on=true;if(!trListen()){TR.on=false;trListen();showToast(lx("trNoRx"),true);return}
-  $("trErr").textContent="";trRender()}
+  if(!trAttach()){showToast(lx("trNoRx"),true);return}
+  TR.on=true;$("trErr").textContent="";TR.watch=setInterval(()=>{if(TR.on&&host.rx!==TR.rx)trAttach()},2000);trRender()}
 if($("trWin")){const fw=floatWin($("trWin"),"trWin");
   $("trModel").value=P.trModel;$("trLang").value=P.trLang;$("trTo").value=P.trTo;
   $("trModel").onchange=e=>{P.trModel=e.target.value;save()};$("trLang").onchange=e=>{P.trLang=e.target.value;save()};$("trTo").onchange=e=>{P.trTo=e.target.value;save()};

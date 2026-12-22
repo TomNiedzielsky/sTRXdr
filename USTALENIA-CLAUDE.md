@@ -56,14 +56,11 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **DECYZJA TOMKA 22.12: ASYSTENT FONII PORZUCONY** – u niego w wersji testowej nie działa w ogóle; nie pracujemy nad nim, nie prosić o nagrania SSB.
-  Do ustalenia z Tomkiem: usunięcie z programu przed oficjalną 3.3 (lista znaków 🔔 jest osobna, może zostać). Niżej opis historyczny:
-- **3.3 „Asystent fonii” – KOD GOTOWY 21.12, wersja testowa zbudowana 22.12.**
-  Guzik 🗣 włącz/wyłącz + ⚙ ustawienia na dole (decyzja Tomka 21.12), znaki z mowy, napisy w czarnej skrzynce, podpisy stacji na wykresie/3D,
-  lista znaków 🔔 (PC, telefon, zegarek, auto). DXCC pominięte. Zasady: pewny znak sam podpisuje stację, do logu tylko po kliknięciu (auto = opcja, domyślnie wył.);
-  po starcie zawsze wyłączony; klik w powiadomienie przestraja, więc jest u góry, z dala od PTT. Sprawdzone w Chromium z podstawionym whisperem.
-  **Próba prawdziwego whispera 21.12 (mowa syntetyczna espeak, nie radio):** bez podpowiedzi literowania 0 znaków z 72 → dodane `foniaPrompt` (`--prompt`): czysto small 11/24, base 8/24; z szumem small 8/24, base 5/24; fałszywe „pewne” small 2 z 48;
-  znak z jedną literą po cyfrze nigdy nie jest „pewny” (ucięty). Skuteczność na żywym SSB NIEZNANA – poprosić Tomka o 2–3 nagrania z czarnej skrzynki.
+- **DECYZJA TOMKA 22.12: ASYSTENT FONII USUNIĘTY z programu** (u niego nie działał w ogóle; „nie będziemy nad tym pracować”) – kod, „📝 Napisy” w czarnej skrzynce,
+  podpisy stacji z mowy, opisy. Nie wracać, nie prosić o nagrania SSB. Stary kod: `git show d289baa:src/fonia.go`. Tłumacz = kod jak w 3.2. **Zostaje lista znaków 🔔** (`watch.go`, `web/watch.js`; dół zakładki DX).
+- **Siatka głębi 3D od nowa (prośba Tomka 22.12: „ma się ustawiać do perspektywy, linie czytelne”) – ZROBIONE:** `web/spec3dgrid.js`: ściana + podłoga (sufit, gdy punkt zbiegu niżej), linie na częstotliwościach
+  z wykresu, zbieżne do punktu zbiegu, zasłaniane przez wstęgi. Domyślnie nadal wył. (suwak „Siatka głębi”). Sprawdzone na danych testowych; do oceny Tomka na radiu.
+  **Obie zmiany są tylko w kodzie – w instalatorze testowym z 22.12 14:02 jeszcze stary asystent i stara siatka; nowa budowa na „budujemy”.**
 - **Słowo od autora przy pierwszym uruchomieniu (prośba Tomka 21.12) – ZROBIONE:** `web/thanks.js`, 9 języków (język programu), po instalacji i aktualizacji;
   Tak → kawa (`coffeeURL`: po polsku buycoffee, reszta buymeacoffee), Tak/Nie = spokój w tej wersji, Później = każde następne uruchomienie. Całe okno bez przewijania.
   Czeka na zamknięcie kreatora/Ustawień i nie wyskakuje przy nadawaniu; tylko na komputerze (nie telefon).
@@ -74,12 +71,12 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 - **STAN 22.12.2026 – TU ZACZNIJ: 3.3.0 WERSJA TESTOWA ZBUDOWANA (tylko Windows, „budujemy wersję testową 3.3 dla Windows”).**
   Gałąź `claude/amazing-gates-uh7sos`, `main` bez zmian. Aktualny instalator (z licznikiem kawy): `paczka/sTRXdr-3.3.0-setup.exe`, na PC Tomka sklejony i sprawdzony: `sTRXdr_AI\5. Wersje testowe\3.3.0` (22.12); na Dysku folder `Wersje testowe/3.3.0` = wersja poranna, nieaktualna.
-  Zakres: asystent fonii, lista znaków, S-metry 11–20, okno z kawą + poprawki po 3.2.0 (PTT a jasność 3D, 3D i zestawy, czarna skrzynka, okno S-metra,
+  Zakres: lista znaków, S-metry 11–20, okno z kawą + poprawki po 3.2.0 (PTT a jasność 3D, 3D i zestawy, czarna skrzynka, okno S-metra,
   Winlink/karta, Firefox `sinkout`, IC-7610 SUB, wspierający). „Nowości” i numery w instrukcjach PL/EN oraz `docs/ARCHITEKTURA.md` już na 3.3.0; **PDF nie zrobione** (przy wydaniu).
   Okno z kawą sprawdzone na żywo w Chromium (pokazuje się, po „Nie” nie wraca). **Na radiu nic niesprawdzone.** Linux/macOS/Android/Wear nie budowane.
   **Niestabilne testy naprawione 22.12 (błędy były w testach, nie w programie):** ustawienia FT8 zostawiane przez `TestDigitalModesSetPL000`, ślad po PTT przed
   `TestHamlibSwitchFT710`, folder danych i za krótki czas w `TestFM10*`. `TestCWSendNoTX1` nie udało się już wywołać.
-  **Otwarte:** 2–3 nagrania SSB ze znakami od Tomka (czarna skrzynka → 💾 WAV → Dysk `sTRXdr`); tłumaczenia okna z kawą niesprawdzone przez rodzimych użytkowników.
+  **Otwarte:** tłumaczenia okna z kawą niesprawdzone przez rodzimych użytkowników.
 - **Strona – sekcja „Inne narzędzia” (prośba Tomka 22.12) – ZROBIONA w kodzie, NIE WGRANA. Decyzja Tomka 22.12: wgrać dopiero razem z oficjalnym wydaniem 3.3, nie wcześniej:** link w menu + 4 strony SQ9TN: `cw-sq9tn`, `sq9tn-cluster`,
   `feeder-trace-sq9tn`, `anteny`; pominięte `formneart` i `formnejuliagenerator` (nie krótkofalarskie). Nowa strona z narzędziem = dopisać kartę i adres w `netlify/lib/strona.test.mts`.
 - **Licznik kliknięć w kawę (prośba Tomka 22.12: „na stronie i w programie”) – ZROBIONY w kodzie, wgrać razem z 3.3:** miejsca strona/okno/program/telefon + kraj, bez numeru instalacji,
@@ -87,7 +84,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 - **Statystyki 17–22.12 (odczyt za zgodą Tomka):** 192 instalacje w 34 krajach (PL 41, US 26, GB 16), FT-710 113, IC-7300 33, 2 awarie; 1328 wejść, 685 „Pobierz”, połowa z Facebooka, Google 8. Hasło panelu: w historii rozmowy z 17.12, nie zapisywać w repo.
 - **Post na FB (22.12):** post o 3D (przejazd VFO przez 80 m) był bardzo popularny, też poza krótkofalowcami; propozycja kolejnego: „The Longest Nights of the Year” (80 m w dzień i w nocy w 3D).
   Kawy z zagranicy: zero, ale link Buy Me a Coffee w programie dopiero od 3.2.0 (20.12) – ocenić ok. miesiąc po 3.3; tytuł strony BMC do poprawienia przez Tomka.
-  **3.3 do sprawdzenia przez Tomka:** asystent na żywym SSB (guzik, ⚙, napisy, podpisy), 🔔 na telefonie/zegarku/w aucie, S-metry 11–20 i proporcje okna ⧉, okno z kawą.
+  **3.3 do sprawdzenia przez Tomka:** siatka 3D, 🔔 na telefonie/zegarku/w aucie, S-metry 11–20 i proporcje okna ⧉, okno z kawą.
   **Z wcześniejszych poprawek do sprawdzenia:** (1) PTT na SSB: 3D nie jaśnieje, brak grubej linii; (2) 3D → Skala głębi **AUTO-HOLD** (u niego może być zapisana „Stała” –
   przełączyć ręcznie), 4 zestawy 3D, „Góry”; (3) 4 zestawy audio (AUDIO → Import); (4) czarna skrzynka gra (stare guziki u niego nie działały,
   u mnie tak – gdy nie zagra, poprosić o komunikat pod przyciskami); (5) ⧉ S-metra na 2. monitorze, PO/SWR/ALC przy nadawaniu.
@@ -101,7 +98,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   (`bbMute` w worklecie, nagrywanie trwa), ■ LIVE, sam powrót po końcu, PTT/wył. audio kończy; okno ▤: pasek 60 s (klik/zaznaczenie),
   0,75×, pętla; **🔒 Zabezpiecz = lista nagrań z opisem (z automatu data/godz. UTC + częstotliwość/emisja)**, ▶/💾/🗑 (`blackbox.go`,
   `web/blackbox.js`, 9 języków, instrukcje PL/EN). Sprawdzone w Chromium ze sztucznym mikrofonem. **Do oceny Tomka na radiu.**
-  Później: skrzynka na telefonie, skrót klawiszowy, napisy z mowy (3.3).
+  Później: skrzynka na telefonie, skrót klawiszowy.
 - **Kawa wg języka (decyzja Tomka 19.12):** po polsku `buycoffee.to/sq9tn` (BLIK), inne języki `buymeacoffee.com/strxdr`; jedno źródło `web/supporters.js` (`coffeeURL`), test `testdata/coffee_test.js`.
 - **Zgłoszenie IK3CHK (Larry, FTDX101D, 19.12):** „nie widać sterowania SUB” → przełącznik MAIN|SUB wyraźniejszy, przy SUB `body.rxsub` (znaczek w Odbiorniku, ramka IPO/ATT), instrukcje PL/EN; commit 301e59d, test `rxsub_test.js` – do następnej wersji testowej. **20.12 (decyzja Tomka): przełącznik MAIN|SUB też w IC-7610** (`drv_ic7610sub.go`: 29 01 + 25/26 z IC-7610 CI-V Reference Guide, icomjapan.com; nadawanie/widmo MAIN, przemiennik tylko MAIN; test `drv_ic7610sub_test.go`) – do sprawdzenia przez kogoś z IC-7610; inne radia mają jeden odbiornik = bez przełącznika. Filtra roofing (RFIL) w programie brak – ewentualnie później (komenda z instrukcji CAT).
 - **Zgłoszenie SP2CHA (Radek, Arch + PipeWire, FT-710, 20.12):** brak Chrome → program otwiera Firefoksa, który nie ma `AudioContext.setSinkId` → odsłuch i modulacja na domyślną kartę (radio nadaje bez dźwięku, sprzężenie). Poprawka: `web/sinkout.js` (Firefox: strumień → `<audio>.setSinkId`; Chrome bez zmian), test `testdata/sinkout_test.js`; instrukcje PL/EN 29.1 + tabela problemów: na Linuksie zainstalować Chrome/Chromium. Do najbliższej aktualizacji; na radiu z Firefoksem niesprawdzone.
@@ -174,7 +171,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   Pomiar Chrome: stara droga podbijała do +1,3 dB → nowa do 1,7 dB ciszej (moc może lekko spaść przy ustawieniu „na styk”).
   **Decyzja Tomka 18.12: tylko w wersjach testowych, do 3.2.0 nie na siłę** – Tomek porówna PO/ALC FT8; bez potwierdzenia cofnąć (commit ec2861d).
   Poza 3.2 (później): profile radiów, rotor, SCU-LAN10, doradca pasma, płynny S-metr Wear.
-- **3.3.0 (decyzja Tomka 18.12):** „Asystent fonii”: napis z mowy (whisper) do fragmentu z czarnej skrzynki (cofanie odbioru JUŻ JEST: `audio.go` bb 60 s, ⏪ 10/30 s), znak z fonii
+- **3.3.0 (plan z 18.12; asystent USUNIĘTY 22.12):** „Asystent fonii”: napis z mowy (whisper) do fragmentu z czarnej skrzynki (cofanie odbioru JUŻ JEST: `audio.go` bb 60 s, ⏪ 10/30 s), znak z fonii
   → podświetlenie + dane + pole logu, podpisane stacje na wodospadzie/3D, powiadomienia na zegarku/w aucie (nowy DXCC, lista znaków).
   **Decyzja Tomka 21.12: DXCC (lista zaliczonych krajów, „nowy DXCC”) czeka – do przemyślenia, nie zaczynać.** Stan: import ADIF jest,
   liczenia krajów z logu i potwierdzeń (LoTW) w programie brak.

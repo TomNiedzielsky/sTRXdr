@@ -423,7 +423,7 @@ function drawSpots(c,xOf,padL,W,ph){
     const x=xOf(s.f); if(x<padL||x>W)continue;
     const age=(spotNow-s.t)/60000, al=Math.max(.3,1-age/maxAge*.75);
     const tw=c.measureText(s.c).width+8; let r=0; while(r<3&&rowsEnd[r]>x-2)r++; if(r>3)r=3; rowsEnd[r]=x+tw;
-    const yy=4+r*17, hl=hlSpot&&hlSpot.c===s.c&&hlSpot.f===s.f,col=window.FONIA?spotCol(s,FONIA.watch()):"#ffd27a";
+    const yy=4+r*17, hl=hlSpot&&hlSpot.c===s.c&&hlSpot.f===s.f,col=window.WATCH?spotCol(s,WATCH.watch()):"#ffd27a";
     c.globalAlpha=al*.55;c.strokeStyle=hl?"#fff":col;c.setLineDash([2,3]);c.beginPath();c.moveTo(Math.round(x)+.5,yy+14);c.lineTo(Math.round(x)+.5,ph);c.stroke();c.setLineDash([]);
     c.globalAlpha=al;c.fillStyle=hl?"rgba(255,210,122,.95)":"rgba(20,16,10,.82)";c.strokeStyle=col;c.lineWidth=1;
     c.beginPath();c.roundRect?c.roundRect(x,yy,tw,14,3):c.rect(x,yy,tw,14);c.fill();c.stroke();
@@ -453,7 +453,7 @@ function spotClick(s){
 }
 // ---------------- Strojenie (CAT FA) ----------------
 function canTune(){return !!(catState&&catState.connected)}
-const SRCN={telnet:"Telnet",dxsummit:"DXSummit",hamqth:"HamQTH",spothole:"Spothole",fonia:"Fonia"};
+const SRCN={telnet:"Telnet",dxsummit:"DXSummit",hamqth:"HamQTH",spothole:"Spothole"};
 function tuneTarget(hz){ // kliknięcie = ta sama częstotliwość co spot klastra (oś), tylko krok
   const st=+P.step||10; return Math.round(hz/st)*st;
 }

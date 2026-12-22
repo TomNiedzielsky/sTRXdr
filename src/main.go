@@ -293,7 +293,6 @@ func buildMux(h *Hub) http.Handler {
 	mux.HandleFunc("/api/zestawy/", handleZestawy)       // 3.2.0: zestawy audio *.sTRXdr (zestawy.go)
 	mux.HandleFunc("/api/bb/", handleBB)                 // czarna skrzynka: pasek czasu i zabezpieczone nagrania (blackbox.go)
 	mux.HandleFunc("/api/winlink/", handleWinlink)       // 2.2.0: Winlink (Pat + ardopcf, pobierane na żądanie)
-	mux.HandleFunc("/api/fonia", handleFonia)            // 3.3.0: napisy i znaki z fragmentu czarnej skrzynki (fonia.go)
 	mux.HandleFunc("/api/translator/", handleTranslator) // 2.2.0: opcjonalny tłumacz mowy (whisper.cpp, pobierany na żądanie)
 	mux.HandleFunc("/api/hamlib/", handleHamlib)         // 2.2.1 (E8): profil „Inne radio (Hamlib)” – pobieranie rigctld, lista modeli
 	mux.HandleFunc("/api/update/", handleUpdate)         // 2.2.1: auto-aktualizator (zakładka Wersja)

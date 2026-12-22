@@ -232,10 +232,6 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		l := cleanWatch(x.Watch)
 		setConfig(func(cc *Config) { cc.Watch = l })
 		reply(toast("saved", ""))
-	case "foniaMark": // 3.3.0: podpisz stację na widmie znakiem usłyszanym na fonii (fonia.go)
-		foniaMark(m.Value, m.Hz)
-	case "foniaDel":
-		cluster.Del(strings.ToUpper(m.Value), foniaSrc)
 	case "catSrvCfg": // 3.2.0: serwer CAT – włącznik i port, tylko z komputera przy radiu
 		if !c.Local || x.CatSrv == nil {
 			reply(toast("local_only", m.Cmd))
