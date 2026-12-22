@@ -23,6 +23,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   (przyciski pod odpowiedzią, panel Zmiany, Stop).
 - **Skrypty na PC Tomka: zawsze podawać gotową linię do wklejenia** w PowerShell (Win+X → Terminal), np.
   `powershell -ExecutionPolicy Bypass -File "G:\Mój dysk\sTRXdr\<folder>\<skrypt>.ps1"` (prośba Tomka 19.12).
+- **Żadnych zdjęć, zrzutów i grafik do publikacji (strona, wydanie, instrukcje, posty) bez pokazania Tomkowi i jego zgody (decyzja 22.12).**
+  Obrazek 3D z danych testowych (`widmo-3d.webp`, sekcja „Co nowego”) usunięty z kodu strony; zniknie z niej przy najbliższej aktualizacji strony.
 - **Zrzuty dla Tomka: zawsze całe okno w Full HD (1920×1080).** Zrzuty 3D tylko z danych testowych / z klatek Tomka.
 - Nowa sesja bez wstępów: tylko sTRXdr; kontekst = `CLAUDE.md` + ten plik.
 
