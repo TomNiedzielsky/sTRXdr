@@ -50,9 +50,11 @@ test("GitHub Releases", () => {
 
 test("licznik dzienny: od najnowszego dnia", () => {
   const days = lastDays("2026-12-19", 7)
-  const s = summarize([`app/2026-12-19/${A}~3.1.0~windows_amd64~ft710~-~PL`], ["web/2026-12-19/visit/direct/PL/1", "web/2026-12-18/dl/win/PL/2"], days)
+  const s = summarize([`app/2026-12-19/${A}~3.1.0~windows_amd64~ft710~-~PL`], ["web/2026-12-19/visit/direct/PL/1", "web/2026-12-18/dl/win/PL/2", "web/2026-12-18/coffee/okno/US/3", "web/2026-12-18/coffee/strona/US/4"], days)
   const r = dailyRows(s, [0, 0, 0, 0, 0, 0, 1])
   assert.equal(r.length, 7)
-  assert.deepEqual(r[0], { day: "2026-12-19", visits: 1, dl: 0, newApp: 1, app: 1 })
-  assert.deepEqual(r[1], { day: "2026-12-18", visits: 0, dl: 1, newApp: 0, app: 0 })
+  assert.deepEqual(r[0], { day: "2026-12-19", visits: 1, dl: 0, coffee: 0, newApp: 1, app: 1 })
+  assert.deepEqual(r[1], { day: "2026-12-18", visits: 0, dl: 1, coffee: 2, newApp: 0, app: 0 })
+  assert.deepEqual(s.web.coffeePlace, [["okno", 1], ["strona", 1]])
+  assert.deepEqual(s.web.coffeeCountry, [["US", 2]])
 })

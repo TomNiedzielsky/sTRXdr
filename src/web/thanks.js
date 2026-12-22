@@ -20,7 +20,7 @@ function show(){sessionStorage.setItem(KEY,"1");
   // cały tekst z przyciskami zawsze widoczny, bez przewijania (prośba Tomka): na małym oknie maleje czcionka
   const fit=()=>{const b=w.firstChild;for(let f=16;f>=7;f-=.5){b.style.fontSize=f+"px";const q=b.getBoundingClientRect();if(q.height<=innerHeight*.97)break}};
   langHooks.push(()=>{text();fit()});addEventListener("resize",fit);
-  const end=a=>{if(a!=="later")send({cmd:"thanksCfg",value:a});if(a==="yes")send({cmd:"openUrl",value:coffeeURL(P.lang)});w.remove();removeEventListener("resize",fit)};
+  const end=a=>{if(a!=="later")send({cmd:"thanksCfg",value:a});if(a==="yes"){coffeeHit("okno");send({cmd:"openUrl",value:coffeeURL(P.lang)})}w.remove();removeEventListener("resize",fit)};
   w.onclick=e=>{const a=e.target.dataset.a;if(a)end(a)}; // kliknięcie obok okienka nic nie robi
   w.onkeydown=e=>{e.stopPropagation();if(e.key==="Escape")end("later")};
   document.body.appendChild(w);text();fit();w.firstChild.focus()} // fokus na okienku, nie na „Tak” – spacja (PTT) niczego nie wybierze

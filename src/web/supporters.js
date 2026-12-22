@@ -9,4 +9,7 @@ window.coffeeURL=lang=>String(lang==null?document.documentElement.lang:lang).toL
 const coffeeHref=e=>{const a=e.target.closest&&e.target.closest("a[data-coffee]");if(a)a.href=window.coffeeURL()};
 document.querySelectorAll("a[data-coffee]").forEach(a=>{a.href=window.coffeeURL()});
 ["pointerdown","focusin","click"].forEach(ev=>document.addEventListener(ev,coffeeHref,true));
+// 3.3.0: licznik kliknięć w kawę (coffeehit.go; szanuje wyłącznik statystyk). Ekran PIN nie ma połączenia „send”, więc nie liczy.
+window.coffeeHit=place=>{if(typeof send==="function")send({cmd:"coffeeHit",value:place||(location.pathname.startsWith("/m")?"telefon":"program")})};
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("a[data-coffee]"))window.coffeeHit()});
 document.querySelectorAll(".supList").forEach(el=>el.replaceChildren(...window.SUPPORTERS.map(c=>{const d=document.createElement("div");d.textContent=c;return d})));

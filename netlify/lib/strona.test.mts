@@ -63,6 +63,19 @@ test("kubki kawy: polski → buycoffee.to, angielski → buymeacoffee.com", () =
   assert.match(html, /a\.href = l==='en' \? 'https:\/\/buymeacoffee\.com\/strxdr' : 'https:\/\/buycoffee\.to\/sq9tn'/)
 })
 
+// Licznik kliknięć w kawę (prośba Tomka 22.12.2026): każdy kubek na stronie wysyła „coffee:strona”, „Pobierz” działa jak dotąd
+test("klik w kawę i „Pobierz” wysyła zgłoszenie do licznika", () => {
+  const js = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes("/api/hit"))!
+  const sent: string[] = []
+  let click: any
+  const doc = { referrer: "", addEventListener: (_: string, f: any) => { click = f } }
+  new Function("location", "navigator", "document", js)({ hostname: "strxdr.netlify.app" }, { sendBeacon: (_: string, k: string) => sent.push(k) }, doc)
+  const a = (href: string, kawa: boolean) => ({ target: { closest: () => ({ getAttribute: () => href, hasAttribute: () => kawa }) } })
+  click(a("https://buymeacoffee.com/strxdr", true))
+  click(a("https://x/sTRXdr-3.3.0-setup.exe", false))
+  assert.deepEqual(sent, ["visit:", "coffee:strona", "dl:win"])
+})
+
 // Sekcja „Inne narzędzia” (prośba Tomka 22.12.2026): wszystkie krótkofalarskie strony SQ9TN z Netlify + link w menu
 test("inne narzędzia: link w menu i cztery strony SQ9TN", () => {
   assert.ok(html.includes('<a href="#narzedzia">'), "brak linku w menu")

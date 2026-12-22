@@ -70,7 +70,7 @@ Patrz [THIRD-PARTY.md](THIRD-PARTY.md). Bibliotek FTDI (`ftd2xx`, `LibFT4222`) *
 
 ## Prywatność
 
-Od 3.0.5 program raz na dobę wysyła anonimowe statystyki (losowy numer instalacji, wersja, system, model radia, znacznik awarii; strona dopisuje kod kraju, adres IP nie jest zapisywany). Bez znaku, lokatora, logu i innych danych osobowych. Domyślnie włączone; wyłączenie w Ustawienia → Wersja (szczegóły: `docs/INSTRUKCJA-PL.md`, rozdział 3.2). Strona pobierania liczy wejścia i kliknięcia „Pobierz” bez ciasteczek.
+Od 3.0.5 program raz na dobę wysyła anonimowe statystyki (losowy numer instalacji, wersja, system, model radia, znacznik awarii; strona dopisuje kod kraju, adres IP nie jest zapisywany). Bez znaku, lokatora, logu i innych danych osobowych. Domyślnie włączone; wyłączenie w Ustawienia → Wersja (szczegóły: `docs/INSTRUKCJA-PL.md`, rozdział 3.2). Od 3.3.0 liczone jest też kliknięcie w link z kawą (samo kliknięcie i miejsce, ten sam wyłącznik). Strona liczy wejścia, kliknięcia „Pobierz” i w kawę bez ciasteczek.
 
 ## Licencja
 

@@ -829,7 +829,7 @@ $("bkNow").onclick=()=>send({cmd:"backupNow"});
 $("bkList").addEventListener("click",async e=>{const b=e.target.closest("[data-bk]");if(!b)return;if(await confirmBox(lx("cfRestT"),lx("cfRestD")+" "+b.dataset.bk))send({cmd:"backupRestore",value:b.dataset.bk,confirm:true})});
 
 // ---------------- Kontakt ----------------
-$("coffeeBtn").onclick=()=>send({cmd:"openUrl",value:window.coffeeURL()});
+$("coffeeBtn").onclick=()=>{coffeeHit();send({cmd:"openUrl",value:window.coffeeURL()})};
 $("ctMail").onclick=()=>{const s=$("ctSubj").value||"sTRXdr – uwagi",b=$("ctMsg").value||"";location.href="mailto:sq9tn.cq@gmail.com?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(b)};
 $("ctDiag").onclick=()=>send({cmd:"diagText"});
 

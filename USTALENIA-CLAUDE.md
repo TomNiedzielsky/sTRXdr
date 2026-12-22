@@ -80,6 +80,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   **Otwarte:** 2–3 nagrania SSB ze znakami od Tomka (czarna skrzynka → 💾 WAV → Dysk `sTRXdr`); tłumaczenia okna z kawą niesprawdzone przez rodzimych użytkowników.
 - **Strona – sekcja „Inne narzędzia” (prośba Tomka 22.12) – ZROBIONA w kodzie, NIE WGRANA. Decyzja Tomka 22.12: wgrać dopiero razem z oficjalnym wydaniem 3.3, nie wcześniej:** link w menu + 4 strony SQ9TN: `cw-sq9tn`, `sq9tn-cluster`,
   `feeder-trace-sq9tn`, `anteny`; pominięte `formneart` i `formnejuliagenerator` (nie krótkofalarskie). Nowa strona z narzędziem = dopisać kartę i adres w `netlify/lib/strona.test.mts`.
+- **Licznik kliknięć w kawę (prośba Tomka 22.12: „na stronie i w programie”) – ZROBIONY w kodzie, wgrać razem z 3.3:** miejsca strona/okno/program/telefon + kraj, bez numeru instalacji,
+  wspólny wyłącznik ze statystykami (`coffeehit.go`, karty ☕ w `/staty/`). Ekran PIN nie liczy. Instalator testowy 3.3.0 z 22.12 licznika NIE ma. Zanim strona zostanie wgrana, serwer odrzuca te zgłoszenia – przy wydaniu wgrać stronę od razu.
+- **Statystyki 17–22.12 (odczyt za zgodą Tomka):** 192 instalacje w 34 krajach (PL 41, US 26, GB 16), FT-710 113, IC-7300 33, 2 awarie; 1328 wejść, 685 „Pobierz”, połowa z Facebooka, Google 8. Hasło panelu: w historii rozmowy z 17.12, nie zapisywać w repo.
 - **Post na FB (22.12):** post o 3D (przejazd VFO przez 80 m) był bardzo popularny, też poza krótkofalowcami; propozycja kolejnego: „The Longest Nights of the Year” (80 m w dzień i w nocy w 3D).
   Kawy z zagranicy: zero, ale link Buy Me a Coffee w programie dopiero od 3.2.0 (20.12) – ocenić ok. miesiąc po 3.3; tytuł strony BMC do poprawienia przez Tomka.
   **3.3 do sprawdzenia przez Tomka:** asystent na żywym SSB (guzik, ⚙, napisy, podpisy), 🔔 na telefonie/zegarku/w aucie, S-metry 11–20 i proporcje okna ⧉, okno z kawą.

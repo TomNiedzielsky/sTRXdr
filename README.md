@@ -70,7 +70,7 @@ See [THIRD-PARTY.md](THIRD-PARTY.md). The FTDI libraries (`ftd2xx`, `LibFT4222`)
 
 ## Privacy
 
-Since 3.0.5 the program sends anonymous usage statistics once a day (random installation number, version, system, radio model, crash flag; the website adds the country code, the IP address is not stored). No call sign, locator, log or other personal data. On by default; turn off in Settings → Version (details: `docs/INSTRUKCJA-EN.md`, section 3.2). The download page counts visits and download clicks without cookies.
+Since 3.0.5 the program sends anonymous usage statistics once a day (random installation number, version, system, radio model, crash flag; the website adds the country code, the IP address is not stored). No call sign, locator, log or other personal data. On by default; turn off in Settings → Version (details: `docs/INSTRUKCJA-EN.md`, section 3.2). Since 3.3.0 a click on the coffee link is counted too (only the click and its place, same switch). The website counts visits, download clicks and coffee clicks without cookies.
 
 ## Licence
 

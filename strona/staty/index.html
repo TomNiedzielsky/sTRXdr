@@ -88,6 +88,8 @@ pre{white-space:pre-wrap;background:#0b0e12;border:1px solid var(--line);border-
     <div class="card"><h2>Skąd przychodzą (wejścia)</h2><div id="tSrc"></div></div>
     <div class="card"><h2>Kraj (wejścia na stronę)</h2><div id="tVc"></div></div>
     <div class="card"><h2>Kraj („Pobierz”)</h2><div id="tDc"></div></div>
+    <div class="card"><h2>☕ Kawa – gdzie kliknięto</h2><div id="tCp"></div><p class="mut small">Kliknięcie = ktoś otworzył stronę z kawą, nie wpłata. Z programu liczone od 3.3, tylko przy włączonych statystykach.</p></div>
+    <div class="card"><h2>☕ Kawa – kraj</h2><div id="tCc"></div></div>
     <div class="card wide"><h2>Pobrania z GitHub Releases (od początku)</h2><div id="tGh"></div></div>
   </div>
   <p class="mut small">Dane anonimowe: losowy numer instalacji, wersja, system, model radia, kraj (kod), znacznik awarii.
@@ -106,6 +108,7 @@ const radio=r=>RADIA[r]||(/^hamlib:/.test(r)?"Hamlib (model "+r.slice(7)+")":r==
 const OS={windows:"Windows",linux:"Linux",darwin:"macOS",android:"Android"};
 const sys=o=>{const[a,b]=String(o).split("_");return (OS[a]||a)+(b?" ("+b+")":"")};
 const ZRODLO={direct:"bezpośrednio (adres, zakładka, komunikator)",facebook:"Facebook / Messenger / Instagram",google:"Google",youtube:"YouTube",reddit:"Reddit",qrz:"QRZ.com",eham:"eHam",wyszukiwarka:"inna wyszukiwarka",github:"GitHub",strona:"z własnej strony"};
+const KAWA={strona:"strona www",okno:"okno z kawą w programie",program:"przyciski w programie",telefon:"telefon"};
 const PLIK={win:"Windows",linux:"Linux",mac:"macOS",android:"Android",wear:"Wear OS",pdf:"Instrukcja PDF"};
 
 // tabela z poziomym paskiem (wartość + udział)
@@ -126,6 +129,7 @@ function render(d){
     .map(([n,l])=>`<div class="card tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
   table("tVer",d.app.version);table("tRadio",d.app.radio,radio);table("tOs",d.app.os,sys);table("tCountry",d.app.country,kraj);table("tCrash",d.app.crashes);
   table("tFile",d.web.dlFile,f=>PLIK[f]||f,1);table("tSrc",d.web.visitSrc||[],z=>ZRODLO[z]||z,1);table("tVc",d.web.visitCountry,kraj,1);table("tDc",d.web.dlCountry,kraj,1);
+  table("tCp",d.web.coffeePlace||[],m=>KAWA[m]||m,1);table("tCc",d.web.coffeeCountry||[],kraj,1);
   renderGrowth(d);renderDaily(d);renderHours(d);
   $("tGh").innerHTML=d.github.length?"<table>"+d.github.map(r=>`<tr><td><b>${esc(r.tag)}</b> <span class="mut small">${esc(r.date)}</span><br><span class="mut small">${r.files.map(f=>esc(f[0])+": "+f[1]).join(" · ")}</span></td><td class="v">${r.total}</td></tr>`).join("")+"</table>"
     :'<span class="mut small">brak wydań na GitHubie (albo GitHub chwilowo nie odpowiada)</span>';

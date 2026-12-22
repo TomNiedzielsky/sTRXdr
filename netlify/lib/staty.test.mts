@@ -26,6 +26,8 @@ test("sygnały strony", () => {
   assert.equal(hitKey("dl", "win", undefined, now, "r2"), "web/2026-12-17/dl/win/-/h10-r2")
   assert.equal(hitKey("dl", "virus", "PL", now, "r3"), null)
   assert.equal(hitKey("x", "win", "PL", now, "r4"), null)
+  for (const m of ["strona", "okno", "program", "telefon"]) assert.equal(hitKey("coffee", m, "US", now, "k"), `web/2026-12-17/coffee/${m}/US/h10-k`)
+  assert.equal(hitKey("coffee", "inne", "US", now, "k"), null)
   assert.deepEqual(parseHitKey("web/2026-12-17/dl/mac/PL/r5"), { day: "2026-12-17", kind: "dl", file: "mac", country: "PL", hour: -1 })
 })
 

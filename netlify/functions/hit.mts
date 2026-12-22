@@ -1,4 +1,5 @@
-// hit.mts: licznik strony strxdr.netlify.app – wejście („visit”) albo kliknięcie „Pobierz” („dl” + rodzaj pliku).
+// hit.mts: licznik strony strxdr.netlify.app – wejście („visit”), kliknięcie „Pobierz” („dl” + rodzaj pliku) albo
+// kliknięcie w kawę („coffee” + miejsce: strona, okno, program, telefon – trzy ostatnie wysyła program, src/coffeehit.go).
 // Wejście może nieść źródło: „visit:<host strony, z której ktoś przyszedł>” (bez adresu, sam host).
 // Wywoływane przez navigator.sendBeacon ze strona/index.html. Bez ciasteczek, bez IP: tylko dzień, rodzaj i kod kraju (np. PL).
 import type { Config, Context } from "@netlify/functions"

@@ -216,6 +216,8 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		if v := m.Value; c.Local && (v == "yes" || v == "no") {
 			setConfig(func(cc *Config) { cc.Thanks, _ = verSeries(Version) })
 		}
+	case "coffeeHit": // 3.3.0: klik w kawę – anonimowy licznik (coffeehit.go), także z telefonu
+		go coffeeHit(m.Value)
 	case "pskrGet": // 3.2.0: kto mnie słyszy (pskr.go)
 		reply(jsonMsg(pskr.msg()))
 	case "pskrCfg":

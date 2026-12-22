@@ -75,6 +75,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Sweep S-metra, SWR sweep | `sweep.go`, `swr.go`; UI `web/sweepui.js` |
 | Auto-aktualizacja | `updater*.go`; UI `web/update.js`, `web/updask.js` |
 | Słowo od autora z pytaniem o kawę (automatycznie w każdej nieparzystej wersji 3.3, 3.5…; Tak/Nie = do następnej nieparzystej, Później = przy następnym starcie) | `thanks.go` (kiedy pokazać), `web/thanks.js`, `Config.Thanks`, polecenie `thanksCfg` w `cmdx.go`; testy `thanks_test.go`, `testdata/thanks_test.js` |
+| Licznik kliknięć w kawę (3.3.0: strona, okno, program, telefon; wyłącznik wspólny ze statystykami) | `coffeehit.go` (polecenie `coffeeHit`), `window.coffeeHit` w `web/supporters.js`; strona: `netlify/lib/staty.mts` (`COFFEE`), karty w `strona/staty/`; testy `coffeehit_test.go`, `testdata/coffee_test.js` |
 | Anonimowe statystyki (3.0.5) | `stats.go` (raz na dobę, `Config.Stats`, polecenie `statsCfg`); UI `web/stats.js` |
 | Dziennik, diagnostyka, awarie, watchdog | `applog.go`, `diag.go`, `logi.go`, `crashlog.go`, `hang.go` |
 | Okno programu (Chrome) | `window*.go`, `hidden*.go` |

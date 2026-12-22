@@ -27,6 +27,7 @@ export function summarize(appKeys: string[], webKeys: string[], days: string[]) 
   const hits = webKeys.map(parseHitKey).filter((h) => days.includes(h.day))
   const visits = hits.filter((h) => h.kind === "visit")
   const dls = hits.filter((h) => h.kind === "dl")
+  const coffee = hits.filter((h) => h.kind === "coffee")
 
   return {
     days,
@@ -46,6 +47,9 @@ export function summarize(appKeys: string[], webKeys: string[], days: string[]) 
       visitCountry: tally(visits.map((h) => h.country)),
       visitSrc: tally(visits.map((h) => h.file).filter((f) => f !== "-")),
       dlCountry: tally(dls.map((h) => h.country)),
+      coffeeDaily: days.map((d) => coffee.filter((h) => h.day === d).length),
+      coffeePlace: tally(coffee.map((h) => h.file)),
+      coffeeCountry: tally(coffee.map((h) => h.country)),
     },
   }
 }
@@ -58,10 +62,10 @@ export function releasesSummary(rel: any[]) {
   })
 }
 
-// licznik dzienny: wiersze od najnowszego dnia – wejścia, „Pobierz”, nowe instalacje (pierwszy raz w statystykach),
+// licznik dzienny: wiersze od najnowszego dnia – wejścia, „Pobierz”, kliki w kawę, nowe instalacje (pierwszy raz w statystykach),
 // działające instalacje. Wejście: wynik summarize() i growth().newDaily dla tych samych dni.
 export function dailyRows(s: ReturnType<typeof summarize>, newDaily: number[]) {
   return s.days
-    .map((day, i) => ({ day, visits: s.web.visitsDaily[i], dl: s.web.dlDaily[i], newApp: newDaily[i] || 0, app: s.app.daily[i] }))
+    .map((day, i) => ({ day, visits: s.web.visitsDaily[i], dl: s.web.dlDaily[i], coffee: s.web.coffeeDaily[i], newApp: newDaily[i] || 0, app: s.app.daily[i] }))
     .reverse()
 }
