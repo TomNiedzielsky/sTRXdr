@@ -31,7 +31,7 @@ Po każdej ważnej decyzji Tomasza dopisz ją do `USTALENIA-CLAUDE.md`. Ten plik
 - Szerokie przeszukiwanie albo długie logi zlecaj subagentowi (Explore), żeby wróciło samo podsumowanie.
 - Przy zmianie tematu proponuj Tomaszowi `/clear` (zapisane ustalenia zostaną w plikach).
 
-## Mapa programu (stan 3.2.0)
+## Mapa programu (stan 3.3.0)
 
 Backend Go w `src/` (pakiet `main`, moduł `sq9tn/strxdr`), interfejs WWW wbudowany z `src/web/`,
 wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w trybie `--app`.
@@ -88,7 +88,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Wear OS | `android/wear` |
 | Instrukcje dla użytkownika | `docs/INSTRUKCJA-PL.md`, `docs/INSTRUKCJA-EN.md` |
 | Dokumentacja techniczna | `docs/ARCHITEKTURA.md`, `docs/MAPA-FUNKCJI.md` (CAT/CI-V modeli), `docs/ANALIZA.md` (oś widma), `docs/SCU-LAN10.md` |
-| Strona strxdr.netlify.app | `strona/` (statyczna; pliki do pobrania nie w repo); funkcje statystyk `netlify/functions/` (`stats.mts`, `hit.mts`, `panel.mts`), reguły `netlify/lib/staty.mts`, `zestawienie.mts`; prywatne statystyki `strona/staty/` (w kodzie tylko odcisk SHA-256 hasła); `netlify.toml` |
+| Strona strxdr.netlify.app | `strona/` (statyczna; pliki do pobrania nie w repo; sekcja „Inne narzędzia” = inne strony SQ9TN); funkcje statystyk `netlify/functions/` (`stats.mts`, `hit.mts`, `panel.mts`), reguły `netlify/lib/staty.mts`, `zestawienie.mts`; prywatne statystyki `strona/staty/` (w kodzie tylko odcisk SHA-256 hasła); `netlify.toml` |
 | Testy automatyczne GitHub | `.github/workflows/testy.yml` |
 | Lista kontrolna wydania | `docs/WYDANIE.md` |
 

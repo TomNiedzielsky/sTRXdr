@@ -56,7 +56,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **3.3 „Asystent fonii” – KOD GOTOWY 21.12 (prośba Tomka: „zrób wszystko do 3.3, jutro będziemy budować”); wersja w kodzie nadal 3.2.0, nic nie budowane.**
+- **3.3 „Asystent fonii” – KOD GOTOWY 21.12, wersja testowa zbudowana 22.12.**
   Guzik 🗣 włącz/wyłącz + ⚙ ustawienia na dole (decyzja Tomka 21.12), znaki z mowy, napisy w czarnej skrzynce, podpisy stacji na wykresie/3D,
   lista znaków 🔔 (PC, telefon, zegarek, auto). DXCC pominięte. Zasady: pewny znak sam podpisuje stację, do logu tylko po kliknięciu (auto = opcja, domyślnie wył.);
   po starcie zawsze wyłączony; klik w powiadomienie przestraja, więc jest u góry, z dala od PTT. Sprawdzone w Chromium z podstawionym whisperem.
@@ -70,16 +70,18 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 - **S-metry ze szkłem (Tomek 21.12: „biorę wszystkie”) – ZROBIONE:** 10 nowych stylów 11–20 (`web/smglass.js`), stare 1–10 bez zmian. Osobne okno S-metra
   trzyma proporcje miernika („ma być proporcjonalne, bez skalowania”): po zmianie rozmiaru drugi wymiar dopasowuje się sam (`smSnap` w `web/smwin.js`).
 
-- **STAN 22.12.2026 (przed `/clear`) – TU ZACZNIJ:** cały zakres 3.3 jest na gałęzi `claude/amazing-gates-uh7sos` (wypchnięta, `main` bez zmian): asystent fonii,
-  lista znaków, S-metry 11–20, okno z kawą + wcześniejsze poprawki po 3.2.0 (PTT a jasność 3D, 3D i zestawy, czarna skrzynka, okno S-metra, Winlink/karta,
-  Firefox `sinkout`, IC-7610 SUB, wspierający). Testy Go i JS przechodzą; **na radiu nic niesprawdzone, wersja w kodzie nadal 3.2.0, nic nie budowane.**
-  **Następny krok:** zapytałem o budowę wersji testowej Windows dla Tomka (Dysk `sTRXdr/Wersje testowe/X.Y.Z`) – jeszcze nie odpowiedział; czekać na „budujemy”.
-  Uwaga na numer: przy 3.2.x okno z kawą się NIE pokaże (parzysta) – żeby Tomek je zobaczył, testowa musi mieć numer 3.3.x.
-  Przy budowie: wersja, „Co nowego”, instrukcje na 3.3 + PDF, `docs/ARCHITEKTURA.md` (nowe pliki: `fonia.go`, `phonetic.go`, `watch.go`, `thanks.go`, `smglass.js`).
-  **Otwarte:** Tomek ma dać 2–3 nagrania SSB ze znakami (czarna skrzynka → 💾 WAV → Dysk `sTRXdr`) do strojenia rozpoznawania; tłumaczenia okna z kawą są
-  moje, niesprawdzone przez rodzimych użytkowników; instalator Windows ma tylko PL/EN (na 3.3 wystarczy – moja rekomendacja).
-  **Testy bywają niestabilne:** 22.12 jeden pełny przebieg Go nie przeszedł (nazwy testu nie zapisałem), dwa następne tak. Pewne: `TestDemoSetAndModeConf` i `TestCWSendNoTX1`
-  zawodzą, gdy uruchomić tylko część testów (`-run '^Test[A-D]'`), także na kodzie sprzed zmian – testy przeszkadzają sobie przez wspólne ustawienia. Do naprawy przed budową.
+- **STAN 22.12.2026 – TU ZACZNIJ: 3.3.0 WERSJA TESTOWA ZBUDOWANA (tylko Windows, „budujemy wersję testową 3.3 dla Windows”).**
+  Gałąź `claude/amazing-gates-uh7sos`, `main` bez zmian. Instalator: `paczka/sTRXdr-3.3.0-setup.exe`, Dysk `sTRXdr/Wersje testowe/3.3.0` (`.czesc0-2`, skleić na PC).
+  Zakres: asystent fonii, lista znaków, S-metry 11–20, okno z kawą + poprawki po 3.2.0 (PTT a jasność 3D, 3D i zestawy, czarna skrzynka, okno S-metra,
+  Winlink/karta, Firefox `sinkout`, IC-7610 SUB, wspierający). „Nowości” i numery w instrukcjach PL/EN oraz `docs/ARCHITEKTURA.md` już na 3.3.0; **PDF nie zrobione** (przy wydaniu).
+  Okno z kawą sprawdzone na żywo w Chromium (pokazuje się, po „Nie” nie wraca). **Na radiu nic niesprawdzone.** Linux/macOS/Android/Wear nie budowane.
+  **Niestabilne testy naprawione 22.12 (błędy były w testach, nie w programie):** ustawienia FT8 zostawiane przez `TestDigitalModesSetPL000`, ślad po PTT przed
+  `TestHamlibSwitchFT710`, folder danych i za krótki czas w `TestFM10*`. `TestCWSendNoTX1` nie udało się już wywołać.
+  **Otwarte:** 2–3 nagrania SSB ze znakami od Tomka (czarna skrzynka → 💾 WAV → Dysk `sTRXdr`); tłumaczenia okna z kawą niesprawdzone przez rodzimych użytkowników.
+- **Strona – sekcja „Inne narzędzia” (prośba Tomka 22.12) – ZROBIONA w kodzie, NIE WGRANA (czeka na „OK”):** link w menu + 4 strony SQ9TN: `cw-sq9tn`, `sq9tn-cluster`,
+  `feeder-trace-sq9tn`, `anteny`; pominięte `formneart` i `formnejuliagenerator` (nie krótkofalarskie). Nowa strona z narzędziem = dopisać kartę i adres w `netlify/lib/strona.test.mts`.
+- **Post na FB (22.12):** post o 3D (przejazd VFO przez 80 m) był bardzo popularny, też poza krótkofalowcami; propozycja kolejnego: „The Longest Nights of the Year” (80 m w dzień i w nocy w 3D).
+  Kawy z zagranicy: zero, ale link Buy Me a Coffee w programie dopiero od 3.2.0 (20.12) – ocenić ok. miesiąc po 3.3; tytuł strony BMC do poprawienia przez Tomka.
   **3.3 do sprawdzenia przez Tomka:** asystent na żywym SSB (guzik, ⚙, napisy, podpisy), 🔔 na telefonie/zegarku/w aucie, S-metry 11–20 i proporcje okna ⧉, okno z kawą.
   **Z wcześniejszych poprawek do sprawdzenia:** (1) PTT na SSB: 3D nie jaśnieje, brak grubej linii; (2) 3D → Skala głębi **AUTO-HOLD** (u niego może być zapisana „Stała” –
   przełączyć ręcznie), 4 zestawy 3D, „Góry”; (3) 4 zestawy audio (AUDIO → Import); (4) czarna skrzynka gra (stare guziki u niego nie działały,
