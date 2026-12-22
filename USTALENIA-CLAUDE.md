@@ -56,6 +56,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
+- **DECYZJA TOMKA 22.12: ASYSTENT FONII PORZUCONY** – u niego w wersji testowej nie działa w ogóle; nie pracujemy nad nim, nie prosić o nagrania SSB.
+  Do ustalenia z Tomkiem: usunięcie z programu przed oficjalną 3.3 (lista znaków 🔔 jest osobna, może zostać). Niżej opis historyczny:
 - **3.3 „Asystent fonii” – KOD GOTOWY 21.12, wersja testowa zbudowana 22.12.**
   Guzik 🗣 włącz/wyłącz + ⚙ ustawienia na dole (decyzja Tomka 21.12), znaki z mowy, napisy w czarnej skrzynce, podpisy stacji na wykresie/3D,
   lista znaków 🔔 (PC, telefon, zegarek, auto). DXCC pominięte. Zasady: pewny znak sam podpisuje stację, do logu tylko po kliknięciu (auto = opcja, domyślnie wył.);
