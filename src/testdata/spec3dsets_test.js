@@ -29,6 +29,9 @@ assert.strictEqual(s3SetLabel("calm", true), "Spokojna fonia"); assert.strictEqu
 assert.strictEqual(s3SetDesc("SQ9TN 19.12", true), "");
 // gotowy zestaw = domyślne + różnica (np. „Gęste pasmo” wraca do domyślnej głębi siatki), własny bez zmian
 assert.strictEqual(s3Full("busy", S3SETS0.busy, S3D0).s3Grid, S3D0.s3Grid);
+// gotowe zestawy nie zmieniają koloru VFO wybranego przez użytkownika; własny zestaw kolor pamięta
+for (const k in S3SETS0) { const u = { s3VfoC: "#123456" }; s3Load(u, s3Full(k, S3SETS0[k], S3D0), S3D0); assert.strictEqual(u.s3VfoC, "#123456", k); assert.ok("s3Depth" in u) }
+{ const u = { s3VfoC: "#123456" }; s3Load(u, s3Full("moj", { s3VfoC: "#abcdef" }, S3D0), S3D0); assert.strictEqual(u.s3VfoC, "#abcdef") }
 const mine = { s3Depth: 5 }; assert.strictEqual(s3Full("moj", mine, S3D0), mine);
 // skala głębi: domyślnie AUTO-HOLD (decyzja Tomka 21.12), krótkie nazwy opcji z dymkiem
 const sc = S3OPT.find(p => p.k === "s3Scale"); assert.strictEqual(sc.d, "hold");

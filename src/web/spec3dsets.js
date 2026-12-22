@@ -7,8 +7,8 @@
 // różnica względem wartości domyślnych – przy wczytaniu reszta wraca do domyślnych (s3Full), więc obraz zawsze ten sam.
 const S3SETS0={
  calm:{s3Scale:"hold",s3Glue:60,s3Ttl:60,s3VfoBw:"slab"},
- tunnel:{s3Scale:"hold",s3Depth:85,s3Persp:0.5,s3Cy:-10,s3CxV:"vfo",s3Grid:35,s3GridR:30,s3GridV:40,s3GridZ:6,s3SmS:"on",s3VfoBw:"rx",s3VfoC:"#38e8ff",s3Fx:"ice"},
- flight:{s3Scale:"hold",s3Depth:60,s3Persp:0.35,s3Cy:-60,s3CxV:"fix",s3Cx:50,s3Mtn:30,s3Far:50,s3Pt:1.6,s3Graph:"off",s3VfoF:"on",s3VfoC:"#ff4d3d",s3Fx:"fire"},
+ tunnel:{s3Scale:"hold",s3Depth:85,s3Persp:0.5,s3Cy:-10,s3CxV:"vfo",s3Grid:35,s3GridR:30,s3GridV:40,s3GridZ:6,s3SmS:"on",s3VfoBw:"rx",s3Fx:"ice"},
+ flight:{s3Scale:"hold",s3Depth:60,s3Persp:0.35,s3Cy:-60,s3CxV:"fix",s3Cx:50,s3Mtn:30,s3Far:50,s3Pt:1.6,s3Graph:"off",s3VfoF:"on",s3Fx:"fire"},
  busy:{s3Scale:"fix",s3Rng:40,s3Depth:40,s3Thr:15,s3Ttl:10,s3Glue:0,s3Up:0.2,s3Down:0.1,s3Pt:1,s3VfoBw:"line",s3VfoW:3,s3VfoA:70,s3Lbl:"on",s3Fx:"spark"},
  // zestaw Tomka (SQ9TN) 19.12.2026 – „te ustawienia też fajne”
  "SQ9TN 19.12":{s3Depth:39,s3Persp:0.31,s3Cx:56,s3Cy:55,s3Row:0.5,s3Pt:1.06,s3Bri:1.6,s3Thr:27,s3Sig:2.3,s3Sm:0,s3Gap:3,s3Edge:2,
@@ -24,8 +24,9 @@ const S3SETSN={
 // s3SetLabel: nazwa zestawu do listy; s3SetDesc: opis (pusty dla zestawów bez opisu)
 function s3SetLabel(k,pl){const n=S3SETSN[k];return n?(pl?n.n:n.ne):k}
 function s3SetDesc(k,pl){const n=S3SETSN[k];return n?(pl?n.o:n.oe):""}
-// s3Full: zestaw gotowy = wartości domyślne + różnica; zestaw użytkownika bez zmian
-function s3Full(k,set,d0){return k in S3SETS0?Object.assign({},d0,set):set}
+// s3Full: zestaw gotowy = wartości domyślne + różnica, bez koloru VFO (22.12: kolor wybrany przez użytkownika zostaje – pytanie Tomka
+// „czemu te kolory się zmieniają”); zestaw użytkownika bez zmian, z kolorem
+function s3Full(k,set,d0){if(!(k in S3SETS0))return set;const o=Object.assign({},d0,set);delete o.s3VfoC;return o}
 // s3Snap: bieżące ustawienia 3D (klucze z tabeli domyślnych d0) – brak w P = wartość domyślna
 function s3Snap(p,d0){const o={};for(const k in d0)o[k]=p[k]!==undefined?p[k]:d0[k];return o}
 // s3Load: kopiuje do p tylko znane klucze (z d0) o tym samym typie; zwraca liczbę przepisanych

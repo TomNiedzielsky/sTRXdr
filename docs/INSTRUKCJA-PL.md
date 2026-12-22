@@ -11,7 +11,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 - **🔔 Lista znaków** — powiadomienie na komputerze, w telefonie, na zegarku i w Android Auto, gdy stacja z listy pojawi się w Clusterze (13.8).
 - **Czarna skrzynka** — nowy odtwarzacz pod jednym dużym guzikiem: wykres, przewijanie, wolniejsze odtwarzanie, pętla, zapis WAV (15).
 - **S-metr** — 10 nowych stylów ze szklaną szybką oraz osobne okno S-metra (⧉) z PO / SWR / ALC / COMP (11, 12.7).
-- **Widmo 3D** — nowa siatka głębi zgodna z perspektywą, obraz nie jaśnieje przy nadawaniu, AUTO-HOLD domyślnie, gotowe zestawy 3D i audio (12.6, 13.2).
+- **Widmo 3D** — nowa siatka głębi zgodna z perspektywą, obraz nie jaśnieje przy nadawaniu, AUTO-HOLD domyślnie, gotowe zestawy 3D i audio; rozdział 12.6 napisany od nowa, z podpisanymi obrazkami i pomysłami do wypróbowania (12.6, 13.2).
 - **Winlink** — karta dźwiękowa radia wybierana z listy (17.7).
 - **IC-7610** — przełącznik odbiornika **MAIN | SUB** (11).
 - **Firefox** — wybór karty odsłuchu i modulacji działa także w tej przeglądarce (29.1).
@@ -566,29 +566,75 @@ Na widmie: **czerwony kursor** = częstotliwość VFO; **jaśniejsze pole przy k
 - **Zeruj wygląd** — przycisk przywracający **wszystkie** kolory i ustawienia wyglądu do fabrycznych (ciemny motyw, domyślne tło, akcent i Peak Hold). Nie rusza ustawień radia, audio ani logu. Gdy „popsujesz kolory” — to jest pierwszy krok (28.11).
 - Przełączniki **PL / ENG** i **motyw ciemny / jasny** są w oknie głównym; wygląd zapamiętuje się na stałe razem z ustawieniami.
 
-### 12.6 Widmo 3D (3.1)
+### 12.6 Widmo 3D
 
-Przycisk **3D** na pasku nad widmem (obok CENTER/FIX) zamienia wodospad na przestrzenny obraz pasma. Najlepiej sprawdza się na **SSB (fonia)**.
+Przycisk **3D** na pasku nad widmem (obok CENTER/FIX) zamienia wodospad na przestrzenny obraz pasma. **Siła sygnału = głębia**: mocne stacje stoją blisko, słabe w tle. Najlepiej wygląda na **SSB (fonia)**. Niczego nie da się tu zepsuć: ustawienia 3D zmieniają tylko obraz, a **Zeruj** przywraca wygląd domyślny.
 
-- **Jak czytać:** u góry zostaje mały wykres widma, a pod nim sygnały „spadają” w czasie w dół. **Siła sygnału = głębia**: silne stacje wychodzą do przodu, słabe zostają w tle. Cała stacja leży na jednej głębokości, więc łatwo porównać, która jest mocniejsza.
-- **Płaszczyzna VFO** — półprzezroczysta tafla w miejscu, gdzie słuchasz. W oknie ⚙ 3D: **kolor** (pełna paleta), grubość, przezroczystość, a opcja **„VFO – kształt: pasmo odbioru”** (bursztynowa, 12 px) robi z niej taflę szkła o szerokości filtra odbiornika (np. 3,2 kHz) — z delikatną ramką albo bez. Ustawienie **„tafla”** (domyślne) daje ścianę szkła w głąb przy samej kresce VFO, grubą jak suwak „VFO – grubość”. Tafla leży po stronie VFO, z której słuchasz: na **LSB w lewo**, na **USB w prawo**. **Dalsza krawędź** szkła ma osobny kolor (domyślnie biały, do wyboru: „VFO – kolor dalszej krawędzi szklanej tafli”), żeby od razu było widać głębię bryły.
-- **Pasek 3D** (pojawia się po włączeniu 3D): głębia, próg, wygląd VFO, efekt w paśmie odbiornika (ogień / lód / iskry).
-- **⚙ 3D — Regulacje 3D:** wszystkie ustawienia w jednym oknie, z wartością przy każdym suwaku. Najważniejsze:
-  - **Grupy i zestawy** (3.2): ustawienia są w grupach (Głębia i perspektywa, Obraz, Stacje, VFO, Siatka i efekty). **Zestawy**: **Zapisz** (nazwa, domyślnie data UTC), **Wczytaj** z listy, 🗑 usuń; zestaw pamięta wszystkie ustawienia 3D, także schowane. Na liście są gotowe zestawy, każdy z krótkim opisem pod listą: **Spokojna fonia** (SSB, wstęgi stoją w miejscu), **Tunel DX** (mocna perspektywa, siatka, skala S), **Lot nad pasmem** (samo 3D, siła stacji także jako wysokość), **Gęste pasmo** (zawody, CW, FT8 – szybka reakcja) i **SQ9TN 19.12**. **Zeruj** wraca do ustawień domyślnych. Wiersz **Pliki**: **⤒ Eksport** zapisuje bieżące ustawienia 3D do pliku **.sTRXdr** (data UTC + opis), **⤓ Import** wczytuje zestaw z listy, **📁** otwiera folder `zestawy-widma` — tu wrzuć plik od kolegi albo pobrany ze strony. Pliki widma i audio program rozpoznaje sam: zestaw widma nie wczyta się w AUDIO i odwrotnie.
-  - **Górny wykres w 3D → ukryj**: widmo 3D zajmuje całą wysokość. Wtedy na górze VFO stoi ramka z częstotliwością (opcja **Częstotliwość nad VFO**, wł./wył.).
-  - **Znaki Clustera** (domyślnie wł.) są przyklejone do swojej wstęgi; gdy wstęgi nie widać, stoją na samej górze wodospadu. Kliknięcie znaku stroi radio na częstotliwość i emisję korespondenta.
-  - **Obrazek na górze okna** (3.2): schemat 3D — przeciągnij **kropkę** (punkt zbiegu; w bok = tryb „stały”, podwójne kliknięcie = znowu „za VFO”), **kwadracik** na rogu przodu albo **kółko myszy** = głębia. Okno pokazuje tylko ustawienia, które naprawdę zmieniają obraz; rzadko używane są schowane i zachowują swoją wartość.
-  - **Skala głębi** — **AUTO-HOLD** (domyślnie): przez 10 s program mierzy najsilniejszą stację, potem trzyma tę miarkę, więc wstęgi stoją na swoich głębokościach i wykorzystują całą głębię; nadawanie jej nie kasuje, nowy pomiar jest po zmianie pasma albo dużym przestrojeniu. **Stała**: głębokość wstęgi zależy tylko od siły tej stacji, więc wstęgi nie pływają, gdy w paśmie odezwie się ktoś mocniejszy; suwak **„Zakres głębi”** = jak mocna stacja stoi już na samym przodzie. **AUTO** = jak dawniej: przód = najsilniejsza stacja w widmie.
-  - **Sklejanie wstęg** — łączy porwaną mowę SSB w jedną ciągłą wstęgę (domyślnie 50 wierszy),
-  - **Pamięć stacji** — jak długo program pamięta stację, która na chwilę ucichła (wraca na tę samą głębokość),
-  - **Próg** — korekta progu; poziom szumu program i tak dobiera sam (AUTO),
-  - **Siatka głębi**, **Skala S-metra** (stała skala S1…S9+60; dwie linijki, lewa i jej lustrzane odbicie po prawej, ten sam znak S łączy pozioma linia; linia w kolorze z opcji **Skala S – kolor linii** pokazuje wskazanie S-metra, czyli to, co radio odbiera teraz), **Głębia — co stoi w miejscu** (tył / przód),
-  - **Ctrl + przeciągnięcie myszą** po widmie przesuwa punkt zbiegu (perspektywę).
-  - **Punkt zbiegu – tryb**: domyślnie **za VFO** — perspektywa zbiega się na linii VFO, więc stacja dostrojona na wykresie leży w tafli VFO na każdej głębokości, także przy brzegach widma w trybie FIX. **Stały** = położenie z suwaka „Punkt zbiegu – poziomo (%)” (i z Ctrl + myszy).
-  - **Zeruj** — wraca do ustawień domyślnych (dobranych pod SSB), **Kopiuj ustawienia** — tekst do wysłania autorowi.
-- Znaki z **DX Clustera** są na małym wykresie u góry — kliknięcie stroi VFO.
+![Widmo 3D — co jest czym](zrzuty/pl-3d.png)
 
-**Każda opcja okna Regulacje 3D — w jednym zdaniu:**
+| Nr | Co to jest |
+|---|---|
+| **1** | Przycisk **3D** — włącza i wyłącza widok. |
+| **2** | **⚙ 3D** — okno Regulacje widma 3D (pojawia się po włączeniu 3D). |
+| **3** | Mały wykres widma z częstotliwościami. Klik w wykres albo w obraz 3D stroi radio jak zwykle. |
+| **4** | **Mocna stacja** — szeroka wstęga blisko Ciebie, zasłania to, co za nią. |
+| **5** | **Słaba stacja** — węższa wstęga daleko w tle. |
+| **6** | **Tafla VFO** — tu słuchasz: na **LSB** na lewo od częstotliwości, na **USB** na prawo. |
+| **7** | **Siatka głębi** — ściana z tyłu i podłoga; linie idą w głąb tak samo jak wstęgi (domyślnie wyłączona). |
+| **8** | **Skala S-metra** S1…S9+60 w głębi; kolorowa linia = to, co S-metr radia pokazuje teraz (domyślnie wyłączona). |
+| **9** | **Znak z DX Clustera** przy swojej wstędze; klik stroi radio na częstotliwość i emisję tej stacji. Gdy wstęgi nie widać, znak stoi na samej górze. |
+
+Najnowszy sygnał jest na górze, starszy zjeżdża w dół. Cała wstęga stacji leży na jednej głębokości, więc od razu widać, kto jest mocniejszy.
+
+**Szybki start**
+
+1. Ustaw pasmo z kilkoma stacjami SSB, np. 40 albo 80 m wieczorem, i kliknij **3D**.
+2. Poczekaj ok. 10 s — program mierzy w tym czasie najsilniejszą stację (AUTO-HOLD), potem wstęgi stoją spokojnie na swoich miejscach.
+3. Kliknij **⚙ 3D**, wybierz zestaw z listy i naciśnij **Wczytaj**.
+4. Ustaw **Siatka głębi** na ok. 40 i **Skala S-metra** na „wł.” — głębię widać wtedy najlepiej.
+
+**Gotowe zestawy — od nich zacznij zabawę**
+
+![Widmo 3D — gotowe zestawy](zrzuty/pl-3d-zestawy.png)
+
+| Zestaw | Do czego |
+|---|---|
+| **Spokojna fonia** | Codzienne słuchanie SSB: wstęgi stoją w miejscu, przerwy w mowie są sklejone. |
+| **Tunel DX** | Mocna perspektywa, siatka i skala S: słabe DX-y daleko w tunelu, lokalne stacje tuż przed Tobą. |
+| **Lot nad pasmem** | Samo 3D na całą wysokość; siła stacji to także wysokość „gór”. Efektowne przy powolnym strojeniu przez całe pasmo. |
+| **Gęste pasmo** | Zawody, CW, FT8: szybka reakcja, każda stacja osobno. |
+| **SQ9TN 19.12** | Ustawienia autora programu. |
+
+Gotowy zestaw nie zmienia wybranego przez Ciebie koloru VFO.
+
+**Wypróbuj też:**
+
+- **Ctrl + przeciągnięcie myszą** po widmie — oglądasz pasmo z boku, z góry albo z dołu.
+- **Górny wykres w 3D → ukryj** — 3D na całą wysokość, z częstotliwością nad VFO.
+- **WODOSPAD ×2 / ×3** na pasku nad widmem — dłuższe, wyraźniejsze wstęgi.
+- **VFO – kształt → pasmo odbioru** — tafla szkła dokładnie tak szeroka jak filtr odbiornika.
+- **Efekt w paśmie RX** — ogień, lód albo iskry w miejscu, którego słuchasz.
+- **Góry** ok. 20–30 — wstęgi dostają fakturę i wysokość.
+- **⧉** na końcu paska — widmo w osobnym oknie albo na pełnym ekranie drugiego monitora (12.7).
+- Przejedź VFO przez całe pasmo i nagraj ekran — taki film dobrze pokazuje pasmo znajomym.
+
+**Okno Regulacje widma 3D (⚙ 3D)**
+
+![Regulacje widma 3D](zrzuty/pl-3d-okno.png)
+
+- **Obrazek na górze** to schemat sceny. Przeciągnij **kropkę** (punkt zbiegu perspektywy; w bok = tryb „stały”, podwójne kliknięcie = znowu „za VFO”), a **kwadracikiem** na rogu albo **kółkiem myszy** ustaw głębię. Pionowa kreska pokazuje, gdzie stoi **VFO**, a nie środek widma — w trybie FIX i HOLD może więc być z boku.
+- **Zapisz** zapamiętuje ustawienia pod nazwą **w programie** (lista Zestawy). Pliku w folderze wtedy nie ma. **⤒ Eksport** tworzy **plik .sTRXdr**, który możesz wysłać koledze; **📁** otwiera folder `zestawy-widma` z tymi plikami, a **⤓ Import** wczytuje plik z tego folderu. Pliki widma i audio program rozpoznaje sam.
+- **Zeruj** wraca do ustawień domyślnych, **Kopiuj ustawienia** daje tekst do wysłania autorowi. 🗑 usuwa własny zestaw z listy.
+
+**Częste pytania**
+
+- **Dlaczego mocna stacja stoi z tyłu?** Bliżej jest zawsze mocniejsza. W trybie AUTO-HOLD miarka pochodzi jednak z pierwszych 10 s, a wstęga zmienia głębokość powoli, żeby obraz nie pływał. Jeśli warunki się zmieniły, przełącz **Skala głębi** na kilka sekund na **AUTO** i z powrotem na **AUTO-HOLD** — program zmierzy pasmo od nowa. Nowy pomiar rusza też po zmianie pasma i dużym przestrojeniu; nadawanie go nie kasuje.
+- **Czym różnią się skale głębi?** **AUTO-HOLD** (domyślnie): pomiar przez 10 s, potem stała miarka. **AUTO**: przód = najsilniejsza stacja w tej chwili, wstęgi mogą się przesuwać, gdy odezwie się ktoś mocniejszy. **Stała**: liczy się tylko siła danej stacji; suwak **Zakres głębi** mówi, jak mocna stacja stoi na samym przodzie.
+- **Widać za dużo szumu albo za mało stacji.** Przesuń **Próg – korekta**: wyżej = czyściej, niżej = więcej słabych stacji.
+- **Wstęgi są poszarpane.** Zwiększ **Sklejanie wstęg** i **Pamięć stacji**. Na CW i FT8 odwrotnie — zmniejsz je albo wczytaj „Gęste pasmo”.
+- **Przycisk 3D nie działa.** 3D wymaga karty graficznej z **WebGL2** (ma ją każdy współczesny komputer). Przy widmie ze **sweepu S-metrem** 3D jest niedostępne.
+
+**Każda opcja okna — w jednym zdaniu:**
 
 | Opcja | Co robi |
 |---|---|
@@ -618,7 +664,6 @@ Przycisk **3D** na pasku nad widmem (obok CENTER/FIX) zamienia wodospad na przes
 | **Efekt w paśmie RX** | Ozdobny efekt (ogień, lód, iskry) w paśmie, którego słuchasz. |
 | **Zestawy / Pliki / Zeruj / Kopiuj ustawienia** | Zapis i wczytanie własnych ustawień, wymiana plików z kolegami, powrót do domyślnych, tekst ustawień dla autora. |
 
-- 3D wymaga karty graficznej z **WebGL2** (każdy współczesny komputer). Przy widmie ze **sweepu S-metrem** 3D jest niedostępne.
 
 ---
 
@@ -651,6 +696,7 @@ Przycisk **3D** na pasku nad widmem (obok CENTER/FIX) zamienia wodospad na przes
 - **DNR radia** z regulacją poziomu (funkcja radia, dostępna też tutaj).
 - **Zestaw audio** (od 3.2.0) — przyciski na dole zakładki AUDIO (wiersz „Zestaw audio”): **⤒ Eksport** zapisuje bieżące ustawienia filtrów programu do pliku **.sTRXdr** (program sam wpisuje datę i godzinę UTC, możesz dopisać opis, np. pasmo, emisję, znak); **⤓ Import** pokazuje listę zestawów i wczytuje wybrany; na górze listy są 4 gotowe (★) z opisem działania: **Czysta fonia**, **DX w szumie**, **Naturalny dźwięk**, **CW wąsko** (gotowy zestaw nie zmienia wzmocnienia wejścia, podbicia ani miksu); **📁** otwiera folder zestawów (`zestawy-audio` w folderze danych programu). Plik .sTRXdr od kolegi wystarczy wrzucić do tego folderu. Zestaw zawiera tylko filtry programu — bez ustawień radia (RF, SQL, DNR), więc pasuje do każdego radia.
 - **NR spektralny**, **BPF** (z presetami SSB, SSB-N, CW, AM, DATA i suwakami Dół/Góra), **NB**, **ANF**, **NOTCH** ręczny, **Korektor**, **AGC**.
+- **Wzmocnienie wejścia** (w ramce AGC) — głośność sygnału przed filtrami. Działa zawsze, także przy wyłączonym AGC; gdy AGC jest włączone, samo wyrównuje głośność, więc zmianę słabo słychać.
 
 #### 13.2.1 Filtry DSP i bramka VAD — w skrócie
 

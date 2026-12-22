@@ -47,5 +47,5 @@ if(typeof window!=="undefined"&&typeof document!=="undefined")window.S3VP=(funct
     cv.addEventListener("dblclick",()=>set("s3CxV","vfo"));
     cv.addEventListener("wheel",e=>{e.preventDefault();set("s3Depth",Math.max(0,Math.min(100,Math.round(D("s3Depth")-Math.sign(e.deltaY)*2))))},{passive:false});
     draw()}
-  setInterval(()=>{if(cv&&document.body.contains(cv)&&(P.s3CxV||S3D0.s3CxV)!=="fix")draw()},500); // kreska VFO idzie za strojeniem
+  setInterval(()=>{if(cv&&document.body.contains(cv))draw()},500); // kreska VFO idzie za strojeniem
   return {mount,draw}})();
