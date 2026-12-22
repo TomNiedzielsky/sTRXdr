@@ -442,4 +442,7 @@ Po E1 wolno ruszać E2. Profile FTDX10 / FTDX101D można dodać, gdy FT-710 dzia
 - **DX Cluster** – src/cluster.go (magazyn spotów, łączenie źródeł, telnet i odpytywanie HTTPS), src/clusterparse.go (pasmo/emisja spotu, sprawdzanie znaku, parsery DX de / DXSummit / HamQTH / Spothole).
 - **Zegar radia** – src/rigclock.go (rigClockModels, DT0/DT1 UTC), capsOf dodaje has.clock; cmd rigClock → toast clock_ok/clock_err.
 - **Instalator** – NSIS strona DigiPage; Linux/macOS: src/PRZECZYTAJ-READ-ME.txt w paczkach.
-
+- **Asystent fonii (3.3.0)** – src/phonetic.go (tekst → znaki, pewność), src/fonia.go (`/api/fonia`, `foniaMark`/`foniaDel`, spoty ze źródłem `fonia`), whisper przez `whisperRun` w src/translator.go; UI web/fonia.js.
+- **Lista znaków 🔔 (3.3.0)** – src/watch.go (`Config.Watch`, `watchCfg`, hak w `cluster.Add`, wiadomość `alert`); UI web/fonia.js, web/m/m.js; Android core/SpotAlert.kt, AlertNotif.kt, WearHub.kt.
+- **Słowo od autora (3.3.0)** – src/thanks.go (tylko nieparzyste X.Y), web/thanks.js, `Config.Thanks`, polecenie `thanksCfg`.
+- **S-metry ze szkłem (3.3.0)** – web/smglass.js (style 11–20), wybór w web/smeter.js, osobne okno web/smwin.js.

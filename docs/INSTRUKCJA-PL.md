@@ -1,4 +1,4 @@
-# sTRXdr 3.2.0 — instrukcja obsługi
+# sTRXdr 3.3.0 — instrukcja obsługi
 
 **Konsola do transceiverów Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 i Icom IC-7300, IC-7300MK2, IC-7610 (oraz innych przez Hamlib) · program SQ9TN**
 
@@ -6,7 +6,19 @@ Widmo i wodospad (z radia, SDR albo przemiatanie S-metrem) z Peak Hold i paletam
 
 Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radiu — patrz ankiety dla testerów (rozdział 26). Kontakt z autorem: **sq9tn.cq@gmail.com** (także z programu: ⚙ Ustawienia → Kontakt).
 
-**Nowości w wersji 3.2.0** (szczegóły w rozdziałach w nawiasach):
+**Nowości w wersji 3.3.0** (szczegóły w rozdziałach w nawiasach):
+
+- **Asystent fonii** — guzik **🗣** na dole: program słucha odbioru, wypisuje usłyszane znaki wywoławcze i podpisuje stacje na wykresie i w widmie 3D. Domyślnie wyłączony (13.8).
+- **📝 Napisy w czarnej skrzynce** — zaznaczony fragment nagrania zamieniony na tekst (13.8, 15).
+- **🔔 Lista znaków** — powiadomienie na komputerze, w telefonie, na zegarku i w Android Auto, gdy stacja z listy pojawi się w Clusterze (13.8).
+- **Czarna skrzynka** — nowy odtwarzacz pod jednym dużym guzikiem: wykres, przewijanie, wolniejsze odtwarzanie, pętla, zapis WAV (15).
+- **S-metr** — 10 nowych stylów ze szklaną szybką oraz osobne okno S-metra (⧉) z PO / SWR / ALC / COMP (11, 12.7).
+- **Widmo 3D** — nie jaśnieje przy nadawaniu, AUTO-HOLD domyślnie, gotowe zestawy 3D i audio (12.6, 13.2).
+- **Winlink** — karta dźwiękowa radia wybierana z listy (17.7).
+- **IC-7610** — przełącznik odbiornika **MAIN | SUB** (11).
+- **Firefox** — wybór karty odsłuchu i modulacji działa także w tej przeglądarce (29.1).
+
+**Nowości w wersji 3.2.0:**
 
 - **FT4** — nowa zakładka w EMISJE obok FT8: szybsza emisja (okresy 7,5 s), ten sam automat co FT8 (CQ, Auto TX, sekwencja, log). Włączenie modułu przestraja radio na częstotliwość FT4 pasma i ustawia je jak do FT8 (17.8).
 - **PSKR — kto mnie słyszy** — zakładka obok DX: stacje na świecie, które odbierają Twój sygnał (PSK Reporter dla FT8/FT4/PSK/RTTY, RBN dla CW), z odległością, raportem i mapą (13.7).
@@ -88,7 +100,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 
 **Spis treści**
 
-1. Co to jest sTRXdr 3.2.0
+1. Co to jest sTRXdr 3.3.0
 2. Wymagania
 3. Instalacja
 4. Kolejność uruchamiania, wybór radia i pierwsze uruchomienie
@@ -125,7 +137,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 ---
 
 
-## 1. Co to jest sTRXdr 3.2.0
+## 1. Co to jest sTRXdr 3.3.0
 
 **sTRXdr** to konsola do transceiverów krótkofalowych w przeglądarce Chrome (okno programu). Obsługuje **trzy radia**:
 
@@ -158,7 +170,7 @@ Dwa radia (FTDX101D, IC-7300) zostały oprogramowane wyłącznie na podstawie of
 
 ## 3. Instalacja
 
-Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.2.0-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
+Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.3.0-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
 
 ### 3.1 Krok po kroku
 
@@ -1591,9 +1603,9 @@ Wersja na Linuksa ma te same funkcje co wersja na Windows (od 3.2.0 bez oznaczen
 
 ### 29.2 Uruchomienie
 
-1. Pobierz `sTRXdr-3.2.0-x86_64.AppImage` ze strony programu (strxdr.netlify.app).
-2. Nadaj plikowi prawo uruchamiania: `chmod +x sTRXdr-3.2.0-x86_64.AppImage` (albo w menedżerze plików: Właściwości → Zezwól na wykonywanie pliku).
-3. Uruchom: `./sTRXdr-3.2.0-x86_64.AppImage`. FUSE nie jest potrzebny.
+1. Pobierz `sTRXdr-3.3.0-x86_64.AppImage` ze strony programu (strxdr.netlify.app).
+2. Nadaj plikowi prawo uruchamiania: `chmod +x sTRXdr-3.3.0-x86_64.AppImage` (albo w menedżerze plików: Właściwości → Zezwól na wykonywanie pliku).
+3. Uruchom: `./sTRXdr-3.3.0-x86_64.AppImage`. FUSE nie jest potrzebny.
 4. Dalej tak samo jak w rozdziale 4: wybór transceivera, ⚙ Ustawienia → CAT (port, np. `/dev/ttyUSB0`) i Audio.
 
 Program kończy pracę razem z zamknięciem swojego okna.
@@ -1704,7 +1716,7 @@ Wersja na macOS (od 3.2.0 bez oznaczenia beta) jest budowana tak samo jak pozost
 
 ### 31.2 Instalacja
 
-1. Pobierz `sTRXdr-3.2.0-macOS.zip` ze strony programu (strxdr.netlify.app).
+1. Pobierz `sTRXdr-3.3.0-macOS.zip` ze strony programu (strxdr.netlify.app).
 2. Rozpakuj zip i przeciągnij **sTRXdr** do folderu **Programy** (Applications). Aplikacja musi leżeć w Programach, a nie w Pobranych — inaczej nie zadziała wbudowana aktualizacja.
 
 ### 31.3 Pierwsze uruchomienie

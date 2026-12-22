@@ -1,4 +1,4 @@
-# sTRXdr 3.2.0 — user manual
+# sTRXdr 3.3.0 — user manual
 
 **Console for Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 and Icom IC-7300, IC-7300MK2, IC-7610 transceivers (and others via Hamlib) · a program by SQ9TN**
 
@@ -6,7 +6,19 @@ Spectrum and waterfall (from the radio, an SDR or an S-meter sweep) with Peak Ho
 
 Items marked **“to be confirmed”** have to be checked on your radio — see the tester questionnaires (chapter 26). Contact the author: **sq9tn.cq@gmail.com** (also from the program: ⚙ Settings → Contact).
 
-**What is new in version 3.2.0** (details in the chapters in brackets):
+**What is new in version 3.3.0** (details in the chapters in brackets):
+
+- **Phone assistant** — the **🗣** button at the bottom: the program listens to the receiver, lists the call signs it hears and labels stations on the spectrum and in 3D. Off by default (13.8).
+- **📝 Subtitles in the black box** — a selected part of the recording turned into text (13.8, 15).
+- **🔔 Call sign list** — a notification on the computer, phone, watch and in Android Auto when a station from the list appears in the Cluster (13.8).
+- **Black box** — a new player under one large button: waveform, seeking, slower playback, loop, WAV export (15).
+- **S-meter** — 10 new styles with a glass cover, and a separate S-meter window (⧉) with PO / SWR / ALC / COMP (11, 12.7).
+- **3D spectrum** — no longer brightens while transmitting, AUTO-HOLD by default, ready-made 3D and audio presets (12.6, 13.2).
+- **Winlink** — the radio sound card is picked from a list (17.7).
+- **IC-7610** — a **MAIN | SUB** receiver switch (11).
+- **Firefox** — choosing the monitor and modulation sound card works in this browser too (29.1).
+
+**What is new in version 3.2.0:**
 
 - **FT4** — a new tab in MODES next to FT8: a faster mode (7.5 s periods) with the same automation as FT8 (CQ, Auto TX, sequence, log). Switching the module on retunes the radio to the FT4 frequency of the band and sets it up as for FT8 (17.8).
 - **PSKR — who hears me** — a tab next to DX: stations around the world that receive your signal (PSK Reporter for FT8/FT4/PSK/RTTY, RBN for CW), with distance, report and a map (13.7).
@@ -158,7 +170,7 @@ The two newer radios (FTDX101D, IC-7300) were programmed solely from the officia
 
 ## 3. Installation
 
-The program is installed **only with the installer** `sTRXdr-3.2.0-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
+The program is installed **only with the installer** `sTRXdr-3.3.0-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
 
 ### 3.1 Step by step
 
@@ -1591,9 +1603,9 @@ The Linux version has the same features as the Windows version (no beta label si
 
 ### 29.2 Running it
 
-1. Download `sTRXdr-3.2.0-x86_64.AppImage` from the program website (strxdr.netlify.app).
-2. Make the file executable: `chmod +x sTRXdr-3.2.0-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
-3. Run it: `./sTRXdr-3.2.0-x86_64.AppImage`. FUSE is not needed.
+1. Download `sTRXdr-3.3.0-x86_64.AppImage` from the program website (strxdr.netlify.app).
+2. Make the file executable: `chmod +x sTRXdr-3.3.0-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
+3. Run it: `./sTRXdr-3.3.0-x86_64.AppImage`. FUSE is not needed.
 4. Then as in chapter 4: choose the transceiver, ⚙ Settings → CAT (the port, e.g. `/dev/ttyUSB0`) and Audio.
 
 The program exits when you close its window.
@@ -1704,7 +1716,7 @@ The macOS version (no beta label since 3.2.0) is built the same way as the other
 
 ### 31.2 Installation
 
-1. Download `sTRXdr-3.2.0-macOS.zip` from the program website (strxdr.netlify.app).
+1. Download `sTRXdr-3.3.0-macOS.zip` from the program website (strxdr.netlify.app).
 2. Unzip it and drag **sTRXdr** to the **Applications** folder. The app has to be in Applications, not in Downloads — otherwise the built-in updater will not work.
 
 ### 31.3 First launch
