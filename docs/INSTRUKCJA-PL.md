@@ -13,7 +13,6 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 - **S-metr** — 10 nowych stylów ze szklaną szybką oraz osobne okno S-metra (⧉) z PO / SWR / ALC / COMP (11, 12.7).
 - **Widmo 3D** — nowa siatka głębi zgodna z perspektywą, obraz nie jaśnieje przy nadawaniu, AUTO-HOLD domyślnie, gotowe zestawy 3D i audio; rozdział 12.6 napisany od nowa, z podpisanymi obrazkami i pomysłami do wypróbowania (12.6, 13.2).
 - **Winlink** — karta dźwiękowa radia wybierana z listy (17.7).
-- **IC-7610** — przełącznik odbiornika **MAIN | SUB** (11).
 - **Firefox** — wybór karty odsłuchu i modulacji działa także w tej przeglądarce (29.1).
 
 **Nowości w wersji 3.2.0:**

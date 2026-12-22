@@ -1,19 +1,19 @@
 {
-  "version": "3.2.0",
-  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.2.0-setup.exe",
-  "sha256": "aade5150b7ba66a3e7493c356f16b89f94705eea22c573650a5e5e357b1878d1",
+  "version": "3.3.0",
+  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.3.0-setup.exe",
+  "sha256": "c9b81bcfacdf68270b65a62ce76ce5a2331391b0a3b128a789382dfbabb92ef8",
   "linux": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.2.0-x86_64.AppImage",
-    "sha256": "362f00cc5d4c8e72cf60535b5f0db832c9580cfd97c834b5017207aceeaf09e9"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.3.0-x86_64.AppImage",
+    "sha256": "9cb9331c0c072cbbdc7fa71900656cfbe91d86bb4cc4dca638d4b14be3f14b5b"
   },
   "mac": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.2.0-macOS.zip",
-    "sha256": "23ad699eefd9aa0ab7020b44265b67ea14372dc13bf9f6c4b1beaba4559a8575"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.3.0-macOS.zip",
+    "sha256": "88581b5c05ee3467e3bfc9c46b808ce725a3a21b355448ecdbe1c65e84bd9cff"
   },
   "android": {
-    "version": "3.2.0",
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.2.0.apk"
+    "version": "3.3.0",
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.3.0.apk"
   },
-  "date": "2026-12-20",
-  "notes": "FT4; PSK Reporter i RBN (kto mnie słyszy); serwer CAT dla JTDX/WSJT-X/Log4OM; czarna skrzynka (60 s odbioru); zestawy audio i widma do wymiany; profile radiostacji; HOLD widma; suwaki AF i RF/SQL; dopasowanie do mniejszych ekranów; IC-7610: przełącznik MAIN/SUB; koniec wersji beta (Linux, macOS, nowe radia). / FT4; PSK Reporter and RBN (who hears me); CAT server for JTDX/WSJT-X/Log4OM; black box (60 s of receive); shareable audio and spectrum presets; radio profiles; spectrum HOLD; AF and RF/SQL sliders; fits smaller screens; IC-7610: MAIN/SUB switch; beta label removed (Linux, macOS, new radios)."
+  "date": "2026-12-22",
+  "notes": "Lista znaków z powiadomieniami z Clustera (komputer, telefon, zegarek, Android Auto); widmo 3D: nowa siatka zgodna z perspektywą, gotowe zestawy, spokojny obraz przy nadawaniu; nowy odtwarzacz czarnej skrzynki; 10 nowych S-metrów i S-metr w osobnym oknie; Winlink: karta radia z listy; Firefox: wybór karty dźwiękowej; instrukcja 3D od nowa, z obrazkami. / Callsign watch list with Cluster alerts (computer, phone, watch, Android Auto); 3D spectrum: new grid that follows the perspective, ready-made presets, steady picture while transmitting; new black box player; 10 new S-meters and a separate S-meter window; Winlink: radio sound card from a list; Firefox: sound card selection; rewritten 3D manual chapter with pictures."
 }

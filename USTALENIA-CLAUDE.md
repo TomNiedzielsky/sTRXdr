@@ -69,7 +69,10 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 - **S-metry ze szkłem (Tomek 21.12: „biorę wszystkie”) – ZROBIONE:** 10 nowych stylów 11–20 (`web/smglass.js`), stare 1–10 bez zmian. Osobne okno S-metra
   trzyma proporcje miernika („ma być proporcjonalne, bez skalowania”): po zmianie rozmiaru drugi wymiar dopasowuje się sam (`smSnap` w `web/smwin.js`).
 
-- **STAN 22.12.2026 – TU ZACZNIJ: 3.3.0 WERSJA TESTOWA ZBUDOWANA (tylko Windows, „budujemy wersję testową 3.3 dla Windows”).**
+- **3.3.0 – WYDANIE PUBLICZNE 22.12.2026 („robimy wersje dla ludzi” Tomka) – TU ZACZNIJ:** pliki `paczka/release-3.3.0`, opis `paczka/release-3.3.0-opis.md`; Android/Wear 3.3.0/3030000.
+  Ostatnie zmiany: gotowe zestawy 3D nie ruszają koloru VFO, obrazek ⚙ 3D odświeża kreskę też w trybie stałym, dymek „Wzmocnienie wejścia”, rozdział 12.6 od nowa ze zrzutami (dane testowe), sekcja „Co nowego” na stronie.
+  Testy z `-race` bez wyścigów. **Na radiu niepotwierdzone przez Tomka** (lista do sprawdzenia niżej). Nowi wspierający od 3.2: brak (Tomek 22.12).
+- **Wcześniej 22.12: 3.3.0 WERSJA TESTOWA ZBUDOWANA (tylko Windows, „budujemy wersję testową 3.3 dla Windows”).**
   Gałąź `claude/amazing-gates-uh7sos`, `main` bez zmian. Aktualny instalator (z licznikiem kawy): `paczka/sTRXdr-3.3.0-setup.exe`, na PC Tomka sklejony i sprawdzony: `sTRXdr_AI\5. Wersje testowe\3.3.0` (22.12); na Dysku folder `Wersje testowe/3.3.0` = wersja poranna, nieaktualna.
   Zakres: lista znaków, S-metry 11–20, okno z kawą + poprawki po 3.2.0 (PTT a jasność 3D, 3D i zestawy, czarna skrzynka, okno S-metra,
   Winlink/karta, Firefox `sinkout`, IC-7610 SUB, wspierający). „Nowości” i numery w instrukcjach PL/EN oraz `docs/ARCHITEKTURA.md` już na 3.3.0; **PDF nie zrobione** (przy wydaniu).

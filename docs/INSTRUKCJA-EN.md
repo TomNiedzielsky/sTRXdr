@@ -13,7 +13,6 @@ Items marked **“to be confirmed”** have to be checked on your radio — see 
 - **S-meter** — 10 new styles with a glass cover, and a separate S-meter window (⧉) with PO / SWR / ALC / COMP (11, 12.7).
 - **3D spectrum** — a new depth grid that follows the perspective, no longer brightens while transmitting, AUTO-HOLD by default, ready-made 3D and audio presets (12.6, 13.2).
 - **Winlink** — the radio sound card is picked from a list (17.7).
-- **IC-7610** — a **MAIN | SUB** receiver switch (11).
 - **Firefox** — choosing the monitor and modulation sound card works in this browser too (29.1).
 
 **What is new in version 3.2.0:**
