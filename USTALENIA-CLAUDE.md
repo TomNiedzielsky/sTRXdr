@@ -78,7 +78,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   **Niestabilne testy naprawione 22.12 (błędy były w testach, nie w programie):** ustawienia FT8 zostawiane przez `TestDigitalModesSetPL000`, ślad po PTT przed
   `TestHamlibSwitchFT710`, folder danych i za krótki czas w `TestFM10*`. `TestCWSendNoTX1` nie udało się już wywołać.
   **Otwarte:** 2–3 nagrania SSB ze znakami od Tomka (czarna skrzynka → 💾 WAV → Dysk `sTRXdr`); tłumaczenia okna z kawą niesprawdzone przez rodzimych użytkowników.
-- **Strona – sekcja „Inne narzędzia” (prośba Tomka 22.12) – ZROBIONA w kodzie, NIE WGRANA (czeka na „OK”):** link w menu + 4 strony SQ9TN: `cw-sq9tn`, `sq9tn-cluster`,
+- **Strona – sekcja „Inne narzędzia” (prośba Tomka 22.12) – ZROBIONA w kodzie, NIE WGRANA. Decyzja Tomka 22.12: wgrać dopiero razem z oficjalnym wydaniem 3.3, nie wcześniej:** link w menu + 4 strony SQ9TN: `cw-sq9tn`, `sq9tn-cluster`,
   `feeder-trace-sq9tn`, `anteny`; pominięte `formneart` i `formnejuliagenerator` (nie krótkofalarskie). Nowa strona z narzędziem = dopisać kartę i adres w `netlify/lib/strona.test.mts`.
 - **Post na FB (22.12):** post o 3D (przejazd VFO przez 80 m) był bardzo popularny, też poza krótkofalowcami; propozycja kolejnego: „The Longest Nights of the Year” (80 m w dzień i w nocy w 3D).
   Kawy z zagranicy: zero, ale link Buy Me a Coffee w programie dopiero od 3.2.0 (20.12) – ocenić ok. miesiąc po 3.3; tytuł strony BMC do poprawienia przez Tomka.

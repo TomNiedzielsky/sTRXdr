@@ -29,6 +29,7 @@ Dla Claude: kolejne kroki wydania nowej wersji (od 3.0.5). Budowa tylko na „bu
       (ustawienia zostają)”.
 
 ## 3. Strona (`strona/`) – zanim cokolwiek wgrasz
+- [ ] 3.3.0: razem z wydaniem idzie nowa sekcja „Inne narzędzia” (gotowa w `strona/index.html`; decyzja Tomka 22.12.2026).
 - [ ] Zapytaj Tomka, czy zrzut ekranu na stronie (`assets/hero-*.webp`, plansza udostępniania `og-3.0.4.png` zostaje – decyzja Tomka 20.12) jest aktualny.
 - [ ] `strona/index.html`: numer wersji w tekstach, `title`/`og:title`/`twitter:title`, nazwy plików w linkach, `softwareVersion` w JSON-LD
       `https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/<plik>`.
