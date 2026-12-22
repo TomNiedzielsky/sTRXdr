@@ -63,7 +63,7 @@ func longOps(now time.Time, min time.Duration) []opInfo {
 // (poszczególne polecenia z okna mierzy serveWS przez opBegin).
 func hangHTTP(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/ws" {
+		if r.URL.Path == "/ws" || r.URL.Path == "/api/translator/chunk" { // tłumacz mowy liczy nawet kilkadziesiąt sekund – to nie zawieszenie
 			next.ServeHTTP(w, r)
 			return
 		}

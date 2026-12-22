@@ -72,6 +72,7 @@ func main() {
 	setupRunLog(dataDir())                                               // jeden dziennik (sTRXdr-diag.txt): log.Printf, CAT, zdarzenia, zawieszenia
 	crashed := mergeCrashLog(filepath.Join(dataDir(), crashLogFile)) > 0 // ślad awarii poprzedniego uruchomienia → do dziennika
 	enableCrashLog(filepath.Join(dataDir(), crashLogFile), Version)      // ślad awarii (panika/fatal) – bez tego -H windowsgui go gubi
+	noThrottle()                                                         // Windows 11: bez spowalniania po minimalizacji okna
 	log.Printf("sTRXdr %s (%s/%s) start; program: %s, dane: %s", Version, runtime.GOOS, runtime.GOARCH, exeDir(), dataDir())
 
 	addr := fmt.Sprintf("127.0.0.1:%d", *port)

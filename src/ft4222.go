@@ -23,6 +23,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"log"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -286,6 +287,8 @@ func readLoop(stop <-chan struct{}, h *Hub, l *ftdiLib, devp **ftDev) bool {
 	var frames uint64
 	lastOK := time.Now()
 	opened := time.Now()
+	var lag scopeLag
+	empty, busy := 0, 0 // puste odczyty i „transfer w toku” od otwarcia (diagnostyka spóźnień)
 
 	reopen := func(why string) bool {
 		h.Count("reopen")
@@ -302,6 +305,7 @@ func readLoop(stop <-chan struct{}, h *Hub, l *ftdiLib, devp **ftDev) bool {
 		*devp = d
 		have, consecErr, badInRow = 0, 0, 0
 		lastOK, opened = time.Now(), time.Now()
+		empty, busy = 0, 0
 		return true
 	}
 
@@ -331,6 +335,7 @@ func readLoop(stop <-chan struct{}, h *Hub, l *ftdiLib, devp **ftDev) bool {
 			h.RawRead(st, buf[have:have+n])
 		}
 		if st == ft4222TransferInProgress {
+			busy++
 			time.Sleep(2 * time.Millisecond)
 			continue
 		}
@@ -346,6 +351,7 @@ func readLoop(stop <-chan struct{}, h *Hub, l *ftdiLib, devp **ftDev) bool {
 		}
 		consecErr = 0
 		if n == 0 {
+			empty++
 			time.Sleep(2 * time.Millisecond)
 			continue
 		}
@@ -366,6 +372,13 @@ func readLoop(stop <-chan struct{}, h *Hub, l *ftdiLib, devp **ftDev) bool {
 			frames++
 			lastOK = time.Now()
 			h.Frame(f)
+			rs := rigState()
+			if d := lag.late(f.VFOA, uint32(rs.FA), rs.Connected && rs.TX == 0 && !rs.RadioTX, time.Now()); d > 0 {
+				log.Printf("widmo spóźnione o %.1f s względem CAT – otwieram FT4222 od nowa (puste odczyty %d, transfer w toku %d)", d.Seconds(), empty, busy)
+				if !reopen("stalled") {
+					return !isStopped(stop)
+				}
+			}
 			continue
 		}
 		// Utrata synchronizacji: znajdź FF 01 EE 01 (i jego powtórzenia) w tym, co już przyszło;

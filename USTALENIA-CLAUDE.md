@@ -75,10 +75,11 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   Testy z `-race` bez wyścigów. **Na radiu niepotwierdzone przez Tomka** (lista do sprawdzenia niżej). Nowi wspierający od 3.2: brak (Tomek 22.12).
 - **STAN 22.12 wieczór:** Tomek testuje 3.3.0 na radiu („na razie testujemy”), nic nie jest w toku. Nie budować i nie wydawać bez jego słowa; poprawki zbierać na gałęzi
   `claude/amazing-gates-uh7sos` do następnej wersji. Po wydaniu 3.3.0 wpadły już 2 kawy (22.12). Za kilka dni: odczyt statystyk i kliknięć w kawę.
-- **OTWARTE – zgłoszenie Tomka 22.12 wieczór (3.3.0, wcześniej też 21.12):** po powrocie z minimalizacji strojenie (gałka i scroll) widać w programie 1–2 s później, przełączniki OK. Przyczyna NIEUSTALONA.
-  Z dziennika: CAT zdrowy (FA co 0,2–0,45 s, strojenie z programu potwierdzane po 0,3–0,7 s, 0 odrzuceń), ramki widma stale ok. 11/s, okno po powrocie 60 fps bez długich zadań; schowane 20:18–20:23. Podejrzenie (niepotwierdzone): zaległości
-  rysowania na karcie graficznej (3D), których UI-PERF nie mierzy. Restart programu pomaga (Tomek 22.12) – nie rozstrzyga, czy winne okno, czy program. Czekamy na próbę Tomka: przy opóźnieniu wyłączyć 3D, potem F5; czy spóźniają się też duże cyfry VFO.
-  Osobno: 19:30–20:07 działał tłumacz mowy (fragmenty po 12–38 s; Tomek mówi, że go nie włącza) – watchdog zapisuje to mylnie jako „ZAWIESZENIE” (112 razy); do poprawy.
+- **Widmo spóźnione 1–2 s po minimalizacji (zgłoszenie Tomka 22.12, FT-710, Win 11; też 21.12) – POPRAWIONE w kodzie, niezbudowane, na radiu niesprawdzone:** cyfry (CAT) dobre, F5 nie pomaga,
+  przycisk RADIO pomaga, „niepełne odczyty” 0 → zaległość w odbiorze FT4222/USB; dokładny mechanizm nieustalony (podejrzenie: puste odczyty po przekroczeniu 100 ms, liczone teraz w dzienniku). Trzy zabezpieczenia: Windows nie spowalnia programu
+  (`nothrottle_windows.go`); po powrocie po ≥30 s w tle program sam otwiera widmo od nowa (pomysł Tomka, `web/scopeback.js`); spóźnienie ≥0,8 s względem CAT = ponowne otwarcie, najwyżej raz na minutę (`scopelag.go`, wpis „widmo spóźnione o…”).
+  Po budowie: Tomek minimalizuje na 10 min, wraca, kręci gałką. Do tego czasu: nie minimalizować albo kliknąć RADIO.
+  Osobno: watchdog nie zapisuje już wolnej pracy tłumacza jako „ZAWIESZENIE” (19:30–20:07 działał, choć Tomek go nie włącza – przyczyna nieustalona).
 - **Eksport zestawów widma i audio (zgłoszenie Tomka 22.12, po wydaniu 3.3.0) – POPRAWIONE w kodzie, do następnej wersji:** plik nazywa się tak, jak wpisze użytkownik (`zestawPlik` w `zestawy.go`), puste pole = data UTC; zmienia wcześniejszą decyzję „data w nazwie”. Niezbudowane.
 - **Wcześniej 22.12: 3.3.0 WERSJA TESTOWA ZBUDOWANA (tylko Windows, „budujemy wersję testową 3.3 dla Windows”).**
   Gałąź `claude/amazing-gates-uh7sos`, `main` bez zmian. Aktualny instalator (z licznikiem kawy): `paczka/sTRXdr-3.3.0-setup.exe`, na PC Tomka sklejony i sprawdzony: `sTRXdr_AI\5. Wersje testowe\3.3.0` (22.12); na Dysku folder `Wersje testowe/3.3.0` = wersja poranna, nieaktualna.
