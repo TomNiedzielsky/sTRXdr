@@ -1,4 +1,4 @@
-# sTRXdr 3.3.0 — user manual
+# sTRXdr 3.3.5 — user manual
 
 **Console for Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 and Icom IC-7300, IC-7300MK2, IC-7610 transceivers (and others via Hamlib) · a program by SQ9TN**
 
@@ -6,7 +6,19 @@ Spectrum and waterfall (from the radio, an SDR or an S-meter sweep) with Peak Ho
 
 Items marked **“to be confirmed”** have to be checked on your radio — see the tester questionnaires (chapter 26). Contact the author: **sq9tn.cq@gmail.com** (also from the program: ⚙ Settings → Contact).
 
-**What is new in version 3.3.0** (details in the chapters in brackets):
+**What is new in version 3.3.5** (details in the chapters in brackets):
+
+- **Christmas S-meters** — a Christmas tree, a snowman, Santa's sleigh and New Year's Eve; they appear by themselves from 1 December to 15 January, then your own style returns (10).
+- **Auto RF Gain** — a click on the **RF/SQL** label sets the RF gain to the noise level, another click restores the previous setting (11).
+- **Antenna rotor** — turning the antenna through rotctld from the Hamlib package, with a dial and a map; off by default. A new feature, not yet tested on a real rotor — watch the antenna during the first tries (6.4).
+- **CB channels** — the **CB ▾** list under the VFO-A bands (9).
+- **Windows** — after a start they return to their monitor and size, also when they filled the whole monitor (12.7).
+- **FT-710 spectrum** — no delay after the window has been minimised or covered.
+- **Start with the system** — a switch in ⚙ Settings → Version (3.2).
+- **Spectrum and audio presets** — the file is named the way you describe it; files from the folder also appear in the list next to **Load** (12.6, 13.2).
+- **Log** — city and country under the entry (13.5).
+
+**What is new in version 3.3.0:**
 
 - **🔔 Call sign list** — a notification on the computer, phone, watch and in Android Auto when a station from the list appears in the Cluster (13.8).
 - **Black box** — a new player under one large button: waveform, seeking, slower playback, loop, WAV export (15).
@@ -167,7 +179,7 @@ The two newer radios (FTDX101D, IC-7300) were programmed solely from the officia
 
 ## 3. Installation
 
-The program is installed **only with the installer** `sTRXdr-3.3.0-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
+The program is installed **only with the installer** `sTRXdr-3.3.5-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
 
 ### 3.1 Step by step
 
@@ -1664,9 +1676,9 @@ The Linux version has the same features as the Windows version (no beta label si
 
 ### 29.2 Running it
 
-1. Download `sTRXdr-3.3.0-x86_64.AppImage` from the program website (strxdr.netlify.app).
-2. Make the file executable: `chmod +x sTRXdr-3.3.0-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
-3. Run it: `./sTRXdr-3.3.0-x86_64.AppImage`. FUSE is not needed.
+1. Download `sTRXdr-3.3.5-x86_64.AppImage` from the program website (strxdr.netlify.app).
+2. Make the file executable: `chmod +x sTRXdr-3.3.5-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
+3. Run it: `./sTRXdr-3.3.5-x86_64.AppImage`. FUSE is not needed.
 4. Then as in chapter 4: choose the transceiver, ⚙ Settings → CAT (the port, e.g. `/dev/ttyUSB0`) and Audio.
 
 The program exits when you close its window.
@@ -1777,7 +1789,7 @@ The macOS version (no beta label since 3.2.0) is built the same way as the other
 
 ### 31.2 Installation
 
-1. Download `sTRXdr-3.3.0-macOS.zip` from the program website (strxdr.netlify.app).
+1. Download `sTRXdr-3.3.5-macOS.zip` from the program website (strxdr.netlify.app).
 2. Unzip it and drag **sTRXdr** to the **Applications** folder. The app has to be in Applications, not in Downloads — otherwise the built-in updater will not work.
 
 ### 31.3 First launch

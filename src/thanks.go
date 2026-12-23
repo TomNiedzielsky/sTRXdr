@@ -18,8 +18,18 @@ func verSeries(v string) (series string, odd bool) {
 	return p[0] + "." + p[1], err == nil && n%2 == 1
 }
 
-// thanksAsk: czy pokazać okienko w wersji v; answered = wersja (X.Y), w której użytkownik ostatnio odpowiedział.
+// thanksKey: co zapisać po odpowiedzi w wersji v (zwykle X.Y). Wyjątek (decyzja Tomka 23.12.2026): świąteczna 3.3.5 pyta
+// jeszcze raz także tych, którzy odpowiedzieli w 3.3.0 (mają zapisane „3.3”).
+func thanksKey(v string) (key string, odd bool) {
+	key, odd = verSeries(v)
+	if key == "3.3" {
+		key = "3.3.5"
+	}
+	return key, odd
+}
+
+// thanksAsk: czy pokazać okienko w wersji v; answered = thanksKey wersji, w której użytkownik ostatnio odpowiedział.
 func thanksAsk(v, answered string) bool {
-	s, odd := verSeries(v)
-	return odd && s != answered
+	k, odd := thanksKey(v)
+	return odd && k != answered
 }

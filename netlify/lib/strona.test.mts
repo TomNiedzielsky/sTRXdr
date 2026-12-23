@@ -72,7 +72,7 @@ test("klik w kawę i „Pobierz” wysyła zgłoszenie do licznika", () => {
   new Function("location", "navigator", "document", js)({ hostname: "strxdr.netlify.app" }, { sendBeacon: (_: string, k: string) => sent.push(k) }, doc)
   const a = (href: string, kawa: boolean) => ({ target: { closest: () => ({ getAttribute: () => href, hasAttribute: () => kawa }) } })
   click(a("https://buymeacoffee.com/strxdr", true))
-  click(a("https://x/sTRXdr-3.3.0-setup.exe", false))
+  click(a("https://x/sTRXdr-3.3.5-setup.exe", false))
   assert.deepEqual(sent, ["visit:", "coffee:strona", "dl:win"])
 })
 
@@ -95,4 +95,17 @@ test("karta dla sponsora: kraje tylko z instalacji", () => {
     growth: { totalEver: 3, newDaily: [3], brand: [], crashFree: { ok: 3, active: 3 }, newest: { v: "3.2.0", on: 3, of: 3 }, retention: { base: 0, kept: 0 } },
   })
   assert.equal(f.countries, 2)
+})
+
+// Zimowy śnieg na belce (prośba Tomka 23.12.2026): sam się włącza 1 grudnia i znika po 15 stycznia
+test("śnieg na belce tylko od 1 grudnia do 15 stycznia", () => {
+  const js = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes("'snow'"))!
+  const pada = (dzien: string) => {
+    let n = 0
+    const el = () => ({ style: {}, setAttribute() {}, appendChild() {} })
+    const D = class extends Date { constructor() { super(dzien + "T12:00:00") } }
+    new Function("document", "innerWidth", "Date", js)({ createElement: el, querySelector: () => ({ appendChild: () => n++ }) }, 1200, D)
+    return n
+  }
+  assert.deepEqual(["2026-11-30", "2026-12-01", "2027-01-15", "2027-01-16", "2027-07-01"].map(pada), [0, 1, 1, 0, 0])
 })

@@ -229,7 +229,7 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		reply(jsonMsg(map[string]any{"type": "config", "config": PublicConfig(c.Local)}))
 	case "thanksCfg": // 3.3.0: „Tak” / „Nie” w słowie od autora (web/thanks.js) – tylko z komputera przy radiu
 		if v := m.Value; c.Local && (v == "yes" || v == "no") {
-			setConfig(func(cc *Config) { cc.Thanks, _ = verSeries(Version) })
+			setConfig(func(cc *Config) { cc.Thanks, _ = thanksKey(Version) })
 		}
 	case "coffeeHit": // 3.3.0: klik w kawę – anonimowy licznik (coffeehit.go), także z telefonu
 		go coffeeHit(m.Value)

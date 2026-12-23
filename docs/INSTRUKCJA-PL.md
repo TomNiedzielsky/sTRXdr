@@ -1,4 +1,4 @@
-# sTRXdr 3.3.0 — instrukcja obsługi
+# sTRXdr 3.3.5 — instrukcja obsługi
 
 **Konsola do transceiverów Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 i Icom IC-7300, IC-7300MK2, IC-7610 (oraz innych przez Hamlib) · program SQ9TN**
 
@@ -6,7 +6,19 @@ Widmo i wodospad (z radia, SDR albo przemiatanie S-metrem) z Peak Hold i paletam
 
 Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radiu — patrz ankiety dla testerów (rozdział 26). Kontakt z autorem: **sq9tn.cq@gmail.com** (także z programu: ⚙ Ustawienia → Kontakt).
 
-**Nowości w wersji 3.3.0** (szczegóły w rozdziałach w nawiasach):
+**Nowości w wersji 3.3.5** (szczegóły w rozdziałach w nawiasach):
+
+- **Świąteczne S-metry** — choinka, bałwan, sanie Mikołaja i sylwester; pojawiają się same od 1 grudnia do 15 stycznia, potem wraca Twój styl (10).
+- **Auto RF Gain** — kliknięcie w podpis **RF/SQL** ustawia wzmocnienie RF do poziomu szumu, ponowne kliknięcie przywraca poprzednie (11).
+- **Rotor antenowy** — obracanie anteny przez rotctld z pakietu Hamlib, z tarczą i mapą; domyślnie wyłączony. Nowa funkcja, jeszcze niesprawdzona na prawdziwym rotorze — przy pierwszych próbach pilnuj anteny (6.4).
+- **Kanały CB** — lista **CB ▾** pod pasmami VFO-A (9).
+- **Okna** — po starcie wracają na swój monitor i w tym samym rozmiarze, także na cały monitor (12.7).
+- **Widmo FT-710** — bez opóźnień po zminimalizowaniu lub zakryciu okna.
+- **Uruchamiaj razem z systemem** — przełącznik w ⚙ Ustawienia → Wersja (3.2).
+- **Zestawy widma i audio** — plik nazywa się tak, jak go opiszesz; pliki z folderu widać też na liście przy **Wczytaj** (12.6, 13.2).
+- **Log** — miasto i kraj pod wpisem (13.5).
+
+**Nowości w wersji 3.3.0:**
 
 - **🔔 Lista znaków** — powiadomienie na komputerze, w telefonie, na zegarku i w Android Auto, gdy stacja z listy pojawi się w Clusterze (13.8).
 - **Czarna skrzynka** — nowy odtwarzacz pod jednym dużym guzikiem: wykres, przewijanie, wolniejsze odtwarzanie, pętla, zapis WAV (15).
@@ -97,7 +109,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 
 **Spis treści**
 
-1. Co to jest sTRXdr 3.3.0
+1. Co to jest sTRXdr 3.3.5
 2. Wymagania
 3. Instalacja
 4. Kolejność uruchamiania, wybór radia i pierwsze uruchomienie
@@ -134,7 +146,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 ---
 
 
-## 1. Co to jest sTRXdr 3.3.0
+## 1. Co to jest sTRXdr 3.3.5
 
 **sTRXdr** to konsola do transceiverów krótkofalowych w przeglądarce Chrome (okno programu). Obsługuje **trzy radia**:
 
@@ -167,7 +179,7 @@ Dwa radia (FTDX101D, IC-7300) zostały oprogramowane wyłącznie na podstawie of
 
 ## 3. Instalacja
 
-Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.3.0-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
+Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.3.5-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
 
 ### 3.1 Krok po kroku
 
@@ -1664,9 +1676,9 @@ Wersja na Linuksa ma te same funkcje co wersja na Windows (od 3.2.0 bez oznaczen
 
 ### 29.2 Uruchomienie
 
-1. Pobierz `sTRXdr-3.3.0-x86_64.AppImage` ze strony programu (strxdr.netlify.app).
-2. Nadaj plikowi prawo uruchamiania: `chmod +x sTRXdr-3.3.0-x86_64.AppImage` (albo w menedżerze plików: Właściwości → Zezwól na wykonywanie pliku).
-3. Uruchom: `./sTRXdr-3.3.0-x86_64.AppImage`. FUSE nie jest potrzebny.
+1. Pobierz `sTRXdr-3.3.5-x86_64.AppImage` ze strony programu (strxdr.netlify.app).
+2. Nadaj plikowi prawo uruchamiania: `chmod +x sTRXdr-3.3.5-x86_64.AppImage` (albo w menedżerze plików: Właściwości → Zezwól na wykonywanie pliku).
+3. Uruchom: `./sTRXdr-3.3.5-x86_64.AppImage`. FUSE nie jest potrzebny.
 4. Dalej tak samo jak w rozdziale 4: wybór transceivera, ⚙ Ustawienia → CAT (port, np. `/dev/ttyUSB0`) i Audio.
 
 Program kończy pracę razem z zamknięciem swojego okna.
@@ -1777,7 +1789,7 @@ Wersja na macOS (od 3.2.0 bez oznaczenia beta) jest budowana tak samo jak pozost
 
 ### 31.2 Instalacja
 
-1. Pobierz `sTRXdr-3.3.0-macOS.zip` ze strony programu (strxdr.netlify.app).
+1. Pobierz `sTRXdr-3.3.5-macOS.zip` ze strony programu (strxdr.netlify.app).
 2. Rozpakuj zip i przeciągnij **sTRXdr** do folderu **Programy** (Applications). Aplikacja musi leżeć w Programach, a nie w Pobranych — inaczej nie zadziała wbudowana aktualizacja.
 
 ### 31.3 Pierwsze uruchomienie

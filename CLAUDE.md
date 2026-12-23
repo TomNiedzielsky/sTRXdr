@@ -31,7 +31,7 @@ Po każdej ważnej decyzji Tomasza dopisz ją do `USTALENIA-CLAUDE.md`. Ten plik
 - Szerokie przeszukiwanie albo długie logi zlecaj subagentowi (Explore), żeby wróciło samo podsumowanie.
 - Przy zmianie tematu proponuj Tomaszowi `/clear` (zapisane ustalenia zostaną w plikach).
 
-## Mapa programu (stan 3.3.0)
+## Mapa programu (stan 3.3.5)
 
 Backend Go w `src/` (pakiet `main`, moduł `sq9tn/strxdr`), interfejs WWW wbudowany z `src/web/`,
 wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w trybie `--app`.
@@ -78,7 +78,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Lista znaków 🔔 (3.3.0: powiadomienie z Clustera na PC, telefon, zegarek, auto; wiadomość `alert`) | `watch.go` (`Config.Watch`, `watchCfg`, hak w `cluster.Add`); UI `web/watch.js` (też czerwony podpis na widmie), `web/m/m.js`; Android `core/SpotAlert.kt`, `AlertNotif.kt`, `WearHub.kt`; testy `watch_test.go`, `testdata/watch_test.js` |
 | Sweep S-metra, SWR sweep | `sweep.go`, `swr.go`; UI `web/sweepui.js` |
 | Auto-aktualizacja | `updater*.go`; UI `web/update.js`, `web/updask.js` |
-| Słowo od autora z pytaniem o kawę (automatycznie w każdej nieparzystej wersji 3.3, 3.5…; Tak/Nie = do następnej nieparzystej, Później = przy następnym starcie) | `thanks.go` (kiedy pokazać), `web/thanks.js`, `Config.Thanks`, polecenie `thanksCfg` w `cmdx.go`; testy `thanks_test.go`, `testdata/thanks_test.js` |
+| Słowo od autora z pytaniem o kawę (automatycznie w każdej nieparzystej wersji 3.3, 3.5…; Tak/Nie = do następnej nieparzystej, Później = przy następnym starcie; wyjątek: 3.3.5 pyta ponownie, `thanksKey`) | `thanks.go` (kiedy pokazać), `web/thanks.js`, `Config.Thanks`, polecenie `thanksCfg` w `cmdx.go`; testy `thanks_test.go`, `testdata/thanks_test.js` |
 | Licznik kliknięć w kawę (3.3.0: strona, okno, program, telefon; wyłącznik wspólny ze statystykami) | `coffeehit.go` (polecenie `coffeeHit`), `window.coffeeHit` w `web/supporters.js`; strona: `netlify/lib/staty.mts` (`COFFEE`), karty w `strona/staty/`; testy `coffeehit_test.go`, `testdata/coffee_test.js` |
 | Anonimowe statystyki (3.0.5) | `stats.go` (raz na dobę, `Config.Stats`, polecenie `statsCfg`); UI `web/stats.js` |
 | Uruchamiaj razem z systemem (Ustawienia → Wersja; stan tylko w systemie: rejestr Windows albo plik startowy Linux/macOS; polecenie `autostart`) | `autostart*.go`, `web/autostart.js`, odinstalowanie w `instalator/sTRXdr.nsi`; testy `autostart*_test.go` |
