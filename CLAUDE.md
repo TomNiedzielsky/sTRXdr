@@ -52,6 +52,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | SDR (RTL-SDR, SDRplay) | `sdrsrv.go`, `rtlproc*.go`, `rspshim/`; UI `web/sdrwiz.js` |
 | Audio i kodeki | `audio.go`, `adpcm.go`; UI `web/audio.js`, `web/dsp-worklet.js`, `web/rnnoise-sync.js`; wyjście na wybraną kartę (też Firefox) `web/sinkout.js` |
 | Głośność radia AF (3.2.0: `AG0`/`AG1` MAIN/SUB, SUB tylko FTDX101D; panel Odbiornik: kolumny `.rxg` NB|DNR, AF (guzik = wycisz), RF/SQL (jeden suwak, `web/rfsql.js`: idzie za RG0/SQ0 – co ostatnio zmienione w radiu; test `testdata/rfsql_test.js`, `drv_rfsql_test.go`), DNF|NAR; „Tłumacz” w wierszu WIDTH/SHIFT; wartości przy suwakach: `web/slval.js` (`data-slv`), test `testdata/slval_test.js`) | `web/afgain.js`, reguły `catx.go`, sterowniki (AG poza `subP1`); test `drv_afgain_test.go`, `testdata/afgain_test.js` |
+| Auto RF Gain (klik w podpis „RF/SQL”: skręca RF do poziomu szumu, ponowny klik przywraca; polecenie `autoRF`, `Status.autoRF`) | `autorf.go`, przycisk w `web/rfsql.js`; testy `autorf_test.go`, `testdata/rfsql_test.js` |
 | Zestawy audio *.sTRXdr (3.2.0: eksport/import/folder, tylko `P.dsp`) | `zestawy.go` (`/api/zestawy/…`), UI `web/zestawy.js`; testy `zestawy_test.go`, `testdata/zestawy_test.js` |
 | Otwieranie folderów 📁 (na Windows okno na wierzch) | `openfolder.go`, `openfolder_windows.go`; test `openfolder_test.go` |
 | Tryby radia (CW/FT8 wejście-wyjście) | `modes.go` |

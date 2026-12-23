@@ -104,6 +104,10 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 			diagf("UI cat %s lokalny=%v klient=%s wynik=%v", v, c.Local, c.ID, err) // 2.2.0 (t637): ślad kliknięć (np. SPAN)
 			errT("cat_err", err)
 		}
+	case "autoRF": // Auto RF Gain: włącz / przywróć (autorf.go)
+		if rig() != nil {
+			autoRFc.Toggle(func(code, detail string) { reply(toast(code, detail)) })
+		}
 	case "atuTune":
 		if !m.Confirm {
 			reply(toast("tune_confirm", ""))

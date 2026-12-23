@@ -321,6 +321,7 @@ header{padding:9px 12px;min-height:56px;align-items:center} /* 2.0.0 p.8: wyższ
 .rxg .c1{grid-column:1}.rxg .c2{grid-column:2}.rxg .c3{grid-column:3}.rxg .c4{grid-column:4}.rxg .c5{grid-column:5}.rxg .c6{grid-column:6}
 .rxg .c56{grid-column:5/7;overflow:hidden;white-space:nowrap}
 .rxg .c25{grid-column:2/6}.btn.lbtn[disabled]{opacity:1;cursor:default;pointer-events:none;color:var(--dim);font-size:10px;letter-spacing:0}
+.rxg #rsqLbl{font-size:10px;letter-spacing:0;min-height:24.2px}
 .rxg.one #xAg0{grid-column:2/6}.rxg.one #xAg0+b{grid-column:6}
 .afsub{display:contents}
 .kcol .rxg input[type=range].sm{width:100%;min-width:0;margin:0}
