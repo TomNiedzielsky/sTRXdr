@@ -8,19 +8,20 @@ import (
 	"time"
 )
 
-// Tabele SH P3 z oficjalnych instrukcji CAT: FTDX101D 2308-L (docs/FTDX101_CAT.txt, Table 3, 00–21),
+// Tabele SH P3 z oficjalnych instrukcji CAT: FTDX101D 2308-L (docs/FTDX101_CAT.txt, Table 3, SSB 00–21, CW 00–18);
+// 3500 i 4000 Hz (SSB 22–23, CW 20–21) – instrukcja obsługi 2406-R (do 4000 Hz), numery jak w FT-710/FTDX10 i Hamlib,
 // FTDX10 2308-F (docs-222/ftdx10.txt) i FT-710 (docs/ft710.txt) – SSB 00–23.
 func TestWidthTablesFromCAT(t *testing.T) {
-	ssb101 := map[int]int{0: 0, 1: 300, 4: 850, 10: 1950, 11: 2100, 12: 2200, 13: 2300, 14: 2400, 17: 2700, 20: 3000, 21: 3200}
+	ssb101 := map[int]int{0: 0, 1: 300, 4: 850, 10: 1950, 11: 2100, 12: 2200, 13: 2300, 14: 2400, 17: 2700, 20: 3000, 21: 3200, 22: 3500, 23: 4000}
 	for i, hz := range ssb101 {
 		if ftdx101SSBW[i] != hz {
 			t.Errorf("FTDX101D SSB SH00%02d = %d Hz, instrukcja %d Hz", i, ftdx101SSBW[i], hz)
 		}
 	}
-	if len(ftdx101SSBW) != 22 || len(ftdx101CWW) != 19 {
-		t.Errorf("FTDX101D długości tabel: SSB %d (22), CW/RTTY/PSK %d (19)", len(ftdx101SSBW), len(ftdx101CWW))
+	if len(ftdx101SSBW) != 24 || len(ftdx101CWW) != 22 {
+		t.Errorf("FTDX101D długości tabel: SSB %d (24), CW/RTTY/PSK %d (22)", len(ftdx101SSBW), len(ftdx101CWW))
 	}
-	for i, hz := range map[int]int{1: 50, 11: 600, 12: 800, 13: 1200, 17: 2400, 18: 3000} {
+	for i, hz := range map[int]int{1: 50, 11: 600, 12: 800, 13: 1200, 17: 2400, 18: 3000, 19: 3200, 20: 3500, 21: 4000} {
 		if ftdx101CWW[i] != hz {
 			t.Errorf("FTDX101D CW SH00%02d = %d Hz, instrukcja %d Hz", i, ftdx101CWW[i], hz)
 		}
@@ -34,9 +35,9 @@ func TestWidthTablesFromCAT(t *testing.T) {
 	if c := newFTDX101().Caps(); c.SSBW[12] != 2200 || c.Proto != "yaesu" {
 		t.Errorf("Caps FTDX101D: %v", c.SSBW)
 	}
-	// zakres SH w sterowniku: 101D do 21, FTDX10 do 23
+	// zakres SH w sterowniku: 101D i FTDX10 do 23
 	d101, d10 := newFTDX101(), newYaesu(prof10)
-	for cmd, want := range map[string]bool{"SH0012;": true, "SH0021;": true, "SH0022;": false} {
+	for cmd, want := range map[string]bool{"SH0012;": true, "SH0021;": true, "SH0023;": true, "SH0024;": false} {
 		if d101.Supports(cmd) != want {
 			t.Errorf("FTDX101D Supports(%s) != %v", cmd, want)
 		}

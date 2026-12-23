@@ -124,7 +124,7 @@ func (p *yaesuProf) lvlScale(s string, out bool) string {
 }
 
 var (
-	prof101 = &yaesuProf{id: "ftdx101d", exMap: exMapFTDX, shMax: 21, sub: true, ss: true}
+	prof101 = &yaesuProf{id: "ftdx101d", exMap: exMapFTDX, shMax: 23, sub: true, ss: true}
 	// FTDX10: CAT 2308-F – ID 0761, FA 9 cyfr, SH SSB 00–23 (Table 3 jak FT-710), CF jak FT-710, SS jak FTDX101 (tylko ekran radia,
 	// radio nie wysyła danych widma przez USB), brak VT i SUB.
 	prof10 = &yaesuProf{id: "ftdx10", exMap: exMapFTDX10, shMax: 23, ss: true, cf: true}
@@ -203,8 +203,10 @@ func vctCmd(band int, on bool) string {
 	return fmt.Sprintf("VT%d%s+0;", band, p)
 }
 
-var ftdx101SSBW = []int{0, 300, 400, 600, 850, 1100, 1200, 1500, 1650, 1800, 1950, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3200}
-var ftdx101CWW = []int{0, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 600, 800, 1200, 1400, 1700, 2000, 2400, 3000}
+// szerokości SH: do 3200/3000 Hz tabela CAT 2308-L; 3500 i 4000 Hz z nowszej instrukcji obsługi 2406-R (numery jak FTDX10, Hamlib);
+// na radiu niesprawdzone, zwłaszcza ze starszym oprogramowaniem (tabela CAT kończy się na 21 / 18)
+var ftdx101SSBW = []int{0, 300, 400, 600, 850, 1100, 1200, 1500, 1650, 1800, 1950, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3200, 3500, 4000}
+var ftdx101CWW = []int{0, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 600, 800, 1200, 1400, 1700, 2000, 2400, 3000, 3200, 3500, 4000}
 
 func (d *ftdx101Drv) Caps() Caps {
 	switch d.prof().id {

@@ -71,7 +71,7 @@ func TestFTDX101Encode(t *testing.T) {
 			t.Errorf("%s → %q (%v), oczekiwano %q", in, b, err, want)
 		}
 	}
-	for _, c := range []string{"KY00;", "FN2;", "SS050000;", "SH0022;", "EX0104183;", "EX0401081;", "EX0104143;"} {
+	for _, c := range []string{"KY00;", "FN2;", "SS050000;", "SH0024;", "EX0104183;", "EX0401081;", "EX0104143;"} {
 		if _, err := d.Encode(c); err == nil {
 			t.Errorf("%s powinno być pominięte", c)
 		}

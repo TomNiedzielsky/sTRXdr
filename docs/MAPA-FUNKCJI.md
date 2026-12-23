@@ -54,7 +54,7 @@ Oznaczenie **(SPR)** = do sprawdzenia na radiu (instrukcja niejednoznaczna albo 
 | DNF | `BC0` (s.8) | `BC0` | `16 41` (s.19-3) | |
 | NAR | `NA0` (s.18) | `NA0` | — | IC: szerokość filtra FIL1–3 |
 | SHIFT | `IS0` (s.15) | `IS0` | — | IC ma TWIN PBT (`14 07/08`, s.19-3) zamiast IF SHIFT – w 1.0.0-beta nie tłumaczone (inna zasada działania) |
-| WIDTH | `SH0` tabela 00–23 (s.21) | `SH0` SSB 00–21, CW 00–18 (s.22) | `1A 03` 00–40 (50–500 Hz co 50, 600–3600 co 100) (s.19-5) | |
+| WIDTH | `SH0` tabela 00–23 (s.21) | `SH0` SSB 00–23, CW 00–21 (CAT 2308-L s.22 do 3200/3000 Hz; 3500 i 4000 Hz: instrukcja obsługi 2406-R i Hamlib) | `1A 03` 00–40 (50–500 Hz co 50, 600–3600 co 100) (s.19-5) | |
 | CONTOUR / APF | `CO` (s.9) | — | — | FTDX: inne parametry CO – pominięte |
 | RIT / XIT | `CF` (s.9) | `RT`, `XT`, `RC`, `RU`, `RD` (s.20–21, 25) | `21 00/01/02` (s.19-7, format s.19-13) | FTDX: maks. ±9990 Hz |
 | VC TUNE | — | `VT` MAIN/SUB (s.24) – pole „VC Tune na SUB” | — | format ustawienia **(SPR)** |

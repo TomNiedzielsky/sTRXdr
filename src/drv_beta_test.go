@@ -161,7 +161,7 @@ func TestRegressionLegacyFrames(t *testing.T) {
 		{"FA014074000;", "FA014074000;"}, {"VT11+0;", "VT11+0;"}, {"CF001+0150;", "RC;RU0150;"},
 		{"EX0104141;", "EX0104131;EX0104141;"}, {"EX0101140;", "EX0101110;"}, {"BS02;", "BS02;"}, {"MD0E;", "MD0E;"},
 	})
-	checkUnsup(t, y, "SH0022;", "SS050000;")
+	checkUnsup(t, y, "SH0024;", "SS050000;")
 	f := newDriver("ft710")
 	for _, c := range []string{"FA014074000;", "SS050000;", "TX1;", "TX0;", "EX0104141;", "PL001;"} {
 		if b, err := f.Encode(c); err != nil || string(b) != c {
