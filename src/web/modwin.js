@@ -16,7 +16,7 @@ function modOver(a,t){const ix=Math.max(0,Math.min(a.x+a.w,t.x+t.w)-Math.max(a.x
 // Magnes: krok decyzji. st = {at, key}; p = pozycja z okna modułu (moved: przesunięte od otwarcia; fs: pełny ekran).
 // Zwraca "dock" (przypnij), "hot" (podświetl miejsce) albo "" (nic). Przypięcie dopiero po MOD_SNAP_MS bez ruchu.
 function modSnapStep(st,p,t,now){
-  if(!p||!t||!p.moved||p.fs||!modOver(p,t)){st.at=0;st.key="";return ""}
+  if(!p||!t||!p.moved||p.fs||p.max||!modOver(p,t)){st.at=0;st.key="";return ""}
   const key=[p.x,p.y,p.w,p.h].map(Math.round).join(",");
   if(key!==st.key){st.key=key;st.at=now;return "hot"}
   return now-st.at>=MOD_SNAP_MS?"dock":"hot"}
@@ -29,9 +29,29 @@ function modFixSize(g,cur,av){if(!g||!(g.w>0)||!(g.h>0))return null;const W=Math
 // Zgoda Chrome na okna na drugim monitorze (pyta raz, tylko po kliknięciu). Bez niej okno otwierane przez program zawsze trafia
 // na ekran głównego okna, nawet z zapamiętanym miejscem na drugim.
 function modAskScreens(w){if(w.screen.isExtended&&w.getScreenDetails)w.getScreenDetails().catch(()=>{})}
-// zapamiętany rozmiar prawie całego ekranu (np. po maksymalizacji) nie wraca – okno dostaje rozmiar z programu
+// ---- okno na cały monitor (prośba Tomka 23.12: „program dopasowany do monitora” – nie F11, paski tytułu i zadań zostają) ----
+// Chrome nie odtwarza maksymalizacji okien programu, więc pamiętamy ją sami (max:1) i po starcie rozciągamy okno na obszar roboczy.
+function modIsMax(w){return w.outerWidth>=w.screen.availWidth-2&&w.outerHeight>=w.screen.availHeight-45} // 45: Linux nie wlicza paska tytułu
+// Prostokąt wypełniający monitor: ramka Windows ma z boków i u dołu niewidoczny margines b – wystaje poza ekran jak przy maksymalizacji.
+function modFillRect(w){const s=w.screen,b=Math.max(0,Math.round((w.outerWidth-w.innerWidth)/2));
+  return {x:(s.availLeft||0)-b,y:s.availTop||0,w:s.availWidth+2*b,h:s.availHeight+b}}
+function modFill(w){if(modIsMax(w))return;const r=modFillRect(w);try{w.moveTo(r.x,r.y);w.resizeTo(r.w,r.h)}catch(_){}}
+// Miejsce okna do zapamiętania (null = nie teraz: okno schowane albo dopiero się układa). Przy max zostaje rozmiar sprzed niego (o).
+function modGeoNow(w,o){if(w.document.hidden||w.performance.now()<2000)return null;const s=w.screen;
+  if(modIsMax(w))return Object.assign({},o&&o.w?{w:o.w,h:o.h}:{},{x:(s.availLeft||0)+40,y:(s.availTop||0)+40,max:1});
+  return {x:w.screenX,y:w.screenY,w:w.innerWidth,h:w.innerHeight}}
+// Okno modułu / S-metra po otwarciu: &max=1 = wypełnij monitor, inaczej miejsce i rozmiar z &g=x,y,w,h (Chrome potrafi otworzyć
+// okno zmaksymalizowane albo w rozmiarze okna głównego). Zwraca [x,y,w,h] z adresu albo [].
+function modPlace(){const q=new URLSearchParams(location.search),g=(q.get("g")||"").split(",").map(Number);
+  setTimeout(()=>{if(q.get("max")==="1"){modFill(window);return}if(g.length!==4)return;
+    const r=modFixSize({w:g[2],h:g[3]},{ow:outerWidth,oh:outerHeight,iw:innerWidth,ih:innerHeight},{w:screen.availWidth,h:screen.availHeight});
+    if(r)try{resizeTo(r.w,r.h);moveTo(g[0],g[1])}catch(_){}},300);
+  return g.length===4?g:[]}
+// Czy zapamiętane okno ma wypełnić monitor (także stary zapis bez „max” o rozmiarze prawie całego ekranu).
+function modWantMax(g,av){return !!(g&&(g.max||g.w&&!modSavedOk(g,av)))}
+// rozmiar prawie całego ekranu = okno było zmaksymalizowane, nie jest to jego zwykły rozmiar
 function modSavedOk(g,av){return !!(g&&g.w&&g.h&&!(g.w>=av.w*0.95&&g.h>=av.h*0.9))}
-if(typeof module!=="undefined")module.exports={modAskScreens,modScreenRect,modOver,modSnapStep,MOD_SNAP_MS,MOD_TABS,modFixSize,modSavedOk};
+if(typeof module!=="undefined")module.exports={modIsMax,modFillRect,modGeoNow,modWantMax,modAskScreens,modScreenRect,modOver,modSnapStep,MOD_SNAP_MS,MOD_TABS,modFixSize,modSavedOk};
 else{
   if(MODV)document.body.classList.add("modv","modv-"+(MODV==="spec"?"spec":MODV==="smeter"?"sm":"tab"));
   window.addEventListener("DOMContentLoaded",()=>{
@@ -46,6 +66,8 @@ else{
     window.addEventListener("storage",e=>{if(e.key!=="sTRXdr"||!e.newValue)return;const side=P.side;try{Object.assign(P,JSON.parse(e.newValue))}catch(_){return}P.side=side;
       (window.SEGU||[]).forEach(f=>f());$("lo").value=P.lo;$("hi").value=P.hi;$("palSel").value=P.palette;buildLUT();window.applyLayout&&applyLayout();
       if(!MODV&&typeof host!=="undefined"){host.setDSP(dspParams());syncDock()}}); // AUDIO w osobnym oknie – dźwięk gra w głównym
+    if(!MODV){if(P.winMax)setTimeout(()=>modFill(window),300); // główne okno
+      setInterval(()=>{const g=modGeoNow(window);if(g&&!!g.max!==!!P.winMax){if(g.max)P.winMax=1;else delete P.winMax;save()}},1000)}
     if(!MODV)modMain(bc);else if(MODV!=="smeter")modChild(bc); // S-metr: smwin.js
     applyLang();
   });
@@ -67,13 +89,11 @@ function modChild(bc){
   const fs=modBtn(bar,"⛶","modFs"),dk=modBtn(bar,"⤓","modDock");
   fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
   dk.onclick=()=>window.close();
-  // rozmiar jak w programie: Chrome bywa, że otwiera okno zmaksymalizowane (gdy główne okno jest na cały ekran)
-  const gq=(new URLSearchParams(location.search).get("g")||"").split(",").map(Number);
-  if(gq.length===4)setTimeout(()=>{const r=modFixSize({w:gq[2],h:gq[3]},{ow:outerWidth,oh:outerHeight,iw:innerWidth,ih:innerHeight},{w:screen.availWidth,h:screen.availHeight});
-    if(r)try{resizeTo(r.w,r.h);moveTo(gq[0],gq[1])}catch(_){}},300);
-  const p0=[screenX,screenY].join(",");let last="",lastT=0,mainT=Date.now(),moved=false;
+  const gq=modPlace();
+  const p0=[screenX,screenY].join(",");let geo=gq.length===4?{w:gq[2],h:gq[3]}:null,last="",lastT=0,mainT=Date.now(),moved=false;
   setInterval(()=>{const now=Date.now();moved=moved||[screenX,screenY].join(",")!==p0;
-    const p={t:"pos",mod:MODV,x:screenX,y:screenY,w:outerWidth,h:outerHeight,iw:innerWidth,ih:innerHeight,fs:!!document.fullscreenElement,moved};
+    const g=modGeoNow(window,geo);if(g)geo=g;
+    const p={t:"pos",g,max:modIsMax(window),mod:MODV,x:screenX,y:screenY,w:outerWidth,h:outerHeight,fs:!!document.fullscreenElement,moved};
     const k=JSON.stringify(p);if(k!==last||now-lastT>500){bc.postMessage(p);last=k;lastT=now}
     if(now-mainT>MOD_LOST_MS)window.close(); // główne okno zamknięte – moduł też
   },250);
@@ -95,8 +115,8 @@ function modMain(bc){
   const firstTab=()=>[...document.querySelectorAll("#sideTabs>button")].find(b=>!b.classList.contains("modHid")&&!b.classList.contains("bdHid")&&b.dataset.v);
   // etap 3: P.mods[m] = położenie i rozmiar okna modułu (x, y, w, h treści) – po starcie programu okna wracają na swoje miejsca
   const mark=(m,on)=>{const was=!!(P.mods&&P.mods[m]);if(on!==was){P.mods=Object.assign({},P.mods);if(on)P.mods[m]=P.mods[m]||1;else delete P.mods[m];save()}};
-  let geoT=0;const geo=(m,p)=>{if(!p||p.fs||!p.iw)return;const g={x:p.x,y:p.y,w:p.iw,h:p.ih},o=P.mods&&P.mods[m];
-    if(o&&o.x===g.x&&o.y===g.y&&o.w===g.w&&o.h===g.h)return;P.mods=Object.assign({},P.mods,{[m]:g});clearTimeout(geoT);geoT=setTimeout(save,1500)};
+  let geoT=0;const geo=(m,p)=>{const g=p&&!p.fs&&p.g;if(!g||JSON.stringify(g)===JSON.stringify(P.mods&&P.mods[m]))return;
+    P.mods=Object.assign({},P.mods,{[m]:g});clearTimeout(geoT);geoT=setTimeout(save,1500)};
   const out=(m,on)=>{
     if(on){M[m]=M[m]||{win:null,seen:Date.now()+5000,pos:null,st:{at:0,key:""}}}else delete M[m];
     if(m==="spec"){document.body.classList.toggle("specOut",on);if(!on)ph.classList.remove("hot")}
@@ -106,10 +126,10 @@ function modMain(bc){
     mark(m,on);tabUpd()};
   const dock=m=>{bc.postMessage({t:"dock",mod:m});const s=M[m];try{s&&s.win&&s.win.close()}catch(_){}out(m,false)};
   ph.querySelector("button").onclick=()=>dock("spec");
-  const open=(m,x,y,gw,gh)=>{const r=modScreenRect((m==="spec"?document.querySelector("main"):$("side")).getBoundingClientRect(),window,1);
+  const open=(m,x,y,gw,gh,max)=>{const r=modScreenRect((m==="spec"?document.querySelector("main"):$("side")).getBoundingClientRect(),window,1);
     const w=Math.round(gw||Math.max(r.w,m==="spec"?0:420)),h=Math.round(gh||r.h+40);if(x==null){x=r.x+40;y=r.y+40;const L=(screen.availLeft||0),T=(screen.availTop||0);x=Math.max(L,Math.min(x,L+screen.availWidth-w-16));y=Math.max(T,Math.min(y,T+screen.availHeight-h-40))} // całe okno na ekranie – łatwo złapać
     if(!gw)modAskScreens(window); // raz: zgoda Chrome na okna na drugim monitorze
-    const win=window.open(location.pathname+"?mod="+m+"&g="+[x,y,w,h].map(Math.round).join(","),"strx-"+m,`popup,left=${Math.round(x)},top=${Math.round(y)},width=${w},height=${h}`);
+    const win=window.open(location.pathname+"?mod="+m+"&g="+[x,y,w,h].map(Math.round).join(",")+(max?"&max=1":""),"strx-"+m,`popup,left=${Math.round(x)},top=${Math.round(y)},width=${w},height=${h}`);
     if(!win){showToast(lx("modBlocked"),true);return}
     out(m,true);M[m].win=win};
   // przycisk ⧉: klik = odczep obok; przeciągnięcie poza okno = odczep w miejscu puszczenia
@@ -138,6 +158,7 @@ function modMain(bc){
   setInterval(()=>bc.postMessage({t:"hb"}),1000);
   // po starcie: zapamiętane okna modułów (jeśli nie odezwały się same – np. po odświeżeniu głównego okna)
   setTimeout(()=>{for(const [m,g] of Object.entries(P.mods||{})){if(isOut(m)||!(m==="spec"||MOD_TABS.includes(m)))continue;
-    if(modSavedOk(g,{w:screen.availWidth,h:screen.availHeight}))open(m,g.x,g.y,g.w,g.h);else open(m)}},1500);
+    const max=modWantMax(g,{w:screen.availWidth,h:screen.availHeight}),ok=modSavedOk(g,{w:screen.availWidth,h:screen.availHeight});
+    open(m,g.x,g.y,ok?g.w:0,ok?g.h:0,max)}},1500);
   setInterval(()=>{if(M.audio&&typeof aMeters!=="undefined"&&aMeters)bc.postMessage({t:"am",mod:"audio",m:aMeters})},50); // mierniki i widmo audio
 }

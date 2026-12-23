@@ -48,4 +48,16 @@ L=boardNext(L,"dx");ok(L.join()==="audio","zabierz "+L);
  ok(modFixSize({w:420,h:740},{ow:436,oh:779,iw:420,ih:740},av)===null,"dobry rozmiar – bez zmian");
  ok(modFixSize({w:3000,h:2000},{ow:1920,oh:1040,iw:1920,ih:1009},av)===null,"większy niż ekran – zostaje ekran");
  ok(modSavedOk({x:0,y:0,w:800,h:600},av)&&!modSavedOk({x:0,y:0,w:1920,h:1009},av)&&!modSavedOk(1,av),"zapamiętany pełny ekran nie wraca")}
+// okno na cały monitor wraca po starcie (prośba Tomka 23.12), Windows: ramka 8 px, pasek zadań 40 px, drugi monitor od x=1920
+{const {modIsMax,modFillRect,modGeoNow,modWantMax}=require("../web/modwin.js"),j=JSON.stringify,sc={availWidth:1920,availHeight:1040,availLeft:1920,availTop:0},av={w:1920,h:1040};
+ const W=(ow,oh,x,y,hid,t)=>({outerWidth:ow,outerHeight:oh,innerWidth:ow-16,innerHeight:oh-39,screenX:x,screenY:y,screen:sc,document:{hidden:!!hid},performance:{now:()=>t||9000}});
+ const n=W(916,639,2000,60),m=W(1936,1056,1912,-8);
+ ok(!modIsMax(n)&&modIsMax(m),"rozpoznaje zmaksymalizowane");
+ const g=modGeoNow(n);ok(j(g)===j({x:2000,y:60,w:900,h:600}),"zwykłe okno "+j(g));
+ const x=modGeoNow(m,g);ok(j(x)===j({w:900,h:600,x:1960,y:40,max:1}),"zmaksymalizowane: ten monitor, rozmiar sprzed "+j(x));
+ ok(modGeoNow(W(1936,1056,1912,-8,true))===null&&modGeoNow(W(1936,1056,1912,-8,false,500))===null,"schowane / tuż po otwarciu – nie zapisuj");
+ ok(modWantMax(x,av)&&!modWantMax(g,av)&&modWantMax({x:0,y:0,w:1920,h:1001},av)&&!modWantMax(1,av),"kto wraca na cały monitor (też stary zapis)");
+ ok(modIsMax(W(1920,1061,0,19)),"Linux: pasek tytułu poza rozmiarem okna");
+ const t={x:0,y:0,w:1900,h:1000},P0={x:0,y:0,w:1920,h:1040,moved:true};ok(modSnapStep({at:0,key:""},P0,t,1)==="hot"&&modSnapStep({at:0,key:""},Object.assign({max:true},P0),t,1)==="","magnes nie zabiera okna na cały monitor");
+ const r=modFillRect(n);ok(j(r)===j({x:1912,y:0,w:1936,h:1048}),"wypełnia monitor "+j(r))}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("modwin OK");

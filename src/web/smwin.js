@@ -31,13 +31,14 @@ else window.addEventListener("DOMContentLoaded",()=>{
     addEventListener("resize",fit);fit();
     let pw=innerWidth,ph=innerHeight,tm=0,done="";
     const snap=()=>{const w=innerWidth,h=innerHeight,bw=outerWidth-w,bh=outerHeight-h;
-      if(document.fullscreenElement||outerWidth>=screen.availWidth&&outerHeight>=screen.availHeight)return; // pełny ekran / zmaksymalizowane: na środku
+      if(document.fullscreenElement||modIsMax(window))return; // pełny ekran / zmaksymalizowane: na środku
       const [a,b]=smSnap(w,h,pw,ph,screen.availWidth-bw,screen.availHeight-bh),k=[w,h,a,b].join();pw=a;ph=b;
       if(Math.abs(a-w)+Math.abs(b-h)>2&&k!==done){done=k;resizeBy(a-w,b-h)}}; // done: system nie pozwolił – nie próbuj w kółko
-    addEventListener("resize",()=>{clearTimeout(tm);tm=setTimeout(snap,250)});tm=setTimeout(snap,400);
-    let hb=Date.now(),last="";bc.onmessage=e=>{const m=e.data||{};if(m.t==="hb")hb=Date.now();if(m.t==="dock"&&m.mod==="smeter")window.close()};
+    addEventListener("resize",()=>{clearTimeout(tm);tm=setTimeout(snap,250)});tm=setTimeout(snap,700);
+    modPlace();
+    let hb=Date.now(),last="",geo=null;bc.onmessage=e=>{const m=e.data||{};if(m.t==="hb")hb=Date.now();if(m.t==="dock"&&m.mod==="smeter")window.close()};
     setInterval(()=>{if(Date.now()-hb>MOD_LOST_MS){window.close();return} // główne okno zamknięte
-      if(document.fullscreenElement)return;const g={x:screenX,y:screenY,w:innerWidth,h:innerHeight},k=JSON.stringify(g);
+      if(document.fullscreenElement)return;const g=modGeoNow(window,geo);if(!g)return;geo=g;const k=JSON.stringify(g);
       if(k!==last){last=k;bc.postMessage({t:"smpos",g})}},500);
   }
 
@@ -45,8 +46,9 @@ else window.addEventListener("DOMContentLoaded",()=>{
   function main(){
     const b=document.createElement("button");b.className="btn sm";b.id="smOutBtn";b.textContent="⧉";b.dataset.ti="smOut";document.querySelector(".smeter2").appendChild(b);
     let win=null,quit=false;window.addEventListener("pagehide",()=>{quit=true});
-    const open=g=>{const w=g&&g.w||Math.min(1100,screen.availWidth-80),h=g&&g.h||Math.round(w*SMH/SMW),x=g?g.x:(screen.availLeft||0)+60,y=g?g.y:(screen.availTop||0)+60;
-      win=window.open(location.pathname+"?mod=smeter","strx-smeter",`popup,left=${Math.round(x)},top=${Math.round(y)},width=${Math.round(w)},height=${Math.round(h)}`);
+    const open=g=>{const max=modWantMax(g,{w:screen.availWidth,h:screen.availHeight});if(max)g={x:g.x,y:g.y,max:1};
+      const w=g&&g.w||Math.min(1100,screen.availWidth-80),h=g&&g.h||Math.round(w*SMH/SMW),x=g?g.x:(screen.availLeft||0)+60,y=g?g.y:(screen.availTop||0)+60;
+      win=window.open(location.pathname+"?mod=smeter&g="+[x,y,w,h].map(Math.round).join(",")+(max?"&max=1":""),"strx-smeter",`popup,left=${Math.round(x)},top=${Math.round(y)},width=${Math.round(w)},height=${Math.round(h)}`);
       if(!win){showToast(lx("modBlocked"),true);return}
       b.classList.add("on");P.smWin=g||{x,y,w,h};save()};
     const closed=()=>{win=null;b.classList.remove("on");delete P.smWin;save()}; // zamknięte przez użytkownika – po starcie nie wraca
