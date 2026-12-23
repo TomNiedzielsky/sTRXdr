@@ -464,6 +464,7 @@ Od góry:
 
 - **VFO-A** (pomarańczowy) i **VFO-B** (niebieski) — pod każdym osobne **przyciski pasm** 160…6 m i **11 m**. Podświetlone jest pasmo, na którym jest dane VFO. Kliknięcie pasma pod VFO-B stroi VFO-B.
 - **11 m** — przełącza VFO-A na 27,555 MHz (pasmo nie jest w radiu fabrycznie, więc program ustawia częstotliwość bezpośrednio). Program **nie blokuje nadawania** na 11 m. Jeśli radio odmówi nadawania (TX poza jego pasmami), pojawi się komunikat „Radio nie nadaje na tej częstotliwości (TX odmówiony przez radio)”. Przestrzegaj przepisów swojego kraju.
+- **CB ▾** (pod pasmami VFO-A) — lista **40 kanałów CB** i sześciu zakresów po 40 kanałów; ★ = podstawowy zakres CB. Wybierz **Zera – Polska** (kanał 19 = 27,180 MHz) albo **Piątki – świat** (kanał 19 = 27,185 MHz); program zapamięta wybór. Kliknięcie kanału stroi VFO-A, emisji (AM/FM/SSB) nie zmienia. Zakresy są opisane częstotliwością, bo litery A, B, C… oznaczają co innego w różnych radiach CB. Przestrzegaj przepisów swojego kraju.
 - Pod VFO-A: **IPO / AMP1 / AMP2** (przedwzmacniacz) i **ATT** (WYŁ / 6 / 12 / 18 dB).
 - Pod VFO-B: **A⇄B** (zamiana), **A→B** (kopiowanie), **SPLIT** (nadawanie na VFO-B).
 - **Strojenie myszą:** kółko nad widmem, wodospadem lub cyfrą VFO; przeciągnięcie cyfr VFO w poziomie stroi z **bezwładnością** (szybki ruch = dalej, potem płynne hamowanie).
@@ -634,8 +635,21 @@ Gotowy zestaw nie zmienia wybranego przez Ciebie koloru VFO.
 ![Regulacje widma 3D](zrzuty/pl-3d-okno.png)
 
 - **Obrazek na górze** to schemat sceny. Przeciągnij **kropkę** (punkt zbiegu perspektywy; w bok = tryb „stały”, podwójne kliknięcie = znowu „za VFO”), a **kwadracikiem** na rogu albo **kółkiem myszy** ustaw głębię. Pionowa kreska pokazuje, gdzie stoi **VFO**, a nie środek widma — w trybie FIX i HOLD może więc być z boku.
-- **Zapisz** zapamiętuje ustawienia pod nazwą **w programie** (lista Zestawy). Pliku w folderze wtedy nie ma. **⤒ Eksport** tworzy **plik .sTRXdr** o wpisanej przez Ciebie nazwie (puste pole = data i godzina UTC), który możesz wysłać koledze; **📁** otwiera folder `zestawy-widma` z tymi plikami, a **⤓ Import** wczytuje plik z tego folderu. Pliki widma i audio program rozpoznaje sam.
+- **Zapisz** zapamiętuje ustawienia pod nazwą **w programie** (lista Zestawy). Pliku w folderze wtedy nie ma. **⤒ Eksport** tworzy **plik .sTRXdr** o wpisanej przez Ciebie nazwie (puste pole = data i godzina UTC), który możesz wysłać koledze; **📁** otwiera folder `zestawy-widma` z tymi plikami, a **⤓ Import** wczytuje plik z tego folderu. Pliki widma i audio program rozpoznaje sam. Pliki z folderu są też na liście **Zestawy** (ze znaczkiem 📁).
 - **Zeruj** wraca do ustawień domyślnych, **Kopiuj ustawienia** daje tekst do wysłania autorowi. 🗑 usuwa własny zestaw z listy.
+
+**Jak wgrać zestaw widma od kolegi, krok po kroku**
+
+1. Zapisz na komputerze plik **.sTRXdr** z wiadomości (np. do folderu Pobrane). Nie otwieraj go dwuklikiem i nie zmieniaj końcówki nazwy.
+2. W programie włącz przycisk **3D** nad widmem. Obok pojawi się **⚙ 3D** — kliknij go, otworzy się okno „Regulacje widma 3D”.
+3. W wierszu **Pliki** kliknij **📁**. Otworzy się folder `zestawy-widma`. Jeśli go nie widać, może być pod oknem programu — sprawdź pasek zadań.
+4. Skopiuj plik do tego folderu (Ctrl+C w Pobranych, Ctrl+V tutaj). Ma leżeć wprost w folderze, nie w podfolderze i nie w archiwum ZIP.
+5. Wróć do programu i kliknij **⤓ Import** w wierszu **Pliki**. Pod przyciskami rozwinie się lista plików.
+6. **Kliknij nazwę zestawu na tej liście.** Pojawi się napis „Zestaw wczytany”, a obraz od razu się zmieni.
+
+Krócej: po wrzuceniu pliku wróć do programu — nowy plik zaznaczy się sam na liście **Zestawy**, wystarczy kliknąć **Wczytaj**. W wersji 3.3.0 i starszych **Wczytaj** nie widzi plików z folderu, działa tylko **⤓ Import**.
+
+**Gdy pliku nie ma na liście:** sprawdź, czy nazwa kończy się na `.sTRXdr` (Windows potrafi dopisać `.txt`; włącz w Eksploratorze Widok → Pokaż → Rozszerzenia nazw plików) i czy to zestaw **widma**. Zestaw **audio** wgrywa się w zakładce AUDIO, w wierszu „Zestaw audio”, i ma osobny folder.
 
 **Częste pytania**
 

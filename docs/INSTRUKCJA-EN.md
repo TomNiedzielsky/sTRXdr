@@ -464,6 +464,7 @@ From the top:
 
 - **VFO-A** (orange) and **VFO-B** (blue) — each has its own **band buttons** 160…6 m and **11 m**. The band of each VFO is highlighted. Clicking a band under VFO-B tunes VFO-B.
 - **11 m** — sets VFO-A to 27.555 MHz (the band is not in the radio from the factory, so the program sets the frequency directly). The program **does not block transmitting** on 11 m. If the radio refuses to transmit (TX outside its bands), a message appears: "The radio does not transmit on this frequency (TX refused by the radio)". Follow your country's regulations.
+- **CB ▾** (below the VFO-A bands) — a list of the **40 CB channels** and six ranges of 40 channels; ★ = the standard CB band. Choose **Fives – worldwide** (channel 19 = 27.185 MHz) or **Zeros – Poland** (channel 19 = 27.180 MHz); the program remembers your choice. Clicking a channel tunes VFO-A and does not change the mode (AM/FM/SSB). Ranges are labelled by frequency because the letters A, B, C… mean different things on different CB radios. Follow your country's regulations.
 - Under VFO-A: **IPO / AMP1 / AMP2** (preamp) and **ATT** (OFF / 6 / 12 / 18 dB).
 - Under VFO-B: **A⇄B** (swap), **A→B** (copy), **SPLIT** (transmit on VFO-B).
 - **Mouse tuning:** wheel over the spectrum, waterfall or VFO digits; dragging the VFO digits sideways tunes with **inertia** (a fast flick goes further, then smoothly slows down).
@@ -634,8 +635,21 @@ A built-in preset does not change the VFO colour you have chosen.
 ![3D spectrum adjustments](zrzuty/en-3d-okno.png)
 
 - **The picture at the top** is a diagram of the scene. Drag the **dot** (vanishing point of the perspective; sideways = “fixed” mode, double-click = back to “follows VFO”), and set the depth with the **square** on the corner or the **mouse wheel**. The vertical line shows where the **VFO** is, not the centre of the spectrum — so in FIX and HOLD it may be off to one side.
-- **Save** stores the settings under a name **inside the program** (the Presets list). It does not create a file in the folder. **⤒ Export** creates a **.sTRXdr file** under the name you type (an empty field = UTC date and time), which you can send to a friend; **📁** opens the `zestawy-widma` folder with these files, and **⤓ Import** loads a file from that folder. The program tells spectrum and audio files apart.
+- **Save** stores the settings under a name **inside the program** (the Presets list). It does not create a file in the folder. **⤒ Export** creates a **.sTRXdr file** under the name you type (an empty field = UTC date and time), which you can send to a friend; **📁** opens the `zestawy-widma` folder with these files, and **⤓ Import** loads a file from that folder. The program tells spectrum and audio files apart. Files from the folder are also in the **Presets** list (marked 📁).
 - **Reset** returns to the defaults, **Copy settings** gives text to send to the author. 🗑 removes your own preset from the list.
+
+**How to load a spectrum preset from a friend, step by step**
+
+1. Save the **.sTRXdr** file from the message on your computer (e.g. in Downloads). Do not double-click it and do not change the end of its name.
+2. In the program, turn on the **3D** button above the spectrum. **⚙ 3D** appears next to it — click it to open the “3D spectrum adjustments” window.
+3. In the **Files** row click **📁**. The `zestawy-widma` folder opens. If you cannot see it, it may be behind the program window — check the taskbar.
+4. Copy the file into this folder (Ctrl+C in Downloads, Ctrl+V here). It must be directly in the folder, not in a subfolder and not in a ZIP archive.
+5. Go back to the program and click **⤓ Import** in the **Files** row. A list of files opens below the buttons.
+6. **Click the preset name in that list.** “Preset loaded” appears and the picture changes at once.
+
+Shorter: after copying the file, go back to the program — the new file selects itself in the **Presets** list, just click **Load**. In version 3.3.0 and older, **Load** does not see files from the folder; only **⤓ Import** works.
+
+**If the file is not in the list:** check that its name ends with `.sTRXdr` (Windows may add `.txt`; in Explorer turn on View → Show → File name extensions) and that it is a **spectrum** preset. An **audio** preset is loaded in the AUDIO tab, in the “Audio preset” row, and has its own folder.
 
 **Common questions**
 
