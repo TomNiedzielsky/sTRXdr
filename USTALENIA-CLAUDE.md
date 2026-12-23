@@ -59,7 +59,11 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **STAN 23.12 po południu – TU ZACZNIJ (najnowszy wpis; starsze „TU ZACZNIJ” niżej to historia):** nic nie jest w toku. Wszystko na `claude/amazing-gates-uh7sos`, wypchnięte, testy Go i JS przechodzą; `main` = 3.3.0, `Version` nadal 3.3.2,
+- **3.3.3 – WERSJA TESTOWA dla Tomka (23.12, „budujemy testową 3.3.3 dla Windows”) – TU ZACZNIJ (najnowszy wpis):** tylko Windows, bez publikacji, `paczka/sTRXdr-3.3.3-setup.exe` (przekazana w czacie, komputer Tomka nie był podłączony).
+  Zakres: punkty (1)–(6) z wpisu niżej + świąteczne S-metry. Na radiu i na Windows niesprawdzone – czekamy na wrażenia Tomka. Android, strona, `latest.json`, instrukcje PDF zostają na 3.3.0.
+- **Świąteczne S-metry (prośba Tomka 23.12) – ZROBIONE:** choinka, bałwan, sanie Mikołaja, sylwester = style 21–24 (`web/smxmas.js`); same pojawiają się 1.12 i znikają po 15.01, kto ma wtedy świąteczny – wraca do stylu 1.
+  **Stała decyzja Tomka 23.12: na każde święta, przy kolejnej wersji, robimy jakieś świąteczne S-metry** (np. Wielkanoc 28.03.2027) – przypomnieć przy planowaniu wersji.
+- **STAN 23.12 po południu (przed 3.3.3):** nic nie jest w toku. Wszystko na `claude/amazing-gates-uh7sos`, wypchnięte, testy Go i JS przechodzą; `main` = 3.3.0, `Version` nadal 3.3.2,
   **wersji z tymi zmianami nie budowano** (czeka na „budujemy”; numer podnieść, bo 3.3.2 Tomek już ma). Po 3.3.2 doszło (nic niesprawdzone na radiu ani na Windows):
   (1) auto RF Gain (klik w podpis „RF/SQL”); (2) rotor + tarcza z mapą; (3) okno S-metra wraca na 2. monitor (zgoda Chrome → Zezwól, raz przenieść okno);
   (4) kanały CB „CB ▾” pod pasmami VFO-A (zera/piątki, podpisany zakres podstawowy, koniec przed 28,000); (5) zestawy widma: pliki z folderu na liście przy „Wczytaj”; (6) LOG: miasto · kraj pod wpisem, całe znaki, ✕ nie wystaje, numery łączności pod raportem (test `logwiersz_test.js`).
