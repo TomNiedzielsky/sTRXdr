@@ -1,30 +1,21 @@
 // godziny.mts: wykres godzinowy na prywatnej stronie statystyk – o której godzinie (czasu polskiego) są wejścia
-// na stronę i kliknięcia „Pobierz”. Wejście: klucze „web/…” z godziną UTC (lib/staty.mts, od 19.12.2026).
-// Wyjście: po 24 liczby (godzina polska 0–23) dla: dziś, wczoraj i całego wybranego okresu.
-import { parseHitKey } from "./staty.mts"
-
-const TZ = "Europe/Warsaw"
-const fDay = new Intl.DateTimeFormat("sv-SE", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" })
-const fHour = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" })
-
-// dzień i godzina UTC → dzień i godzina w Polsce (z czasem letnim/zimowym)
-export function plTime(dayUTC: string, hourUTC: number) {
-  const t = new Date(`${dayUTC}T${String(hourUTC).padStart(2, "0")}:00:00Z`)
-  return { day: fDay.format(t), hour: Number(fHour.format(t)) % 24 }
-}
+// na stronę i kliknięcia „Pobierz” (programy, bez PDF). Wejście: klucze „web/…” z godziną (lib/staty.mts, od 19.12.2026).
+// Wyjście: po 24 liczby (godzina polska 0–23) dla: dziś, wczoraj i całego wybranego okresu, oraz noHour = ile zdarzeń
+// z okresu nie ma zapisanej godziny (starsze), żeby suma wykresu zgadzała się z licznikami.
+import { PDF, dayPL, parseHitKey } from "./staty.mts"
 
 const zero = () => ({ visits: Array(24).fill(0), dl: Array(24).fill(0) })
 
 export function hourly(webKeys: string[], days: string[], now: Date) {
-  const today = fDay.format(now), yday = fDay.format(new Date(now.getTime() - 864e5))
-  const out = { all: zero(), today: zero(), yday: zero(), counted: 0 }
+  const today = dayPL(now), yday = dayPL(new Date(now.getTime() - 864e5))
+  const out = { all: zero(), today: zero(), yday: zero(), noHour: { visits: 0, dl: 0 } }
   for (const h of webKeys.map(parseHitKey)) {
-    if (h.hour < 0 || !days.includes(h.day) || (h.kind !== "visit" && h.kind !== "dl")) continue
-    const p = plTime(h.day, h.hour), f = h.kind === "visit" ? "visits" : "dl"
-    out.all[f][p.hour]++
-    if (p.day === today) out.today[f][p.hour]++
-    if (p.day === yday) out.yday[f][p.hour]++
-    out.counted++
+    if (!days.includes(h.day) || !(h.kind === "visit" || (h.kind === "dl" && h.file !== PDF))) continue
+    const f = h.kind === "visit" ? "visits" : "dl"
+    if (h.hour < 0) { out.noHour[f]++; continue }
+    out.all[f][h.hour]++
+    if (h.day === today) out.today[f][h.hour]++
+    if (h.day === yday) out.yday[f][h.hour]++
   }
   return out
 }

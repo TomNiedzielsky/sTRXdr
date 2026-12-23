@@ -1,6 +1,7 @@
 // Testy liczenia statystyk (node --test netlify/lib/zestawienie.test.mts).
 import { test } from "node:test"
 import assert from "node:assert/strict"
+import { hourly } from "./godziny.mts"
 import { lastDays, summarize, releasesSummary, dailyRows } from "./zestawienie.mts"
 
 const A = "a".repeat(32), B = "b".repeat(32)
@@ -53,8 +54,22 @@ test("licznik dzienny: od najnowszego dnia", () => {
   const s = summarize([`app/2026-12-19/${A}~3.1.0~windows_amd64~ft710~-~PL`], ["web/2026-12-19/visit/direct/PL/1", "web/2026-12-18/dl/win/PL/2", "web/2026-12-18/coffee/okno/US/3", "web/2026-12-18/coffee/strona/US/4"], days)
   const r = dailyRows(s, [0, 0, 0, 0, 0, 0, 1])
   assert.equal(r.length, 7)
-  assert.deepEqual(r[0], { day: "2026-12-19", visits: 1, dl: 0, coffee: 0, newApp: 1, app: 1 })
-  assert.deepEqual(r[1], { day: "2026-12-18", visits: 0, dl: 1, coffee: 2, newApp: 0, app: 0 })
+  assert.deepEqual(r[0], { day: "2026-12-19", visits: 1, dl: 0, pdf: 0, coffee: 0, newApp: 1, app: 1 })
+  assert.deepEqual(r[1], { day: "2026-12-18", visits: 0, dl: 1, pdf: 0, coffee: 2, newApp: 0, app: 0 })
   assert.deepEqual(s.web.coffeePlace, [["okno", 1], ["strona", 1]])
   assert.deepEqual(s.web.coffeeCountry, [["US", 2]])
+})
+
+test("sumy zgadzają się wszędzie: dni, pliki, kraje, godziny + bez godziny; PDF osobno (zgłoszenie Tomka 23.12)", () => {
+  const days = lastDays("2026-12-20", 7)
+  const web = [
+    "web/2026-12-18/dl/win/PL/1b2c-stary", "web/2026-12-19/dl/win/PL/h23-a", "web/2026-12-19/dl/mac/US/h10-b", "web/2026-12-20/dl/pdf/PL/h09-c",
+    "web/2026-12-18/visit/-/PL/9f-stary", "web/2026-12-19/visit/google/PL/h23-d", "web/2026-12-20/visit/direct/DE/h08-e",
+  ]
+  const w = summarize([], web, days).web, h = hourly(web, days, new Date("2026-12-20T12:00:00Z"))
+  const sum = (v: number[]) => v.reduce((a, b) => a + b, 0), cnt = (v: [string, number][]) => sum(v.map((r) => r[1]))
+  assert.deepEqual([sum(w.dlDaily), cnt(w.dlFile), cnt(w.dlCountry), sum(h.all.dl) + h.noHour.dl], [3, 3, 3, 3])
+  assert.deepEqual([sum(w.visitsDaily), cnt(w.visitCountry), cnt(w.visitSrc) + w.noSrc, sum(h.all.visits) + h.noHour.visits], [3, 3, 3, 3])
+  assert.equal(sum(w.pdfDaily), 1)
+  assert.deepEqual([w.dlDaily.at(-1), w.visitsDaily.at(-1)], [sum(h.today.dl), sum(h.today.visits)]) // „dziś” to samo w obu miejscach
 })

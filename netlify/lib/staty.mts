@@ -5,8 +5,20 @@
 
 export const STORE = "staty"
 
-// dzień w UTC, np. 2026-12-17
+// dzień w UTC, np. 2026-12-17 (tak zapisujemy sygnały ze strony, razem z godziną UTC)
 export const day = (d: Date) => d.toISOString().slice(0, 10)
+
+// Doba polska (23.12.2026): wszystkie zestawienia liczą dni od północy w Polsce, z czasem letnim/zimowym.
+const TZ = "Europe/Warsaw"
+const fDay = new Intl.DateTimeFormat("sv-SE", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" })
+const fHour = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" })
+export const dayPL = (d: Date) => fDay.format(d)
+
+// dzień i godzina UTC → dzień i godzina w Polsce
+export function plTime(dayUTC: string, hourUTC: number) {
+  const t = new Date(`${dayUTC}T${String(hourUTC).padStart(2, "0")}:00:00Z`)
+  return { day: dayPL(t), hour: Number(fHour.format(t)) % 24 }
+}
 
 // kod kraju: tylko dwie wielkie litery, inaczej „-”
 export const country = (c: unknown) => (/^[A-Z]{2}$/.test(String(c)) ? String(c) : "-")
@@ -14,11 +26,11 @@ export const country = (c: unknown) => (/^[A-Z]{2}$/.test(String(c)) ? String(c)
 // tylko bezpieczne znaki, krótko (to dane od obcych – nie ufamy im)
 export const clean = (v: unknown, max = 24) => String(v ?? "").replace(/[^A-Za-z0-9._:-]/g, "_").slice(0, max)
 
-// Zgłoszenie z programu (stats.go). Zwraca klucz albo null, gdy dane są złe.
+// Zgłoszenie z programu (stats.go). Zwraca klucz albo null, gdy dane są złe. Dzień: polski (w starszych wpisach UTC).
 export function appKey(b: any, cc: unknown, now: Date): string | null {
   if (!b || typeof b.id !== "string" || !/^[0-9a-f]{32}$/.test(b.id)) return null
   const err = b.err === "crash" ? "crash" : "-"
-  return `app/${day(now)}/${b.id}~${clean(b.v, 16)}~${clean(b.os)}~${clean(b.radio) || "-"}~${err}~${country(cc)}`
+  return `app/${dayPL(now)}/${b.id}~${clean(b.v, 16)}~${clean(b.os)}~${clean(b.radio) || "-"}~${err}~${country(cc)}`
 }
 
 export function parseAppKey(k: string) {
@@ -28,7 +40,8 @@ export function parseAppKey(k: string) {
 }
 
 // Sygnał ze strony: wejście albo kliknięcie „Pobierz” (z rodzajem pliku).
-export const FILES = ["win", "linux", "mac", "android", "wear", "pdf"]
+export const PDF = "pdf" // instrukcje liczymy osobno, „Pobierz” = programy
+export const FILES = ["win", "linux", "mac", "android", "wear", PDF]
 
 // Klik w kawę (22.12.2026), gdzie: strona www, okno „słowo od autora”, przyciski w programie na komputerze, telefon.
 export const COFFEE = ["strona", "okno", "program", "telefon"]
@@ -66,8 +79,9 @@ export function hitKey(kind: unknown, file: unknown, cc: unknown, now: Date, rnd
   return null
 }
 
+// Dzień i godzina polskie; stary klucz bez godziny zostaje przy swoim dniu UTC, godzina -1.
 export function parseHitKey(k: string) {
   const [, d, kind, file, cc, rnd] = k.split("/")
   const m = /^h(\d\d)-/.exec(rnd || "")
-  return { day: d, kind, file, country: cc, hour: m ? Number(m[1]) : -1 }
+  return { kind, file, country: cc, ...(m ? plTime(d, Number(m[1])) : { day: d, hour: -1 }) }
 }

@@ -5,7 +5,7 @@
 import type { Config } from "@netlify/functions"
 import { getStore } from "@netlify/blobs"
 import { createHash, timingSafeEqual } from "node:crypto"
-import { STORE, day } from "../lib/staty.mts"
+import { STORE, dayPL } from "../lib/staty.mts"
 import { lastDays, summarize, releasesSummary, dailyRows } from "../lib/zestawienie.mts"
 import { growth } from "../lib/wzrost.mts"
 import { hourly } from "../lib/godziny.mts"
@@ -36,7 +36,7 @@ export default async (req: Request) => {
   if (!passwordOK(req.headers.get("x-haslo"))) return new Response("złe hasło", { status: 401 })
 
   // okres: 7–365 dni albo „all” = od początku zbierania
-  const today = day(new Date())
+  const today = dayPL(new Date())
   const q = new URL(req.url).searchParams.get("dni")
   const sinceStart = Math.round((Date.parse(today) - Date.parse(START)) / 864e5) + 1
   const n = q === "all" ? Math.max(7, Math.min(365, sinceStart)) : Math.min(365, Math.max(7, Number(q) || 30))

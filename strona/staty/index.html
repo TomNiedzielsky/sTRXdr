@@ -25,6 +25,9 @@ button{cursor:pointer}button:hover{border-color:var(--mut)}
 #hSel button.on{border-color:var(--web);color:var(--web)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .wide{grid-column:1/-1}
+/* długie listy (kraje, modele…) przewijają się w okienku, żeby cała strona była krótka */
+.lists .card>div{max-height:260px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--dim) transparent;padding-right:8px}
+.lists td:first-child{white-space:normal}#dTiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#dTable{overflow-x:auto}#dTable td{padding-left:10px}#dTable td:first-child{padding-left:0}
 .tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px}
 .tile .n{font:700 32px var(--mono);line-height:1.1}.tile .l{color:var(--mut);font-size:13px;margin-top:4px}
 svg{display:block;width:100%;height:auto}
@@ -57,7 +60,8 @@ pre{white-space:pre-wrap;background:#0b0e12;border:1px solid var(--line);border-
     <div class="tiles" id="dTiles"></div>
     <div id="dTable"></div>
     <p class="mut small">Nowa instalacja = program pierwszy raz wysłał statystyki (kilka minut po uruchomieniu, z internetem).
-      Działająca = program był tego dnia włączony. Dni liczone w UTC (u nas północ UTC = 1:00 w nocy).</p></div>
+      Działająca = program był tego dnia włączony. Dni liczone od północy w Polsce (najstarsze wpisy mogą być przesunięte o godzinę).
+      „Program” = kliknięcia „Pobierz” przy programach, instrukcje PDF są osobno.</p></div>
   <div class="card wide sp"><h2>Dla sponsora</h2>
     <div class="tiles" id="spTiles"></div>
     <pre id="spText"></pre>
@@ -66,28 +70,28 @@ pre{white-space:pre-wrap;background:#0b0e12;border:1px solid var(--line);border-
   <h2 class="sec">W czasie</h2>
   <div class="grid">
     <div class="card wide"><h2><span class="key" style="background:var(--web)"></span>Wejścia na stronę – dziennie</h2><div id="lnVisit"></div></div>
-    <div class="card wide"><h2><span class="key" style="background:var(--dl)"></span>Kliknięcia „Pobierz” na stronie – dziennie</h2><div id="lnDl"></div></div>
+    <div class="card wide"><h2><span class="key" style="background:var(--dl)"></span>Kliknięcia „Pobierz” program – dziennie (bez PDF)</h2><div id="lnDl"></div></div>
     <div class="card wide"><h2><span class="key" style="background:var(--web)"></span>Wejścia <span class="key" style="background:var(--dl);margin-left:8px"></span>„Pobierz” – o której godzinie</h2>
       <div id="hSel"><button data-h="today">Dziś</button> <button data-h="yday">Wczoraj</button> <button data-h="all">Cały okres</button> <span class="mut small" id="hSum"></span></div>
       <div id="hChart"></div>
-      <p class="mut small">Godziny czasu polskiego. Godzinę zapisujemy od 19.12.2026 – starsze wejścia nie wchodzą do tego wykresu.
+      <p class="mut small">Godziny czasu polskiego. Godzinę zapisujemy od 19.12.2026 – starsze kliknięcia nie mają słupka, ich liczba jest podana obok przycisków.
         „Cały okres” = suma z okresu wybranego na górze: widać, o której ludzie najczęściej zaglądają.</p></div>
     <div class="card wide"><h2><span class="key" style="background:var(--app)"></span>Działające instalacje programu – dziennie</h2><div id="lnApp"></div></div>
     <div class="card wide"><h2><span class="key" style="background:var(--app)"></span>Wszystkie instalacje – narastająco od początku</h2><div id="lnTotal"></div></div>
   </div>
   <h2 class="sec">Szczegóły okresu</h2>
   <div class="tiles" id="tiles"></div>
-  <div class="grid">
+  <div class="grid lists">
     <div class="card"><h2>Marka radia</h2><div id="tBrand"></div></div>
     <div class="card"><h2>Wersja programu</h2><div id="tVer"></div></div>
     <div class="card"><h2>Model radia</h2><div id="tRadio"></div></div>
     <div class="card"><h2>System</h2><div id="tOs"></div></div>
     <div class="card"><h2>Kraj (instalacje)</h2><div id="tCountry"></div></div>
     <div class="card"><h2>Awarie wg wersji</h2><div id="tCrash"></div></div>
-    <div class="card"><h2>„Pobierz” wg pliku</h2><div id="tFile"></div></div>
-    <div class="card"><h2>Skąd przychodzą (wejścia)</h2><div id="tSrc"></div></div>
+    <div class="card"><h2>„Pobierz” wg programu</h2><div id="tFile"></div><p class="mut small" id="nPdf"></p></div>
+    <div class="card"><h2>Skąd przychodzą (wejścia)</h2><div id="tSrc"></div><p class="mut small" id="nSrc"></p></div>
     <div class="card"><h2>Kraj (wejścia na stronę)</h2><div id="tVc"></div></div>
-    <div class="card"><h2>Kraj („Pobierz”)</h2><div id="tDc"></div></div>
+    <div class="card"><h2>Kraj („Pobierz” program)</h2><div id="tDc"></div></div>
     <div class="card"><h2>☕ Kawa – gdzie kliknięto</h2><div id="tCp"></div><p class="mut small">Kliknięcie = ktoś otworzył stronę z kawą, nie wpłata. Z programu liczone od 3.3, tylko przy włączonych statystykach.</p></div>
     <div class="card"><h2>☕ Kawa – kraj</h2><div id="tCc"></div></div>
     <div class="card wide"><h2>Pobrania z GitHub Releases (od początku)</h2><div id="tGh"></div></div>
@@ -122,14 +126,16 @@ document.addEventListener("mousemove",e=>{const t=e.target.closest&&e.target.clo
   if(!t){tip.style.display="none";return}tip.textContent=t.dataset.t;tip.style.display="block";tip.style.left=e.clientX+12+"px";tip.style.top=e.clientY+12+"px"});
 
 function render(d){
-  $("range").textContent=`${d.days[0]} … ${d.days.at(-1)} (UTC)`;
-  const crash=d.app.crashes.reduce((s,r)=>s+r[1],0),visits=d.web.visitsDaily.reduce((a,b)=>a+b,0),dl=d.web.dlDaily.reduce((a,b)=>a+b,0);
+  $("range").textContent=`${d.days[0]} … ${d.days.at(-1)} (czas polski)`;
+  const crash=d.app.crashes.reduce((s,r)=>s+r[1],0),visits=d.web.visitsDaily.reduce((a,b)=>a+b,0),dl=d.web.dlDaily.reduce((a,b)=>a+b,0),pdf=d.web.pdfDaily.reduce((a,b)=>a+b,0);
   $("tiles").innerHTML=[[d.app.active.d1,"instalacji dziś"],[d.app.active.d7,"instalacji w 7 dni"],...(d.days.length>7?[[d.app.active.d30,`instalacji w ${d.days.length} dni`]]:[]),
-    [crash,"awarii w okresie"],[visits,"wejść na stronę"],[dl,"kliknięć „Pobierz”"]]
+    [crash,"awarii w okresie"],[visits,"wejść na stronę"],[dl,"kliknięć „Pobierz” program"],[pdf,"kliknięć w instrukcje PDF"]]
     .map(([n,l])=>`<div class="card tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
   table("tVer",d.app.version);table("tRadio",d.app.radio,radio);table("tOs",d.app.os,sys);table("tCountry",d.app.country,kraj);table("tCrash",d.app.crashes);
   table("tFile",d.web.dlFile,f=>PLIK[f]||f,1);table("tSrc",d.web.visitSrc||[],z=>ZRODLO[z]||z,1);table("tVc",d.web.visitCountry,kraj,1);table("tDc",d.web.dlCountry,kraj,1);
   table("tCp",d.web.coffeePlace||[],m=>KAWA[m]||m,1);table("tCc",d.web.coffeeCountry||[],kraj,1);
+  $("nPdf").textContent=`Razem ${dl}. Instrukcje PDF osobno: ${pdf}.`;
+  $("nSrc").textContent=d.web.noSrc?`Bez zapisanego źródła (sprzed 19.12.2026): ${d.web.noSrc} z ${visits}.`:"";
   renderGrowth(d);renderDaily(d);renderHours(d);
   $("tGh").innerHTML=d.github.length?"<table>"+d.github.map(r=>`<tr><td><b>${esc(r.tag)}</b> <span class="mut small">${esc(r.date)}</span><br><span class="mut small">${r.files.map(f=>esc(f[0])+": "+f[1]).join(" · ")}</span></td><td class="v">${r.total}</td></tr>`).join("")+"</table>"
     :'<span class="mut small">brak wydań na GitHubie (albo GitHub chwilowo nie odpowiada)</span>';

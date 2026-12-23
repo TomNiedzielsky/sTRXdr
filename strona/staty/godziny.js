@@ -29,7 +29,9 @@ function renderHours(d) {
   const show = () => {
     document.querySelectorAll("#hSel button").forEach((b) => b.classList.toggle("on", b.dataset.h === hoursSel));
     const h = hs[hoursSel], sum = (v) => v.reduce((a, b) => a + b, 0);
-    $("hSum").textContent = `razem: wejścia ${sum(h.visits)}, „Pobierz” ${sum(h.dl)}`;
+    const no = hoursSel === "all" && hs.noHour || { visits: 0, dl: 0 };
+    $("hSum").textContent = `na wykresie: wejścia ${sum(h.visits)}, „Pobierz” ${sum(h.dl)}` +
+      (no.visits || no.dl ? ` · bez godziny (sprzed 19.12): wejścia ${no.visits}, „Pobierz” ${no.dl} · razem: ${sum(h.visits) + no.visits} i ${sum(h.dl) + no.dl}` : "");
     hourChart("hChart", h);
   };
   document.querySelectorAll("#hSel button").forEach((b) => (b.onclick = () => { hoursSel = b.dataset.h; show(); }));

@@ -47,10 +47,12 @@ test("źródło wejścia → grupa", () => {
   assert.equal(k.split("/").length, 6, k) // wrogie dane nie dodają ukośników
 })
 
-test("godzina w kluczu (UTC); stare klucze bez godziny", () => {
+test("godzina w kluczu (UTC), odczyt w czasie polskim; stare klucze bez godziny", () => {
   const k = hitKey("visit", "", "PL", new Date("2026-12-19T07:59:00Z"), "abc")!
   assert.equal(k, "web/2026-12-19/visit/direct/PL/h07-abc")
-  assert.equal(parseHitKey(k).hour, 7)
+  assert.equal(parseHitKey(k).hour, 8) // odczyt: czas polski
   assert.equal(parseHitKey("web/2026-12-18/visit/-/PL/1b2c3d4e-0000").hour, -1)
-  assert.equal(parseHitKey("web/2026-12-18/dl/win/PL/h23-x").hour, 23)
+  const n = parseHitKey("web/2026-12-18/dl/win/PL/h23-x") // u nas już po północy
+  assert.deepEqual([n.day, n.hour], ["2026-12-19", 0])
+  assert.ok(appKey({ id }, "PL", new Date("2026-12-18T23:30:00Z"))!.startsWith("app/2026-12-19/"))
 })

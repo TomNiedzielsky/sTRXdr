@@ -1,6 +1,6 @@
 // zestawienie.mts: liczenie statystyk dla prywatnej strony (strona/staty/) z listy kluczy Netlify Blobs.
 // Wejście: klucze „app/…” i „web/…” z ostatnich dni (lib/staty.mts). Wyjście: gotowe liczby do tabel i wykresów.
-import { parseAppKey, parseHitKey } from "./staty.mts"
+import { PDF, parseAppKey, parseHitKey } from "./staty.mts"
 
 type Count = [string, number][]
 
@@ -26,7 +26,8 @@ export function summarize(appKeys: string[], webKeys: string[], days: string[]) 
 
   const hits = webKeys.map(parseHitKey).filter((h) => days.includes(h.day))
   const visits = hits.filter((h) => h.kind === "visit")
-  const dls = hits.filter((h) => h.kind === "dl")
+  const dls = hits.filter((h) => h.kind === "dl" && h.file !== PDF) // programy
+  const pdfs = hits.filter((h) => h.kind === "dl" && h.file === PDF) // instrukcje
   const coffee = hits.filter((h) => h.kind === "coffee")
 
   return {
@@ -43,9 +44,11 @@ export function summarize(appKeys: string[], webKeys: string[], days: string[]) 
     web: {
       visitsDaily: days.map((d) => visits.filter((h) => h.day === d).length),
       dlDaily: days.map((d) => dls.filter((h) => h.day === d).length),
+      pdfDaily: days.map((d) => pdfs.filter((h) => h.day === d).length),
       dlFile: tally(dls.map((h) => h.file)),
       visitCountry: tally(visits.map((h) => h.country)),
       visitSrc: tally(visits.map((h) => h.file).filter((f) => f !== "-")),
+      noSrc: visits.filter((h) => h.file === "-").length, // wejścia sprzed 19.12.2026, bez zapisanego źródła
       dlCountry: tally(dls.map((h) => h.country)),
       coffeeDaily: days.map((d) => coffee.filter((h) => h.day === d).length),
       coffeePlace: tally(coffee.map((h) => h.file)),
@@ -62,10 +65,10 @@ export function releasesSummary(rel: any[]) {
   })
 }
 
-// licznik dzienny: wiersze od najnowszego dnia – wejścia, „Pobierz”, kliki w kawę, nowe instalacje (pierwszy raz w statystykach),
+// licznik dzienny: wiersze od najnowszego dnia – wejścia, „Pobierz” (programy), instrukcje PDF, kliki w kawę, nowe instalacje (pierwszy raz w statystykach),
 // działające instalacje. Wejście: wynik summarize() i growth().newDaily dla tych samych dni.
 export function dailyRows(s: ReturnType<typeof summarize>, newDaily: number[]) {
   return s.days
-    .map((day, i) => ({ day, visits: s.web.visitsDaily[i], dl: s.web.dlDaily[i], coffee: s.web.coffeeDaily[i], newApp: newDaily[i] || 0, app: s.app.daily[i] }))
+    .map((day, i) => ({ day, visits: s.web.visitsDaily[i], dl: s.web.dlDaily[i], pdf: s.web.pdfDaily[i], coffee: s.web.coffeeDaily[i], newApp: newDaily[i] || 0, app: s.app.daily[i] }))
     .reverse()
 }

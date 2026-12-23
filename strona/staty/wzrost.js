@@ -86,7 +86,7 @@ function renderGrowth(d) {
     [fmt(f.ghAll), "pobrań z GitHuba (razem)"], [f.crashFree, "instalacji bez awarii"],
     [f.onNewest, `na najnowszej wersji${f.newest.v ? " " + esc(f.newest.v) : ""}`],
     [f.keptBase ? f.kept : "–", "wraca po tygodniu" + (f.keptBase ? ` (z ${f.keptBase})` : " (za mało danych)")],
-    [f.conv, "wejść kończy się „Pobierz”"],
+    [f.conv, "kliknięć „Pobierz” program w stosunku do wejść"],
   ].map(([n, l]) => `<div class="card tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
   let en = false;
   const show = () => ($("spText").textContent = sponsorText(f, en));
