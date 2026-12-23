@@ -63,6 +63,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
+- **AWARIA 3.3.5 U TOMKA 23.12 o 20:02:33 (ok. 2 min po starcie, przy odbiorze) – PRZYCZYNA PRAWIE PEWNA, TU ZACZNIJ:** program padł w `Cluster.Add`, ale klaster jest ofiarą: 4 bajty adresu na stosie wyzerowane z zewnątrz (`0x7ff7'3edc67b8` → `0x7ff7'00000000`).
+  Winna biblioteka portu COM `go.bug.st/serial` v1.8.0 (`serial_windows.go`, `Read`/`Write`): struktura `Overlapped` leży na stosie gorutyny (`-m`: „does not escape”), a Windows zapisuje w niej wynik (status 0 = 4 bajty) po czasie; gdy Go przeniesie stos między `ReadFile` a `GetOverlappedResult`, zapis trafia w cudzą pamięć.
+  Pasuje też do awarii 3.3.1 z 22.12 (nie biblioteka FTDI, jak podejrzewano). Dotyczy wszystkich wersji na Windows z CAT, rzadkie i losowe. Poprawka (czeka na słowo Tomka): `Overlapped` na stercie/przypięta (`runtime.Pinner`) w poprawionej kopii biblioteki. Ślad i dziennik: `sTRXdr_AI\4. BACKUP\awaria-2026-12-23`.
 - **Rozeznanie 23.12: klaster 11 m `cb.crx.cloud:7500` + FT8 na 11 m – DECYZJA TOMKA 23.12: wyjdzie w kolejnych wersjach, NIC PILNEGO (nie zaczynać bez jego słowa; kodu klastra nie ruszano):** serwer żyje, zwykły telnet z „login:” (login = znak, wg forum; po zalogowaniu niesprawdzone).
   Parser `DX de` przyjmuje znaki CB. Brakuje: drugiego węzła telnet (jest tylko jeden naraz), pasma 11 m w `BandOf`, kraju z numeru dywizji (`cty.dat` myli: 1AT = Zakon Maltański), częstotliwości FT8 11 m (27,265; druga 27,045).
   Format znaku (Tomek): cyfry + 2 litery + cyfry (161SD101, 161AT101); 3 litery (WGC) nie działają. Na 11 m używa się WSJT-CB (vash909, od WSJT-X).
