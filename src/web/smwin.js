@@ -50,9 +50,10 @@ else window.addEventListener("DOMContentLoaded",()=>{
       if(!win){showToast(lx("modBlocked"),true);return}
       b.classList.add("on");P.smWin=g||{x,y,w,h};save()};
     const closed=()=>{win=null;b.classList.remove("on");delete P.smWin;save()}; // zamknięte przez użytkownika – po starcie nie wraca
-    b.onclick=()=>{b.blur();if(win){win.close();closed()}else open(null)};
+    b.onclick=()=>{b.blur();if(win){win.close();closed()}else{modAskScreens(window);open(null)}};
     bc.onmessage=e=>{const m=e.data||{};if(m.t==="smpos"&&win){P.smWin=m.g;save()}};
     setInterval(()=>{if(win&&win.closed&&!quit)closed()},500);
-    if(P.smWin)setTimeout(()=>open(P.smWin),1700); // okno było otwarte przy zamknięciu programu – wraca na swoje miejsce
+    if(P.smWin){setTimeout(()=>open(P.smWin),1700);addEventListener("click",()=>modAskScreens(window),{once:true})} // okno było otwarte przy zamknięciu
+    // programu – wraca na swoje miejsce; zgoda na drugi monitor przy pierwszym kliknięciu (bez kliknięcia Chrome nie zapyta)
   }
 });

@@ -26,9 +26,12 @@ function modSnapStep(st,p,t,now){
 // Zwraca rozmiar zewnętrzny do resizeTo albo null, gdy okno już ma dobry rozmiar.
 function modFixSize(g,cur,av){if(!g||!(g.w>0)||!(g.h>0))return null;const W=Math.min(g.w,av.w-40),H=Math.min(g.h,av.h-40);
   if(Math.abs(cur.iw-W)<=40&&Math.abs(cur.ih-H)<=40)return null;return {w:Math.round(W+Math.max(0,cur.ow-cur.iw)),h:Math.round(H+Math.max(0,cur.oh-cur.ih))}}
+// Zgoda Chrome na okna na drugim monitorze (pyta raz, tylko po kliknięciu). Bez niej okno otwierane przez program zawsze trafia
+// na ekran głównego okna, nawet z zapamiętanym miejscem na drugim.
+function modAskScreens(w){if(w.screen.isExtended&&w.getScreenDetails)w.getScreenDetails().catch(()=>{})}
 // zapamiętany rozmiar prawie całego ekranu (np. po maksymalizacji) nie wraca – okno dostaje rozmiar z programu
 function modSavedOk(g,av){return !!(g&&g.w&&g.h&&!(g.w>=av.w*0.95&&g.h>=av.h*0.9))}
-if(typeof module!=="undefined")module.exports={modScreenRect,modOver,modSnapStep,MOD_SNAP_MS,MOD_TABS,modFixSize,modSavedOk};
+if(typeof module!=="undefined")module.exports={modAskScreens,modScreenRect,modOver,modSnapStep,MOD_SNAP_MS,MOD_TABS,modFixSize,modSavedOk};
 else{
   if(MODV)document.body.classList.add("modv","modv-"+(MODV==="spec"?"spec":MODV==="smeter"?"sm":"tab"));
   window.addEventListener("DOMContentLoaded",()=>{
@@ -105,7 +108,7 @@ function modMain(bc){
   ph.querySelector("button").onclick=()=>dock("spec");
   const open=(m,x,y,gw,gh)=>{const r=modScreenRect((m==="spec"?document.querySelector("main"):$("side")).getBoundingClientRect(),window,1);
     const w=Math.round(gw||Math.max(r.w,m==="spec"?0:420)),h=Math.round(gh||r.h+40);if(x==null){x=r.x+40;y=r.y+40;const L=(screen.availLeft||0),T=(screen.availTop||0);x=Math.max(L,Math.min(x,L+screen.availWidth-w-16));y=Math.max(T,Math.min(y,T+screen.availHeight-h-40))} // całe okno na ekranie – łatwo złapać
-    if(!gw&&screen.isExtended&&window.getScreenDetails)getScreenDetails().catch(()=>{}); // raz: zgoda Chrome na okna na drugim monitorze
+    if(!gw)modAskScreens(window); // raz: zgoda Chrome na okna na drugim monitorze
     const win=window.open(location.pathname+"?mod="+m+"&g="+[x,y,w,h].map(Math.round).join(","),"strx-"+m,`popup,left=${Math.round(x)},top=${Math.round(y)},width=${w},height=${h}`);
     if(!win){showToast(lx("modBlocked"),true);return}
     out(m,true);M[m].win=win};

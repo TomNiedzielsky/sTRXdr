@@ -15,4 +15,13 @@ assert.deepStrictEqual(smSnap(1200, 609, 1100, 609, 1920, 1040)[0], 1200);
 const R = f => fs.readFileSync(path.join(__dirname, "..", "web", f), "utf8");
 assert.ok(/MODV==="smeter"\?"sm"/.test(R("modwin.js")) && /MODV!=="smeter"\)modChild/.test(R("modwin.js")), "okno S-metra ma własny układ");
 for (const f of ["v1.js", "smeter.js"]) assert.ok(/devicePixelRatio\|\|1\)\*\(window\.smScale\|\|1\)/.test(R(f)), f + ": ostra tarcza po powiększeniu");
+// drugi monitor (zgłoszenie IS0FVE 23.12): bez zgody Chrome okno po starcie wraca na główny ekran – S-metr prosi o nią jak widmo
+const { modAskScreens } = require("../web/modwin.js");
+let n = 0; const ask = () => { n++; return Promise.reject(new Error("odmowa")); };
+modAskScreens({ screen: { isExtended: false }, getScreenDetails: ask }); assert.strictEqual(n, 0, "jeden monitor – bez pytania");
+modAskScreens({ screen: { isExtended: true } }); // Firefox: brak funkcji, bez błędu
+modAskScreens({ screen: { isExtended: true }, getScreenDetails: ask }); assert.strictEqual(n, 1);
+const sm = R("smwin.js");
+assert.ok(/else\{modAskScreens\(window\);open\(null\)\}/.test(sm), "zgoda przy otwieraniu S-metra");
+assert.ok(/if\(P\.smWin\)\{.*"click",\(\)=>modAskScreens\(window\),\{once:true\}/.test(sm), "zgoda także, gdy okno wróciło samo po starcie");
 console.log("smwin OK");
