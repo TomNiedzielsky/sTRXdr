@@ -475,6 +475,7 @@ func PublicConfig(local bool) map[string]any {
 	}
 	if local {
 		m["cat"] = c.CAT
+		m["autostart"] = autostartGet()
 		m["thanks"] = thanksAsk(Version, c.Thanks)
 		m["rigProfs"], m["rigProf"] = rigProfPublic(c), c.RigProf
 	}

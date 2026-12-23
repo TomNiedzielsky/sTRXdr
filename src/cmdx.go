@@ -210,6 +210,16 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 			}
 		})
 		reply(toast("saved", ""))
+	case "autostart": // „Uruchamiaj razem z systemem” (autostart.go) – tylko z komputera przy radiu
+		if !c.Local {
+			reply(toast("local_only", m.Cmd))
+			return true
+		}
+		if err := autostartSet(m.Value == "on"); err != nil {
+			log.Printf("autostart: %v", err)
+			reply(toast("autostart_err", err.Error()))
+		}
+		reply(jsonMsg(map[string]any{"type": "config", "config": PublicConfig(c.Local)})) // przełącznik pokazuje stan z systemu
 	case "statsCfg": // 3.0.5: wyłącznik statystyk i „informacja pokazana” – tylko z komputera przy radiu
 		if !c.Local || x.Stats == nil {
 			reply(toast("local_only", m.Cmd))

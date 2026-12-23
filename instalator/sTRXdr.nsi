@@ -393,6 +393,7 @@ Section "Uninstall"
   Delete "$INSTDIR\odinstaluj.exe"
   RMDir "$INSTDIR"
   SetShellVarContext current
+  DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "sTRXdr" ; „Uruchamiaj razem z systemem” (src/autostart_windows.go)
   MessageBox MB_YESNO|MB_ICONQUESTION "$(KeepData)" /SD IDNO IDNO keep
     RMDir /r "$APPDATA\sTRXdr"
     DeleteRegKey HKCU "Software\sTRXdr"
