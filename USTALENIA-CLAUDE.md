@@ -154,7 +154,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   (1) **Auto RF Gain – etap A ZROBIONY 23.12 na gałęzi roboczej** (`autorf.go`), poza 3.3.2, na radiu niesprawdzony; Tomek sprawdzi na FT-710. Przyciskiem jest podpis „RF/SQL” (jak AF), układ bez zmian; etap B (samo po zmianie pasma) dopiero po ocenie. Jednorazowo skręca RF, aż S-metr w spoczynku zacznie rosnąć; drugi klik przywraca;
   PTT/ruch gałki przerywa; nie w emisjach cyfrowych, sweepie i przy SQL. Najpierw potwierdzić, że w FT-710 S-metr rośnie przy skręcaniu RF.
   (2) **Rotor – ZROBIONY 23.12 na gałęzi roboczej** (prośba Tomka „zbuduj od razu w gałęzi ten rotor”; etapy A i B): `rotor.go`, `web/rotor.js`, przez `rotctld`; dolny pasek za „QRZ” + dół Ustawienia → CAT, domyślnie wył.
-  Sprawdzony na udawanym rotorze i `rotctld -m 1`, **na prawdziwym rotorze nie** – przed wydaniem publicznym znaleźć testera. Zostało (etap C): tarcza z mapą, uruchamianie `rotctld` przez program (dziś użytkownik startuje go sam), telefon.
+  Sprawdzony na udawanym rotorze i `rotctld -m 1`, **na prawdziwym rotorze nie** – przed wydaniem publicznym znaleźć testera. Tarcza z mapą zrobiona 23.12 (`web/rotdial.js`, klik w kierunek anteny). Zostało: uruchamianie `rotctld` przez program (dziś użytkownik startuje go sam).
+  **Decyzja Tomka 23.12: w telefonie rotora NIE będzie** (nikogo nie ma na obiekcie, niebezpieczne); **przez internet z komputera zostaje** przy zgodzie na zdalne nadawanie – kto się zgadza, wie, że antena musi być nadzorowana (zapisane w instrukcji).
   (3) **SCU-LAN10** po sieci: opis github.com/CarrierWaveApp/sculan10-protocol (MIT) potwierdzony tylko na FTDX10, dźwięk TX nierozpoznany; najpierw tester i program tylko do odczytu widma. Droga przez ACC odradzana (13,8 V na pinie 8).
 
 - **3.2.0 – WERSJA TESTOWA dla Tomka (19/20.12, „zostawiam Cię, zrób rzetelnie wszystko do 3.2”):** FT4 (osobna zakładka

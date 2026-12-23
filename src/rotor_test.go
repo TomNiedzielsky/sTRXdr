@@ -324,4 +324,8 @@ func TestRotorCommands(t *testing.T) {
 	arfWait(t, "obrót", func() bool { return f.log() == "P 90.0 7.0" })
 	rotorCmd(tel, &cmdMsg{Cmd: "rotorStop"}, nil)
 	arfWait(t, "stop z telefonu", func() bool { return f.log() == "P 90.0 7.0,S" })
+	// za zgodą na zdalne nadawanie obrót przez internet działa
+	setConfig(func(c *Config) { c.Remote.AllowTX = true })
+	rotorCmd(tel, &cmdMsg{Cmd: "rotorTurn", N: 45}, nil)
+	arfWait(t, "zdalny obrót", func() bool { return f.log() == "P 90.0 7.0,S,P 45.0 7.0" })
 }

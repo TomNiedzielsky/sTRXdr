@@ -366,7 +366,7 @@
       <label><span class="lbl" data-i="exR">Nr R</span><input id="lgEr" class="mono" size="6"></label>
       <label><span class="lbl" data-i="lgNoteL">Komentarz</span><input id="lgNote" class="mono" size="14" maxlength="60" autocomplete="off" spellcheck="false"></label>
       <label><span class="lbl" data-i="contest">Zawody</span><select id="ctSel"></select></label>
-      <div class="lgbtns"><button class="btn warn" id="lgAdd" data-i="logIt">Zapisz QSO (Enter)</button><button class="btn" id="lgExp" data-i="export">Eksport</button><button class="btn" id="lgClr" data-i="clear">Wyczyść (Esc)</button><a class="btn" id="lgQrz" target="_blank" rel="noopener">QRZ</a><span class="rotbox" id="rotBox" style="display:none"><span class="lbl" data-i="rotL">Rotor</span><b class="mono" id="rotNow"></b><input id="rotAz" class="mono" size="4" maxlength="4" inputmode="numeric" autocomplete="off" data-ti="rotAzT"><button class="btn" id="rotGo" data-i="rotGo" data-ti="rotGoT">Obróć</button><button class="btn mono" id="rotS" data-ti="rotShort" style="display:none"></button><button class="btn mono" id="rotLg" data-ti="rotLong" style="display:none"></button><button class="btn warn" id="rotStop" data-ti="rotStopT">STOP</button></span></div>
+      <div class="lgbtns"><button class="btn warn" id="lgAdd" data-i="logIt">Zapisz QSO (Enter)</button><button class="btn" id="lgExp" data-i="export">Eksport</button><button class="btn" id="lgClr" data-i="clear">Wyczyść (Esc)</button><a class="btn" id="lgQrz" target="_blank" rel="noopener">QRZ</a><span class="rotbox" id="rotBox" style="display:none"><span class="lbl" data-i="rotL">Rotor</span><b class="mono" id="rotNow" data-ti="rotDialT"></b><input id="rotAz" class="mono" size="4" maxlength="4" inputmode="numeric" autocomplete="off" data-ti="rotAzT"><button class="btn" id="rotGo" data-i="rotGo" data-ti="rotGoT">Obróć</button><button class="btn mono" id="rotS" data-ti="rotShort" style="display:none"></button><button class="btn mono" id="rotLg" data-ti="rotLong" style="display:none"></button><button class="btn warn" id="rotStop" data-ti="rotStopT">STOP</button></span></div>
     </div>
     <div class="mini lgdupw"><span class="lbl" data-i="dupL">Duplikaty</span><span class="seg sm" id="lgDupSeg" data-ti="dupSegT"><button data-v="day" data-i="dupDay">ten sam dzień (UTC)</button><button data-v="all" data-i="dupAll">cały log</button></span><span id="lgDupe"></span></div>
     <div class="logmini mono" id="logMini"></div>
@@ -764,6 +764,7 @@
 <script src="stats.js"></script>
 <script src="catsrv.js"></script>
 <script src="rotor.js"></script>
+<script src="rotdial.js"></script>
 <script src="uiperf.js"></script>
 <script src="supporters.js"></script>
 <script src="thanks.js"></script>
