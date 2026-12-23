@@ -45,6 +45,7 @@ type Status struct {
 	LogVer     uint64       `json:"logVer"`
 	CatSrv     *CatSrvState `json:"catSrv,omitempty"` // 3.2.0: serwer CAT (tylko gdy włączony)
 	Sweep      *SweepState  `json:"sweep,omitempty"`  // 3.0.3: sweep S-metrem (tylko gdy jest źródłem widma)
+	Rotor      *RotorState  `json:"rotor,omitempty"`  // rotor (rotor.go; tylko gdy włączony)
 	AutoRF     *AutoRFState `json:"autoRF,omitempty"` // Auto RF Gain (autorf.go; tylko gdy włączone)
 	ParamHex   string       `json:"paramHex"`         // surowy blok parametrów ostatniej ramki (diagnostyka)
 }
@@ -95,6 +96,7 @@ func (h *Hub) Snapshot() Status {
 	s.Sweep = sweep.State()
 	s.CatSrv = catSrvState()
 	s.AutoRF = autoRFc.State()
+	s.Rotor = rotorState()
 	h.mu.Lock()
 	s.ParamHex = hex.EncodeToString(h.param[:])
 	h.mu.Unlock()

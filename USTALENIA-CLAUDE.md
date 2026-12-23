@@ -1,6 +1,6 @@
 # Ustalenia z Tomkiem (SQ9TN) – praca z Claude
 
-Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-22.
+Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-23.
 Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendację.
 Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd repo): `git log` tego pliku.
 
@@ -150,10 +150,11 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Plan dalej
 
-- **Plan 23.12.2026 (zaakceptowany; etap A auto RF Gain w kodzie): auto RF Gain → rotor → SCU-LAN10.** Tomek **nie ma rotora ani SCU-LAN10** („testy w ciemno”).
+- **Plan 23.12.2026 (zaakceptowany; etap A auto RF Gain i rotor w kodzie): auto RF Gain → rotor → SCU-LAN10.** Tomek **nie ma rotora ani SCU-LAN10** („testy w ciemno”).
   (1) **Auto RF Gain – etap A ZROBIONY 23.12 na gałęzi roboczej** (`autorf.go`), poza 3.3.2, na radiu niesprawdzony; Tomek sprawdzi na FT-710. Przyciskiem jest podpis „RF/SQL” (jak AF), układ bez zmian; etap B (samo po zmianie pasma) dopiero po ocenie. Jednorazowo skręca RF, aż S-metr w spoczynku zacznie rosnąć; drugi klik przywraca;
   PTT/ruch gałki przerywa; nie w emisjach cyfrowych, sweepie i przy SQL. Najpierw potwierdzić, że w FT-710 S-metr rośnie przy skręcaniu RF.
-  (2) **Rotor** przez `rotctld` (Hamlib, TCP 4533): testy na udawanym rotorze Hamlib; azymut liczy już `distBrg` w `web/v1.js`; obrót tylko po kliknięciu, STOP, granice, nie przy TX; przed wydaniem tester z rotorem.
+  (2) **Rotor – ZROBIONY 23.12 na gałęzi roboczej** (prośba Tomka „zbuduj od razu w gałęzi ten rotor”; etapy A i B): `rotor.go`, `web/rotor.js`, przez `rotctld`; dolny pasek za „QRZ” + dół Ustawienia → CAT, domyślnie wył.
+  Sprawdzony na udawanym rotorze i `rotctld -m 1`, **na prawdziwym rotorze nie** – przed wydaniem publicznym znaleźć testera. Zostało (etap C): tarcza z mapą, uruchamianie `rotctld` przez program (dziś użytkownik startuje go sam), telefon.
   (3) **SCU-LAN10** po sieci: opis github.com/CarrierWaveApp/sculan10-protocol (MIT) potwierdzony tylko na FTDX10, dźwięk TX nierozpoznany; najpierw tester i program tylko do odczytu widma. Droga przez ACC odradzana (13,8 V na pinie 8).
 
 - **3.2.0 – WERSJA TESTOWA dla Tomka (19/20.12, „zostawiam Cię, zrób rzetelnie wszystko do 3.2”):** FT4 (osobna zakładka

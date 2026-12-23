@@ -366,7 +366,7 @@
       <label><span class="lbl" data-i="exR">Nr R</span><input id="lgEr" class="mono" size="6"></label>
       <label><span class="lbl" data-i="lgNoteL">Komentarz</span><input id="lgNote" class="mono" size="14" maxlength="60" autocomplete="off" spellcheck="false"></label>
       <label><span class="lbl" data-i="contest">Zawody</span><select id="ctSel"></select></label>
-      <div class="lgbtns"><button class="btn warn" id="lgAdd" data-i="logIt">Zapisz QSO (Enter)</button><button class="btn" id="lgExp" data-i="export">Eksport</button><button class="btn" id="lgClr" data-i="clear">Wyczyść (Esc)</button><a class="btn" id="lgQrz" target="_blank" rel="noopener">QRZ</a></div>
+      <div class="lgbtns"><button class="btn warn" id="lgAdd" data-i="logIt">Zapisz QSO (Enter)</button><button class="btn" id="lgExp" data-i="export">Eksport</button><button class="btn" id="lgClr" data-i="clear">Wyczyść (Esc)</button><a class="btn" id="lgQrz" target="_blank" rel="noopener">QRZ</a><span class="rotbox" id="rotBox" style="display:none"><span class="lbl" data-i="rotL">Rotor</span><b class="mono" id="rotNow"></b><input id="rotAz" class="mono" size="4" maxlength="4" inputmode="numeric" autocomplete="off" data-ti="rotAzT"><button class="btn" id="rotGo" data-i="rotGo" data-ti="rotGoT">Obróć</button><button class="btn mono" id="rotS" data-ti="rotShort" style="display:none"></button><button class="btn mono" id="rotLg" data-ti="rotLong" style="display:none"></button><button class="btn warn" id="rotStop" data-ti="rotStopT">STOP</button></span></div>
     </div>
     <div class="mini lgdupw"><span class="lbl" data-i="dupL">Duplikaty</span><span class="seg sm" id="lgDupSeg" data-ti="dupSegT"><button data-v="day" data-i="dupDay">ten sam dzień (UTC)</button><button data-v="all" data-i="dupAll">cały log</button></span><span id="lgDupe"></span></div>
     <div class="logmini mono" id="logMini"></div>
@@ -462,6 +462,12 @@
       <label><span data-i="csPort">Port TCP</span><span class="ctl"><input id="csPort" class="mono" size="6" value="4532"></span></label>
       <p class="mini mono" id="csSt"></p>
       <p class="hint" data-i="csHint">JTDX, WSJT-X, Log4OM i inne: radio „Hamlib NET rigctl”, adres 127.0.0.1:4532, PTT: CAT. Program steruje radiem przez sTRXdr – widmo zostaje. Nadawanie musi być włączone w Ustawienia → Nadawanie. Tylko ten komputer.</p>
+      <h4 data-i="rotH">Rotor antenowy (Hamlib rotctld)</h4>
+      <label class="chk"><input type="checkbox" id="rotOn"> <span data-i="rotOn">Pokaż rotor w dolnym pasku i połącz</span></label>
+      <label><span data-i="rotAddr">Adres rotctld</span><span class="ctl"><input id="rotAddr" class="mono" size="18" value="127.0.0.1:4533"></span></label>
+      <label><span data-i="rotLim">Granice obrotu (°) od – do</span><span class="ctl"><input id="rotMin" class="mono" size="5" value="0"> – <input id="rotMax" class="mono" size="5" value="360"></span></label>
+      <p class="mini mono" id="rotSt"></p>
+      <p class="hint" data-i="rotHint">Najpierw uruchom rotctld z pakietu Hamlib dla swojego sterownika. Granice wpisz takie, jakie ma rotor, np. 0–360, 0–450 albo -180–180. Program obraca antenę tylko po kliknięciu i nigdy przy nadawaniu.</p>
     </div>
   </div>
 
@@ -757,6 +763,7 @@
 <script src="update.js"></script>
 <script src="stats.js"></script>
 <script src="catsrv.js"></script>
+<script src="rotor.js"></script>
 <script src="uiperf.js"></script>
 <script src="supporters.js"></script>
 <script src="thanks.js"></script>

@@ -416,6 +416,17 @@ Only one program can open the radio's COM port. The CAT server lets you work in 
 
 Several programs can be connected at once (e.g. JTDX and Log4OM). The server passes only frequency, mode, split and PTT – it does not change other radio settings. The other program takes FT8 audio from the radio's sound card as before (USB Audio CODEC). The server works on this computer only (127.0.0.1). If you see “Cannot open port”, another program (e.g. rigctld) uses the port – close it or enter another port in both programs.
 
+### 6.4 Antenna rotator (rotctld)
+
+sTRXdr controls a rotator through **rotctld**, a program from the Hamlib package that knows most rotator controllers. Off by default.
+
+1. Start rotctld for your controller, e.g. for a Yaesu GS-232B compatible one on COM5: `rotctld -m 603 -r COM5 -s 9600`. `rotctl -l` lists the models. To try it without a rotator: `rotctld -m 1` (simulated rotator).
+2. sTRXdr: ⚙ Settings → **CAT** → **Antenna rotator** at the bottom: enter the address (default 127.0.0.1:4533) and the **rotation limits** of your rotator (e.g. 0–360, 0–450 or -180–180), then tick the switch. “Connected” and the antenna bearing appear below.
+3. The rotator appears in the bottom bar after “QRZ”: current bearing, a field for degrees with **Turn**, and **STOP**.
+4. Enter a call in the log or click a station in the Cluster: **SP** (short path) and **LP** (long path) buttons appear. “~” means the bearing is to the centre of the country because the station's locator is unknown. Your own locator must be set in Settings → Station.
+
+**Safety:** the antenna moves only after a click and only within the set limits. The program does not turn it while transmitting, and PTT during rotation stops the rotator. A rotator that stands still for 30 s short of its target is stopped. If the connection is lost, the program warns you – then stop the antenna with the controller. From a phone or remotely, turning works only when remote transmitting is allowed. Make the first test with the antenna in sight.
+
 ---
 
 ## 7. Audio (from and to the radio)

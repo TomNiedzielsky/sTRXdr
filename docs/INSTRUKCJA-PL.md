@@ -416,6 +416,17 @@ Port COM radia może mieć otwarty tylko jeden program. Serwer CAT pozwala praco
 
 Kilka programów może być połączonych naraz (np. JTDX i Log4OM). Serwer przekazuje tylko częstotliwość, emisję, split i PTT – innych ustawień radia nie zmienia. Dźwięk do FT8 drugi program bierze z karty dźwiękowej radia jak dotąd (USB Audio CODEC). Serwer działa tylko na tym komputerze (127.0.0.1). Jeśli pojawi się „Nie mogę otworzyć portu”, port zajmuje inny program (np. rigctld) – zamknij go albo wpisz inny port w obu programach.
 
+### 6.4 Rotor antenowy (rotctld)
+
+sTRXdr steruje rotorem przez **rotctld**, program z pakietu Hamlib, który zna większość sterowników rotorów. Domyślnie wyłączone.
+
+1. Uruchom rotctld dla swojego sterownika, np. dla zgodnego z Yaesu GS-232B na porcie COM5: `rotctld -m 603 -r COM5 -s 9600`. Listę modeli pokazuje `rotctl -l`. Na próbę bez rotora: `rotctld -m 1` (udawany rotor).
+2. sTRXdr: ⚙ Ustawienia → **CAT** → na dole **Rotor antenowy**: wpisz adres (domyślnie 127.0.0.1:4533) i **granice obrotu** swojego rotora (np. 0–360, 0–450 albo -180–180), potem zaznacz włącznik. Pod spodem pojawi się „Połączony” i kierunek anteny.
+3. W dolnym pasku, za „QRZ”, pojawi się rotor: obecny kierunek, pole na stopnie z przyciskiem **Obróć** i **STOP**.
+4. Wpisz znak do logu albo kliknij stację w Clusterze: pojawią się przyciski **SP** (krótka droga) i **LP** (długa droga). Znak „~” oznacza, że kierunek jest do środka kraju, bo lokator stacji nie jest znany. Potrzebny jest Twój lokator w Ustawienia → Stacja.
+
+**Zabezpieczenia:** antena rusza tylko po kliknięciu i tylko w ustawionych granicach. Przy nadawaniu program nie obraca, a PTT w trakcie obrotu zatrzymuje rotor. Rotor, który przez 30 s stoi przed celem, jest zatrzymywany. Gdy zerwie się połączenie, program ostrzega – wtedy zatrzymaj antenę sterownikiem. Z telefonu i zdalnie obrót działa tylko przy zgodzie na zdalne nadawanie. Pierwszą próbę rób, widząc antenę.
+
 ---
 
 ## 7. Dźwięk (audio z radia i do radia)

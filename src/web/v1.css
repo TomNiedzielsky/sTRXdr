@@ -77,6 +77,7 @@ aside{width:var(--sidew,340px)}
 .lgbtns{display:flex;gap:4px}
 .logmini{display:grid;grid-template-columns:118px 90px 70px 46px 52px 52px minmax(0,1fr);font-size:11px;gap:0 8px;color:var(--dim);max-height:44px;overflow:hidden}
 .logmini b{color:var(--txt)}
+.rotbox{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding-left:10px;border-left:1px solid var(--line);white-space:nowrap}.rotbox .lbl{margin:0}#rotNow{color:var(--amber)}#rotAz.bad{border-color:#ff5a4a}
 .logbar .dock{display:flex;flex-direction:column;gap:3px;border:0;padding:0 6px;background:none;border-left:1px solid var(--line);border-radius:0}
 .drow{display:flex;gap:4px;align-items:center}
 .drow .lbl{width:64px}

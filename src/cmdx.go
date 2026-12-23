@@ -51,6 +51,7 @@ type cmdX struct {
 	} `json:"cw"`
 	Radio  *RadioConf  `json:"radio"`  // sTRXdr: Ustawienia → Radio
 	Stats  *StatsSet   `json:"stats"`  // 3.0.5: anonimowe statystyki (stats.go)
+	Rotor  *RotorConf  `json:"rotor"`  // rotor (rotor.go)
 	CatSrv *CatSrvConf `json:"catSrv"` // 3.2.0: serwer CAT (catsrv.go)
 	Pskr   *PskrConf   `json:"pskr"`   // 3.2.0: PSK Reporter / RBN (pskr.go)
 	Watch  []string    `json:"watch"`  // 3.3.0: lista znaków (watch.go)
@@ -236,6 +237,8 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		l := cleanWatch(x.Watch)
 		setConfig(func(cc *Config) { cc.Watch = l })
 		reply(toast("saved", ""))
+	case "rotorTurn", "rotorStop", "rotorCfg":
+		rotorCmd(c, m, x.Rotor)
 	case "catSrvCfg": // 3.2.0: serwer CAT – włącznik i port, tylko z komputera przy radiu
 		if !c.Local || x.CatSrv == nil {
 			reply(toast("local_only", m.Cmd))

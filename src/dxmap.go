@@ -35,6 +35,15 @@ func gridToLatLon(g string) (lat, lon float64, ok bool) {
 	return lat, lon, true
 }
 
+// bearing: azymut (0–359°) z punktu 1 do 2 po kole wielkim (krótka droga).
+func bearing(lat1, lon1, lat2, lon2 float64) int {
+	const r = math.Pi / 180
+	dl := (lon2 - lon1) * r
+	y := math.Sin(dl) * math.Cos(lat2*r)
+	x := math.Cos(lat1*r)*math.Sin(lat2*r) - math.Sin(lat1*r)*math.Cos(lat2*r)*math.Cos(dl)
+	return az360(math.Atan2(y, x) / r)
+}
+
 // distKm: odległość po kole wielkim (haversine).
 func distKm(lat1, lon1, lat2, lon2 float64) float64 {
 	r := math.Pi / 180
@@ -94,6 +103,7 @@ func handleLocate(w http.ResponseWriter, r *http.Request) {
 			out["dx"] = p
 			if me, ok := out["me"].(mapPoint); ok {
 				out["km"] = math.Round(distKm(me.Lat, me.Lon, p.Lat, p.Lon))
+				out["az"] = bearing(me.Lat, me.Lon, p.Lat, p.Lon) // rotor (web/rotor.js)
 			}
 		}
 	}
