@@ -61,6 +61,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 - **3.3.3 – WERSJA TESTOWA dla Tomka (23.12, „budujemy testową 3.3.3 dla Windows”) – TU ZACZNIJ (najnowszy wpis):** tylko Windows, bez publikacji, `paczka/sTRXdr-3.3.3-setup.exe` (na PC Tomka sklejona i sprawdzona: `sTRXdr_AI\5. Wersje testowe\3.3.3`).
   Zakres: punkty (1)–(6) z wpisu niżej + świąteczne S-metry. Na radiu i na Windows niesprawdzone – czekamy na wrażenia Tomka. Android, strona, `latest.json`, instrukcje PDF zostają na 3.3.0.
+- **Auto RF Gain NIE DZIAŁA na FT-710 (Tomek 23.12, 3.3.3: „za silny sygnał”) – W TOKU:** nagranie z radia: gałka RF/SQL ustawiona na RF jest zgłaszana jako **SQ0 000–100** (100 = pełne RF, 0 = S-metr 255), a RG0 się nie rusza (stało 255, wcześniej 0 – bez wpływu na odbiór).
+  S-metr rośnie przy skręcaniu od ok. 80% (metoda dobra, skala NIE jest odwrócona). Przy gałce na max program zgłasza „ustaw SQL na 0”, a po skręceniu na 0 S-metr jest na max = „za silny sygnał”. Do sprawdzenia: czy zapis SQ0nnn (suwak „RF/SQL” w programie) skręca RF w radiu;
+  jeśli tak – `autorf.go` na FT-710 ma używać SQ0 zamiast RG0 (gdy gałka = RF), test na udawanym radiu o takim zachowaniu.
 - **Świąteczne S-metry (prośba Tomka 23.12) – ZROBIONE:** choinka, bałwan, sanie Mikołaja, sylwester = style 21–24 (`web/smxmas.js`); same pojawiają się 1.12 i znikają po 15.01, kto ma wtedy świąteczny – wraca do stylu 1.
   **Stała decyzja Tomka 23.12: na każde święta, przy kolejnej wersji, robimy jakieś świąteczne S-metry** (np. Wielkanoc 28.03.2027) – przypomnieć przy planowaniu wersji.
 - **STAN 23.12 po południu (przed 3.3.3):** nic nie jest w toku. Wszystko na `claude/amazing-gates-uh7sos`, wypchnięte, testy Go i JS przechodzą; `main` = 3.3.0, `Version` nadal 3.3.2,
