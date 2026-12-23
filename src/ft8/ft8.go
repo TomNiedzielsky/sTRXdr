@@ -85,10 +85,28 @@ static int ft8w_decode(const float* sig, int n, ft8w_res* out, int maxOut, float
   monitor_free(&mon); if(age) ht_age(); // druga runda (age=0) nie postarza tablicy znaków
   return nd;
 }
+static void ft8w_forget(void){ memset(ht,0,sizeof ht); }
+// Długi znak nadawcy (SN100PZK, 161AT101) biblioteka wysyła w zwykłej wiadomości jako skrót i obca stacja widzi „<...>”.
+// Wtedy – i tylko wtedy – zamieniamy na wiadomość typu 4 z pełnym znakiem (CQ, wywołanie, RRR/RR73/73).
+// Typ 4 nie ma miejsca na lokator, dopisek po CQ ani raport, dlatego raporty zostają ze skrótem.
+static void full_sender(ftx_message_t* msg,const char* text){
+  const uint8_t* p=msg->payload; int i3=(p[9]>>3)&7; if(i3!=1&&i3!=2) return;
+  uint32_t n28a=((uint32_t)p[0]<<20)|((uint32_t)p[1]<<12)|((uint32_t)p[2]<<4)|(p[3]>>4);
+  uint32_t n28b=((uint32_t)(p[3]&7)<<25)|((uint32_t)p[4]<<17)|((uint32_t)p[5]<<9)|((uint32_t)p[6]<<1)|(p[7]>>7);
+  if(n28b<2063592u||n28b>=2063592u+4194304u) return; // nadawca ma pełny znak: nic nie zmieniamy
+  char t[4][20]={{0}}; int n=sscanf(text,"%19s %19s %19s %19s",t[0],t[1],t[2],t[3]);
+  int de=(!strcmp(t[0],"CQ")&&n28a!=2)?2:1; // „CQ DX ZNAK”: n28a=2 to samo CQ
+  if(n<=de) return;
+  const char* ex=t[de+1<4?de+1:3];
+  if(strcmp(t[0],"CQ")&&(ex[0]=='+'||ex[0]=='-'||(ex[0]=='R'&&(ex[1]=='+'||ex[1]=='-')))) return;
+  ftx_message_t m4; ftx_message_init(&m4);
+  if(ftx_message_encode_nonstd(&m4,&hif,t[0],t[de],ex)==FTX_MESSAGE_RC_OK) *msg=m4;
+}
 static int ft8w_encode(const char* text, uint8_t* tones, int ft4){
   ftx_message_t msg; ftx_message_init(&msg);
   ftx_message_rc_t rc=ftx_message_encode(&msg,&hif,text);
   if(rc!=FTX_MESSAGE_RC_OK) return -(int)rc-1;
+  full_sender(&msg,text);
   enc_tones(ft4,msg.payload,tones); return 0;
 }
 static void ft8w_remember(const char* cs){ // zapamietaj wlasny znak w tablicy hash
@@ -210,6 +228,13 @@ func tonesP(text string, ft4 bool) ([]byte, error) {
 		return nil, ErrEncode
 	}
 	return t, nil
+}
+
+// forgetCalls: pusta tablica znaków, jak w świeżo uruchomionym programie (testy: co widzi obca stacja).
+func forgetCalls() {
+	mu.Lock()
+	defer mu.Unlock()
+	C.ft8w_forget()
 }
 
 // Remember: dodaj znak do tablicy hash (dekodowanie skróconych <znaków>).
