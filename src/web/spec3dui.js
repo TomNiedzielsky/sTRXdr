@@ -11,12 +11,12 @@ Object.assign(T.pl,{s3gDepth:"Głębia i perspektywa",s3gLook:"Obraz",s3gSt:"Sta
   s3Sets:"Zestawy",s3Save:"Zapisz",s3Load:"Wczytaj",s3Del:"Usuń",s3SetName:"Nazwa zestawu:",s3Saved:"Zestaw zapisany",s3Loaded:"Zestaw wczytany",s3Ro:"Gotowego zestawu nie można usunąć",
   s3Files:"Pliki",s3Exp:"⤒ Eksport",s3ExpT:"Zapisz bieżące ustawienia 3D do pliku .sTRXdr pod własną nazwą – do wymiany z innymi",s3Imp:"⤓ Import",s3ImpT:"Wczytaj zestaw widma z folderu zestawów widma",
   s3DirT:"Otwórz folder zestawów widma (tu wrzuć plik od kolegi albo pobrany ze strony)",s3Opis:"Nazwa pliku (np. SSB 80 m wieczorem). Puste pole = data i godzina UTC:",s3None:"Brak zestawów widma – najpierw Eksport albo wrzuć plik .sTRXdr do folderu (📁).",
-  s3Bad:"To nie jest zestaw widma sTRXdr",s3Remote:"Zestawy zapisuje się na komputerze z programem"});
+  s3FileDel:"To jest plik – usuń go w folderze (📁)",s3Bad:"To nie jest zestaw widma sTRXdr",s3Remote:"Zestawy zapisuje się na komputerze z programem"});
 Object.assign(T.en,{s3gDepth:"Depth and perspective",s3gLook:"Image",s3gSt:"Stations",s3gVfo:"VFO",s3gFx:"Grid and effects",
   s3Sets:"Presets",s3Save:"Save",s3Load:"Load",s3Del:"Delete",s3SetName:"Preset name:",s3Saved:"Preset saved",s3Loaded:"Preset loaded",s3Ro:"A built-in preset cannot be deleted",
   s3Files:"Files",s3Exp:"⤒ Export",s3ExpT:"Save the current 3D settings to a .sTRXdr file under your own name – to share with others",s3Imp:"⤓ Import",s3ImpT:"Load a spectrum preset from the spectrum presets folder",
   s3DirT:"Open the spectrum presets folder (put a file from a friend or from the website here)",s3Opis:"File name (e.g. SSB 80 m evening). Empty = UTC date and time:",s3None:"No spectrum presets – use Export first or put a .sTRXdr file into the folder (📁).",
-  s3Bad:"This is not an sTRXdr spectrum preset",s3Remote:"Presets are saved on the computer running the program"});
+  s3FileDel:"This is a file – delete it in the folder (📁)",s3Bad:"This is not an sTRXdr spectrum preset",s3Remote:"Presets are saved on the computer running the program"});
 // grupy opcji w oknie (klucze spoza listy trafiają do ostatniej grupy)
 const S3GRP=[["s3gDepth",["s3Depth","s3Scale","s3Rng","s3Cx","s3Cy","s3CxV","s3Drag","s3Row"]],["s3gLook",["s3Pt","s3Bri","s3Mtn","s3Thr","s3Fr","s3Graph"]],
   ["s3gSt",["s3Ttl","s3Glue","s3Lbl","s3SmS","s3SmC","s3SmHide"]],["s3gVfo",["s3VfoC","s3VfoBw","s3VfoW","s3VfoA"]],["s3gFx",["s3Grid","s3Fx"]]];
@@ -57,26 +57,36 @@ function build(){win=document.createElement("div");win.id="s3Win";
   hd.addEventListener("pointerdown",e=>{if(e.target.dataset.a)return;const r=win.getBoundingClientRect();d={x:e.clientX-r.left,y:e.clientY-r.top};hd.setPointerCapture(e.pointerId)});
   hd.addEventListener("pointermove",e=>{if(!d)return;win.style.left=Math.max(0,e.clientX-d.x)+"px";win.style.top=Math.max(0,e.clientY-d.y)+"px";win.style.right="auto"});
   hd.addEventListener("pointerup",()=>{d=null});
-  document.body.appendChild(win);if(window.S3VP)S3VP.mount(win.querySelector(".vp"),()=>fill());fillSets();fill()}
+  document.body.appendChild(win);if(window.S3VP)S3VP.mount(win.querySelector(".vp"),()=>fill());fillSets();fill();readFiles()}
 // ---- zestawy (spec3dsets.js) ----
+// Pliki z folderu są też na liście zestawów (zgłoszenie IS0FVE 23.12: wrzucił plik do folderu, kliknął „Wczytaj” i nic – pliki były
+// tylko pod „Import”). Nowy plik w folderze zaznacza się sam; odświeżanie po powrocie z Eksploratora (focus).
+let files=null;const FP="📁 ",fsel=()=>{const o=win.querySelector('[data-a="list"]').selectedOptions[0];return o&&o.dataset.f};
+async function readFiles(){if(!win)return;try{const r=await fetch("/api/zestawy/lista?r=widmo");await zerr(r);const l=await r.json(),old=files,add=old&&l.find(z=>!old.some(o=>o.plik===z.plik));
+  files=l;fillSets(add&&FP+add.plik)}catch(e){}}
+window.addEventListener("focus",readFiles);
 const sets=()=>P.s3Sets&&typeof P.s3Sets==="object"?P.s3Sets:(P.s3Sets={});
 function fillSets(sel){const l=win&&win.querySelector('[data-a="list"]');if(!l)return;const cur=sel||l.value;
-  l.innerHTML=s3SetNames(sets()).map(n=>`<option value="${esc(n)}">${esc(s3SetLabel(n,pl()))}</option>`).join("");if(cur&&s3SetNames(sets()).includes(cur))l.value=cur;desc()}
+  l.innerHTML=s3SetNames(sets()).map(n=>`<option value="${esc(n)}">${esc(s3SetLabel(n,pl()))}</option>`).join("")+
+    (files&&files.length?`<optgroup label="${esc(lx("s3Files"))}">${files.map(z=>`<option value="${esc(FP+z.plik)}" data-f="${esc(z.plik)}">${esc(FP+z.plik.replace(/\.strxdr$/i,""))}</option>`).join("")}</optgroup>`:"");
+  if(cur&&[...l.options].some(o=>o.value===cur))l.value=cur;desc()}
 function desc(){const l=win&&win.querySelector('[data-a="list"]'),d=win&&win.querySelector(".sd");if(l&&d)d.textContent=s3SetDesc(l.value,pl())}
 function snap(){const o=s3Snap(P,S3D0);if(P.s3d&&+P.specFr)o.s3Fr=+P.specFr;return o}
 function saveSet(){const d=new Date(),def=d.toISOString().slice(0,16).replace("T"," ")+" UTC";askText(lx("s3SetName"),def,v=>{const n=(v||"").trim().slice(0,40);
   if(!n)return;if(n in S3SETS0){showToast(lx("s3Ro"),true);return}sets()[n]=snap();save();fillSets(n);showToast(lx("s3Saved")+": "+n)})}
-function loadSet(){const n=win.querySelector('[data-a="list"]').value,set=S3SETS0[n]||sets()[n];if(!set)return;s3Load(P,s3Full(n,set,S3D0),S3D0);
+function loadSet(){if(fsel()){fLoad(fsel());return}
+  const n=win.querySelector('[data-a="list"]').value,set=S3SETS0[n]||sets()[n];if(!set)return;s3Load(P,s3Full(n,set,S3D0),S3D0);
   if(P.s3d&&+set.s3Fr){P.specFr=+set.s3Fr;if(typeof applyLayout==="function")applyLayout()}
   if(window.S3D)S3D.clearTracks();save();fill();if(window.S3VP)S3VP.draw();if(window.S3D&&S3D.apply)S3D.apply();showToast(lx("s3Loaded")+": "+s3SetLabel(n,pl()))}
-function delSet(){const n=win.querySelector('[data-a="list"]').value;if(n in S3SETS0){showToast(lx("s3Ro"),true);return}
+function delSet(){if(fsel()){showToast(lx("s3FileDel"),true);return}
+  const n=win.querySelector('[data-a="list"]').value;if(n in S3SETS0){showToast(lx("s3Ro"),true);return}
   if(!(n in sets()))return;askYes(lx("s3Del")+": "+n+"?",()=>{delete sets()[n];save();fillSets()})}
 // ---- pliki *.sTRXdr (zestawy.go, rodzaj „widmo”: folder zestawy-widma, typ zestaw-widma – nie myli się z audio) ----
 const zerr=async r=>{if(r.status===403)throw new Error(lx("s3Remote"));if(!r.ok)throw new Error((await r.text()).trim()||r.status)};
 function apply3(set){if(P.s3d&&+set.s3Fr){P.specFr=+set.s3Fr;if(typeof applyLayout==="function")applyLayout()}
   if(window.S3D)S3D.clearTracks();save();fill();if(window.S3VP)S3VP.draw();if(window.S3D&&S3D.apply)S3D.apply()}
 function fExp(){askText(lx("s3Opis"),"",async v=>{if(v===null)return;
-  try{const r=await fetch("/api/zestawy/zapisz?r=widmo&opis="+encodeURIComponent(v),{method:"POST",body:JSON.stringify(snap())});await zerr(r);showToast(lx("s3Saved")+": "+(await r.json()).plik)}catch(e){showToast(e.message,true)}})}
+  try{const r=await fetch("/api/zestawy/zapisz?r=widmo&opis="+encodeURIComponent(v),{method:"POST",body:JSON.stringify(snap())});await zerr(r);showToast(lx("s3Saved")+": "+(await r.json()).plik);readFiles()}catch(e){showToast(e.message,true)}})}
 async function fImp(){const pk=win.querySelector(".pick");if(pk.style.display!=="none"){pk.style.display="none";return}
   try{const r=await fetch("/api/zestawy/lista?r=widmo");await zerr(r);const l=await r.json();
     pk.innerHTML=l.length?l.map(z=>`<button data-f="${esc(z.plik)}">${esc(z.opis||z.plik)}<span class="t">${esc(z.utc||"")} · ${esc(z.plik)}</span></button>`).join(""):`<div class="mini" style="padding:6px">${esc(lx("s3None"))}</div>`;
