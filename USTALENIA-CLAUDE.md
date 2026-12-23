@@ -59,11 +59,15 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **3.3.5 – WYDANIE PUBLICZNE NA ŚWIĘTA (decyzja Tomka 23.12: „dajmy wersję 3.3.5 dla ludzi, niech to będzie poprawka do 3.3”) – TU ZACZNIJ (najnowszy wpis):** wyjątek od zasady X.Y.0. Zbudowane wszystkie systemy + PDF, `paczka/release-3.3.5`;
+- **STAN 23.12 wieczór – WAKACJE, TU ZACZNIJ:** 3.3.5 OPUBLIKOWANA („publikuj wszystko” Tomka): `main` = tag v3.3.5 = 2b7e4aa, Release 9 plików (pobrane i sprawdzone), testy GitHub zielone, strona Netlify wgrana ze śniegiem,
+  poprawionymi statystykami (sumy na żywych danych się zgadzają: „z godziną” + „bez godziny” = razem) i bez obrazka 3D. Nic nie jest w toku. Tomek: do końca świąt „tylko coś dla przyjemności, z nudów” – nie proponować wydań ani dużych prac.
+  Najważniejsze na następną wersję: PTT RTS/DTR w Hamlib („WAŻNE” w „Plan dalej”). W prawym dolnym rogu strony Netlify dokłada znaczek „Powered by Netlify” (nie z naszego kodu; zauważone 23.12).
+  Posprzątane 23.12 (kosz): części wydań na Dysku, stare instalatory testowe 3.1.2–3.3.4 na PC, foldery `%TEMP%\strx-wydanie*`. Zostały 3.2.0, 3.3.0 oficjalna, 3.3.5. Foldery 3.1.1 i 3.1.2 na Dysku założył Tomek (złącze nie może ich usunąć). Przy następnym wydaniu źródła SDR trzeba wgrać na Dysk od nowa.
+- **3.3.5 – wydanie na święta (decyzja Tomka 23.12: „dajmy wersję 3.3.5 dla ludzi, niech to będzie poprawka do 3.3”):** wyjątek od zasady X.Y.0. Zbudowane wszystkie systemy + PDF, `paczka/release-3.3.5`;
   zakres: 3.3.4 + „Uruchamiaj razem z systemem”. **Okno z kawą pokazuje się znów wszystkim, w 3.4 go nie będzie** (`thanksKey` w `thanks.go`). Strona: delikatny śnieg na belce 1.12–15.01, sam znika (prośba Tomka). Rotor opisany jako niesprawdzony na prawdziwym sprzęcie.
   Wspierający (Tomek 23.12): dopisany SP2CHA w programie i na stronie; SQ7OTH i poprawny SQ5MGD już były. Po dopisaniu 3.3.5 przebudowana – wcześniejszy plik 3.3.5 na PC Tomka zastąpiony.
   **IC-725 (zgłoszenie 23.12):** Hamlib bez PTT przez CAT, potrzebny RTS na tym samym porcie co CAT – patrz „WAŻNE” na początku „Plan dalej”.
-  **Publikacja dopiero po „OK” Tomka, po krótkiej próbie na jego Windows.** Pomysł Tomka: świąteczne S-metry = gadżet, ludzie mogą kręcić filmiki w przerwie świątecznej (post na FB).
+  Pomysł Tomka: świąteczne S-metry = gadżet, ludzie mogą kręcić filmiki w przerwie świątecznej (post na FB).
 - **3.3.4 – wersja testowa dla Tomka (23.12, „Budujemy 3.3.4”):** tylko Windows, bez publikacji, `paczka/sTRXdr-3.3.4-setup.exe`. Zakres: 3.3.3 + Auto RF Gain na FT-710 (SQ0), okna wracają na cały monitor, choinka na S-metrze przy pierwszym starcie,
   wybrany styl S-metra widać od razu po starcie. Testy i `-race` OK; instalator na PC Tomka: `sTRXdr_AI\5. Wersje testowe\3.3.4`. **POTWIERDZONE PRZEZ TOMKA 23.12: „wszystko działa”** (Auto RF na FT-710, okna na cały monitor, choinka po starcie). Nic nie jest w toku; wydanie publiczne tylko na jego słowo.
 - **„Uruchamiaj razem z systemem” (pomysł Fabia, decyzja Tomka 23.12: „daj koniecznie”, „zobacz czy potrafisz na mac i linux”) – ZROBIONE, jest w 3.3.5:** Ustawienia → Wersja, domyślnie wył.; Windows, Linux, macOS (`autostart*.go`). **Windows potwierdzony przez Tomka 23.12 („autouruchamianie działa”)**; tuż po starcie systemu program przez parę sekund się przycinał – dziennik sprawdzony 23.12: start programu 16:49:13, minutę po starcie Windows; do ok. 16:50:16 okno się zacinało (do 0,45 s), o 16:50:18 i 16:50:25 widmo stanęło i program sam otworzył je od nowa, potem płynnie (46–49 kl./s). Awarii 3.3.5 brak (wpis „stats.err: crash” i ślad w dzienniku = znana awaria 3.3.1 z 22.12). Prawdopodobnie obciążenie po starcie Windows, niepotwierdzone.
@@ -130,7 +134,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   `feeder-trace-sq9tn`, `anteny`; pominięte `formneart` i `formnejuliagenerator` (nie krótkofalarskie). Nowa strona z narzędziem = dopisać kartę i adres w `netlify/lib/strona.test.mts`.
 - **Licznik kliknięć w kawę (prośba Tomka 22.12: „na stronie i w programie”) – WGRANY z 3.3.0, działa:** miejsca strona/okno/program/telefon + kraj, bez numeru instalacji,
   wspólny wyłącznik ze statystykami (`coffeehit.go`, karty ☕ w `/staty/`). Ekran PIN nie liczy. Licznik jest w drugiej budowie testowej 3.3.0 (22.12 14:02 UTC); poranna (`…-rano.exe`) go nie ma. Zanim strona zostanie wgrana, serwer odrzuca te zgłoszenia – przy wydaniu wgrać stronę od razu.
-- **DO WGRANIA przy najbliższej aktualizacji strony, po „OK” Tomka (kod gotowy 23.12, NIEWGRANE; Tomek oszczędza limit Netlify – wszystko za jednym razem):** (1) statystyki `/staty/` – listy (kraje, modele…) przewijane w okienkach,
+- **WGRANE 23.12 razem z 3.3.5 (Tomek oszczędza limit Netlify – zmiany strony zbierać i wgrywać za jednym razem):** (1) statystyki `/staty/` – listy (kraje, modele…) przewijane w okienkach,
   doba polska wszędzie, „bez godziny: N” / „bez źródła: N”, programy i PDF osobno; (2) usunięty obrazek 3D. `netlify/` i `strona/` wgrać razem (panel i strona muszą pasować). Po wgraniu sprawdzić sumy na żywych danych.
 - **Kontrola statystyk (prośba Tomka 23.12: „nie zgadza się, jak się doda”): dane kompletne, mylą opisy.** „Pobierz” 732 = suma dni = wg pliku = wg kraju; wykres godzin 394, bo godzina jest zapisywana dopiero od 19.12 (338 starszych kliknięć jej nie ma);
   „dziś” w liczniku = doba UTC, w wykresie godzin = doba polska; źródła wejść 1067 z 1419 (też od 19.12); „Pobierz” zawiera PDF (165). Poprawione w kodzie 23.12 („przygotuj te poprawki”), test sum w `zestawienie.test.mts`. Ilu ludzi wyłączyło statystyki – nie wiadomo i nie zbieramy (Tomek 23.12: bez zmian).
@@ -169,7 +173,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   (`softwareVersion` = latest.json, test w `strona.test.mts`), tytuł/opis ze słowami „ham radio control software”, modele radiów,
   karta „Widmo 3D”. **Search Console założone 18.12** (konto Tomka, prefiks URL, tag HTML w index.html – nie usuwać; sitemap przesłana i odczytana); film YouTube z 3D;
   ogłoszenie 3.2.0 na reddit r/amateurradio, eHam/QRZ, grupach FB radiów. Ewentualnie własna domena.
-- **Ostatnie wydanie publiczne: 3.3.0 (22.12.2026)**; wcześniej 3.2.0 (20.12.2026), 3.1.0 (18.12.2026). Porządki w `2. aktualizacje` zrobione 18.12 (zrobione → `_zrobione 3.1.0`; otwarte: nowe radia Flex + IC-705, SCU-LAN10, audio).
+- **Ostatnie wydanie publiczne: 3.3.5 (23.12.2026)**; wcześniej 3.3.0 (22.12.2026), 3.2.0 (20.12.2026), 3.1.0 (18.12.2026). Porządki w `2. aktualizacje` zrobione 18.12 (zrobione → `_zrobione 3.1.0`; otwarte: nowe radia Flex + IC-705, SCU-LAN10, audio).
   Zakres 3.1.0: widmo 3D (C1–C3), przesuwane okienka, „Co nowego”, opis 3D w instrukcjach PL/EN. Instalator do
   `sTRXdr_AI\5. Wersje testowe`, potem porządki w `_ 2. aktualizacje` (pokazać listę przed usunięciem).
 
