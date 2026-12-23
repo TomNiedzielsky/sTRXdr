@@ -13,3 +13,6 @@ require (
 	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 )
+
+// Poprawiona kopia (awaria 23.12.2026, port COM w Windows): third_party/serial/ZMIANY-sTRXdr.md
+replace go.bug.st/serial => ./third_party/serial
