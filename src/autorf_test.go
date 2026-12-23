@@ -22,6 +22,8 @@ type arfRig struct {
 	coarse bool // jak FT-891: 30 stopni
 	n      int
 	onSet  func(r *arfRig, v int)
+	vr     string // FT-710: menu gałki RF/SQL („0” RF, „1” SQL); "" = radio nie odpowiada
+	knob   int    // vr „0”: RF GAIN 0–100 zgłaszane jako SQ0, RG0 bez wpływu na odbiór
 }
 
 func (r *arfRig) State() RigState {
@@ -30,15 +32,30 @@ func (r *arfRig) State() RigState {
 	st := r.st
 	r.n++
 	st.SM = r.noise + r.n%4 // szum lekko faluje
-	if b := (255 - r.rg) * 2 / 3; !r.flat && b > st.SM {
+	rf := r.rg
+	if r.sqIsRF() {
+		rf = r.knob * 255 / 100
+	}
+	if b := (255 - rf) * 2 / 3; !r.flat && b > st.SM {
 		st.SM = b
 	}
 	st.X = map[string]string{"RG0": fmt.Sprintf("RG0%03d", r.rg), "SQ0": r.st.X["SQ0"]}
+	if r.vr != "" {
+		st.X[arfVR] = arfVR + r.vr
+	}
+	if r.sqIsRF() {
+		st.X["SQ0"] = fmt.Sprintf("SQ0%03d", r.knob)
+	}
 	return st
 }
 
+func (r *arfRig) sqIsRF() bool { return r.vr == "0" || r.vr == "2" }
+
 func (r *arfRig) Set(cmd string) error {
-	if !catAllowedSet(cmd) || !strings.HasPrefix(cmd, "RG0") {
+	if cmd == arfVR+";" && catAllowedSet(cmd) {
+		return nil
+	}
+	if !catAllowedSet(cmd) || !strings.HasPrefix(cmd, "RG0") && !strings.HasPrefix(cmd, "SQ0") {
 		return fmt.Errorf("nieoczekiwane %q", cmd)
 	}
 	v, _ := strconv.Atoi(cmd[3:6])
@@ -47,7 +64,12 @@ func (r *arfRig) Set(cmd string) error {
 	if r.st.TX != 0 {
 		return errTXBusy
 	}
-	if r.rg = v; r.coarse {
+	if cmd[:3] == "SQ0" {
+		if !r.sqIsRF() {
+			return fmt.Errorf("prawdziwy SQL ruszony: %q", cmd)
+		}
+		r.knob = v
+	} else if r.rg = v; r.coarse {
 		r.rg = (v*30 + 127) / 255 * 255 / 30
 	}
 	if r.onSet != nil {
@@ -159,9 +181,9 @@ func TestAutoRFSpeech(t *testing.T) {
 	hit := false
 	r.change(func(r *arfRig) {
 		r.onSet = func(r *arfRig, v int) {
-			if v == arfFull-arfStep && !hit {
+			if v == arfRG.full-arfRG.step && !hit {
 				hit, r.noise = true, 110
-			} else if v == arfFull && hit { // powrót o krok: jeszcze mówi, potem przestaje
+			} else if v == arfRG.full && hit { // powrót o krok: jeszcze mówi, potem przestaje
 				go func() { time.Sleep(25 * time.Millisecond); r.change(func(r *arfRig) { r.noise = 40 }) }()
 			}
 		}
@@ -241,4 +263,37 @@ func TestAutoRFAfter(t *testing.T) {
 			t.Fatal("PTT i strojenie w paśmie nie wyłączają Auto RF")
 		}
 	})
+}
+
+// FT-710 Tomka (23.12): gałka RF zgłaszana jako SQ0 (100 = pełne RF), RG0 stoi i nic nie robi.
+// Wcześniej: gałka na max → „ustaw SQL na 0”, gałka na 0 → „silny sygnał”.
+func TestAutoRFKnobAsSQ(t *testing.T) {
+	for _, vr := range []string{"0", "2"} {
+		for _, knob := range []int{100, 91, 0} {
+			r, a, msg := arfSetup(t, 255)
+			r.change(func(r *arfRig) { r.vr, r.knob, r.noise = vr, knob, 0 })
+			arfStart(a, msg)
+			arfGot(t, msg, "arf_ok")
+			r.change(func(r *arfRig) {
+				if r.knob < 85 || r.knob > 95 || r.rg != 255 {
+					t.Errorf("menu %s, gałka %d: SQ0 %d RG0 %d, oczekiwano SQ0 tuż pod 100", vr, knob, r.knob, r.rg)
+				}
+			})
+			a.Toggle(nil)
+			arfWait(t, "wyłączone", func() bool { return a.State() == nil })
+			r.change(func(r *arfRig) {
+				if r.knob != knob {
+					t.Errorf("po wyłączeniu gałka %d, było %d", r.knob, knob)
+				}
+			})
+		}
+	}
+	// gałka = SQL: prawdziwego squelcha nie ruszamy (udawane radio zwraca błąd), RF idzie przez RG0
+	r, a, msg := arfSetup(t, 230)
+	r.change(func(r *arfRig) { r.vr = "1" })
+	arfStart(a, msg)
+	arfGot(t, msg, "arf_ok")
+	if g := r.gain(); g < 175 || g > 205 {
+		t.Fatalf("menu SQL: RG0 %d", g)
+	}
 }

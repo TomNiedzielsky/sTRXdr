@@ -5,7 +5,9 @@
 // aż S-metr zacznie rosnąć, i zostaje krok wcześniej. Ponowne kliknięcie przywraca poprzednie ustawienie.
 // Ruch gałki = jej wartość zostaje, tryb się wyłącza. Moduł emisji, zmiana trybu na cyfrowy, sweep albo zmiana pasma
 // = powrót do poprzedniego ustawienia (niski RF z hałaśliwego pasma tłumiłby odbiór na cichym).
-// Nic nie nadaje; używa tylko RG0 z białej listy (catx.go). W czasie nadawania niczego nie wysyła.
+// FT-710 z gałką ustawioną na RF (menu RF/SQL VR) podaje i przyjmuje RF GAIN jako SQ0 000–100, a RG0 na nic nie wpływa
+// (zmierzone na radiu Tomka 23.12) – dlatego r.k mówi, którą komendą kręcić.
+// Nic nie nadaje; używa tylko RG0 / SQ0 z białej listy (catx.go). W czasie nadawania niczego nie wysyła.
 package main
 
 import (
@@ -18,12 +20,8 @@ import (
 )
 
 const (
-	arfFull   = 255 // RF GAIN na maksimum (kanon FT-710: 000–255)
-	arfStep   = 13  // krok ok. 5%
-	arfMin    = 76  // niżej niż ok. 30% nie schodzimy
 	arfRise   = 8   // o tyle (S-metr 0–255) ma wzrosnąć wskazanie, ok. pół stopnia S
 	arfLoud   = 130 // ok. S9: to raczej stacja niż szum
-	arfTol    = 6   // zaokrąglenia radia (FT-891 ma 30 stopni) to nie ruch gałki
 	arfRetry  = 3   // tyle fałszywych wzrostów (ktoś zaczął mówić) wolno
 	arfErrSt  = "arf_err_st"
 	arfErrSql = "arf_err_sql"
@@ -31,6 +29,21 @@ const (
 	arfErrNo  = "arf_err_flat"
 	arfErrBrk = "arf_err_stop"
 )
+
+// arfKnob: komenda RF GAIN i jej skala – maksimum, krok ok. 5%, najniższe ustawienie ok. 30%,
+// tol = zaokrąglenia radia (FT-891 ma 30 stopni), które nie są ruchem gałki.
+type arfKnob struct {
+	key                  string
+	full, step, min, tol int
+}
+
+var (
+	arfRG = arfKnob{"RG0", 255, 13, 76, 6}
+	arfSQ = arfKnob{"SQ0", 100, 5, 30, 2}
+)
+
+// arfVR: menu „RF/SQL VR” w FT-710 (CAT 2306-C): 0 = RF, 1 = SQL, 2 = SQL tylko w FM (w SSB/CW/AM gałka to RF).
+const arfVR = "EX030102"
 
 // arfTimes: czasy pomiaru (testy skracają).
 type arfTimes struct{ settle, short, long, tick, watch time.Duration }
@@ -119,6 +132,7 @@ type arfRun struct {
 	t      arfTimes
 	stop   chan struct{}
 	notify func(code, detail string)
+	k      arfKnob
 	prev   int    // RF GAIN sprzed włączenia
 	want   int    // ostatnio ustawiony przez nas
 	fa     uint32 // częstotliwość i tryb pomiaru
@@ -127,8 +141,8 @@ type arfRun struct {
 
 // moved: czy użytkownik (gałka, suwak, inny program) zmienił RF GAIN.
 func (r *arfRun) moved(st RigState) bool {
-	v := arfNum(st, "RG0")
-	return v >= 0 && (v-r.want > arfTol || r.want-v > arfTol)
+	v := arfNum(st, r.k.key)
+	return v >= 0 && (v-r.want > r.k.tol || r.want-v > r.k.tol)
 }
 
 func (r *arfRun) check(measuring bool) string {
@@ -158,7 +172,7 @@ func (r *arfRun) set(v int) error {
 	if rig == nil {
 		return errNoRig
 	}
-	err := rig.Set(fmt.Sprintf("RG0%03d;", v))
+	err := rig.Set(fmt.Sprintf("%s%03d;", r.k.key, v))
 	if err == nil {
 		r.want = v
 	}
@@ -194,21 +208,22 @@ func (r *arfRun) at(v int, d time.Duration) (int, string) {
 
 // find: szuka ustawienia tuż przed wzrostem S-metra. Zwraca kod błędu dla użytkownika i powód przerwania.
 func (r *arfRun) find() (code, why string) {
-	floor, why := r.at(arfFull, r.t.long)
+	floor, why := r.at(r.k.full, r.t.long)
 	if why != "" {
 		return arfErrBrk, why
 	}
 	if floor >= arfLoud {
+		log.Printf("Auto RF: S-metr %d przy pełnym %s", floor, r.k.key)
 		return arfErrSig, arfBack
 	}
-	ok, miss := arfFull, 0 // ok = ostatnie RF bez wzrostu
-	for v := arfFull - arfStep; v >= arfMin; {
+	ok, miss := r.k.full, 0 // ok = ostatnie RF bez wzrostu
+	for v := r.k.full - r.k.step; v >= r.k.min; {
 		sm, why := r.at(v, r.t.short)
 		if why == "" && sm > floor+arfRise { // potwierdź dłuższym pomiarem: tu wyżej, krok wcześniej cicho
 			if sm, why = r.low(r.t.long); why == "" && sm > floor+arfRise {
 				if sm, why = r.at(ok, r.t.long); why == "" {
 					if sm <= floor+arfRise {
-						log.Printf("Auto RF: szum %d, RF %d (było %d)", floor, ok, r.prev)
+						log.Printf("Auto RF: szum %d, %s %d (było %d)", floor, r.k.key, ok, r.prev)
 						return "", ""
 					}
 					if miss++; miss >= arfRetry {
@@ -222,27 +237,52 @@ func (r *arfRun) find() (code, why string) {
 			return arfErrBrk, why
 		}
 		ok = v
-		v -= arfStep
+		v -= r.k.step
 	}
-	log.Printf("Auto RF: szum %d, S-metr nie rośnie do RF %d", floor, ok)
+	log.Printf("Auto RF: szum %d, S-metr nie rośnie do %s %d", floor, r.k.key, ok)
 	return arfErrNo, arfBack
+}
+
+// pick: którą komendą kręcić RF GAIN. Tylko FT-710: pyta radio o menu gałki; bez odpowiedzi zostaje RG0.
+func (r *arfRun) pick() arfKnob {
+	rig := curRig()
+	if curDriver().ID() != "ft710" || rig.Set(arfVR+";") != nil {
+		return arfRG
+	}
+	for i := 0; i < 4; i++ { // pierwszy obrót zawsze czeka: menu mogło się zmienić od poprzedniego odczytu
+		time.Sleep(r.t.settle)
+		if v := rigState().X[arfVR]; v != "" {
+			if v == arfVR+"1" {
+				return arfRG
+			}
+			return arfSQ
+		}
+	}
+	return arfRG
 }
 
 func (r *arfRun) run(done, busy func()) {
 	st := rigState()
-	r.prev, r.fa, r.md = arfNum(st, "RG0"), st.FA, st.MD
+	if curRig() == nil || arfTX(st) || !arfPlace(st) {
+		r.notify(arfErrSt, "")
+		return
+	}
+	r.k = r.pick()
+	st = rigState()
+	r.prev, r.fa, r.md = arfNum(st, r.k.key), st.FA, st.MD
 	r.want = r.prev
 	switch {
 	case curRig() == nil || r.prev < 0 || arfTX(st) || !arfPlace(st):
 		r.notify(arfErrSt, "")
 		return
-	case arfNum(st, "SQ0") > 0:
+	case r.k.key != "SQ0" && arfNum(st, "SQ0") > 0:
+		log.Printf("Auto RF: włączony SQL (%s)", st.X["SQ0"])
 		r.notify(arfErrSql, "")
 		return
 	}
 	code, why := r.find()
 	if code == "" {
-		r.notify("arf_ok", fmt.Sprintf("%d%%", (r.want*100+127)/255))
+		r.notify("arf_ok", fmt.Sprintf("%d%%", (r.want*100+r.k.full/2)/r.k.full))
 		done()
 		for why == "" {
 			select {
