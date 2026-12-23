@@ -41,6 +41,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 - **Netlify wgrywa Claude, po „OK” Tomka**, przez Netlify CLI, z `NODE_USE_ENV_PROXY=1`, z czystego folderu
   (`netlify.toml`, `strona/`, `netlify/functions`, `netlify/lib`, `package.json`) – **nigdy z całego repo (klucz Androida!)**.
   Linki „Pobierz” i `latest.json` → `github.com/.../releases/latest/download/...`. Statystyki: https://strxdr.netlify.app/staty/
+  **Po każdym wgraniu strony na Netlify dać Tomkowi link do odświeżenia podglądu na FB (prośba Tomka 23.12):** https://developers.facebook.com/tools/debug/?q=https%3A%2F%2Fstrxdr.netlify.app%2F → „Pobierz ponownie” (Scrape Again).
 - Windows i Android bez podpisu (APK ręcznie; notka w opisie wydania). Klucz Androida: Google Drive `sTRXdr/Backup`
   (android-keys) → `android-keys` (link, poza git); odcisk do porównania w `docs/WYDANIE.md`.
 - Aktualizacje: tylko ze strxdr.netlify.app lub GitHub Releases TomNiedzielsky/sTRXdr, wymagana suma SHA-256 w `latest.json`.
@@ -59,11 +60,11 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **Rozeznanie 23.12: klaster 11 m `cb.crx.cloud:7500` + FT8 na 11 m (prośba Tomka; kodu nie ruszano, czeka na decyzję):** serwer żyje, zwykły telnet z „login:” (login = znak, wg forum; po zalogowaniu niesprawdzone).
+- **Rozeznanie 23.12: klaster 11 m `cb.crx.cloud:7500` + FT8 na 11 m – DECYZJA TOMKA 23.12: wyjdzie w kolejnych wersjach, NIC PILNEGO (nie zaczynać bez jego słowa; kodu klastra nie ruszano):** serwer żyje, zwykły telnet z „login:” (login = znak, wg forum; po zalogowaniu niesprawdzone).
   Parser `DX de` przyjmuje znaki CB. Brakuje: drugiego węzła telnet (jest tylko jeden naraz), pasma 11 m w `BandOf`, kraju z numeru dywizji (`cty.dat` myli: 1AT = Zakon Maltański), częstotliwości FT8 11 m (27,265; druga 27,045).
   Format znaku (Tomek): cyfry + 2 litery + cyfry (161SD101, 161AT101); 3 litery (WGC) nie działają. Na 11 m używa się WSJT-CB (vash909, od WSJT-X).
   **Długie znaki w FT8/FT4 – POPRAWIONE 23.12 (zgoda Tomka), gałąź robocza, po 3.3.5, w eterze niesprawdzone:** znak typu SN100PZK / 161AT101 leciał zawsze jako skrót (obca stacja: „CQ <...>”). Teraz CQ, wywołanie i RRR/RR73/73 mają pełny znak (wiadomość typu 4, `full_sender` w `ft8/ft8.go`), za to bez lokatora i „DX”;
-  raporty dalej ze skrótem (tak ma FT8). Tak samo odpowiedzi PJ4/SQ9TN. Zwykłe znaki co do tonu bez zmian: wzorzec `ft8/testdata/krotkie.txt`, test `ft8/longcall_test.go`. Przed wydaniem: jedna prawdziwa łączność kogoś z długim znakiem. Następny krok: klaster 11 m, potem FT8 na 11 m.
+  raporty dalej ze skrótem (tak ma FT8). Tak samo odpowiedzi PJ4/SQ9TN. Zwykłe znaki co do tonu bez zmian: wzorzec `ft8/testdata/krotkie.txt`, test `ft8/longcall_test.go`. Przed wydaniem: jedna prawdziwa łączność kogoś z długim znakiem. Później, bez pośpiechu: klaster 11 m (osobne źródło obok krótkofalarskiego, własny znak CB – do próby potrzebny znak od Tomka), potem FT8 na 11 m.
 - **STAN 23.12 wieczór – WAKACJE, TU ZACZNIJ:** 3.3.5 OPUBLIKOWANA („publikuj wszystko” Tomka): `main` = tag v3.3.5 = 2b7e4aa, Release 9 plików (pobrane i sprawdzone), testy GitHub zielone, strona Netlify wgrana ze śniegiem,
   poprawionymi statystykami (sumy na żywych danych się zgadzają: „z godziną” + „bez godziny” = razem) i bez obrazka 3D. Nic nie jest w toku. Tomek: do końca świąt „tylko coś dla przyjemności, z nudów” – nie proponować wydań ani dużych prac.
   Najważniejsze na następną wersję: PTT RTS/DTR w Hamlib („WAŻNE” w „Plan dalej”). W prawym dolnym rogu strony Netlify dokłada znaczek „Powered by Netlify” (nie z naszego kodu; zauważone 23.12).
