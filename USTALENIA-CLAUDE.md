@@ -59,6 +59,12 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
+- **STAN 23.12 po południu – TU ZACZNIJ (najnowszy wpis; starsze „TU ZACZNIJ” niżej to historia):** nic nie jest w toku. Wszystko na `claude/amazing-gates-uh7sos`, wypchnięte, testy Go i JS przechodzą; `main` = 3.3.0, `Version` nadal 3.3.2,
+  **wersji z tymi zmianami nie budowano** (czeka na „budujemy”; numer podnieść, bo 3.3.2 Tomek już ma). Po 3.3.2 doszło (nic niesprawdzone na radiu ani na Windows):
+  (1) auto RF Gain (klik w podpis „RF/SQL”); (2) rotor + tarcza z mapą; (3) okno S-metra wraca na 2. monitor (zgoda Chrome → Zezwól, raz przenieść okno);
+  (4) kanały CB „CB ▾” pod pasmami VFO-A (zera/piątki, podpisany zakres podstawowy, koniec przed 28,000); (5) zestawy widma: pliki z folderu na liście przy „Wczytaj”; (6) LOG: miasto · kraj pod wpisem, całe znaki, ✕ nie wystaje, numery łączności pod raportem (test `logwiersz_test.js`).
+  **Lista dla Tomka po zbudowaniu:** punkty 1 i 3–6 na FT-710 i dwóch monitorach; rotor na próbę z `rotctld -m 1`. Przed budową publiczną: tester z prawdziwym rotorem, PDF instrukcji, „Nowości” w instrukcjach.
+  **Fabio (IS0FVE):** dwie odpowiedzi po angielsku dostał Tomek w czacie 23.12 (pomysły; jak wgrać zestaw: 3D → ⚙ 3D → Pliki 📁 → wkleić plik → „⤓ Import” → kliknąć nazwę). Czy wysłane i czy pomogło – nie wiadomo; gdy nie, poprosić o zrzut okna 3D po kliknięciu Import. Postawił kawę – zapytać Tomka, czy dopisać do wspierających.
 - **DECYZJA TOMKA 22.12: ASYSTENT FONII USUNIĘTY z programu** (u niego nie działał w ogóle; „nie będziemy nad tym pracować”) – kod, „📝 Napisy” w czarnej skrzynce,
   podpisy stacji z mowy, opisy. Nie wracać, nie prosić o nagrania SSB. Stary kod: `git show d289baa:src/fonia.go`. Tłumacz = kod jak w 3.2. **Zostaje lista znaków 🔔** (`watch.go`, `web/watch.js`; dół zakładki DX).
 - **Siatka głębi 3D od nowa (prośba Tomka 22.12: „ma się ustawiać do perspektywy, linie czytelne”) – ZROBIONE:** `web/spec3dgrid.js`: ściana + podłoga (sufit, gdy punkt zbiegu niżej), linie na częstotliwościach
