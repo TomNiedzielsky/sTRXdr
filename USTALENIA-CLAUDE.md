@@ -59,7 +59,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **3.3.3 – WERSJA TESTOWA dla Tomka (23.12, „budujemy testową 3.3.3 dla Windows”) – TU ZACZNIJ (najnowszy wpis):** tylko Windows, bez publikacji, `paczka/sTRXdr-3.3.3-setup.exe` (przekazana w czacie, komputer Tomka nie był podłączony).
+- **3.3.3 – WERSJA TESTOWA dla Tomka (23.12, „budujemy testową 3.3.3 dla Windows”) – TU ZACZNIJ (najnowszy wpis):** tylko Windows, bez publikacji, `paczka/sTRXdr-3.3.3-setup.exe` (na PC Tomka sklejona i sprawdzona: `sTRXdr_AI\5. Wersje testowe\3.3.3`).
   Zakres: punkty (1)–(6) z wpisu niżej + świąteczne S-metry. Na radiu i na Windows niesprawdzone – czekamy na wrażenia Tomka. Android, strona, `latest.json`, instrukcje PDF zostają na 3.3.0.
 - **Świąteczne S-metry (prośba Tomka 23.12) – ZROBIONE:** choinka, bałwan, sanie Mikołaja, sylwester = style 21–24 (`web/smxmas.js`); same pojawiają się 1.12 i znikają po 15.01, kto ma wtedy świąteczny – wraca do stylu 1.
   **Stała decyzja Tomka 23.12: na każde święta, przy kolejnej wersji, robimy jakieś świąteczne S-metry** (np. Wielkanoc 28.03.2027) – przypomnieć przy planowaniu wersji.
