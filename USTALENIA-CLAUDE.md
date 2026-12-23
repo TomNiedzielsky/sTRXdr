@@ -150,6 +150,12 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Plan dalej
 
+- **Plan 23.12.2026 (propozycja Claude, kod nie zaczęty): auto RF Gain → rotor → SCU-LAN10.** Tomek **nie ma rotora ani SCU-LAN10** („testy w ciemno”).
+  (1) **Auto RF Gain** – Tomek sprawdzi na FT-710: przycisk AUTO przy RF/SQL, jednorazowo skręca RF, aż S-metr w spoczynku zacznie rosnąć; drugi klik przywraca;
+  PTT/ruch gałki przerywa; nie w emisjach cyfrowych, sweepie i przy SQL. Najpierw potwierdzić, że w FT-710 S-metr rośnie przy skręcaniu RF.
+  (2) **Rotor** przez `rotctld` (Hamlib, TCP 4533): testy na udawanym rotorze Hamlib; azymut liczy już `distBrg` w `web/v1.js`; obrót tylko po kliknięciu, STOP, granice, nie przy TX; przed wydaniem tester z rotorem.
+  (3) **SCU-LAN10** po sieci: opis github.com/CarrierWaveApp/sculan10-protocol (MIT) potwierdzony tylko na FTDX10, dźwięk TX nierozpoznany; najpierw tester i program tylko do odczytu widma. Droga przez ACC odradzana (13,8 V na pinie 8).
+
 - **3.2.0 – WERSJA TESTOWA dla Tomka (19/20.12, „zostawiam Cię, zrób rzetelnie wszystko do 3.2”):** FT4 (osobna zakładka
   EMISJE, przestraja radio jak FT8, sloty 7,5 s, log MFSK/FT4), PSKR (PSK Reporter + RBN, zakładka obok DX, do odczepienia),
   tablica po odczepionym widmie: AUDIO zawsze pierwsza + PSKR + FT4; „beta” zdjęta z programu i instrukcji (strona/`latest.json`
