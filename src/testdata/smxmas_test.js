@@ -19,4 +19,12 @@ for(let i=10;i<14;i++){assert.ok(T.pl["smS"+(i+11)]&&T.en["smS"+(i+11)]);
 assert.ok(calls>5000);
 const h=R("index.html"),p=n=>h.indexOf('"'+n+'"');assert.ok(p("smglass.js")<p("smxmas.js")&&p("smxmas.js")<p("smeter.js"),"kolejność skryptów");
 assert.ok(/P\.smStyle<=N\)\)P\.smStyle=1/.test(R("smeter.js")),"po sezonie świąteczny styl wraca do 1");
+// choinka sama raz w sezonie; wybór użytkownika zostaje; po świętach styl sprzed choinki
+{const {xmasStart}=load("2026-12-24T18:00"),X=(P,d)=>xmasStart(P,new Date(d+"T12:00")),P={smStyle:7};
+  assert.ok(!X(P,"2026-11-20")&&P.smStyle===7);assert.ok(X(P,"2026-12-23")&&P.smStyle===21,"pierwszy start: choinka");
+  assert.ok(!X(P,"2026-12-24"));P.smStyle=3;assert.ok(!X(P,"2027-01-05")&&P.smStyle===3,"własny wybór zostaje, styczeń to ten sam sezon");
+  P.smStyle=22;assert.ok(X(P,"2027-01-16")&&P.smStyle===7,"po świętach wraca styl sprzed choinki");
+  assert.ok(X(P,"2027-12-01")&&P.smStyle===21,"następny sezon");const Q={smStyle:24};X(Q,"2026-12-23");X(Q,"2027-02-01");assert.strictEqual(Q.smStyle,1)}
+assert.ok(/^xmasStart\(P,new Date\(\)\);(?!save)/m.test(R("smeter.js")),"smeter.js włącza choinkę, bez zapisu (świeża instalacja wczytuje ustawienia z programu)");
+assert.ok(/P\.smStyle=1;\nsmDial=null;/.test(R("smeter.js")),"wybrany styl od razu po starcie, nie dopiero po ruchu wskazówki");
 console.log("smxmas OK");

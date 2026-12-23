@@ -1,10 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // 4 świąteczne S-metry (prośba Tomka 23.12): choinka, bałwan, sanie, sylwester – style 21–24, dokładane za smglass.js.
-// Same pojawiają się 1 grudnia i znikają po 15 stycznia; kto ma wtedy świąteczny styl, wraca do stylu 1 (smeter.js).
+// Same pojawiają się 1 grudnia i znikają po 15 stycznia. Raz w sezonie program sam włącza choinkę (prośba Tomka 23.12: „żeby się
+// odpaliło po instalacji z choinką”); kto zmieni styl, ma już swój, a po świętach wraca styl sprzed choinki (xmasStart, woła smeter.js).
 // Test: testdata/smxmas_test.js.
 Object.assign(T.pl,{smS21:"Choinka 🎄",smS22:"Bałwan ⛄",smS23:"Sanie Mikołaja 🎅",smS24:"Sylwester 🎆"});
 Object.assign(T.en,{smS21:"Christmas tree 🎄",smS22:"Snowman ⛄",smS23:"Santa's sleigh 🎅",smS24:"New Year's Eve 🎆"});
 const xmasOn=d=>d.getMonth()===11||d.getMonth()===0&&d.getDate()<=15;
+// P.smX = rok grudnia, w którym choinka już się włączyła; P.smPrev = styl sprzed niej. Zwraca true, gdy coś zmieniono.
+function xmasStart(P,d){const y=d.getFullYear()-(d.getMonth()===0?1:0);
+  if(!xmasOn(d)){if(!(P.smStyle>20))return false;P.smStyle=P.smPrev||1;return true}
+  if(P.smX===y)return false;P.smX=y;if(!(P.smStyle>20))P.smPrev=P.smStyle;P.smStyle=21;return true}
 const SMX=(()=>{
 const {PI,S9,MONO,SERIF,MK,TK,L,R,rr,circ,sh,no,T,rnd,rim,win,path,recess,glass,geo,arc,ticks,labels,clip,cl,sT,dB,needle,hub}=SMG.K;
 const GOLD=[[0,"#fff0bf"],[.12,"#b98a35"],[.5,"#f0d48a"],[.88,"#7a5518"],[1,"#d9b562"]];

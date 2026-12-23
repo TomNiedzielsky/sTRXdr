@@ -59,15 +59,18 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **3.3.3 – WERSJA TESTOWA dla Tomka (23.12, „budujemy testową 3.3.3 dla Windows”) – TU ZACZNIJ (najnowszy wpis):** tylko Windows, bez publikacji, `paczka/sTRXdr-3.3.3-setup.exe` (na PC Tomka sklejona i sprawdzona: `sTRXdr_AI\5. Wersje testowe\3.3.3`).
+- **3.3.4 – WERSJA TESTOWA dla Tomka (23.12, „Budujemy 3.3.4”) – TU ZACZNIJ (najnowszy wpis):** tylko Windows, bez publikacji, `paczka/sTRXdr-3.3.4-setup.exe`. Zakres: 3.3.3 + Auto RF Gain na FT-710 (SQ0), okna wracają na cały monitor, choinka na S-metrze przy pierwszym starcie,
+  wybrany styl S-metra widać od razu po starcie. Testy i `-race` OK, na Windows i radiu niesprawdzone. Czekamy na Tomka: Auto RF na wolnej częstotliwości, zmaksymalizowane okna na 2 monitorach.
+- **3.3.3 – wersja testowa (23.12, „budujemy testową 3.3.3 dla Windows”):** tylko Windows, bez publikacji, `paczka/sTRXdr-3.3.3-setup.exe` (na PC Tomka sklejona i sprawdzona: `sTRXdr_AI\5. Wersje testowe\3.3.3`).
   Zakres: punkty (1)–(6) z wpisu niżej + świąteczne S-metry. Na radiu i na Windows niesprawdzone – czekamy na wrażenia Tomka. Android, strona, `latest.json`, instrukcje PDF zostają na 3.3.0.
-- **Auto RF Gain nie działał na FT-710 (Tomek 23.12, 3.3.3: „za silny sygnał”) – POPRAWIONE w kodzie 23.12, po 3.3.3, czeka na „budujemy” (następna 3.3.4) i próbę na radiu:** nagranie z radia: gałka RF/SQL ustawiona na RF
+- **Auto RF Gain nie działał na FT-710 (Tomek 23.12, 3.3.3: „za silny sygnał”) – POPRAWIONE w kodzie 23.12, po 3.3.3, jest w 3.3.4, czeka na próbę na radiu:** nagranie z radia: gałka RF/SQL ustawiona na RF
   jest zgłaszana jako **SQ0 000–100** (100 = pełne RF, 0 = S-metr 255), RG0 stoi i nic nie robi; zapis SQ0 (suwak „RF/SQL”) skręca RF – potwierdził Tomek. S-metr rośnie od ok. 80%. `autorf.go` pyta FT-710 o menu `EX030102` (RF/SQL VR):
   0 lub 2 → kręci SQ0, 1 (gałka = SQL) → RG0 jak dotąd, prawdziwego squelcha nie rusza. Test `TestAutoRFKnobAsSQ`. FTDX10/FTDX101D mogą mieć tak samo (menu 030104 / 030107) – niesprawdzone, bez zmian.
-- **Okna dopasowane do monitora po starcie (prośba Tomka 23.12: „nie F11, tylko żeby program był dopasowany do monitora”) – ZROBIONE w kodzie po 3.3.3, na Windows niesprawdzone:** okno główne (`P.winMax`), moduły (`P.mods[m].max`) i S-metr (`P.smWin.max`)
+- **Okna dopasowane do monitora po starcie (prośba Tomka 23.12: „nie F11, tylko żeby program był dopasowany do monitora”) – ZROBIONE w 3.3.4, na Windows niesprawdzone:** okno główne (`P.winMax`), moduły (`P.mods[m].max`) i S-metr (`P.smWin.max`)
   zmaksymalizowane przy zamknięciu znów wypełniają monitor (`modFill` w `web/modwin.js`; paski tytułu i zadań zostają). Przy okazji: magnes nie zabiera zmaksymalizowanego widma, S-metr wraca w swoim rozmiarze. Sprawdzone w Chrome na Linuksie, na jednym monitorze.
+- **Zauważone 23.12, bez zmian (tak samo w 3.3.3):** nowy, pusty profil okna Chrome nie wczytuje ustawień wyglądu z `sTRXdr.json` (`applyConfig` w `web/app.js` czeka na pusty localStorage, a coś zapisuje wcześniej) – do sprawdzenia przy okazji.
 - **3.3.3 u Tomka (23.12):** po minimalizacji i zakryciu oknem widmo bez opóźnień („chyba jest ok”, testuje dalej); okna wracają na swoje miejsca.
-- **Świąteczne S-metry (prośba Tomka 23.12) – ZROBIONE:** choinka, bałwan, sanie Mikołaja, sylwester = style 21–24 (`web/smxmas.js`); same pojawiają się 1.12 i znikają po 15.01, kto ma wtedy świąteczny – wraca do stylu 1.
+- **Świąteczne S-metry (prośba Tomka 23.12) – ZROBIONE:** choinka, bałwan, sanie Mikołaja, sylwester = style 21–24 (`web/smxmas.js`); same pojawiają się 1.12 i znikają po 15.01, po świętach wraca styl sprzed choinki. **Od 3.3.4 program raz w sezonie sam włącza choinkę (prośba Tomka 23.12: „żeby się odpaliło po instalacji z choinką”; `xmasStart`).**
   **Stała decyzja Tomka 23.12: na każde święta, przy kolejnej wersji, robimy jakieś świąteczne S-metry** (np. Wielkanoc 28.03.2027) – przypomnieć przy planowaniu wersji.
 - **STAN 23.12 po południu (przed 3.3.3):** nic nie jest w toku. Wszystko na `claude/amazing-gates-uh7sos`, wypchnięte, testy Go i JS przechodzą; `main` = 3.3.0, `Version` nadal 3.3.2,
   **wersji z tymi zmianami nie budowano** (czeka na „budujemy”; numer podnieść, bo 3.3.2 Tomek już ma). Po 3.3.2 doszło (nic niesprawdzone na radiu ani na Windows):

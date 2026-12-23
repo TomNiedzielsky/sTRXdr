@@ -177,7 +177,9 @@ drawNeedle=function(){const st=P.smStyle|0,s=ST[st],cv=$("smNeedle"),dpr=(device
   c.save();rr(c,b.bx,b.by,b.bw,b.bh,4);c.clip();s.dyn(c,x,nP,smPos(smPk),smAvg);c.restore();
   if(cache.o){c.setTransform(1,0,0,1,0,0);c.drawImage(cache.o,0,0)}};
 // ---------------- przelaczanie klikiem + plakietka z nazwa
+xmasStart(P,new Date()); // bez save(): pusty localStorage = świeża instalacja, app.js wczytuje wtedy język i ustawienia z programu
 if(!(P.smStyle>=1&&P.smStyle<=N))P.smStyle=1;
+smDial=null; // v1.js mógł już namalować styl 1, zanim wczytał się ten plik – narysuj wybrany bez czekania na ruch wskazówki
 const cv=$("smNeedle"),badge=document.createElement("div");badge.className="smbadge";cv.parentElement.appendChild(badge);cv.style.cursor="pointer";let bt=0;
 function smSet(n){P.smStyle=n;save();cache=null;smDial=null;drawNeedle();
   badge.textContent=lx("smStyle")+" "+n+"/"+N+": "+lx("smS"+n);badge.classList.add("on");clearTimeout(bt);bt=setTimeout(()=>badge.classList.remove("on"),1600)}

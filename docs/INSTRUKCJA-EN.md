@@ -479,7 +479,7 @@ From the top:
 - **Bar** under the needle with a **dot** that stays at the highest reading for about 2 s and then slowly falls.
 - **PO / SWR / ALC / COMP** below — bars with minimum and maximum labels (PO 0–100 W, SWR 1–3+, ALC 0–MAX, COMP 0–30 dB). Active while transmitting.
 
-**S-meter look:** click the right half of the dial for the next style, the left half for the previous one; its name and number show for a moment. There are 20 styles. Version 3.3 adds 10 with a glass cover: Grand piano, Light bulb, Hi-fi blue, Magic eye, Nixie, Aviation, Porthole, Carbon, Glass tube and Porcelain (numbers 11–20). From 1 December to 15 January four festive ones appear by themselves: Christmas tree, Snowman, Santa's sleigh and New Year's Eve (21–24); then they go away. The style also works in the separate S-meter window (12.7).
+**S-meter look:** click the right half of the dial for the next style, the left half for the previous one; its name and number show for a moment. There are 20 styles. Version 3.3 adds 10 with a glass cover: Grand piano, Light bulb, Hi-fi blue, Magic eye, Nixie, Aviation, Porthole, Carbon, Glass tube and Porcelain (numbers 11–20). From 1 December to 15 January four festive ones appear by themselves: Christmas tree, Snowman, Santa's sleigh and New Year's Eve (21–24); then they go away. On the first start in that period the program switches to the Christmas tree by itself; click to change it, and after the holidays your previous style returns. The style also works in the separate S-meter window (12.7).
 
 The S-meter scale is approximate (radio RM reading: S9 ≈ 130, S9+60 ≈ 255). Compare with the radio — see chapter 24.
 
