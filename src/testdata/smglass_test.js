@@ -14,7 +14,7 @@ assert.strictEqual(SMG.M.length,10);
 for(let i=0;i<10;i++){assert.ok(T.pl["smS"+(i+11)]&&T.en["smS"+(i+11)],"nazwa "+(i+11));
   for(const [w,h,d] of [[330,112,1],[291,112,1.25],[200,77,1],[330,112,5]])for(const raw of [0,1,65,130,131,200,255])for(const p of [-.05,raw/255,1.05])SMG.draw(mk(w,h),i,p,Math.min(1,raw/255+.05),raw,d)}
 assert.ok(calls>5000);
-const s=R("smeter.js");assert.ok(/const N=20,/.test(s)&&/st>10&&st<=N/.test(s),"style 11–20 podłączone");
+const s=R("smeter.js");assert.ok(/const N=10\+SMG\.M\.length,/.test(s)&&/st>10&&st<=N/.test(s),"style 11–20 podłączone");
 assert.ok(/smS1:"Bazowy \(protoplasta\)"/.test(s)&&/smS10:"OLED minimalny"/.test(s),"style 1–10 bez zmian");
 const h=R("index.html");assert.ok(h.indexOf("smglass.js")>0&&h.indexOf("smglass.js")<h.indexOf('"smeter.js"'),"kolejność skryptów");
 console.log("smglass OK");

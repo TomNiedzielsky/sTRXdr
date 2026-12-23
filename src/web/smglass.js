@@ -148,4 +148,5 @@ function draw(cv,i,p,pk,raw,d){const s=M[i],W=cv.clientWidth,H=cv.clientHeight;i
   if(!cache||cache.key!==key){const mk=n=>{const o=document.createElement("canvas");o.width=X;o.height=Y;const c=o.getContext("2d");c.scale(k,k);sd=5+i;s[n](c,w);return o};cache={key,u:mk("under"),o:mk("over")}}
   const c=cv.getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,X,Y);c.drawImage(cache.u,0,0);c.setTransform(k,0,0,k,0,0);c.save();s.dyn(c,w,p,pk,raw);c.restore();
   c.setTransform(1,0,0,1,0,0);c.drawImage(cache.o,0,0)}
-return {M,draw}})();
+// K = klocki dla smxmas.js
+return {M,draw,K:{PI,S9,MONO,SERIF,MK,TK,L,R,rr,circ,sh,no,T,rnd,rim,win,path,recess,glass,geo,arc,ticks,labels,clip,cl,sT,dB,needle,hub}}})();

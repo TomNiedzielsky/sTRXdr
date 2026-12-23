@@ -479,7 +479,7 @@ Od góry:
 - **Pasek** pod wskazówką z **kropką**, która zostaje na najwyższym wychyleniu przez ok. 2 s i powoli opada.
 - **PO / SWR / ALC / COMP** pod spodem — paski z opisem minimum i maksimum (PO 0–100 W, SWR 1–3+, ALC 0–MAX, COMP 0–30 dB). Działają przy nadawaniu.
 
-**Wygląd S-metra:** kliknij prawą połowę tarczy — następny styl, lewą — poprzedni; nazwa i numer pokazują się na chwilę. Do wyboru jest 20 stylów. Od wersji 3.3 doszło 10 ze szklaną szybką: Fortepian, Żarówka, Błękit hi-fi, Magiczne oko, Nixie, Lotniczy, Bulaj, Karbon, Szklana rurka i Porcelana (numery 11–20). Styl działa też w osobnym oknie S-metra (12.7).
+**Wygląd S-metra:** kliknij prawą połowę tarczy — następny styl, lewą — poprzedni; nazwa i numer pokazują się na chwilę. Do wyboru jest 20 stylów. Od wersji 3.3 doszło 10 ze szklaną szybką: Fortepian, Żarówka, Błękit hi-fi, Magiczne oko, Nixie, Lotniczy, Bulaj, Karbon, Szklana rurka i Porcelana (numery 11–20). Od 1 grudnia do 15 stycznia same dochodzą cztery świąteczne: Choinka, Bałwan, Sanie Mikołaja i Sylwester (21–24); potem znikają. Styl działa też w osobnym oknie S-metra (12.7).
 
 Skala S-metra jest przybliżona (odczyt RM z radia: S9 ≈ 130, S9+60 ≈ 255). Porównaj z radiem — szczegóły w rozdziale 24.
 

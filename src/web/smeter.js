@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // 2.2.0 (t632): 10 stylow S-metra (sama skala S). Styl 1 = dotychczasowy S-metr z v1.js (drawNeedle, bez zmian).
-// 3.3.0: style 11-20 (ze szklem) sa w smglass.js.
-// Klik w lewa/prawa polowe tarczy = poprzedni/nastepny styl (P.smStyle 1..20, "Zeruj wyglad" wraca do 1).
+// 3.3.0: style 11-20 (ze szklem) sa w smglass.js, swiateczne 21-24 w smxmas.js.
+// Klik w lewa/prawa polowe tarczy = poprzedni/nastepny styl (P.smStyle 1..N, N=20, w swieta 24 – smxmas.js; "Zeruj wyglad" wraca do 1).
 // Wspolne klocki: ramka, tarcza, luk skali, wskazowka, linijka segmentow, odczyt; kazdy styl = warstwa stala (cache) + ruchoma.
 Object.assign(T.pl,{smStyle:"S-metr",smS1:"Bazowy (protoplasta)",smS2:"Bursztyn Yaesu",smS3:"Niebieski Icom",smS4:"Vintage",smS5:"Studyjny hybrydowy",
  smS6:"Linijka LED",smS7:"Neon VU",smS8:"SDR Pro",smS9:"Zielony VFD",smS10:"OLED minimalny"});
 Object.assign(T.en,{smStyle:"S-meter",smS1:"Base (original)",smS2:"Yaesu amber",smS3:"Icom blue",smS4:"Vintage",smS5:"Studio hybrid",
  smS6:"LED bar",smS7:"Neon VU",smS8:"SDR Pro",smS9:"Green VFD",smS10:"Minimal OLED"});
 (()=>{
-const N=20,S9=130/255,PI=Math.PI,SANS='"Segoe UI",Arial,sans-serif',SERIF='"DejaVu Serif",Georgia,serif',MONO='Consolas,"DejaVu Sans Mono",monospace';
+const N=10+SMG.M.length,S9=130/255,PI=Math.PI,SANS='"Segoe UI",Arial,sans-serif',SERIF='"DejaVu Serif",Georgia,serif',MONO='Consolas,"DejaVu Sans Mono",monospace';
 const pS=s=>130*s/9/255,pD=d=>(130+125*d/60)/255,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const MK=[["1",pS(1)],["3",pS(3)],["5",pS(5)],["7",pS(7)],["9",pS(9)],["+20",pD(20)],["+40",pD(40)],["+60",pD(60)]];
 const TK=[];for(let i=1;i<=18;i++)TK.push([pS(i/2),i%2?0:(i/2)%2?2:1]);for(let d=5;d<=60;d+=5)TK.push([pD(d),[20,40,60].includes(d)?2:d%10?0:1]);
