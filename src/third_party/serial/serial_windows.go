@@ -78,6 +78,7 @@ func (port *windowsPort) Close() error {
 }
 
 func (port *windowsPort) Read(p []byte) (int, error) {
+	naSterte(p)
 	var readed uint32
 	ev, err := createOverlappedEvent()
 	if err != nil {
@@ -116,6 +117,7 @@ func (port *windowsPort) Read(p []byte) (int, error) {
 }
 
 func (port *windowsPort) Write(p []byte) (int, error) {
+	naSterte(p)
 	var writed uint32
 	ev, err := createOverlappedEvent()
 	if err != nil {
@@ -355,6 +357,21 @@ func (port *windowsPort) Break(d time.Duration) error {
 	}
 
 	return nil
+}
+
+var (
+	wymusSterte bool // zawsze false
+	sterta      []byte
+)
+
+// naSterte (sTRXdr): bufor odczytu i zapisu też musi leżeć na stercie, bo Windows używa go po powrocie z
+// ReadFile/WriteFile. Przypisanie do zmiennej globalnej zmusza do tego kompilator u każdego wołającego.
+//
+//go:noinline
+func naSterte(p []byte) {
+	if wymusSterte {
+		sterta = p
+	}
 }
 
 // sTRXdr (3.3.6): Windows zapisuje wynik do Overlapped PO powrocie z ReadFile/WriteFile (ERROR_IO_PENDING), więc

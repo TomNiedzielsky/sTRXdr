@@ -63,9 +63,10 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **AWARIA 3.3.5 U TOMKA 23.12 o 20:02:33 (ok. 2 min po starcie, przy odbiorze) – PRZYCZYNA PRAWIE PEWNA, TU ZACZNIJ:** program padł w `Cluster.Add`, ale klaster jest ofiarą: 4 bajty adresu na stosie wyzerowane z zewnątrz (`0x7ff7'3edc67b8` → `0x7ff7'00000000`).
+- **AWARIA 3.3.5 U TOMKA 23.12 o 20:02:33 (ok. 2 min po starcie, przy odbiorze) – PRZYCZYNA ZNALEZIONA I ODTWORZONA, TU ZACZNIJ:** program padł w `Cluster.Add`, ale klaster jest ofiarą: 4 bajty adresu na stosie wyzerowane z zewnątrz (`0x7ff7'3edc67b8` → `0x7ff7'00000000`).
   Winna biblioteka portu COM `go.bug.st/serial` v1.8.0 (`serial_windows.go`, `Read`/`Write`): struktura `Overlapped` leży na stosie gorutyny (`-m`: „does not escape”), a Windows zapisuje w niej wynik (status 0 = 4 bajty) po czasie; gdy Go przeniesie stos między `ReadFile` a `GetOverlappedResult`, zapis trafia w cudzą pamięć.
   Pasuje też do awarii 3.3.1 z 22.12 (nie biblioteka FTDI, jak podejrzewano). Dotyczy wszystkich wersji na Windows z CAT, rzadkie i losowe. **POPRAWIONE W KODZIE 23.12 (Tomek: „to poprawka krytyczna, priorytet”), nie zbudowane:** własna kopia biblioteki `src/third_party/serial` (`Overlapped` zawsze na stercie; `replace` w `go.mod`), test `serialheap_test.go`.
+  **DOWÓD na PC Tomka (udawane porty, prawdziwy Windows, 20 s, 12 portów):** stara biblioteka 40–45 uszkodzeń pamięci, każde = te same 4 wyzerowane bajty co w awarii; poprawiona 0 (dwa razy). Bufor danych też wymuszony na stercie (`naSterte`; w `scu_acc.go` leżał na stosie). Czeka na „budujemy”.
   **Stała decyzja Tomka 23.12: poprawka krytyczna i każda poprawka błędu ma pierwszeństwo przed wszystkim innym.** Ślad i dziennik: `sTRXdr_AI\4. BACKUP\awaria-2026-12-23`.
 - **Rozeznanie 23.12: klaster 11 m `cb.crx.cloud:7500` + FT8 na 11 m – DECYZJA TOMKA 23.12: wyjdzie w kolejnych wersjach, NIC PILNEGO (nie zaczynać bez jego słowa; kodu klastra nie ruszano):** serwer żyje, zwykły telnet z „login:” (login = znak, wg forum; po zalogowaniu niesprawdzone).
   Parser `DX de` przyjmuje znaki CB. Brakuje: drugiego węzła telnet (jest tylko jeden naraz), pasma 11 m w `BandOf`, kraju z numeru dywizji (`cty.dat` myli: 1AT = Zakon Maltański), częstotliwości FT8 11 m (27,265; druga 27,045).
