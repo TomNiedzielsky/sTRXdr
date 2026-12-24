@@ -9,7 +9,16 @@ const id = "0123456789abcdef0123456789abcdef"
 test("zgłoszenie programu → klucz i z powrotem", () => {
   const k = appKey({ id, v: "3.0.5", os: "windows/amd64", radio: "ft710", err: "crash" }, "PL", now)
   assert.equal(k, `app/2026-12-17/${id}~3.0.5~windows_amd64~ft710~crash~PL`)
-  assert.deepEqual(parseAppKey(k!), { day: "2026-12-17", id, v: "3.0.5", os: "windows_amd64", radio: "ft710", crash: true, country: "PL" })
+  assert.deepEqual(parseAppKey(k!), { day: "2026-12-17", id, v: "3.0.5", os: "windows_amd64", radio: "ft710", crash: true, crashV: "3.0.5", country: "PL" })
+})
+
+test("awaria zapisana przy wersji, która padła, nie przy tej, która wysłała", () => {
+  const k = appKey({ id, v: "3.3.6", os: "windows/amd64", radio: "ft710", err: "crash", errv: "3.3.5" }, "PL", now)!
+  const r = parseAppKey(k)
+  assert.deepEqual([r.v, r.crash, r.crashV, r.country], ["3.3.6", true, "3.3.5", "PL"])
+  const zly = appKey({ id, v: "3.3.6", err: "crash", errv: "../a~b:c" }, "PL", now)!
+  assert.equal(zly.split("~").length, 6)
+  assert.ok(!zly.slice(15).includes("/"), zly)
 })
 
 test("złe lub wrogie dane są odrzucane albo czyszczone", () => {

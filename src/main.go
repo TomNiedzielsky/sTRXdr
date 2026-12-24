@@ -69,10 +69,10 @@ func main() {
 	flag.Parse()
 	replayPath, replayFPS = *replay, *fps
 
-	setupRunLog(dataDir())                                               // jeden dziennik (sTRXdr-diag.txt): log.Printf, CAT, zdarzenia, zawieszenia
-	crashed := mergeCrashLog(filepath.Join(dataDir(), crashLogFile)) > 0 // ślad awarii poprzedniego uruchomienia → do dziennika
-	enableCrashLog(filepath.Join(dataDir(), crashLogFile), Version)      // ślad awarii (panika/fatal) – bez tego -H windowsgui go gubi
-	noThrottle()                                                         // Windows 11: bez spowalniania po minimalizacji okna
+	setupRunLog(dataDir())                                                        // jeden dziennik (sTRXdr-diag.txt): log.Printf, CAT, zdarzenia, zawieszenia
+	crashLines, crashVer := mergeCrashLog(filepath.Join(dataDir(), crashLogFile)) // ślad awarii poprzedniego uruchomienia → do dziennika
+	enableCrashLog(filepath.Join(dataDir(), crashLogFile), Version)               // ślad awarii (panika/fatal) – bez tego -H windowsgui go gubi
+	noThrottle()                                                                  // Windows 11: bez spowalniania po minimalizacji okna
 	log.Printf("sTRXdr %s (%s/%s) start; program: %s, dane: %s", Version, runtime.GOOS, runtime.GOARCH, exeDir(), dataDir())
 
 	addr := fmt.Sprintf("127.0.0.1:%d", *port)
@@ -103,8 +103,8 @@ func main() {
 
 	killBrowserWindows() // pozostałości po awarii poprzedniego uruchomienia (podwójne audio)
 	loadConfig()
-	if crashed {
-		statsMarkCrash() // 3.0.5: do statystyk idzie tylko informacja „była awaria”, bez treści dziennika
+	if crashLines > 0 {
+		statsMarkCrash(crashVer) // 3.0.5: do statystyk idzie tylko informacja „była awaria”, bez treści dziennika
 	}
 	diagHeader()
 	logbook.Load()

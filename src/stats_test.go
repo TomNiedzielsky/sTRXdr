@@ -45,7 +45,7 @@ func newStatsFix(t *testing.T) *statsFix {
 
 func TestStatsOnlyAnonymousFields(t *testing.T) {
 	f := newStatsFix(t)
-	statsMarkCrash()
+	statsMarkCrash("3.3.5") // padła starsza wersja, wysyła już nowa
 	if !statsTick(time.Now()) || len(f.got) != 1 {
 		t.Fatalf("pierwsza wysyłka: %v", f.got)
 	}
@@ -55,17 +55,17 @@ func TestStatsOnlyAnonymousFields(t *testing.T) {
 		keys = append(keys, k)
 	}
 	sort.Strings(keys)
-	if strings.Join(keys, ",") != "err,id,os,radio,v" {
+	if strings.Join(keys, ",") != "err,errv,id,os,radio,v" {
 		t.Fatalf("nieoczekiwane pola: %v", keys)
 	}
-	if m["radio"] != "ft710" || m["v"] != Version || m["err"] != "crash" || len(m["id"]) != 32 {
+	if m["radio"] != "ft710" || m["v"] != Version || m["err"] != "crash" || m["errv"] != "3.3.5" || len(m["id"]) != 32 {
 		t.Fatalf("zła treść: %v", m)
 	}
 	b, _ := json.Marshal(m)
 	if strings.Contains(string(b), "SQ9TN") {
 		t.Fatal("znak wyszedł do statystyk")
 	}
-	if c := getConfig(); c.Stats.Err != "" || c.Stats.ID != m["id"] {
+	if c := getConfig(); c.Stats.Err != "" || c.Stats.ErrV != "" || c.Stats.ID != m["id"] {
 		t.Fatalf("po wysyłce: %+v", c.Stats)
 	}
 }

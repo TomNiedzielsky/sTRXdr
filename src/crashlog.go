@@ -54,11 +54,12 @@ func crashFallbackWrite(lines []string) {
 const crashMergeMaxLines = 3000
 
 // mergeCrashLog dołącza do dziennika to, co poprzednie uruchomienie zostawiło w pliku pomocniczym (ślad awarii albo
-// raport zawieszenia zapisany awaryjnie) i czyści plik. Zwraca liczbę dołączonych linii.
-func mergeCrashLog(path string) int {
+// raport zawieszenia zapisany awaryjnie) i czyści plik. Zwraca liczbę dołączonych linii i wersję programu, która padła
+// („” = nieznana); po aktualizacji to inna wersja niż działająca teraz.
+func mergeCrashLog(path string) (int, string) {
 	b, err := os.ReadFile(path)
 	if err != nil || len(b) == 0 {
-		return 0
+		return 0, ""
 	}
 	hdr := ""
 	var body []string
@@ -84,5 +85,6 @@ func mergeCrashLog(path string) int {
 		diagBlock(append(blk, "=== koniec śladu z poprzedniego uruchomienia ==="))
 	}
 	os.Truncate(path, 0)
-	return len(body)
+	_, ver, _ := strings.Cut(hdr, " sTRXdr ")
+	return len(body), strings.TrimSpace(ver)
 }

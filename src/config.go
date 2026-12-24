@@ -145,6 +145,7 @@ type StatsConf struct {
 	ID   string `json:"id,omitempty"`   // losowy ID instalacji (nie wynika z niczego na komputerze)
 	Last int64  `json:"last,omitempty"` // ostatnia udana wysyłka (unix)
 	Err  string `json:"err,omitempty"`  // "crash" = poprzednie uruchomienie skończyło się awarią; czyszczone po wysyłce
+	ErrV string `json:"errv,omitempty"` // wersja programu, która padła (przy wysyłce może już działać nowsza)
 	Seen bool   `json:"seen,omitempty"` // jednorazowa informacja o statystykach została pokazana
 }
 

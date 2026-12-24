@@ -39,7 +39,7 @@ export function summarize(appKeys: string[], webKeys: string[], days: string[]) 
       os: tally(latest.map((r) => r.os)),
       radio: tally(latest.map((r) => r.radio)),
       country: tally(latest.map((r) => r.country)),
-      crashes: tally(recs.filter((r) => r.crash).map((r) => r.v)),
+      crashes: tally(recs.filter((r) => r.crash).map((r) => r.crashV)),
     },
     web: {
       visitsDaily: days.map((d) => visits.filter((h) => h.day === d).length),

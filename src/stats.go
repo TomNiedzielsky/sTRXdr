@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // stats.go: anonimowe statystyki użycia (3.0.5). Domyślnie włączone; wyłącznik w zakładce Wersja.
 // Raz na dobę wysyła na stronę programu: losowy ID instalacji, wersję, system, model radia i informację,
-// czy poprzednie uruchomienie skończyło się awarią. Bez znaku, bez lokatora, bez innych danych osobowych.
+// czy poprzednie uruchomienie skończyło się awarią (i której wersji). Bez znaku, bez lokatora, bez innych danych osobowych.
 package main
 
 import (
@@ -34,6 +34,7 @@ func statsPayload(c Config) map[string]string {
 		"os":    runtime.GOOS + "/" + runtime.GOARCH,
 		"radio": radio,
 		"err":   c.Stats.Err,
+		"errv":  c.Stats.ErrV,
 	}
 }
 
@@ -43,8 +44,10 @@ func newStatsID() string {
 	return hex.EncodeToString(b)
 }
 
-// statsMarkCrash: przy starcie, gdy poprzednie uruchomienie zostawiło ślad awarii lub zawieszenia.
-func statsMarkCrash() { setConfig(func(c *Config) { c.Stats.Err = "crash" }) }
+// statsMarkCrash: przy starcie, gdy poprzednie uruchomienie zostawiło ślad awarii lub zawieszenia; ver = wersja, która padła.
+func statsMarkCrash(ver string) {
+	setConfig(func(c *Config) { c.Stats.Err, c.Stats.ErrV = "crash", ver })
+}
 
 // statsTick: wysyła, jeśli włączone i minęła doba od ostatniej udanej wysyłki. Zwraca true po wysłaniu.
 func statsTick(now time.Time) bool {
@@ -65,7 +68,7 @@ func statsTick(now time.Time) bool {
 		log.Printf("statystyki: HTTP %d", resp.StatusCode)
 		return false
 	}
-	setConfig(func(c *Config) { c.Stats.Last = now.Unix(); c.Stats.Err = "" })
+	setConfig(func(c *Config) { c.Stats.Last = now.Unix(); c.Stats.Err, c.Stats.ErrV = "", "" })
 	return true
 }
 

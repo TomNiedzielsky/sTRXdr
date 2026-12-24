@@ -14,7 +14,7 @@ test("instalacje: aktywne, najnowszy wpis, awarie", () => {
   const days = lastDays("2026-12-17", 30)
   const app = [
     `app/2026-12-10/${A}~3.0.4~windows_amd64~ft710~-~PL`,
-    `app/2026-12-17/${A}~3.0.5~windows_amd64~ft710~crash~PL`, // ta sama instalacja po aktualizacji
+    `app/2026-12-17/${A}~3.0.5~windows_amd64~ft710~crash:3.0.4~PL`, // ta sama instalacja po aktualizacji; padła 3.0.4
     `app/2026-12-16/${B}~3.0.5~darwin_arm64~ic7300~-~DE`,
     `app/2025-01-01/${B}~2.0.0~x~y~-~DE`, // poza zakresem
   ]
@@ -22,7 +22,7 @@ test("instalacje: aktywne, najnowszy wpis, awarie", () => {
   assert.deepEqual(s.app.active, { d1: 1, d7: 2, d30: 2 })
   assert.deepEqual(s.app.version, [["3.0.5", 2]])
   assert.deepEqual(s.app.country, [["DE", 1], ["PL", 1]])
-  assert.deepEqual(s.app.crashes, [["3.0.5", 1]])
+  assert.deepEqual(s.app.crashes, [["3.0.4", 1]])
   assert.equal(s.app.daily.at(-1), 1)
   assert.equal(s.app.daily.reduce((x, y) => x + y), 3)
 })

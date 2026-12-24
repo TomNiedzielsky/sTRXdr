@@ -29,14 +29,16 @@ export const clean = (v: unknown, max = 24) => String(v ?? "").replace(/[^A-Za-z
 // Zgłoszenie z programu (stats.go). Zwraca klucz albo null, gdy dane są złe. Dzień: polski (w starszych wpisach UTC).
 export function appKey(b: any, cc: unknown, now: Date): string | null {
   if (!b || typeof b.id !== "string" || !/^[0-9a-f]{32}$/.test(b.id)) return null
-  const err = b.err === "crash" ? "crash" : "-"
+  const err = b.err === "crash" ? (b.errv ? `crash:${clean(b.errv, 16)}` : "crash") : "-" // errv: wersja, która padła (starsze programy jej nie podają)
   return `app/${dayPL(now)}/${b.id}~${clean(b.v, 16)}~${clean(b.os)}~${clean(b.radio) || "-"}~${err}~${country(cc)}`
 }
 
 export function parseAppKey(k: string) {
   const [, d, rest] = k.split("/")
   const [id, v, os, radio, err, cc] = (rest || "").split("~")
-  return { day: d, id, v, os, radio, crash: err === "crash", country: cc || "-" }
+  const [mark, crashV] = (err || "").split(":")
+  const crash = mark === "crash"
+  return { day: d, id, v, os, radio, crash, crashV: crash ? crashV || v : "", country: cc || "-" } // crashV: gdy nieznana – wersja z chwili wysyłki
 }
 
 // Sygnał ze strony: wejście albo kliknięcie „Pobierz” (z rodzajem pliku).

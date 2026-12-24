@@ -56,8 +56,8 @@ func TestCrashLogMergedIntoDiag(t *testing.T) {
 	diag.mu.Unlock()
 	p := filepath.Join(dir, crashLogFile)
 	crashRun(t, p)
-	if n := mergeCrashLog(p); n == 0 {
-		t.Fatal("nic nie dołączono")
+	if n, ver := mergeCrashLog(p); n == 0 || ver != "9.9.9" {
+		t.Fatalf("nic nie dołączono albo zła wersja: %d %q", n, ver)
 	}
 	b, _ := os.ReadFile(diagPath())
 	s := string(b)
@@ -69,7 +69,7 @@ func TestCrashLogMergedIntoDiag(t *testing.T) {
 	if st, err := os.Stat(p); err != nil || st.Size() != 0 {
 		t.Errorf("plik pomocniczy ma zostać pusty: %v", err)
 	}
-	if n := mergeCrashLog(p); n != 0 {
+	if n, _ := mergeCrashLog(p); n != 0 {
 		t.Errorf("drugie dołączenie nic nie powinno dodać: %d", n)
 	}
 }
@@ -82,7 +82,7 @@ func TestCrashLogHeaderOnlyIgnored(t *testing.T) {
 	defer func() { dataDirOverride = old }()
 	p := filepath.Join(dir, crashLogFile)
 	os.WriteFile(p, []byte("=== start 2026-12-14 10:00:00 sTRXdr 9.9.9\n"), 0o644)
-	if n := mergeCrashLog(p); n != 0 {
+	if n, _ := mergeCrashLog(p); n != 0 {
 		t.Fatalf("sam nagłówek: dołączono %d", n)
 	}
 }
