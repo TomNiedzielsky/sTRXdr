@@ -63,7 +63,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **3.3.6 – WERSJA TESTOWA (23.12, „Zbuduj poprawki wszystkie, razem z 4k dla 101d”), tylko Windows, bez publikacji – TU ZACZNIJ:** `paczka/sTRXdr-3.3.6-setup.exe`; zakres: awaria portu COM, WIDTH FTDX101 do 4 kHz, długie znaki FT8/FT4. Testy i `-race` OK, na radiu niesprawdzone.
+- **3.3.7 – WERSJA TESTOWA (24.12, „Buduj” Tomka), tylko Windows, bez publikacji – TU ZACZNIJ:** `paczka/sTRXdr-3.3.7-setup.exe`; zakres: 3.3.6 + poprawione wyskakujące okna (kod Go bez zmian). Zastępuje 3.3.6 w testach i przy wydaniu publicznym po świętach.
+  Części + `zloz-3.3.7.ps1` na Dysku `sTRXdr/Wersje testowe/3.3.7` (komputer Tomka był wyłączony); po złożeniu części do kosza. Do sprawdzenia: okna na dwóch monitorach + lista z 3.3.6 niżej.
+- **3.3.6 – WERSJA TESTOWA (23.12, „Zbuduj poprawki wszystkie, razem z 4k dla 101d”), tylko Windows, bez publikacji:** `paczka/sTRXdr-3.3.6-setup.exe`; zakres: awaria portu COM, WIDTH FTDX101 do 4 kHz, długie znaki FT8/FT4. Testy i `-race` OK, na radiu niesprawdzone.
   Komputer Tomka spał: części + `zloz-3.3.6.ps1` (składa do `5. Wersje testowe\3.3.6` i sprawdza) są na Dysku `sTRXdr/Wersje testowe/3.3.6`; po złożeniu części do kosza. Po potwierdzeniu Tomka zaproponować pilne wydanie publiczne (awaria dotyczy wszystkich na Windows z CAT).
   **DECYZJA TOMKA 24.12: testuje 3.3.6 sam, wydanie publiczne 3.3.6 PO ŚWIĘTACH; jeśli wcześniej ktoś zgłosi awarię – wydajemy od razu.** Nie podmieniać pliku 3.3.5 na GitHubie (suma w `latest.json` by się nie zgadzała, a obecni użytkownicy nie dostaliby poprawki).
   Do wydania: zbudować też Linux i macOS jako 3.3.6 (wspólny numer w `latest.json`), Android/Wear mogą zostać 3.3.5, ale ich pliki, PDF i źródła SDR muszą być w nowym Release (linki `latest/download`).
@@ -71,7 +73,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   **24.12: Tomek sam zainstalował 3.3.6, testy w toku** (składać już nie trzeba).
   Zgłoszenie błędu do autorów biblioteki (github.com/bugst/go-serial, po angielsku) przygotowane w czacie 24.12; **WYSŁANE przez Tomka 24.12** (adresu zgłoszenia nie znamy; odpowiedzi autorów wkleja Tomek). Tomek włączył 2FA na GitHubie, dostęp sesji sprawdzony, działa. Błąd jest też w 1.3.0, 1.5.0, 1.6.4; 1.8.0 = najnowsza.
   Zgłoszenie awarii od użytkownika („sam się zamknął”, widmo i CAT stoją, a dźwięk gra) – poprosić o `sTRXdr-crash.log`.
-- **Wyskakujące okna (zgłoszenie Tomka 24.12, przy teście 3.3.6) – POPRAWIONE na gałęzi roboczej, po 3.3.6 (w zbudowanej 3.3.6 tego nie ma):** Ustawienia nie znikają po puszczeniu myszy obok okna, narożnik idzie za kursorem,
+- **Wyskakujące okna (zgłoszenie Tomka 24.12, przy teście 3.3.6) – POPRAWIONE na gałęzi roboczej, jest w 3.3.7:** Ustawienia nie znikają po puszczeniu myszy obok okna, narożnik idzie za kursorem,
   okno daje się przesuwać za górny pasek, rozmiar i miejsce są zapamiętane (wcześniej rozmiar przepadał albo malał przy pomniejszonym programie). Okna 3D, czarnej skrzynki, rotora, CB, tłumacza, sweepu i pozostałe z paskiem idą równo z kursorem (`web/windrag.js`); okno 3D pamięta miejsce.
   Sprawdzone w Chromium na 3 wielkościach ekranu; na PC Tomka niesprawdzone.
 - **AWARIA 3.3.5 U TOMKA 23.12 o 20:02:33 (ok. 2 min po starcie, przy odbiorze) – PRZYCZYNA ZNALEZIONA I ODTWORZONA, poprawka w 3.3.6:** program padł w `Cluster.Add`, ale klaster jest ofiarą: 4 bajty adresu na stosie wyzerowane z zewnątrz (`0x7ff7'3edc67b8` → `0x7ff7'00000000`).

@@ -31,7 +31,7 @@ import (
 	"github.com/gorilla/websocket"
 )
 
-const Version = "3.3.6" // jedyne źródło wersji: build.sh przepisuje ją do winres, instalatora i pakuj.py
+const Version = "3.3.7" // jedyne źródło wersji: build.sh przepisuje ją do winres, instalatora i pakuj.py
 
 // BuildDate: data budowania (UTC), ustawiana przez build.sh (-ldflags -X main.BuildDate=…);
 // bez tego – data pliku programu.
