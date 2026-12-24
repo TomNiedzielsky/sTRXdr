@@ -40,5 +40,6 @@ applyThemeMix();if(P.lookBg){buildLUT()}
 
 // 2.2.0: okno Ustawień – zapamiętany rozmiar po rozciągnięciu za narożnik (P.setWH)
 {const mb=document.querySelector("#modal>.mbox");if(mb){if(Array.isArray(P.setWH)){mb.style.width=P.setWH[0]+"px";mb.style.height=P.setWH[1]+"px"}
-  let t=0;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{if(!$("modal").classList.contains("on")||!mb.style.width)return;const b=mb.getBoundingClientRect();
-    if(b.width>100)P.setWH=[Math.round(b.width),Math.round(b.height)];save()},400)}).observe(mb)}}
+  // rozmiar z samego stylu (jednostki CSS): zapisuje się też po szybkim zamknięciu i nie maleje przy pomniejszonym programie
+  let t=0;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{const w=Math.round(parseFloat(mb.style.width)),h=Math.round(parseFloat(mb.style.height));
+    if(!(w>100&&h>100)||P.setWH&&P.setWH[0]===w&&P.setWH[1]===h)return;P.setWH=[w,h];save()},200)}).observe(mb)}}

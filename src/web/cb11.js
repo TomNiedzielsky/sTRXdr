@@ -28,7 +28,7 @@ else window.addEventListener("DOMContentLoaded",()=>{
       `<div class="bn">${CB_BANDS.map(k=>`<button class="btn sm tog mono${k===band?" on":""}${k?"":" base"}" data-b="${k}">${mhz(cbHz(1,k,z))}–${mhz(cbHz(cbList(k,z).pop(),k,z))}${k?"":`<small>★ ${esc(lx("cbBase"))}</small>`}</button>`).join("")}</div>`+
       `<div class="ch">${cbList(band,z).map(c=>`<button class="btn tog${on&&on.band===band&&on.ch===c?" on":""}" data-c="${c}"><b>${c}</b><small class="mono">${mhz(cbHz(c,band,z))}</small></button>`).join("")}</div>`}
   function close(){if(win)win.remove();win=null;b.classList.remove("on")}
-  function open(){const f=cbFind(curVfo(),zero());band=f?f.band:0;win=document.createElement("div");win.id="cbWin";draw();document.body.appendChild(win);b.classList.add("on");
+  function open(){const f=cbFind(curVfo(),zero());band=f?f.band:0;win=document.createElement("div");win.id="cbWin";winDrag(win,".hd");draw();document.body.appendChild(win);b.classList.add("on");
     const r=b.getBoundingClientRect(),z=uiZoom();win.style.left=Math.max(8,r.right/z-win.offsetWidth)+"px";win.style.top=r.bottom/z+6+"px";
     win.onclick=e=>{const t=e.target.closest("button");if(!t)return;t.blur();const d=t.dataset;
       if(d.x){close();return}

@@ -14,7 +14,7 @@ function askDlg(msg,def,input,cb,no){
   w.querySelector(".mhead").textContent=msg;
   const inp=w.querySelector("input");if(inp)inp.value=def==null?"":String(def);
   let done=false;const end=ok=>{if(done)return;done=true;w.remove();if(input)cb(ok?inp.value:null);else if(ok)cb();else if(no)no()};
-  w.addEventListener("click",e=>{const a=e.target.dataset.a;if(a==="ok")end(true);else if(a==="no"||e.target===w)end(false)});
+  w.addEventListener("click",e=>{const a=e.target.dataset.a;if(a==="ok")end(true);else if(a==="no")end(false)});bgClick(w,()=>end(false)); // bgClick: windrag.js
   w.addEventListener("keyup",e=>e.stopPropagation());w.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter"){e.preventDefault();end(true)}else if(e.key==="Escape"){e.preventDefault();end(false)}});
   document.body.appendChild(w);
   if(inp){inp.focus();inp.select()}else w.querySelector('[data-a="ok"]').focus();

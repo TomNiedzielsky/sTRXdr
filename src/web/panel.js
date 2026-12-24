@@ -632,7 +632,7 @@ function kbHelp(){const h=KEYS().map(([k,v])=>`<tr><td><kbd>${esc(k)}</kbd></td>
 $("helpBtn").onclick=kbHelp;
 function fillKeysTable(){$("keysTable").innerHTML=KEYS().map(([k,v])=>`<tr><td><kbd>${esc(k)}</kbd></td><td>${esc(v)}</td></tr>`).join("")}
 $("setBtn").addEventListener("click",()=>{fillKeysTable();fillServerCfg(serverCfg);if(P.setTab==="aud"||P.setTab==="tx")refreshDevices(true)});
-$("assignOv").addEventListener("click",e=>{if(e.target===$("assignOv"))endAssign(null)});
+bgClick($("assignOv"),()=>endAssign(null));
 
 // ---------------- start ----------------
 applyLang(); renderAudChip();

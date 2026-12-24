@@ -59,11 +59,7 @@ function open(){win=document.createElement("div");win.id="rotWin";
   const at=e=>{const r=cv.getBoundingClientRect(),k=S/r.width/R;return rdAz((e.clientX-r.left-r.width/2)*k,(e.clientY-r.top-r.height/2)*k)};
   cv.onpointermove=e=>{hover=at(e);cv.style.cursor=hover==null?"default":"crosshair";draw()};cv.onpointerleave=()=>{hover=null;draw()};
   cv.onclick=e=>{const a=at(e),r=window.rotLink.state;if(a!=null&&r&&r.conn)window.rotLink.turn(a)};
-  let m=null;const hd=win.querySelector(".hd"); // przesuwanie za nagłówek (program bywa pomniejszony – uiZoom)
-  hd.onpointerdown=e=>{if(e.target.tagName==="BUTTON")return;const r=win.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top};hd.setPointerCapture(e.pointerId)};
-  hd.onpointermove=e=>{if(!m)return;const z=uiZoom(),r=win.getBoundingClientRect();
-    Object.assign(win.style,{right:"auto",bottom:"auto",left:Math.max(0,Math.min(innerWidth-r.width,e.clientX-m.x))/z+"px",top:Math.max(0,Math.min(innerHeight-r.height,e.clientY-m.y))/z+"px"})};
-  hd.onpointerup=()=>{m=null};
+  winDrag(win,".hd",{full:true}); // windrag.js
   win.style.bottom=(innerHeight-$("logbar").getBoundingClientRect().top)/uiZoom()+10+"px"; // nad dolnym paskiem – PTT i STOP zostają odsłonięte
   document.body.appendChild(win);draw();load()}
 $("rotNow").onclick=()=>win?close():open();

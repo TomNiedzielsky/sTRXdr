@@ -25,6 +25,7 @@ function el(tag) {
 }
 const byId = {}, body = { kids: [], appendChild(e) { this.kids.push(e); byId[e.id] = e } };
 global.document = { body, createElement: el, getElementById: id => byId[id] || null };
+global.bgClick = require("../web/windrag.js").bgClick;
 const { askText, askYes } = require("../web/askdlg.js");
 
 let got = "x";
@@ -41,7 +42,9 @@ assert.strictEqual(body.kids.length, 0, "okienko znika");
 w = askText("?", "a", v => { got = v }); w.fire("keydown", { key: "Escape" }); assert.strictEqual(got, null);
 w = askText("?", "a", v => { got = v }); w.fire("click", { target: w.parts['[data-a="no"]'] }); assert.strictEqual(got, null);
 const sp = { key: " ", code: "Space" }; w = askYes("Usunąć?", () => {}); w.fire("keydown", sp); assert.ok(sp.stopped, "spacja nie nadaje");
-w.fire("click", { target: w });
+// zaznaczanie tekstu z puszczeniem myszy obok okienka go nie zamyka; prawdziwe kliknięcie w tło – tak
+got = "x"; w = askText("?", "a", v => { got = v }); w.fire("pointerdown", { target: w.parts.input }); w.fire("click", { target: w }); assert.strictEqual(got, "x");
+w.fire("pointerdown", { target: w }); w.fire("click", { target: w }); assert.strictEqual(got, null);
 
 let yes = 0, no = 0;
 w = askYes("Usunąć?", () => yes++, () => no++); w.fire("click", { target: w.parts['[data-a="ok"]'] });

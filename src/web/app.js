@@ -570,7 +570,7 @@ $("quit").onclick=()=>{send({cmd:"quit"});setTimeout(()=>window.close(),300)};
 const modal=$("modal");
 $("setBtn").onclick=()=>{modal.classList.add("on");send({cmd:"ports"});send({cmd:"getConfig"});fillDisp()};
 $("mClose").onclick=()=>modal.classList.remove("on");
-modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("on")});
+bgClick(modal,()=>modal.classList.remove("on"));
 $("catRefresh").onclick=()=>send({cmd:"ports"});
 $("catConn").onclick=()=>send({cmd:"catConnect",port:$("catPort").value,baud:+$("catBaud").value,stopBits:+$("catStop").value,rts:$("catRts").checked,auto:$("catAuto").checked});
 $("catDisc").onclick=()=>send({cmd:"catDisconnect"});

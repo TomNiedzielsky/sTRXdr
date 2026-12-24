@@ -287,6 +287,7 @@ header{padding:9px 12px;min-height:56px;align-items:center} /* 2.0.0 p.8: wyższ
 
 /* 2.2.0: Ustawienia – jeden stały rozmiar (zakładki nie zmieniają wielkości okna), treść przewija się w środku, rozciąganie za narożnik */
 #modal>.mbox{display:flex;flex-direction:column;width:min(1100px,96vw);height:min(760px,88vh);min-width:min(560px,96vw);min-height:min(360px,88vh);max-width:96vw;max-height:92vh;resize:both;overflow:hidden}
+.modal>.mbox>.mhead{cursor:move;touch-action:none;user-select:none}
 #modal>.mbox>*{flex:none}
 #modal>.mbox>.spane.on{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:4px}
 #modal>.mbox::-webkit-resizer,.fwin::-webkit-resizer{background:linear-gradient(135deg,transparent 55%,var(--amber) 55%,var(--amber) 62%,transparent 62%,transparent 76%,var(--amber) 76%,var(--amber) 83%,transparent 83%)}
@@ -350,4 +351,4 @@ body.rxsub #paSeg,body.rxsub #raSeg{outline:1px solid #38e8ff;outline-offset:1px
 #rotWin .hd,#rotWin .ft{display:flex;align-items:center;gap:8px}#rotWin .hd{cursor:move;touch-action:none}#rotWin .sp,#rotWin .mini{flex:1}#rotWin .nm{color:var(--amber)}#rotWin canvas{display:block;width:100%;margin:6px 0}
 #cbBtn{margin-left:auto;padding:2px 5px;font-size:11px}
 #cbWin{position:fixed;z-index:60;width:460px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:0 10px 40px rgba(0,0,0,.6)}
-#cbWin .hd{display:flex;align-items:center;margin-bottom:6px}#cbWin .sp{flex:1}#cbWin .bn{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0}#cbWin .bn .base{border-color:var(--amber)}#cbWin .bn small{display:block;font:10px Arial,sans-serif;white-space:normal}#cbWin .ch{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}#cbWin .ch button{padding:3px 0;line-height:1.2}#cbWin .ch small{display:block;font-size:10px;opacity:.75}
+#cbWin .hd{cursor:move;touch-action:none;user-select:none;display:flex;align-items:center;margin-bottom:6px}#cbWin .sp{flex:1}#cbWin .bn{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0}#cbWin .bn .base{border-color:var(--amber)}#cbWin .bn small{display:block;font:10px Arial,sans-serif;white-space:normal}#cbWin .ch{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}#cbWin .ch button{padding:3px 0;line-height:1.2}#cbWin .ch small{display:block;font-size:10px;opacity:.75}

@@ -37,13 +37,14 @@
     win.addEventListener("input",()=>{read()});win.addEventListener("change",()=>{read();send()});
     // przesuwanie za nagłówek; pozycja zapamiętana
     const KEY="strxSweepWin";
-    const place=(x,y)=>{const w=win.offsetWidth||260,h=win.offsetHeight||200;x=Math.max(0,Math.min(innerWidth-w,x));y=Math.max(0,Math.min(innerHeight-h,y));win.style.left=x+"px";win.style.top=y+"px";return [x,y]};
+    const zoom=()=>window.uiZoom?uiZoom():1; // telefon nie ma autoscale.js ani windrag.js
+    const place=(x,y)=>{const w=win.offsetWidth||260,h=win.offsetHeight||200,z=zoom();x=Math.max(0,Math.min(innerWidth/z-w,x));y=Math.max(0,Math.min(innerHeight/z-h,y));win.style.left=x+"px";win.style.top=y+"px";return [x,y]};
     {let d=null;const hd=q(".swhd");
-     hd.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;d=[e.clientX-win.offsetLeft,e.clientY-win.offsetTop];hd.setPointerCapture(e.pointerId)});
-     hd.addEventListener("pointermove",e=>{if(d)place(e.clientX-d[0],e.clientY-d[1])});
+     hd.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;const z=zoom();d=[e.clientX/z-win.offsetLeft,e.clientY/z-win.offsetTop];hd.setPointerCapture(e.pointerId)});
+     hd.addEventListener("pointermove",e=>{const z=zoom();if(d)place(e.clientX/z-d[0],e.clientY/z-d[1])});
      hd.addEventListener("pointerup",()=>{if(!d)return;d=null;localStorage.setItem(KEY,JSON.stringify([win.offsetLeft,win.offsetTop]))})}
     const fill=()=>{c("step").value=String(conf.step||0);c("dwell").value=conf.dwell;c("gateLv").value=conf.gateLv;c("avg").value=conf.avg;c("filter").checked=!!conf.filter;vals()};
-    const open=on=>{win.style.display=on?"block":"none";if(on){texts();fill();const p=JSON.parse(localStorage.getItem(KEY)||"null");const r=o.host.getBoundingClientRect();place(p?p[0]:r.left+20,p?p[1]:r.top+30)}};
+    const open=on=>{win.style.display=on?"block":"none";if(on){texts();fill();const p=JSON.parse(localStorage.getItem(KEY)||"null");const r=o.host.getBoundingClientRect(),z=zoom();place(p?p[0]:r.left/z+20,p?p[1]:r.top/z+30)}};
     q('[data-a="x"]').onclick=()=>open(false);
     bar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!st)return;
       if(b.dataset.a==="p")o.send({cmd:"sweepPause",on:!st.paused});

@@ -16,13 +16,10 @@ Object.assign(T.en,{tTr:"Speech translator",trOn:"Turn translator on",trOff:"Tur
  trClear:"Clear",trCfgT:"Translator settings: program and model download, speech language",trOpenL:"Translator",trOpenT:"Open the speech translator window (bubbles translated to Polish). The window does not block the panel.",
  trFail:"not translated (offline or error) – original",trOrig:"original"});
 // pływające okno: przeciąganie za pasek tytułu, rozciąganie za narożnik, pozycja i rozmiar zapamiętane w P[key]
-function floatWin(el,key){const hd=el.querySelector(".fwhead");
-  const clamp=()=>{const b=el.getBoundingClientRect();el.style.left=Math.max(0,Math.min(innerWidth-120,b.left))+"px";el.style.top=Math.max(0,Math.min(innerHeight-40,b.top))+"px"};
-  const keep=()=>{if(el.hidden)return;const b=el.getBoundingClientRect();if(b.width<100)return;P[key]=[b.left,b.top,b.width,b.height].map(Math.round);save()};
+function floatWin(el,key){
+  const keep=()=>{if(el.hidden||el.offsetWidth<100)return;P[key]=[el.offsetLeft,el.offsetTop,el.offsetWidth,el.offsetHeight];save()}; // jednostki CSS (nie zależą od pomniejszenia programu)
   const r=P[key];if(Array.isArray(r))Object.assign(el.style,{left:r[0]+"px",top:r[1]+"px",width:r[2]+"px",height:r[3]+"px"});
-  hd.addEventListener("pointerdown",e=>{if(e.button!==0||e.target.closest("button,select,input"))return;const b=el.getBoundingClientRect(),dx=e.clientX-b.left,dy=e.clientY-b.top;hd.setPointerCapture(e.pointerId);
-    const mv=ev=>{el.style.left=(ev.clientX-dx)+"px";el.style.top=(ev.clientY-dy)+"px"},up=()=>{hd.removeEventListener("pointermove",mv);hd.removeEventListener("pointerup",up);clamp();keep()};
-    hd.addEventListener("pointermove",mv);hd.addEventListener("pointerup",up)});
+  const w=winDrag(el,".fwhead",{end:keep}),clamp=()=>w.put(el.offsetLeft,el.offsetTop); // windrag.js
   let t=0;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(keep,300)}).observe(el);
   return {open(){el.hidden=false;clamp()},close(){el.hidden=true},get on(){return !el.hidden}}}
 const TR={on:false,rx:null,sp:null,z:null,buf:[],n:0,busy:false,floor:0.003,st:null,poll:0,watch:0};

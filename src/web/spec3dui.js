@@ -23,7 +23,7 @@ const S3GRP=[["s3gDepth",["s3Depth","s3Scale","s3Rng","s3Cx","s3Cy","s3CxV","s3D
 Object.assign(T.en,{s3vpHint:"Dot = vanishing point (sideways → fixed, double-click → follows VFO); square or mouse wheel = depth."});
 const st=document.createElement("style");
 st.textContent="#s3Win{position:fixed;right:16px;top:120px;z-index:60;width:360px;max-height:calc(100vh - 130px);overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.5);padding:8px 10px;font-size:12px}"+
- "#s3Win .hd{display:flex;align-items:center;gap:6px;cursor:move;margin-bottom:6px;font-weight:bold}#s3Win .hd span{flex:1}"+
+ "#s3Win .hd{display:flex;align-items:center;gap:6px;cursor:move;touch-action:none;user-select:none;position:sticky;top:-8px;z-index:2;background:var(--panel);margin:-8px -10px 0;padding:8px 10px 6px;font-weight:bold}#s3Win .hd span{flex:1}"+
  "#s3Win .r{display:grid;grid-template-columns:1fr 110px 44px;align-items:center;gap:6px;margin:2px 0;line-height:1.15}#s3Win .r input[type=range]{width:100%}"+
  "#s3Win .g{margin:8px 0 2px;padding-top:4px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.8;font-weight:bold}"+
  "#s3Win .sets{display:flex;gap:4px;align-items:center;margin:6px 0 2px}#s3Win .sd{color:var(--dim);font-size:11px;line-height:1.3;margin:0 0 4px}#s3Win .sd:empty{display:none}#s3Win .sets select{flex:1;min-width:0}"+
@@ -53,11 +53,8 @@ function build(){win=document.createElement("div");win.id="s3Win";
       if(window.S3VP)S3VP.draw();win.querySelector(`[data-v="${k}"]`).textContent=fmt(p,e.target.value)}else{P[k]=e.target.value;save();if(window.S3VP)S3VP.draw();if(window.S3D&&S3D.apply)S3D.apply()}});
   win.addEventListener("click",e=>{const a=e.target.dataset.a;if(a==="x")close();else if(a==="zero")zero();else if(a==="copy")copy();else if(a==="save")saveSet();else if(a==="load")loadSet();else if(a==="del")delSet();else if(a==="fexp")fExp();else if(a==="fimp")fImp();else if(a==="fdir")fDir();
     const f=e.target.closest(".pick button[data-f]");if(f)fLoad(f.dataset.f)});
-  let d=null;const hd=win.querySelector(".hd");
-  hd.addEventListener("pointerdown",e=>{if(e.target.dataset.a)return;const r=win.getBoundingClientRect();d={x:e.clientX-r.left,y:e.clientY-r.top};hd.setPointerCapture(e.pointerId)});
-  hd.addEventListener("pointermove",e=>{if(!d)return;win.style.left=Math.max(0,e.clientX-d.x)+"px";win.style.top=Math.max(0,e.clientY-d.y)+"px";win.style.right="auto"});
-  hd.addEventListener("pointerup",()=>{d=null});
-  document.body.appendChild(win);if(window.S3VP)S3VP.mount(win.querySelector(".vp"),()=>fill());fillSets();fill();readFiles()}
+  document.body.appendChild(win);const w=winDrag(win,".hd",{end:(x,y)=>{P.s3XY=[x,y];save()}});if(Array.isArray(P.s3XY))w.put(P.s3XY[0],P.s3XY[1]); // windrag.js
+  if(window.S3VP)S3VP.mount(win.querySelector(".vp"),()=>fill());fillSets();fill();readFiles()}
 // ---- zestawy (spec3dsets.js) ----
 // Pliki z folderu są też na liście zestawów (zgłoszenie IS0FVE 23.12: wrzucił plik do folderu, kliknął „Wczytaj” i nic – pliki były
 // tylko pod „Import”). Nowy plik w folderze zaznacza się sam; odświeżanie po powrocie z Eksploratora (focus).

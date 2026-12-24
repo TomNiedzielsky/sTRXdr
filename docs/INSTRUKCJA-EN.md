@@ -469,7 +469,7 @@ From the top:
 
 ![Radio strip](zrzuty/en-gora.png)
 
-**Size of elements:** ⚙ Settings → Appearance → **Interface scale** (enlarges/shrinks everything — fonts, buttons) and **Side panel width**. You can also drag the vertical line between the spectrum and the panel, and the horizontal line between the spectrum and the waterfall. Everything is saved permanently. On screens smaller than Full HD (e.g. a 1366×768 laptop) the program shrinks itself evenly so that everything fits in the window with the same layout as on a large screen; **Interface scale** still works as a manual correction (100% = automatic fit only).
+**Size of elements:** ⚙ Settings → Appearance → **Interface scale** (enlarges/shrinks everything — fonts, buttons) and **Side panel width**. You can also drag the vertical line between the spectrum and the panel, and the horizontal line between the spectrum and the waterfall. Everything is saved permanently. On screens smaller than Full HD (e.g. a 1366×768 laptop) the program shrinks itself evenly so that everything fits in the window with the same layout as on a large screen; **Interface scale** still works as a manual correction (100% = automatic fit only). Pop-up windows (Settings, 3D adjustments, black box and others) can be moved by the title bar; resize the Settings window by its bottom-right corner — the program remembers its size and position.
 
 ---
 

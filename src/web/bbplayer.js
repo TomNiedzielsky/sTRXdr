@@ -93,10 +93,7 @@ window.addEventListener("DOMContentLoaded",()=>{
       else if(k==="pi")open1(row.dataset.id);else if(k==="del")del(row.dataset.id);render()});
     win.addEventListener("change",e=>{const row=e.target.closest(".it");if(row&&e.target.tagName==="INPUT")setDesc(row.dataset.id,e.target.value)});
     win.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){newId="";e.target.closest(".it").classList.remove("new");e.target.blur()}});
-    let m=null;const hd=win.querySelector(".hd"); // przesuwanie okna (program bywa pomniejszony – uiZoom)
-    hd.addEventListener("pointerdown",e=>{if(e.target.dataset.a)return;const r=win.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top};hd.setPointerCapture(e.pointerId)});
-    hd.addEventListener("pointermove",e=>{if(!m)return;const z=uiZoom();Object.assign(win.style,{transform:"none",bottom:"auto",left:Math.max(0,e.clientX-m.x)/z+"px",top:Math.max(0,e.clientY-m.y)/z+"px"})});
-    hd.addEventListener("pointerup",()=>{m=null});
+    winDrag(win,".hd"); // windrag.js
     wave(win.querySelector("#bbCv"));document.body.appendChild(win);loadList();envGet();render()}
   // wykres: klik / przeciąganie = odtwarzanie od kreski, pas na dole = uchwyty fragmentu
   function wave(cv){let g=null; // {m:"pos"|"a"|"b", f, on} – trwa przeciąganie

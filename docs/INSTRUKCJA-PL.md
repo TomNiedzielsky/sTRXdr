@@ -469,7 +469,7 @@ Od góry:
 
 ![Górny pas radia](zrzuty/pl-gora.png)
 
-**Rozmiar elementów:** ⚙ Ustawienia → Wygląd → **Skala interfejsu** (powiększa/zmniejsza wszystko — czcionki, przyciski) i **Szerokość panelu bocznego**. Szerokość panelu zmienisz też, przeciągając pionową linię między widmem a panelem; proporcję widmo/wodospad — przeciągając poziomą linię między nimi. Wszystko zapisuje się na stałe. Na ekranach mniejszych niż Full HD (np. laptop 1366×768) program sam równo się pomniejsza, tak żeby wszystko zmieściło się w oknie w takim samym układzie jak na dużym ekranie; **Skala interfejsu** działa dalej jako ręczna poprawka (100% = samo dopasowanie).
+**Rozmiar elementów:** ⚙ Ustawienia → Wygląd → **Skala interfejsu** (powiększa/zmniejsza wszystko — czcionki, przyciski) i **Szerokość panelu bocznego**. Szerokość panelu zmienisz też, przeciągając pionową linię między widmem a panelem; proporcję widmo/wodospad — przeciągając poziomą linię między nimi. Wszystko zapisuje się na stałe. Na ekranach mniejszych niż Full HD (np. laptop 1366×768) program sam równo się pomniejsza, tak żeby wszystko zmieściło się w oknie w takim samym układzie jak na dużym ekranie; **Skala interfejsu** działa dalej jako ręczna poprawka (100% = samo dopasowanie). Okna wyskakujące (Ustawienia, regulacje 3D, czarna skrzynka i inne) przesuniesz, łapiąc za górny pasek; okno Ustawień powiększysz, ciągnąc prawy dolny róg — program pamięta jego rozmiar i miejsce.
 
 ---
 
