@@ -588,6 +588,7 @@ Na widmie: **czerwony kursor** = częstotliwość VFO; **jaśniejsze pole przy k
 - **Suwak ciemny ↔ jasny + kolor bazowy** — jeden suwak ustawia jasność całego interfejsu od ciemnego do jasnego; kolor bazowy nadaje mu odcień. Zakres suwaka jest ograniczony tak, że tekst **pozostaje czytelny**. Dotyczy też tarczy S-metra.
 - **Peak Hold z kolorami** — ślad szczytów (PEAK, 12.4) ma własny kolor (⚙ Wygląd → *kolor Peak Hold*). Możesz też włączyć **szczyty-kropki**: nad widmem pojawiają się małe kropki wskazujące najwyższe szczyty, które opadają powoli — łatwo zauważyć krótkie, słabe sygnały.
 - **Wielkość VFO-A ↔ VFO-B** (3.2) — suwak proporcji wyświetlaczy częstotliwości: na środku oba mają pełną wielkość (największą), w lewo maleje VFO-B, w prawo maleje VFO-A. Domyślnie lekko w lewo — jak dotąd. Podwójne kliknięcie suwaka wraca do domyślnego.
+- **Oszczędzaj procesor** (na dole zakładki Wygląd, domyślnie wyłączone) — dla słabszych komputerów i laptopów: widmo, wodospad, 3D i S-metr rysują się ok. 30 razy na sekundę i bez poświaty. Dźwięk, sterowanie radiem i nadawanie działają bez zmian.
 - **Zeruj wygląd** — przycisk przywracający **wszystkie** kolory i ustawienia wyglądu do fabrycznych (ciemny motyw, domyślne tło, akcent i Peak Hold). Nie rusza ustawień radia, audio ani logu. Gdy „popsujesz kolory” — to jest pierwszy krok (28.11).
 - Przełączniki **PL / ENG** i **motyw ciemny / jasny** są w oknie głównym; wygląd zapamiętuje się na stałe razem z ustawieniami.
 
@@ -1561,7 +1562,7 @@ To **najczęstszy błąd** początkujących.
 
 1. ⚙ Ustawienia → Wygląd → **Zeruj wygląd** — przywraca kolory i motyw. Ustawienia radia i log nie są ruszane.
 2. **Odśwież okno** (**F5**) — zwalnia pamięć bez zamykania programu.
-3. Zamknij zbędne okna Chrome i programy mocno obciążające procesor. Używaj wodospadu ×1; wyłącz NR AI, jeśli niepotrzebny.
+3. Włącz ⚙ Ustawienia → Wygląd → **Oszczędzaj procesor**. Zamknij zbędne okna Chrome i programy mocno obciążające procesor. Używaj wodospadu ×1; wyłącz NR AI, jeśli niepotrzebny.
 4. Raz na dobę zamknij program przyciskiem **Zakończ** i uruchom ponownie.
 5. Gdy problem wraca, wyślij autorowi dziennik diagnostyczny: plik `sTRXdr-diag.txt` leży w folderze danych programu (`%APPDATA%\sTRXdr`). Najprościej: ⚙ Ustawienia → **Diagnostyka → Spakuj dziennik do wysłania** (24.3). Hasła w dzienniku są zasłonięte.
 

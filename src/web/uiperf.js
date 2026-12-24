@@ -9,6 +9,6 @@
   if(++hbN%4===0){const vis=document.visibilityState==="visible";try{send({cmd:"uihb",n:vis?Math.round(hbLag):0,on:vis})}catch(e){}hbLag=0}},500);
  setInterval(()=>{const dt=(performance.now()-S.t0)/1000,m=performance.memory;
   const v="fps="+(S.fr/dt).toFixed(1)+" lag="+(S.lagSum/Math.max(1,S.lagN)).toFixed(0)+"/"+S.lagMax.toFixed(0)+"ms longtask="+S.lt+"/"+S.ltMax.toFixed(0)+"ms dom="+document.getElementsByTagName("*").length+
-   (m?" heap="+(m.usedJSHeapSize/1048576).toFixed(0)+"MB":"")+" vis="+document.visibilityState+(typeof ws!=="undefined"&&ws?" wsOut="+ws.bufferedAmount:"");
+   (m?" heap="+(m.usedJSHeapSize/1048576).toFixed(0)+"MB":"")+(typeof P!=="undefined"&&P.cpuSave?" oszczedzaj=1":"")+" vis="+document.visibilityState+(typeof ws!=="undefined"&&ws?" wsOut="+ws.bufferedAmount:"");
   try{send({cmd:"uiPerf",value:v})}catch(e){}
   Object.assign(S,{lt:0,ltMax:0,fr:0,lagMax:0,lagSum:0,lagN:0,t0:performance.now()})},60000)})();

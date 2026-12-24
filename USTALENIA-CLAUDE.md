@@ -64,6 +64,11 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
+- **„Oszczędzaj procesor” (prośba Tomka 24.12: „dodaj opcję”, „Ustawienia – wygląd”) – ZROBIONE na gałęzi roboczej, NIE ma w 3.3.7, na Windows niesprawdzone:** `web/cpusave.js`, domyślnie wył.; rysowanie ok. 30/s i bez poświaty.
+  Zgłoszenie kolegi Tomka (FTDX101D + SDRplay, ThinkPad L13, i3-10110U, 2 rdzenie): sTRXdr z oknem i SDR ok. 55% procesora. U Tomka (i5-1145G7, 3.3.6, 2D, FT-710, 60 Hz): 19% całości = 1,5 rdzenia (proces grafiki Chrome 80% rdzenia, okno 64%, sam program 3%).
+  Pomiar w chmurze (bez karty graficznej): poświata to prawie połowa pracy okna (83 → 44%), z „Oszczędzaj” bez poświaty 29%. Osobno: `updInfo` nie wpisuje już tych samych napisów przy każdej ramce (u wszystkich; test `updinfo_test.js`).
+  Do sprawdzenia po budowie: procent u Tomka i u kolegi z opcją i bez.
+
 - **3.3.7 – WERSJA TESTOWA (24.12, „Buduj” Tomka), tylko Windows, bez publikacji – TU ZACZNIJ:** `paczka/sTRXdr-3.3.7-setup.exe`; zakres: 3.3.6 + poprawione wyskakujące okna (kod Go bez zmian). Zastępuje 3.3.6 w testach i przy wydaniu publicznym po świętach.
   Części + `zloz-3.3.7.ps1` na Dysku `sTRXdr/Wersje testowe/3.3.7` (komputer Tomka był wyłączony); po złożeniu części do kosza. Do sprawdzenia: okna na dwóch monitorach + lista z 3.3.6 niżej.
 - **3.3.6 – WERSJA TESTOWA (23.12, „Zbuduj poprawki wszystkie, razem z 4k dla 101d”), tylko Windows, bez publikacji:** `paczka/sTRXdr-3.3.6-setup.exe`; zakres: awaria portu COM, WIDTH FTDX101 do 4 kHz, długie znaki FT8/FT4. Testy i `-race` OK, na radiu niesprawdzone.

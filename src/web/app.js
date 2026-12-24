@@ -368,7 +368,7 @@ function drawSpec(now){
   c.beginPath();c.moveTo(gx(0),ph);for(let i=0;i<N;i++)c.lineTo(gx(i),y(disp[i]));c.lineTo(gx(N-1),ph);c.closePath();c.fillStyle=g;c.fill();
   // Peak Hold (pod linią widma)
   if(P.peak!=="off"){
-    if(P.glow){c.shadowColor=P.pkCol;c.shadowBlur=8}
+    if(P.glow&&!P.cpuSave){c.shadowColor=P.pkCol;c.shadowBlur=8}
     if(P.pkStyle==="dots"){c.fillStyle=P.pkCol;const sk=Math.max(1,Math.round(N/Math.max(1,pw/3)));for(const [i,v] of pkDots(peak,sk,lastSource))c.fillRect(gx(i)-1,y(v)-1,2.4,2.4)} // 2.2.0: szczyty kropkami; 3.0.4: sweep – kropka na schodek; 3.0.5: sweep – kropka pośrednia (średnia)
     else{c.beginPath();for(let i=0;i<N;i++){const yy=y(peak[i]);i?c.lineTo(gx(i),yy):c.moveTo(gx(i),yy)}
       c.strokeStyle=P.pkCol;c.globalAlpha=.95;c.lineWidth=1.6;c.stroke();c.globalAlpha=1}
@@ -381,7 +381,7 @@ function drawSpec(now){
       c.fillStyle=P.gCol&&P.gCol!=="auto"?lc:rgba(LUTc[Math.max(60,Math.min(255,Math.round((disp[i]-lo)/(hi-lo)*255)))],.95);c.fillRect(x,yy,Math.max(1,bw),ph-yy)}
   }else{
     c.beginPath();for(let i=0;i<N;i++){const yy=y(disp[i]);i?c.lineTo(gx(i),yy):c.moveTo(gx(i),yy)}
-    if(P.glow){c.shadowColor=CS.light?"rgba(180,90,0,.5)":"rgba(255,190,80,.9)";c.shadowBlur=7}
+    if(P.glow&&!P.cpuSave){c.shadowColor=CS.light?"rgba(180,90,0,.5)":"rgba(255,190,80,.9)";c.shadowBlur=7}
     c.strokeStyle=lc;c.lineWidth=1.25;c.stroke();c.shadowBlur=0}
   c.restore();
   // spoty z clustra
@@ -630,21 +630,23 @@ function paintVfo(){ // bez ramek widma (źródło none) – tylko LCD z CAT, be
   if(useCat&&catState.md)$("opmode").textContent=CATMD[catState.md]||$("opmode").textContent;
   $("tx").classList.toggle("on",!!(catState&&(catState.tx>0||catState.radioTx)));
 }
+// updInfo idzie przy każdej ramce widma (do ~50/s): ten sam napis wpisany od nowa każe przeglądarce malować okno – wpisujemy tylko zmiany
+const setTxt=(e,v)=>{v=String(v);if(e.textContent!==v)e.textContent=v}, setHtml=(e,v)=>{if(e.innerHTML!==v)e.innerHTML=v};
 function updInfo(f,tx){
   $("tx").classList.toggle("on",tx);
   const hz=vfoHz(catState,f&&f.vfoA),useCat=!!(catState&&catState.connected&&hz&&hz===catState.fa);
-  $("vfo").innerHTML=hz?`${fmtVFO(hz)}<small>MHz</small>`:"—.———.———<small>MHz</small>"; $("vfoSrc").textContent=useCat?"CAT":"";
-  $("opmode").textContent=(useCat&&catState.md?CATMD[catState.md]:OPN[f.op])||("?"+(f&&f.op||""));
-  const sp=f.end-f.start;$("span").textContent=sp>=1e6?(sp/1e6)+" MHz":(sp/1e3)+" kHz";
-  {const r=$("spanRO");if(r){const v=Math.round(sp*KAX/500)*500;r.textContent=(v>=1e6?(v/1e6)+" MHz":(v/1e3)+" kHz")+((+P.zoom||1)>1?" ×"+P.zoom:"")}} // 2.0.0: faktyczny span z osi ramki (każde radio i źródło)
+  setHtml($("vfo"),hz?`${fmtVFO(hz)}<small>MHz</small>`:"—.———.———<small>MHz</small>"); setTxt($("vfoSrc"),useCat?"CAT":"");
+  setTxt($("opmode"),(useCat&&catState.md?CATMD[catState.md]:OPN[f.op])||("?"+(f&&f.op||"")));
+  const sp=f.end-f.start;setTxt($("span"),sp>=1e6?(sp/1e6)+" MHz":(sp/1e3)+" kHz");
+  {const r=$("spanRO");if(r){const v=Math.round(sp*KAX/500)*500;setTxt(r,(v>=1e6?(v/1e6)+" MHz":(v/1e3)+" kHz")+((+P.zoom||1)>1?" ×"+P.zoom:""))}} // 2.0.0: faktyczny span z osi ramki (każde radio i źródło)
   const SM={"0":"3DSS Center","1":"3DSS Cursor","2":"3DSS Fixed","3":"Center (Exp)","4":"Center","5":"Center (Exp)","6":"Cursor (Exp)","7":"Cursor","8":"Cursor (Exp)","9":"Fixed (Exp)","A":"Fixed"};
-  $("smode").textContent=SM[f.code]||f.code;
-  $("edges").textContent=`${fmtMHz(f.start,3)} – ${fmtMHz(f.end,3)}`;
-  $("preatt").textContent=`${["IPO","AMP1","AMP2","?"][f.r27>>2&3]} / ${["OFF","6 dB","12 dB","18 dB"][f.r27&3]}`;
+  setTxt($("smode"),SM[f.code]||f.code);
+  setTxt($("edges"),`${fmtMHz(f.start,3)} – ${fmtMHz(f.end,3)}`);
+  setTxt($("preatt"),`${["IPO","AMP1","AMP2","?"][f.r27>>2&3]} / ${["OFF","6 dB","12 dB","18 dB"][f.r27&3]}`);
   // 1.0.6: bez surowego bajtu 27 w diagnostyce
   const Lx=L(); let note=tx?Lx.txNote:(f.fam===1?Lx.approx:"");
-  $("banner").dataset.note=note;
-  if(useCat&&f&&f.vfoA){const d=catState.fa-f.vfoA;$("axisDiag").textContent=`${Lx.diag} ${d} Hz`}else $("axisDiag").textContent="";
+  if($("banner").dataset.note!==note)$("banner").dataset.note=note;
+  if(useCat&&f&&f.vfoA){const d=catState.fa-f.vfoA;setTxt($("axisDiag"),`${Lx.diag} ${d} Hz`)}else setTxt($("axisDiag"),"");
 }
 function renderStatus(){
   const Lx=L(), s=status, help=$("help"), banner=$("banner");
@@ -691,6 +693,7 @@ function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 // ---------------- Pętla rysowania ----------------
 let lastWfKey="";
 function loop(now){
+  if(window.cpuSkip&&cpuSkip(now)){requestAnimationFrame(loop);return} // „Oszczędzaj procesor” (cpusave.js)
   drawSpec(now);
   const key=rTop+"|"+(view.cs|0)+"|"+(hover&&hover.el===wf?hover.x:"")+"|"+wf.clientWidth+"x"+wf.clientHeight+"|"+P.wf;
   if(window.S3D&&S3D.on())S3D.draw(); // 3.1.0: widmo 3D zamiast wodospadu

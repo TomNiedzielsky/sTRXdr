@@ -210,7 +210,7 @@ function drawNeedle(){
   c.font="700 10px Consolas,monospace";c.textAlign="right";c.textBaseline="alphabetic";c.fillStyle="rgba(30,20,8,.8)";c.fillText(sLabel(smAvg),bx+bw-5,by+bh-5);
 }
 // balistyka: sprężyna z tłumieniem (lekko podkrytyczna – miękki dojazd jak w mierniku magnetoelektrycznym)
-function smAnim(t){const dt=Math.min(.05,nT?(t-nT)/1000:.016);nT=t;const tg=smPos(smAvg),k=160,dmp=2*Math.sqrt(k)*.8;
+function smAnim(t){if(window.cpuSkip&&cpuSkip(t)){requestAnimationFrame(smAnim);return}const dt=Math.min(.05,nT?(t-nT)/1000:.016);nT=t;const tg=smPos(smAvg),k=160,dmp=2*Math.sqrt(k)*.8;
   nV+=(k*(tg-nP)-dmp*nV)*dt;nP+=nV*dt;if(Math.abs(nP-nDrawn)>2e-4||!smDial){nDrawn=nP;drawNeedle()}requestAnimationFrame(smAnim)}
 requestAnimationFrame(smAnim);
 function sLabel(raw){if(raw==null)return "";if(raw<=130){const s=Math.round(raw/130*9);return "S"+s}return "S9+"+Math.round((raw-130)/125*60)+" dB"}

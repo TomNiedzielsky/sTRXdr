@@ -111,7 +111,7 @@ window.addEventListener("DOMContentLoaded",()=>{
   async function envGet(){if(!win||src)return;try{envLive=new Uint8Array(await (await fetch("/api/bb/env")).arrayBuffer())}catch(e){}}
   setInterval(envGet,1000);
 
-  function draw(){requestAnimationFrame(draw);const cv=win&&win.querySelector("#bbCv");if(!cv)return;
+  function draw(t){requestAnimationFrame(draw);if(window.cpuSkip&&cpuSkip(t))return;const cv=win&&win.querySelector("#bbCv");if(!cv)return;
     const q=(window.devicePixelRatio||1)*uiZoom(),W=cv.clientWidth,H=cv.clientHeight,pw=Math.round(W*q),ph=Math.round(H*q);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}
     const c=cv.getContext("2d");c.setTransform(q,0,0,q,0,0);c.clearRect(0,0,W,H);
     const cs=getComputedStyle(document.body),V=n=>cs.getPropertyValue(n).trim(),amber=V("--amber")||"#ffb23f",cyan=V("--cyan")||"#38e8ff",dim=V("--dim")||"#888",line=V("--line")||"#333";
