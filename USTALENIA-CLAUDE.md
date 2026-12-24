@@ -64,7 +64,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **3.3.8 – WERSJA TESTOWA (24.12 wieczór, „zbuduj wersję i wrzuć mi na dysk”), tylko Windows, bez publikacji – TU ZACZNIJ:** `paczka/sTRXdr-3.3.8-setup.exe`; zakres: 3.3.7 + „Oszczędzaj procesor”, Poświata domyślnie wył. Zastępuje 3.3.7 (też przy wydaniu publicznym po świętach).
+- **3.3.9 – WERSJA TESTOWA (24.12 wieczór, „Buduj 3.3.9”), tylko Windows, bez publikacji – TU ZACZNIJ:** `paczka/sTRXdr-3.3.9-setup.exe`; zakres: 3.3.8 + „Oszczędzaj procesor” hamuje też pasek S. Zastępuje 3.3.8 (też przy wydaniu publicznym po świętach).
+  U Tomka: `sTRXdr_AI\5. Wersje testowe\3.3.9`; części na Dysku `sTRXdr/Wersje testowe/3.3.9`. Zmierzyć procent z opcją i bez (3.3.8: 16,8–19,3% z opcją), potem dać koledze.
+- **3.3.8 – WERSJA TESTOWA (24.12 wieczór, „zbuduj wersję i wrzuć mi na dysk”), tylko Windows, bez publikacji:** `paczka/sTRXdr-3.3.8-setup.exe`; zakres: 3.3.7 + „Oszczędzaj procesor”, Poświata domyślnie wył. Zastępuje 3.3.7 (też przy wydaniu publicznym po świętach).
   U Tomka złożona i sprawdzona: `sTRXdr_AI\5. Wersje testowe\3.3.8`; części na Dysku `sTRXdr/Wersje testowe/3.3.8`. Najpierw zmierzyć u niego procent bez opcji i z nią (dotąd ok. 20%), potem kolega. Do sprawdzenia też okna z 3.3.7 i lista z 3.3.6.
 - **„Oszczędzaj procesor” (prośba Tomka 24.12: „dodaj opcję”, „Ustawienia – wygląd”) – ZROBIONE, jest w 3.3.8, na Windows niesprawdzone:** `web/cpusave.js`, domyślnie wył.; rysowanie ok. 30/s i bez poświaty.
   Zgłoszenie kolegi Tomka (FTDX101D + SDRplay, ThinkPad L13, i3-10110U, 2 rdzenie): sTRXdr z oknem i SDR ok. 55% procesora. U Tomka (i5-1145G7, 3.3.6, 2D, FT-710, 60 Hz): 19% całości = 1,5 rdzenia (proces grafiki Chrome 80% rdzenia, okno 64%, sam program 3%).
@@ -73,7 +75,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   **Pomiar u Tomka 24.12 po wyłączeniu Poświaty (3.3.6, 2D): bez poprawy, 20,6–22,2% wobec 19,2%** – z kartą graficzną Poświata nie jest przyczyną. Podejrzenie: rysowanie 60 razy/s, choć FT-710 daje ok. 11 ramek/s; niepotwierdzone, rozstrzygnie pomiar z „Oszczędzaj”.
   Kolejne próby 24.12: 19,6–23,5% bez Poświaty i bez innych okien Chrome; po zmianie stylu S-metra Tomek też widzi ok. 20% – świąteczny S-metr nie jest przyczyną.
   **Zasada Tomka 24.12: program ma być lekki (ludzie mają przy radiu stare komputery), ale „wizualnie nic się nie zmienia, wygląda super”** – odchudzać tylko to, czego nie widać. Obciążenie zgłosił tylko ten jeden kolega.
-  **3.3.8 u Tomka z „Oszczędzaj”: 16,8–19,3% wobec ok. 20%. Przyczyna słabego wyniku:** pasek S (`#sbarFill`) miał dodatkową animację CSS i malował okno 60×/s mimo opcji. POPRAWIONE na gałęzi roboczej, PO 3.3.8 (`v1.css`, klasa `body.cpusave`).
+  **3.3.8 u Tomka z „Oszczędzaj”: 16,8–19,3% wobec ok. 20%. Przyczyna słabego wyniku:** pasek S (`#sbarFill`) miał dodatkową animację CSS i malował okno 60×/s mimo opcji. POPRAWIONE w 3.3.9 (`v1.css`, klasa `body.cpusave`).
   Próba na karcie Tomka (kopia okna, sztuczne widmo, okno + grafika, % jednego rdzenia): bez opcji 128–151, z opcją stare 90–104, z poprawką 79–83. Bez opcji poprawka nic nie daje: tam kosztuje samo odświeżanie okna 60×/s, nie jeden element (słupki, kropki, S-metr, wodospad – każde z osobna bez wyraźnego wpływu).
   Do sprawdzenia po budowie: procent u Tomka i u kolegi z opcją i bez.
 
