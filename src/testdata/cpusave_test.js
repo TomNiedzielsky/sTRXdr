@@ -18,7 +18,11 @@ assert.match(web("app.js"), /function loop\(now\)\{\s*if\(window\.cpuSkip&&cpuSk
 assert.match(web("v1.js"), /function smAnim\(t\)\{if\(window\.cpuSkip&&cpuSkip\(t\)\)\{requestAnimationFrame\(smAnim\);return\}/);
 assert.match(web("smval.js"), /function frame\(t\)\{if\(window\.cpuSkip&&window\.cpuSkip\(t\)\)\{requestAnimationFrame\(frame\);return\}/);
 assert.match(web("bbplayer.js"), /function draw\(t\)\{requestAnimationFrame\(draw\);if\(window\.cpuSkip&&cpuSkip\(t\)\)return;/);
-assert.strictEqual(web("app.js").match(/if\(P\.glow&&!P\.cpuSave\)/g).length, 2); assert.ok(!/if\(P\.glow\)/.test(web("app.js"))); // bez poświaty
+assert.strictEqual(web("app.js").match(/if\(P\.glow\)/g).length, 2); // Poświata działa niezależnie od oszczędzania
+// „Oszczędzaj procesor”: domyślnie włączone, raz włączone u obecnych użytkowników, ręczne wyłączenie zostaje
+{ const a = web("app.js"), m = a.match(/^if\(!P\.cpuV2\).*$/m)[0], run = (P) => { new Function("P", m)(P); return P };
+  assert.match(a, /glow:false,cpuSave:true,/);
+  assert.strictEqual(run({}).cpuSave, true); assert.strictEqual(run({ cpuSave: false }).cpuSave, true); assert.strictEqual(run({ cpuSave: false, cpuV2: 1 }).cpuSave, false) }
 assert.ok(!/cpuSkip/.test(web("panel.js")), "padLoop (PTT) bez ograniczenia");
 // Poświata: domyślnie wyłączona, raz wyłączona u obecnych użytkowników, ponowne włączenie zostaje
 { const a = web("app.js"), m = a.match(/^if\(!P\.glowV2\).*$/m)[0], run = (P) => { new Function("P", m)(P); return P };

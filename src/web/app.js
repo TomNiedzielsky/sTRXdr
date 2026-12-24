@@ -114,10 +114,11 @@ Object.assign(T.en,{clSt:{ok:"connected",off:"off",connecting:"connecting",error
 // ---------------- Ustawienia okna ----------------
 const $=id=>document.getElementById(id);
 const DEF={lang:"pl",theme:"dark",peak:"10",avg:"4",auto:"1",lo:60,hi:200,palette:"sdr",wf:"1",step:"100",dxRange:"view",
-  pkCol:"#38e8ff",pkDecay:8,cropKhz:300,pass:true,plan:true,center:true,glow:false,axisOff:0,bandMem:{},
+  pkCol:"#38e8ff",pkDecay:8,cropKhz:300,pass:true,plan:true,center:true,glow:false,cpuSave:true,axisOff:0,bandMem:{},
   fMode:"ALL",fBand:"ALL",fNeeded:false,fAge:30,spotMode:true,side:"dx"};
 let P=Object.assign({},DEF,JSON.parse(localStorage.getItem("sTRXdr")||"{}"));
 if(!P.glowV2){P.glow=false;P.glowV2=1} // poświata obciąża procesor (bez karty graficznej nawet 2×): raz wyłączona wszystkim, potem decyduje użytkownik
+if(!P.cpuV2){P.cpuSave=true;P.cpuV2=1} // „Oszczędzaj procesor”: raz włączone wszystkim (decyzja Tomka 24.12), potem decyduje użytkownik
 let prefsTimer=0;
 // 2.1.0: format godziny w oknie (P.timeFmt "24" | "12"); pliki logów zawsze UTC 24 h.
 // o.utc (domyślnie true), o.sec – sekundy, o.compact – bez dwukropków (24 h) / „2:05p” (12 h).
@@ -369,7 +370,7 @@ function drawSpec(now){
   c.beginPath();c.moveTo(gx(0),ph);for(let i=0;i<N;i++)c.lineTo(gx(i),y(disp[i]));c.lineTo(gx(N-1),ph);c.closePath();c.fillStyle=g;c.fill();
   // Peak Hold (pod linią widma)
   if(P.peak!=="off"){
-    if(P.glow&&!P.cpuSave){c.shadowColor=P.pkCol;c.shadowBlur=8}
+    if(P.glow){c.shadowColor=P.pkCol;c.shadowBlur=8}
     if(P.pkStyle==="dots"){c.fillStyle=P.pkCol;const sk=Math.max(1,Math.round(N/Math.max(1,pw/3)));for(const [i,v] of pkDots(peak,sk,lastSource))c.fillRect(gx(i)-1,y(v)-1,2.4,2.4)} // 2.2.0: szczyty kropkami; 3.0.4: sweep – kropka na schodek; 3.0.5: sweep – kropka pośrednia (średnia)
     else{c.beginPath();for(let i=0;i<N;i++){const yy=y(peak[i]);i?c.lineTo(gx(i),yy):c.moveTo(gx(i),yy)}
       c.strokeStyle=P.pkCol;c.globalAlpha=.95;c.lineWidth=1.6;c.stroke();c.globalAlpha=1}
@@ -382,7 +383,7 @@ function drawSpec(now){
       c.fillStyle=P.gCol&&P.gCol!=="auto"?lc:rgba(LUTc[Math.max(60,Math.min(255,Math.round((disp[i]-lo)/(hi-lo)*255)))],.95);c.fillRect(x,yy,Math.max(1,bw),ph-yy)}
   }else{
     c.beginPath();for(let i=0;i<N;i++){const yy=y(disp[i]);i?c.lineTo(gx(i),yy):c.moveTo(gx(i),yy)}
-    if(P.glow&&!P.cpuSave){c.shadowColor=CS.light?"rgba(180,90,0,.5)":"rgba(255,190,80,.9)";c.shadowBlur=7}
+    if(P.glow){c.shadowColor=CS.light?"rgba(180,90,0,.5)":"rgba(255,190,80,.9)";c.shadowBlur=7}
     c.strokeStyle=lc;c.lineWidth=1.25;c.stroke();c.shadowBlur=0}
   c.restore();
   // spoty z clustra

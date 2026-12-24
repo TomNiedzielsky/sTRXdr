@@ -589,7 +589,7 @@ On the spectrum: the **red cursor** = the VFO frequency; the **lighter area at t
 - **Peak Hold with colours** — the maxima trace (PEAK, 12.4) has its own colour (⚙ Appearance → *Peak Hold colour*). You can also enable **peak dots**: small dots above the spectrum mark the highest peaks and fall slowly — short, weak signals are easy to notice.
 - **VFO-A ↔ VFO-B size** (3.2) — a slider for the proportions of the frequency displays: in the middle both have full (maximum) size, to the left VFO-B shrinks, to the right VFO-A shrinks. By default slightly to the left — as before. Double-click the slider to return to the default.
 - **Glow** (at the bottom of the Appearance tab, **off by default**) — a soft glow around the spectrum lines. **Note: it can load the processor**, especially on a computer without a working graphics card (drawing there takes up to twice as much work). Better leave it off on a slower computer. If it was on in an older version, the program turns it off once; you can turn it back on.
-- **Save CPU** (at the bottom of the Appearance tab, off by default) — for slower computers and laptops: the spectrum, waterfall, 3D and S-meter are drawn about 30 times per second and without glow. Audio, radio control and transmitting work unchanged.
+- **Save CPU** (at the bottom of the Appearance tab, **on by default**) — the spectrum, waterfall, 3D and S-meter are drawn about 30 times per second, so the program loads the computer less and uses less power. Audio, radio control and transmitting work unchanged. Turn it off if you have a fast computer and want drawing as fast as your monitor refreshes (60 times per second or more). After updating from an older version the option is turned on once; then the program remembers your choice.
 - **Reset appearance** — a button that restores **all** colours and appearance settings to the factory ones (dark theme, default background, accent and Peak Hold). It does not touch the radio, audio or log settings. When you have “spoiled the colours” — this is the first step (28.11).
 - The **PL / ENG** and **dark / light theme** switches are in the main window; the appearance is stored permanently with the settings.
 
@@ -1563,7 +1563,7 @@ This is the **most common mistake** of beginners.
 
 1. ⚙ Settings → Appearance → **Reset appearance** — restores colours and theme. Radio settings and the log are not touched.
 2. **Refresh the window** (**F5**) — frees memory without closing the program.
-3. Turn on ⚙ Settings → Appearance → **Save CPU** and turn **Glow** off there. Close unneeded Chrome windows and programs that load the processor heavily. Use the waterfall ×1; switch AI NR off if not needed.
+3. Check that ⚙ Settings → Appearance → **Save CPU** is on, and turn **Glow** off there. Close unneeded Chrome windows and programs that load the processor heavily. Use the waterfall ×1; switch AI NR off if not needed.
 4. Once a day close the program with **Exit** and start it again.
 5. If the problem returns, send the author the diagnostic log: the file `sTRXdr-diag.txt` is in the program data folder (`%APPDATA%\sTRXdr`). Easiest: ⚙ Settings → **Diagnostics → Zip logs to send** (24.3). Passwords in the log are masked.
 
