@@ -3,6 +3,7 @@
 Dla Claude: kolejne kroki wydania nowej wersji (od 3.0.5). Budowa tylko na „budujemy”, publikacja tylko po „OK” Tomka.
 
 ## 1. Przed budową
+- [ ] **Zapytać Tomka o kawy** (jego prośba 24.12.2026): kto nowy i jak podpisać. Dopisać w `src/web/supporters.js` i na stronie PRZED budową.
 - [ ] Numer wersji tylko w `const Version` (`src/main.go`).
 - [ ] Publicznie tylko X.Y.0 (wyjątek: krytyczna poprawka X.Y.Z); X.Y.Z to wersje testowe – bez publikacji.
       Na stronie numer krótki („3.1”), w programie i nazwach plików pełny (`3.1.0`).
