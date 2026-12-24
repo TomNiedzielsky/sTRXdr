@@ -65,7 +65,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
 - **3.3.9 – WERSJA TESTOWA (24.12 wieczór, „Buduj 3.3.9”), tylko Windows, bez publikacji – TU ZACZNIJ:** `paczka/sTRXdr-3.3.9-setup.exe`; zakres: 3.3.8 + „Oszczędzaj procesor” hamuje też pasek S. Zastępuje 3.3.8 (też przy wydaniu publicznym po świętach).
-  U Tomka: `sTRXdr_AI\5. Wersje testowe\3.3.9`; części na Dysku `sTRXdr/Wersje testowe/3.3.9`. Zmierzyć procent z opcją i bez (3.3.8: 16,8–19,3% z opcją), potem dać koledze.
+  U Tomka: `sTRXdr_AI\5. Wersje testowe\3.3.9`; części na Dysku `sTRXdr/Wersje testowe/3.3.9`. Testy i `-race` OK.
+  **Zainstalowana i zmierzona u Tomka 24.12 z „Oszczędzaj”: średnio 16,2% i 14,5% (2 × 40 s; 3.3.8: 16,8–19,3%)**, Tomek: „jest mniej, zdecydowanie”, widzi chwilami 12%. Bez opcji w 3.3.9 nie mierzone. Następny krok: kolega z FTDX101D (procent przed i po).
 - **3.3.8 – WERSJA TESTOWA (24.12 wieczór, „zbuduj wersję i wrzuć mi na dysk”), tylko Windows, bez publikacji:** `paczka/sTRXdr-3.3.8-setup.exe`; zakres: 3.3.7 + „Oszczędzaj procesor”, Poświata domyślnie wył. Zastępuje 3.3.7 (też przy wydaniu publicznym po świętach).
   U Tomka złożona i sprawdzona: `sTRXdr_AI\5. Wersje testowe\3.3.8`; części na Dysku `sTRXdr/Wersje testowe/3.3.8`. Najpierw zmierzyć u niego procent bez opcji i z nią (dotąd ok. 20%), potem kolega. Do sprawdzenia też okna z 3.3.7 i lista z 3.3.6.
 - **„Oszczędzaj procesor” (prośba Tomka 24.12: „dodaj opcję”, „Ustawienia – wygląd”) – ZROBIONE, jest w 3.3.8, na Windows niesprawdzone:** `web/cpusave.js`, domyślnie wył.; rysowanie ok. 30/s i bez poświaty.
