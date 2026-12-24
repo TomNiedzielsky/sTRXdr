@@ -67,6 +67,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 - **„Oszczędzaj procesor” (prośba Tomka 24.12: „dodaj opcję”, „Ustawienia – wygląd”) – ZROBIONE na gałęzi roboczej, NIE ma w 3.3.7, na Windows niesprawdzone:** `web/cpusave.js`, domyślnie wył.; rysowanie ok. 30/s i bez poświaty.
   Zgłoszenie kolegi Tomka (FTDX101D + SDRplay, ThinkPad L13, i3-10110U, 2 rdzenie): sTRXdr z oknem i SDR ok. 55% procesora. U Tomka (i5-1145G7, 3.3.6, 2D, FT-710, 60 Hz): 19% całości = 1,5 rdzenia (proces grafiki Chrome 80% rdzenia, okno 64%, sam program 3%).
   Pomiar w chmurze (bez karty graficznej): poświata to prawie połowa pracy okna (83 → 44%), z „Oszczędzaj” bez poświaty 29%. Osobno: `updInfo` nie wpisuje już tych samych napisów przy każdej ramce (u wszystkich; test `updinfo_test.js`).
+  **Decyzja Tomka 24.12: Poświata z automatu wyłączona** (też raz u obecnych użytkowników, `P.glowV2`; kto włączy, temu zostaje), w instrukcjach PL/EN opis, że obciąża procesor.
+  **Pomiar u Tomka 24.12 po wyłączeniu Poświaty (3.3.6, 2D): bez poprawy, 20,6–22,2% wobec 19,2%** – z kartą graficzną Poświata nie jest przyczyną. Podejrzenie: rysowanie 60 razy/s, choć FT-710 daje ok. 11 ramek/s; niepotwierdzone, rozstrzygnie pomiar z „Oszczędzaj”.
   Do sprawdzenia po budowie: procent u Tomka i u kolegi z opcją i bez.
 
 - **3.3.7 – WERSJA TESTOWA (24.12, „Buduj” Tomka), tylko Windows, bez publikacji – TU ZACZNIJ:** `paczka/sTRXdr-3.3.7-setup.exe`; zakres: 3.3.6 + poprawione wyskakujące okna (kod Go bez zmian). Zastępuje 3.3.6 w testach i przy wydaniu publicznym po świętach.

@@ -114,9 +114,10 @@ Object.assign(T.en,{clSt:{ok:"connected",off:"off",connecting:"connecting",error
 // ---------------- Ustawienia okna ----------------
 const $=id=>document.getElementById(id);
 const DEF={lang:"pl",theme:"dark",peak:"10",avg:"4",auto:"1",lo:60,hi:200,palette:"sdr",wf:"1",step:"100",dxRange:"view",
-  pkCol:"#38e8ff",pkDecay:8,cropKhz:300,pass:true,plan:true,center:true,glow:true,axisOff:0,bandMem:{},
+  pkCol:"#38e8ff",pkDecay:8,cropKhz:300,pass:true,plan:true,center:true,glow:false,axisOff:0,bandMem:{},
   fMode:"ALL",fBand:"ALL",fNeeded:false,fAge:30,spotMode:true,side:"dx"};
 let P=Object.assign({},DEF,JSON.parse(localStorage.getItem("sTRXdr")||"{}"));
+if(!P.glowV2){P.glow=false;P.glowV2=1} // poświata obciąża procesor (bez karty graficznej nawet 2×): raz wyłączona wszystkim, potem decyduje użytkownik
 let prefsTimer=0;
 // 2.1.0: format godziny w oknie (P.timeFmt "24" | "12"); pliki logów zawsze UTC 24 h.
 // o.utc (domyślnie true), o.sec – sekundy, o.compact – bez dwukropków (24 h) / „2:05p” (12 h).

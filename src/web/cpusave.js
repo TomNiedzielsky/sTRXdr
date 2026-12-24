@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // „Oszczędzaj procesor” (P.cpuSave, Ustawienia → Wygląd, domyślnie wył.): widmo, wodospad, 3D, S-metr i wykres czarnej
 // skrzynki rysują się najwyżej ok. 30 razy na sekundę zamiast przy każdym odświeżeniu monitora (60, 144…).
-// Poświata linii widma (shadowBlur) jest wtedy pomijana (app.js) – to ok. połowy pracy okna; wybór „Poświata” zostaje w P.glow.
+// Poświata linii widma (shadowBlur) jest wtedy pomijana (app.js) – bez karty graficznej to ok. połowy pracy okna; wybór „Poświata” zostaje w P.glow.
 // Dźwięk, CAT, PTT (też pedał w padLoop) i odbiór danych bez zmian. Test: testdata/cpusave_test.js.
 "use strict";
 const CPU_MS = 30; // odstęp z zapasem na nierówne klatki: monitor 60 Hz → co druga klatka (30/s), 144 Hz → co piąta (29/s)

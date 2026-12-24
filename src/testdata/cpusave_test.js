@@ -20,4 +20,8 @@ assert.match(web("smval.js"), /function frame\(t\)\{if\(window\.cpuSkip&&window\
 assert.match(web("bbplayer.js"), /function draw\(t\)\{requestAnimationFrame\(draw\);if\(window\.cpuSkip&&cpuSkip\(t\)\)return;/);
 assert.strictEqual(web("app.js").match(/if\(P\.glow&&!P\.cpuSave\)/g).length, 2); assert.ok(!/if\(P\.glow\)/.test(web("app.js"))); // bez poświaty
 assert.ok(!/cpuSkip/.test(web("panel.js")), "padLoop (PTT) bez ograniczenia");
+// Poświata: domyślnie wyłączona, raz wyłączona u obecnych użytkowników, ponowne włączenie zostaje
+{ const a = web("app.js"), m = a.match(/^if\(!P\.glowV2\).*$/m)[0], run = (P) => { new Function("P", m)(P); return P };
+  assert.match(a, /center:true,glow:false,/); assert.match(web("look.js"), /glow:false,smStyle/);
+  assert.strictEqual(run({ glow: true }).glow, false); assert.strictEqual(run({ glow: true, glowV2: 1 }).glow, true) }
 console.log("cpusave OK");
