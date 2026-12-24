@@ -1,6 +1,6 @@
 # Ustalenia z Tomkiem (SQ9TN) – praca z Claude
 
-Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-23.
+Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-24.
 Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendację.
 Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd repo): `git log` tego pliku.
 
@@ -65,6 +65,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 - **3.3.6 – WERSJA TESTOWA (23.12, „Zbuduj poprawki wszystkie, razem z 4k dla 101d”), tylko Windows, bez publikacji – TU ZACZNIJ:** `paczka/sTRXdr-3.3.6-setup.exe`; zakres: awaria portu COM, WIDTH FTDX101 do 4 kHz, długie znaki FT8/FT4. Testy i `-race` OK, na radiu niesprawdzone.
   Komputer Tomka spał: części + `zloz-3.3.6.ps1` (składa do `5. Wersje testowe\3.3.6` i sprawdza) są na Dysku `sTRXdr/Wersje testowe/3.3.6`; po złożeniu części do kosza. Po potwierdzeniu Tomka zaproponować pilne wydanie publiczne (awaria dotyczy wszystkich na Windows z CAT).
+  **DECYZJA TOMKA 24.12: testuje 3.3.6 sam, wydanie publiczne 3.3.6 PO ŚWIĘTACH; jeśli wcześniej ktoś zgłosi awarię – wydajemy od razu.** Nie podmieniać pliku 3.3.5 na GitHubie (suma w `latest.json` by się nie zgadzała, a obecni użytkownicy nie dostaliby poprawki).
+  Do wydania: zbudować też Linux i macOS jako 3.3.6 (wspólny numer w `latest.json`), Android/Wear mogą zostać 3.3.5, ale ich pliki, PDF i źródła SDR muszą być w nowym Release (linki `latest/download`).
 - **AWARIA 3.3.5 U TOMKA 23.12 o 20:02:33 (ok. 2 min po starcie, przy odbiorze) – PRZYCZYNA ZNALEZIONA I ODTWORZONA, poprawka w 3.3.6:** program padł w `Cluster.Add`, ale klaster jest ofiarą: 4 bajty adresu na stosie wyzerowane z zewnątrz (`0x7ff7'3edc67b8` → `0x7ff7'00000000`).
   Winna biblioteka portu COM `go.bug.st/serial` v1.8.0 (`serial_windows.go`, `Read`/`Write`): struktura `Overlapped` leży na stosie gorutyny (`-m`: „does not escape”), a Windows zapisuje w niej wynik (status 0 = 4 bajty) po czasie; gdy Go przeniesie stos między `ReadFile` a `GetOverlappedResult`, zapis trafia w cudzą pamięć.
   Pasuje też do awarii 3.3.1 z 22.12 (nie biblioteka FTDI, jak podejrzewano). Dotyczy wszystkich wersji na Windows z CAT, rzadkie i losowe. **POPRAWIONE W KODZIE 23.12 (Tomek: „to poprawka krytyczna, priorytet”):** własna kopia biblioteki `src/third_party/serial` (`Overlapped` zawsze na stercie; `replace` w `go.mod`), test `serialheap_test.go`.
