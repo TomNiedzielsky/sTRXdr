@@ -20,7 +20,8 @@ if (typeof document !== "undefined") {
   Object.assign(T.en,{cpuSave:"Save CPU",cpuSaveD:"(slower computer: picture about 30 times per second and without glow, audio and radio unchanged)"});
   window.cpuSkip = cpuGate(() => !!P.cpuSave);
   const c = $("cpuSave");
-  c.checked = !!P.cpuSave;
-  c.onchange = () => { P.cpuSave = c.checked; save() };
-  { const o = window.applyThemeMix; window.applyThemeMix = function () { o(); c.checked = !!P.cpuSave } } // ustawienia wczytane z programu
+  const eco = () => { c.checked = !!P.cpuSave; document.body.classList.toggle("cpusave", !!P.cpuSave) }; // klasa: bez animacji pasków (v1.css)
+  eco();
+  c.onchange = () => { P.cpuSave = c.checked; save(); eco() };
+  { const o = window.applyThemeMix; window.applyThemeMix = function () { o(); eco() } } // ustawienia wczytane z programu
 }

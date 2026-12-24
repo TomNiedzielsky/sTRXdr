@@ -24,4 +24,6 @@ assert.ok(!/cpuSkip/.test(web("panel.js")), "padLoop (PTT) bez ograniczenia");
 { const a = web("app.js"), m = a.match(/^if\(!P\.glowV2\).*$/m)[0], run = (P) => { new Function("P", m)(P); return P };
   assert.match(a, /center:true,glow:false,/); assert.match(web("look.js"), /glow:false,smStyle/);
   assert.strictEqual(run({ glow: true }).glow, false); assert.strictEqual(run({ glow: true, glowV2: 1 }).glow, true) }
+// pasek S: jedna animacja (smval.js), bez drugiej w stylach – inaczej okno maluje się 60×/s także przy oszczędzaniu
+{ const css = web("v1.css"); assert.ok(!/transition/.test(css.match(/^\.strack i\{.*$/m)[0])); assert.match(css, /body\.cpusave \.mbar i/) }
 console.log("cpusave OK");

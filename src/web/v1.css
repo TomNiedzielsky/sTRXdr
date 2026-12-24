@@ -20,7 +20,10 @@ body{padding:5px 5px 12px;gap:5px}
 .sscale{position:absolute;top:0;left:0;right:0;height:11px;font-size:9.5px;color:var(--dim)}
 .sscale span{position:absolute;transform:translateX(-50%)}
 .strack{position:relative;height:8px;background:var(--panel2);border:1px solid var(--line);border-radius:3px}
-.strack i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--green) 0%,var(--green) 50%,var(--amber) 51%,var(--red));border-radius:2px;transition:width .12s}
+.strack i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--green) 0%,var(--green) 50%,var(--amber) 51%,var(--red));border-radius:2px}
+/* bez „transition” – pasek S płynnie przesuwa smval.js; druga animacja wymuszała przeliczanie i malowanie okna 60×/s (procesor) */
+.strack{contain:layout}
+body.cpusave .mbar i,body.cpusave .smeter i{transition:none}
 .strack b{position:absolute;top:-2px;width:8px;height:10px;margin-left:-4px;border-radius:50%;background:var(--amber);box-shadow:0 0 6px var(--amber)}
 .mcol .meters{grid-template-columns:1fr 1fr;min-width:0;margin:0;gap:3px 10px}
 .mtr{grid-template-columns:34px 1fr 28px;opacity:.7}
