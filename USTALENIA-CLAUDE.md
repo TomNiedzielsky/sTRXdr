@@ -64,7 +64,13 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **3.3.9 – WERSJA TESTOWA (24.12 wieczór, „Buduj 3.3.9”), tylko Windows, bez publikacji – TU ZACZNIJ:** `paczka/sTRXdr-3.3.9-setup.exe`; zakres: 3.3.8 + „Oszczędzaj procesor” hamuje też pasek S. Zastępuje 3.3.8 (też przy wydaniu publicznym po świętach).
+- **STAN 24.12 późny wieczór (przed `/clear`) – TU ZACZNIJ:** nic nie jest w toku, wszystko wypchnięte na `claude/amazing-gates-uh7sos`, testy Go, JS i strony OK. `Version` = 3.3.9, `main` = 3.3.5 (publiczna). **Tomek testuje 3.3.9 u siebie, kolega (FTDX101D) też ją ma.**
+  **Po 3.3.9 w kodzie, niezbudowane:** „Oszczędzaj procesor” włączone z automatu u wszystkich; awaria w statystykach przy wersji, która padła (program + `netlify/`).
+  **Czekamy na wrażenia Tomka:** pasek S i płynność (gałka, 3D, wskazówka) z „Oszczędzaj”, wyskakujące okna na dwóch monitorach, CAT kilka godzin, FT-710 (strojenie, emisja, PTT), FTDX101 WIDTH 3,5 i 4 kHz, długi znak w FT8.
+  **Wydanie publiczne po świętach, tylko na słowo Tomka (wcześniej, gdy ktoś zgłosi awarię):** (1) zapytać o kawy, na pewno o Fabia (IS0FVE); (2) nowy numer, wspólny dla Windows, Linux i macOS (nie 3.3.9 – ten numer ma już wersja testowa bez ostatnich zmian);
+  (3) „Nowości” w instrukcjach + PDF; (4) pełne testy z `-race`; (5) Release, zaraz potem strona (`strona/` i `netlify/` razem) i link do odświeżenia podglądu FB. Szczegóły: `docs/WYDANIE.md` i wpis 3.3.6 niżej.
+  Do posprzątania przy okazji: części 3.3.7–3.3.9 na Dysku `sTRXdr/Wersje testowe` (instalatory 3.3.8 i 3.3.9 są już złożone u Tomka, 3.3.7 zastąpiona). `paczka/` nie jest w gicie, w nowej sesji może jej nie być.
+- **3.3.9 – WERSJA TESTOWA (24.12 wieczór, „Buduj 3.3.9”), tylko Windows, bez publikacji:** `paczka/sTRXdr-3.3.9-setup.exe`; zakres: 3.3.8 + „Oszczędzaj procesor” hamuje też pasek S. Zastępuje 3.3.8 (też przy wydaniu publicznym po świętach).
   U Tomka: `sTRXdr_AI\5. Wersje testowe\3.3.9`; części na Dysku `sTRXdr/Wersje testowe/3.3.9`. Testy i `-race` OK.
   **Zainstalowana i zmierzona u Tomka 24.12 z „Oszczędzaj”: średnio 16,2% i 14,5% (2 × 40 s; 3.3.8: 16,8–19,3%)**, Tomek: „jest mniej, zdecydowanie”, widzi chwilami 12%. Bez opcji w 3.3.9 nie mierzone. **Kolega (FTDX101D + SDRplay, i3-10110U, 2 rdzenie), wynik od Tomka 24.12: z 60 na 22%.** Zgłoszenie o obciążeniu załatwione.
 - **3.3.8 – WERSJA TESTOWA (24.12 wieczór, „zbuduj wersję i wrzuć mi na dysk”), tylko Windows, bez publikacji:** `paczka/sTRXdr-3.3.8-setup.exe`; zakres: 3.3.7 + „Oszczędzaj procesor”, Poświata domyślnie wył. Zastępuje 3.3.7 (też przy wydaniu publicznym po świętach).
