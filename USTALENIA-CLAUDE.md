@@ -69,6 +69,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   Pomiar w chmurze (bez karty graficznej): poświata to prawie połowa pracy okna (83 → 44%), z „Oszczędzaj” bez poświaty 29%. Osobno: `updInfo` nie wpisuje już tych samych napisów przy każdej ramce (u wszystkich; test `updinfo_test.js`).
   **Decyzja Tomka 24.12: Poświata z automatu wyłączona** (też raz u obecnych użytkowników, `P.glowV2`; kto włączy, temu zostaje), w instrukcjach PL/EN opis, że obciąża procesor.
   **Pomiar u Tomka 24.12 po wyłączeniu Poświaty (3.3.6, 2D): bez poprawy, 20,6–22,2% wobec 19,2%** – z kartą graficzną Poświata nie jest przyczyną. Podejrzenie: rysowanie 60 razy/s, choć FT-710 daje ok. 11 ramek/s; niepotwierdzone, rozstrzygnie pomiar z „Oszczędzaj”.
+  Kolejne próby 24.12: 19,6–23,5% bez Poświaty i bez innych okien Chrome; po zmianie stylu S-metra Tomek też widzi ok. 20% – świąteczny S-metr nie jest przyczyną.
   Do sprawdzenia po budowie: procent u Tomka i u kolegi z opcją i bez.
 
 - **3.3.7 – WERSJA TESTOWA (24.12, „Buduj” Tomka), tylko Windows, bez publikacji – TU ZACZNIJ:** `paczka/sTRXdr-3.3.7-setup.exe`; zakres: 3.3.6 + poprawione wyskakujące okna (kod Go bez zmian). Zastępuje 3.3.6 w testach i przy wydaniu publicznym po świętach.
