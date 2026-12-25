@@ -69,6 +69,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   `paczka/` nie jest w gicie, w nowej sesji może jej nie być.
 - **PTT przez RTS/DTR w radiach Hamlib („zrób PTT przez RTS”, 25.12; zgłoszenie IC-725, Hamlib 3014) – ZROBIONE na gałęzi roboczej, po 3.3.11, na prawdziwym radiu niesprawdzone:** Ustawienia → Radio → Inne radio (Hamlib) → „PTT (nadawanie)”: przez CAT (domyślnie, bez zmian) / RTS / DTR + port (pusty = ten sam co CAT).
   `hamlibptt.go`, zapis też w profilach, kluczowanie dalej tylko przez `ptt.go`. Sprawdzone z prawdziwym `rigctld` i udawanym IC-725: linia opada po połączeniu, puszczeniu PTT i rozłączeniu. Awaria programu: Windows – obiekt zadania, Linux/macOS – strażnik (`hamlibPTTGuard`). Linux: ok. 50 ms impulsu przy otwarciu portu (system, nie do obejścia).
+  **DECYZJA TOMKA 25.12: 3.3.12 budujemy później** (czekamy co najmniej do 26.12, może coś jeszcze do niej dojdzie); budowa dopiero na jego słowo.
   **Przed wydaniem:** próba u zgłaszającego (Windows, COM3, 9600, RTS) na sztucznym obciążeniu; dopisać do „Nowości”.
 - **3.3.11 – WERSJA TESTOWA (25.12, „Buduj 3.3.11”), tylko Windows, bez publikacji:** zakres: 3.3.10 + główne okno wraca na swój monitor. Testy i `-race` OK. Zastępuje 3.3.10. Złożona u Tomka: `sTRXdr_AI\5. Wersje testowe\3.3.11`, cały instalator też na Dysku `sTRXdr/Wersje testowe/3.3.11`.
   **Prośba Tomka 25.12: po złożeniu kłaść cały instalator także na Dysk** (kopia z PC do `G:\Mój dysk\sTRXdr\Wersje testowe\X.Y.Z`).
