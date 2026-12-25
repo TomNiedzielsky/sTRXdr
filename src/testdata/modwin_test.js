@@ -66,5 +66,9 @@ L=boardNext(L,"dx");ok(L.join()==="audio","zabierz "+L);
  let q=two(true);modFillAt(q,[1960,40,900,498]);ok(q.screenX===1920&&q.outerWidth===1366&&q.outerHeight===728,"na cały drugi monitor "+[q.screenX,q.outerWidth,q.outerHeight]);
  q=two(false);modFillAt(q,[1960,40,900,498]);ok(q.screenX===0&&q.outerWidth===1920,"bez zgody Chrome: cały pierwszy "+[q.screenX,q.outerWidth]);
  q=two(true);modFillAt(q,[40,40,900,498]);ok(q.n===0,"już na swoim monitorze: bez ruszania");
+ // główne okno po starcie (Tomek 25.12): drugi monitor odłączony = okno poza ekranem wraca; na ekranie – bez ruszania
+ const {modRescue}=require("../web/modwin.js"),at=(x,y,s)=>{const w={screen:s||{availWidth:1536,availHeight:816,availLeft:0,availTop:0},screenX:x,screenY:y,outerWidth:1440,outerHeight:920,moveTo(a,b){this.screenX=a;this.screenY=b}};return [modRescue(w),w.screenX,w.screenY].join()};
+ ok(at(-241,-1112)==="true,0,0"&&at(1960,40)==="true,0,0","monitor odłączony → na obecny "+at(-241,-1112));
+ ok(at(-8,-8)==="false,-8,-8"&&at(300,200)==="false,300,200"&&at(-241,-1112,{availWidth:1707,availHeight:912,availLeft:-281,availTop:-1152})==="false,-241,-1112","widoczne okno zostaje");
  const r=modFillRect(n);ok(j(r)===j({x:1912,y:0,w:1936,h:1048}),"wypełnia monitor "+j(r))}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("modwin OK");

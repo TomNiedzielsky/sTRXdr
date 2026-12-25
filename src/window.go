@@ -11,6 +11,7 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"log"
 	"net/url"
@@ -77,7 +78,7 @@ func openWindow(url string) bool {
 	}
 	prof := browserProfileDir()
 	os.MkdirAll(prof, 0o755)
-	cmd := exec.Command(exe, browserArgs(url, prof)...)
+	cmd := exec.Command(exe, browserArgs(url, prof, getConfig().UI)...)
 	browserProcAttr(cmd) // Linux: osobna grupa procesów (Ctrl+C w terminalu nie zamyka okna przed programem)
 	if err := cmd.Start(); err != nil {
 		log.Printf("okno: %v", err)
@@ -176,9 +177,30 @@ func openSystemURL(raw string) error {
 
 // browserArgs: parametry okna Chrome (--app). 3.1.0: --disable-popup-blocking – po starcie program sam otwiera
 // zapamiętane okna odczepionych modułów (web/modwin.js), bez kliknięcia; to własny profil okna sTRXdr na 127.0.0.1.
-func browserArgs(url, prof string) []string {
-	return []string{"--app=" + url, "--user-data-dir=" + prof, "--window-size=1440,920",
+// ui = ustawienia okna (Config.UI): zapamiętane miejsce, bo Chrome sam otwiera okno zawsze na pierwszym monitorze.
+func browserArgs(url, prof string, ui json.RawMessage) []string {
+	a := []string{"--app=" + url, "--user-data-dir=" + prof, "--window-size=1440,920",
 		"--no-first-run", "--no-default-browser-check", "--disable-features=Translate,MediaRouter",
 		"--autoplay-policy=no-user-gesture-required", "--disable-background-timer-throttling",
 		"--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--disable-popup-blocking"}
+	if p := windowPos(ui); p != "" {
+		a = append(a, "--window-position="+p)
+	}
+	return a
+}
+
+// windowPos: „x,y” z ustawienia winAt (zapisuje web/modwin.js) albo "" (brak, zły zapis, okno zminimalizowane = -32000).
+// Odłączony monitor obsługuje okno samo (modRescue).
+func windowPos(ui json.RawMessage) string {
+	var u struct {
+		WinAt []float64 `json:"winAt"`
+	}
+	if json.Unmarshal(ui, &u) != nil || len(u.WinAt) != 2 {
+		return ""
+	}
+	x, y := int(u.WinAt[0]), int(u.WinAt[1])
+	if max(x, -x, y, -y) > 20000 {
+		return ""
+	}
+	return fmt.Sprintf("%d,%d", x, y)
 }
