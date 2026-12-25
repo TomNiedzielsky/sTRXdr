@@ -36,6 +36,12 @@ function modIsMax(w){return w.outerWidth>=w.screen.availWidth-2&&w.outerHeight>=
 function modFillRect(w){const s=w.screen,b=Math.max(0,Math.round((w.outerWidth-w.innerWidth)/2));
   return {x:(s.availLeft||0)-b,y:s.availTop||0,w:s.availWidth+2*b,h:s.availHeight+b}}
 function modFill(w){if(modIsMax(w))return;const r=modFillRect(w);try{w.moveTo(r.x,r.y);w.resizeTo(r.w,r.h)}catch(_){}}
+// Wypełnij monitor, na którym leży zapamiętany punkt g=[x,y] (zgłoszenie IS0FVE 25.12: okno otwarte na styku monitorów rozciągało się
+// na pierwszym): najpierw małe okno w tym miejscu, a gdy Chrome poda już nowy monitor – na cały. Bez zgody Chrome zostaje na obecnym.
+function modFillAt(w,g){const s=w.screen,L=s.availLeft||0,T=s.availTop||0;
+  if(!(g.length===4)||g[0]>=L&&g[0]<L+s.availWidth&&g[1]>=T&&g[1]<T+s.availHeight){modFill(w);return}
+  try{w.resizeTo(Math.min(g[2],800),Math.min(g[3],450));w.moveTo(g[0],g[1])}catch(_){}
+  w.setTimeout(()=>modFill(w),400)}
 // Miejsce okna do zapamiętania (null = nie teraz: okno schowane albo dopiero się układa). Przy max zostaje rozmiar sprzed niego (o).
 function modGeoNow(w,o){if(w.document.hidden||w.performance.now()<2000)return null;const s=w.screen;
   if(modIsMax(w))return Object.assign({},o&&o.w?{w:o.w,h:o.h}:{},{x:(s.availLeft||0)+40,y:(s.availTop||0)+40,max:1});
@@ -43,7 +49,7 @@ function modGeoNow(w,o){if(w.document.hidden||w.performance.now()<2000)return nu
 // Okno modułu / S-metra po otwarciu: &max=1 = wypełnij monitor, inaczej miejsce i rozmiar z &g=x,y,w,h (Chrome potrafi otworzyć
 // okno zmaksymalizowane albo w rozmiarze okna głównego). Zwraca [x,y,w,h] z adresu albo [].
 function modPlace(){const q=new URLSearchParams(location.search),g=(q.get("g")||"").split(",").map(Number);
-  setTimeout(()=>{if(q.get("max")==="1"){modFill(window);return}if(g.length!==4)return;
+  setTimeout(()=>{if(q.get("max")==="1"){modFillAt(window,g);return}if(g.length!==4)return;
     const r=modFixSize({w:g[2],h:g[3]},{ow:outerWidth,oh:outerHeight,iw:innerWidth,ih:innerHeight},{w:screen.availWidth,h:screen.availHeight});
     if(r)try{resizeTo(r.w,r.h);moveTo(g[0],g[1])}catch(_){}},300);
   return g.length===4?g:[]}
@@ -51,7 +57,7 @@ function modPlace(){const q=new URLSearchParams(location.search),g=(q.get("g")||
 function modWantMax(g,av){return !!(g&&(g.max||g.w&&!modSavedOk(g,av)))}
 // rozmiar prawie całego ekranu = okno było zmaksymalizowane, nie jest to jego zwykły rozmiar
 function modSavedOk(g,av){return !!(g&&g.w&&g.h&&!(g.w>=av.w*0.95&&g.h>=av.h*0.9))}
-if(typeof module!=="undefined")module.exports={modIsMax,modFillRect,modGeoNow,modWantMax,modAskScreens,modScreenRect,modOver,modSnapStep,MOD_SNAP_MS,MOD_TABS,modFixSize,modSavedOk};
+if(typeof module!=="undefined")module.exports={modIsMax,modFillAt,modFillRect,modGeoNow,modWantMax,modAskScreens,modScreenRect,modOver,modSnapStep,MOD_SNAP_MS,MOD_TABS,modFixSize,modSavedOk};
 else{
   if(MODV)document.body.classList.add("modv","modv-"+(MODV==="spec"?"spec":MODV==="smeter"?"sm":"tab"));
   window.addEventListener("DOMContentLoaded",()=>{

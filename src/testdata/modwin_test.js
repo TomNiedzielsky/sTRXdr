@@ -59,5 +59,12 @@ L=boardNext(L,"dx");ok(L.join()==="audio","zabierz "+L);
  ok(modWantMax(x,av)&&!modWantMax(g,av)&&modWantMax({x:0,y:0,w:1920,h:1001},av)&&!modWantMax(1,av),"kto wraca na cały monitor (też stary zapis)");
  ok(modIsMax(W(1920,1061,0,19)),"Linux: pasek tytułu poza rozmiarem okna");
  const t={x:0,y:0,w:1900,h:1000},P0={x:0,y:0,w:1920,h:1040,moved:true};ok(modSnapStep({at:0,key:""},P0,t,1)==="hot"&&modSnapStep({at:0,key:""},Object.assign({max:true},P0),t,1)==="","magnes nie zabiera okna na cały monitor");
+ // IS0FVE 25.12: okno „na cały monitor” zapisane na drugim monitorze, otwarte na pierwszym – ma wypełnić drugi (atrapa dwóch ekranów)
+ const {modFillAt}=require("../web/modwin.js"),two=ok2=>{const A={availWidth:1920,availHeight:1040,availLeft:0,availTop:0},B={availWidth:1366,availHeight:728,availLeft:1920,availTop:0};
+  const w={screen:A,screenX:0,screenY:0,outerWidth:1920,outerHeight:1040,innerWidth:1920,innerHeight:1005,n:0,resizeTo(a,b){this.outerWidth=this.innerWidth=a;this.outerHeight=b;this.n++},
+   moveTo(x,y){if(!ok2&&x>=1920)x=1400;this.screenX=x;this.screenY=y;this.screen=x>=1920?B:A;this.n++},setTimeout(f){f()}};return w};
+ let q=two(true);modFillAt(q,[1960,40,900,498]);ok(q.screenX===1920&&q.outerWidth===1366&&q.outerHeight===728,"na cały drugi monitor "+[q.screenX,q.outerWidth,q.outerHeight]);
+ q=two(false);modFillAt(q,[1960,40,900,498]);ok(q.screenX===0&&q.outerWidth===1920,"bez zgody Chrome: cały pierwszy "+[q.screenX,q.outerWidth]);
+ q=two(true);modFillAt(q,[40,40,900,498]);ok(q.n===0,"już na swoim monitorze: bez ruszania");
  const r=modFillRect(n);ok(j(r)===j({x:1912,y:0,w:1936,h:1048}),"wypełnia monitor "+j(r))}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("modwin OK");
