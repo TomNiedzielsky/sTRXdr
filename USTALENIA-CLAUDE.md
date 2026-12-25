@@ -1,6 +1,6 @@
 # Ustalenia z Tomkiem (SQ9TN) – praca z Claude
 
-Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-24.
+Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-25.
 Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendację.
 Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd repo): `git log` tego pliku.
 
@@ -68,10 +68,10 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   **Wydanie publiczne po świętach, tylko na słowo Tomka (wcześniej, gdy ktoś zgłosi awarię):** (1) zapytać o kawy, na pewno o Fabia (IS0FVE); (2) nowy numer, wspólny dla Windows, Linux i macOS (nie 3.3.9 – ten numer ma już wersja testowa bez ostatnich zmian);
   (3) „Nowości” w instrukcjach + PDF; (4) pełne testy z `-race`; (5) Release, zaraz potem strona (`strona/` i `netlify/` razem) i link do odświeżenia podglądu FB. Szczegóły: `docs/WYDANIE.md` i wpis 3.3.6 niżej.
   Do posprzątania przy okazji: części 3.3.7–3.3.9 na Dysku `sTRXdr/Wersje testowe` (instalatory 3.3.8 i 3.3.9 są już złożone u Tomka, 3.3.7 zastąpiona). `paczka/` nie jest w gicie, w nowej sesji może jej nie być.
-- **SSTV nie wykrywa trybu (zgłoszenie Tomka 25.12) – ROZEZNANIE ZROBIONE, KODU NIE ZMIENIANO, czeka na słowo Tomka:** dźwięk do SSTV idzie przed filtrami programu, ale za filtrem radia. Czysty sygnał: wszystkie 11 trybów OK, nagłówek VIS łapany do ok. 6 dB SNR (2500 Hz).
-  Braki (próby na syntetycznym sygnale): start TYLKO z nagłówka VIS – bez niego (wejście w trakcie obrazu, krótki zanik w nagłówku, odstrojenie ponad ok. 120 Hz, echo przy słabym sygnale) zostaje szary podgląd i ekran się nie czyści; moduł nie ustawia szerokości filtra radia (PSK/RTTY ustawiają 3000 Hz; przy 500 Hz VIS nie do odczytania);
-  zawsze DATA-U, a na 80/40 m SSTV jest na LSB (sygnał odwrócony, nic się nie zdekoduje; 40 m: 7,165, u nas 7,043); nieznany kod VIS pomijany bez komunikatu.
-  Plan: (1) filtr 3000 Hz, (2) rozpoznanie trybu z rytmu impulsów 1200 Hz + czyszczenie ekranu, (3) ręczny wybór trybu odbioru i komunikat o nieznanym kodzie, (4) DATA-L i częstotliwości na 80/40 m.
+- **SSTV nie wykrywa trybu (zgłoszenie Tomka 25.12) – POPRAWIONE na gałęzi roboczej („Popraw SSTV”), PO 3.3.9, niezbudowane, na radiu niesprawdzone:** dźwięk do SSTV idzie przed filtrami programu, ale za filtrem radia. Było: start tylko z nagłówka VIS, filtr radia nieustawiany, zawsze DATA-U.
+  Jest: (1) filtr 3000 Hz jak w PSK31 (Yaesu; po wyjściu wraca poprzedni); (2) tryb także z rytmu impulsów 1200 Hz (`sstv/rhythm.go`), ekran się czyści, obraz bez nagłówka kończy się 6 s po zaniku synchronizacji; próby: do ok. 5 dB SNR, 1 h szumu bez fałszywego startu;
+  (3) ręczny tryb pod obrazem (po włączeniu modułu zawsze Auto), komunikat o nieobsługiwanym trybie; (4) 160/80/40 m = DATA-L, 3,735 i 7,165 MHz (wstęga ustawiana przy włączaniu modułu, nie przy zmianie pasma w trakcie).
+  Do sprawdzenia przez Tomka: 14,230 (włączenie w trakcie obrazu), 40 m LSB, powrót filtra i emisji po wyłączeniu modułu. PD160/240/290 i MMSSTV MP/MR/ML nadal bez dekodowania.
 - **3.3.9 – WERSJA TESTOWA (24.12 wieczór, „Buduj 3.3.9”), tylko Windows, bez publikacji:** `paczka/sTRXdr-3.3.9-setup.exe`; zakres: 3.3.8 + „Oszczędzaj procesor” hamuje też pasek S. Zastępuje 3.3.8 (też przy wydaniu publicznym po świętach).
   U Tomka: `sTRXdr_AI\5. Wersje testowe\3.3.9`; części na Dysku `sTRXdr/Wersje testowe/3.3.9`. Testy i `-race` OK.
   **Zainstalowana i zmierzona u Tomka 24.12 z „Oszczędzaj”: średnio 16,2% i 14,5% (2 × 40 s; 3.3.8: 16,8–19,3%)**, Tomek: „jest mniej, zdecydowanie”, widzi chwilami 12%. Bez opcji w 3.3.9 nie mierzone. **Kolega (FTDX101D + SDRplay, i3-10110U, 2 rdzenie), wynik od Tomka 24.12: z 60 na 22%.** Zgłoszenie o obciążeniu załatwione.

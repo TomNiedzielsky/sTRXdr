@@ -2,12 +2,12 @@
 // SSTV (1.0.3): odbiór na żywo (tryb rozpoznany z VIS), nadawanie obrazu z dysku, galeria z eksportem PNG.
 (function(){
 Object.assign(T.pl,{sstvRx:"Odbiór",sstvAbort:"Przerwij odbiór",sstvClearL:"Wyczyść ekran",sstvDelL:"Usuń zaznaczone",sstvDelQ:"Usunąć zaznaczone obrazy z galerii?",sstvTxH:"Nadawanie",sstvPick:"Wybierz obraz…",sstvModeL:"Tryb",sstvOv:"znak na obrazie",
-  sstvSend:"Nadaj",sstvGal:"Galeria",sstvAll:"Zaznacz wszystkie",sstvExport:"Eksportuj PNG",sstvAuto:"Auto – jak ostatni odebrany",sstvWait:"czekam na obraz (VIS)…",
+  sstvSend:"Nadaj",sstvGal:"Galeria",sstvAll:"Zaznacz wszystkie",sstvExport:"Eksportuj PNG",sstvAuto:"Auto – jak ostatni odebrany",sstvWait:"czekam na obraz (VIS)…",sstvRxAuto:"Auto – rozpoznaj sam",sstvUnk:"Nieobsługiwany tryb SSTV",
   sstvOff:"moduł wyłączony",sstvNoImg:"Najpierw wybierz obraz.",sstvSel:"Zaznacz obrazy w galerii.",sstvSaved:"Zapisano obraz SSTV w galerii.",sstvExpOk:"Wyeksportowano obrazy:",
   sstvTxOn:"Nadawanie SSTV",sstvEmpty:"Brak odebranych obrazów.",modeOnSstv:"Moduł SSTV włączony – radio ustawione wg „Ustawienia SSTV”.",sstv_err:"SSTV:",sstvConfirm:"Nadać obraz SSTV?",
   sstvConfirmD:"Tryb {m}, ok. {s} s nadawania ciągłego. Stop TX lub Esc przerywa."});
 Object.assign(T.en,{sstvRx:"Receive",sstvAbort:"Abort receive",sstvClearL:"Clear screen",sstvDelL:"Delete selected",sstvDelQ:"Delete the selected images from the gallery?",sstvTxH:"Transmit",sstvPick:"Choose image…",sstvModeL:"Mode",sstvOv:"callsign on image",
-  sstvSend:"Send",sstvGal:"Gallery",sstvAll:"Select all",sstvExport:"Export PNG",sstvAuto:"Auto – as last received",sstvWait:"waiting for image (VIS)…",
+  sstvSend:"Send",sstvGal:"Gallery",sstvAll:"Select all",sstvExport:"Export PNG",sstvAuto:"Auto – as last received",sstvWait:"waiting for image (VIS)…",sstvRxAuto:"Auto – detect",sstvUnk:"Unsupported SSTV mode",
   sstvOff:"module off",sstvNoImg:"Choose an image first.",sstvSel:"Select images in the gallery.",sstvSaved:"SSTV image saved to gallery.",sstvExpOk:"Exported images:",
   sstvTxOn:"SSTV transmit",sstvEmpty:"No received images.",modeOnSstv:"SSTV module on – radio set by “SSTV conf”.",sstv_err:"SSTV:",sstvConfirm:"Send SSTV image?",
   sstvConfirmD:"Mode {m}, about {s} s of continuous TX. Stop TX or Esc aborts."});
@@ -17,7 +17,8 @@ const cv=$("sstvCv"),cx=cv.getContext("2d"),tcv=$("sstvTxCv"),tcx=tcv.getContext
 function blank(c,x){x.fillStyle="#05080c";x.fillRect(0,0,c.width,c.height)}
 blank(cv,cx);blank(tcv,tcx);
 function txMode(){const v=$("sstvMode").value;return v||S.last||"Martin M1"}
-function fillModes(){const s=$("sstvMode"),cur=s.value;s.innerHTML=`<option value="">${esc(lx("sstvAuto"))}${S.last?" ("+esc(S.last)+")":""}</option>`+Object.keys(MODES).map(m=>`<option>${m}</option>`).join("");s.value=cur}
+function fillModes(){const s=$("sstvMode"),cur=s.value;s.innerHTML=`<option value="">${esc(lx("sstvAuto"))}${S.last?" ("+esc(S.last)+")":""}</option>`+Object.keys(MODES).map(m=>`<option>${m}</option>`).join("");s.value=cur;
+  const r=$("sstvRxMode"),rc=r.value;r.innerHTML=`<option value="">${esc(lx("sstvRxAuto"))}</option>`+Object.keys(MODES).map(m=>`<option>${m}</option>`).join("");r.value=rc}
 function st(){const on=v1.active==="sstv";tgl("sstvOn",on);$("sstvOn").textContent=lx(on?"modOff":"modOn");
   $("sstvSt").textContent=S.txTill>Date.now()?lx("sstvTxOn"):on?(S.rx?S.rx.mode:lx("sstvWait")):lx("sstvOff")}
 // podgląd nadawanego obrazu: kadrowanie do proporcji trybu + opcjonalny znak
@@ -30,6 +31,7 @@ $("sstvFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.cr
 $("sstvMode").onchange=preview;$("sstvOv").onchange=e=>{send({cmd:"sstvCfg",overlay:e.target.checked});preview()};
 $("sstvOn").onclick=()=>{if(!canTune()){showToast(L().cat_needed,true);return}send({cmd:v1.active==="sstv"?"modeExit":"modeEnter",value:"sstv"})};
 $("sstvConfBtn").onclick=()=>window.openConf&&openConf("sstv");
+$("sstvRxMode").onchange=e=>send({cmd:"sstvRxMode",mode:e.target.value});
 $("sstvRxReset").onclick=()=>send({cmd:"sstvRxReset"});
 S.iy=0;
 if($("sstvClear"))$("sstvClear").onclick=()=>{S.rx=null;S.iy=0;blank(cv,cx);send({cmd:"sstvRxReset"});st()};
@@ -65,6 +67,8 @@ window.onMsg=m=>{on0&&on0(m);
     case "mode":st();if(m.active==="sstv")send({cmd:"sstvList"});break;
     case "sstvList":S.items=m.items||[];if(m.last&&m.last!==S.last){S.last=m.last;fillModes()}gal();break;
     case "sstvStart":rxStart(m);break;
+    case "sstvRxMode":$("sstvRxMode").value=m.mode||"";break;
+    case "sstvUnk":{const t=`${lx("sstvUnk")}: ${m.name||"?"} (VIS ${m.vis})`;$("sstvRxInfo").textContent=t;showToast(t,true);break}
     case "sstvLine":rxLine(m);break;
     case "sstvIdle":idleLine(m);break;
     case "sstvEnd":S.rx=null;if(m.saved){showToast(lx("sstvSaved"));S.last=m.item.mode;fillModes();preview()}send({cmd:"sstvList"});st();break;

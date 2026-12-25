@@ -31,6 +31,16 @@ type Decoder struct {
 	// 2.0.0: OnIdle – bez obrazu (przed VIS) ciągły podgląd „szumu”: wiersz jasności 0–255 co IdleLineMs.
 	OnIdle  func(row []uint8)
 	idlePos int64
+	// OnUnknown: poprawny nagłówek VIS trybu, którego nie znamy (kod).
+	OnUnknown func(vis int)
+	unkAt     float64
+	force     *Mode   // tryb wybrany ręcznie (nil = Auto)
+	pulses    []pulse // rhythm.go: impulsy synchronizacji
+	rhPos     float64
+	rhStart   float64
+	rhNew     bool
+	noVIS     bool   // obraz rozpoczęty z rytmu, bez nagłówka
+	syncHit   []bool // czy w kolejnych sekwencjach trafiono synchronizację
 }
 
 // IdleW, IdleLineMs: podgląd swobodny (bez synchronizacji).
@@ -82,6 +92,7 @@ func NewDecoder(fs float64) *Decoder {
 	}
 	d.sum = []float64{0}
 	d.rate, d.sync0 = 1, -1
+	d.rhStart, d.unkAt = -1, -1e18
 	return d
 }
 
@@ -95,6 +106,7 @@ func (d *Decoder) Reset() {
 	}
 	d.mode, d.img = nil, nil
 	d.rate, d.sync0 = 1, -1
+	d.pulses = nil
 	d.scan = d.base + int64(len(d.freq))
 }
 
@@ -159,39 +171,58 @@ func near(v, c, tol float64) bool { return math.Abs(v-c) <= tol }
 func (d *Decoder) process() {
 	for {
 		if m, end, ok := d.detectVIS(); ok {
-			if d.mode != nil { // nowy obraz w trakcie poprzedniego – zapisz to, co jest, zacznij od pustego okna
-				img, mm := d.img, d.mode
-				d.mode, d.img = nil, nil
-				if d.OnEnd != nil {
-					d.OnEnd(mm, img, false)
-				}
-			}
+			d.abort()
 			d.startMode(m, end)
 			continue
 		}
+		if d.tryRhythm() {
+			continue
+		}
 		if d.mode == nil || !d.lines() {
+			if d.rhythmLost() {
+				d.cutTail()
+				d.abort() // nie Reset(): nagłówek następnego obrazu mógł się już zacząć
+				d.pulses = nil
+			}
 			return
 		}
 	}
 }
 
-// startMode: po VIS – nowy pusty obraz, rysowanie od pierwszej linii.
-func (d *Decoder) startMode(m *Mode, visEnd float64) {
-	d.mode = m
-	d.t0 = visEnd + d.ms(m.PreMs)
-	d.seqDone = 0
+// abort: nowy obraz w trakcie poprzedniego – zapisz to, co jest.
+func (d *Decoder) abort() {
+	if d.mode == nil {
+		return
+	}
+	img, m := d.img, d.mode
+	d.mode, d.img = nil, nil
+	if d.OnEnd != nil {
+		d.OnEnd(m, img, false)
+	}
+}
+
+// begin: nowy pusty obraz, pierwsza linia od t0.
+func (d *Decoder) begin(m *Mode, t0 float64) {
+	d.mode, d.t0, d.seqDone, d.noVIS = m, t0, 0, false
 	d.rate, d.sync0, d.sync0seq = 1, -1, 0
+	d.syncHit, d.pulses = nil, nil
 	d.img = &Image{W: m.W, H: m.H, Pix: make([]uint8, m.W*m.H*3)}
 	d.pend, d.pendV = nil, nil
-	if m.PreMs > 0 { // Scottie: początkowy impuls 1200 Hz tuż po VIS (nie zapisujemy jako sync0 – inna faza niż sync w linii)
-		if got, ok := d.findSyncPulse(visEnd, m.PreMs, 12); ok {
-			d.t0 = got + d.ms(m.PreMs)
-		}
-	}
-	d.scan = int64(d.t0)
 	if d.OnStart != nil {
 		d.OnStart(m)
 	}
+}
+
+// startMode: po VIS – nowy pusty obraz, rysowanie od pierwszej linii.
+func (d *Decoder) startMode(m *Mode, visEnd float64) {
+	t0 := visEnd + d.ms(m.PreMs)
+	if m.PreMs > 0 { // Scottie: początkowy impuls 1200 Hz tuż po VIS (nie zapisujemy jako sync0 – inna faza niż sync w linii)
+		if got, ok := d.findSyncPulse(visEnd, m.PreMs, 12); ok {
+			t0 = got + d.ms(m.PreMs)
+		}
+	}
+	d.scan = int64(t0)
+	d.begin(m, t0)
 }
 
 // detectVIS: nagłówek VIS (leader 1900, break 1200, leader, start 1200, 7 bitów+parzystość 30 ms, 1100/1300).
@@ -246,10 +277,25 @@ func (d *Decoder) detectVIS() (*Mode, float64, bool) {
 				}
 			}
 		}
+		if ones%2 != 0 && v == visExt { // MMSSTV: 16-bitowy nagłówek (MP/MR/ML) – pierwszy bajt 0x23 bez parzystości
+			ones++
+		}
+		if v == 0 || v == 127 { // same jednakowe bity = zwykły ton ok. 1200 Hz po szumie, nie nagłówek
+			continue
+		}
 		if !ok || ones%2 != 0 || !near(d.avg(p+d.ms(275), p+d.ms(295)), 1200+off, 120) {
 			continue
 		}
 		m := ByVIS(v)
+		if m == nil && p-d.unkAt > d.ms(1000) {
+			d.unkAt = p
+			if d.OnUnknown != nil {
+				d.OnUnknown(v)
+			}
+		}
+		if d.force != nil { // tryb wybrany ręcznie: nagłówek daje tylko chwilę startu
+			m = d.force
+		}
 		if m == nil {
 			continue
 		}
@@ -314,6 +360,7 @@ func (d *Decoder) findSyncPulse(expect, durMs, winMs float64) (float64, bool) {
 
 // lockSync: kotwica linii i korekcja slantu z impulsów 1200 Hz.
 func (d *Decoder) lockSync(seq int) {
+	d.syncHit = append(d.syncHit, false) // wywołanie raz na sekwencję, po kolei
 	off, dur, ok := syncSeg(d.mode)
 	if !ok {
 		return
@@ -329,6 +376,7 @@ func (d *Decoder) lockSync(seq int) {
 		return
 	}
 	delta := got - expect
+	d.syncHit[seq] = math.Abs(delta) < d.ms(3)
 	if d.sync0 < 0 {
 		d.sync0, d.sync0seq = got, seq
 	} else if n := seq - d.sync0seq; n >= 2 {
@@ -380,7 +428,7 @@ func (d *Decoder) lines() bool {
 	}
 	img := d.img
 	d.scan = int64(d.t0 + float64(nseq)*seqLen*d.rate)
-	d.mode, d.img = nil, nil
+	d.mode, d.img, d.pulses = nil, nil, nil
 	d.rate, d.sync0 = 1, -1
 	if d.OnEnd != nil {
 		d.OnEnd(m, img, true)
@@ -439,9 +487,9 @@ func (d *Decoder) emit(y int, ch map[int][]float64) {
 	}
 }
 
-// trim: zwalnia stare próbki (bez obrazu: ostatnie 2 s; w trakcie: od bieżącej linii).
+// trim: zwalnia stare próbki (bez obrazu: ostatnie 9 s; w trakcie: od bieżącej linii).
 func (d *Decoder) trim() {
-	keep := d.end() - int64(d.ms(2000))
+	keep := d.end() - int64(d.ms(idleKeep))
 	if d.mode != nil {
 		keep = int64(d.t0+float64(d.seqDone)*d.ms(d.mode.seqMs())*d.rate) - int64(d.ms(50))
 		// zostaw 1,2 s historii – nowy nagłówek VIS musi się zmieścić, zanim go wytniemy jako „starą linię”

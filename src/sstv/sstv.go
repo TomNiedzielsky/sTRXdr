@@ -258,3 +258,13 @@ func chanVal(m *Mode, im *Image, ch, x, y, xs int) float64 {
 	}
 	return 0
 }
+
+// visExt: znacznik 16-bitowego nagłówka MMSSTV (0x23).
+const visExt = 0x23
+
+// visNames: tryby, których nie dekodujemy – tylko nazwa do komunikatu.
+var visNames = map[int]string{4: "Robot 24", 32: "Martin M4", 36: "Martin M3", 48: "Scottie S4", 52: "Scottie S3",
+	55: "Wraase SC2-180", 63: "Wraase SC2-120", 94: "PD290", 97: "PD240", 98: "PD160", visExt: "MMSSTV MP/MR/ML"}
+
+// VISName: nazwa nieobsługiwanego trybu ("" = nieznana).
+func VISName(v int) string { return visNames[v] }

@@ -62,7 +62,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | FT4 (3.2.0: osobna zakładka EMISJE, ten sam silnik co FT8, sloty 7,5 s) | `ftproto.go` (protokół FT8/FT4, sloty), `ft8/ft4.go` (dekoder/nadajnik); UI `web/ft4tab.js` (treść panelu FT8 przenoszona do `#pane-ft4`); testy `ft8/ft4_test.go`, `ft4_timeline_test.go`, `testdata/ft4tab_test.js` |
 | PSKR – kto mnie słyszy (3.2.0: PSK Reporter + RBN, zakładka obok DX) | `pskr.go` (polecenia `pskrGet`/`pskrCfg`, `Config.Pskr`); UI `web/pskr.js`; testy `pskr_test.go`, `testdata/pskr_test.js` |
 | CW | pakiet `cw/`, `cwdtr.go`, `cwchat.go`; UI `web/cwqso.js`, `web/cwtip.js`, podział czatu na wypowiedzi i nadawca (ton/tempo/naprzemienność) `web/cwturns.js` (test `testdata/cwturns_test.js`) |
-| PSK31 / RTTY / SSTV | `pskx.go` + `psk/`, `rttyx.go` + `rtty/`, `sstvx.go` + `sstv/`; UI `web/psk.js`, `web/rtty.js`, `web/sstv.js` |
+| PSK31 / RTTY / SSTV | `pskx.go` + `psk/`, `rttyx.go` + `rtty/`, `sstvx.go` + `sstv/` (tryb z rytmu linii bez VIS: `sstv/rhythm.go`; ręczny tryb odbioru, wstęga: `sstvrx.go`); UI `web/psk.js`, `web/rtty.js`, `web/sstv.js` |
 | Winlink | `winlink*.go`; UI `web/winlink.js`, lista kart dla ardopcf `web/wlcard.js` (test `testdata/wlcard_test.js`) |
 | DX Cluster, mapa, dane korespondenta | `cluster.go` (spoty, źródła), `clusterparse.go` (parsery), `dxmap.go`, `lookup.go`, `cty.dat` |
 | Log QSO, ADIF, zawody | `logbook.go`, `logbook210.go`, `contest.go` |

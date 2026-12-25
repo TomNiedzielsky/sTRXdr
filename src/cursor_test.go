@@ -158,7 +158,7 @@ func TestPskCleanAndLkFillJS(t *testing.T) {
 	if err != nil {
 		t.Skip("brak node")
 	}
-	for _, f := range []string{"testdata/pskclean_test.js", "testdata/lkfill_test.js"} {
+	for _, f := range []string{"testdata/pskclean_test.js", "testdata/lkfill_test.js", "testdata/sstvrx_test.js"} {
 		out, err := exec.Command(node, f).CombinedOutput()
 		if err != nil {
 			t.Fatalf("%s: %v\n%s", f, err, out)

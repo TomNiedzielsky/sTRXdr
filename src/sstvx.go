@@ -71,12 +71,12 @@ func sstvRxStart() {
 	d.OnStart = func(m *sstv.Mode) {
 		sstvState.rxMode, sstvState.rxT, sstvState.rxF, sstvState.lines = m.Name, time.Now().UTC(), rigState().FA, 0
 		log.Printf("SSTV: odbiór %s (VIS %d)", m.Name, m.VIS)
-		go clients.Broadcast(jsonMsg(map[string]any{"type": "sstvStart", "mode": m.Name, "w": m.W, "h": m.H, "f": sstvState.rxF, "t": sstvState.rxT.Unix()}))
+		clients.Broadcast(jsonMsg(map[string]any{"type": "sstvStart", "mode": m.Name, "w": m.W, "h": m.H, "f": sstvState.rxF, "t": sstvState.rxT.Unix()}))
 	}
 	d.OnLine = func(y int, row []uint8) {
 		sstvState.lines++
 		msg := jsonMsg(map[string]any{"type": "sstvLine", "y": y, "d": base64.StdEncoding.EncodeToString(row)})
-		go clients.Broadcast(msg)
+		clients.Broadcast(msg)
 	}
 	d.OnEnd = func(m *sstv.Mode, img *sstv.Image, complete bool) {
 		lines := sstvState.lines
@@ -88,12 +88,14 @@ func sstvRxStart() {
 				setConfig(func(c *Config) { c.SSTV.LastMode = m.Name })
 			}
 		}
-		go clients.Broadcast(jsonMsg(map[string]any{"type": "sstvEnd", "item": it, "saved": it.File != ""}))
+		clients.Broadcast(jsonMsg(map[string]any{"type": "sstvEnd", "item": it, "saved": it.File != ""}))
 	}
 	d.OnIdle = func(row []uint8) { // 2.0.0: ciągły podgląd przed VIS (szum też), UI rysuje i zawija
-		go clients.Broadcast(jsonMsg(map[string]any{"type": "sstvIdle", "d": base64.StdEncoding.EncodeToString(row)}))
+		clients.Broadcast(jsonMsg(map[string]any{"type": "sstvIdle", "d": base64.StdEncoding.EncodeToString(row)}))
 	}
+	d.OnUnknown = sstvUnknown
 	sstvState.dec, sstvState.on = d, true
+	sstvRxModeMsg("") // po włączeniu modułu zawsze Auto
 }
 
 // sstvDelete: usuń obrazy z galerii (tylko nazwy z galerii programu).
@@ -305,6 +307,8 @@ func handleSSTV(c *Client, cmd string, raw []byte) bool {
 			sstvState.dec.Reset()
 		}
 		sstvState.Unlock()
+	case "sstvRxMode":
+		sstvSetRxMode(x.Mode)
 	case "sstvDel":
 		if !c.Local {
 			reply(toast("local_only", cmd))

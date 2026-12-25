@@ -117,7 +117,7 @@ func modeConf(mode string) map[string]string {
 			out["PL"] = digitalPL
 		}
 	}
-	if (mode == "psk31" || mode == "rtty") && !isCIV(curDriver()) { // 2.2.0: także FTDX101D (SH0018 = 3000 Hz PSK, DATA SHIFT = EX010405) // 2.0.4 (tylko FT-710 – numery EX/SH z instrukcji FT-710): pełne pasmo DATA-U (3000 Hz) wokół DATA SHIFT 1500 Hz – sygnał PSK z całego wodospadu dochodzi do dekodera
+	if (mode == "psk31" || mode == "rtty" || mode == "sstv") && !isCIV(curDriver()) { // 2.2.0: także FTDX101D (SH0018 = 3000 Hz PSK, DATA SHIFT = EX010405) // 2.0.4 (tylko FT-710 – numery EX/SH z instrukcji FT-710): pełne pasmo DATA-U (3000 Hz) wokół DATA SHIFT 1500 Hz – sygnał PSK z całego wodospadu dochodzi do dekodera
 		for k, v := range pskPassband() {
 			if _, ok := out[k]; !ok {
 				out[k] = v
@@ -294,8 +294,11 @@ func ModeEnter(mode string) error {
 	if cur != "" {
 		modeExitLocked()
 	}
-	conf := stripPRKeys(modeConf(mode))
 	at := currentFA()
+	conf := stripPRKeys(modeConf(mode))
+	if mode == "sstv" {
+		sstvSideband(conf, at)
+	}
 	if cat.State().Connected {
 		saved := stripPRKeys(cat.ReadNow(snapshotKeys(conf), 4*time.Second))
 		if len(saved) == 0 {

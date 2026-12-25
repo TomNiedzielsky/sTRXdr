@@ -1003,7 +1003,9 @@ Only when all of these hold at once: transmitting from the program is enabled, *
 
 ![MODES — SSTV](zrzuty/en-bok-sstv.png)
 
-- **Modes:** Martin M1, Scottie S1, Robot 36, PD120. Receive recognises the mode from the VIS header by itself and builds the picture line by line.
+- **Modes:** Martin M1/M2, Scottie S1/S2/DX, Robot 36/72, PD50/90/120/180. The mode is detected from the image header (VIS) or, when there was no header (switched on mid-image, fading), from the line rhythm after a few seconds. The screen is then cleared and the image is drawn from that point. An unsupported mode is shown with its name and code.
+- **Mode** below the image: normally **Auto**. If detection fails, choose the mode by hand; switching the module on again returns to Auto.
+- **Radio:** the module sets a 3000 Hz filter (Yaesu) and, on 160, 80 and 40 m, the lower sideband (DATA-L), as SSTV is sent there; DATA-U on higher bands. Frequencies: 3.735, 7.165, 14.230 MHz. After changing the band by hand, switch the module off and on so that the sideband matches.
 - **Receive:** *Switch module on* → the picture appears live. **Stop receive**, **Clear screen**. Finished pictures go to the **Gallery** (stored in `%APPDATA%\sTRXdr\sstv`); **Select all**, **Export PNG**, **Delete selected**.
 - **Transmit:** **Choose image…** → choose the **mode** → the **callsign on image** option (adds your callsign) → **Transmit**; **Stop TX** interrupts. The picture is scaled to the mode size. The transmit time must fit within the **single transmission limit** (Settings → Transmit) — the default 180 s is enough for all four modes; if you lower the limit the program refuses.
 - Transmit conditions as in FT8 (DATA, source USB, SWR, consent). Default power 25 W (SSTV transmits continuously for about 2 minutes).
