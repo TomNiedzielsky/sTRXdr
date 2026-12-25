@@ -62,15 +62,15 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **STAN 25.12 – TU ZACZNIJ:** nic nie jest w toku, wszystko wypchnięte na `claude/amazing-gates-uh7sos`. `Version` = 3.3.11 (testowa), `main` = 3.3.5 (publiczna). Tomek testuje 3.3.11; kolega (FTDX101D) ma 3.3.9.
-  **Czekamy na wrażenia Tomka:** pasek S i płynność (gałka, 3D, wskazówka) z „Oszczędzaj”, wyskakujące okna na dwóch monitorach, CAT kilka godzin, FT-710 (strojenie, emisja, PTT), FTDX101 WIDTH 3,5 i 4 kHz, długi znak w FT8.
+- **STAN 25.12 – TU ZACZNIJ:** nic nie jest w toku, wszystko wypchnięte na `claude/amazing-gates-uh7sos`. `Version` = 3.3.11 (testowa), `main` = 3.3.5 (publiczna). Tomek ma 3.3.11 i 25.12 potwierdził: „wszystko działa” (bez wymieniania punktów; pytał o główne okno na 2. monitorze); kolega (FTDX101D) ma 3.3.9.
+  **Bez osobnego potwierdzenia Tomka (dopytać przed wydaniem):** SSTV (14,230 w trakcie obrazu, 40 m LSB, powrót filtra po wyłączeniu), pasek S i płynność (gałka, 3D, wskazówka) z „Oszczędzaj”, wyskakujące okna na dwóch monitorach, CAT kilka godzin, FT-710 (strojenie, emisja, PTT), FTDX101 WIDTH 3,5 i 4 kHz, długi znak w FT8.
   **Wydanie publiczne po świętach, tylko na słowo Tomka (wcześniej, gdy ktoś zgłosi awarię):** (1) zapytać o kawy, na pewno o Fabia (IS0FVE); (2) nowy numer, wspólny dla Windows, Linux i macOS (wyższy niż 3.3.11 – ten numer ma już wersja testowa);
   (3) „Nowości” w instrukcjach + PDF; (4) pełne testy z `-race`; (5) Release, zaraz potem strona (`strona/` i `netlify/` razem) i link do odświeżenia podglądu FB. Szczegóły: `docs/WYDANIE.md` i wpis 3.3.6 niżej.
   `paczka/` nie jest w gicie, w nowej sesji może jej nie być.
 - **3.3.11 – WERSJA TESTOWA (25.12, „Buduj 3.3.11”), tylko Windows, bez publikacji:** zakres: 3.3.10 + główne okno wraca na swój monitor. Testy i `-race` OK. Zastępuje 3.3.10. Złożona u Tomka: `sTRXdr_AI\5. Wersje testowe\3.3.11`, cały instalator też na Dysku `sTRXdr/Wersje testowe/3.3.11`.
   **Prośba Tomka 25.12: po złożeniu kłaść cały instalator także na Dysk** (kopia z PC do `G:\Mój dysk\sTRXdr\Wersje testowe\X.Y.Z`).
 - **Główne okno zawsze startowało na monitorze nr 1 (zgłoszenie Tomka 25.12, 3.3.10) – POPRAWIONE, w 3.3.11:** Chrome sam nie wraca na 2. monitor, a program pamiętał tylko „na cały monitor”, bez miejsca. Teraz `P.winAt` (`web/modwin.js`) → `--window-position` (`windowPos` w `window.go`), działa bez zgody Chrome;
-  odłączony monitor: `modRescue` ściąga okno na obecny. Testy OK, próba w Chrome na 2 udawanych monitorach (układ jak u Tomka) OK, na prawdziwych nie. Po instalacji okno trzeba raz przenieść. S-metr wraca u Tomka poprawnie na 2. monitor (potwierdził 25.12, 3.3.10).
+  odłączony monitor: `modRescue` ściąga okno na obecny. Testy OK, próba w Chrome na 2 udawanych monitorach (układ jak u Tomka) OK; u Tomka działa (25.12). Po instalacji okno trzeba raz przenieść. S-metr wraca u Tomka poprawnie na 2. monitor (potwierdził 25.12, 3.3.10).
 - **3.3.10 – WERSJA TESTOWA (25.12, „Buduj 3.3.10”), tylko Windows, bez publikacji:** `paczka/sTRXdr-3.3.10-setup.exe`; zakres: 3.3.9 + SSTV, okno S-metra na 2. monitorze, „Oszczędzaj procesor” włączone u wszystkich, statystyki awarii przy właściwej wersji. Testy i `-race` OK, na radiu niesprawdzona. Zastępuje 3.3.9.
   Złożona u Tomka 25.12 (suma zgodna): `sTRXdr_AI\5. Wersje testowe\3.3.10`; części z Dysku już w koszu.
 - **SSTV nie wykrywa trybu (zgłoszenie Tomka 25.12) – POPRAWIONE na gałęzi roboczej („Popraw SSTV”), w 3.3.10, na radiu niesprawdzone:** dźwięk do SSTV idzie przed filtrami programu, ale za filtrem radia. Było: start tylko z nagłówka VIS, filtr radia nieustawiany, zawsze DATA-U.
