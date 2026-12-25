@@ -22,7 +22,7 @@ Object.assign(T.pl,{openExe:"📁 Otwórz folder programu",rxSelTip:"FTDX101D / 
  ioNone:"To radio nie ma wyjścia IF ani RX OUT – SDR potrzebuje własnej anteny albo rozgałęźnika z ochroną przed mocą nadajnika (przełącznik/limiter). Nigdy nie podłączaj SDR bezpośrednio do gniazda antenowego radia!",
  ioIF:"Wyjście IF: ",ioRF:"Wyjście w.cz.: ",
  rdHamlib:"Inne radio (Hamlib)",hlMode:"Połączenie z rigctld",hlLocal:"własny rigctld (uruchamia sTRXdr)",hlExt:"zewnętrzny rigctld (host:port)",hlDl:"Pobierz Hamlib",
- hlModel:"Model radia (Hamlib)",hlFindPh:"szukaj…",hlPort:"Port COM / prędkość",hlPortPh:"COM3",hlBaudDef:"domyślna modelu",hlDir:"Folder z rigctld (opcjonalnie)",hlDirPh:"C:\Hamlib\bin",
+ hlModel:"Model radia (Hamlib)",hlFindPh:"szukaj…",hlPort:"Port COM / prędkość",hlPortPh:"COM3",hlPtt:"PTT (nadawanie)",hlPttCat:"przez CAT",hlPttPh:"port jak CAT",hlPttH:"Dla radiów bez PTT przez CAT (np. IC-725): wybierz tę samą linię, RTS albo DTR, która działa w WSJT-X. Puste pole portu = ten sam port co CAT. Pierwszą próbę zrób na sztucznym obciążeniu i małej mocy.",hlBaudDef:"domyślna modelu",hlDir:"Folder z rigctld (opcjonalnie)",hlDirPh:"C:\Hamlib\bin",
  hlHost:"Serwer rigctld",hlH:"Hamlib obsługuje kilkaset transceiverów: częstotliwość VFO A, emisja, PTT, moc i S-metr. Widma z radia przez Hamlib nie ma – wodospad z SDR, sweep albo bez widma. rigctld działa tylko przy tym profilu i jest zamykany razem z połączeniem.",
  catHintHL:"Hamlib: model radia, port COM i prędkość ustawiasz w Ustawienia → Radio (pola portu powyżej są dla transceiverów natywnych). Połącz CAT uruchamia rigctld albo łączy z zewnętrznym rigctld.",
  hlBinOk:"rigctld: ",hlBinNo:"Brak rigctld – pobierz Hamlib (ok. 3 MB, oficjalne wydanie) albo wskaż folder z rigctld.",hlBinNoOs:"Brak rigctld w PATH – zainstaluj Hamlib z pakietów systemu.",
@@ -49,7 +49,7 @@ Object.assign(T.en,{openExe:"📁 Open program folder",rxSelTip:"FTDX101D / IC-7
  ioNone:"This radio has no IF or RX OUT – the SDR needs its own antenna or a splitter with TX protection (switch/limiter). Never connect an SDR directly to the radio's antenna jack!",
  ioIF:"IF output: ",ioRF:"RF output: ",
  rdHamlib:"Other radio (Hamlib)",hlMode:"rigctld connection",hlLocal:"own rigctld (started by sTRXdr)",hlExt:"external rigctld (host:port)",hlDl:"Download Hamlib",
- hlModel:"Radio model (Hamlib)",hlFindPh:"search…",hlPort:"COM port / speed",hlPortPh:"COM3",hlBaudDef:"model default",hlDir:"rigctld folder (optional)",hlDirPh:"C:\Hamlib\bin",
+ hlModel:"Radio model (Hamlib)",hlFindPh:"search…",hlPort:"COM port / speed",hlPortPh:"COM3",hlPtt:"PTT (transmit)",hlPttCat:"via CAT",hlPttPh:"same port as CAT",hlPttH:"For radios without PTT via CAT (e.g. IC-725): choose the same line, RTS or DTR, that works in WSJT-X. Empty port field = the same port as CAT. Make the first test into a dummy load at low power.",hlBaudDef:"model default",hlDir:"rigctld folder (optional)",hlDirPh:"C:\Hamlib\bin",
  hlHost:"rigctld server",hlH:"Hamlib supports hundreds of transceivers: VFO A frequency, mode, PTT, power and S-meter. Hamlib provides no radio spectrum – use an external SDR, the S-meter sweep or no spectrum. rigctld runs only with this profile and is closed together with the connection.",
  catHintHL:"Hamlib: the radio model, COM port and speed are set in Settings → Radio (the port fields above are for native radios). Connect CAT starts rigctld or connects to an external rigctld.",
  hlBinOk:"rigctld: ",hlBinNo:"rigctld not found – download Hamlib (about 3 MB, official release) or point to a folder with rigctld.",hlBinNoOs:"rigctld not found in PATH – install Hamlib from your system packages.",
@@ -118,7 +118,7 @@ function fillForm(r){const k=r.conf||{},s=k.sdr||{};const key=JSON.stringify(k);
   $("rdDirect").value=String(s.direct||0);$("rdRate").value=String(s.rate||2048000);$("rdSpan").value=String(s.span||100000);
   $("rdSwSpan").value=String(k.sweepSpan||50000);$("rdSwStep").value=String(k.sweepStep||1000);
   const hl=k.hamlib||{};$("hlMode").value=hl.mode||"local";$("hlNum").value=String(hl.model||0);$("hlPort").value=hl.port||"";$("hlBaud").value=String(hl.baud||0);
-  $("hlDir").value=hl.dir||"";$("hlHost").value=hl.host||"127.0.0.1";$("hlTcp").value=String(hl.tcpPort||4532);formUpd()}
+  $("hlPtt").value=hl.ptt||"";$("hlPttPort").value=hl.pttPort||"";$("hlDir").value=hl.dir||"";$("hlHost").value=hl.host||"127.0.0.1";$("hlTcp").value=String(hl.tcpPort||4532);formUpd()}
 // formVis: pola Ustawienia → Radio wg radia wybranego w formularzu (także przed zapisem – odświeżenie konfiguracji z serwera ich nie chowa)
 function formVis(){const id=$("rdModel").value;document.querySelectorAll("#sp-radio [data-radio]").forEach(e=>show(e,e.dataset.radio.split(",").includes(id)))}
 function capsSel(){const id=$("rdModel").value;const l=(window.RADIO&&RADIO.list)||[];return (l.find(x=>x.id===id)||{scope:""})}
@@ -135,7 +135,7 @@ function formUpd(){const id=$("rdModel").value,sc=capsSel().scope;const sel=$("r
 // ---- 2.2.1 (E8): profil „Inne radio (Hamlib)” – tylko gdy wybrany; przy radiach natywnych nic nie jest odpytywane ----
 let hlModels=null,hlTimer=0;
 function hlUpd(on){if(!on){clearTimeout(hlTimer);hlTimer=0;return}
-  const loc=$("hlMode").value==="local";show($("hlLocalBox"),loc);show($("hlExtBox"),!loc);if(loc&&!hlTimer)hlStatus()}
+  const loc=$("hlMode").value==="local";show($("hlLocalBox"),loc);show($("hlExtBox"),!loc);hlPttUpd();if(loc&&!hlTimer)hlStatus()}
 async function hlStatus(){hlTimer=0;let s;try{s=await (await fetch("/api/hamlib/status")).json()}catch(e){return}
   const d=D(),busy=!!s.busy;$("hlBin").textContent=s.bin?d.hlBinOk+s.path:(s.win?d.hlBinNo:d.hlBinNoOs);show($("hlDl"),!s.bin&&s.win&&!busy);
   show($("hlProg"),busy);if(busy){const pc=s.total>0?Math.round(100*s.done/s.total):0;$("hlProgI").style.width=pc+"%";$("hlProgT").textContent=d.hlDling+" "+(s.what||"")+" "+pc+"%"}
@@ -148,6 +148,9 @@ function hlFill(){const s=$("hlList"),q=$("hlFind").value.trim().toLowerCase(),c
   if(!hlModels){add(cur,cur?"#"+cur:d.hlNoList);return}
   add(0,d.hlPick);let n=0;for(const m of hlModels){const t=m.mfg+" "+m.model+" (#"+m.n+")";if((q&&!t.toLowerCase().includes(q))&&m.n!==cur)continue;if(++n>400)break;add(m.n,t)}
   s.value=String(cur);if(s.value!==String(cur))s.value="0"}
+// PTT przez RTS/DTR: pole portu i podpowiedź tylko po wyborze linii
+function hlPttUpd(){const l=!!$("hlPtt").value;show($("hlPttPort"),l);show($("hlPttHint"),l)}
+$("hlPtt").addEventListener("change",hlPttUpd);
 $("hlMode").addEventListener("change",()=>hlUpd(true));$("hlFind").addEventListener("input",hlFill);
 $("hlList").addEventListener("change",()=>{if(+$("hlList").value)$("hlNum").value=$("hlList").value});$("hlNum").addEventListener("change",hlFill);
 $("hlDl").onclick=async()=>{show($("hlDl"),false);try{const r=await (await fetch("/api/hamlib/download",{method:"POST"})).json();if(r.err)showToast(D().hlDlErr+r.err,true)}catch(e){}hlStatus()};
@@ -161,7 +164,7 @@ $("rdSave").onclick=()=>{const civ=parseInt($("rdCiv").value,16);if(!(civ>=2&&ci
     sdr:{external:$("rdExt").checked,host:$("rdHost").value.trim(),port:num("rdPort",1234),feed:$("rdFeed").value,ifHz:num("rdIf",9005000),invert:$("rdInv").checked,offsetHz:num("rdOffHz",0),ppm:num("rdPpm",0),
       gain:Math.round((parseFloat($("rdGain").value)||0)*10),model:($("rdSdrModel")&&$("rdSdrModel").value)||"unknown",direct:num("rdDirect",0),rate:num("rdRate",2048000),span:num("rdSpan",100000)},
     sweepSpan:num("rdSwSpan",50000),sweepStep:num("rdSwStep",1000),
-    hamlib:{mode:$("hlMode").value,model:num("hlNum",0),port:$("hlPort").value.trim(),baud:num("hlBaud",0),host:$("hlHost").value.trim(),tcpPort:num("hlTcp",4532),dir:$("hlDir").value.trim()}};
+    hamlib:{mode:$("hlMode").value,model:num("hlNum",0),port:$("hlPort").value.trim(),baud:num("hlBaud",0),ptt:$("hlPtt").value,pttPort:$("hlPttPort").value.trim(),host:$("hlHost").value.trim(),tcpPort:num("hlTcp",4532),dir:$("hlDir").value.trim()}};
   if(radio.model==="hamlib"&&radio.hamlib.mode==="local"&&!(radio.hamlib.model>0)){showToast(D().hlBadModel,true);return}
   if(radio.scope==="sweep"&&!confirm(D().rdSwConfirm))return;
   formFor="";send({cmd:"radioCfg",radio});$("rdInfo").textContent=D().rdSaved+$("rdModel").selectedOptions[0].textContent};

@@ -427,7 +427,7 @@ func hamlibExe(dir string) string {
 	return ""
 }
 
-// hamlibArgs: argumenty lokalnego rigctld (man rigctld: -m, -r, -s, -T, -t).
+// hamlibArgs: argumenty lokalnego rigctld (man rigctld: -m, -r, -s, -T, -t; PTT linią RTS/DTR: hamlibptt.go).
 func hamlibArgs(h HamlibConf, port int) []string {
 	a := []string{"-m", strconv.Itoa(h.Model)}
 	if h.Port != "" {
@@ -436,6 +436,7 @@ func hamlibArgs(h HamlibConf, port int) []string {
 	if h.Baud > 0 {
 		a = append(a, "-s", strconv.Itoa(h.Baud))
 	}
+	a = append(a, hamlibPTTArgs(h)...)
 	return append(a, "-T", "127.0.0.1", "-t", strconv.Itoa(port))
 }
 
@@ -481,6 +482,9 @@ func hamlibDial(h HamlibConf) (*hamlibPort, string, error) {
 	if h.Model <= 0 {
 		return nil, "rigctld", errors.New("Hamlib: wybierz model radia w Ustawienia → Radio / Hamlib: choose the radio model in Settings → Radio")
 	}
+	if err := hamlibPTTCheck(h); err != nil {
+		return nil, "rigctld", err
+	}
 	exe := hamlibExe(h.Dir)
 	if exe == "" {
 		return nil, "rigctld", errors.New("Hamlib: brak rigctld – kliknij „Pobierz Hamlib” w Ustawienia → Radio / Hamlib: rigctld not found – click “Download Hamlib” in Settings → Radio")
@@ -499,6 +503,7 @@ func hamlibDial(h HamlibConf) (*hamlibPort, string, error) {
 	wlJobAdd(cmd.Process) // Windows: rigctld ginie razem z sTRXdr (także po awarii)
 	done := make(chan struct{})
 	go func() { cmd.Wait(); close(done) }()
+	hamlibPTTGuard(h, cmd.Process.Pid, done)
 	addr := "127.0.0.1:" + strconv.Itoa(port)
 	label := fmt.Sprintf("rigctld -m %d %s", h.Model, h.Port)
 	log.Printf("Hamlib: uruchomiono %s %s (PID %d)", exe, strings.Join(hamlibArgs(h, port), " "), cmd.Process.Pid)

@@ -399,6 +399,8 @@
           <div id="hlProg" class="row" style="display:none"><div class="mbar wide"><i id="hlProgI"></i></div><span class="mini mono" id="hlProgT"></span></div>
           <label><span data-i="hlModel">Model radia (Hamlib)</span><span class="ctl"><input id="hlFind" size="12" placeholder="szukaj…" data-ph="hlFindPh"> <select id="hlList" class="ell"></select> <span class="mini">#</span> <input id="hlNum" class="mono" size="5" value="0"></span></label>
           <label><span data-i="hlPort">Port COM / prędkość</span><span class="ctl"><input id="hlPort" class="mono" size="10" list="hlPorts" placeholder="COM3" data-ph="hlPortPh"><datalist id="hlPorts"></datalist> <select id="hlBaud"><option value="0" data-i="hlBaudDef">domyślna modelu</option><option>4800</option><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select></span></label>
+          <label><span data-i="hlPtt">PTT (nadawanie)</span><span class="ctl"><select id="hlPtt"><option value="" data-i="hlPttCat">przez CAT</option><option value="RTS">RTS</option><option value="DTR">DTR</option></select> <input id="hlPttPort" class="mono" size="12" list="hlPorts" placeholder="port jak CAT" data-ph="hlPttPh"></span></label>
+          <p class="hint" id="hlPttHint" data-i="hlPttH"></p>
           <label><span data-i="hlDir">Folder z rigctld (opcjonalnie)</span><span class="ctl"><input id="hlDir" size="26" placeholder="C:\Hamlib\bin" data-ph="hlDirPh"></span></label>
         </div>
         <label id="hlExtBox"><span data-i="hlHost">Serwer rigctld</span><span class="ctl"><input id="hlHost" size="16" value="127.0.0.1"> : <input id="hlTcp" class="mono" size="6" value="4532"></span></label>

@@ -311,6 +311,7 @@ func normalizeRadio(c *Config) {
 		h.Baud = 0
 	}
 	h.Port, h.Dir = strings.TrimSpace(h.Port), strings.TrimSpace(h.Dir)
+	h.PTT, h.PTTPort = hamlibPTTNorm(h.PTT), strings.TrimSpace(h.PTTPort)
 	if r.SweepSpan < 10000 || r.SweepSpan > 500000 {
 		r.SweepSpan = 50000
 	}

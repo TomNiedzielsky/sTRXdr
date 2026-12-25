@@ -176,13 +176,15 @@ type RadioConf struct {
 
 // HamlibConf: 2.2.1 (E8) – rigctld dla profilu „Inne radio (Hamlib)”; używane tylko przy Radio.Model == "hamlib".
 type HamlibConf struct {
-	Mode    string `json:"mode"`    // local = rigctld uruchamiany przez sTRXdr | external = działający rigctld (host:port)
-	Model   int    `json:"model"`   // numer modelu Hamlib (rigctld -m; 1 = Dummy), 0 = nie wybrano
-	Port    string `json:"port"`    // port COM radia (rigctld -r)
-	Baud    int    `json:"baud"`    // prędkość (rigctld -s), 0 = domyślna modelu
-	Host    string `json:"host"`    // zewnętrzny rigctld
-	TCPPort int    `json:"tcpPort"` // zewnętrzny rigctld (domyślnie 4532)
-	Dir     string `json:"dir"`     // folder z rigctld (opcjonalnie; inaczej pobrany Hamlib albo PATH)
+	Mode    string `json:"mode"`              // local = rigctld uruchamiany przez sTRXdr | external = działający rigctld (host:port)
+	Model   int    `json:"model"`             // numer modelu Hamlib (rigctld -m; 1 = Dummy), 0 = nie wybrano
+	Port    string `json:"port"`              // port COM radia (rigctld -r)
+	Baud    int    `json:"baud"`              // prędkość (rigctld -s), 0 = domyślna modelu
+	PTT     string `json:"ptt,omitempty"`     // "" = przez CAT, RTS / DTR = linia portu COM (rigctld -P, hamlibptt.go)
+	PTTPort string `json:"pttPort,omitempty"` // port linii PTT (rigctld -p), "" = ten sam co CAT
+	Host    string `json:"host"`              // zewnętrzny rigctld
+	TCPPort int    `json:"tcpPort"`           // zewnętrzny rigctld (domyślnie 4532)
+	Dir     string `json:"dir"`               // folder z rigctld (opcjonalnie; inaczej pobrany Hamlib albo PATH)
 }
 
 // SDRConf: zewnętrzny odbiornik SDR przez protokół rtl_tcp (RTL-SDR: rtl_tcp; SDRplay: rsp_tcp / RSPTCPServer).

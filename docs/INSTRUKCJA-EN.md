@@ -317,7 +317,8 @@ Element size: ⚙ Settings → Appearance → **Interface scale** and **Side pan
 
 1. **Download Hamlib** (one click, into `%LOCALAPPDATA%\sTRXdr\hamlib`) or point to a folder with your own `rigctld`.
 2. Pick the **radio model** from the list (searchable) or type the Hamlib model number, set the **COM port** and **speed**.
-3. Or use **external rigctld** mode: enter `host:port` (default 4532) of an already running `rigctld`.
+3. **PTT (transmit)**: leave **via CAT**, and if the radio has no PTT via CAT (e.g. IC-725) choose **RTS** or **DTR**, as in WSJT-X. Empty port field = the same port as CAT; enter another one if PTT uses a separate port. Make the first test into a dummy load at low power. On Linux the system raises these lines for a fraction of a second when the port is opened, so the radio may briefly key when connecting.
+4. Or use **external rigctld** mode: enter `host:port` (default 4532) of an already running `rigctld` (PTT via RTS/DTR is then set there: `-P RTS`).
 
 Via Hamlib you get: VFO-A frequency, mode, PTT (with watchdog and TX time limit), power and S-meter. Hamlib **provides no radio spectrum** — choose an external SDR, the S-meter sweep or no spectrum. `rigctld` runs only with this profile and is closed together with the connection; FT-710, FTDX101D and IC-7300 work unchanged.
 
@@ -1649,7 +1650,7 @@ A false positive — how to restore the file and add an exception: chapter 25.
 
 <div class="sym" markdown="1">**Symptom:** the "Other radio (Hamlib)" profile does not connect or does not change frequency.</div>
 <div class="cause" markdown="1">**Cause:** Hamlib not downloaded, wrong model number, COM port or speed; another program holds the port; the external rigctld is not running at the given host:port.</div>
-<div class="fix" markdown="1">**Fix:** click **Download Hamlib**, pick the model from the list, check port and speed (as in the radio menu), close other CAT programs. Functions the model does not support in Hamlib are disabled with a single log entry.</div>
+<div class="fix" markdown="1">**Fix:** click **Download Hamlib**, pick the model from the list, check port and speed (as in the radio menu), close other CAT programs. If CAT works but the radio refuses to transmit, set **PTT** to RTS or DTR (4.6). Functions the model does not support in Hamlib are disabled with a single log entry.</div>
 
 ### 28.19 "Check for updates" reports an error
 

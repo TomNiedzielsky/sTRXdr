@@ -62,11 +62,14 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **STAN 25.12 – TU ZACZNIJ:** nic nie jest w toku, wszystko wypchnięte na `claude/amazing-gates-uh7sos`. `Version` = 3.3.11 (testowa), `main` = 3.3.5 (publiczna). Tomek ma 3.3.11 i 25.12 potwierdził: „wszystko działa” (bez wymieniania punktów; pytał o główne okno na 2. monitorze); kolega (FTDX101D) ma 3.3.9.
+- **STAN 25.12 – TU ZACZNIJ:** PTT przez RTS/DTR (Hamlib) w kodzie, niezbudowane (wpis niżej); poza tym nic nie jest w toku, wszystko wypchnięte na `claude/amazing-gates-uh7sos`. `Version` = 3.3.11 (testowa), `main` = 3.3.5 (publiczna). Tomek ma 3.3.11 i 25.12 potwierdził: „wszystko działa” (bez wymieniania punktów; pytał o główne okno na 2. monitorze); kolega (FTDX101D) ma 3.3.9.
   **Bez osobnego potwierdzenia Tomka (dopytać przed wydaniem):** SSTV (14,230 w trakcie obrazu, 40 m LSB, powrót filtra po wyłączeniu), pasek S i płynność (gałka, 3D, wskazówka) z „Oszczędzaj”, wyskakujące okna na dwóch monitorach, CAT kilka godzin, FT-710 (strojenie, emisja, PTT), FTDX101 WIDTH 3,5 i 4 kHz, długi znak w FT8.
   **Wydanie publiczne po świętach, tylko na słowo Tomka (wcześniej, gdy ktoś zgłosi awarię):** (1) zapytać o kawy, na pewno o Fabia (IS0FVE); (2) nowy numer, wspólny dla Windows, Linux i macOS (wyższy niż 3.3.11 – ten numer ma już wersja testowa);
   (3) „Nowości” w instrukcjach + PDF; (4) pełne testy z `-race`; (5) Release, zaraz potem strona (`strona/` i `netlify/` razem) i link do odświeżenia podglądu FB. Szczegóły: `docs/WYDANIE.md` i wpis 3.3.6 niżej.
   `paczka/` nie jest w gicie, w nowej sesji może jej nie być.
+- **PTT przez RTS/DTR w radiach Hamlib („zrób PTT przez RTS”, 25.12; zgłoszenie IC-725, Hamlib 3014) – ZROBIONE na gałęzi roboczej, po 3.3.11, na prawdziwym radiu niesprawdzone:** Ustawienia → Radio → Inne radio (Hamlib) → „PTT (nadawanie)”: przez CAT (domyślnie, bez zmian) / RTS / DTR + port (pusty = ten sam co CAT).
+  `hamlibptt.go`, zapis też w profilach, kluczowanie dalej tylko przez `ptt.go`. Sprawdzone z prawdziwym `rigctld` i udawanym IC-725: linia opada po połączeniu, puszczeniu PTT i rozłączeniu. Awaria programu: Windows – obiekt zadania, Linux/macOS – strażnik (`hamlibPTTGuard`). Linux: ok. 50 ms impulsu przy otwarciu portu (system, nie do obejścia).
+  **Przed wydaniem:** próba u zgłaszającego (Windows, COM3, 9600, RTS) na sztucznym obciążeniu; dopisać do „Nowości”.
 - **3.3.11 – WERSJA TESTOWA (25.12, „Buduj 3.3.11”), tylko Windows, bez publikacji:** zakres: 3.3.10 + główne okno wraca na swój monitor. Testy i `-race` OK. Zastępuje 3.3.10. Złożona u Tomka: `sTRXdr_AI\5. Wersje testowe\3.3.11`, cały instalator też na Dysku `sTRXdr/Wersje testowe/3.3.11`.
   **Prośba Tomka 25.12: po złożeniu kłaść cały instalator także na Dysk** (kopia z PC do `G:\Mój dysk\sTRXdr\Wersje testowe\X.Y.Z`).
 - **Główne okno zawsze startowało na monitorze nr 1 (zgłoszenie Tomka 25.12, 3.3.10) – POPRAWIONE, w 3.3.11:** Chrome sam nie wraca na 2. monitor, a program pamiętał tylko „na cały monitor”, bez miejsca. Teraz `P.winAt` (`web/modwin.js`) → `--window-position` (`windowPos` w `window.go`), działa bez zgody Chrome;
@@ -114,11 +117,6 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   jeden moduł emisji naraz; dane statystyk w Netlify Blobs (tylko dopisywać); tag Search Console w `strona/index.html` nie usuwać. **Plik ustaleń się nie zeruje** – powyżej ok. 200 linii przenosić zamknięte tematy do archiwum.
 
 ## Plan dalej
-
-- **WAŻNE, DO NASTĘPNEJ WERSJI (decyzja Tomka 23.12: „żeby nasz program to obsługiwał… zapisz, żeby nie przepadło, bo to ważne”): PTT przez RTS/DTR w radiach Hamlib.**
-  Zgłoszenie: IC-725 (Hamlib 3014) łączy się, ale nie ma PTT przez CAT; w WSJT-X działa CAT COM3 9600 + PTT RTS na tym samym COM3. Dziś jedyne obejście (niesprawdzone na radiu): ręcznie
-  `rigctld -m 3014 -r COM3 -s 9600 -P RTS -p COM3 -T 127.0.0.1 -t 4540`. Ma to robić program: w ustawieniach Hamlib wybór PTT: CAT (domyślnie, bez zmian) / RTS / DTR + port PTT (domyślnie ten sam co CAT);
-  parametry `-P`/`-p` w `hamlibArgs` (`drv_hamlib.go`), zapis też w profilach radiostacji (`rigprof.go`), kluczowanie dalej tylko przez `ptt.go`, przy zamknięciu, awarii i starcie linia ma być puszczona (bez przypadkowego nadawania). Testy na udawanym porcie, potem próba u zgłaszającego na sztucznym obciążeniu.
 
 - **Plan 23.12.2026 (zaakceptowany; etap A auto RF Gain i rotor w kodzie): auto RF Gain → rotor → SCU-LAN10.** Tomek **nie ma rotora ani SCU-LAN10** („testy w ciemno”).
   (1) **Auto RF Gain – etap A ZROBIONY 23.12 na gałęzi roboczej** (`autorf.go`), poza 3.3.2, na radiu niesprawdzony; Tomek sprawdzi na FT-710. Przyciskiem jest podpis „RF/SQL” (jak AF), układ bez zmian; etap B (samo po zmianie pasma) dopiero po ocenie. Jednorazowo skręca RF, aż S-metr w spoczynku zacznie rosnąć; drugi klik przywraca;

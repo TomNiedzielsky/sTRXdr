@@ -317,7 +317,8 @@ Modele **FTDX10, FTDX3000, FT-891, IC-7300MK2 i IC-7610** są od wersji 3.2.0 pe
 
 1. **Pobierz Hamlib** (jednym kliknięciem, do `%LOCALAPPDATA%\sTRXdr\hamlib`) albo wskaż folder z własnym `rigctld`.
 2. Wybierz **model radia** z listy (wyszukiwanie) albo wpisz numer modelu Hamlib, ustaw **port COM** i **prędkość**.
-3. Albo tryb **zewnętrzny rigctld**: podaj `host:port` (domyślnie 4532) już działającego `rigctld`.
+3. **PTT (nadawanie)**: zostaw **przez CAT**, a gdy radio nie ma PTT przez CAT (np. IC-725) — wybierz **RTS** albo **DTR**, tak jak w WSJT-X. Puste pole portu = ten sam port co CAT; wpisz inny, jeśli PTT idzie osobnym portem. Pierwszą próbę zrób na sztucznym obciążeniu i małej mocy. Na Linuksie system na ułamek sekundy podnosi te linie przy otwieraniu portu, więc radio może krótko „mrugnąć” nadawaniem przy łączeniu.
+4. Albo tryb **zewnętrzny rigctld**: podaj `host:port` (domyślnie 4532) już działającego `rigctld` (PTT przez RTS/DTR ustawia się wtedy w nim: `-P RTS`).
 
 Przez Hamlib działa: częstotliwość VFO-A, emisja, PTT (z watchdogiem i limitem czasu TX), moc i S-metr. Hamlib **nie daje widma radia** — wybierz zewnętrzny SDR, przemiatanie S-metrem albo brak widma. `rigctld` działa tylko przy tym profilu i jest zamykany razem z połączeniem; FT-710, FTDX101D i IC-7300 działają bez zmian.
 
@@ -1649,7 +1650,7 @@ Fałszywy alarm — jak przywrócić plik i dodać wyjątek: rozdział 25.
 
 <div class="sym" markdown="1">**Objaw:** profil „Inne radio (Hamlib)” nie łączy się albo nie zmienia częstotliwości.</div>
 <div class="cause" markdown="1">**Przyczyna:** nie pobrano Hamlib, zły numer modelu, port COM lub prędkość; port trzyma inny program; zewnętrzny rigctld nie działa pod podanym host:port.</div>
-<div class="fix" markdown="1">**Naprawa:** kliknij **Pobierz Hamlib**, wybierz model z listy, sprawdź port i prędkość (jak w menu radia), zamknij inne programy CAT. Funkcje, których model nie obsługuje w Hamlib, program wyłącza i zapisuje jeden wpis w dzienniku.</div>
+<div class="fix" markdown="1">**Naprawa:** kliknij **Pobierz Hamlib**, wybierz model z listy, sprawdź port i prędkość (jak w menu radia), zamknij inne programy CAT. Jeśli CAT działa, a radio odrzuca nadawanie — ustaw **PTT** na RTS albo DTR (4.6). Funkcje, których model nie obsługuje w Hamlib, program wyłącza i zapisuje jeden wpis w dzienniku.</div>
 
 ### 28.19 „Sprawdź aktualizacje” zgłasza błąd
 
