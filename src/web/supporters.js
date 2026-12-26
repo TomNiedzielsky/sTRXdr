@@ -1,5 +1,5 @@
 // Wspierający projekt – JEDYNE miejsce listy (okno PC i telefon /m/). Kolejne znaki dopisuj tutaj.
-window.SUPPORTERS=["SP7GRV","SP9AQF","SP9AGB","SQ9IKM","161ML5442","Michał Siarkiewicz","SQ7OTH","SQ5MGD","SQ9PQK","Ari Sepänmäki","Mirek Przybylski","SP2CHA"];
+window.SUPPORTERS=["SP7GRV","SP9AQF","SP9AGB","SQ9IKM","161ML5442","Michał Siarkiewicz","SQ7OTH","SQ5MGD","SQ9PQK","Ari Sepänmäki","Mirek Przybylski","SP2CHA","SP9PG","IS0FVE"];
 // Link „Kup kawę” – jedyne miejsce w interfejsie (kubki: stopka, Wersja, menu telefonu, „Chcesz być na tej liście?”, PIN).
 // Po polsku buycoffee.to (BLIK, przelew), w innych językach buymeacoffee.com (karta) – decyzja Tomka 19.12.
 window.COFFEE_PL="https://buycoffee.to/sq9tn";
