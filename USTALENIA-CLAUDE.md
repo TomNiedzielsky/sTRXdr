@@ -37,7 +37,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 - **Numeracja (18.12.2026):** X.Y.0 = pełne wydania publiczne (strona, GitHub Release, `latest.json`); X.Y.Z (Z>0) =
   testowe tylko dla Tomka (Dysk / `5. Wersje testowe`, bez publikacji). Wyjątek: krytyczna poprawka publicznie jako X.Y.Z.
   Na stronie krótko „3.1” (teksty, `title`/`og:title`/`twitter:title`); w programie i plikach pełny numer `3.1.0`.
-- **Przed budową wersji finalnej (publicznej) ZAPYTAĆ Tomka o kawy (jego prośba 24.12):** kto nowy postawił kawę i jak go podpisać; dopisać w programie (`web/supporters.js`) i na stronie, dopiero potem budować. Dopisani 26.12 na gałęzi roboczej (program i strona, strona niewgrana): SP9PG, IS0FVE; przed budową zapytać tylko o nowych.
+- **Przed budową wersji finalnej (publicznej) ZAPYTAĆ Tomka o kawy (jego prośba 24.12):** kto nowy postawił kawę i jak go podpisać; dopisać w programie (`web/supporters.js`) i na stronie, dopiero potem budować. SP9PG i IS0FVE są od 3.4.0; pytać tylko o nowych.
 - **Po budowie:** GitHub (kod + tag) → GitHub Release: instalatory + **instrukcje PDF osobno** (instalator bez PDF)
   + źródła programów SDR (lista w `docs/WYDANIE.md`) → strona Netlify. Lista kontrolna: `docs/WYDANIE.md`.
 - Release tworzy się **z komputera Tomka** (`%TEMP%\strx-wydanie\wydaj.ps1`, Git Credential Manager, za zgodą Tomka) –
@@ -62,14 +62,12 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **3.4.0 – ZBUDOWANA 26.12 („budujemy 3.4 od razu, nie ma na co czekać” – wydanie jeszcze przed końcem świąt, bez testowej 3.3.12), NIEOPUBLIKOWANA, czeka na „OK” Tomka po jego próbie:**
-  komplet w `paczka/release-3.4.0` (Windows, Linux, macOS, Android, Wear, PDF PL/EN, źródła SDR, sumy, `opis.md`); testy, `-race` i testy strony OK, AppImage uruchomiony; na radiu niesprawdzona. Zakres: 3.3.11 + PTT RTS/DTR (Hamlib) + SP9PG, IS0FVE.
-  „Nowości” w instrukcjach, `strona/index.html` i `latest.json` gotowe w repo, strona niewgrana. PTT RTS/DTR opisane wszędzie jako niesprawdzone na prawdziwym radiu. Po „OK”: `main` + tag v3.4.0 → Release z PC Tomka → sprawdzić linki → Netlify → link do FB.
-  Każda zmiana w `src/` = przebudowa i nowe sumy w `latest.json`. Gradle przy 429: skrypt init z lustrem (przepis budowy).
+- **STAN 26.12 – TU ZACZNIJ: 3.4.0 OPUBLIKOWANA („OK, publikuj 3.4” Tomka):** `main` = tag v3.4.0 = 8999f88, Release 9 plików (pobrane, sumy zgodne), testy GitHub zielone, strona Netlify wgrana i sprawdzona. Nic nie jest w toku.
+  Zakres: 3.3.6–3.3.11 + PTT RTS/DTR (Hamlib) + SP9PG, IS0FVE. Przed publikacją bez próby na radiu (Tomek nie potwierdził punktów; 3.3.11 u niego działała). Instalator u Tomka: `5. Wersje testowe\3.4.0` i Dysk `sTRXdr/Wersje testowe/3.4.0`; części w koszu.
+  **Czekamy na opinie:** PTT RTS (IC-725), WIDTH 4 kHz (FTDX101D), długi znak w FT8, SSTV na radiu. Panel statystyk: awarie liczone przy właściwej wersji (już na stronie).
+  Następna budowa testowa = 3.4.1. Sposób wydania: tar w częściach po 6,5 MB przez Dysk → PC → Release jako szkic → publikacja; strona: `netlify` z `git archive`, `package.json` i `package-lock.json` skopiowane z `netlify/` do głównego folderu. Gradle przy 429: skrypt init z lustrem.
 - **Stan 25.12 (przed budową 3.4.0):** `main` = 3.3.5 (publiczna). Tomek ma 3.3.11 i 25.12 potwierdził: „wszystko działa” (bez wymieniania punktów; pytał o główne okno na 2. monitorze); kolega (FTDX101D) ma 3.3.9.
   **Bez osobnego potwierdzenia Tomka (dopytać przed wydaniem):** SSTV (14,230 w trakcie obrazu, 40 m LSB, powrót filtra po wyłączeniu), pasek S i płynność (gałka, 3D, wskazówka) z „Oszczędzaj”, wyskakujące okna na dwóch monitorach, CAT kilka godzin, FT-710 (strojenie, emisja, PTT), FTDX101 WIDTH 3,5 i 4 kHz, długi znak w FT8.
-  **Wydanie publiczne po świętach, tylko na słowo Tomka (wcześniej, gdy ktoś zgłosi awarię):** (1) zapytać o nowe kawy (SP9PG i IS0FVE dopisani 26.12); (2) nowy numer, wspólny dla Windows, Linux i macOS (wyższy niż 3.3.11 – ten numer ma już wersja testowa);
-  (3) „Nowości” w instrukcjach + PDF; (4) pełne testy z `-race`; (5) Release, zaraz potem strona (`strona/` i `netlify/` razem) i link do odświeżenia podglądu FB. Szczegóły: `docs/WYDANIE.md` i wpis 3.3.6 niżej.
   `paczka/` nie jest w gicie, w nowej sesji może jej nie być.
 - **PTT przez RTS/DTR w radiach Hamlib („zrób PTT przez RTS”, 25.12; zgłoszenie IC-725, Hamlib 3014) – ZROBIONE na gałęzi roboczej, po 3.3.11, na prawdziwym radiu niesprawdzone:** Ustawienia → Radio → Inne radio (Hamlib) → „PTT (nadawanie)”: przez CAT (domyślnie, bez zmian) / RTS / DTR + port (pusty = ten sam co CAT).
   `hamlibptt.go`, zapis też w profilach, kluczowanie dalej tylko przez `ptt.go`. Sprawdzone z prawdziwym `rigctld` i udawanym IC-725: linia opada po połączeniu, puszczeniu PTT i rozłączeniu. Awaria programu: Windows – obiekt zadania, Linux/macOS – strażnik (`hamlibPTTGuard`). Linux: ok. 50 ms impulsu przy otwarciu portu (system, nie do obejścia).
@@ -117,7 +115,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   PTT na SSB a jasność 3D, czarna skrzynka, S-metr ⧉ na 2. monitorze, siatka 3D, 🔔 na telefonie/zegarku/w aucie, okna po 3.3.7 na PC Tomka.
   **Do zbadania przy okazji:** okno miało raz ok. 15 kl./s (23.12, 16:24–16:33); „KOLEJKA pełna (64)” przy starcie pomija 3–4 odczyty do kopii ustawień radia. Hasło panelu statystyk nie w repo.
   Dawna awaria portu COM (3.3.1, 3.3.5) = biblioteka `go.bug.st/serial`, naprawiona od 3.3.6 własną kopią; ślady: `sTRXdr_AI\4. BACKUP\awaria-2026-12-23`.
-- **Ostatnie wydanie publiczne: 3.3.5 (23.12.2026)**, tag v3.3.5 = 2b7e4aa; wcześniej 3.3.0, 3.2.0, 3.1.0. Przy wydaniu źródła SDR trzeba wgrać na Dysk od nowa.
+- **Ostatnie wydanie publiczne: 3.4.0 (26.12.2026)**; wcześniej 3.3.5 (tag = 2b7e4aa), 3.3.0, 3.2.0, 3.1.0. Przy wydaniu źródła SDR trzeba wgrać na Dysk od nowa.
 - **Archiwum: `docs/USTALENIA-ARCHIWUM.md`** (pełne wpisy, czytać tylko przy pracy nad danym tematem, najlepiej przez `grep`). 3D stroimy pod SSB, sklejanie wstęg zostaje; nowe pomysły 3D = opcje domyślnie wyłączone; TX i EMISJE nie do odczepienia,
   jeden moduł emisji naraz; dane statystyk w Netlify Blobs (tylko dopisywać); tag Search Console w `strona/index.html` nie usuwać. **Plik ustaleń się nie zeruje** – powyżej ok. 200 linii przenosić zamknięte tematy do archiwum.
 

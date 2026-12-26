@@ -31,7 +31,7 @@ Po każdej ważnej decyzji Tomasza dopisz ją do `USTALENIA-CLAUDE.md`. Ten plik
 - Szerokie przeszukiwanie albo długie logi zlecaj subagentowi (Explore), żeby wróciło samo podsumowanie.
 - Przy zmianie tematu proponuj Tomaszowi `/clear` (zapisane ustalenia zostaną w plikach).
 
-## Mapa programu (stan 3.3.5)
+## Mapa programu (stan 3.4.0)
 
 Backend Go w `src/` (pakiet `main`, moduł `sq9tn/strxdr`), interfejs WWW wbudowany z `src/web/`,
 wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w trybie `--app`.
