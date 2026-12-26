@@ -1028,7 +1028,8 @@ Tylko gdy jednocześnie: nadawanie z programu jest włączone, **Auto TX** włą
 Moduł strojenia przemienników 10 m (IARU R1): **Kanał** (lista przemienników) albo ręcznie **Częstotliwość (MHz)**, **Przesunięcie** (kierunek) i **Odstęp (kHz)**, **Ton CTCSS (nadawanie)** (ENC). **Ustaw radio** zapisuje parametry w radiu, **Odczytaj** czyta je z radia. Moduł nie nadaje sam — nadajesz mikrofonem (rozdział 16).
 
 - FT-710 i FTDX101D: przesunięcie przez ustawienia FM radia (FTDX101D: RPT SHIFT(28 MHz) — **do potwierdzenia**, jaką wartość zapisuje radio — ankieta F5).
-- IC-7300: przesunięcie przez **SPLIT** (VFO B = nadawanie) — **do potwierdzenia** (ankieta F6).
+- IC-7300, IC-7300MK2, IC-7610: przesunięcie przez **SPLIT** — radio nadaje na drugim VFO, program ustawia tam częstotliwość i FM, a po wyjściu przywraca — **do potwierdzenia** (ankieta F6).
+- **Inne radio (Hamlib)**: moduł ustawia tylko FM i częstotliwość odbioru. Przesunięcie i ton ustaw w radiu, inaczej nadasz na częstotliwości wyjściowej przemiennika.
 
 **Jak to działa po stronie transceivera:** po włączeniu modułu program zapamiętuje bieżącą częstotliwość i ustawienia. **Ustaw radio** zapisuje w transceiverze częstotliwość kanału (VFO-A), przesunięcie i ton; gdy kolejka poleceń CAT jest pełna, program pokazuje błąd, a nie pomija polecenia po cichu. Po wyjściu z modułu transceiver **wraca do częstotliwości i ustawień sprzed modułu**. Jeśli częstotliwość nie ustawia się na Twoim transceiverze, wyślij autorowi plik `sTRXdr-diag.txt` (24.3) — linie „UI cat FA…” pokazują, co program wysłał.
 

@@ -312,6 +312,9 @@ func ModeEnter(mode string) error {
 		if mode == "fm" { // OS/CN/CT/EX010318 odczytujemy już w FM (OS działa tylko w FM), przed ustawieniem z panelu
 			time.Sleep(400 * time.Millisecond)
 			extra := cat.ReadNow([]string{"OS0;", "CN00;", "CT0;", "EX010318;"}, 2500*time.Millisecond)
+			for k, v := range icomVFOB() { // Icom nadaje przez przemiennik na drugim VFO – wróci po wyjściu
+				extra[k] = v
+			}
 			if len(extra) > 0 {
 				setConfig(func(c *Config) {
 					if c.Modes.Saved == nil {
@@ -395,6 +398,10 @@ func exitSaved(mode string, saved map[string]string, now uint32) map[string]stri
 		out[k] = v
 	}
 	delete(out, planFAKey)
+	if rxSub.Load() { // IC-7610 w trybie SUB: „FB” to wtedy MAIN – nie pomylić odbiorników
+		delete(out, "FB")
+		delete(out, "MD1")
+	}
 	return out
 }
 

@@ -234,11 +234,13 @@ type fakeIcom struct {
 	mode, fil  byte
 	data, dfil byte
 	split      byte
+	offMd      [3]byte // drugi VFO: emisja, DATA, filtr (26 01)
 	Got        []string
 }
 
 func newFakeIcom() *fakeIcom {
-	return &fakeIcom{out: make(chan []byte, 4096), fa: 14074000, mode: 0x01, fil: 1, data: 1, dfil: 1}
+	return &fakeIcom{out: make(chan []byte, 4096), fa: 14074000, mode: 0x01, fil: 1, data: 1, dfil: 1,
+		offFa: 14200000, offMd: [3]byte{0x01, 0, 1}} // drugi VFO: 14,200 USB
 }
 
 func (f *fakeIcom) SetReadTimeout(time.Duration) error { return nil }
@@ -302,6 +304,12 @@ func (f *fakeIcom) frame(addr, cmd byte, p []byte) {
 		f.data, f.dfil = p[1], p[2]
 	case cmd == 0x25 && len(p) == 6 && p[0] == 0x01:
 		f.offFa, _ = unfreqBCD(p[1:])
+	case cmd == 0x25 && len(p) == 1 && p[0] == 0x01:
+		f.reply(addr, 0x25, append([]byte{0x01}, freqBCD(f.offFa)...)...)
+	case cmd == 0x26 && len(p) == 1 && p[0] == 0x01:
+		f.reply(addr, 0x26, 0x01, f.offMd[0], f.offMd[1], f.offMd[2])
+	case cmd == 0x26 && len(p) == 4 && p[0] == 0x01:
+		f.offMd = [3]byte{p[1], p[2], p[3]}
 	case cmd == 0x0F && len(p) == 1:
 		f.split = p[0]
 	}
@@ -311,6 +319,12 @@ func (f *fakeIcom) state() (fa, offFa uint32, mode, data, split byte) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	return f.fa, f.offFa, f.mode, f.data, f.split
+}
+
+func (f *fakeIcom) offMode() [3]byte {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return f.offMd
 }
 
 func TestFM10IcomFakeRadio(t *testing.T) {
@@ -325,8 +339,8 @@ func TestFM10IcomFakeRadio(t *testing.T) {
 				t.Fatal(err)
 			}
 			t.Cleanup(func() { cat.Disconnect() })
-			if !waitUntil(10*time.Second, func() bool { return cat.State().FA == 14074000 && cat.State().MD != "" }) {
-				t.Fatalf("brak odczytu FA/MD: %+v", cat.State())
+			if !waitUntil(10*time.Second, func() bool { return cat.State().FA == 14074000 && cat.State().MD != "" && cat.State().FB == 14200000 }) {
+				t.Fatalf("brak odczytu FA/MD/FB: %+v", cat.State())
 			}
 			if err := ModeEnter("fm"); err != nil {
 				t.Fatal(err)
@@ -334,7 +348,9 @@ func TestFM10IcomFakeRadio(t *testing.T) {
 			if _, _, mode, _, _ := f.state(); mode != 0x05 {
 				t.Fatalf("po włączeniu modułu radio nie jest w FM: tryb %02X", mode)
 			}
-			for i, s := range fmUISequence(29620000, 2, 100, 12, true) {
+			seq := fmUISequence(29620000, 2, 200, 12, true)
+			seq[2], seq[3] = seq[3], seq[2] // Icom: odstęp przed kierunkiem (testdata/fmicom_test.js)
+			for i, s := range seq {
 				if i > 0 {
 					time.Sleep(250 * time.Millisecond)
 				}
@@ -342,9 +358,15 @@ func TestFM10IcomFakeRadio(t *testing.T) {
 					t.Errorf("Set(%s): %v", s, err)
 				}
 			}
-			if !waitUntil(10*time.Second, func() bool { fa, off, _, _, sp := f.state(); return fa == 29620000 && off == 29520000 && sp == 0x01 }) {
+			if !waitUntil(10*time.Second, func() bool { fa, off, _, _, sp := f.state(); return fa == 29620000 && off == 29420000 && sp == 0x01 }) {
 				fa, off, mode, _, sp := f.state()
 				t.Fatalf("radio nie ustawiło przemiennika: FA=%d offset=%d tryb=%02X split=%02X\n%v", fa, off, mode, sp, f.Got)
+			}
+			if md := f.offMode(); md != [3]byte{0x05, 0, 1} {
+				t.Errorf("radio nadaje na drugim VFO w emisji % X, a nie w FM (05 00 01)", md)
+			}
+			if md := cat.State().MD; md != "4" {
+				t.Errorf("emisja głównego VFO w programie: %q, chcę FM", md)
 			}
 			ModeExit()
 			if !waitUntil(10*time.Second, func() bool {
@@ -353,6 +375,13 @@ func TestFM10IcomFakeRadio(t *testing.T) {
 			}) {
 				fa, off, mode, data, sp := f.state()
 				t.Fatalf("po wyłączeniu modułu radio nie wróciło: FA=%d off=%d tryb=%02X data=%d split=%02X", fa, off, mode, data, sp)
+			}
+			if !waitUntil(5*time.Second, func() bool {
+				_, off, _, _, _ := f.state()
+				return off == 14200000 && f.offMode() == [3]byte{0x01, 0, 1}
+			}) {
+				_, off, _, _, _ := f.state()
+				t.Errorf("drugi VFO nie wrócił: %d, emisja % X", off, f.offMode())
 			}
 		})
 	}

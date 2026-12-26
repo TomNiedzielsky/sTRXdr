@@ -73,7 +73,7 @@ Oznaczenie **(SPR)** = do sprawdzenia na radiu (instrukcja niejednoznaczna albo 
 | ATU | `AC00x` (s.7) | `AC00x`, TUNE = `AC002` (s.7) | `1C 01 00/01/02` (s.19-7) | |
 | Mierniki PO/SWR/ALC/COMP | `RM` (s.20) | `RM` (s.21) | `15 11/12/13/14` (s.19-3) | IC: PO w W i SWR > 3 **(SPR)** |
 | Wysokie SWR / TX stan | `RI` (s.20) | `RI` (s.21) – inne pola | `1C 00` + `1C 01` | |
-| Przemiennik 10 m (FM) | `OS`, `CN`, `CT`, EX010318 | `OS`, `CN`, `CT`, EX010315 (RPT SHIFT 28 MHz) | `16 42/43`, `1B 00/01`, przesunięcie przez SPLIT (`25 01` + `0F 01`) | IC: przemiennik przez SPLIT **(SPR)** |
+| Przemiennik 10 m (FM) | `OS`, `CN`, `CT`, EX010318 | `OS`, `CN`, `CT`, EX010315 (RPT SHIFT 28 MHz) | `16 42/43`, `1B 00/01`, przesunięcie przez SPLIT (`25 01` + `26 01` FM + `0F 01`) | IC: przemiennik przez SPLIT **(SPR)** |
 | TX na 11 m | dozwolone przez program | dozwolone przez program | dozwolone przez program | IC-7300 (wersja EU) najpewniej odmówi TX **(SPR)** |
 
 ## CW

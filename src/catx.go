@@ -167,6 +167,9 @@ func catAllowedSet(cmd string) bool {
 	if cmd == "PL000;" && icKeepsLegacyProc() { // IC-7300: COMP LEVEL 0 (CI-V 14 0E, jak w 1.0.6-beta)
 		return true
 	}
+	if icVFOBMode.MatchString(cmd) { // emisja drugiego VFO – tylko Icom (icomvfob.go)
+		return isCIV(curDriver())
+	}
 	if m := exSetRe.FindStringSubmatch(cmd); m != nil {
 		if re, ok := exAllowed[m[1]]; ok && re.MatchString(m[2]) {
 			return true
@@ -193,6 +196,10 @@ func ansKey(s string) string {
 	case "OS", "CT":
 		if len(s) > 3 {
 			return s[:3]
+		}
+	case "MD": // MD0 jest w stanie radia; MD1 = drugi VFO w Icomie
+		if strings.HasPrefix(s, "MD1") && len(s) > 3 {
+			return "MD1"
 		}
 	case "SS", "CO", "CN":
 		if len(s) > 4 {

@@ -1028,7 +1028,8 @@ Only when all of these hold at once: transmitting from the program is enabled, *
 A tuning module for 10 m repeaters (IARU R1): **Channel** (the repeater list) or manually **Frequency (MHz)**, **Shift** (direction) and **Spacing (kHz)**, **CTCSS tone (transmit)** (ENC). **Set radio** writes the parameters into the radio, **Read** reads them from the radio. The module does not transmit by itself — you transmit with the microphone (chapter 16).
 
 - FT-710 and FTDX101D: the shift through the radio's FM settings (FTDX101D: RPT SHIFT(28 MHz) — **to be confirmed** which value the radio stores — questionnaire F5).
-- IC-7300: the shift through **SPLIT** (VFO B = transmit) — **to be confirmed** (questionnaire F6).
+- IC-7300, IC-7300MK2, IC-7610: the shift through **SPLIT** — the radio transmits on the other VFO; the program sets its frequency and FM mode and restores them when you leave — **to be confirmed** (questionnaire F6).
+- **Other radio (Hamlib)**: the module sets only FM and the receive frequency. Set the shift and tone on the radio, otherwise you will transmit on the repeater output frequency.
 
 **How it works on the transceiver side:** when you switch the module on, the program remembers the current frequency and settings. **Set radio** writes the channel frequency (VFO-A), the shift and the tone into the transceiver; if the CAT command queue is full, the program shows an error instead of silently dropping the command. When you leave the module the transceiver **returns to the frequency and settings from before the module**. If the frequency does not get set on your transceiver, send the author the `sTRXdr-diag.txt` file (24.3) — the “UI cat FA…” lines show what the program sent.
 

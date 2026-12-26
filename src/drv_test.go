@@ -172,7 +172,7 @@ func TestIC7300Encode(t *testing.T) {
 	}
 	d.Encode("FA029620000;")
 	b, _ = d.Encode("OS01;")
-	if !bytes.Equal(b, append(civ("25 01 00 00 72 29 00"), civ("0F 01")...)) {
+	if !bytes.Equal(b, append(append(civ("25 01 00 00 72 29 00"), civ("26 01 05 00 01")...), civ("0F 01")...)) { // drugi VFO: częstotliwość i FM
 		t.Errorf("OS01 → % X", b)
 	}
 	for _, c := range []string{"IS00+0100;", "MD0E;", "NA01;", "FT1;", "FN1;", "CO000001;", "SD08;", "GT04;", "GT00;", "PR12;", "KY01;", "SS050000;", "VT11+0;", "EX0104183;", "EX0202100;", "BU0;"} {

@@ -79,6 +79,8 @@ func (d *ic7300Drv) encodeSub7610(b string) (out []byte, ok bool, err error) {
 			out = append(out, mode(sb, d.icFil, d.data)...)
 		}
 		return out, true, nil
+	case len(b) >= 3 && b[:3] == "MD1":
+		return nil, true, errUnsupported
 	case len(b) == 4 && b[:3] == "OS0": // przemiennik przez split zmieniałby częstotliwość SUB (25 01) – tylko MAIN
 		return nil, true, errUnsupported
 	}
@@ -110,10 +112,13 @@ func subIn7610(cmd byte, p []byte) (byte, []byte, bool) {
 	return cmd, p, true
 }
 
-// answer26: 26 01 <emisja> [<DATA> <filtr>] → MD0 (tylko tryb SUB).
+// answer26: 26 01 <emisja> [<DATA> <filtr>] → MD0 w trybie SUB, poza nim MD1 (drugi VFO, icomvfob.go).
 func (d *ic7300Drv) answer26(p []byte) []string {
 	if len(p) < 2 || p[0] != 0x01 {
 		return nil
+	}
+	if !d.sub7610() {
+		return answerMD1(p)
 	}
 	d.icMode = p[1]
 	d.data = len(p) >= 3 && p[2] != 0

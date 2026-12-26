@@ -490,6 +490,8 @@ func (d *ic7300Drv) Encode(cmd string) ([]byte, error) {
 			dd = []byte{0x01, fil}
 		}
 		return cat(f(0x06, []byte{m, fil}), f(0x1A, append([]byte{0x06}, dd...))), nil
+	case strings.HasPrefix(b, "MD1"):
+		return d.encodeMD1(b)
 	case b == "SM0" || b == "RM1":
 		return f(0x15, []byte{0x02}), nil
 	case strings.HasPrefix(b, "RM") && len(b) == 3:
@@ -572,7 +574,11 @@ func (d *ic7300Drv) Encode(cmd string) ([]byte, error) {
 		if tx <= 0 {
 			return nil, errUnsupported
 		}
-		return cat(f(0x25, append([]byte{0x01}, freqBCD(uint32(tx))...)), f(0x0F, []byte{0x01})), nil
+		fm, err := d.encodeMD1("MD14") // radio nadaje na drugim VFO – tam też musi być FM (icomvfob.go)
+		if err != nil {
+			return nil, err
+		}
+		return cat(f(0x25, append([]byte{0x01}, freqBCD(uint32(tx))...)), fm, f(0x0F, []byte{0x01})), nil
 	case b == "CT0":
 		return cat(f(0x16, []byte{0x42}), f(0x16, []byte{0x43})), nil
 	case strings.HasPrefix(b, "CT0") && len(b) == 4:
