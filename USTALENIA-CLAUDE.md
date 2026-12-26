@@ -30,6 +30,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 - **Komputer Tomka (decyzja 23.12: „nie musisz w przyszłości pytać, jak komputer mam włączony, używaj go jak swojego”):** gdy jest podłączony, używać go do pracy przy sTRXdr bez pytania,
   także zapisanego logowania do GitHuba (nie wyświetlać i nie zapisywać go). Bez zmian zostaje: budowa, publikacja, wydania i `main` tylko na słowo Tomka; przed kasowaniem jego plików pokazać listę.
   Sekcja About na GitHubie (opis, strona, 20 tematów = limit) uzupełniona 23.12 z PC, bo sesja w chmurze nie może zmieniać ustawień repozytorium.
+- **Dokumentacja ma być spójna (Tomek 26.12: „Pilnuj tego”):** przy każdej zmianie funkcji sprawdzić też `README.md`, `README-PL.md` i instrukcje PL/EN. README opisuje ostatnią wersję publiczną; numery pilnuje `src/dokumenty_test.go`.
 - Nowa sesja bez wstępów: tylko sTRXdr; kontekst = `CLAUDE.md` + ten plik.
 
 ## Wydania

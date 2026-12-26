@@ -6,7 +6,7 @@ Cel: strona w Chrome, która steruje Yaesu FT-710 (także FTDX10 i FTDX101D) prz
 
 ## 1. Stan na dziś
 
-> Bieżący stan (12.12.2026): program **sTRXdr 2.2.2** – 7 natywnych radiów + Hamlib; szczegóły w ostatnim rozdziale „Stan sTRXdr 2.2.2”. Poniżej historia startu projektu.
+> To dokument historyczny: start projektu i stan z 12.12.2026 (2.2.2, ostatni rozdział). Aktualna mapa programu: `CLAUDE.md`, obsługiwane radia: `README-PL.md`.
 
 - Pierwszy test: `/workspace/sprawy-inne/ft710-test/ft710-ptt-test.html` (Web Serial, odczyt `FA;`, PTT `TX1;` / `TX0;`). Nie potwierdzony jeszcze na radiu; Tomasz instaluje sterownik Virtual COM Port (Silicon Labs Dual CP210x) ze strony Yaesu.
 - Źródła komend — podręczniki CAT z yaesu.com, pobrane i odczytane 21.11.2026:

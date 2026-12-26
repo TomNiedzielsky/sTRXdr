@@ -1,4 +1,4 @@
-# sTRXdr 1.0.0-beta – mapa funkcji × radio
+# sTRXdr – mapa funkcji × radio
 
 Program w środku mówi dialektem CAT FT-710 (kolumna „FT-710 / kanon”). Sterownik radia tłumaczy komendę albo ją pomija
 („—” = radio nie ma tej funkcji: komenda nie jest wysyłana, a przycisk/suwak jest ukryty).
