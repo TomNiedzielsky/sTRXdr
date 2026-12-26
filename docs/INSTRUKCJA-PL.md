@@ -330,7 +330,7 @@ Modele **FTDX10, FTDX3000, FT-891, IC-7300MK2 i IC-7610** są od wersji 3.2.0 pe
 3. **PTT (nadawanie)**: zostaw **przez CAT**, a gdy radio nie ma PTT przez CAT (np. IC-725) — wybierz **RTS** albo **DTR**, tak jak w WSJT-X. Puste pole portu = ten sam port co CAT; wpisz inny, jeśli PTT idzie osobnym portem. Pierwszą próbę zrób na sztucznym obciążeniu i małej mocy. Na Linuksie system na ułamek sekundy podnosi te linie przy otwieraniu portu, więc radio może krótko „mrugnąć” nadawaniem przy łączeniu.
 4. Albo tryb **zewnętrzny rigctld**: podaj `host:port` (domyślnie 4532) już działającego `rigctld` (PTT przez RTS/DTR ustawia się wtedy w nim: `-P RTS`).
 
-Przez Hamlib działa: częstotliwość VFO-A, emisja, PTT (z watchdogiem i limitem czasu TX), moc i S-metr. Hamlib **nie daje widma radia** — wybierz zewnętrzny SDR, przemiatanie S-metrem albo brak widma. `rigctld` działa tylko przy tym profilu i jest zamykany razem z połączeniem; FT-710, FTDX101D i IC-7300 działają bez zmian.
+Przez Hamlib działa: częstotliwość VFO-A, emisja, PTT (z watchdogiem i limitem czasu TX), moc i S-metr, a w module FM 10 m także przesunięcie i ton (17.5). Hamlib **nie daje widma radia** — wybierz zewnętrzny SDR, przemiatanie S-metrem albo brak widma. `rigctld` działa tylko przy tym profilu i jest zamykany razem z połączeniem; FT-710, FTDX101D i IC-7300 działają bez zmian.
 
 ---
 
@@ -1029,7 +1029,7 @@ Moduł strojenia przemienników 10 m (IARU R1): **Kanał** (lista przemienników
 
 - FT-710 i FTDX101D: przesunięcie przez ustawienia FM radia (FTDX101D: RPT SHIFT(28 MHz) — **do potwierdzenia**, jaką wartość zapisuje radio — ankieta F5).
 - IC-7300, IC-7300MK2, IC-7610: przesunięcie przez **SPLIT** — radio nadaje na drugim VFO, program ustawia tam częstotliwość i FM, a po wyjściu przywraca — **do potwierdzenia** (ankieta F6).
-- **Inne radio (Hamlib)**: moduł ustawia tylko FM i częstotliwość odbioru. Przesunięcie i ton ustaw w radiu, inaczej nadasz na częstotliwości wyjściowej przemiennika.
+- **Inne radio (Hamlib)**: przesunięcie przez **SPLIT** (odbiór na VFO-A, nadawanie na VFO-B) i ton CTCSS, jeśli radio i Hamlib to umieją (np. IC-725 nie ma tonu przez CAT). Gdy radio odmówi, program pokaże, co ustawić ręcznie. Przed włączeniem wybierz w radiu VFO-A. Po wyjściu program wyłącza SPLIT i przywraca VFO-A, ale VFO-B zostaje na częstotliwości nadawania. Nowa funkcja, jeszcze nie sprawdzona na prawdziwym radiu.
 
 **Jak to działa po stronie transceivera:** po włączeniu modułu program zapamiętuje bieżącą częstotliwość i ustawienia. **Ustaw radio** zapisuje w transceiverze częstotliwość kanału (VFO-A), przesunięcie i ton; gdy kolejka poleceń CAT jest pełna, program pokazuje błąd, a nie pomija polecenia po cichu. Po wyjściu z modułu transceiver **wraca do częstotliwości i ustawień sprzed modułu**. Jeśli częstotliwość nie ustawia się na Twoim transceiverze, wyślij autorowi plik `sTRXdr-diag.txt` (24.3) — linie „UI cat FA…” pokazują, co program wysłał.
 

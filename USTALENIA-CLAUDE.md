@@ -75,8 +75,10 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   3. Instrukcja PL/EN: pole z kawą w instalatorze jest domyślnie zaznaczone.
   4. FM 10 m przez przemiennik na Icomach (IC-7300, MK2, IC-7610; prośba Tomka 26.12): FM ustawiane także na drugim VFO, na którym radio nadaje (`icomvfob.go`, „MD1” = CI-V 26 01), zmieniony odstęp działa od razu, po wyjściu drugi VFO wraca. Yaesu bez zmian.
      Na prawdziwym Icomie niesprawdzone; przy próbie sprawdzić też ton CTCSS (nie wiadomo, czy radio bierze go z głównego VFO; w IC-7610 ton jest osobny dla SUB, program ustawia tylko MAIN).
-  **Czeka na decyzję Tomka (nie w kodzie):** FM 10 m w profilu Hamlib – działa tylko FM i częstotliwość, przesunięcie (`OS0`) i ton (`CN`/`CT`) są odrzucane („funkcja niedostępna”), więc przy przemienniku radio nada na jego wyjściu. Propozycja: SPLIT przez rigctld (`S`/`I`/`X`) i ton (`C`), gdzie sterownik Hamlib to umie (w bazie Hamlib: IC-725 split tak, ton nie; IC-7200 i FT-991 oba; TS-480 bez tonu).
-  Drugie: ptaszki AUDIO w dwóch oknach pokazują stary stan.
+  5. FM 10 m w profilu „Inne radio (Hamlib)” (prośba Tomka 26.12): przesunięcie przez SPLIT (VFO-B) i ton CTCSS (`hamlibfm.go`); gdy radio odmówi, program wyłącza SPLIT, wraca na odbiór i mówi, co ustawić ręcznie. VFO-B po wyjściu nie wraca.
+     Sprawdzone z prawdziwym `rigctld` i radiem testowym Hamlib, na prawdziwym radiu nie. Przy próbie sprawdzić też, czy ton idzie przy nadawaniu z VFO-B.
+  6. README PL/EN i test numerów wersji w dokumentach.
+  **Czeka na decyzję Tomka (nie w kodzie):** ptaszki AUDIO w dwóch oknach pokazują stary stan.
 - **3.4.1 – WERSJA TESTOWA (26.12, „Lista powodów pasuje, buduj 3.4.1”), tylko Windows, bez publikacji:** zakres: 3.4.0 + powód odinstalowania. Testy i `-race` OK. Komputer Tomka nie odpowiadał: części + `zloz-3.4.1.ps1` (składa, sprawdza, kopiuje cały instalator też na Dysk) na Dysku `sTRXdr/Wersje testowe/3.4.1`; po złożeniu części do kosza.
   Strona niewgrana, więc powód wybrany przy odinstalowaniu na razie nie zapisze się w panelu.
 - **Powód odinstalowania (prośba Tomka 26.12, listę zatwierdził) – ZROBIONE, w 3.4.1, strona NIEWGRANA:** pierwsze okno deinstalatora Windows (`instalator/powod.nsh`), 10 powodów, domyślnie „Nie chcę podawać powodu” = nic nie wychodzi. Wysyłany tylko powód i wersja, po potwierdzeniu odinstalowania; w panelu 2 nowe karty.

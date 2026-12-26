@@ -330,7 +330,7 @@ Element size: ⚙ Settings → Appearance → **Interface scale** and **Side pan
 3. **PTT (transmit)**: leave **via CAT**, and if the radio has no PTT via CAT (e.g. IC-725) choose **RTS** or **DTR**, as in WSJT-X. Empty port field = the same port as CAT; enter another one if PTT uses a separate port. Make the first test into a dummy load at low power. On Linux the system raises these lines for a fraction of a second when the port is opened, so the radio may briefly key when connecting.
 4. Or use **external rigctld** mode: enter `host:port` (default 4532) of an already running `rigctld` (PTT via RTS/DTR is then set there: `-P RTS`).
 
-Via Hamlib you get: VFO-A frequency, mode, PTT (with watchdog and TX time limit), power and S-meter. Hamlib **provides no radio spectrum** — choose an external SDR, the S-meter sweep or no spectrum. `rigctld` runs only with this profile and is closed together with the connection; FT-710, FTDX101D and IC-7300 work unchanged.
+Via Hamlib you get: VFO-A frequency, mode, PTT (with watchdog and TX time limit), power and S-meter, plus the repeater shift and tone in the FM 10 m module (17.5). Hamlib **provides no radio spectrum** — choose an external SDR, the S-meter sweep or no spectrum. `rigctld` runs only with this profile and is closed together with the connection; FT-710, FTDX101D and IC-7300 work unchanged.
 
 ---
 
@@ -1029,7 +1029,7 @@ A tuning module for 10 m repeaters (IARU R1): **Channel** (the repeater list) or
 
 - FT-710 and FTDX101D: the shift through the radio's FM settings (FTDX101D: RPT SHIFT(28 MHz) — **to be confirmed** which value the radio stores — questionnaire F5).
 - IC-7300, IC-7300MK2, IC-7610: the shift through **SPLIT** — the radio transmits on the other VFO; the program sets its frequency and FM mode and restores them when you leave — **to be confirmed** (questionnaire F6).
-- **Other radio (Hamlib)**: the module sets only FM and the receive frequency. Set the shift and tone on the radio, otherwise you will transmit on the repeater output frequency.
+- **Other radio (Hamlib)**: the shift through **SPLIT** (receive on VFO-A, transmit on VFO-B) and the CTCSS tone, if the radio and Hamlib support them (e.g. the IC-725 has no tone via CAT). If the radio refuses, the program tells you what to set by hand. Select VFO-A on the radio before switching the module on. When you leave, the program switches SPLIT off and restores VFO-A, but VFO-B stays on the transmit frequency. A new feature, not yet tested on a real radio.
 
 **How it works on the transceiver side:** when you switch the module on, the program remembers the current frequency and settings. **Set radio** writes the channel frequency (VFO-A), the shift and the tone into the transceiver; if the CAT command queue is full, the program shows an error instead of silently dropping the command. When you leave the module the transceiver **returns to the frequency and settings from before the module**. If the frequency does not get set on your transceiver, send the author the `sTRXdr-diag.txt` file (24.3) — the “UI cat FA…” lines show what the program sent.
 

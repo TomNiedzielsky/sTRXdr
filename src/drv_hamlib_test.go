@@ -31,6 +31,7 @@ type mockRig struct {
 	power    float64
 	strength int
 	noSWR    bool
+	refuse   bool // odmawia split i tonu; bez split „I” przestraja odbiór, jak prawdziwy Hamlib
 	cmds     []string
 	open     atomic.Int32 // otwarte połączenia TCP
 }
@@ -105,6 +106,16 @@ func (m *mockRig) conn(c net.Conn) {
 				m.power, _ = strconv.ParseFloat(arg(2), 64)
 			}
 			out = "set_level: " + arg(1) + " " + arg(2) + "\nRPRT 0\n"
+		case "S", "I", "X", "C", "U":
+			name := map[string]string{"S": "set_split_vfo", "I": "set_split_freq", "X": "set_split_mode", "C": "set_ctcss_tone", "U": "set_func"}[f[0]]
+			code := 0
+			if m.refuse && f[0] != "I" {
+				code = -11
+			}
+			if f[0] == "I" {
+				m.freq, _ = strconv.ParseInt(arg(1), 10, 64)
+			}
+			out = fmt.Sprintf("%s: %s\nRPRT %d\n", name, strings.Join(f[1:], " "), code)
 		default:
 			out = "RPRT -4\n"
 		}

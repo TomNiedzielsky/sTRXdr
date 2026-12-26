@@ -799,8 +799,8 @@ if($("fmCh")){
     if(!(f>=28000000&&f<=29700000)||!(k>=0&&k<=1000&&k%10===0)||!(dir>=0&&dir<=2)){showToast(lx("fmBad"),true);return false}
     fmSave();
     const seq=["MD04;","FA"+String(f).padStart(9,"0")+";","OS0"+dir+";"];
-    // Icom: odstęp przed kierunkiem – program liczy z niego częstotliwość nadawania; Yaesu: kolejność bez zmian
-    if(dir)seq.splice(/\br-ic/.test(document.body.className)?2:3,0,"EX010318"+String(k).padStart(4,"0")+";");
+    // Icom i Hamlib: odstęp przed kierunkiem – program liczy z niego częstotliwość nadawania; Yaesu: kolejność bez zmian
+    if(dir)seq.splice(/\br-(ic|hamlib)/.test(document.body.className)?2:3,0,"EX010318"+String(k).padStart(4,"0")+";");
     seq.push("CN00"+String(t).padStart(3,"0")+";","CT0"+(enc?"2":"0")+";");
     if(!catSet(seq[0]))return false;seq.slice(1).forEach((s,i)=>setTimeout(()=>catSet(s),250*(i+1)));setTimeout(fmRead,250*(seq.length+1));return true};
   $("fmSet").onclick=()=>{if(v1.active!=="fm"){showToast(lx("fmNeed"),true);return}window.fmApply()};

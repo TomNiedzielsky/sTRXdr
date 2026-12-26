@@ -13,6 +13,7 @@
 // Komendy w trybie rozszerzonym „+”: każda odpowiedź to nagłówek „nazwa: argumenty”, wartości i „RPRT n”,
 // więc odpowiedź rozpoznajemy po nagłówku (bez kolejki oczekujących, bez rozjazdu przy zgubionej ramce).
 // Kanoniczne komendy FT-710 → rigctld: FA → f/F, MD0 → m/M, TX → t/T, SM0 → l STRENGTH, RM6 → l SWR, PC → l/L RFPOWER, RG0/SQ0 → l/L RF/SQL.
+// Panel FM 10 m (OS0, CN00, CT0, EX010318): hamlibfm.go.
 // Hamlib nie przesyła widma radia (Caps.Scope = "") – wodospad z SDR, sweep albo bez widma.
 // rigctld dla Windows (oficjalne wydanie Hamlib, GPL/LGPL) pobierany na żądanie do %LOCALAPPDATA%\sTRXdr\hamlib\ –
 // nic nie trafia do instalatora; albo rigctld ze wskazanego folderu / z PATH.
@@ -74,6 +75,7 @@ type hamlibDrv struct {
 	keyed bool     // ostatnie T 1 bez T 0 (PTT z programu)
 	offAt time.Time
 	off   map[string]bool // poziomy (STRENGTH/SWR/RFPOWER), których radio nie ma – nie są już odpytywane
+	fm    hamlibFM        // panel FM 10 m: przesunięcie i ton (hamlibfm.go)
 }
 
 func (d *hamlibDrv) ID() string   { return "hamlib" }
@@ -81,6 +83,7 @@ func (d *hamlibDrv) Init() []byte { return []byte(hamlibPowerQ) }
 func (d *hamlibDrv) Reset() {
 	d.mu.Lock()
 	d.acc, d.hdr, d.vals, d.keyed, d.off = nil, "", nil, false, nil
+	d.fm = hamlibFM{off: 100000}
 	hamlibW.Store(0)
 	d.mu.Unlock()
 }
@@ -143,6 +146,9 @@ func hamlibLine(cmd string) (string, bool) {
 }
 
 func (d *hamlibDrv) Supports(cmd string) bool {
+	if hamlibFMCmd(cmdBody(cmd)) {
+		return true
+	}
 	l, ok := hamlibLine(cmd)
 	if ok && strings.HasPrefix(l, "+l ") {
 		d.mu.Lock()
@@ -153,12 +159,22 @@ func (d *hamlibDrv) Supports(cmd string) bool {
 }
 
 func (d *hamlibDrv) Encode(cmd string) ([]byte, error) {
+	b := cmdBody(cmd)
+	if hamlibFMCmd(b) {
+		d.mu.Lock()
+		defer d.mu.Unlock()
+		l, err := d.fm.encode(b)
+		return []byte(l), err
+	}
 	l, ok := hamlibLine(cmd)
 	if !ok {
 		return nil, errUnsupported
 	}
 	d.mu.Lock()
-	switch cmdBody(cmd) {
+	if strings.HasPrefix(l, "+F ") {
+		d.fm.setFA(uint32(atoiDef(b[2:], 0)))
+	}
+	switch b {
 	case "TX1":
 		d.keyed = true
 	case "TX0":
@@ -173,6 +189,7 @@ func (d *hamlibDrv) Encode(cmd string) ([]byte, error) {
 func (d *hamlibDrv) Decode(in []byte, emit func(string)) {
 	var out []string
 	d.mu.Lock()
+	out, d.fm.local = d.fm.local, nil
 	d.acc = append(d.acc, in...)
 	for {
 		i := bytes.IndexByte(d.acc, '\n')
@@ -204,6 +221,9 @@ func (d *hamlibDrv) line(l string) string {
 		hdr, vals := d.hdr, d.vals
 		d.hdr, d.vals = "", nil
 		if code != 0 {
+			if s, ok := d.fm.fail(hdr, code); ok {
+				return s
+			}
 			d.fail(hdr, code)
 			return ""
 		}
@@ -216,7 +236,14 @@ func (d *hamlibDrv) line(l string) string {
 			}
 			return ""
 		}
-		return hamlibAnswer(hdr, vals, d.keyed || time.Since(d.offAt) < 3*time.Second)
+		if s, ok := d.fm.answer(hdr, vals); ok {
+			return s
+		}
+		s := hamlibAnswer(hdr, vals, d.keyed || time.Since(d.offAt) < 3*time.Second)
+		if strings.HasPrefix(s, "FA") {
+			d.fm.readFA(uint32(atoiDef(s[2:], 0)))
+		}
+		return s
 	}
 	if d.hdr == "" {
 		d.hdr = l
