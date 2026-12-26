@@ -66,6 +66,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   Zakres: 3.3.6–3.3.11 + PTT RTS/DTR (Hamlib) + SP9PG, IS0FVE. Przed publikacją bez próby na radiu (Tomek nie potwierdził punktów; 3.3.11 u niego działała). Instalator u Tomka: `5. Wersje testowe\3.4.0` i Dysk `sTRXdr/Wersje testowe/3.4.0`; części w koszu.
   **Czekamy na opinie:** PTT RTS (IC-725), WIDTH 4 kHz (FTDX101D), długi znak w FT8, SSTV na radiu. Panel statystyk: awarie liczone przy właściwej wersji (już na stronie).
   Następna budowa testowa = 3.4.2. Sposób wydania: tar w częściach po 6,5 MB przez Dysk → PC → Release jako szkic → publikacja; strona: `netlify` z `git archive`, `package.json` i `package-lock.json` skopiowane z `netlify/` do głównego folderu. Gradle przy 429: skrypt init z lustrem.
+- **STAN 26.12 wieczór (przed `/clear`):** Tomek testuje oficjalną 3.4.0 („dajmy jej chwilę”), nic nie jest w toku. Czekamy na jego uwagi; 3.4.1 leży na Dysku, u niego jeszcze niezłożona (nie potwierdził), nie ponaglać.
 - **DECYZJA TOMKA 26.12: zbieramy zmiany i budujemy dopiero, gdy będzie ich więcej** („a nie tak co sekundę nowa budowa”). Nie proponować budowy po każdej poprawce; każdą zmianę dopisywać do listy poniżej. Buduje się na słowo Tomka.
   **LISTA ZMIAN DO 3.4.2 (w kodzie, po 3.4.1):**
   1. Wygląd i język w nowym, pustym oknie wczytują się z pliku i nie są nadpisywane domyślnymi (`freshWin`).
