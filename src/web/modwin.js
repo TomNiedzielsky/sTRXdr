@@ -26,6 +26,16 @@ function modSnapStep(st,p,t,now){
 // Zwraca rozmiar zewnętrzny do resizeTo albo null, gdy okno już ma dobry rozmiar.
 function modFixSize(g,cur,av){if(!g||!(g.w>0)||!(g.h>0))return null;const W=Math.min(g.w,av.w-40),H=Math.min(g.h,av.h-40);
   if(Math.abs(cur.iw-W)<=40&&Math.abs(cur.ih-H)<=40)return null;return {w:Math.round(W+Math.max(0,cur.ow-cur.iw)),h:Math.round(H+Math.max(0,cur.oh-cur.ih))}}
+// Gdzie otworzyć odczepiane okno (prośba Tomka 26.12: „niech się odczepia obok”): r = miejsce elementu na ekranie, w/h = rozmiar okna,
+// a = obszar roboczy {x,y,w,h}. Zakładka: tuż obok panelu (z lewej, a gdy brak miejsca – z prawej). Widmo i ciasny ekran: lekko przesunięte, całe na ekranie.
+function modBeside(r,w,h,a){const G=32,fitX=x=>Math.max(a.x,Math.min(x,a.x+a.w-w-16)),y=Math.max(a.y,Math.min(r.y,a.y+a.h-h-40));
+  if(r.x-w-G>=a.x)return {x:r.x-w-G,y};
+  if(r.x+r.w+G+w+16<=a.x+a.w)return {x:r.x+r.w+G,y};
+  return {x:fitX(r.x+40),y:Math.max(a.y,Math.min(r.y+40,a.y+a.h-h-40))}}
+// Czy użytkownik przesunął okno: st = {p0, moved}, pos = położenie, t = ms od otwarcia okna. Do MOD_SETTLE_MS okno ustawia sam program
+// (modPlace) albo Chrome – to nie jest ruch użytkownika (inaczej magnes od razu wciągał okno z powrotem, zgłoszenie Tomka 26.12).
+const MOD_SETTLE_MS=1500;
+function modMoved(st,pos,t){if(t<MOD_SETTLE_MS||st.p0==null)st.p0=pos;else if(pos!==st.p0)st.moved=true;return !!st.moved}
 // Zgoda Chrome na okna na drugim monitorze (pyta raz, tylko po kliknięciu). Bez niej okno otwierane przez program zawsze trafia
 // na ekran głównego okna, nawet z zapamiętanym miejscem na drugim.
 function modAskScreens(w){if(w.screen.isExtended&&w.getScreenDetails)w.getScreenDetails().catch(()=>{})}
@@ -62,7 +72,7 @@ function modPlace(){const q=new URLSearchParams(location.search),g=(q.get("g")||
 function modWantMax(g,av){return !!(g&&(g.max||g.w&&!modSavedOk(g,av)))}
 // rozmiar prawie całego ekranu = okno było zmaksymalizowane, nie jest to jego zwykły rozmiar
 function modSavedOk(g,av){return !!(g&&g.w&&g.h&&!(g.w>=av.w*0.95&&g.h>=av.h*0.9))}
-if(typeof module!=="undefined")module.exports={modIsMax,modRescue,modFillAt,modFillRect,modGeoNow,modWantMax,modAskScreens,modScreenRect,modOver,modSnapStep,MOD_SNAP_MS,MOD_TABS,modFixSize,modSavedOk};
+if(typeof module!=="undefined")module.exports={modBeside,modMoved,modIsMax,modRescue,modFillAt,modFillRect,modGeoNow,modWantMax,modAskScreens,modScreenRect,modOver,modSnapStep,MOD_SNAP_MS,MOD_TABS,modFixSize,modSavedOk};
 else{
   if(MODV)document.body.classList.add("modv","modv-"+(MODV==="spec"?"spec":MODV==="smeter"?"sm":"tab"));
   window.addEventListener("DOMContentLoaded",()=>{
@@ -104,8 +114,8 @@ function modChild(bc){
   fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
   dk.onclick=()=>window.close();
   const gq=modPlace();
-  const p0=[screenX,screenY].join(",");let geo=gq.length===4?{w:gq[2],h:gq[3]}:null,last="",lastT=0,mainT=Date.now(),moved=false;
-  setInterval(()=>{const now=Date.now();moved=moved||[screenX,screenY].join(",")!==p0;
+  const mv={},t0=performance.now();let geo=gq.length===4?{w:gq[2],h:gq[3]}:null,last="",lastT=0,mainT=Date.now();
+  setInterval(()=>{const now=Date.now(),moved=modMoved(mv,[screenX,screenY].join(","),performance.now()-t0);
     const g=modGeoNow(window,geo);if(g)geo=g;
     const p={t:"pos",g,max:modIsMax(window),mod:MODV,x:screenX,y:screenY,w:outerWidth,h:outerHeight,fs:!!document.fullscreenElement,moved};
     const k=JSON.stringify(p);if(k!==last||now-lastT>500){bc.postMessage(p);last=k;lastT=now}
@@ -141,7 +151,7 @@ function modMain(bc){
   const dock=m=>{bc.postMessage({t:"dock",mod:m});const s=M[m];try{s&&s.win&&s.win.close()}catch(_){}out(m,false)};
   ph.querySelector("button").onclick=()=>dock("spec");
   const open=(m,x,y,gw,gh,max)=>{const r=modScreenRect((m==="spec"?document.querySelector("main"):$("side")).getBoundingClientRect(),window,1);
-    const w=Math.round(gw||Math.max(r.w,m==="spec"?0:420)),h=Math.round(gh||r.h+40);if(x==null){x=r.x+40;y=r.y+40;const L=(screen.availLeft||0),T=(screen.availTop||0);x=Math.max(L,Math.min(x,L+screen.availWidth-w-16));y=Math.max(T,Math.min(y,T+screen.availHeight-h-40))} // całe okno na ekranie – łatwo złapać
+    const w=Math.round(gw||Math.max(r.w,m==="spec"?0:420)),h=Math.round(gh||r.h+40);if(x==null)({x,y}=modBeside(r,w,h,{x:screen.availLeft||0,y:screen.availTop||0,w:screen.availWidth,h:screen.availHeight}));
     if(!gw)modAskScreens(window); // raz: zgoda Chrome na okna na drugim monitorze
     const win=window.open(location.pathname+"?mod="+m+"&g="+[x,y,w,h].map(Math.round).join(",")+(max?"&max=1":""),"strx-"+m,`popup,left=${Math.round(x)},top=${Math.round(y)},width=${w},height=${h}`);
     if(!win){showToast(lx("modBlocked"),true);return}

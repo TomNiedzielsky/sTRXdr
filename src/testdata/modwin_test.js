@@ -71,4 +71,12 @@ L=boardNext(L,"dx");ok(L.join()==="audio","zabierz "+L);
  ok(at(-241,-1112)==="true,0,0"&&at(1960,40)==="true,0,0","monitor odłączony → na obecny "+at(-241,-1112));
  ok(at(-8,-8)==="false,-8,-8"&&at(300,200)==="false,300,200"&&at(-241,-1112,{availWidth:1707,availHeight:912,availLeft:-281,availTop:-1152})==="false,-241,-1112","widoczne okno zostaje");
  const r=modFillRect(n);ok(j(r)===j({x:1912,y:0,w:1936,h:1048}),"wypełnia monitor "+j(r))}
+// odczepiona zakładka otwiera się obok panelu i nie wraca sama (zgłoszenie Tomka 26.12: AUDIO po 1,3 s wklejało się z powrotem)
+{const {modBeside,modMoved}=require("../web/modwin.js"),A={x:0,y:0,w:1920,h:1040},box=(r,w,h,a)=>Object.assign(modBeside(r,w,h,a),{w,h});
+ const P1={x:1574,y:239,w:340,h:694},b=box(P1,420,734,A);ok(b.x+b.w<P1.x&&b.y===239&&!modOver(b,P1),"z lewej panelu "+JSON.stringify(b));
+ const P2={x:10,y:239,w:340,h:694},c=box(P2,420,734,A);ok(c.x>=P2.x+P2.w,"panel z lewej → okno z prawej "+JSON.stringify(c));
+ const M2={x:1920,y:-200,w:1920,h:1040},P3={x:3490,y:40,w:340,h:694},d=box(P3,420,734,M2);ok(d.x>=1920&&d.x+d.w<P3.x,"drugi monitor "+JSON.stringify(d));
+ const e=box({x:5,y:200,w:1500,h:700},1500,740,A);ok(e.x>=0&&e.x+e.w<=1920&&e.y+e.h<=1040,"widmo całe na ekranie "+JSON.stringify(e));
+ const s={};ok(!modMoved(s,"0,0",250)&&!modMoved(s,"1484,279",500)&&!modMoved(s,"1484,279",9000),"ustawianie okna przez program to nie ruch użytkownika");
+ ok(modMoved(s,"1490,279",9250)&&modMoved(s,"1484,279",9500),"ruch użytkownika włącza magnes na stałe")}
 if(fails){console.log(fails+" błędów");process.exit(1)}console.log("modwin OK");
