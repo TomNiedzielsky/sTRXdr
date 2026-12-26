@@ -66,6 +66,12 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   Zakres: 3.3.6–3.3.11 + PTT RTS/DTR (Hamlib) + SP9PG, IS0FVE. Przed publikacją bez próby na radiu (Tomek nie potwierdził punktów; 3.3.11 u niego działała). Instalator u Tomka: `5. Wersje testowe\3.4.0` i Dysk `sTRXdr/Wersje testowe/3.4.0`; części w koszu.
   **Czekamy na opinie:** PTT RTS (IC-725), WIDTH 4 kHz (FTDX101D), długi znak w FT8, SSTV na radiu. Panel statystyk: awarie liczone przy właściwej wersji (już na stronie).
   Następna budowa testowa = 3.4.2. Sposób wydania: tar w częściach po 6,5 MB przez Dysk → PC → Release jako szkic → publikacja; strona: `netlify` z `git archive`, `package.json` i `package-lock.json` skopiowane z `netlify/` do głównego folderu. Gradle przy 429: skrypt init z lustrem.
+- **DECYZJA TOMKA 26.12: zbieramy zmiany i budujemy dopiero, gdy będzie ich więcej** („a nie tak co sekundę nowa budowa”). Nie proponować budowy po każdej poprawce; każdą zmianę dopisywać do listy poniżej. Buduje się na słowo Tomka.
+  **LISTA ZMIAN DO 3.4.2 (w kodzie, po 3.4.1):**
+  1. Wygląd i język w nowym, pustym oknie wczytują się z pliku i nie są nadpisywane domyślnymi (`freshWin`).
+  2. Odczepiona zakładka otwiera się obok panelu i nie wraca sama (`modBeside`, `modMoved`).
+  3. Instrukcja PL/EN: pole z kawą w instalatorze jest domyślnie zaznaczone.
+  **Czeka na decyzję Tomka (nie w kodzie):** ptaszki AUDIO w dwóch oknach pokazują stary stan.
 - **3.4.1 – WERSJA TESTOWA (26.12, „Lista powodów pasuje, buduj 3.4.1”), tylko Windows, bez publikacji:** zakres: 3.4.0 + powód odinstalowania. Testy i `-race` OK. Komputer Tomka nie odpowiadał: części + `zloz-3.4.1.ps1` (składa, sprawdza, kopiuje cały instalator też na Dysk) na Dysku `sTRXdr/Wersje testowe/3.4.1`; po złożeniu części do kosza.
   Strona niewgrana, więc powód wybrany przy odinstalowaniu na razie nie zapisze się w panelu.
 - **Powód odinstalowania (prośba Tomka 26.12, listę zatwierdził) – ZROBIONE, w 3.4.1, strona NIEWGRANA:** pierwsze okno deinstalatora Windows (`instalator/powod.nsh`), 10 powodów, domyślnie „Nie chcę podawać powodu” = nic nie wychodzi. Wysyłany tylko powód i wersja, po potwierdzeniu odinstalowania; w panelu 2 nowe karty.
