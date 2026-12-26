@@ -116,6 +116,8 @@ const $=id=>document.getElementById(id);
 const DEF={lang:"pl",theme:"dark",peak:"10",avg:"4",auto:"1",lo:60,hi:200,palette:"sdr",wf:"1",step:"100",dxRange:"view",
   pkCol:"#38e8ff",pkDecay:8,cropKhz:300,pass:true,plan:true,center:true,glow:false,cpuSave:true,axisOff:0,bandMem:{},
   fMode:"ALL",fBand:"ALL",fNeeded:false,fAge:30,spotMode:true,side:"dx"};
+// nowy, pusty profil okna: czeka na ustawienia z pliku. Sprawdzane tu, bo moduły (np. psk.js) wołają save() już przy starcie.
+let freshWin=!localStorage.getItem("sTRXdr");
 let P=Object.assign({},DEF,JSON.parse(localStorage.getItem("sTRXdr")||"{}"));
 if(!P.glowV2){P.glow=false;P.glowV2=1} // poświata obciąża procesor (bez karty graficznej nawet 2×): raz wyłączona wszystkim, potem decyduje użytkownik
 if(!P.cpuV2){P.cpuSave=true;P.cpuV2=1} // „Oszczędzaj procesor”: raz włączone wszystkim (decyzja Tomka 24.12), potem decyduje użytkownik
@@ -132,7 +134,7 @@ window.fmtHM=fmtHM;
 function fmtYMD(d){if(!(d instanceof Date))d=new Date(d);return d.toISOString().slice(0,10)}
 function fmtDHM(d){return fmtYMD(d)+" "+fmtHM(d)}
 window.fmtYMD=fmtYMD;window.fmtDHM=fmtDHM;
-function save(){localStorage.setItem("sTRXdr",JSON.stringify(P));clearTimeout(prefsTimer);prefsTimer=setTimeout(()=>send({cmd:"prefs",ui:P}),1500)}
+function save(){localStorage.setItem("sTRXdr",JSON.stringify(P));clearTimeout(prefsTimer);prefsTimer=setTimeout(()=>{if(!freshWin)send({cmd:"prefs",ui:P})},1500)} // freshWin: domyślne nie mogą nadpisać pliku
 const L=()=>T[P.lang]||T.en; // 2.2.2: 9 języków (i18n.js), brakujący klucz → ENG (prototyp słownika)
 // 2.2.2: języki interfejsu – kod, nazwa własna; „ar” = od prawej do lewej (dir="rtl")
 const LANGS=[["pl","Polski"],["en","English"],["de","Deutsch"],["ar","العربية"],["ru","Русский"],["it","Italiano"],["fr","Français"],["es","Español"],["pt","Português"]];
@@ -581,16 +583,16 @@ function fillDisp(){$("pkDecay").value=P.pkDecay;$("optPass").checked=P.pass;$("
 for(const [id,key,typ] of [["pkDecay","pkDecay","n"],["optPass","pass","c"],["optPlan","plan","c"],["optCenter","center","c"],["optGlow","glow","c"]] ){
   $(id).addEventListener("change",e=>{P[key]=typ==="c"?e.target.checked:typ==="n"?(+e.target.value||0):e.target.value;save()})}
 let serverCfg=null;
-function applyConfig(c){serverCfg=c;fillCWPort();
+function applyConfig(c){const fresh=freshWin;freshWin=false;serverCfg=c;fillCWPort();
   $("catBaud").value=String((c.cat&&c.cat.baud)||38400);$("catStop").value=String((c.cat&&c.cat.stopBits)||2);$("catRts").checked=!!(c.cat&&c.cat.rts);$("catAuto").checked=!!(c.cat&&c.cat.autoConnect);
   if(c.cat&&c.cat.port)selectPort(c.cat.port);
   // ustawienia z pliku json (np. po zmianie przeglądarki) – zapis lokalny i jednorazowe przeładowanie, bez pętli
-  if((!c.ui||!Object.keys(c.ui).length)&&c.langHint&&!localStorage.getItem("sTRXdr")&&P.lang!==c.langHint){P.lang=c.langHint;save();if(window.applyLang)applyLang()}
+  if((!c.ui||!Object.keys(c.ui).length)&&c.langHint&&fresh&&P.lang!==c.langHint){P.lang=c.langHint;save();if(window.applyLang)applyLang()}
   // 2.0.0: ustawienia okna przeniesione z s710dr (serwer scalił je w config.ui) – raz nadpisują localStorage
   if(c.uiImport&&c.ui&&typeof c.ui==="object"&&localStorage.getItem("sTRXdr-uiImport")!==c.uiImport){localStorage.setItem("sTRXdr-uiImport",c.uiImport);
     const keep={};for(const k of ["aIn","aOut","txMic","txOut"])if(P[k]!=null&&P[k]!=="")keep[k]=P[k]; // t584: puste "" w oknie nie kasuje wyboru z pliku
     localStorage.setItem("sTRXdr",JSON.stringify(Object.assign({},DEF,c.ui,keep)));location.reload();return}
-  if(c.ui&&typeof c.ui==="object"&&!localStorage.getItem("sTRXdr")&&!sessionStorage.getItem("sTRXdr-cfg-loaded")){
+  if(c.ui&&typeof c.ui==="object"&&Object.keys(c.ui).length&&fresh&&!sessionStorage.getItem("sTRXdr-cfg-loaded")){
     sessionStorage.setItem("sTRXdr-cfg-loaded","1");
     localStorage.setItem("sTRXdr",JSON.stringify(Object.assign({},DEF,c.ui)));location.reload();return}
   // t584: nowy origin (inny port po zajętym 8712) albo wyczyszczone dane okna = puste localStorage, a wybór audio jest w pliku
