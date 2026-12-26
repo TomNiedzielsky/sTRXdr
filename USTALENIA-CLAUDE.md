@@ -62,14 +62,18 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **STAN 25.12 – TU ZACZNIJ:** PTT przez RTS/DTR (Hamlib) w kodzie, niezbudowane (wpis niżej); poza tym nic nie jest w toku, wszystko wypchnięte na `claude/amazing-gates-uh7sos`. `Version` = 3.3.11 (testowa), `main` = 3.3.5 (publiczna). Tomek ma 3.3.11 i 25.12 potwierdził: „wszystko działa” (bez wymieniania punktów; pytał o główne okno na 2. monitorze); kolega (FTDX101D) ma 3.3.9.
+- **3.4.0 – ZBUDOWANA 26.12 („budujemy 3.4 od razu, nie ma na co czekać” – wydanie jeszcze przed końcem świąt, bez testowej 3.3.12), NIEOPUBLIKOWANA, czeka na „OK” Tomka po jego próbie:**
+  komplet w `paczka/release-3.4.0` (Windows, Linux, macOS, Android, Wear, PDF PL/EN, źródła SDR, sumy, `opis.md`); testy, `-race` i testy strony OK, AppImage uruchomiony; na radiu niesprawdzona. Zakres: 3.3.11 + PTT RTS/DTR (Hamlib) + SP9PG, IS0FVE.
+  „Nowości” w instrukcjach, `strona/index.html` i `latest.json` gotowe w repo, strona niewgrana. PTT RTS/DTR opisane wszędzie jako niesprawdzone na prawdziwym radiu. Po „OK”: `main` + tag v3.4.0 → Release z PC Tomka → sprawdzić linki → Netlify → link do FB.
+  Każda zmiana w `src/` = przebudowa i nowe sumy w `latest.json`. Gradle przy 429: skrypt init z lustrem (przepis budowy).
+- **Stan 25.12 (przed budową 3.4.0):** `main` = 3.3.5 (publiczna). Tomek ma 3.3.11 i 25.12 potwierdził: „wszystko działa” (bez wymieniania punktów; pytał o główne okno na 2. monitorze); kolega (FTDX101D) ma 3.3.9.
   **Bez osobnego potwierdzenia Tomka (dopytać przed wydaniem):** SSTV (14,230 w trakcie obrazu, 40 m LSB, powrót filtra po wyłączeniu), pasek S i płynność (gałka, 3D, wskazówka) z „Oszczędzaj”, wyskakujące okna na dwóch monitorach, CAT kilka godzin, FT-710 (strojenie, emisja, PTT), FTDX101 WIDTH 3,5 i 4 kHz, długi znak w FT8.
   **Wydanie publiczne po świętach, tylko na słowo Tomka (wcześniej, gdy ktoś zgłosi awarię):** (1) zapytać o nowe kawy (SP9PG i IS0FVE dopisani 26.12); (2) nowy numer, wspólny dla Windows, Linux i macOS (wyższy niż 3.3.11 – ten numer ma już wersja testowa);
   (3) „Nowości” w instrukcjach + PDF; (4) pełne testy z `-race`; (5) Release, zaraz potem strona (`strona/` i `netlify/` razem) i link do odświeżenia podglądu FB. Szczegóły: `docs/WYDANIE.md` i wpis 3.3.6 niżej.
   `paczka/` nie jest w gicie, w nowej sesji może jej nie być.
 - **PTT przez RTS/DTR w radiach Hamlib („zrób PTT przez RTS”, 25.12; zgłoszenie IC-725, Hamlib 3014) – ZROBIONE na gałęzi roboczej, po 3.3.11, na prawdziwym radiu niesprawdzone:** Ustawienia → Radio → Inne radio (Hamlib) → „PTT (nadawanie)”: przez CAT (domyślnie, bez zmian) / RTS / DTR + port (pusty = ten sam co CAT).
   `hamlibptt.go`, zapis też w profilach, kluczowanie dalej tylko przez `ptt.go`. Sprawdzone z prawdziwym `rigctld` i udawanym IC-725: linia opada po połączeniu, puszczeniu PTT i rozłączeniu. Awaria programu: Windows – obiekt zadania, Linux/macOS – strażnik (`hamlibPTTGuard`). Linux: ok. 50 ms impulsu przy otwarciu portu (system, nie do obejścia).
-  **DECYZJA TOMKA 25.12: 3.3.12 budujemy później** (czekamy co najmniej do 26.12, może coś jeszcze do niej dojdzie); budowa dopiero na jego słowo.
+  3.3.12 nie było – weszło od razu do 3.4.0 (decyzja Tomka 26.12).
   **Przed wydaniem:** próba u zgłaszającego (Windows, COM3, 9600, RTS) na sztucznym obciążeniu; dopisać do „Nowości”.
 - **3.3.11 – WERSJA TESTOWA (25.12, „Buduj 3.3.11”), tylko Windows, bez publikacji:** zakres: 3.3.10 + główne okno wraca na swój monitor. Testy i `-race` OK. Zastępuje 3.3.10. Złożona u Tomka: `sTRXdr_AI\5. Wersje testowe\3.3.11`, cały instalator też na Dysku `sTRXdr/Wersje testowe/3.3.11`.
   **Prośba Tomka 25.12: po złożeniu kłaść cały instalator także na Dysk** (kopia z PC do `G:\Mój dysk\sTRXdr\Wersje testowe\X.Y.Z`).

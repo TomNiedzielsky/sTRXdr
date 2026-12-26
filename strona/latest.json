@@ -1,19 +1,19 @@
 {
-  "version": "3.3.5",
-  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.3.5-setup.exe",
-  "sha256": "d12bb08679f6fda21a5440ff039d4e9dbcad82233d3a2cf36931f2aa3e7f68bf",
+  "version": "3.4.0",
+  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.4.0-setup.exe",
+  "sha256": "591c5e113e79c9a6b0ef94548c675410931a700b5d6ce6271c4e5a04d0c1f2e0",
   "linux": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.3.5-x86_64.AppImage",
-    "sha256": "e03f2c50617767a42e756b2e95c2208d23f44499b093a27de39adeb791339549"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.4.0-x86_64.AppImage",
+    "sha256": "a2951c198fbd16d6894d4ae25694c9a69685410422083c76a6280fd8540e91b3"
   },
   "mac": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.3.5-macOS.zip",
-    "sha256": "2e463d553d14e1ac2d8e9e395e11335d230ede61ddb65c3be3333cb22e99919c"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.4.0-macOS.zip",
+    "sha256": "2da5adc77134f2da71f450ccdf426fa4d4d83768babaf5bc3e613673c3296138"
   },
   "android": {
-    "version": "3.3.5",
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.3.5.apk"
+    "version": "3.4.0",
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.4.0.apk"
   },
-  "date": "2026-12-23",
-  "notes": "Świąteczne S-metry (choinka, bałwan, sanie Mikołaja, sylwester); Auto RF Gain jednym kliknięciem; widmo FT-710 bez opóźnień po zminimalizowaniu; okna wracają na swój monitor i rozmiar; rotor przez Hamlib rotctld (nowość, jeszcze niesprawdzona na prawdziwym rotorze); lista kanałów CB; uruchamianie razem z systemem. / Christmas S-meters (tree, snowman, Santa's sleigh, New Year's Eve); one-click Auto RF Gain; FT-710 spectrum without delay after minimising; windows return to their monitor and size; rotor through Hamlib rotctld (new, not yet tested on a real rotor); CB channel list; start with the system."
+  "date": "2026-12-26",
+  "notes": "Usunięta przyczyna losowego zamykania się programu w Windows przy połączonym porcie COM – aktualizacja zalecana wszystkim; „Oszczędzaj procesor”; SSTV rozpoznaje tryb także bez nagłówka; PTT przez RTS/DTR w profilu Hamlib (jeszcze niesprawdzone na prawdziwym radiu); długie znaki w FT8/FT4 w całości; FTDX101: WIDTH do 4 kHz; okna wracają na swój monitor. / The cause of the program closing at random on Windows with a COM port connected has been removed – the update is recommended for everyone; \"Save CPU\"; SSTV detects the mode also without a header; PTT via RTS/DTR in the Hamlib profile (not yet tested on a real radio); long FT8/FT4 calls sent in full; FTDX101: WIDTH up to 4 kHz; windows return to their monitor."
 }

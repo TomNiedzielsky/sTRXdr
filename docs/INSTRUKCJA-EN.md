@@ -1,4 +1,4 @@
-# sTRXdr 3.3.5 — user manual
+# sTRXdr 3.4.0 — user manual
 
 **Console for Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 and Icom IC-7300, IC-7300MK2, IC-7610 transceivers (and others via Hamlib) · a program by SQ9TN**
 
@@ -6,7 +6,17 @@ Spectrum and waterfall (from the radio, an SDR or an S-meter sweep) with Peak Ho
 
 Items marked **“to be confirmed”** have to be checked on your radio — see the tester questionnaires (chapter 26). Contact the author: **sq9tn.cq@gmail.com** (also from the program: ⚙ Settings → Contact).
 
-**What is new in version 3.3.5** (details in the chapters in brackets):
+**What is new in version 3.4.0** (details in the chapters in brackets):
+
+- **Stability on Windows** — the cause of the program closing at random with a COM port connected has been removed. The update is recommended for everyone.
+- **Save CPU** — the spectrum, waterfall, 3D and S-meter are drawn about 30 times per second, so the program loads the computer much less. On from the start, can be switched off; **Glow** is now off by default (12.5).
+- **SSTV** — detects the mode also without a header (switched on mid-image), has a manual mode choice, and sets the filter and sideband in the radio by itself (17.4).
+- **PTT via the RTS or DTR line** — for radios in the Hamlib profile without PTT via CAT, e.g. IC-725. A new feature, not yet tested on a real radio — make the first test into a dummy load (4.6).
+- **FT8 / FT4** — long and special-event calls (e.g. SN100PZK) are sent in full in CQ, in the call and at the end of the contact (17.2).
+- **FTDX101** — WIDTH filter up to 4 kHz.
+- **Windows** — the main window, the S-meter and detached modules return to their monitor; Settings can be moved and remember their place and size (12.7).
+
+**What is new in version 3.3.5:**
 
 - **Christmas S-meters** — a Christmas tree, a snowman, Santa's sleigh and New Year's Eve; they appear by themselves from 1 December to 15 January, then your own style returns (10).
 - **Auto RF Gain** — a click on the **RF/SQL** label sets the RF gain to the noise level, another click restores the previous setting (11).
@@ -179,7 +189,7 @@ The two newer radios (FTDX101D, IC-7300) were programmed solely from the officia
 
 ## 3. Installation
 
-The program is installed **only with the installer** `sTRXdr-3.3.5-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
+The program is installed **only with the installer** `sTRXdr-3.4.0-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
 
 ### 3.1 Step by step
 
@@ -1681,9 +1691,9 @@ The Linux version has the same features as the Windows version (no beta label si
 
 ### 29.2 Running it
 
-1. Download `sTRXdr-3.3.5-x86_64.AppImage` from the program website (strxdr.netlify.app).
-2. Make the file executable: `chmod +x sTRXdr-3.3.5-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
-3. Run it: `./sTRXdr-3.3.5-x86_64.AppImage`. FUSE is not needed.
+1. Download `sTRXdr-3.4.0-x86_64.AppImage` from the program website (strxdr.netlify.app).
+2. Make the file executable: `chmod +x sTRXdr-3.4.0-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
+3. Run it: `./sTRXdr-3.4.0-x86_64.AppImage`. FUSE is not needed.
 4. Then as in chapter 4: choose the transceiver, ⚙ Settings → CAT (the port, e.g. `/dev/ttyUSB0`) and Audio.
 
 The program exits when you close its window.
@@ -1794,7 +1804,7 @@ The macOS version (no beta label since 3.2.0) is built the same way as the other
 
 ### 31.2 Installation
 
-1. Download `sTRXdr-3.3.5-macOS.zip` from the program website (strxdr.netlify.app).
+1. Download `sTRXdr-3.4.0-macOS.zip` from the program website (strxdr.netlify.app).
 2. Unzip it and drag **sTRXdr** to the **Applications** folder. The app has to be in Applications, not in Downloads — otherwise the built-in updater will not work.
 
 ### 31.3 First launch
