@@ -62,11 +62,13 @@ Page custom DigiPage
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW FinishShow
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE FinishLeave
 !insertmacro MUI_PAGE_FINISH
+UninstPage custom un.WhyPage ; dobrowolny powód odinstalowania (powod.nsh)
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 
 !insertmacro MUI_LANGUAGE "Polish"
 !insertmacro MUI_LANGUAGE "English"
+!include "powod.nsh"
 
 LangString WelTitle ${LANG_POLISH} "Instalacja sTRXdr ${VER}"
 LangString WelTitle ${LANG_ENGLISH} "sTRXdr ${VER} setup"
@@ -377,6 +379,7 @@ FunctionEnd
 
 Section "Uninstall"
   Call un.CloseApp
+  Call un.WhySend
   SetShellVarContext all
   Delete "$DESKTOP\sTRXdr.lnk"
   RMDir /r "$SMPROGRAMS\sTRXdr"

@@ -48,6 +48,9 @@ export const FILES = ["win", "linux", "mac", "android", "wear", PDF]
 // Klik w kawę (22.12.2026), gdzie: strona www, okno „słowo od autora”, przyciski w programie na komputerze, telefon.
 export const COFFEE = ["strona", "okno", "program", "telefon"]
 
+// Powód odinstalowania w Windows (26.12.2026): dobrowolny wybór w instalator/powod.nsh, zapis „powód~wersja”.
+export const BYE = ["crash", "radio", "connect", "hard", "slow", "missing", "app", "tried", "reinstall", "other"]
+
 // Źródło wejścia (19.12.2026): nazwa strony, z której ktoś przyszedł (document.referrer, sam host) → grupa.
 // „direct” = brak źródła (wpisany adres, zakładka, link z komunikatora/aplikacji, która go ukrywa); „-” = stara strona bez tej funkcji.
 const SRC: [RegExp, string][] = [
@@ -73,11 +76,12 @@ export function srcGroup(host: unknown): string {
 // Starsze klucze mają samo losowe UUID (cyfry szesnastkowe, nigdy „h”), więc odczyt daje dla nich godzinę -1.
 const hourTag = (d: Date) => "h" + String(d.getUTCHours()).padStart(2, "0") + "-"
 
-export function hitKey(kind: unknown, file: unknown, cc: unknown, now: Date, rnd: string): string | null {
+export function hitKey(kind: unknown, file: unknown, cc: unknown, now: Date, rnd: string, ver?: unknown): string | null {
   const tail = `${country(cc)}/${hourTag(now)}${rnd}`
   if (kind === "visit") return `web/${day(now)}/visit/${srcGroup(file)}/${tail}`
   if (kind === "dl" && FILES.includes(String(file))) return `web/${day(now)}/dl/${file}/${tail}`
   if (kind === "coffee" && COFFEE.includes(String(file))) return `web/${day(now)}/coffee/${file}/${tail}`
+  if (kind === "bye" && BYE.includes(String(file))) return `web/${day(now)}/bye/${file}~${clean(ver, 16) || "-"}/${tail}`
   return null
 }
 

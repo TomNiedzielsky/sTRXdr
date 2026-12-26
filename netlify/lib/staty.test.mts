@@ -1,7 +1,8 @@
 // Testy reguł statystyk (node --test). Uruchamianie: node --test netlify/lib/staty.test.mts
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { appKey, parseAppKey, hitKey, parseHitKey, srcGroup } from "./staty.mts"
+import { readFileSync } from "node:fs"
+import { BYE, appKey, parseAppKey, hitKey, parseHitKey, srcGroup } from "./staty.mts"
 
 const now = new Date("2026-12-17T10:00:00Z")
 const id = "0123456789abcdef0123456789abcdef"
@@ -64,4 +65,22 @@ test("godzina w kluczu (UTC), odczyt w czasie polskim; stare klucze bez godziny"
   const n = parseHitKey("web/2026-12-18/dl/win/PL/h23-x") // u nas już po północy
   assert.deepEqual([n.day, n.hour], ["2026-12-19", 0])
   assert.ok(appKey({ id }, "PL", new Date("2026-12-18T23:30:00Z"))!.startsWith("app/2026-12-19/"))
+})
+
+test("powód odinstalowania → klucz; złe dane odrzucone albo wyczyszczone", () => {
+  assert.equal(hitKey("bye", "crash", "PL", now, "r", "3.4.1"), "web/2026-12-17/bye/crash~3.4.1/PL/h10-r")
+  assert.equal(hitKey("bye", "crash", "PL", now, "r"), "web/2026-12-17/bye/crash~-/PL/h10-r")
+  assert.equal(hitKey("bye", "", "PL", now, "r", "3.4.1"), null)
+  assert.equal(hitKey("bye", "cokolwiek", "PL", now, "r", "3.4.1"), null)
+  const k = hitKey("bye", "other", "PL", now, "r", "../a~b/c")!
+  assert.deepEqual([k.split("/").length, k.split("~").length], [6, 2], k)
+})
+
+test("te same powody w deinstalatorze, na serwerze i w panelu", () => {
+  const read = (p: string) => readFileSync(new URL("../../" + p, import.meta.url), "utf8")
+  const nsh = [...read("instalator/powod.nsh").matchAll(/insertmacro WhyOpt \d+ Why_(\w+) "(\w+)"/g)]
+  assert.deepEqual(nsh.map((m) => m[2]), BYE)
+  for (const m of nsh) assert.equal(m[1], m[2])
+  const panel = /const POWOD=\{(.*)\};/.exec(read("strona/staty/index.html"))![1]
+  assert.deepEqual([...panel.matchAll(/(\w+):"/g)].map((m) => m[1]), BYE)
 })

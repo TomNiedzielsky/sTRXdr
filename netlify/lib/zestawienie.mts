@@ -29,6 +29,7 @@ export function summarize(appKeys: string[], webKeys: string[], days: string[]) 
   const dls = hits.filter((h) => h.kind === "dl" && h.file !== PDF) // programy
   const pdfs = hits.filter((h) => h.kind === "dl" && h.file === PDF) // instrukcje
   const coffee = hits.filter((h) => h.kind === "coffee")
+  const bye = hits.filter((h) => h.kind === "bye").map((h) => h.file.split("~")) // [powód, wersja]
 
   return {
     days,
@@ -53,6 +54,8 @@ export function summarize(appKeys: string[], webKeys: string[], days: string[]) 
       coffeeDaily: days.map((d) => coffee.filter((h) => h.day === d).length),
       coffeePlace: tally(coffee.map((h) => h.file)),
       coffeeCountry: tally(coffee.map((h) => h.country)),
+      byeWhy: tally(bye.map((b) => b[0])),
+      byeVer: tally(bye.map((b) => b[1])),
     },
   }
 }

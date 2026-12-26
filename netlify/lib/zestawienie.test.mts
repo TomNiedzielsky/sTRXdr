@@ -73,3 +73,12 @@ test("sumy zgadzają się wszędzie: dni, pliki, kraje, godziny + bez godziny; P
   assert.equal(sum(w.pdfDaily), 1)
   assert.deepEqual([w.dlDaily.at(-1), w.visitsDaily.at(-1)], [sum(h.today.dl), sum(h.today.visits)]) // „dziś” to samo w obu miejscach
 })
+
+test("powody odinstalowania: liczone osobno, bez wpływu na wejścia i pobrania", () => {
+  const days = lastDays("2026-12-27", 7)
+  const web = ["web/2026-12-27/bye/crash~3.4.1/PL/h10-a", "web/2026-12-26/bye/crash~3.5.0/DE/h10-b", "web/2026-12-26/bye/radio~3.5.0/US/h10-c"]
+  const w = summarize([], web, days).web
+  assert.deepEqual(w.byeWhy, [["crash", 2], ["radio", 1]])
+  assert.deepEqual(w.byeVer, [["3.5.0", 2], ["3.4.1", 1]])
+  assert.deepEqual([w.visitsDaily.at(-1), w.dlDaily.at(-1), hourly(web, days, new Date("2026-12-27T12:00:00Z")).all.visits[11]], [0, 0, 0])
+})

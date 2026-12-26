@@ -94,6 +94,8 @@ pre{white-space:pre-wrap;background:#0b0e12;border:1px solid var(--line);border-
     <div class="card"><h2>Kraj („Pobierz” program)</h2><div id="tDc"></div></div>
     <div class="card"><h2>☕ Kawa – gdzie kliknięto</h2><div id="tCp"></div><p class="mut small">Kliknięcie = ktoś otworzył stronę z kawą, nie wpłata. Z programu liczone od 3.3, tylko przy włączonych statystykach.</p></div>
     <div class="card"><h2>☕ Kawa – kraj</h2><div id="tCc"></div></div>
+    <div class="card"><h2>Powody odinstalowania (Windows)</h2><div id="tBw"></div><p class="mut small">Tylko odpowiedzi osób, które same wybrały powód. To nie jest liczba wszystkich odinstalowań.</p></div>
+    <div class="card"><h2>Odinstalowana wersja</h2><div id="tBv"></div></div>
     <div class="card wide"><h2>Pobrania z GitHub Releases (od początku)</h2><div id="tGh"></div></div>
   </div>
   <p class="mut small">Dane anonimowe: losowy numer instalacji, wersja, system, model radia, kraj (kod), znacznik awarii.
@@ -113,6 +115,7 @@ const OS={windows:"Windows",linux:"Linux",darwin:"macOS",android:"Android"};
 const sys=o=>{const[a,b]=String(o).split("_");return (OS[a]||a)+(b?" ("+b+")":"")};
 const ZRODLO={direct:"bezpośrednio (adres, zakładka, komunikator)",facebook:"Facebook / Messenger / Instagram",google:"Google",youtube:"YouTube",reddit:"Reddit",qrz:"QRZ.com",eham:"eHam",wyszukiwarka:"inna wyszukiwarka",github:"GitHub",strona:"z własnej strony"};
 const KAWA={strona:"strona www",okno:"okno z kawą w programie",program:"przyciski w programie",telefon:"telefon"};
+const POWOD={crash:"zawiesza się lub działa niestabilnie",radio:"nie obsługuje mojego radia",connect:"nie udało się połączyć z radiem",hard:"zbyt skomplikowany",slow:"za bardzo obciąża komputer",missing:"brakuje potrzebnej funkcji",app:"wolę inny program",tried:"tylko wypróbowanie",reinstall:"ponowna instalacja / inny komputer",other:"inny powód"};
 const PLIK={win:"Windows",linux:"Linux",mac:"macOS",android:"Android",wear:"Wear OS",pdf:"Instrukcja PDF"};
 
 // tabela z poziomym paskiem (wartość + udział)
@@ -134,6 +137,7 @@ function render(d){
   table("tVer",d.app.version);table("tRadio",d.app.radio,radio);table("tOs",d.app.os,sys);table("tCountry",d.app.country,kraj);table("tCrash",d.app.crashes);
   table("tFile",d.web.dlFile,f=>PLIK[f]||f,1);table("tSrc",d.web.visitSrc||[],z=>ZRODLO[z]||z,1);table("tVc",d.web.visitCountry,kraj,1);table("tDc",d.web.dlCountry,kraj,1);
   table("tCp",d.web.coffeePlace||[],m=>KAWA[m]||m,1);table("tCc",d.web.coffeeCountry||[],kraj,1);
+  table("tBw",d.web.byeWhy||[],p=>POWOD[p]||p);table("tBv",d.web.byeVer||[]);
   $("nPdf").textContent=`Razem ${dl}. Instrukcje PDF osobno: ${pdf}.`;
   $("nSrc").textContent=d.web.noSrc?`Bez zapisanego źródła (sprzed 19.12.2026): ${d.web.noSrc} z ${visits}.`:"";
   renderGrowth(d);renderDaily(d);renderHours(d);
