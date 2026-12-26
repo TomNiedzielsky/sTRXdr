@@ -201,7 +201,7 @@ The program is installed **only with the installer** `sTRXdr-3.4.0-setup.exe`. D
 6. **Default radio:** FT-710 / FTDX101D / IC-7300. This is only the starting value — you change it later in the program (⚙ Settings → Radio, chapter 4.3).
 7. **Transmit safety:** the installer requires ticking **two boxes**: that you will set the radio **TOT** (Time-Out Timer, chapter 5), and that before transmitting from the program you will check the antenna and SWR. Until then Next is disabled. On an update the question appears only once.
 8. **FTDI drivers** (only if you chose the FT-710, see 3.3).
-9. **Install** → at the end you can start the program right away (first-run wizard). “Buy the author a coffee” is unticked by default.
+9. **Install** → at the end you can start the program right away (first-run wizard). “Buy the author a coffee” is ticked by default: “Finish” opens the coffee page. You can untick it.
 
 ### 3.2 Update and uninstall
 

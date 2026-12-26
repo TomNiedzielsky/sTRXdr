@@ -201,7 +201,7 @@ Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.4.0-setup.exe`. Pl
 6. **Radio domyślne:** FT-710 / FTDX101D / IC-7300. To tylko wartość startowa — później zmienisz ją w programie (⚙ Ustawienia → Radio, rozdział 4.3).
 7. **Bezpieczeństwo nadawania:** instalator wymaga zaznaczenia **dwóch pól**: że ustawisz w radiu **TOT** (Time-Out Timer, rozdział 5) oraz że przed nadawaniem z programu sprawdzisz antenę i SWR. Bez tego przycisk Dalej jest nieaktywny. Przy aktualizacji pytanie pojawia się tylko raz.
 8. **Sterowniki FTDI** (tylko jeśli wybrałeś FT-710, patrz 3.3).
-9. **Instalacja** → na końcu możesz od razu uruchomić program (kreator pierwszego uruchomienia). Pole „Kup kawę autorowi” jest domyślnie odznaczone.
+9. **Instalacja** → na końcu możesz od razu uruchomić program (kreator pierwszego uruchomienia). Pole „Kup kawę autorowi” jest domyślnie zaznaczone: po „Zakończ” otworzy się strona z kawą. Możesz je odznaczyć.
 
 ### 3.2 Aktualizacja i odinstalowanie
 
