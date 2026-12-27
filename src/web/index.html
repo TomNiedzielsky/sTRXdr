@@ -412,7 +412,7 @@
         <label class="chk"><input type="checkbox" id="rdVctMain"> <span data-i="rdVctMain">VC TUNE MAIN włączony</span></label>
         <label class="chk"><input type="checkbox" id="rdVctSub"> <span data-i="rdVctSub">VC TUNE SUB włączony</span></label>
       </div>
-      <label><span data-i="rdScope">Widmo i wodospad</span><span class="ctl"><select id="rdScope"><option value="builtin" data-i="rdScB">Wbudowane w radiu</option><option value="sdr" data-i="rdScS">Zewnętrzny SDR (rtl_tcp)</option><option value="sweep" data-i="rdScW">Sweep S-metrem</option><option value="none" data-i="rdScN">Bez widma</option></select></span></label>
+      <label><span data-i="rdScope">Widmo i wodospad</span><span class="ctl"><select id="rdScope"><option value="builtin" data-i="rdScB">Wbudowane w radiu</option><option value="sdr" data-i="rdScS">Zewnętrzny SDR (rtl_tcp)</option><option value="acc" data-i="rdScA">Płytka na gnieździe ACC (ESP32 / STM32 / RP2040)</option><option value="sweep" data-i="rdScW">Sweep S-metrem</option><option value="none" data-i="rdScN">Bez widma</option></select></span></label>
       <p class="hint" id="rdScopeInfo"></p>
       <div id="rdSdr" class="subform">
         <label class="chk"><input type="checkbox" id="rdExt"> <span data-i="rdExt">Zewnętrzny serwer rtl_tcp (zamiast dołączonego do sTRXdr)</span></label>
@@ -426,6 +426,11 @@
         <div class="row"><span class="lbl" data-i="rdDrv">Sterowniki i serwery</span><button class="btn sm" data-url="https://www.rtl-sdr.com/qsg">RTL-SDR Quick Start</button><button class="btn sm" data-url="https://zadig.akeo.ie/">Zadig</button><button class="btn sm" data-url="https://osmocom.org/projects/rtl-sdr/wiki">rtl_tcp (Osmocom)</button><button class="btn sm" data-url="https://www.sdrplay.com/downloads/">SDRplay API</button><button class="btn sm" data-url="https://github.com/SDRplay/RSPTCPServer">rsp_tcp (RSP1B)</button></div>
         <p class="hint" data-i="rdSdrH">RTL-SDR: sTRXdr sam uruchamia dołączony rtl_tcp.</p>
         <p class="hint warnh" id="rdIoInfo"></p>
+      </div>
+      <div id="rdAcc" class="subform">
+        <label><span data-i="accBoard">Płytka i jej program</span><span class="ctl"><select id="rdAccBoard"><option value="mm5agm">ESP32-S3 – MM5AGM (Yaesu_ACC_Spectrum)</option><option value="hub">ESP32-S3 / STM32 – SLTPLAN (FTDX10_WF_HUB)</option><option value="rp2040">RP2040 – rysiekuk (FTDX10_RP2040_SPI_USB)</option></select></span></label>
+        <label><span data-i="accPort">Port USB płytki</span><span class="ctl"><select id="rdAccPort" class="ell"></select><button class="btn sm" id="rdAccRef" type="button" data-ti="refresh">↻</button></span></label>
+        <p class="hint" data-i="accH">Uwaga: na pinie 8 gniazda ACC jest 13,8 V.</p>
       </div>
       <div id="rdSweep" class="subform">
         <label style="display:none"><span data-i="rdSwSpan">Zakres sweepu</span><span class="ctl"><select id="rdSwSpan"><option value="20000">20 kHz</option><option value="50000" selected>50 kHz</option><option value="100000">100 kHz</option><option value="200000">200 kHz</option></select> <span data-i="rdSwStep">krok</span> <select id="rdSwStep"><option value="250">250 Hz</option><option value="500">500 Hz</option><option value="1000" selected>1 kHz</option><option value="2500">2,5 kHz</option><option value="5000">5 kHz</option></select></span></label>
@@ -738,6 +743,7 @@
 <script src="blackbox.js"></script>
 <script src="bbplayer.js"></script>
 <script src="zestawy.js"></script>
+<script src="accui.js"></script>
 <script src="radio.js"></script>
 <script src="rigprof.js"></script>
 <script src="sdrwiz.js"></script>

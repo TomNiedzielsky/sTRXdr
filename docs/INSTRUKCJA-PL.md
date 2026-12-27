@@ -170,7 +170,7 @@ Wspólne funkcje: duże widmo i wodospad z Peak Hold, wirtualne pokrętło VFO, 
 
 Dwa radia (FTDX101D, IC-7300) zostały oprogramowane wyłącznie na podstawie oficjalnych instrukcji Yaesu i Icom — autor nie ma ich do dyspozycji, więc **pewne rzeczy trzeba potwierdzić na Twoim radiu**. Są one w tej instrukcji oznaczone **„do potwierdzenia”**, a w pliku z pytaniami dla testera (rozdział 26) mają osobne pozycje. Program działa na Windows 10 / 11 (64-bit), a także na Linuksie x86_64 (rozdział 29) i na macOS (rozdział 31); do pracy zdalnej są aplikacje na Androida, Android Auto i Wear OS (rozdział 30).
 
-**Czego program nie robi:** nie ma JS8, nie ma sterowania przez kabel ACC / SCU-LAN10 (FTDX101D — tylko szkielet, patrz rozdział 23), nie wysyła niczego do klastra DX, nie nadaje nic bez Twojej zgody w ustawieniach.
+**Czego program nie robi:** nie ma JS8, nie ma sterowania przez kabel ACC / SCU-LAN10 (z ACC tylko odbiór widma w FTDX10: 12.8), nie wysyła niczego do klastra DX, nie nadaje nic bez Twojej zgody w ustawieniach.
 
 **Różnice względem s710dr:** s710dr to wcześniejszy program tylko dla FT-710. sTRXdr ma wybór radia, FT8 z nową obsługą Auto TX i watchdoga, nowe moduły (PSK31, SSTV, FM 10 m), źródła widma SDR i przemiatanie oraz tryb **klient / serwer**. Szczegóły importu ustawień z s710dr: rozdział 4.4.
 
@@ -316,7 +316,7 @@ Rozmiar elementów: ⚙ Ustawienia → Wygląd → **Skala interfejsu** i **Szer
 
 Modele **FTDX10, FTDX3000, FT-891, IC-7300MK2 i IC-7610** są od wersji 3.2.0 pełnoprawnie obsługiwane (wcześniej jako beta): komendy pochodzą z oficjalnych instrukcji CAT / CI-V producenta. Gdyby coś działało inaczej niż w radiu — zgłoś to (24.2), poprawki trafiają do kolejnych wersji.
 
-- **FTDX10** — radio testowe. Nie wysyła widma przez USB; widmo i wodospad uzyskasz z **zewnętrznego SDR** (np. po dołożeniu sprzętowego wyjścia IF), z **przemiatania S-metrem** albo bez widma. CAT: 38400, Enhanced COM.
+- **FTDX10** — radio testowe. Nie wysyła widma przez USB; widmo i wodospad uzyskasz przez **płytkę na gnieździe ACC** (12.8), z **zewnętrznego SDR** (np. po dołożeniu sprzętowego wyjścia IF), z **przemiatania S-metrem** albo bez widma. CAT: 38400, Enhanced COM.
 - **FTDX3000** — CAT przez USB (Enhanced COM); widmo z zewnętrznego SDR (radio ma wyjście IF / RX OUT) albo przemiatanie S-metrem.
 - **FT-891** — CAT przez USB (Enhanced COM; w radiu menu 05-06 CAT RATE = 38400, 05-08 CAT RTS = ENABLE): częstotliwość, emisja, moc, PTT, mierniki, NB/DNR/DNF/NAR, AGC, IPO/AMP, ATT. USB w FT-891 nie ma karty dźwiękowej — do FT8/PSK/SSTV dźwięk przez gniazdo DATA i osobny interfejs audio. Bez widma z radia (zewnętrzny SDR albo przemiatanie S-metrem). Komendy, które w FT-891 działają inaczej niż w FT-710 (np. WIDTH, SHIFT, CLAR), program blokuje.
 - **IC-7300MK2** — CI-V, domyślny adres **B6h**; widmo z radia (CI-V 27). Połączenie przez USB-C: w radiu nie ustawia się prędkości (menu CI-V Baud Rate dotyczy tylko gniazda REMOTE), w programie zostaw 115200; port = CI-V radia (USB A).
@@ -526,6 +526,7 @@ Filtry programu (NR AI, BPF, ANF…) są w zakładce **AUDIO** — nie dublują 
 | Źródło | Co to jest | Dla kogo |
 |---|---|---|
 | **Wbudowane w radiu** | widmo z samego radia | FT-710 (układ FT4222, USB) i IC-7300 (CI-V, komenda 27) |
+| **Płytka na gnieździe ACC** | widmo z samego radia przez małą płytkę ESP32 / STM32 / RP2040 na USB (12.8) | FTDX10 |
 | **Zewnętrzny SDR (rtl_tcp)** | odbiornik SDR podłączony do komputera; program łączy się z serwerem *rtl_tcp* | każde radio; **jedyna droga do prawdziwego widma na FTDX101D** |
 | **Sweep S-metrem** | program przestraja radio po kolei i czyta S-metr | każde radio; działa zawsze, ale **przerywa odsłuch na czas przebiegu** |
 | **Bez widma** | wyłączone | każde radio |
@@ -540,7 +541,7 @@ W radiu: **CI-V USB Port = Unlink from [REMOTE]** i **CI-V USB Baud Rate = 11520
 
 ### 12.3 FTDX101D — brak widma po USB
 
-FTDX101D **nie wysyła danych widma przez USB ani CAT**. Dane widma ma tylko magistrala SPI w gnieździe ACC dla zewnętrznego modułu SCU-LAN10 — sTRXdr 3.0.3 tego nie obsługuje (jest tylko szkielet kodu i opis w dokumentacji projektu). Masz dwie drogi:
+FTDX101D **nie wysyła danych widma przez USB ani CAT**. Dane widma ma tylko magistrala SPI w gnieździe ACC dla zewnętrznego modułu SCU-LAN10 — sTRXdr tego nie obsługuje w FTDX101D (w FTDX10 tak, przez płytkę: 12.8). Masz dwie drogi:
 
 **A. Zewnętrzny SDR** — prawdziwe widmo i wodospad, **krok po kroku:**
 
@@ -727,6 +728,26 @@ Krócej: po wrzuceniu pliku wróć do programu — nowy plik zaznaczy się sam n
 - **S-metr:** przycisk **⧉** obok S-metra otwiera duży S-metr z linijką S i wskaźnikami PO, SWR, ALC i COMP w osobnym oknie — na przykład na drugim monitorze, **⛶** = pełny ekran. Okno zawsze trzyma proporcje miernika: gdy zmienisz jego szerokość albo wysokość, drugi wymiar dopasuje się sam. S-metr w programie zostaje na swoim miejscu. Kliknięcie w tarczę zmienia jej styl, ponowne kliknięcie ⧉ zamyka okno.
 - **Okna modułów nie grają, nie słuchają mikrofonu i nie nadają.** Dźwięk zostaje w głównym oknie, także gdy AUDIO jest w osobnym oknie (suwaki i mierniki działają normalnie). Ustawienia zmienione w jednym oknie od razu widać w drugim.
 - **Zapamiętanie:** program pamięta, które okna były odczepione i gdzie stały. Po ponownym uruchomieniu otwiera je w tych samych miejscach (okno, które wypełniało cały monitor, znów go wypełni, także główne okno programu, które wraca na ten sam monitor; pełnego ekranu nie przywraca, włącz go przyciskiem ⛶). Przy pierwszym odczepieniu na komputerze z kilkoma monitorami Chrome może zapytać o **zarządzanie oknami**: kliknij „Zezwól”, wtedy okna wracają też na drugi monitor. Zamknięcie głównego okna zamyka wszystkie okna modułów.
+
+### 12.8 FTDX10 — widmo z radia przez płytkę w gnieździe ACC
+
+FTDX10 nie wysyła widma przez USB, ale podaje je na gnieździe **ACC** (13-pin DIN z tyłu radia). Mała płytka za kilkadziesiąt złotych odbiera te dane i przekazuje je do komputera przez drugi kabel USB. Program tylko **czyta** z płytki; CAT, dźwięk i nadawanie działają dalej przez zwykły kabel USB radia.
+
+**Nowa funkcja:** sprawdzona na nagraniach z prawdziwych FTDX10, jeszcze nie na żywym radiu. Uwagi mile widziane.
+
+| W programie wybierz | Płytka | Program płytki (autor) |
+|---|---|---|
+| **ESP32-S3 – MM5AGM** | ESP32-S3 DevKitC-1 | github.com/mm5agm/Yaesu_ACC_Spectrum |
+| **ESP32-S3 / STM32 – SLTPLAN** | ESP32-S3 albo STM32F103 | github.com/SLTPLAN/FTDX10_WF_HUB |
+| **RP2040 – rysiekuk** | RP2040-Zero | github.com/rysiekuk/FTDX10_RP2040_SPI_USB |
+
+1. **Płytka i kabel.** Schemat połączeń i program do wgrania są na stronie autora płytki. Sam wybór płytki w sTRXdr niczego do niej nie wgrywa.
+2. **Uwaga na gniazdo ACC:** na pinie **8** jest **13,8 V**, a piny **9 i 10** włączają nadawanie — nie podłączaj ich. Kabel łącz przy wyłączonym radiu. Robisz to na własną odpowiedzialność.
+3. **USB.** Podłącz płytkę do komputera. Gdy ma dwa gniazda USB, użyj tego z danymi (w ESP32-S3 opisane „USB”, nie „COM”).
+4. **W programie:** ⚙ Ustawienia → Radio → Radio = **FTDX10**, Widmo i wodospad = **Płytka na gnieździe ACC**, potem **Płytka i jej program** oraz **Port USB płytki** (↻ odświeża listę) → **Zapisz i zastosuj**. Portów radia (CP210x) na liście nie ma i program ich nie otworzy.
+5. **Zakres** ustawisz przyciskami SPAN i CENTER / FIX w programie (przez CAT) albo w radiu.
+
+Gdy nie ma widma, program pisze, co sprawdzić: „płytka nic nie wysyła” — radio włączone, kabel, gniazdo USB; „dane w innym formacie” — wybrana jest inna płytka niż podłączona.
 
 ## 13. Panel boczny
 
@@ -1287,7 +1308,7 @@ Program ukrywa w interfejsie funkcje, których dane radio nie ma lub których ni
 | Obszar | FTDX10 | FTDX3000 | IC-7300MK2 | IC-7610 | Hamlib |
 |---|---|---|---|---|---|
 | Połączenie | CAT, 38400, Enhanced COM | CAT, Enhanced COM | CI-V, adres B6h | CI-V, adres 98h | rigctld (własny lub host:port) |
-| Widmo | **brak po USB** — zewnętrzny SDR (np. sprzętowe wyjście IF) / sweep | zewnętrzny SDR (IF / RX OUT) / sweep | z radia (CI-V 27) | z radia (CI-V 27) | brak — SDR / sweep |
+| Widmo | **brak po USB** — płytka na gnieździe ACC (12.8) / zewnętrzny SDR (np. sprzętowe wyjście IF) / sweep | zewnętrzny SDR (IF / RX OUT) / sweep | z radia (CI-V 27) | z radia (CI-V 27) | brak — SDR / sweep |
 | Uwagi | radio testowe | bez komend BS02 / SS / EX | — | ATT 6/12/18 dB | VFO-A, emisja, PTT, moc, S-metr |
 
 Wspólne ograniczenia:

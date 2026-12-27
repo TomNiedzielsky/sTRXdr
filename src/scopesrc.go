@@ -27,7 +27,7 @@ import (
 // "none" = widmo wyłączone, ale to nadal praca z radiem (FTDX101D bez widma po USB, albo wybór użytkownika).
 func realSource(name string) bool {
 	switch name {
-	case "radio", "icscope", "sdr", "sweep", "none":
+	case "radio", "icscope", "sdr", "sweep", "none", "acc":
 		return true
 	}
 	return false
@@ -47,6 +47,8 @@ func scopeSource() Source {
 	switch c.Radio.Scope {
 	case "sdr":
 		return SDRSource{}
+	case "acc":
+		return AccSource{}
 	case "sweep":
 		return SweepSource{}
 	case "none":

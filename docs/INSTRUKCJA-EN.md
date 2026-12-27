@@ -170,7 +170,7 @@ Common features: a large spectrum and waterfall with Peak Hold, a virtual VFO kn
 
 The two newer radios (FTDX101D, IC-7300) were programmed solely from the official Yaesu and Icom manuals — the author does not have them at hand, so **some things have to be confirmed on your radio**. They are marked **“to be confirmed”** in this manual and have separate items in the tester questionnaire (chapter 26). The program runs on Windows 10 / 11 (64-bit) and also on Linux x86_64 (chapter 29) and on macOS (chapter 31); for remote operation there are apps for Android, Android Auto and Wear OS (chapter 30).
 
-**What the program does not do:** no JS8, no control through the ACC cable / SCU-LAN10 (FTDX101D — only a code skeleton, see chapter 23), it sends nothing to the DX cluster, and it transmits nothing without your consent in the settings.
+**What the program does not do:** no JS8, no control through the ACC cable / SCU-LAN10 (from ACC only the FTDX10 spectrum is received: 12.8), it sends nothing to the DX cluster, and it transmits nothing without your consent in the settings.
 
 **Differences from s710dr:** s710dr was an earlier program for the FT-710 only. sTRXdr adds radio selection, FT8 with the new Auto TX and watchdog behaviour, new modules (PSK31, SSTV, FM 10 m), SDR spectrum sources and sweep, and the **client / server** mode. Importing s710dr settings: chapter 4.4.
 
@@ -316,7 +316,7 @@ Element size: ⚙ Settings → Appearance → **Interface scale** and **Side pan
 
 **FTDX10, FTDX3000, FT-891, IC-7300MK2 and IC-7610** are fully supported since version 3.2.0 (earlier as beta): commands come from the manufacturer's official CAT / CI-V manuals. If anything behaves differently from the radio, please report it (24.2); fixes go into the next versions.
 
-- **FTDX10** — test radio. It sends no spectrum over USB; get spectrum and waterfall from an **external SDR** (e.g. after adding a hardware IF output), from the **S-meter sweep**, or run without spectrum. CAT: 38400, Enhanced COM.
+- **FTDX10** — test radio. It sends no spectrum over USB; get spectrum and waterfall through a **board on the ACC socket** (12.8), from an **external SDR** (e.g. after adding a hardware IF output), from the **S-meter sweep**, or run without spectrum. CAT: 38400, Enhanced COM.
 - **FTDX3000** — CAT over USB (Enhanced COM); spectrum from an external SDR (the radio has IF / RX OUT) or the S-meter sweep.
 - **FT-891** — CAT over USB (Enhanced COM; in the radio menu 05-06 CAT RATE = 38400, 05-08 CAT RTS = ENABLE): frequency, mode, power, PTT, meters, NB/DNR/DNF/NAR, AGC, IPO/AMP, ATT. The FT-891 has no USB sound card — for FT8/PSK/SSTV, audio goes through the DATA jack and a separate audio interface. No spectrum from the radio (external SDR or the S-meter sweep). Commands that work differently on the FT-891 than on the FT-710 (e.g. WIDTH, SHIFT, CLAR) are blocked.
 - **IC-7300MK2** — CI-V, default address **B6h**; spectrum from the radio (CI-V 27). Connected over USB-C: there is no baud rate to set in the radio (the CI-V Baud Rate menu applies only to the REMOTE jack); leave 115200 in the program; port = the radio's CI-V port (USB A).
@@ -526,6 +526,7 @@ Choose the spectrum source in ⚙ Settings → **Radio → Spectrum and waterfal
 | Source | What it is | For whom |
 |---|---|---|
 | **Built into the radio** | the spectrum from the radio itself | FT-710 (FT4222 chip, USB) and IC-7300 (CI-V, command 27) |
+| **Board on the ACC socket** | the spectrum from the radio itself through a small ESP32 / STM32 / RP2040 board on USB (12.8) | FTDX10 |
 | **External SDR (rtl_tcp)** | an SDR receiver connected to the computer; the program connects to an *rtl_tcp* server | any radio; **the only way to a real spectrum on the FTDX101D** |
 | **S-meter sweep** | the program retunes the radio step by step and reads the S-meter | any radio; always works, but **interrupts listening during a pass** |
 | **No spectrum** | switched off | any radio |
@@ -540,7 +541,7 @@ In the radio: **CI-V USB Port = Unlink from [REMOTE]** and **CI-V USB Baud Rate 
 
 ### 12.3 FTDX101D — no spectrum over USB
 
-The FTDX101D **does not send spectrum data over USB or CAT**. The spectrum data exist only on the SPI bus in the ACC jack for the external SCU-LAN10 module — sTRXdr 3.0.3 does not support that (there is only a code skeleton and a description in the project documentation). You have two ways:
+The FTDX101D **does not send spectrum data over USB or CAT**. The spectrum data exist only on the SPI bus in the ACC jack for the external SCU-LAN10 module — sTRXdr does not support that on the FTDX101D (on the FTDX10 it does, through a board: 12.8). You have two ways:
 
 **A. External SDR** — a real spectrum and waterfall, **step by step:**
 
@@ -727,6 +728,26 @@ Shorter: after copying the file, go back to the program — the new file selects
 - **S-meter:** the **⧉** button next to the S-meter opens a large S-meter with the S bar and the PO, SWR, ALC and COMP meters in a separate window — for example on a second monitor, **⛶** = full screen. The window always keeps the proportions of the meter: when you change its width or height, the other one follows. The S-meter in the program stays in place. Clicking the dial changes its style, clicking ⧉ again closes the window.
 - **Module windows do not play audio, use the microphone or transmit.** Audio stays in the main window, also when AUDIO is in a separate window (its sliders and meters work as usual). Settings changed in one window show up in the other at once.
 - **Remembered layout:** the program remembers which windows were detached and where they were. On the next start it opens them in the same places (a maximised window fills its monitor again, including the main program window, which returns to the same monitor; full screen is not restored; use ⛶). The first time you detach on a computer with several monitors, Chrome may ask about **window management**: click "Allow" so windows also return to the second monitor. Closing the main window closes all module windows.
+
+### 12.8 FTDX10 — spectrum from the radio through a board on the ACC socket
+
+The FTDX10 sends no spectrum over USB, but it does provide it on the **ACC** socket (13-pin DIN on the rear panel). A small, inexpensive board receives these data and passes them to the computer over a second USB cable. The program only **reads** from the board; CAT, audio and transmitting still use the radio's normal USB cable.
+
+**New feature:** tested on recordings from real FTDX10 radios, not yet on a live radio. Feedback is welcome.
+
+| Choose in the program | Board | Board firmware (author) |
+|---|---|---|
+| **ESP32-S3 – MM5AGM** | ESP32-S3 DevKitC-1 | github.com/mm5agm/Yaesu_ACC_Spectrum |
+| **ESP32-S3 / STM32 – SLTPLAN** | ESP32-S3 or STM32F103 | github.com/SLTPLAN/FTDX10_WF_HUB |
+| **RP2040 – rysiekuk** | RP2040-Zero | github.com/rysiekuk/FTDX10_RP2040_SPI_USB |
+
+1. **Board and cable.** The wiring diagram and the firmware are on the board author's page. Selecting a board in sTRXdr does not load any firmware onto it.
+2. **Mind the ACC socket:** pin **8** carries **13.8 V**, and pins **9 and 10** key the transmitter — do not connect them. Connect the cable with the radio switched off. You do this at your own risk.
+3. **USB.** Connect the board to the computer. If it has two USB sockets, use the data one (marked “USB” on an ESP32-S3, not “COM”).
+4. **In the program:** ⚙ Settings → Radio → Radio = **FTDX10**, Spectrum and waterfall = **Board on the ACC socket**, then **Board and its firmware** and **USB port of the board** (↻ refreshes the list) → **Save and apply**. The radio's own ports (CP210x) are not on the list and the program will not open them.
+5. **Range:** use the SPAN and CENTER / FIX buttons in the program (over CAT) or set it on the radio.
+
+When there is no spectrum, the program says what to check: “the board sends nothing” — radio on, cable, USB socket; “data in another format” — the selected board is not the one connected.
 
 ## 13. Side panel
 
@@ -1287,7 +1308,7 @@ The program hides in the interface the functions that a radio lacks or that cann
 | Area | FTDX10 | FTDX3000 | IC-7300MK2 | IC-7610 | Hamlib |
 |---|---|---|---|---|---|
 | Connection | CAT, 38400, Enhanced COM | CAT, Enhanced COM | CI-V, address B6h | CI-V, address 98h | rigctld (own or host:port) |
-| Spectrum | **none over USB** — external SDR (e.g. hardware IF output) / sweep | external SDR (IF / RX OUT) / sweep | from the radio (CI-V 27) | from the radio (CI-V 27) | none — SDR / sweep |
+| Spectrum | **none over USB** — board on the ACC socket (12.8) / external SDR (e.g. hardware IF output) / sweep | external SDR (IF / RX OUT) / sweep | from the radio (CI-V 27) | from the radio (CI-V 27) | none — SDR / sweep |
 | Notes | test radio | no BS02 / SS / EX commands | — | ATT 6/12/18 dB | VFO-A, mode, PTT, power, S-meter |
 
 Common limitations:

@@ -256,8 +256,12 @@ func normalizeRadio(c *Config) {
 		}
 	}
 	switch r.Scope {
-	case "builtin", "sdr", "sweep", "none":
+	case "builtin", "sdr", "sweep", "none", "acc":
 	default:
+		r.Scope = "builtin"
+	}
+	r.Acc.norm()
+	if r.Scope == "acc" && !accModel(r.Model) {
 		r.Scope = "builtin"
 	}
 	if r.Scope == "builtin" && capsOf(r.Model).Scope == "" {
@@ -345,6 +349,9 @@ func switchRadio(c *Config, id string) {
 	c.CAT.Baud, c.CAT.StopBits = caps.Baud, caps.StopBits
 	c.CAT.RTS = caps.DefaultRTS // FTDX101D: RTS ON (Enhanced); FT-710/IC-7300: bez zmian (false)
 	c.CAT.Port = ""             // inny kabel USB – automatyczny wybór portu
+	if c.Radio.Scope == "acc" && !accModel(id) {
+		c.Radio.Scope = "builtin"
+	}
 	if caps.Scope == "" && c.Radio.Scope == "builtin" {
 		c.Radio.Scope = "none"
 	}
@@ -381,7 +388,7 @@ func applyRadioCfg(h *Hub, n RadioConf) {
 			}
 		}()
 	}
-	if h != nil && (changed || old.RadioAsk || old.Radio.Scope != cf.Radio.Scope || old.Radio.SDR != cf.Radio.SDR ||
+	if h != nil && (changed || old.RadioAsk || old.Radio.Scope != cf.Radio.Scope || old.Radio.SDR != cf.Radio.SDR || old.Radio.Acc != cf.Radio.Acc ||
 		old.Radio.SweepSpan != cf.Radio.SweepSpan || old.Radio.SweepStep != cf.Radio.SweepStep) {
 		// Zmiana radia/widma wychodzi z DEMO (w 1.0.0-beta źródło DEMO zostawało i nie dawało się wyłączyć).
 		if h.SourceName() != "replay" {

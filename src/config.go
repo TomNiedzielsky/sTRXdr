@@ -164,7 +164,8 @@ type RadioConf struct {
 	Model      string     `json:"model"`               // ft710 | ftdx101d | ic7300
 	InstStamp  string     `json:"instStamp,omitempty"` // znacznik wyboru radia w instalatorze (stosowany raz)
 	CIVAddr    int        `json:"civAddr"`             // IC-7300: adres CI-V (domyślnie 0x94 = 148)
-	Scope      string     `json:"scope"`               // builtin | sdr | sweep | none
+	Scope      string     `json:"scope"`               // builtin | sdr | acc | sweep | none
+	Acc        AccConf    `json:"acc"`                 // płytka na gnieździe ACC (accscope.go), Scope == "acc"
 	VCTuneSet  bool       `json:"vcTuneSet"`
 	VCTuneMain bool       `json:"vcTuneMain"`
 	VCTuneSub  bool       `json:"vcTuneSub"`

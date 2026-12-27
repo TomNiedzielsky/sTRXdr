@@ -243,7 +243,7 @@ const SPANS=[["3","10k"],["4","20k"],["5","50k"],["6","100k"],["7","200k"],["8c"
 function radioId(){const r=cfg&&cfg.radio;return r&&((r.caps&&r.caps.id)||(r.conf&&r.conf.model))||""}
 // belka SPAN widoczna jak na komputerze (radio.js): widmo z radia albo FTDX101D z SDR, jeśli radio ma sterowanie spanem
 function spanBarOn(){const r=cfg&&cfg.radio;if(!r||!r.conf)return false;const h=(r.caps&&r.caps.has)||{},id=radioId();
-  return h.spanCtl!==false&&(r.conf.scope==="builtin"||((id==="ftdx101d"||id==="ftdx10")&&r.conf.scope==="sdr"))}
+  return h.spanCtl!==false&&(r.conf.scope==="builtin"||((id==="ftdx101d"||id==="ftdx10")&&(r.conf.scope==="sdr"||r.conf.scope==="acc")))}
 function spanList(){return SPANS.map(x=>x[0]).filter(v=>v!=="8c"||radioId()==="ft710")}
 function curSpanV(){const x=(rig&&rig.x&&rig.x.SS05)||"";const si=x.length>=5?x.slice(4,5):(F?String(F.span):"");return si==="8"&&S.crop&&radioId()==="ft710"?"8c":si}
 function setSpan(v){if(!canTune()){toast(t("tuneNeed"),true);return}S.crop=v==="8c";save();send({cmd:"cat",value:"SS05"+(S.crop?"8":v)+"0000;"});renderSpan()}

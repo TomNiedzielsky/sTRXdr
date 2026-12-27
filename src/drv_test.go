@@ -296,19 +296,6 @@ func TestDigiProcPerRadio(t *testing.T) {
 	}
 }
 
-func TestAccSkeleton(t *testing.T) {
-	raw := make([]byte, FrameSize)
-	for i := 0; i < WFSize; i++ {
-		raw[i], raw[WFSize+i] = 1, 2
-	}
-	if f := accSubFrame(raw, 1); f[0] != 2 || f[WFSize-1] != 2 || raw[0] != 1 {
-		t.Fatal("SUB")
-	}
-	if _, err := accReadFrame(); err == nil {
-		t.Fatal("szkielet powinien zwracać błąd")
-	}
-}
-
 func TestFT710NoSubMeter(t *testing.T) {
 	d := &ft710Drv{}
 	if d.Supports("SM1;") || d.Supports("RM2;") {

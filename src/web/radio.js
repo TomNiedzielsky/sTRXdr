@@ -84,7 +84,7 @@ function applyRadio(r){if(!r||!r.caps)return;window.RADIO=r;const c=r.caps,h=c.h
   hideRow("xEqOn",h.eq!==false,".arow");show($("txEqCv"),h.eq!==false);show($("txEq"),h.eq!==false);
   const builtin=r.conf&&r.conf.scope==="builtin";
   // 2.0.0 (t517–t523): belka SPAN także na FTDX101D z SDR (SS05/SS06 z instrukcji CAT FTDX101 s. 23; span z radia = szerokość widma SDR) i na IC-7300 (27 15/27 14)
-  const spanBar=h.spanCtl!==false&&(builtin||(SS_SDR.includes(id)&&r.conf&&r.conf.scope==="sdr"));
+  const spanBar=h.spanCtl!==false&&(builtin||(SS_SDR.includes(id)&&r.conf&&(r.conf.scope==="sdr"||r.conf.scope==="acc")));
   const sweepSrc=r.conf&&r.conf.scope==="sweep";
   show($("spanSeg"),spanBar);show($("scopeSeg"),spanBar||sweepSrc);
   {const cb=$("scopeSeg").querySelector('[data-v="4"]');if(cb)cb.disabled=!!sweepSrc} // 3.0.3 (t985u): sweep tylko w trybie FIX
@@ -114,7 +114,7 @@ function fillForm(r){const k=r.conf||{},s=k.sdr||{};const key=JSON.stringify(k);
   $("rdVct").checked=!!k.vcTuneSet;$("rdVctMain").checked=!!k.vcTuneMain;$("rdVctSub").checked=!!k.vcTuneSub;
   $("rdScope").value=k.scope||"builtin";$("rdHost").value=s.host||"127.0.0.1";$("rdExt").checked=!!s.external;$("rdPort").value=s.port||1234;$("rdFeed").value=s.feed||"rf";
   $("rdIf").value=s.ifHz||9005000;$("rdInv").checked=!!s.invert;$("rdOffHz").value=s.offsetHz||0;$("rdPpm").value=s.ppm||0;$("rdGain").value=(s.gain||0)/10;
-  if(window.sdrWizSet)sdrWizSet(s.model||"unknown");
+  if(window.sdrWizSet)sdrWizSet(s.model||"unknown");accUI.fill(k.acc);
   $("rdDirect").value=String(s.direct||0);$("rdRate").value=String(s.rate||2048000);$("rdSpan").value=String(s.span||100000);
   $("rdSwSpan").value=String(k.sweepSpan||50000);$("rdSwStep").value=String(k.sweepStep||1000);
   const hl=k.hamlib||{};$("hlMode").value=hl.mode||"local";$("hlNum").value=String(hl.model||0);$("hlPort").value=hl.port||"";$("hlBaud").value=String(hl.baud||0);
@@ -123,10 +123,11 @@ function fillForm(r){const k=r.conf||{},s=k.sdr||{};const key=JSON.stringify(k);
 function formVis(){const id=$("rdModel").value;document.querySelectorAll("#sp-radio [data-radio]").forEach(e=>show(e,e.dataset.radio.split(",").includes(id)))}
 function capsSel(){const id=$("rdModel").value;const l=(window.RADIO&&RADIO.list)||[];return (l.find(x=>x.id===id)||{scope:""})}
 function formUpd(){const id=$("rdModel").value,sc=capsSel().scope;const sel=$("rdScope");
-  const bo=sel.querySelector('option[value="builtin"]');bo.hidden=!sc;if(!sc&&sel.value==="builtin")sel.value="none";
+  const bo=sel.querySelector('option[value="builtin"]');bo.hidden=!sc;{const ao=sel.querySelector('option[value="acc"]');ao.hidden=!accUI.ok(id);if(ao.hidden&&sel.value==="acc")sel.value="builtin"}
+  if(!sc&&sel.value==="builtin")sel.value="none";
   formVis();
-  const v=sel.value;show($("rdSdr"),v==="sdr");show($("rdSweep"),v==="sweep");show($("rdIfRow"),$("rdFeed").value==="if");
-  const d=D();$("rdScopeInfo").textContent=v==="builtin"?(id==="ic7300mk2"?d.scMk2:capsSel().proto==="civ"?d.scIc:d.scFt):v==="sdr"?d.scSdr:v==="sweep"?d.scSw:(id==="ftdx101d"?d.scDx+" ":id==="hamlib"?d.scHl+" ":id==="ftdx10"||id==="ftdx3000"?d.scY2+" ":"")+d.scNone;
+  const v=sel.value;show($("rdSdr"),v==="sdr");show($("rdAcc"),v==="acc");show($("rdSweep"),v==="sweep");show($("rdIfRow"),$("rdFeed").value==="if");
+  const d=D();$("rdScopeInfo").textContent=v==="builtin"?(id==="ic7300mk2"?d.scMk2:capsSel().proto==="civ"?d.scIc:d.scFt):v==="sdr"?d.scSdr:v==="acc"?d.scAcc:v==="sweep"?d.scSw:(id==="ftdx101d"?d.scDx+" ":id==="hamlib"?d.scHl+" ":id==="ftdx10"||id==="ftdx3000"?d.scY2+" ":"")+d.scNone;
   hlUpd(id==="hamlib");
   const cur=window.RADIO&&RADIO.caps&&RADIO.caps.id===id?RADIO.caps:null;
   let io=d.ioNone;if(capsSel().ifHz){io=(cur&&cur.ifOut?d.ioIF+cur.ifOut+". ":"")+(cur&&cur.rfOut?d.ioRF+cur.rfOut+".":"");if(!cur)io=d.scDx} // 2.2.4: wg danych modelu (ifHz z Caps), nie wg nazwy
@@ -163,13 +164,13 @@ $("rdSave").onclick=()=>{const civ=parseInt($("rdCiv").value,16);if(!(civ>=2&&ci
   const radio={model:$("rdModel").value,civAddr:civ,scope:$("rdScope").value,vcTuneSet:$("rdVct").checked,vcTuneMain:$("rdVctMain").checked,vcTuneSub:$("rdVctSub").checked,
     sdr:{external:$("rdExt").checked,host:$("rdHost").value.trim(),port:num("rdPort",1234),feed:$("rdFeed").value,ifHz:num("rdIf",9005000),invert:$("rdInv").checked,offsetHz:num("rdOffHz",0),ppm:num("rdPpm",0),
       gain:Math.round((parseFloat($("rdGain").value)||0)*10),model:($("rdSdrModel")&&$("rdSdrModel").value)||"unknown",direct:num("rdDirect",0),rate:num("rdRate",2048000),span:num("rdSpan",100000)},
-    sweepSpan:num("rdSwSpan",50000),sweepStep:num("rdSwStep",1000),
+    acc:accUI.get(),sweepSpan:num("rdSwSpan",50000),sweepStep:num("rdSwStep",1000),
     hamlib:{mode:$("hlMode").value,model:num("hlNum",0),port:$("hlPort").value.trim(),baud:num("hlBaud",0),ptt:$("hlPtt").value,pttPort:$("hlPttPort").value.trim(),host:$("hlHost").value.trim(),tcpPort:num("hlTcp",4532),dir:$("hlDir").value.trim()}};
   if(radio.model==="hamlib"&&radio.hamlib.mode==="local"&&!(radio.hamlib.model>0)){showToast(D().hlBadModel,true);return}
   if(radio.scope==="sweep"&&!confirm(D().rdSwConfirm))return;
   formFor="";send({cmd:"radioCfg",radio});$("rdInfo").textContent=D().rdSaved+$("rdModel").selectedOptions[0].textContent};
 const onMsg0=window.onMsg;
 window.onMsg=m=>{onMsg0&&onMsg0(m);if(m.type==="config"&&m.config&&m.config.radio)applyRadio(m.config.radio);
-  if(m.type==="ports"){const dl=$("hlPorts");dl.innerHTML="";(m.ports||[]).forEach(p=>{const o=document.createElement("option");o.value=p.name;o.label=p.desc||"";dl.appendChild(o)})}};
+  if(m.type==="ports"){accUI.setPorts(m.ports);const dl=$("hlPorts");dl.innerHTML="";(m.ports||[]).forEach(p=>{const o=document.createElement("option");o.value=p.name;o.label=p.desc||"";dl.appendChild(o)})}};
 (window.langHooks=window.langHooks||[]).push(()=>{if(window.RADIO){formUpd();if($("rdModel").value==="hamlib")hlFill()}});
 })();

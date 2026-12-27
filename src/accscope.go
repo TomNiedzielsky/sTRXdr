@@ -1,0 +1,274 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Widmo FTDX10 z gniazda ACC przez małą płytkę (ESP32-S3 / STM32 / RP2040) podłączoną do USB komputera.
+// Radio wysyła przez ACC te same ramki 4096 B co FT-710, tylko ze strojeniem w innych bajtach; płytka przekazuje je
+// jako port szeregowy. Program tylko czyta z płytki, nic do niej ani do radia tędy nie wysyła.
+// Układ ramki: github.com/mm5agm/Yaesu_ACC_Spectrum (docs/protocol.md, pomiary YO9VA). Szczegóły: ../docs/SCU-LAN10.md.
+package main
+
+import (
+	"bytes"
+	"encoding/binary"
+	"errors"
+	"fmt"
+	"log"
+	"strings"
+	"time"
+
+	"go.bug.st/serial"
+)
+
+// AccConf: płytka wybrana w Ustawienia → Radio.
+type AccConf struct {
+	Board string `json:"board"` // klucz accBoards
+	Port  string `json:"port"`  // port szeregowy płytki
+}
+
+// accBoard: jak otworzyć port płytki i jak wyciąć ramkę ze strumienia.
+type accBoard struct {
+	dtr  bool                                  // program płytki wysyła dane dopiero przy DTR
+	next func(buf []byte) (frame, rest []byte) // frame == nil: za mało danych, rest = co zostawić
+}
+
+var accBoards = map[string]accBoard{
+	"mm5agm": {false, accNextMM5}, // ESP32-S3, własne USB: zmiany DTR/RTS resetują płytkę
+	"hub":    {true, accNextHub},  // SLTPLAN/FTDX10_WF_HUB: ESP32-S3 i STM32F103
+	"rp2040": {true, accNextRP},   // rysiekuk/FTDX10_RP2040_SPI_USB
+}
+
+// accModel: radia, z których widmo z ACC jest obsługiwane.
+func accModel(id string) bool { return id == "ftdx10" }
+
+func (a *AccConf) norm() {
+	if _, ok := accBoards[a.Board]; !ok {
+		a.Board = "mm5agm"
+	}
+	a.Port = strings.TrimSpace(a.Port)
+}
+
+// ---------- wycinanie ramek ze strumienia ----------
+
+// accKeep: nagłówek nieznaleziony – zostaje tylko końcówka, w której mógł się zacząć.
+func accKeep(buf []byte, n int) []byte {
+	if len(buf) > n {
+		return buf[len(buf)-n:]
+	}
+	return buf
+}
+
+// accNextMM5: „YA”, typ (F = ramka, T = tekst), znaczniki, długość LE, numer LE, dane.
+func accNextMM5(buf []byte) (frame, rest []byte) {
+	const hdr = 8
+	for {
+		i := bytes.Index(buf, []byte("YA"))
+		if i < 0 {
+			return nil, accKeep(buf, 1)
+		}
+		buf = buf[i:]
+		if len(buf) < hdr {
+			return nil, buf
+		}
+		n := int(binary.LittleEndian.Uint16(buf[4:]))
+		if !(buf[2] == 'F' && n == FrameSize || buf[2] == 'T' && n < 1024) {
+			buf = buf[1:]
+			continue
+		}
+		if len(buf) < hdr+n {
+			return nil, buf
+		}
+		if buf[2] == 'F' {
+			return buf[hdr : hdr+n], buf[hdr+n:]
+		}
+		buf = buf[hdr+n:]
+	}
+}
+
+// accNextHub: 66 CC FF, długość BE, XOR danych, dane.
+func accNextHub(buf []byte) (frame, rest []byte) {
+	const hdr = 6
+	for {
+		i := bytes.Index(buf, []byte{0x66, 0xCC, 0xFF})
+		if i < 0 {
+			return nil, accKeep(buf, 2)
+		}
+		buf = buf[i:]
+		if len(buf) < hdr {
+			return nil, buf
+		}
+		if binary.BigEndian.Uint16(buf[3:]) != FrameSize { // ramka niepełna albo przypadkowe 66 CC FF
+			buf = buf[1:]
+			continue
+		}
+		if len(buf) < hdr+FrameSize {
+			return nil, buf
+		}
+		var x byte
+		for _, b := range buf[hdr : hdr+FrameSize] {
+			x ^= b
+		}
+		if x == buf[5] {
+			return buf[hdr : hdr+FrameSize], buf[hdr+FrameSize:]
+		}
+		buf = buf[1:]
+	}
+}
+
+// accNextRP: gołe ramki 4096 B; płytka wpisuje na końcu 4 × FF 01 EE 01.
+func accNextRP(buf []byte) (frame, rest []byte) {
+	tail := bytes.Repeat(SyncTail, 4)
+	for {
+		i := bytes.Index(buf, tail)
+		if i < 0 {
+			return nil, accKeep(buf, FrameSize)
+		}
+		end := i + len(tail)
+		if end >= FrameSize {
+			return buf[end-FrameSize : end], buf[end:]
+		}
+		buf = buf[end:] // początek strumienia w środku ramki
+	}
+}
+
+// parseAccFrame: ramka FTDX10. Częstotliwości w Hz (BE); widmo i oś jak w FT-710 (oś przelicza Hub.Frame).
+func parseAccFrame(raw []byte) (*Frame, error) {
+	if len(raw) != FrameSize {
+		return nil, fmt.Errorf("ramka ma %d B zamiast %d", len(raw), FrameSize)
+	}
+	be := func(i int) uint32 { return binary.BigEndian.Uint32(raw[i:]) }
+	vfo, idx := be(3038), int(raw[3030]&0x0F)
+	if vfo == 0 || vfo > 500_000_000 || be(3042) != vfo || idx >= len(SpanHz) || raw[2917] > 10 {
+		return nil, errors.New("to nie jest ramka FTDX10")
+	}
+	f := &Frame{SpanIdx: byte(idx), SpanHz: SpanHz[idx], VFOA: vfo, VFOABin: vfo, ScopeStart: be(3046),
+		Raw32: raw[3030], Raw17: raw[2917], ScopeCode: "0123456789A"[raw[2917]]}
+	for i := range f.Bins {
+		f.Bins[i] = ^raw[i]
+	}
+	if raw[3030]>>6 == 0 { // CENTER: lewy brzeg w ramce bywa nieaktualny, środek = VFO
+		half := f.SpanHz / 2
+		if vfo < half {
+			return nil, errors.New("VFO mniejsze niż pół spanu")
+		}
+		f.Family, f.StartHz = FamCenter, vfo-half
+	} else { // CURSOR i FIX: radio podaje lewy brzeg, więc oś jest dokładna i nie trzeba przełączać radia na CENTER
+		f.Family, f.StartHz = FamFixed, f.ScopeStart
+	}
+	f.EndHz = f.StartHz + f.SpanHz
+	return f, nil
+}
+
+// ---------- port ----------
+
+// accPortErr: kod komunikatu, gdy portu nie wolno otworzyć. Portów radia (CAT, CW, każdy CP210x) nie otwieramy nigdy:
+// zmiana DTR/RTS na nich mogłaby włączyć nadawanie.
+func accPortErr(port string, c Config, det []portInfo) string {
+	if port == "" {
+		return "acc_port"
+	}
+	for _, p := range []string{c.CAT.Port, c.CW.Port} {
+		if strings.EqualFold(port, strings.TrimSpace(p)) {
+			return "acc_radio"
+		}
+	}
+	for _, p := range det {
+		if strings.EqualFold(port, p.Name) && strings.EqualFold(p.VID, "10C4") {
+			return "acc_radio"
+		}
+	}
+	return ""
+}
+
+func accOpen(port string, dtr bool) (serial.Port, error) {
+	mode := &serial.Mode{BaudRate: 115200, DataBits: 8, StopBits: serial.OneStopBit,
+		InitialStatusBits: &serial.ModemOutputBits{RTS: false, DTR: dtr}}
+	p, err := serial.Open(port, mode)
+	if err != nil && strings.Contains(err.Error(), "modem bits") {
+		mode.InitialStatusBits = nil
+		p, err = serial.Open(port, mode)
+	}
+	if err != nil {
+		return nil, err
+	}
+	if err := p.SetReadTimeout(300 * time.Millisecond); err != nil {
+		p.Close()
+		return nil, err
+	}
+	return p, nil
+}
+
+// ---------- źródło widma ----------
+
+type AccSource struct{}
+
+func (AccSource) Name() string { return "acc" }
+
+func (AccSource) Run(stop <-chan struct{}, h *Hub) {
+	for {
+		cf := getConfig()
+		a := cf.Radio.Acc
+		if code := accPortErr(a.Port, cf, listPortInfo()); code != "" {
+			h.SetState("wait", code, a.Port)
+		} else if p, err := accOpen(a.Port, accBoards[a.Board].dtr); err != nil {
+			h.SetState("wait", "acc_open", a.Port+": "+err.Error())
+		} else {
+			log.Printf("widmo ACC: płytka %s, port %s", a.Board, a.Port)
+			h.SetState("wait", "acc", a.Port)
+			err := accRead(stop, h, p, accBoards[a.Board])
+			p.Close()
+			if err == nil {
+				return // zatrzymane przez użytkownika
+			}
+			h.SetState("wait", "acc_open", a.Port+": "+err.Error())
+		}
+		if sleepOrStop(stop, 2*time.Second) {
+			return
+		}
+	}
+}
+
+// accRead: czyta ramki do zatrzymania (nil) albo błędu portu (np. płytka odłączona).
+func accRead(stop <-chan struct{}, h *Hub, p serial.Port, b accBoard) error {
+	const quiet = 4 * time.Second
+	var buf []byte
+	chunk := make([]byte, 16384)
+	good, got := time.Now(), 0 // ostatnia dobra ramka; bajty od tego czasu
+	for {
+		select {
+		case <-stop:
+			return nil
+		default:
+		}
+		n, err := p.Read(chunk)
+		if err != nil {
+			return err
+		}
+		got += n
+		buf = append(buf, chunk[:n]...)
+		for {
+			raw, rest := b.next(buf)
+			if raw == nil {
+				buf = append(buf[:0:0], rest...)
+				break
+			}
+			if f, err := parseAccFrame(raw); err != nil {
+				h.Count("sync")
+			} else {
+				st := rigState()
+				f.VFOB = st.FB
+				if st.SM >= 0 {
+					f.SMeter = byte(st.SM)
+				}
+				h.Frame(f)
+				good, got = time.Now(), 0
+			}
+			buf = rest
+		}
+		if time.Since(good) > quiet {
+			if got > 0 {
+				h.SetState("wait", "acc_bad", "") // coś przychodzi, ale nie ramki tej płytki
+			} else {
+				h.SetState("wait", "acc_nodata", "")
+			}
+			good, got = time.Now(), 0
+		}
+	}
+}

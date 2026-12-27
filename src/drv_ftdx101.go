@@ -524,7 +524,7 @@ func ftdx10Caps() Caps {
 	c.ID, c.Model, c.IDs, c.SSBW = "ftdx10", "Yaesu FTDX10", []string{"0761"}, ft710SSBW
 	c.Has = cloneHas(c.Has, map[string]bool{"subRx": false, "vcTune": false})
 	c.IFOut, c.RFOut, c.IFHz = "", "", 0
-	c.Notes = []string{"FTDX10: radio nie wysyła danych widma przez USB/CAT. Widmo: zewnętrzny SDR albo sweep S-metrem.",
+	c.Notes = []string{"FTDX10: radio nie wysyła danych widma przez USB/CAT. Widmo: płytka na gnieździe ACC (instrukcja, rozdział 12.8), zewnętrzny SDR albo sweep S-metrem.",
 		"W radiu CAT RATE taki jak w programie (38400), port „Enhanced COM Port” z pary CP210x.",
 		"Brak komendy STOP dla odtwarzania pamięci CW (KY) – przerwanie przez BI0 (break-in OFF)."}
 	return c

@@ -1,8 +1,9 @@
 # SCU-LAN10 i widmo FTDX101D – stan w sTRXdr 1.0.0-beta
 
-**Stan: szkielet + opis** (`src/scu_acc.go`, test `TestAccSkeleton`). W interfejsie nic nie jest włączone.
-Projektu „mango-remote” (GPL-3.0+) nie udało się znaleźć jako kodu do SCU-LAN10 (repozytorium o tej nazwie na GitHubie to
-niezwiązany szablon Next.js), więc szkielet oparto na dwóch otwartych opisach (oba MIT, zgodne z GPL-3.0):
+**Stan 27.12.2026: widmo FTDX10 z gniazda ACC przez płytkę USB jest w programie** (`src/accscope.go`, `src/web/accui.js`,
+testy `accscope_test.go` na nagraniach z `src/testdata/ftdx10acc`); na żywym radiu niesprawdzone. FTDX101 i SCU-LAN10 po sieci: nie ma.
+Dawny szkielet `scu_acc.go` usunięty. Projektu „mango-remote” (GPL-3.0+) nie udało się znaleźć jako kodu do SCU-LAN10 (repozytorium o tej nazwie na GitHubie to
+niezwiązany szablon Next.js); punktem wyjścia były dwa otwarte opisy (oba MIT, zgodne z GPL-3.0):
 
 1. **SCU-LAN10 po sieci** – *CarrierWaveApp/sculan10-protocol* (github.com/CarrierWaveApp/sculan10-protocol, SPEC.md):
    inżynieria wsteczna protokołu UDP (porty 50000–50003) między aplikacją FT-Control a skrzynką SCU-LAN10:
@@ -15,15 +16,16 @@ niezwiązany szablon Next.js), więc szkielet oparto na dwóch otwartych opisach
    - Komputer musi być **SPI slave** (FT4222H w trybie slave albo ESP32-S3 jako mostek USB – tak robi DX10 Console).
    - **Pin 8 ACC = 13,8 V** (bezpiecznik 3,15 A w radiu) – zwarcie = serwis.
 
-## Co jest w szkielecie
-- `accHeartbeat(port, stop)` – podtrzymanie `alive\0` przez port szeregowy podłączony do pinów 11/12.
-- `accSubFrame(raw, rx)` – wybór MAIN/SUB z ramki ACC do widoku w układzie FT-710 (dalej działa istniejący `ParseFrame`).
-- `accReadFrame()` – miejsce na odczyt SPI slave; w 1.0.0-beta zwraca błąd.
+## Jak działa `accscope.go`
+- Źródło widma `acc` (Ustawienia → Radio, tylko FTDX10), `radio.acc` = płytka i port. Trzy formaty: `mm5agm`, `hub`, `rp2040`.
+- RTS zawsze niski; DTR niski dla `mm5agm` (inaczej reset płytki), wysoki dla `hub` i `rp2040` (RP2040 bez DTR nie wysyła).
+- Portów radia (CAT, CW, każdy CP210x) nie otwiera nigdy: zmiana RTS/DTR mogłaby włączyć nadawanie.
+- Oś jak w FT-710 (0,93): autor zmierzył 790 z 850 punktów w spanie; nośna 864 kHz z nagrania wypada na 864 kHz (`TestAccAxis`).
+- CURSOR i FIX: lewy brzeg z ramki (3046), więc CURSOR nie jest przełączany na CENTER. CENTER: VFO ± span/2 (3046 bywa nieaktualne).
 
-## Następny krok (po decyzji Tomasza)
-1. Wybór mostka: ESP32-S3 (USB CDC, prościej) albo FT4222H w trybie slave (`FT4222_SPISlave_InitEx`).
-2. Test na FTDX101D testera: uzgodnienie `alive`, ramki 4096 B ze znacznikiem `FF 01 EE 01`, MAIN/SUB.
-3. Dopiero potem opcja „ACC (SCU-LAN10)” w Ustawienia → Radio → Widmo.
+## Możliwe dalej (tylko na słowo Tomasza)
+1. FTDX101: inne położenia bajtów (VFO 3068, span 3062, tryb 1 = CENTER / 0 = CURSOR / 2 = FIX, brzeg 3076), MAIN/SUB.
+2. FTDX10_WF_HUB przez Wi-Fi (UDP 51235, TCP 51234; te same ramki).
 
 ## Rozeznanie 27.12.2026: gotowy mostek ESP32-S3 (pytanie użytkownika FTDX10 na FB)
 - **github.com/mm5agm/Yaesu_ACC_Spectrum** (MM5AGM; program płytki GPL-3.0, biblioteka LGPL-3.0; tylko odbiór): działa wg autorów na FTdx101MP i FTDX10 (YO9VA, SP3L).
