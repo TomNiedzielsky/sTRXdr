@@ -43,7 +43,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Ustawienia, ścieżki danych, hasła | `config.go`, `paths.go`, `secrets*.go` |
 | Wspólna warstwa radia, interfejs `Rig` | `radio.go`, `rig.go` |
 | Sterowniki radia | `drv_ft710.go`, `drv_ftdx101.go` (profil FT-891: `drv_ft891.go`), `drv_ic7300.go` (IC-7610 MAIN/SUB: `drv_ic7610sub.go`), `drv_hamlib.go` |
-| CAT Yaesu, port, autopołączenie | `cat.go`, `catx.go`, `catbackup.go` (kopia ustawień radia), `catauto.go`, `catprobe.go`, `catmodem*.go`, `portenum*.go`, `ioreg.go` |
+| CAT Yaesu, port, autopołączenie | `cat.go`, `catx.go`, `catbackup.go` (kopia ustawień radia, czytana w tle za poleceniami użytkownika: `readBackground`, test `catstart_test.go`), `catauto.go`, `catprobe.go`, `catmodem*.go`, `portenum*.go`, `ioreg.go` |
 | Biblioteka portu COM (własna poprawiona kopia go.bug.st/serial: bez losowych awarii w Windows) | `third_party/serial` (`ZMIANY-sTRXdr.md`), `replace` w `go.mod`; test `serialheap_test.go` |
 | PTT (jedyne kluczowanie TX) | `ptt.go`; PTT linią RTS/DTR w profilu Hamlib `hamlibptt.go` (`HamlibConf.PTT`/`PTTPort`, test `hamlibptt_test.go`); ochrona SWR `swrguard.go`; suwaki `setguard.go` |
 | Polecenia z okna/telefonu (WebSocket) | `cmdx.go`, `hub.go` (stan co 0,5 s), `clients.go` |

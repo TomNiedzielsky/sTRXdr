@@ -86,6 +86,7 @@ type Cat struct {
 	rejects  atomic.Int64 // odpowiedzi „?” od połączenia (CW: czy radio przyjęło KY)
 	queueSrc []string     // 1.0.3: kto dodał polecenie do kolejki (diag.go)
 	pendSrc  string       // 1.0.3: kto zażądał strojenia (diag.go)
+	bg       []string     // odczyty w tle (kopia ustawień radia) – dopiero gdy queue jest pusta, nie w czasie nadawania
 	keyReq   int          // -1 brak, 0 TX0, 1 TX1
 	keyOn    bool
 	keyOffAt time.Time
@@ -219,7 +220,7 @@ func (c *Cat) attach(p serial.Port, port string, baud, stopBits int, rts, modem 
 	c.stop = make(chan struct{})
 	c.st = RigState{Src: "cat", Connected: true, Port: port, Baud: baud, SM: -1, SMSub: -1, VS: -1, PO: -1, SWR: -1, ALC: -1, COMP: -1, VDD: -1, IDD: -1, Width: -1, Power: -1}
 	c.lastRx = time.Time{}
-	c.queue, c.queueSrc = nil, nil
+	c.queue, c.queueSrc, c.bg = nil, nil, nil
 	c.keyReq, c.keyOn = -1, false
 	c.pollIdx = 0
 	c.ans, c.ansAt, c.setAt = map[string]string{}, map[string]time.Time{}, map[string]time.Time{}
@@ -715,6 +716,10 @@ func (c *Cat) poller(stop chan struct{}) {
 		}
 		keyOn := c.keyOn || c.st.RadioTX
 		offRecent := !c.keyOffAt.IsZero() && time.Since(c.keyOffAt) < 2*time.Second
+		if hz == 0 && q == "" && !keyOn && !offRecent && len(c.bg) > 0 {
+			q, qSrc = c.bg[0], "kopia ustawień"
+			c.bg = c.bg[1:]
+		}
 		c.mu.Unlock()
 		switch {
 		case hz != 0:

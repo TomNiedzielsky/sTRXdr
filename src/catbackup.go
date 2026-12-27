@@ -51,7 +51,7 @@ func backupDir() string { return filepath.Join(dataDir(), "kopie-ustawien-radia"
 
 // BackupRadio: odczyt i zapis kopii z datą; pierwsza kopia zostaje jako „stan-pierwszego-uruchomienia.json”.
 func (c *Cat) BackupRadio() (string, error) {
-	vals := c.ReadNow(backupReads(), 6*time.Second)
+	vals := c.readBackground(backupReads(), 6*time.Second)
 	if len(vals) < 5 {
 		return "", errors.New("radio nie odpowiedziało na odczyt ustawień")
 	}

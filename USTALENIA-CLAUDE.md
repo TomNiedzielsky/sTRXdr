@@ -1,6 +1,6 @@
 # Ustalenia z Tomkiem (SQ9TN) – praca z Claude
 
-Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-26.
+Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-27.
 Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendację.
 Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd repo): `git log` tego pliku.
 
@@ -83,7 +83,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   8. Instrukcja PL/EN: instalator nie pyta o radio ani o sterowniki FTDI (rozdz. 3.1, 3.3, 4.2), usunięty opis nieistniejącego trybu DEMO.
   9. Widmo FTDX10 i FTDX101D (MAIN/SUB) z płytki na gnieździe ACC (prośba Tomka 27.12, dla Pawła Barwańca z FB; potem: „każde radio, co posiada taką możliwość” – z naszych radiów tylko te dwa, FT-710 nie ma gniazda ACC): Ustawienia → Radio → Widmo → „Płytka na gnieździe ACC”, wybór z trzech: MM5AGM (ESP32-S3), SLTPLAN (ESP32-S3 / STM32), rysiekuk (RP2040) + port (`accscope.go`, instrukcja 12.8).
      Sprawdzone na nagraniach z prawdziwych FTDX10 i FTDX101MP przez wirtualny port na Linuksie (formaty SLTPLAN i RP2040 odtworzone z ich kodu), **na żywym radiu, płytce i Windows nie**. Dopisać do „Nowości” przy budowie.
-  Testy z `socat` (w chmurze zwykle pomijane, bo go nie ma): `TestCatSocat`, `TestIdentFT710`, `TestIdentIC7300` nie przechodzą też na kodzie sprzed 27.12, a `TestSim101DCW` i `TestCWPCKeyingEnter` raz tak, raz nie (stary kod: 5 błędów na 12 prób; odczyt PC KEYING nie zdąża w 2 s) – do zbadania przy okazji, czy to samo nie zdarza się na prawdziwym FTDX101D.
+  10. Polecenia tuż po połączeniu CAT (znalezione 27.12 przy badaniu testów CW): przez pierwsze ok. 4 s program czyta ok. 70 ustawień radia do kopii i zapychał tym kolejkę, więc kliknięcie emisji, WIDTH albo mocy ginęło bez śladu. Teraz kopia czyta w tle, a polecenia użytkownika idą pierwsze (`readBackground`, `catstart_test.go`). Znika też „KOLEJKA pełna (64)” przy starcie. Na prawdziwym radiu niesprawdzone.
+  **CW i PC KEYING = DTR (pytanie Tomka 27.12) – ZBADANE, w programie nic do poprawy:** „radio nie ma ustawionego DTR” w testach brało się stąd, że testy puszczone równolegle dzieliły jeden udawany port. Z osobnymi portami (`ptypair_test.go`) 16 na 16 prób dobrze, przed zmianami z 27.12 i po nich. DTR w radiu dalej włącza użytkownik, program tylko odczytuje.
+  Testy z `socat` (w chmurze i na GitHubie pomijane, bo go nie ma; `apt-get install socat`): `TestCatSocat` wykrywał błąd z punktu 10; wzorce `TestIdentFT710` i `TestIdentIC7300` nagrane od nowa 27.12, bo były sprzed celowych zmian (suwaki AF/RF/SQL, filtr SSTV, QRG po wyjściu z modułu).
   **Czeka na decyzję Tomka (nie w kodzie):** ptaszki AUDIO w dwóch oknach pokazują stary stan.
 - **3.4.1 – WERSJA TESTOWA (26.12, „Lista powodów pasuje, buduj 3.4.1”), tylko Windows, bez publikacji:** zakres: 3.4.0 + powód odinstalowania. Testy i `-race` OK. Komputer Tomka nie odpowiadał: części + `zloz-3.4.1.ps1` (składa, sprawdza, kopiuje cały instalator też na Dysk) na Dysku `sTRXdr/Wersje testowe/3.4.1`; po złożeniu części do kosza.
   Strona niewgrana, więc powód wybrany przy odinstalowaniu na razie nie zapisze się w panelu.
@@ -148,7 +150,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   **Nie wracać / nie zaczynać bez słowa Tomka:** Asystent fonii (usunięty), DXCC, VU audio w oknie S-metra, konsola użytkowników, nowe radia Flex i IC-705.
   **Czeka na sprawdzenie:** serwer CAT z JTDX/WSJT-X + FT-710, potem M. Klein (IC-7300, JTDX + Log4OM); FT8 moc PO/ALC po zmianie toru (bez potwierdzenia cofnąć ec2861d); MAIN|SUB w IC-7610; autostart na Macu; Firefox na Linuksie; rotor na prawdziwym sprzęcie;
   PTT na SSB a jasność 3D, czarna skrzynka, S-metr ⧉ na 2. monitorze, siatka 3D, 🔔 na telefonie/zegarku/w aucie, okna po 3.3.7 na PC Tomka.
-  **Do zbadania przy okazji:** okno miało raz ok. 15 kl./s (23.12, 16:24–16:33); „KOLEJKA pełna (64)” przy starcie pomija 3–4 odczyty do kopii ustawień radia. Hasło panelu statystyk nie w repo.
+  **Do zbadania przy okazji:** okno miało raz ok. 15 kl./s (23.12, 16:24–16:33). Hasło panelu statystyk nie w repo.
   Dawna awaria portu COM (3.3.1, 3.3.5) = biblioteka `go.bug.st/serial`, naprawiona od 3.3.6 własną kopią; ślady: `sTRXdr_AI\4. BACKUP\awaria-2026-12-23`.
 - **Ostatnie wydanie publiczne: 3.4.0 (26.12.2026)**; wcześniej 3.3.5 (tag = 2b7e4aa), 3.3.0, 3.2.0, 3.1.0. Przy wydaniu źródła SDR trzeba wgrać na Dysk od nowa.
 - **Archiwum: `docs/USTALENIA-ARCHIWUM.md`** (pełne wpisy, czytać tylko przy pracy nad danym tematem, najlepiej przez `grep`). 3D stroimy pod SSB, sklejanie wstęg zostaje; nowe pomysły 3D = opcje domyślnie wyłączone; TX i EMISJE nie do odczepienia,

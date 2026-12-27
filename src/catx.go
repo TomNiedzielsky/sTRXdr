@@ -14,6 +14,7 @@ import (
 	"fmt"
 	"log"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -317,6 +318,21 @@ func (c *Cat) ReadNow(cmds []string, timeout time.Duration) map[string]string {
 	for _, q := range cmds {
 		c.Set(q)
 	}
+	return c.waitAns(cmds, start, timeout)
+}
+
+// readBackground: jak ReadNow, ale odczyty czekają za poleceniami użytkownika i nie zajmują ich kolejki.
+func (c *Cat) readBackground(cmds []string, timeout time.Duration) map[string]string {
+	start := time.Now()
+	cmds = filterSupported(c.curDrv(), cmds)
+	c.mu.Lock()
+	c.bg = slices.Clone(cmds)
+	c.mu.Unlock()
+	return c.waitAns(cmds, start, timeout)
+}
+
+// waitAns: czeka na odpowiedzi nowsze niż start.
+func (c *Cat) waitAns(cmds []string, start time.Time, timeout time.Duration) map[string]string {
 	want := map[string]bool{}
 	for _, q := range cmds {
 		if k := ansKey(strings.TrimSuffix(q, ";") + "0"); k != "" {
