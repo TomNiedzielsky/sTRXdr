@@ -230,7 +230,7 @@ func (d *ftdx101Drv) Caps() Caps {
 		IFHz:  9005000,
 		IFOut: "IF OUT (MAIN) 9,005 MHz i IF OUT (SUB) 8,900 MHz – gniazda RCA z tyłu radia, sygnał przed filtrem roofing (Operation Manual s. 13)",
 		RFOut: "RX OUT (MAIN) i RX OUT (SUB) – gniazda RCA, sygnał w.cz. z anteny dla zewnętrznego odbiornika (Operation Manual s. 13)",
-		Notes: []string{"FTDX101D nie wysyła danych widma przez USB/CAT (dane widma ma tylko magistrala SPI w gnieździe ACC dla SCU-LAN10). Widmo: zewnętrzny SDR (IF OUT/RX OUT) albo sweep S-metrem.",
+		Notes: []string{"FTDX101D nie wysyła danych widma przez USB/CAT (dane widma ma tylko magistrala SPI w gnieździe ACC dla SCU-LAN10). Widmo: płytka na gnieździe ACC (instrukcja, rozdział 12.8), zewnętrzny SDR (IF OUT/RX OUT) albo sweep S-metrem.",
 			"Brak komendy STOP dla odtwarzania pamięci CW (KY) – przerwanie przez BI0 (break-in OFF), do sprawdzenia na radiu."},
 	}
 }
@@ -303,7 +303,8 @@ func (d *ftdx101Drv) Encode(cmd string) ([]byte, error) {
 
 // rxSub: 2.0.0 (PLAN-V2 krok 7) – FTDX101D: program steruje odbiornikiem SUB (przyciski MAIN/SUB).
 // Zmienia tylko to, czym steruje program: P1 0→1 w komendach, które instrukcja CAT FTDX101 opisuje z P1 MAIN/SUB,
-// i FA↔FB. Bez VS i bez FT (VFO nadawania bez zmian). Widmo (IF OUT MAIN / SS) zawsze MAIN.
+// i FA↔FB. Bez VS i bez FT (VFO nadawania bez zmian). Widmo SDR (IF OUT MAIN) i SS zawsze MAIN; widmo z płytki ACC
+// pokazuje wybrany odbiornik, więc wtedy SPAN i tryb widma (SS05/SS06 ↔ SS15/SS16, CAT 2308-L s. 23) też idą do SUB.
 var rxSub atomic.Bool
 
 // subP1: komendy z P1 „0: MAIN Band / 1: SUB Band” (docs/cmd/ftdx101/*.txt), bez VS/FT/FR/FS, SS, EX, BY, ED/EU, LK, VT, ZI, RM.
@@ -312,6 +313,11 @@ var subP1 = map[string]bool{"AN": true, "BC": true, "BD": true, "BP": true, "BU"
 	"GT": true, "IS": true, "MD": true, "NA": true, "NB": true, "NR": true, "OS": true, "PA": true, "RA": true, "RF": true,
 	"RG": true, "RL": true, "SH": true, "SM": true, "SQ": true}
 
+// subCmd: komenda z P1 zamienianym w trybie SUB.
+func subCmd(c string) bool {
+	return subP1[c[:2]] || len(c) > 3 && c[:2] == "SS" && (c[3] == '5' || c[3] == '6') && getConfig().Radio.Scope == "acc"
+}
+
 func subSwap(c string, from, to byte) string {
 	if len(c) >= 2 && c[:2] == "FA" {
 		return "FB" + c[2:]
@@ -319,7 +325,7 @@ func subSwap(c string, from, to byte) string {
 	if len(c) >= 2 && c[:2] == "FB" {
 		return "FA" + c[2:]
 	}
-	if len(c) >= 3 && subP1[c[:2]] && c[2] == from {
+	if len(c) >= 3 && subCmd(c) && c[2] == from {
 		return c[:2] + string(to) + c[3:]
 	}
 	return c
@@ -339,7 +345,7 @@ func subMapIn(s string) (string, bool) {
 	if strings.HasPrefix(s, "IF") {
 		return "", false
 	}
-	if len(s) >= 3 && subP1[s[:2]] && s[2] == '0' {
+	if len(s) >= 3 && subCmd(s) && s[2] == '0' {
 		return "", false
 	}
 	return subSwap(s, '1', '0'), true

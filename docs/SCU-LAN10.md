@@ -1,7 +1,7 @@
 # SCU-LAN10 i widmo FTDX101D – stan w sTRXdr 1.0.0-beta
 
-**Stan 27.12.2026: widmo FTDX10 z gniazda ACC przez płytkę USB jest w programie** (`src/accscope.go`, `src/web/accui.js`,
-testy `accscope_test.go` na nagraniach z `src/testdata/ftdx10acc`); na żywym radiu niesprawdzone. FTDX101 i SCU-LAN10 po sieci: nie ma.
+**Stan 27.12.2026: widmo FTDX10 i FTDX101D (MAIN/SUB) z gniazda ACC przez płytkę USB jest w programie** (`src/accscope.go`, `src/web/accui.js`,
+testy `accscope_test.go` na nagraniach z `src/testdata/acc`); na żywym radiu niesprawdzone. SCU-LAN10 po sieci: nie ma.
 Dawny szkielet `scu_acc.go` usunięty. Projektu „mango-remote” (GPL-3.0+) nie udało się znaleźć jako kodu do SCU-LAN10 (repozytorium o tej nazwie na GitHubie to
 niezwiązany szablon Next.js); punktem wyjścia były dwa otwarte opisy (oba MIT, zgodne z GPL-3.0):
 
@@ -17,15 +17,17 @@ niezwiązany szablon Next.js); punktem wyjścia były dwa otwarte opisy (oba MIT
    - **Pin 8 ACC = 13,8 V** (bezpiecznik 3,15 A w radiu) – zwarcie = serwis.
 
 ## Jak działa `accscope.go`
-- Źródło widma `acc` (Ustawienia → Radio, tylko FTDX10), `radio.acc` = płytka i port. Trzy formaty: `mm5agm`, `hub`, `rp2040`.
+- Źródło widma `acc` (Ustawienia → Radio, radia z tabeli `accRadios`: FTDX10, FTDX101D), `radio.acc` = płytka i port. Trzy formaty: `mm5agm`, `hub`, `rp2040`.
 - RTS zawsze niski; DTR niski dla `mm5agm` (inaczej reset płytki), wysoki dla `hub` i `rp2040` (RP2040 bez DTR nie wysyła).
 - Portów radia (CAT, CW, każdy CP210x) nie otwiera nigdy: zmiana RTS/DTR mogłaby włączyć nadawanie.
 - Oś jak w FT-710 (0,93): autor zmierzył 790 z 850 punktów w spanie; nośna 864 kHz z nagrania wypada na 864 kHz (`TestAccAxis`).
+- FTDX101: MAIN (VFO 3068, span 3062, brzeg 3076), SUB (widmo od 850, VFO 3094, span 3084, brzeg 3098); 1 = CENTER, 0 = CURSOR, 2 = FIX. Nagrania z FTdx101MP; wersja D ma mieć to samo.
+  Przy SUB polecenia SPAN i trybu widma idą jako SS15/SS16 (CAT 2308-L s. 23), tylko dla źródła `acc`.
+- FT-710 nie ma gniazda ACC (instrukcja s. 12 i 14: SCU-LAN10 idzie przez USB); FTDX3000, FT-891 i Icomy nie podają widma na gnieździe ACC w znanym formacie.
 - CURSOR i FIX: lewy brzeg z ramki (3046), więc CURSOR nie jest przełączany na CENTER. CENTER: VFO ± span/2 (3046 bywa nieaktualne).
 
 ## Możliwe dalej (tylko na słowo Tomasza)
-1. FTDX101: inne położenia bajtów (VFO 3068, span 3062, tryb 1 = CENTER / 0 = CURSOR / 2 = FIX, brzeg 3076), MAIN/SUB.
-2. FTDX10_WF_HUB przez Wi-Fi (UDP 51235, TCP 51234; te same ramki).
+1. FTDX10_WF_HUB przez Wi-Fi (UDP 51235, TCP 51234; te same ramki).
 
 ## Rozeznanie 27.12.2026: gotowy mostek ESP32-S3 (pytanie użytkownika FTDX10 na FB)
 - **github.com/mm5agm/Yaesu_ACC_Spectrum** (MM5AGM; program płytki GPL-3.0, biblioteka LGPL-3.0; tylko odbiór): działa wg autorów na FTdx101MP i FTDX10 (YO9VA, SP3L).

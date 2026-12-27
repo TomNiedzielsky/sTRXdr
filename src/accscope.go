@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Widmo FTDX10 z gniazda ACC przez małą płytkę (ESP32-S3 / STM32 / RP2040) podłączoną do USB komputera.
+// Widmo FTDX10 i FTDX101D z gniazda ACC przez małą płytkę (ESP32-S3 / STM32 / RP2040) podłączoną do USB komputera.
 // Radio wysyła przez ACC te same ramki 4096 B co FT-710, tylko ze strojeniem w innych bajtach; płytka przekazuje je
 // jako port szeregowy. Program tylko czyta z płytki, nic do niej ani do radia tędy nie wysyła.
 // Układ ramki: github.com/mm5agm/Yaesu_ACC_Spectrum (docs/protocol.md, pomiary YO9VA). Szczegóły: ../docs/SCU-LAN10.md.
@@ -34,9 +34,6 @@ var accBoards = map[string]accBoard{
 	"hub":    {true, accNextHub},  // SLTPLAN/FTDX10_WF_HUB: ESP32-S3 i STM32F103
 	"rp2040": {true, accNextRP},   // rysiekuk/FTDX10_RP2040_SPI_USB
 }
-
-// accModel: radia, z których widmo z ACC jest obsługiwane.
-func accModel(id string) bool { return id == "ftdx10" }
 
 func (a *AccConf) norm() {
 	if _, ok := accBoards[a.Board]; !ok {
@@ -128,22 +125,56 @@ func accNextRP(buf []byte) (frame, rest []byte) {
 	}
 }
 
-// parseAccFrame: ramka FTDX10. Częstotliwości w Hz (BE); widmo i oś jak w FT-710 (oś przelicza Hub.Frame).
-func parseAccFrame(raw []byte) (*Frame, error) {
+// accLayout: gdzie w ramce leży widmo i strojenie jednego odbiornika (numery bajtów).
+type accLayout struct {
+	bins, mode, span, vfo, left int
+	center                      byte                              // numer trybu CENTER w dwóch górnych bitach bajtu span
+	same                        func(raw []byte, vfo uint32) bool // druga kopia VFO w ramce – sprawdza, czy to to radio
+}
+
+// accBCD: druga kopia VFO w FTDX101 – 8 cyfr BCD, Hz.
+func accBCD(at int) func([]byte, uint32) bool {
+	return func(raw []byte, vfo uint32) bool {
+		v, err := decodeBCD(raw[at : at+4])
+		return err == nil && v == vfo
+	}
+}
+
+// accRadios: radia z widmem na gnieździe ACC → odbiorniki [MAIN, SUB]. FT-710 nie ma tego gniazda (widmo idzie po USB).
+var accRadios = map[string][]accLayout{
+	"ftdx10": {{0, 2917, 3030, 3038, 3046, 0, func(raw []byte, vfo uint32) bool {
+		return binary.BigEndian.Uint32(raw[3042:]) == vfo
+	}}},
+	"ftdx101d": {{0, 2917, 3062, 3068, 3076, 1, accBCD(2961)}, {850, 2918, 3084, 3094, 3098, 1, accBCD(3009)}},
+}
+
+func accModel(id string) bool { return len(accRadios[id]) > 0 }
+
+// accRx: odbiornik, którego widmo pokazuje okno (FTDX101D: przyciski MAIN/SUB).
+func accRx(model string) accLayout {
+	l := accRadios[model]
+	if len(l) > 1 && rxSub.Load() {
+		return l[1]
+	}
+	return l[0]
+}
+
+// parseAccFrame: ramka z gniazda ACC. Częstotliwości w Hz (BE); widmo i oś jak w FT-710 (oś przelicza Hub.Frame).
+func parseAccFrame(raw []byte, l accLayout) (*Frame, error) {
 	if len(raw) != FrameSize {
 		return nil, fmt.Errorf("ramka ma %d B zamiast %d", len(raw), FrameSize)
 	}
 	be := func(i int) uint32 { return binary.BigEndian.Uint32(raw[i:]) }
-	vfo, idx := be(3038), int(raw[3030]&0x0F)
-	if vfo == 0 || vfo > 500_000_000 || be(3042) != vfo || idx >= len(SpanHz) || raw[2917] > 10 {
-		return nil, errors.New("to nie jest ramka FTDX10")
+	vfo, idx, mode := be(l.vfo), int(raw[l.span]&0x0F), raw[l.mode]
+	if vfo == 0 || vfo > 500_000_000 || !l.same(raw, vfo) || idx >= len(SpanHz) || mode > 11 {
+		return nil, errors.New("to nie jest ramka wybranego radia")
 	}
-	f := &Frame{SpanIdx: byte(idx), SpanHz: SpanHz[idx], VFOA: vfo, VFOABin: vfo, ScopeStart: be(3046),
-		Raw32: raw[3030], Raw17: raw[2917], ScopeCode: "0123456789A"[raw[2917]]}
+	f := &Frame{SpanIdx: byte(idx), SpanHz: SpanHz[idx], VFOA: vfo, VFOABin: vfo, ScopeStart: be(l.left),
+		Raw32: raw[l.span], Raw17: mode, ScopeCode: "0123456789AB"[mode]}
 	for i := range f.Bins {
-		f.Bins[i] = ^raw[i]
+		f.Bins[i] = ^raw[l.bins+i]
 	}
-	if raw[3030]>>6 == 0 { // CENTER: lewy brzeg w ramce bywa nieaktualny, środek = VFO
+	if raw[l.span]>>6 == l.center { // CENTER: lewy brzeg w ramce bywa nieaktualny, środek = VFO
 		half := f.SpanHz / 2
 		if vfo < half {
 			return nil, errors.New("VFO mniejsze niż pół spanu")
@@ -204,6 +235,12 @@ func (AccSource) Name() string { return "acc" }
 func (AccSource) Run(stop <-chan struct{}, h *Hub) {
 	for {
 		cf := getConfig()
+		if !accModel(cf.Radio.Model) { // zmiana radia w toku – źródło zaraz zostanie zatrzymane
+			if sleepOrStop(stop, 200*time.Millisecond) {
+				return
+			}
+			continue
+		}
 		a := cf.Radio.Acc
 		if code := accPortErr(a.Port, cf, listPortInfo()); code != "" {
 			h.SetState("wait", code, a.Port)
@@ -212,7 +249,7 @@ func (AccSource) Run(stop <-chan struct{}, h *Hub) {
 		} else {
 			log.Printf("widmo ACC: płytka %s, port %s", a.Board, a.Port)
 			h.SetState("wait", "acc", a.Port)
-			err := accRead(stop, h, p, accBoards[a.Board])
+			err := accRead(stop, h, p, accBoards[a.Board], cf.Radio.Model)
 			p.Close()
 			if err == nil {
 				return // zatrzymane przez użytkownika
@@ -226,7 +263,7 @@ func (AccSource) Run(stop <-chan struct{}, h *Hub) {
 }
 
 // accRead: czyta ramki do zatrzymania (nil) albo błędu portu (np. płytka odłączona).
-func accRead(stop <-chan struct{}, h *Hub, p serial.Port, b accBoard) error {
+func accRead(stop <-chan struct{}, h *Hub, p serial.Port, b accBoard, model string) error {
 	const quiet = 4 * time.Second
 	var buf []byte
 	chunk := make([]byte, 16384)
@@ -249,7 +286,7 @@ func accRead(stop <-chan struct{}, h *Hub, p serial.Port, b accBoard) error {
 				buf = append(buf[:0:0], rest...)
 				break
 			}
-			if f, err := parseAccFrame(raw); err != nil {
+			if f, err := parseAccFrame(raw, accRx(model)); err != nil {
 				h.Count("sync")
 			} else {
 				st := rigState()

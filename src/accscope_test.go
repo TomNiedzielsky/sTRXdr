@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Widmo FTDX10 z płytki na gnieździe ACC: nagrania z prawdziwych FTDX10 (testdata/ftdx10acc) w formacie każdej płytki.
+// Widmo FTDX10 i FTDX101D z płytki na gnieździe ACC: nagrania z prawdziwych radiów (testdata/acc) w formacie każdej płytki.
 package main
 
 import (
@@ -16,7 +16,7 @@ import (
 
 func accFixture(t *testing.T, name string) (stream []byte, frames [][]byte) {
 	t.Helper()
-	b, err := os.ReadFile(filepath.Join("testdata", "ftdx10acc", name+".bin"))
+	b, err := os.ReadFile(filepath.Join("testdata", "acc", name+".bin"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -117,7 +117,7 @@ func TestAccFrameFTDX10(t *testing.T) {
 		{"sp3l-7033-center", 7033940, 20000, 7023940, FamCenter},
 	} {
 		_, fr := accFixture(t, c.name)
-		f, err := parseAccFrame(fr[0])
+		f, err := parseAccFrame(fr[0], accRadios["ftdx10"][0])
 		if err != nil {
 			t.Fatalf("%s: %v", c.name, err)
 		}
@@ -128,15 +128,101 @@ func TestAccFrameFTDX10(t *testing.T) {
 			t.Fatalf("%s: widmo nieodwrócone", c.name)
 		}
 	}
-	if _, err := parseAccFrame(make([]byte, FrameSize)); err == nil {
-		t.Fatal("puste dane przyjęte jako ramka")
+	for id, rx := range accRadios {
+		for i, l := range rx {
+			if _, err := parseAccFrame(make([]byte, FrameSize), l); err == nil {
+				t.Fatalf("%s/%d: puste dane przyjęte jako ramka", id, i)
+			}
+		}
+	}
+}
+
+func acc101(t *testing.T, name string) []byte {
+	t.Helper()
+	b, err := os.ReadFile(filepath.Join("testdata", "acc", "ftdx101-"+name+".bin"))
+	if err != nil || len(b) != FrameSize {
+		t.Fatal(name, len(b), err)
+	}
+	return b
+}
+
+func TestAccFrameFTDX101(t *testing.T) {
+	for _, c := range []struct {
+		name            string
+		rx              int
+		vfo, span, from uint32
+		fam             byte
+	}{
+		{"main-20k-place-center", 0, 14087070, 20000, 14077070, FamCenter},
+		{"main-20k-place-cursor", 0, 14087070, 20000, 14077070, FamFixed},
+		{"main-20k-place-fix", 0, 14087070, 10000, 14000000, FamFixed},
+		{"main-3dss-center", 0, 14074000, 20000, 14064000, FamCenter},
+		{"main-20k-place-center", 1, 7674000, 100000, 7624000, FamCenter},
+		{"sub-100k-cursor", 1, 7674000, 100000, 7624000, FamFixed},
+		{"sub-fix", 1, 7674000, 200000, 7000000, FamFixed},
+	} {
+		raw := acc101(t, c.name)
+		f, err := parseAccFrame(raw, accRadios["ftdx101d"][c.rx])
+		if err != nil {
+			t.Fatalf("%s/%d: %v", c.name, c.rx, err)
+		}
+		if f.VFOA != c.vfo || f.SpanHz != c.span || f.StartHz != c.from || f.Family != c.fam || f.Bins[10] != 255-raw[850*c.rx+10] {
+			t.Errorf("%s/%d: VFO %d span %d od %d fam %d", c.name, c.rx, f.VFOA, f.SpanHz, f.StartHz, f.Family)
+		}
+		if _, err := parseAccFrame(raw, accRadios["ftdx10"][0]); err == nil {
+			t.Errorf("%s: ramka FTDX101 przyjęta jako FTDX10", c.name)
+		}
+	}
+	_, fr := accFixture(t, "ftdx10-14074-20k")
+	if _, err := parseAccFrame(fr[0], accRadios["ftdx101d"][0]); err == nil {
+		t.Error("ramka FTDX10 przyjęta jako FTDX101")
+	}
+}
+
+// Ta sama nośna 810 kHz na obu odbiornikach FTDX101 (VFO 810 / 809 kHz) musi wypaść na 810 kHz.
+func TestAccAxisFTDX101(t *testing.T) {
+	for rx, name := range []string{"audio-radio-scotland-810-am", "audio-sub-tone1000"} {
+		f, err := parseAccFrame(acc101(t, name), accRadios["ftdx101d"][rx])
+		if err != nil {
+			t.Fatal(err)
+		}
+		applyAxisK(f)
+		at := func(k int) float64 { return float64(f.StartHz) + (float64(k)+0.5)*float64(f.EndHz-f.StartHz)/WFSize }
+		best := -1
+		for k, v := range f.Bins { // najsilniejsza w pobliżu 810 kHz (±3 kHz)
+			if d := at(k) - 810000; d > -3000 && d < 3000 && (best < 0 || v > f.Bins[best]) {
+				best = k
+			}
+		}
+		if d := at(best) - 810000; d < -260 || d > 260 { // 100 kHz / 791 ≈ 126 Hz na punkt
+			t.Errorf("odbiornik %d: 810 kHz wypada na %.0f Hz", rx, at(best))
+		}
+	}
+}
+
+// SUB z widmem ACC: SPAN i tryb widma idą do SUB; przy innym źródle zostają na MAIN (jak dotąd).
+func TestAccSubSpan(t *testing.T) {
+	pickRadioEnv(t)
+	loadConfig()
+	for scope, want := range map[string]string{"acc": "SS1540000;SS16;SS04;", "sdr": "SS0540000;SS06;SS04;"} {
+		setConfig(func(c *Config) { c.Radio.Model, c.Radio.Scope = "ftdx101d", scope })
+		if got := subMapOut("SS0540000;SS06;SS04;"); got != want {
+			t.Errorf("%s: %s, chcę %s", scope, got, want)
+		}
+	}
+	setConfig(func(c *Config) { c.Radio.Scope = "acc" })
+	if s, ok := subMapIn("SS1570000"); !ok || s != "SS0570000" {
+		t.Error("odpowiedź SUB", s, ok)
+	}
+	if _, ok := subMapIn("SS0530000"); ok {
+		t.Error("odpowiedź MAIN przyjęta w trybie SUB")
 	}
 }
 
 // Nośna AM 864 kHz przy VFO 863,000 kHz: oś w oknie musi pokazać ją na 864 kHz (z dokładnością ok. 1 punktu).
 func TestAccAxis(t *testing.T) {
 	_, fr := accFixture(t, "ftdx10-ton-1k")
-	f, err := parseAccFrame(fr[0])
+	f, err := parseAccFrame(fr[0], accRadios["ftdx10"][0])
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -164,14 +250,14 @@ func TestAccPortGuard(t *testing.T) {
 	}
 }
 
-func TestAccScopeOnlyFTDX10(t *testing.T) {
+func TestAccScopeModels(t *testing.T) {
 	c := defaultConfig()
 	c.Radio.Model, c.Radio.Scope, c.Radio.Acc.Board = "ftdx10", "acc", "nieznana"
 	normalizeRadio(&c)
 	if c.Radio.Scope != "acc" || c.Radio.Acc.Board != "mm5agm" {
 		t.Fatalf("FTDX10: %s %s", c.Radio.Scope, c.Radio.Acc.Board)
 	}
-	for id, want := range map[string]string{"ft710": "builtin", "ic7300": "builtin", "ftdx101d": "none"} {
+	for id, want := range map[string]string{"ft710": "builtin", "ic7300": "builtin", "ftdx101d": "acc", "ftdx3000": "none", "ft891": "none"} {
 		d := c
 		switchRadio(&d, id)
 		normalizeRadio(&d)
