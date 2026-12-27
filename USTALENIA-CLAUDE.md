@@ -63,7 +63,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **STAN 26.12 – TU ZACZNIJ: 3.4.0 OPUBLIKOWANA („OK, publikuj 3.4” Tomka):** `main` = tag v3.4.0 = 8999f88, Release 9 plików (pobrane, sumy zgodne), testy GitHub zielone, strona Netlify wgrana i sprawdzona. Nic nie jest w toku.
+- **STAN 27.12 – TU ZACZNIJ (przed `/clear`):** nic nie jest w toku. Wszystko do następnej budowy (3.4.2, tylko na słowo Tomka) jest na gałęzi `claude/amazing-gates-uh7sos`: „LISTA ZMIAN DO 3.4.2” niżej, 10 punktów. `main` ma z tego tylko README. Pełne testy 27.12 przeszły (też z `socat`), `-race` całości i Windows jeszcze nie – zrobić przy budowie.
+  Do sprawdzenia przez Tomka po budowie: emisja/moc/WIDTH kliknięte zaraz po połączeniu CAT (pkt 10), odczepianie zakładki AUDIO (pkt 2). Potrzebni testerzy: Icom i radio z Hamlib na FM 10 m, płytka ACC (Paweł Barwaniec, kolega z FTDX101D).
+- **STAN 26.12: 3.4.0 OPUBLIKOWANA („OK, publikuj 3.4” Tomka):** `main` = tag v3.4.0 = 8999f88, Release 9 plików (pobrane, sumy zgodne), testy GitHub zielone, strona Netlify wgrana i sprawdzona. Nic nie jest w toku.
   Zakres: 3.3.6–3.3.11 + PTT RTS/DTR (Hamlib) + SP9PG, IS0FVE. Przed publikacją bez próby na radiu (Tomek nie potwierdził punktów; 3.3.11 u niego działała). Instalator u Tomka: `5. Wersje testowe\3.4.0` i Dysk `sTRXdr/Wersje testowe/3.4.0`; części w koszu.
   **Czekamy na opinie:** PTT RTS (IC-725), WIDTH 4 kHz (FTDX101D), długi znak w FT8, SSTV na radiu. Panel statystyk: awarie liczone przy właściwej wersji (już na stronie).
   Następna budowa testowa = 3.4.2. Sposób wydania: tar w częściach po 6,5 MB przez Dysk → PC → Release jako szkic → publikacja; strona: `netlify` z `git archive`, `package.json` i `package-lock.json` skopiowane z `netlify/` do głównego folderu. Gradle przy 429: skrypt init z lustrem.
