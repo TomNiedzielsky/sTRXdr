@@ -44,7 +44,7 @@ func TestCWPCKeyingEnter(t *testing.T) {
 			c.CW.Port = "TESTCW"
 		})
 		resetDriver()
-		a, b := "/tmp/pck-vA-"+radio, "/tmp/pck-vB-"+radio
+		a, b := ptyPaths(t)
 		cmd := exec.Command("socat", "pty,raw,echo=0,link="+a, "pty,raw,echo=0,link="+b)
 		if err := cmd.Start(); err != nil {
 			t.Fatal(err)

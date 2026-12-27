@@ -72,7 +72,7 @@ func TestIdentIC7300(t *testing.T) {
 	defer func() { setConfig(func(c *Config) { c.Radio = oldR }); resetDriver() }()
 	frames := identICScopeFrames()
 
-	a, b := "/tmp/identic-vA", "/tmp/identic-vB"
+	a, b := ptyPaths(t)
 	cmd := exec.Command("socat", "pty,raw,echo=0,link="+a, "pty,raw,echo=0,link="+b)
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)

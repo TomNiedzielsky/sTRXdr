@@ -31,7 +31,7 @@ func TestSimSweep303(t *testing.T) {
 	})
 	defer func() { setConfig(func(c *Config) { c.Radio = oldR }); resetDriver() }()
 	resetDriver()
-	a, b := "/tmp/simsw-vA", "/tmp/simsw-vB"
+	a, b := ptyPaths(t)
 	cmd := exec.Command("socat", "pty,raw,echo=0,link="+a, "pty,raw,echo=0,link="+b)
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)

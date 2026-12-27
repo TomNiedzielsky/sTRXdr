@@ -72,7 +72,7 @@ func runSim(t *testing.T, model string, body func(r *simRadio)) {
 	setConfig(func(c *Config) { switchRadio(c, model); c.Radio.Scope = "none" })
 	defer func() { setConfig(func(c *Config) { c.Radio = oldR }); resetDriver(); rxSub.Store(false) }()
 	resetDriver()
-	a, b := "/tmp/lat-vA-"+model, "/tmp/lat-vB-"+model
+	a, b := ptyPaths(t)
 	cmd := exec.Command("socat", "pty,raw,echo=0,link="+a, "pty,raw,echo=0,link="+b)
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)

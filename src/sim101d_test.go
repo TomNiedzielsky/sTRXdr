@@ -24,7 +24,7 @@ func TestSim101D(t *testing.T) {
 	setConfig(func(c *Config) { switchRadio(c, "ftdx101d"); c.Radio.Scope = "none" })
 	defer func() { setConfig(func(c *Config) { c.Radio = oldR }); resetDriver(); rxSub.Store(false) }()
 	resetDriver()
-	a, b := "/tmp/sim101-vA", "/tmp/sim101-vB"
+	a, b := ptyPaths(t)
 	cmd := exec.Command("socat", "pty,raw,echo=0,link="+a, "pty,raw,echo=0,link="+b)
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)

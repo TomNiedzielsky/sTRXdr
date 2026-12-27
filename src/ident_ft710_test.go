@@ -25,7 +25,7 @@ func TestIdentFT710(t *testing.T) {
 	}
 	setConfig(func(c *Config) { c.Radio.Model = "ft710" })
 	resetDriver()
-	a, b := "/tmp/ident-vA", "/tmp/ident-vB"
+	a, b := ptyPaths(t)
 	cmd := exec.Command("socat", "pty,raw,echo=0,link="+a, "pty,raw,echo=0,link="+b)
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
@@ -135,7 +135,7 @@ func TestIdentFT710(t *testing.T) {
 	// po 6 s ReadNow zależnie od tempa fałszywego radia – to odczyty, nie ustawienia; pomijamy je w porównaniu.
 	tail := map[string]bool{}
 	for _, r := range backupReads() {
-		if strings.HasPrefix(r, "EX") {
+		if strings.HasPrefix(r, "EX") || strings.HasPrefix(r, "CO") { // CO00;/CO01; to też odczyty (liczba zależy od taktu)
 			tail[r] = true
 		}
 	}

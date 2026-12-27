@@ -19,7 +19,7 @@ func TestCatSocat(t *testing.T) {
 	if _, err := exec.LookPath("socat"); err != nil {
 		t.Skip("brak socat")
 	}
-	a, b := "/tmp/widmo-vA", "/tmp/widmo-vB"
+	a, b := ptyPaths(t)
 	cmd := exec.Command("socat", "pty,raw,echo=0,link="+a, "pty,raw,echo=0,link="+b)
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)

@@ -29,7 +29,7 @@ func TestSim101DCW(t *testing.T) {
 	})
 	defer func() { setConfig(func(c *Config) { c.Radio = oldR }); resetDriver() }()
 	resetDriver()
-	a, b := "/tmp/sim101cw-vA", "/tmp/sim101cw-vB"
+	a, b := ptyPaths(t)
 	cmd := exec.Command("socat", "pty,raw,echo=0,link="+a, "pty,raw,echo=0,link="+b)
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
