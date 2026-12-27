@@ -116,6 +116,8 @@ type Config struct {
 	// 2.0.0: jednorazowa migracja ustawień do 2.0 i otwarcie Ustawienia → Radio przy pierwszym uruchomieniu
 	V2        bool `json:"v2"`
 	OpenRadio bool `json:"openRadio"`
+	// nowa instalacja: radio jeszcze niewybrane (pickradio.go); w istniejących ustawieniach brak pola = wybrane
+	RadioAsk bool `json:"radioAsk,omitempty"`
 	// sTRXdr: wybrane radio i źródło widma
 	Radio RadioConf `json:"radio"`
 	// konfiguracje modułów (FT8/PSK31/SSTV/CW) osobno dla każdego radia; bieżące są w Modes.*Conf
@@ -385,6 +387,8 @@ func loadConfig() {
 		if migrated := decryptSecrets(&c); migrated {
 			defer func() { setConfig(func(*Config) {}) }() // zapisz zaszyfrowane (migracja jawnych haseł)
 		}
+	} else if os.IsNotExist(err) {
+		c.RadioAsk = true
 	}
 	// 2.0.0: instalator nie pyta o radio – radio wybiera się w Ustawienia → Radio (otwierane przy pierwszym uruchomieniu)
 	if !c.V2 {

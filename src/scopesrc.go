@@ -41,6 +41,9 @@ func isSimSource(name string) bool {
 // scopeSource: źródło widma wg ustawień (Ustawienia → Radio → Widmo).
 func scopeSource() Source {
 	c := getConfig()
+	if c.RadioAsk {
+		return PickRadioSource{}
+	}
 	switch c.Radio.Scope {
 	case "sdr":
 		return SDRSource{}

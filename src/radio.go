@@ -365,6 +365,7 @@ func applyRadioCfg(h *Hub, n RadioConf) {
 		cc.Radio = n
 		cc.Radio.Sweep = sw // 3.0.3: ustawienia sweepu z okienka nad widmem, nie z formularza
 		cc.Radio.Model = m
+		cc.RadioAsk = false
 		cc.Radio.SweepOK = n.Scope == "sweep" // sweep tylko po wyborze użytkownika (Zapisz z wybranym „Sweep S-metrem”)
 	})
 	resetDriver()
@@ -380,7 +381,7 @@ func applyRadioCfg(h *Hub, n RadioConf) {
 			}
 		}()
 	}
-	if h != nil && (changed || old.Radio.Scope != cf.Radio.Scope || old.Radio.SDR != cf.Radio.SDR ||
+	if h != nil && (changed || old.RadioAsk || old.Radio.Scope != cf.Radio.Scope || old.Radio.SDR != cf.Radio.SDR ||
 		old.Radio.SweepSpan != cf.Radio.SweepSpan || old.Radio.SweepStep != cf.Radio.SweepStep) {
 		// Zmiana radia/widma wychodzi z DEMO (w 1.0.0-beta źródło DEMO zostawało i nie dawało się wyłączyć).
 		if h.SourceName() != "replay" {

@@ -78,6 +78,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   5. FM 10 m w profilu „Inne radio (Hamlib)” (prośba Tomka 26.12): przesunięcie przez SPLIT (VFO-B) i ton CTCSS (`hamlibfm.go`); gdy radio odmówi, program wyłącza SPLIT, wraca na odbiór i mówi, co ustawić ręcznie. VFO-B po wyjściu nie wraca.
      Sprawdzone z prawdziwym `rigctld` i radiem testowym Hamlib, na prawdziwym radiu nie. Przy próbie sprawdzić też, czy ton idzie przy nadawaniu z VFO-B.
   6. README PL/EN i test numerów wersji w dokumentach.
+  7. Pierwszy start (zgłoszenie użytkownika IC-7300, prośba Tomka 27.12): nowa instalacja prosi „Wybierz swoje radio” zamiast błędu o bibliotece FT-710 (`pickradio.go`, `Config.RadioAsk`). Znika po „Zapisz i zastosuj”, użyciu profilu albo gdy na CAT odpowie FT-710. Istniejące ustawienia bez zmian.
+     **Sprawdzone 27.12 na działającym programie: po wybraniu i zapisaniu IC-7300 program NIE woła LibFT4222** (Tomek pytał o to już drugi raz); w 3.4.1 i starszych woła ją tylko przed wyborem radia, bo domyślny jest FT-710.
+  8. Instrukcja PL/EN: instalator nie pyta o radio ani o sterowniki FTDI (rozdz. 3.1, 3.3, 4.2), usunięty opis nieistniejącego trybu DEMO.
   **Czeka na decyzję Tomka (nie w kodzie):** ptaszki AUDIO w dwóch oknach pokazują stary stan.
 - **3.4.1 – WERSJA TESTOWA (26.12, „Lista powodów pasuje, buduj 3.4.1”), tylko Windows, bez publikacji:** zakres: 3.4.0 + powód odinstalowania. Testy i `-race` OK. Komputer Tomka nie odpowiadał: części + `zloz-3.4.1.ps1` (składa, sprawdza, kopiuje cały instalator też na Dysk) na Dysku `sTRXdr/Wersje testowe/3.4.1`; po złożeniu części do kosza.
   Strona niewgrana, więc powód wybrany przy odinstalowaniu na razie nie zapisze się w panelu.

@@ -198,10 +198,11 @@ The program is installed **only with the installer** `sTRXdr-3.4.0-setup.exe`. D
 3. **Welcome** page and **licence** (GPL-3.0) → Next.
 4. **Components:** *sTRXdr (program)* (required), *Desktop shortcut*, *Start menu shortcuts* (required).
 5. **Destination folder:** by default `C:\Program Files\sTRXdr`.
-6. **Default radio:** FT-710 / FTDX101D / IC-7300. This is only the starting value — you change it later in the program (⚙ Settings → Radio, chapter 4.3).
-7. **Transmit safety:** the installer requires ticking **two boxes**: that you will set the radio **TOT** (Time-Out Timer, chapter 5), and that before transmitting from the program you will check the antenna and SWR. Until then Next is disabled. On an update the question appears only once.
-8. **FTDI drivers** (only if you chose the FT-710, see 3.3).
-9. **Install** → at the end you can start the program right away (first-run wizard). “Buy the author a coffee” is ticked by default: “Finish” opens the coffee page. You can untick it.
+6. **Transmit safety:** the installer requires ticking **two boxes**: that you will set the radio **TOT** (Time-Out Timer, chapter 5), and that before transmitting from the program you will check the antenna and SWR. Until then Next is disabled. On an update the question appears only once.
+7. **Digital modes:** short information about the radio sound card settings → Next.
+8. **Install** → at the end you can start the program right away (first-run wizard). “Buy the author a coffee” is ticked by default: “Finish” opens the coffee page. You can untick it.
+
+The installer does not ask about the radio or the FTDI drivers. You choose the radio in the program (4.2 and 4.3), and the FTDI drivers are needed only for the FT-710 spectrum (3.3).
 
 ### 3.2 Update and uninstall
 
@@ -222,9 +223,9 @@ The built-in FT-710 spectrum (FT4222H chip) needs two libraries that the **insta
    https://ftdichip.com/wp-content/uploads/2025/06/LibFT4222-v1.4.8.zip
    Official list (the **Downloads** tab → “LibFT4222 Windows Library”):
    https://ftdichip.com/products/ft4222h/#tab-downloads_tab
-   Unpack the archive. From the folder `LibFT4222-v1.4.8\imports\LibFT4222\dll\amd64` copy `LibFT4222-64.dll` into the program folder **`C:\Program Files\sTRXdr`** (where `sTRXdr.exe` is). Or pick that file in the installer with **Pick file…** — the installer copies it into `C:\Program Files\sTRXdr`.
+   Unpack the archive. From the folder `LibFT4222-v1.4.8\imports\LibFT4222\dll\amd64` copy `LibFT4222-64.dll` into the program folder **`C:\Program Files\sTRXdr`** (where `sTRXdr.exe` is). Or in the program: ⚙ Settings → Radio → **Pick the folder with FTDI libraries** — the program finds and checks the files itself.
 
-**Check again** shows whether both libraries are present. If they are missing, the installer asks whether to continue without them — then the built-in FT-710 spectrum does not work (CAT, audio and the other spectrum sources do). You can add the library later by copying `LibFT4222-64.dll` into `C:\Program Files\sTRXdr`. For the IC-7300 and FTDX101D this step is skipped.
+You can add the libraries at any time. Without them only the built-in FT-710 spectrum does not work; CAT, audio and the other spectrum sources do. **Other radios (e.g. IC-7300, FTDX101D) do not need these libraries** — if the program asks for them, choose your radio in ⚙ Settings → Radio and click **Save and apply**.
 
 No need to look for the program folder: the window asking for the library and ⚙ Settings → Radio (next to “Pick the folder with FTDI libraries”) have an **📁 Open program folder** button (3.2) — it opens the folder with `sTRXdr.exe`, where you paste the file.
 
@@ -273,11 +274,9 @@ On first start a **wizard** opens (you can close it with ✕ and return to the s
 5. **Phone and remote access** — short information (chapter 19).
 6. **Done** — tooltips appear when you hover over an element for 2 s.
 
-The wizard **does not choose the radio** — you chose it in the installer and you change it in the settings (4.3).
+The wizard **does not choose the radio**. When you close it, ⚙ Settings → **Radio** opens: choose your radio and click **Save and apply** (4.3). From the next version (3.4.2) you see “Choose your radio” above the spectrum until then, and the program does not look for the FT-710 spectrum libraries. When you connect CAT to an FT-710, the program takes that radio as chosen.
 
 **Program window:** sTRXdr opens in its own Chrome (or Edge) window without browser bars. **Closing the window or the “Quit” button ends the program**, including the browser processes and audio. Starting the shortcut again only shows the existing window.
-
-Without a radio you can see everything in **DEMO** mode (the RADIO/DEMO button in the header).
 
 ### 4.3 Choosing the radio (Settings → Radio)
 
@@ -472,7 +471,7 @@ sTRXdr controls a rotator through **rotctld**, a program from the Hamlib package
 ![Main window](zrzuty/en-glowne.png)
 
 From the top:
-1. **Header** — name, state (DEMO / radio), CAT, DX cluster, audio, UTC and local clock, RADIO/DEMO, PL/ENG, Dark/Light, your call, ⚙ Settings, ? help, Quit.
+1. **Header** — name, state, CAT, DX cluster, audio, UTC and local clock, RADIO, PL/ENG, Dark/Light, your call, ⚙ Settings, ? help, Quit.
 2. **Radio strip** — VFO-A, VFO-B, S-meter with meters, mode/filter/step and FINE/STD/FAST, radio receiver, transmitter.
 3. **Spectrum and waterfall** with the spectrum control bar.
 4. **Side panel** (right) — tabs DX, AUDIO, TX, MODES (CW, FT8, PSK31, SSTV, FM 10 m), QMB, LOG.
@@ -1151,7 +1150,7 @@ There are two ways; both show the **full server window** (spectrum, controls, lo
 **A. With a browser only** (no installation): on a second computer with Tailscale open in Chrome `https://my-pc.tail1234.ts.net/?full=1` and enter the PIN. Audio and microphone work through the browser (HTTPS).
 
 **B. With sTRXdr in the client mode** (a convenient shortcut, its own icon):
-1. Install sTRXdr on the second computer (the installer, chapter 3). The radio choice in the installer does not matter — a client does not connect to the radio.
+1. Install sTRXdr on the second computer (the installer, chapter 3). The radio choice on this computer does not matter — a client does not connect to the radio.
 2. Start the program → ⚙ Settings → **Phone / Internet** → the section **Security and network**.
 3. **This computer:** choose **remote (client)**.
 4. **Server address:** enter the address of the computer at the radio, starting with `http://` or `https://`, e.g. `http://100.101.102.103:8713` (the Tailscale IP address and the LAN port from 19.2) **or** `https://my-pc.tail1234.ts.net` (the address from `tailscale serve`).

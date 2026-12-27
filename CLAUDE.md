@@ -85,6 +85,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Licznik kliknięć w kawę (3.3.0: strona, okno, program, telefon; wyłącznik wspólny ze statystykami) | `coffeehit.go` (polecenie `coffeeHit`), `window.coffeeHit` w `web/supporters.js`; strona: `netlify/lib/staty.mts` (`COFFEE`), karty w `strona/staty/`; testy `coffeehit_test.go`, `testdata/coffee_test.js` |
 | Dobrowolny powód odinstalowania (tylko Windows; `bye:<powód>:<wersja>` na `/api/hit`; lista powodów w 3 miejscach, pilnuje jej test) | okno `instalator/powod.nsh`, serwer `BYE` w `netlify/lib/staty.mts`, liczenie `zestawienie.mts` (`byeWhy`, `byeVer`), panel `strona/staty/index.html` (`POWOD`); testy `netlify/lib/staty.test.mts`, `zestawienie.test.mts` |
 | Anonimowe statystyki (3.0.5) | `stats.go` (raz na dobę, `Config.Stats`, polecenie `statsCfg`); UI `web/stats.js` |
+| Pierwszy start: „Wybierz swoje radio” zamiast szukania bibliotek FT-710 (`Config.RadioAsk`) | `pickradio.go`; test `pickradio_test.go` |
 | Uruchamiaj razem z systemem (Ustawienia → Wersja; stan tylko w systemie: rejestr Windows albo plik startowy Linux/macOS; polecenie `autostart`) | `autostart*.go`, `web/autostart.js`, odinstalowanie w `instalator/sTRXdr.nsi`; testy `autostart*_test.go` |
 | Dziennik, diagnostyka, awarie, watchdog | `applog.go`, `diag.go`, `logi.go`, `crashlog.go`, `hang.go` |
 | Okno programu (Chrome) | `window*.go`, `hidden*.go` |

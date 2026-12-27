@@ -24,6 +24,7 @@ func TestScopeSourceNotDemoForFTDX101D(t *testing.T) {
 	oldM, oldS := getConfig().Radio.Model, getConfig().Radio.Scope
 	defer setConfig(func(c *Config) { c.Radio.Model = oldM; c.Radio.Scope = oldS })
 
+	setConfig(func(c *Config) { c.RadioAsk = false }) // radio wybrane (wcześniejszy test mógł zostawić stan nowej instalacji)
 	setConfig(func(c *Config) { c.Radio.Model = "ftdx101d"; c.Radio.Scope = "builtin" })
 	if got := getConfig().Radio.Scope; got != "none" {
 		t.Fatalf("normalizeRadio: FTDX101D builtin → %q, chcemy none", got)

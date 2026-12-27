@@ -198,10 +198,11 @@ Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.4.0-setup.exe`. Pl
 3. **Ekran powitalny** i **licencja** (GPL-3.0) → Dalej.
 4. **Składniki:** *sTRXdr (program)* (obowiązkowo), *Skrót na pulpicie*, *Skróty w menu Start* (obowiązkowo).
 5. **Folder docelowy:** domyślnie `C:\Program Files\sTRXdr`.
-6. **Radio domyślne:** FT-710 / FTDX101D / IC-7300. To tylko wartość startowa — później zmienisz ją w programie (⚙ Ustawienia → Radio, rozdział 4.3).
-7. **Bezpieczeństwo nadawania:** instalator wymaga zaznaczenia **dwóch pól**: że ustawisz w radiu **TOT** (Time-Out Timer, rozdział 5) oraz że przed nadawaniem z programu sprawdzisz antenę i SWR. Bez tego przycisk Dalej jest nieaktywny. Przy aktualizacji pytanie pojawia się tylko raz.
-8. **Sterowniki FTDI** (tylko jeśli wybrałeś FT-710, patrz 3.3).
-9. **Instalacja** → na końcu możesz od razu uruchomić program (kreator pierwszego uruchomienia). Pole „Kup kawę autorowi” jest domyślnie zaznaczone: po „Zakończ” otworzy się strona z kawą. Możesz je odznaczyć.
+6. **Bezpieczeństwo nadawania:** instalator wymaga zaznaczenia **dwóch pól**: że ustawisz w radiu **TOT** (Time-Out Timer, rozdział 5) oraz że przed nadawaniem z programu sprawdzisz antenę i SWR. Bez tego przycisk Dalej jest nieaktywny. Przy aktualizacji pytanie pojawia się tylko raz.
+7. **Emisje cyfrowe:** krótka informacja o ustawieniach karty dźwiękowej radia → Dalej.
+8. **Instalacja** → na końcu możesz od razu uruchomić program (kreator pierwszego uruchomienia). Pole „Kup kawę autorowi” jest domyślnie zaznaczone: po „Zakończ” otworzy się strona z kawą. Możesz je odznaczyć.
+
+Instalator nie pyta o radio ani o sterowniki FTDI. Radio wybierasz w programie (4.2 i 4.3), a sterowniki FTDI są potrzebne tylko do widma z FT-710 (3.3).
 
 ### 3.2 Aktualizacja i odinstalowanie
 
@@ -222,9 +223,9 @@ Widmo wbudowane w FT-710 (układ FT4222H) wymaga dwóch bibliotek, których **in
    https://ftdichip.com/wp-content/uploads/2025/06/LibFT4222-v1.4.8.zip
    Lista na stronie FTDI (zakładka **Downloads** → „LibFT4222 Windows Library”):
    https://ftdichip.com/products/ft4222h/#tab-downloads_tab
-   Rozpakuj archiwum. Z folderu `LibFT4222-v1.4.8\imports\LibFT4222\dll\amd64` skopiuj plik `LibFT4222-64.dll` do folderu programu **`C:\Program Files\sTRXdr`** (tam, gdzie leży `sTRXdr.exe`). Albo w instalatorze wskaż ten plik przyciskiem **Wskaż plik…** — instalator sam skopiuje go do `C:\Program Files\sTRXdr`.
+   Rozpakuj archiwum. Z folderu `LibFT4222-v1.4.8\imports\LibFT4222\dll\amd64` skopiuj plik `LibFT4222-64.dll` do folderu programu **`C:\Program Files\sTRXdr`** (tam, gdzie leży `sTRXdr.exe`). Albo w programie: ⚙ Ustawienia → Radio → **Wskaż folder z bibliotekami FTDI** — program sam znajdzie i sprawdzi pliki.
 
-Przycisk **Sprawdź ponownie** pokazuje, czy obie biblioteki są. Jeśli ich brakuje, instalator pyta, czy kontynuować bez nich — wtedy widmo wbudowane FT-710 nie działa (CAT, audio i pozostałe źródła widma tak). Bibliotekę możesz dołożyć później, kopiując `LibFT4222-64.dll` do `C:\Program Files\sTRXdr`. Dla IC-7300 i FTDX101D ten krok jest pomijany.
+Biblioteki możesz dołożyć w dowolnej chwili. Bez nich nie działa tylko widmo wbudowane FT-710; CAT, audio i pozostałe źródła widma działają. **Do innych radiów (np. IC-7300, FTDX101D) te biblioteki nie są potrzebne** — jeśli program o nie prosi, wybierz swoje radio w ⚙ Ustawienia → Radio i kliknij **Zapisz i zastosuj**.
 
 Folderu programu nie musisz szukać: w oknie, które prosi o bibliotekę, i w ⚙ Ustawienia → Radio (obok „Wskaż folder z bibliotekami FTDI”) jest przycisk **📁 Otwórz folder programu** (3.2) — otwiera folder z `sTRXdr.exe`, do którego wklejasz plik.
 
@@ -273,11 +274,9 @@ Przy pierwszym uruchomieniu otwiera się **kreator** (możesz zamknąć ✕ i wr
 5. **Telefon i dostęp zdalny** — krótka informacja (rozdział 19).
 6. **Gotowe** — dymki z opisem pojawiają się po najechaniu myszą na element i odczekaniu 2 s.
 
-Kreator **nie wybiera radia** — wybrałeś je w instalatorze, a zmienisz w ustawieniach (4.3).
+Kreator **nie wybiera radia**. Po jego zamknięciu otwierają się ⚙ Ustawienia → **Radio**: wybierz swoje radio i kliknij **Zapisz i zastosuj** (4.3). Od następnej wersji (3.4.2) do tego czasu nad widmem widać prośbę „Wybierz swoje radio”, a program nie szuka bibliotek do widma FT-710. Gdy połączysz CAT z FT-710, program sam uzna to radio za wybrane.
 
 **Okno programu:** sTRXdr otwiera się w osobnym oknie Chrome (lub Edge) bez pasków przeglądarki. **Zamknięcie okna albo przycisk „Zakończ” kończy program**, także procesy przeglądarki i dźwięk. Drugie uruchomienie skrótu tylko pokazuje istniejące okno.
-
-Bez radia możesz wszystko obejrzeć w trybie **DEMO** (przycisk RADIO/DEMO w nagłówku).
 
 ### 4.3 Wybór radia (Ustawienia → Radio)
 
@@ -472,7 +471,7 @@ sTRXdr steruje rotorem przez **rotctld**, program z pakietu Hamlib, który zna w
 ![Okno główne](zrzuty/pl-glowne.png)
 
 Od góry:
-1. **Nagłówek** — nazwa, stan (DEMO / radio), CAT, klaster DX, audio, zegar UTC i lokalny, RADIO/DEMO, PL/ENG, Ciemny/Jasny, Twój znak, ⚙ Ustawienia, ? pomoc, Zakończ.
+1. **Nagłówek** — nazwa, stan, CAT, klaster DX, audio, zegar UTC i lokalny, RADIO, PL/ENG, Ciemny/Jasny, Twój znak, ⚙ Ustawienia, ? pomoc, Zakończ.
 2. **Górny pas radia** — VFO-A, VFO-B, S-metr z miernikami, emisja/filtr/krok i FINE/STD/FAST, odbiornik radia, nadajnik.
 3. **Widmo i wodospad** z paskiem sterowania widmem.
 4. **Panel boczny** (z prawej) — zakładki DX, AUDIO, TX, EMISJE (CW, FT8, PSK31, SSTV, FM 10 m), QMB, LOG.
@@ -1151,7 +1150,7 @@ Są dwa sposoby; oba pokazują **pełne okno serwera** (widmo, sterowanie, log, 
 **A. Samą przeglądarką** (bez instalacji): na drugim komputerze z Tailscale otwórz w Chrome `https://moj-pc.tail1234.ts.net/?full=1` i podaj PIN. Dźwięk i mikrofon działają przez przeglądarkę (HTTPS).
 
 **B. Programem sTRXdr w trybie klienta** (wygodny skrót, własna ikona):
-1. Zainstaluj sTRXdr na drugim komputerze (instalator, rozdział 3). Wybór radia w instalatorze nie ma znaczenia — klient nie łączy się z radiem.
+1. Zainstaluj sTRXdr na drugim komputerze (instalator, rozdział 3). Wybór radia na tym komputerze nie ma znaczenia — klient nie łączy się z radiem.
 2. Uruchom program → ⚙ Ustawienia → **Telefon / Internet** → sekcja **Bezpieczeństwo i sieć**.
 3. **Ten komputer:** wybierz **zdalny (klient)**.
 4. **Adres serwera:** wpisz adres komputera przy radiu, zaczynający się od `http://` albo `https://`, np. `http://100.101.102.103:8713` (adres IP Tailscale i port LAN z 19.2) **albo** `https://moj-pc.tail1234.ts.net` (adres z `tailscale serve`).

@@ -86,6 +86,7 @@ func rigProfUse(c *Config, name string) string {
 	c.CW.Port = p.CWPort
 	c.Station.Rig, c.Station.Ant, c.Station.Pwr = p.Rig, p.Ant, p.Pwr
 	c.RigProf = p.Name
+	c.RadioAsk = false
 	return ""
 }
 
@@ -165,7 +166,7 @@ func rigProfCmd(h *Hub, local bool, raw []byte) (msg []byte, ok bool) {
 				}
 			}()
 		}
-		if h != nil && h.SourceName() != "replay" && (old.Radio.Model != cf.Radio.Model || old.Radio.Scope != cf.Radio.Scope ||
+		if h != nil && h.SourceName() != "replay" && (old.RadioAsk || old.Radio.Model != cf.Radio.Model || old.Radio.Scope != cf.Radio.Scope ||
 			old.Radio.SDR != cf.Radio.SDR || old.CAT.Port != cf.CAT.Port) {
 			go h.StartSource(scopeSource())
 		}
