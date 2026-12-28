@@ -80,7 +80,7 @@ function modWantMax(g,av){return !!(g&&(g.max||g.w&&!modSavedOk(g,av)))}
 // rozmiar prawie całego ekranu = okno było zmaksymalizowane, nie jest to jego zwykły rozmiar
 function modSavedOk(g,av){return !!(g&&g.w&&g.h&&!(g.w>=av.w*0.95&&g.h>=av.h*0.9))}
 if(typeof module!=="undefined")module.exports={modBeside,modMoved,modIsMax,modRescue,modFillAt,modFillRect,modGeoNow,modRemember,modWantMax,modAskScreens,modScreenRect,modOver,modSnapStep,MOD_SNAP_MS,MOD_TABS,modFixSize,modSavedOk};
-else{
+else if(!window.GLOBE){ // GLOBE: globe.html używa tylko funkcji okien powyżej
   if(MODV)document.body.classList.add("modv","modv-"+(MODV==="spec"?"spec":MODV==="smeter"?"sm":"tab"));
   window.addEventListener("DOMContentLoaded",()=>{
     Object.assign(T.pl,{modOut:"Odczep widmo do osobnego okna (kliknij albo wyciągnij poza okno)",modOutTab:"Odczep tę zakładkę do osobnego okna (kliknij albo wyciągnij poza okno)",

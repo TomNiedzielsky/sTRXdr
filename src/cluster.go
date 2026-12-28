@@ -30,6 +30,9 @@ type Spot struct {
 	Mode    string   `json:"md"` // CW | PHONE | DIGI | ""
 	Band    string   `json:"b"`
 	Country string   `json:"co,omitempty"`
+	// dokładne położenie z serwisu (Spothole), lat/lon; nil = nieznane (globe.go)
+	DxPos *[2]float64 `json:"-"`
+	DePos *[2]float64 `json:"-"`
 }
 
 type SrcState struct {
@@ -67,6 +70,7 @@ func (c *Cluster) Add(s *Spot) {
 	s.Band = BandOf(khz)
 	key := fmt.Sprintf("%s|%d", s.Call, (s.Freq+500)/1000)
 	watchSpot(*s) // 3.3.0: lista znaków (watch.go)
+	globe.add(*s) // 3.6: kula DX (globe.go)
 	c.mu.Lock()
 	old, ok := c.spots[key]
 	switch {
@@ -282,6 +286,7 @@ func (c *Cluster) telnet(stop chan struct{}, addr, call string) {
 func (c *Cluster) telnetSession(stop chan struct{}, conn net.Conn, call string) {
 	done := make(chan struct{})
 	defer close(done)
+	defer spotConn(nil)
 	go func() {
 		select {
 		case <-stop:
@@ -298,6 +303,7 @@ func (c *Cluster) telnetSession(stop chan struct{}, conn net.Conn, call string) 
 		if !loggedIn && call != "" {
 			conn.Write([]byte(call + "\r\n"))
 			loggedIn = true
+			spotConn(conn) // można wysyłać spoty (spotsend.go)
 			log.Printf("cluster: login %s", call)
 		}
 	}
@@ -331,6 +337,8 @@ func (c *Cluster) telnetSession(stop chan struct{}, conn net.Conn, call string) 
 					c.Add(s)
 					got++
 					c.setSrc("telnet", func(st *SrcState) { st.St, st.Err, st.At = "ok", "", time.Now().UnixMilli(); st.N++ })
+				} else {
+					spotNodeLine(string(line), time.Now())
 				}
 			}
 			line = line[:0]

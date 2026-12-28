@@ -843,6 +843,21 @@ Reports older than 60 minutes disappear. The PSKR tab can also be detached to a 
 
 **🔔 Call list** (bottom of the DX tab) — enter the calls you are waiting for, e.g. `SQ9TN, 3Y*` (asterisk = start of a call). When the station appears in the Cluster you get a notification on the computer (a click tunes the radio), on the phone, on the watch and in Android Auto (in the line below the frequency). The same station on the same band and mode — at most once every 30 minutes. Stations from the list have a red label on the graph and in the 3D spectrum. Empty list = off. It works when at least one Cluster source is on; the phone must be connected to the program.
 
+### 13.9 DX globe with the band advisor (3.6)
+
+The **🌍 DX globe** button (top of the DX tab) opens a separate window with the globe. You can move it to another monitor; the program remembers its position and size, and if it was open when you closed the program, it comes back by itself at the next start.
+
+![DX globe](zrzuty/en-kula.jpg)
+
+- **What the arcs show:** who hears whom around the world. The light travels from the transmitting station to the one that reported it. The data come from the sources turned on in the DX tab and, when the PSKR tab is on, also from the reports of your own signal. These are "I hear" reports, not confirmed contacts.
+- **Controls:** drag to rotate; the mouse wheel zooms in and out. Click a station to see its country, distance, azimuth and who hears it; the **Tune to…** button sets the radio and enters the call in the log.
+- **Advisor (top and bottom of the window):** the headline says which band is best right now and in which directions. The bars show the number of reports from your area, the ↗ ↘ arrow the change against the previous time window, and three dots the forecast from the Sun (based on SFI and Kp; not available for 6 m and above). Your locator is needed (Settings → Station and QRZ). Quiet does not mean the band is closed: maybe nobody is using it.
+- **Bands:** a click adds or removes a band, so you can watch several at once. A double click leaves only one, **All** shows everything.
+- **Panel on the right:** from where (whole world, my area, my call only), mode, time window, number, colour, height and thickness of the arcs; switches for rotation, aurora, the Moon, city lights, borders, callsigns, reach, greyline and locator fields. **Image quality → economy** relieves a weaker graphics card.
+- **The Sun, the Moon, day and night** are real for this moment. The Moon has its natural size and distance, so you usually do not see it; **Show the Moon** sets the view so that it appears next to the Earth. The **aurora** is the current map from the US service NOAA; it is not shown without the Internet.
+- **▶** plays the last 3 hours (since the program started collecting reports). The **H** key hides and restores all panels.
+- A station position marked **≈** is approximate (centre of the country or call area) when the service gave no exact one.
+
 ---
 
 ## 14. Log at the bottom, station data, export
@@ -856,6 +871,7 @@ Reports older than 60 minutes disappear. The PSKR tab can also be detached to a 
 5. **Save QSO (Enter)**. A **DUPE** warning appears if the station was already worked on this band (in contests — according to the contest rules).
 6. **Export** — always saves an **ADIF file on the Desktop** (`sTRXdr-log-YYYY-MM-DD_HHMM.adi`), and when you enter a **QRZ Logbook API key** in Settings, it also uploads new QSOs to QRZ Logbook (the message shows how many).
 7. **Clear (Esc)**, **QRZ** — opens the station's page on qrz.com.
+8. **Spot** (3.6) — sends the call from the CALL field and the current frequency to the DX cluster. The program always asks first and lets you add a short comment (up to 30 characters), because stations all over the world will see the spot. You need a connected radio, your callsign in the cluster settings and the **Telnet** source turned on. Some nodes accept spots only after registration — you will then see their reply. The same station on the same band cannot be sent again for 5 minutes. Spots cannot be sent from the phone or remotely.
 
 ---
 
@@ -1272,6 +1288,12 @@ All changes are saved **permanently** (the `sTRXdr.json` file in `%APPDATA%\sTRX
 
 ![Radio backups](zrzuty/en-ust-bk.png)
 
+**Program settings backup (3.6)** — at the bottom of the same tab:
+
+- **Save to Desktop** creates one file `sTRXdr-ustawienia-….json`: radio, profiles, appearance, audio, memories and station data. Useful for a new computer or before bigger changes.
+- **Load from file** accepts such a backup; the new settings work **after you close and restart the program**. The previous ones stay in `sTRXdr-przed-wczytaniem.json` in the data folder (chapter 27).
+- The backup does **not** contain passwords, the QRZ key, the PIN code or the transmit permission — these stay as they are on the given computer. Copy the QSO log separately (ADIF export).
+
 ---
 
 ## 22. Keyboard shortcuts
@@ -1419,7 +1441,7 @@ Open the file in **Notepad**, type the answers after the arrow `->` (if you do n
 - Data: `%APPDATA%\sTRXdr` — `sTRXdr.json` (settings), `sTRXdr-log.json` (QSO log), `nagrania\` (recordings), `sstv\` (SSTV gallery), `kopie-ustawien-radia\` (radio backups), `backup\` (settings copies from updates), `logi\` (ZIP files to send), `sTRXdr-diag.txt` (the only program log, 24.3).
 - Chrome window profile: `%LOCALAPPDATA%\sTRXdr` (the **Copy** button shows the path); speech translator: `%LOCALAPPDATA%\sTRXdr\whisper` (model + whisper.cpp, MIT licence; downloaded on request).
 - ADIF export from the log: a file on the Desktop (the name starts with `sTRXdr-log-…`) and `sTRXdr-log-kopia-….adi` copies.
-- sTRXdr: GPL-3.0. Components: RNNoise (BSD), ft8_lib (MIT), gorilla/websocket, go-serial, Go (BSD), cty.dat (AD1C). FTDI libraries (D2XX, LibFT4222): the FTDI licence, downloaded separately. Details: the `licencje` folder.
+- sTRXdr: GPL-3.0. Components: RNNoise (BSD), ft8_lib (MIT), gorilla/websocket, go-serial, Go (BSD), cty.dat (AD1C); Earth map in the DX globe: NASA Blue Marble and Black Marble, Natural Earth borders (public domain); aurora and solar data: NOAA SWPC. FTDI libraries (D2XX, LibFT4222): the FTDI licence, downloaded separately. Details: the `licencje` folder.
 - Linux: the program is a single file `sTRXdr-<version>-x86_64.AppImage` (in any folder); data in `~/.config/sTRXdr`, downloaded tools in `~/.local/share/sTRXdr` (29.3). macOS: the `sTRXdr.app` application in the Applications folder; data in `~/Library/Application Support/sTRXdr` (31.4). The Android app keeps only the connection profiles (address and PIN) on the phone.
 - Source code (GPL-3.0): https://github.com/TomNiedzielsky/sTRXdr
 - Author: SQ9TN, sq9tn.cq@gmail.com.

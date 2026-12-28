@@ -21,6 +21,8 @@ Wbudowane w sTRXdr.exe / embedded in sTRXdr.exe:
   - cty.dat (prefiksy krajów DXCC) — AD1C, Country Files, https://www.country-files.com/
   - Mapa lądów w oknie mapy DX (web/land.json) — Natural Earth, domena publiczna / public domain,
     https://www.naturalearthdata.com/
+  - Mapa Ziemi w oknie „Kula DX” (web/globe-day.jpg, web/globe-nb.jpg) — NASA Blue Marble i Black Marble, granice Natural Earth;
+    domena publiczna / public domain. Zorza i dane o Słońcu: NOAA SWPC (pobierane na bieżąco / downloaded live)
 
 Programy SDR dołączone do instalatora Windows (rtl_tcp, Zadig, rsp_tcp, libpthread) — GPL-2.0 / GPL-3.0 / LGPL-2.1.
   Opis, źródła i licencje: SDR-programy.txt / Description, sources and licences: SDR-programy.txt

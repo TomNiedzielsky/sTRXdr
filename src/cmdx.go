@@ -233,6 +233,19 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		}
 	case "coffeeHit": // 3.3.0: klik w kawę – anonimowy licznik (coffeehit.go), także z telefonu
 		go coffeeHit(m.Value)
+	case "spotSend": // 3.6: własny spot do klastra (spotsend.go) – okno zawsze pyta przed wysłaniem
+		if local() {
+			var s struct {
+				Call string `json:"call"`
+				Hz   uint32 `json:"hz"`
+			}
+			json.Unmarshal(raw, &s)
+			if err := spotSend(s.Call, s.Hz, m.Value, time.Now(), func(t string) { reply(toast("spot_node", t)) }); err != nil {
+				errT("spot_err", err)
+			} else {
+				reply(toast("spot_ok", okCall(s.Call)))
+			}
+		}
 	case "pskrGet": // 3.2.0: kto mnie słyszy (pskr.go)
 		reply(jsonMsg(pskr.msg()))
 	case "pskrCfg":

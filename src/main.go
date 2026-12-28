@@ -31,7 +31,7 @@ import (
 	"github.com/gorilla/websocket"
 )
 
-const Version = "3.5.0" // jedyne źródło wersji: build.sh przepisuje ją do winres, instalatora i pakuj.py
+const Version = "3.5.1" // jedyne źródło wersji: build.sh przepisuje ją do winres, instalatora i pakuj.py
 
 // BuildDate: data budowania (UTC), ustawiana przez build.sh (-ldflags -X main.BuildDate=…);
 // bez tego – data pliku programu.
@@ -294,6 +294,8 @@ func buildMux(h *Hub) http.Handler {
 	mux.HandleFunc("/api/keyer/", handleKeyer)
 	mux.HandleFunc("/api/zestawy/", handleZestawy)       // 3.2.0: zestawy audio *.sTRXdr (zestawy.go)
 	mux.HandleFunc("/api/cfgcopy/", handleCfgCopy)       // 3.6: kopia ustawień programu (cfgcopy.go)
+	mux.HandleFunc("/api/globe", handleGlobe)            // 3.6: kula DX (globe.go)
+	mux.HandleFunc("/api/globe/aurora", handleAurora)    // zorza z NOAA (spacewx.go)
 	mux.HandleFunc("/api/bb/", handleBB)                 // czarna skrzynka: pasek czasu i zabezpieczone nagrania (blackbox.go)
 	mux.HandleFunc("/api/winlink/", handleWinlink)       // 2.2.0: Winlink (Pat + ardopcf, pobierane na żądanie)
 	mux.HandleFunc("/api/translator/", handleTranslator) // 2.2.0: opcjonalny tłumacz mowy (whisper.cpp, pobierany na żądanie)

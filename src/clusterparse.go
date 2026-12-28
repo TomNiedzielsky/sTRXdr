@@ -199,15 +199,21 @@ func ParseHamQTH(text string) []*Spot {
 
 func ParseSpothole(b []byte) ([]*Spot, error) {
 	var arr []struct {
-		DxCall    string  `json:"dx_call"`
-		DeCall    string  `json:"de_call"`
-		Freq      float64 `json:"freq"` // Hz
-		Time      float64 `json:"time"` // unix s
-		Mode      string  `json:"mode"`
-		Comment   string  `json:"comment"`
-		Source    string  `json:"source"`
-		DxCountry string  `json:"dx_country"`
-		Sig       string  `json:"sig"`
+		DxCall    string   `json:"dx_call"`
+		DeCall    string   `json:"de_call"`
+		Freq      float64  `json:"freq"` // Hz
+		Time      float64  `json:"time"` // unix s
+		Mode      string   `json:"mode"`
+		Comment   string   `json:"comment"`
+		Source    string   `json:"source"`
+		DxCountry string   `json:"dx_country"`
+		Sig       string   `json:"sig"`
+		DxGood    bool     `json:"dx_location_good"`
+		DxLocSrc  string   `json:"dx_location_source"`
+		DxLat     *float64 `json:"dx_latitude"`
+		DxLon     *float64 `json:"dx_longitude"`
+		DeLat     *float64 `json:"de_latitude"`
+		DeLon     *float64 `json:"de_longitude"`
 		SigRefs   []struct {
 			ID string `json:"id"`
 		} `json:"sig_refs"`
@@ -234,7 +240,19 @@ func ParseSpothole(b []byte) ([]*Spot, error) {
 		s := &Spot{Freq: uint32(a.Freq + 0.5), Call: dx, Spotter: de, Comment: cleanStr(cm, 120), Time: int64(a.Time * 1000),
 			Src: "spothole", Country: cleanStr(a.DxCountry, 40)}
 		s.Mode = ModeOf(float64(s.Freq)/1000, s.Comment, a.Mode)
+		if a.DxGood && a.DxLocSrc != "" && a.DxLocSrc != "DXCC" { // środek kraju mamy sami z cty.dat
+			s.DxPos = latLon(a.DxLat, a.DxLon)
+		}
+		s.DePos = latLon(a.DeLat, a.DeLon)
 		out = append(out, s)
 	}
 	return out, nil
+}
+
+// latLon: położenie z serwisu, nil gdy go nie ma albo jest bez sensu.
+func latLon(lat, lon *float64) *[2]float64 {
+	if lat == nil || lon == nil || *lat < -90 || *lat > 90 || *lon < -180 || *lon > 180 || (*lat == 0 && *lon == 0) {
+		return nil
+	}
+	return &[2]float64{*lat, *lon}
 }

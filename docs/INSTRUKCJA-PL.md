@@ -843,6 +843,21 @@ Raporty starsze niż 60 minut znikają. Zakładkę PSKR można też odczepić do
 
 **🔔 Lista znaków** (dół zakładki DX) — wpisz znaki, na które czekasz, np. `SQ9TN, 3Y*` (gwiazdka = początek znaku). Gdy stacja pojawi się w Clusterze, zobaczysz powiadomienie na komputerze (kliknięcie przestraja radio), w telefonie, na zegarku i w Android Auto (w wierszu pod częstotliwością). Ta sama stacja na tym samym paśmie i emisji — najwyżej raz na 30 minut. Na wykresie i w widmie 3D stacje z listy mają czerwony podpis. Pusta lista = wyłączone. Działa, gdy włączone jest choć jedno źródło Clustera; telefon musi być połączony z programem.
 
+### 13.9 Kula DX z doradcą pasm (3.6)
+
+Przycisk **🌍 Kula DX** (góra zakładki DX) otwiera osobne okno z kulą ziemską. Możesz je przenieść na inny monitor; program pamięta miejsce i rozmiar okna, a gdy zostanie otwarte przy zamykaniu programu, wróci samo przy następnym uruchomieniu.
+
+![Kula DX](zrzuty/pl-kula.jpg)
+
+- **Co pokazują łuki:** kto kogo słyszy na świecie. Światełko biegnie od stacji nadającej do tej, która ją zgłosiła. Dane pochodzą ze źródeł włączonych w zakładce DX, a gdy masz włączoną zakładkę PSKR, także ze zgłoszeń Twojego sygnału. To zgłoszenia „słyszę”, a nie potwierdzone łączności.
+- **Obsługa:** przeciągnij, żeby obrócić; kółko myszy przybliża i oddala. Kliknij stację, a zobaczysz jej kraj, odległość, azymut i kto ją słyszy; przycisk **Przestrój na…** ustawia radio i wpisuje znak do logu.
+- **Doradca (góra i dół okna):** nagłówek mówi, które pasmo jest teraz najlepsze i w jakich kierunkach. Słupki pokazują liczbę zgłoszeń z Twojej okolicy, strzałka ↗ ↘ zmianę względem poprzedniego okna czasu, a trzy kropki prognozę ze Słońca (na podstawie SFI i Kp; dla 6 m i wyżej jej nie ma). Potrzebny jest Twój lokator (Ustawienia → Stacja i QRZ). Cisza nie znaczy, że pasmo jest zamknięte: może po prostu nikt go nie używa.
+- **Pasma:** kliknięcie dodaje albo zdejmuje pasmo, więc możesz oglądać kilka naraz. Podwójne kliknięcie zostawia tylko jedno, **Wszystkie** pokazuje całość.
+- **Panel po prawej:** skąd (cały świat, moja okolica, tylko mój znak), emisja, okno czasu, liczba, kolor, wysokość i grubość łuków; włączniki obracania, zorzy, Księżyca, świateł miast, granic, znaków, zasięgu, szarówki i pól lokatora. **Jakość obrazu → oszczędna** odciąża słabszą kartę graficzną.
+- **Słońce, Księżyc, dzień i noc** są prawdziwe na tę chwilę. Księżyc jest w naturalnej wielkości i odległości, dlatego zwykle go nie widać; **Pokaż Księżyc** ustawia tak widok, żeby był obok Ziemi. **Zorza** to bieżąca mapa amerykańskiej służby NOAA; bez Internetu się nie pokazuje.
+- **▶** odtwarza ostatnie 3 godziny (od chwili, gdy program zaczął zbierać zgłoszenia). Klawisz **H** chowa i przywraca wszystkie panele.
+- Położenie stacji oznaczone **≈** jest przybliżone (środek kraju albo okręgu wywoławczego), gdy serwis nie podał dokładnego.
+
 ---
 
 ## 14. Log na dole okna, dane korespondenta, eksport
@@ -856,6 +871,7 @@ Raporty starsze niż 60 minut znikają. Zakładkę PSKR można też odczepić do
 5. **Zapisz QSO (Enter)**. Ostrzeżenie **DUPE**, jeśli stacja była już na tym paśmie (w zawodach — według zasad zawodów).
 6. **Eksport** — zawsze zapisuje plik **ADIF na Pulpicie** (`sTRXdr-log-RRRR-MM-DD_GGMM.adi`), a gdy w Ustawieniach podasz **klucz API QRZ Logbook**, dodatkowo wysyła nowe QSO do QRZ Logbook (komunikat pokazuje, ile wysłano).
 7. **Wyczyść (Esc)**, **QRZ** — otwiera stronę stacji na qrz.com.
+8. **Spot** (3.6) — wysyła do klastra DX znak z pola ZNAK i bieżącą częstotliwość. Program zawsze najpierw pyta i pozwala dopisać krótki komentarz (do 30 znaków, bez polskich liter), bo spot widzą stacje na całym świecie. Potrzebne: połączone radio, Twój znak w ustawieniach klastra i włączone źródło **Telnet**. Niektóre węzły przyjmują spoty dopiero po rejestracji — wtedy zobaczysz ich odpowiedź. Tej samej stacji na tym samym paśmie nie wyślesz ponownie przez 5 minut. Z telefonu i zdalnie spotów się nie wysyła.
 
 ---
 
@@ -1272,6 +1288,12 @@ Wszystkie zmiany zapisują się **na stałe** (plik `sTRXdr.json` w `%APPDATA%\s
 
 ![Kopie radia](zrzuty/pl-ust-bk.png)
 
+**Kopia ustawień programu (3.6)** — na dole tej samej karty:
+
+- **Zapisz na Pulpit** tworzy jeden plik `sTRXdr-ustawienia-….json`: radio, profile, wygląd, audio, pamięci i dane stacji. Przydaje się przy nowym komputerze albo przed większymi zmianami.
+- **Wczytaj z pliku** przyjmuje taką kopię; nowe ustawienia działają **po zamknięciu i ponownym uruchomieniu programu**. Poprzednie zostają w pliku `sTRXdr-przed-wczytaniem.json` w folderze danych (rozdział 27).
+- W kopii **nie ma** haseł, klucza QRZ, kodu PIN ani zgody na nadawanie — zostają takie, jakie są na danym komputerze. Log łączności kopiujesz osobno (Eksport ADIF).
+
 ---
 
 ## 22. Skróty klawiszowe
@@ -1419,7 +1441,7 @@ Otwórz plik w **Notatniku**, wpisz odpowiedzi po strzałce `->` (jeśli czegoś
 - Dane: `%APPDATA%\sTRXdr` — `sTRXdr.json` (ustawienia), `sTRXdr-log.json` (log łączności), `nagrania\`, `sstv\` (galeria SSTV), `kopie-ustawien-radia\`, `backup\` (kopie ustawień z aktualizacji), `logi\` (paczki ZIP do wysłania), `sTRXdr-diag.txt` (jedyny dziennik programu, 24.3).
 - Profil okna Chrome: `%LOCALAPPDATA%\sTRXdr` (przycisk **Kopiuj** pokazuje ścieżkę); tłumacz mowy: `%LOCALAPPDATA%\sTRXdr\whisper` (model + whisper.cpp, licencja MIT; pobierane na życzenie).
 - Eksport ADIF z logu: plik na Pulpicie (nazwa zaczyna się od `sTRXdr-log-…`) oraz kopie `sTRXdr-log-kopia-….adi`.
-- sTRXdr: GPL-3.0. Składniki: RNNoise (BSD), ft8_lib (MIT), gorilla/websocket, go-serial, Go (BSD), cty.dat (AD1C). Biblioteki FTDI (D2XX, LibFT4222): licencja FTDI, pobierane osobno. Szczegóły: folder `licencje`.
+- sTRXdr: GPL-3.0. Składniki: RNNoise (BSD), ft8_lib (MIT), gorilla/websocket, go-serial, Go (BSD), cty.dat (AD1C); mapa Ziemi w Kuli DX: NASA Blue Marble i Black Marble, granice Natural Earth (domena publiczna); zorza i dane o Słońcu: NOAA SWPC. Biblioteki FTDI (D2XX, LibFT4222): licencja FTDI, pobierane osobno. Szczegóły: folder `licencje`.
 - Linux: program to jeden plik `sTRXdr-<wersja>-x86_64.AppImage` (w dowolnym folderze); dane w `~/.config/sTRXdr`, pobierane narzędzia w `~/.local/share/sTRXdr` (29.3). macOS: aplikacja `sTRXdr.app` w folderze Programy; dane w `~/Library/Application Support/sTRXdr` (31.4). Aplikacja na Androida przechowuje na telefonie tylko profile połączeń (adres i PIN).
 - Kod źródłowy (GPL-3.0): https://github.com/TomNiedzielsky/sTRXdr
 - Autor: SQ9TN, sq9tn.cq@gmail.com.
