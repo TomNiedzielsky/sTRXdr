@@ -22,6 +22,7 @@ modAskScreens({ screen: { isExtended: false }, getScreenDetails: ask }); assert.
 modAskScreens({ screen: { isExtended: true } }); // Firefox: brak funkcji, bez błędu
 modAskScreens({ screen: { isExtended: true }, getScreenDetails: ask }); assert.strictEqual(n, 1);
 const sm = R("smwin.js");
-assert.ok(/else\{modAskScreens\(window\);open\(null\)\}/.test(sm), "zgoda przy otwieraniu S-metra");
+assert.ok(/else\{modAskScreens\(window\);open\(P\.smWin\|\|P\.smAt\|\|null\)\}/.test(sm), "zgoda przy otwieraniu S-metra");
 assert.ok(/if\(P\.smWin\)\{.*"click",\(\)=>modAskScreens\(window\),\{once:true\}/.test(sm), "zgoda także, gdy okno wróciło samo po starcie");
+assert.ok(/if\(P\.smWin\)P\.smAt=P\.smWin;delete P\.smWin/.test(sm), "zamknięcie okna nie gubi jego miejsca (IS0FVE 28.12)");
 console.log("smwin OK");

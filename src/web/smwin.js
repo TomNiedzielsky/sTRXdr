@@ -51,8 +51,9 @@ else window.addEventListener("DOMContentLoaded",()=>{
       win=window.open(location.pathname+"?mod=smeter&g="+[x,y,w,h].map(Math.round).join(",")+(max?"&max=1":""),"strx-smeter",`popup,left=${Math.round(x)},top=${Math.round(y)},width=${Math.round(w)},height=${Math.round(h)}`);
       if(!win){showToast(lx("modBlocked"),true);return}
       b.classList.add("on");P.smWin=g||{x,y,w,h};save()};
-    const closed=()=>{win=null;b.classList.remove("on");delete P.smWin;save()}; // zamknięte przez użytkownika – po starcie nie wraca
-    b.onclick=()=>{b.blur();if(win){win.close();closed()}else{modAskScreens(window);open(null)}};
+    const closed=()=>{win=null;b.classList.remove("on");if(P.smWin)P.smAt=P.smWin;delete P.smWin;save()}; // zamknięte przez użytkownika – po starcie nie wraca
+    // ⧉ otwiera tam, gdzie okno stało ostatnio (zgłoszenie IS0FVE 28.12: Firefox blokuje okno przy starcie, a po kliknięciu miejsce było domyślne)
+    b.onclick=()=>{b.blur();if(win){win.close();closed()}else{modAskScreens(window);open(P.smWin||P.smAt||null)}};
     bc.onmessage=e=>{const m=e.data||{};if(m.t==="smpos"&&win){P.smWin=m.g;save()}};
     setInterval(()=>{if(win&&win.closed&&!quit)closed()},500);
     if(P.smWin){setTimeout(()=>open(P.smWin),1700);addEventListener("click",()=>modAskScreens(window),{once:true})} // okno było otwarte przy zamknięciu
