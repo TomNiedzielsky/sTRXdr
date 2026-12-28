@@ -10,6 +10,7 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
+	"time"
 )
 
 // Config: ustawienia zapisywane w sTRXdr.json obok exe.
@@ -54,14 +55,15 @@ type Config struct {
 	UI json.RawMessage `json:"ui,omitempty"` // ustawienia okna (paleta, peak, audio, …)
 	// v1.0
 	Station struct {
-		Call string `json:"call"`
-		Grid string `json:"grid"`
-		Name string `json:"name"`
-		QTH  string `json:"qth,omitempty"` // 1.0.9: miejscowość (asystent QSO CW)
-		Rig  string `json:"rig,omitempty"` // 2.0.0: asystent QSO CW (RIG/ANT/PWR/WX)
-		Ant  string `json:"ant,omitempty"`
-		Pwr  string `json:"pwr,omitempty"`
-		WX   string `json:"wx,omitempty"`
+		Call   string `json:"call"`
+		Grid   string `json:"grid"`
+		Name   string `json:"name"`
+		QTH    string `json:"qth,omitempty"` // 1.0.9: miejscowość (asystent QSO CW)
+		Rig    string `json:"rig,omitempty"` // 2.0.0: asystent QSO CW (RIG/ANT/PWR/WX)
+		Ant    string `json:"ant,omitempty"`
+		Pwr    string `json:"pwr,omitempty"`
+		WX     string `json:"wx,omitempty"`
+		WXAuto bool   `json:"wxAuto,omitempty"` // 3.6: pogoda sama z lokatora (weather.go)
 	} `json:"station"`
 	Lookup struct {
 		QRZUser    string `json:"qrzUser"`
@@ -474,6 +476,7 @@ func PublicConfig(local bool) map[string]any {
 		"ui":       c.UI,
 		"uiImport": c.UIImport,
 		"station":  c.Station,
+		"wxNow":    weather.now(time.Now()),
 		"qmb":      c.QMB,
 		"ft8":      c.FT8,
 		"cw":       c.CW,

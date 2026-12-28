@@ -1255,7 +1255,7 @@ Są dwa sposoby; oba pokazują **pełne okno serwera** (widmo, sterowanie, log, 
 | **Klaster** | Telnet (węzeł, znak), DX Summit, HamQTH, Spothole, wiek spotów. Spot wysyła tylko przycisk **Spot** przy logu, po potwierdzeniu. |
 | **Telefon / Internet** | dostęp, PIN, nadawanie z telefonu, oszczędny dźwięk, sieć lokalna + port, wylogowanie; **Ten komputer: serwer / klient**, adres serwera, zaufane proxy, ważność sesji, „bez połączeń z internetem”, lista serwerów, z którymi program się łączy. |
 | **Wygląd** (z sekcją Wyświetlanie) | skala interfejsu, szerokość panelu, dymki po 2 s, przeciąganie widma myszą, kolor Peak Hold, opadanie, pasmo filtra, plan pasma IARU R1, klik ustawia środek filtra, poświata., wygląd i palety kolorów: tło wodospadu, kolor akcentu, suwak ciemny ↔ jasny + kolor bazowy, szczyty-kropki, **Zeruj wygląd** (12.5) |
-| **Stacja i QRZ** | znak, lokator, imię; QRZ.com XML (login, hasło, Test), HamQTH, klucz API QRZ Logbook, wysyłanie nowych łączności na QRZ. |
+| **Stacja i QRZ** | znak, lokator, imię; QRZ.com XML (login, hasło, Test), HamQTH, klucz API QRZ Logbook, wysyłanie nowych łączności na QRZ, pogoda dla asystenta CW (wpisana ręcznie albo „automatycznie z mojego lokatora” z serwisu Open-Meteo.com: co godzinę, bez podawania znaku; bez świeżej pogody asystent ją pomija). |
 | **Ustawienia CW / FT8 / SSTV** | edycja ustawień radia dla modułów CW, FT8, SSTV, PSK31. |
 | **Kopie radia** | lista kopii ustawień radia z datami, Zrób kopię teraz, Przywróć. |
 | **Diagnostyka** | stan widma, wersja, zrzut ramek, „Kopiuj diagnostykę”, **Otwórz log (txt)** (jedyny dziennik programu `sTRXdr-diag.txt`), **Spakuj dziennik do wysłania** (ZIP, rozdział 24.3). |

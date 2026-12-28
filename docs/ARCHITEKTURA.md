@@ -446,6 +446,7 @@ Po E1 wolno ruszać E2. Profile FTDX10 / FTDX101D można dodać, gdy FT-710 dzia
 - **Lista znaków 🔔 (3.3.0)** – src/watch.go (`Config.Watch`, `watchCfg`, hak w `cluster.Add`, wiadomość `alert`); UI web/watch.js, web/m/m.js; Android core/SpotAlert.kt, AlertNotif.kt, WearHub.kt.
 - **Polowanie 🎯 (3.6)** – znaki z komentarzami (`Config.WatchN`, okno web/watchwin.js) i kraje DXCC: src/hunt.go (`Config.Hunt`, `GET /api/hunt`, polecenie `huntCfg`, w wiadomości `alert` pola `x`, `k`, `nw`), web/huntwin.js, web/huntdx.js. Zrobione kraje są zawsze liczone z logu, log nie jest zmieniany.
 - **QRZ Logbook przez klucz API (3.6)** – src/qrzlog.go: `uploadQRZ` (INSERT), `FetchQRZLogbook` (FETCH stronami → okno importu, `/api/logimport/fetch`), `qrzAutoLoop` (`Lookup.QRZAuto` = chwila włączenia).
+- **Pogoda dla asystenta CW (3.6)** – src/weather.go (Open-Meteo.com, co godzinę, położenie zaokrąglone do 0,1°, po 3 h znika), web/wxauto.js.
 - **Eksport „tylko nowe” (3.6)** – src/lognew.go (`/api/logimport/qrz`, znaczniki `Uploaded` i `Exp`), web/lognew.js.
 - **Okno powitalne wersji: nowości, kontakt, kawa** – src/thanks.go (każda nowa wersja), web/thanks.js, treść nowości web/news.js, `Config.Thanks`, polecenie `thanksCfg`.
 - **S-metry ze szkłem (3.3.0)** – web/smglass.js (style 11–20), wybór w web/smeter.js, osobne okno web/smwin.js.

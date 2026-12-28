@@ -1255,7 +1255,7 @@ There are two ways; both show the **full server window** (spectrum, controls, lo
 | **Cluster** | Telnet (node, callsign), DX Summit, HamQTH, Spothole, spot age. A spot is sent only by the **Spot** button next to the log, after you confirm. |
 | **Phone / Internet** | access, PIN, transmitting from the phone, economy audio, local network + port, logout; **This computer: server / client**, server address, trusted proxies, session lifetime, “no internet connections”, the list of servers the program connects to. |
 | **Appearance** (with the Display section) | interface scale, panel width, tooltips after 2 s, dragging the spectrum with the mouse, Peak Hold colour, decay, filter band, IARU R1 band plan, click sets the filter centre, glow., appearance and colour palettes: waterfall background, accent colour, dark ↔ light slider + base colour, peak dots, **Reset appearance** (12.5) |
-| **Station & QRZ** | callsign, locator, name; QRZ.com XML (login, password, Test), HamQTH, QRZ Logbook API key, sending new QSOs to QRZ. |
+| **Station & QRZ** | callsign, locator, name; QRZ.com XML (login, password, Test), HamQTH, QRZ Logbook API key, sending new QSOs to QRZ, weather for the CW assistant (typed by hand or “automatically from my locator” from Open-Meteo.com: every hour, without your call sign; with no fresh weather the assistant leaves it out). |
 | **CW / FT8 / PSK31 / SSTV conf** | editing the radio settings for the CW, FT8, SSTV and PSK31 modules. |
 | **Radio backups** | the list of radio-settings backups with dates, Make a backup now, Restore. |
 | **Diagnostics** | scope state, version, frame dump, “Copy diagnostics”, **Open log (txt)** (the only program log, `sTRXdr-diag.txt`), **Zip logs to send** (ZIP, chapter 24.3). |

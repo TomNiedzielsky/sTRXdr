@@ -497,7 +497,7 @@ function cwQsoTexts(){const ms=[...document.querySelectorAll("#cwChat .cwmsg,#cw
   return {rx:rx.join(" "),tx:tx.join("  "),last}}
 function cwQsoRender(){const box=$("cwQso");if(P.cwHintsOn===false||cwMode()==="macro"){box.style.display="none";return}
   const {rx,tx,last}=cwQsoTexts(),st=(serverCfg&&serverCfg.station)||{},lang=P.lang==="pl"?"pl":"en",partner=cwPartner();
-  const r=cwAnalyze(rx,{my:myCall()||"",name:st.name||"",qth:st.qth||"",rig:st.rig||"",ant:st.ant||"",pwr:st.pwr||"",wx:st.wx||"",dict:abbr,lang,sent:tx,lastSent:last,partner});
+  const r=cwAnalyze(rx,{my:myCall()||"",name:st.name||"",qth:st.qth||"",rig:st.rig||"",ant:st.ant||"",pwr:st.pwr||"",wx:typeof wxUse==="function"?wxUse(st,window.wxNow):"",dict:abbr,lang,sent:tx,lastSent:last,partner});
   if(!r.explain&&!r.reply){box.style.display="none";return}box.style.display="";
   $("cwQx").innerHTML=r.parts.map(p=>p.c?`<b class="q-${p.c}">${esc(p.t)}</b>`:esc(p.t)).join("");
   const lastRx=rx.split(/\s+/).slice(-14).join(" ");$("cwQg").textContent=lastRx?lx("cwGl")+" "+cwGloss(lastRx,abbr,lang):"";
@@ -747,7 +747,7 @@ langHooks.push(()=>drawSwr());
 
 // ---------------- Ustawienia: stacja i QRZ / HamQTH ----------------
 function fillV1Cfg(c){if(!c)return;const st=c.station||{},lk=c.lookup||{};
-  $("stCall").value=st.call||"";$("stGrid").value=st.grid||"";$("stName").value=st.name||"";$("stQth").value=st.qth||"";$("stRig").value=st.rig||"";$("stAnt").value=st.ant||"";$("stPwr").value=st.pwr||"";$("stWx").value=st.wx||"";$("lkQrzU").value=lk.qrzUser||"";$("lkHqU").value=lk.hamqthUser||"";
+  $("stCall").value=st.call||"";$("stGrid").value=st.grid||"";$("stName").value=st.name||"";$("stQth").value=st.qth||"";$("stRig").value=st.rig||"";$("stAnt").value=st.ant||"";$("stPwr").value=st.pwr||"";$("lkQrzU").value=lk.qrzUser||"";$("lkHqU").value=lk.hamqthUser||"";
   $("lkQrzP").placeholder=lk.qrzPassSet?"••••••":"";$("lkHqP").placeholder=lk.hamqthPassSet?"••••••":"";$("lkKeyS").textContent=lk.qrzLogKeySet?"✓":"";$("lkAuto").checked=!!lk.qrzAuto;lnKey(lk);
   $("stChip").textContent=(st.call||"—")+(st.grid?" · "+st.grid:"");
   if(c.cw){if(document.activeElement!==$("cwWpm")){$("cwWpm").value=c.cw.wpm||22;$("cwWpmV").textContent=c.cw.wpm||22}
@@ -760,7 +760,7 @@ function fillV1Cfg(c){if(!c)return;const st=c.station||{},lk=c.lookup||{};
   else if(c.firstRunDone&&!wz.callAsked&&!(c.station&&c.station.call&&c.station.grid)){wz.callAsked=true;setTimeout(()=>{if($("modal").classList.contains("on"))return;showToast(lx("needCall"),true);$("modal").classList.add("on");const b=document.querySelector('#setTabs [data-v="st"]');b&&b.click()},1500)}}
 // 2.0.0: pierwsze uruchomienie (także po aktualizacji) otwiera Ustawienia → Radio
 function openRadioSettings(){wz.radioShown=true;$("modal").classList.add("on");const b=document.querySelector('#setTabs [data-v="radio"]');b&&b.click();send({cmd:"openRadioDone"})}
-$("lkSave").onclick=()=>{const lk={Call:$("stCall").value.trim().toUpperCase(),Grid:$("stGrid").value.trim().toUpperCase(),Name:$("stName").value.trim(),QTH:$("stQth").value.trim(),Rig:$("stRig").value.trim().toUpperCase(),Ant:$("stAnt").value.trim().toUpperCase(),Pwr:$("stPwr").value.replace(/\D/g,""),WX:$("stWx").value.trim().toUpperCase(),QRZUser:$("lkQrzU").value.trim(),HamQTHUser:$("lkHqU").value.trim(),QRZAuto:$("lkAuto").checked};
+$("lkSave").onclick=()=>{const lk={Call:$("stCall").value.trim().toUpperCase(),Grid:$("stGrid").value.trim().toUpperCase(),Name:$("stName").value.trim(),QTH:$("stQth").value.trim(),Rig:$("stRig").value.trim().toUpperCase(),Ant:$("stAnt").value.trim().toUpperCase(),Pwr:$("stPwr").value.replace(/\D/g,""),WX:wxKeep($("stWxA").checked,$("stWx").value,(serverCfg&&serverCfg.station)||{}),WXAuto:$("stWxA").checked,QRZUser:$("lkQrzU").value.trim(),HamQTHUser:$("lkHqU").value.trim(),QRZAuto:$("lkAuto").checked};
   if($("lkQrzP").value)lk.QRZPass=$("lkQrzP").value;if($("lkHqP").value)lk.HamQTHPass=$("lkHqP").value;if($("lkKey").value.trim())lk.QRZLogKey=$("lkKey").value.trim();
   send({cmd:"lookupCfg",lk});$("lkQrzP").value="";$("lkHqP").value="";$("lkKey").value="";setTimeout(()=>send({cmd:"getConfig"}),300)};
 $("lkQrzT").onclick=()=>{$("lkSave").click();setTimeout(()=>send({cmd:"lookupTest",value:"qrz"}),500)};

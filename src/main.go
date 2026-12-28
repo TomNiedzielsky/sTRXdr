@@ -109,6 +109,7 @@ func main() {
 	diagHeader()
 	logbook.Load()
 	go qrzAutoLoop()       // 3.6: nowe łączności na QRZ (gdy włączone)
+	go weatherLoop()       // 3.6: pogoda dla asystenta CW (gdy włączona)
 	go logAutoBackupLoop() // 2.1.0: automatyczna kopia logu
 	cf := getConfig()
 

@@ -28,7 +28,7 @@ type cmdX struct {
 	Exch string            `json:"exch"`
 	Lk   *struct {
 		QRZUser, QRZPass, HamQTHUser, HamQTHPass, QRZLogKey *string
-		QRZAuto                                             *bool
+		QRZAuto, WXAuto                                     *bool
 		Call, Grid, Name, QTH                               *string
 		Rig, Ant, Pwr, WX                                   *string
 	} `json:"lk"`
@@ -525,6 +525,9 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 			set(&cc.Station.Ant, l.Ant, 24)
 			set(&cc.Station.Pwr, l.Pwr, 6)
 			set(&cc.Station.WX, l.WX, 24)
+			if l.WXAuto != nil {
+				cc.Station.WXAuto = *l.WXAuto
+			}
 		})
 		if l.Call != nil && getConfig().Pskr.On && pskr.call() != myCall() {
 			pskr.Apply() // 3.2.0: PSKR pyta o nowy znak
