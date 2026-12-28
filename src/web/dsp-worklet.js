@@ -6,7 +6,7 @@
 //  • s710-cap  : przechwytywanie mikrofonu do 16 kHz (telefon / nagrywanie keyera).
 // RNNoise: Xiph/Mozilla (BSD-3), kompilacja WASM @jitsi/rnnoise-wasm 0.2.1 (Apache-2.0) – plik rnnoise-sync.js.
 import createRNN from "./rnnoise-sync.js";
-import { vadAutoNew, vadAutoStep, vadAutoDepth } from "./vadauto.js"; // 3.1.0: bramka VAD AUTO
+import { vadAutoNew, vadAutoStep, vadAutoDepth, vadSens } from "./vadauto.js"; // 3.1.0: bramka VAD AUTO
 
 const SR = 48000;
 const GATE_LA_MAX = Math.round(0.03 * SR); // 2.2.4: wyprzedzenie bramki VAD do 30 ms (VAD RNNoise reaguje z opóźnieniem 10–30 ms)
@@ -227,7 +227,7 @@ class RxProcessor extends AudioWorkletProcessor {
     const s = this.p.rnnVad, auto = !!this.p.rnnVadAuto; // 3.1.0: AUTO – próg i głębokość z vadauto.js zamiast suwaka
     if (!auto && !(s > 0)) { this.gT = 1; this.vadHold = 0; this.gSp = true; return; }
     this.gFloor = Math.pow(10, -(auto ? vadAutoDepth(this.va, this.p.rnnVadLv) : 40 * s) / 20); this.gMid = Math.min(0.99, (1 + this.gFloor) / 2); // AUTO 0 dB: dno = 1 – bez min() AGC stałaby zamrożona (suwak: dno ≤ 0,955, bez zmian)
-    this.gSp = vad >= (auto ? this.va.thr : 0.35 + 0.5 * s); // czy w tej ramce jest mowa (AGC nie rośnie, gdy jej nie ma – także w podtrzymaniu)
+    this.gSp = vad >= vadSens(auto ? this.va.thr : 0.35 + 0.5 * s, this.p.rnnSens); // czy w tej ramce jest mowa (AGC nie rośnie, gdy jej nie ma – także w podtrzymaniu)
     if (this.gSp) { this.vadHold = Math.round((this.p.rnnHang || 0) / 10); this.gT = 1; }
     else if (this.vadHold > 0) { this.vadHold--; this.gT = 1; }
     else this.gT = this.gFloor;

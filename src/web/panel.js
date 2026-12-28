@@ -5,7 +5,7 @@
 
 // ---------------- Teksty ----------------
 Object.assign(T.pl,{phoneF:"Fonia",title:"panel SDR",width:"Filtr",power:"Moc",mem:"Pamięć",sources:"Źródła",modeF:"Emisja",bandF:"Pasmo",all:"Wszystkie",allF:"wszystko",
- needed:"tylko nowe (nie w logu)",age:"Wiek",aStart:"▶ Start odbioru",mute:"Wycisz",vol:"Głośność",rnnD:"RNNoise (sieć neuronowa)",mix:"Siła / mieszanie",passes:"Przejścia",vadGate:"Bramka VAD",vadAuto:"Bramka VAD – AUTO",vadTalk:"mowa",vadAutoLv:"AUTO – najgłębiej (dB)",vadAutoD:"najmniejsze wyciszenie, które usuwa szum",
+ needed:"tylko nowe (nie w logu)",age:"Wiek",aStart:"▶ Start odbioru",mute:"Wycisz",vol:"Głośność",rnnD:"RNNoise (sieć neuronowa)",mix:"Siła / mieszanie",passes:"Przejścia",vadGate:"Bramka VAD",vadAuto:"Bramka VAD – AUTO",vadTalk:"mowa",vadSens:"Czułość mowy",vadSensT:"50 % = jak dotąd. W prawo: łapie słabsze głosy, ale częściej przepuszcza szum. W lewo: tylko wyraźna mowa.",vadAutoLv:"AUTO – najgłębiej (dB)",vadAutoD:"najmniejsze wyciszenie, które usuwa szum",
  snrD:"spektralny (Wiener)",strength:"Siła",bpD:"pasmowy 48 dB/okt",lowcut:"Dół (Hz)",highcut:"Góra (Hz)",nbD:"wygaszanie impulsów",thr:"Próg",anfD:"auto-notch (LMS)",notchD:"ręczny",
  maxgain:"Maks. wzmocnienie",ingain:"Wzmocnienie wejścia",ingainT:"Głośność sygnału przed filtrami. Działa zawsze, także przy wyłączonym AGC; gdy AGC jest włączone, samo wyrównuje głośność, więc zmianę słabo słychać.",eqD:"korektor 10 pasm (±12 dB)",recRx:"Nagraj odbiór",
  vcNote:"VC-Tune w radiu to preselektor RF przed odbiornikiem — programowo na audio się go nie zastąpi. Te filtry działają na audio z kodeka USB radia.",
@@ -39,7 +39,7 @@ Object.assign(T.pl,{phoneF:"Fonia",title:"panel SDR",width:"Filtr",power:"Moc",m
  rawNote:"jedn. radia 0–255 (skala nieskalibrowana)",rxLoop:"Wyjście odbioru to to samo urządzenie co wyjście do radia – dźwięk odbioru trafiałby z powrotem do radia (pętla, zniekształcona modulacja). Wybierz inne wyjście odbioru (głośniki/słuchawki).",rxLoopMoved:"Wyjście odbioru było tym samym urządzeniem co wyjście do radia (pętla) – przełączyłem odbiór na inne wyjście. Sprawdź Ustawienia → Audio.",phones:"Połączeni:",lanAddr:"Adresy w sieci lokalnej:",tsHow:"Tailscale: tailscale serve --bg 8712 → https://<komputer>.<sieć>.ts.net/",
  none:"(brak)",auto:"(auto)",sysDef:"Domyślne urządzenie systemu",noMic:"— bez mikrofonu PC —",help:"Pomoc"});
 Object.assign(T.en,{phoneF:"Phone",title:"SDR panel",width:"Filter",power:"Power",mem:"Memory",sources:"Sources",modeF:"Mode",bandF:"Band",all:"All",allF:"all",
- needed:"needed only (not in log)",age:"Age",aStart:"▶ Start RX audio",mute:"Mute",vol:"Volume",rnnD:"RNNoise (neural network)",mix:"Strength / mix",passes:"Passes",vadGate:"VAD gate",vadAuto:"VAD gate – AUTO",vadTalk:"voice",vadAutoLv:"AUTO – deepest (dB)",vadAutoD:"the smallest attenuation that removes the noise",
+ needed:"needed only (not in log)",age:"Age",aStart:"▶ Start RX audio",mute:"Mute",vol:"Volume",rnnD:"RNNoise (neural network)",mix:"Strength / mix",passes:"Passes",vadGate:"VAD gate",vadAuto:"VAD gate – AUTO",vadTalk:"voice",vadSens:"Speech sensitivity",vadSensT:"50 % = as before. Right: catches weaker voices but lets noise through more often. Left: clear speech only.",vadAutoLv:"AUTO – deepest (dB)",vadAutoD:"the smallest attenuation that removes the noise",
  snrD:"spectral (Wiener)",strength:"Strength",bpD:"bandpass 48 dB/oct",lowcut:"Low (Hz)",highcut:"High (Hz)",nbD:"impulse blanker",thr:"Threshold",anfD:"auto-notch (LMS)",notchD:"manual",
  maxgain:"Max gain",ingain:"Input gain",ingainT:"Signal level before the filters. Always active, also with AGC off; with AGC on the loudness is levelled automatically, so the change is hardly audible.",eqD:"10-band EQ (±12 dB)",recRx:"Record RX",
  vcNote:"VC-Tune in the radio is an RF preselector ahead of the receiver — it cannot be replaced by audio processing. These filters work on the radio's USB codec audio.",
@@ -76,7 +76,7 @@ Object.assign(T.en,{phoneF:"Phone",title:"SDR panel",width:"Filter",power:"Power
 // ---------------- Domyślne ustawienia v0.3 ----------------
 const PD={aVol:70,aMute:false,aIn:"",aOut:"",aAuto:true,aMuteTx:true,txMic:"",txOut:"",micGain:0,txHP:120,txLP:2900,txComp:false,
   pttKey:{t:"key",code:"Space",name:"Space"},pttInInput:false,kRepS:6,side:"dx",setTab:"cat",dbg:false,
-  dsp:{dsMix:100,rnn:true,rnnMix:85,rnnPasses:1,rnnVad:0,rnnVadAuto:false,rnnVadLv:3,rnnHang:300,rnnLA:30,snr:false,snrStr:50,bp:true,lo:200,hi:2900,nb:false,nbThr:6,anf:false,notch:false,notchF:1000,notchQ:8,agc:true,agcSpeed:"med",agcMax:24,inGainDb:0,boostDb:0,eq:false,eqG:[0,0,0,0,0,0,0,0,0,0],haas:false,haasMs:12,xo:false,xoHz:600,phInv:false}};
+  dsp:{dsMix:100,rnn:true,rnnMix:85,rnnPasses:1,rnnVad:0,rnnVadAuto:false,rnnVadLv:3,rnnSens:50,rnnHang:300,rnnLA:30,snr:false,snrStr:50,bp:true,lo:200,hi:2900,nb:false,nbThr:6,anf:false,notch:false,notchF:1000,notchQ:8,agc:true,agcSpeed:"med",agcMax:24,inGainDb:0,boostDb:0,eq:false,eqG:[0,0,0,0,0,0,0,0,0,0],haas:false,haasMs:12,xo:false,xoHz:600,phInv:false}};
 for(const k in PD)if(P[k]===undefined)P[k]=JSON.parse(JSON.stringify(PD[k]));
 for(const k in PD.dsp)if(P.dsp[k]===undefined)P.dsp[k]=PD.dsp[k];
 if(P.setTab==="tr")P.setTab="aud"; // 2.2.0: tłumacz ma własne okno (nie zakładkę Ustawień)
@@ -197,7 +197,7 @@ const host=new S710Host({send,sendBin,toast:(t,e)=>showToast(t,e),onState:()=>re
 let aMeters=null,micM=null,lastAudioSrc=null,devs={inputs:[],outputs:[]};
 // 2.0.0: ponawianie startu odbioru najwyżej 3× na minutę (wcześniej co 0,8 s w kółko – razem z przebudową list audio)
 let audRetries=[];function audRetryOk(){const n=Date.now();audRetries=audRetries.filter(t=>n-t<60000);if(audRetries.length>=3)return false;audRetries.push(n);return true}
-function dspParams(){const d=P.dsp;return {rnn:d.rnn,rnnMix:d.rnnMix/100,rnnPasses:+d.rnnPasses,rnnVad:d.rnnVad/100,rnnVadAuto:!!d.rnnVadAuto,rnnVadLv:+(d.rnnVadLv??3),rnnHang:+(d.rnnHang??300),rnnLA:+(d.rnnLA??30),snr:d.snr,snrStr:d.snrStr/100,bp:d.bp,lo:+d.lo,hi:+d.hi,nb:d.nb,nbThr:+d.nbThr,
+function dspParams(){const d=P.dsp;return {rnn:d.rnn,rnnMix:d.rnnMix/100,rnnPasses:+d.rnnPasses,rnnVad:d.rnnVad/100,rnnVadAuto:!!d.rnnVadAuto,rnnVadLv:+(d.rnnVadLv??3),rnnSens:(d.rnnSens??50)/100,rnnHang:+(d.rnnHang??300),rnnLA:+(d.rnnLA??30),snr:d.snr,snrStr:d.snrStr/100,bp:d.bp,lo:+d.lo,hi:+d.hi,nb:d.nb,nbThr:+d.nbThr,
   anf:d.anf,notch:d.notch,notchF:+d.notchF,notchQ:+d.notchQ,agc:d.agc,agcSpeed:d.agcSpeed,agcMax:+d.agcMax,inGain:Math.pow(10,(+d.inGainDb||0)/20),boost:Math.pow(10,(+d.boostDb||0)/20),eq:d.eq,eqG:d.eqG.map(Number),
   haas:!!d.haas,haasMs:+d.haasMs,xo:!!d.xo,xoHz:+d.xoHz,phInv:!!d.phInv,
   vol:P.aVol/100,mute:!!P.aMute,muteOnTx:!!P.aMuteTx,dsMix:(d.dsMix??100)/100}}
@@ -307,7 +307,7 @@ function bindDsp(){
   dspLabels();syncDock();
 }
 function toggleDsp(k){P.dsp[k]=!P.dsp[k];save();const el=document.querySelector(`[data-k="${k}"]`);if(el)el.checked=P.dsp[k];host.setDSP(dspParams());syncDock();renderAudChip()}
-function dspLabels(){document.querySelectorAll("[data-v]").forEach(b=>{if(b.tagName==="B"&&P.dsp[b.dataset.v]!=null)b.textContent=P.dsp[b.dataset.v]+({dsMix:" %",lo:" Hz",hi:" Hz",notchF:" Hz",rnnMix:" %",rnnVad:" %",rnnHang:" ms",rnnLA:" ms",snrStr:" %",agcMax:" dB",inGainDb:" dB",boostDb:" dB",haasMs:" ms",xoHz:" Hz"}[b.dataset.v]||"")});$("aVolV").textContent=P.aVol+"%"}
+function dspLabels(){document.querySelectorAll("[data-v]").forEach(b=>{if(b.tagName==="B"&&P.dsp[b.dataset.v]!=null)b.textContent=P.dsp[b.dataset.v]+({dsMix:" %",lo:" Hz",hi:" Hz",notchF:" Hz",rnnMix:" %",rnnVad:" %",rnnSens:" %",rnnHang:" ms",rnnLA:" ms",snrStr:" %",agcMax:" dB",inGainDb:" dB",boostDb:" dB",haasMs:" ms",xoHz:" Hz"}[b.dataset.v]||"")});$("aVolV").textContent=P.aVol+"%"}
 // 3.1.0: bramka VAD AUTO – suwak nieaktywny, przy nim to, co bramka robi teraz: „mowa 0 dB” (otwarta) albo „AUTO −12 dB” (wycisza przerwę)
 function vadAutoTxt(ga,gs){return ga==null?"AUTO …":gs?lx("vadTalk")+" 0 dB":"AUTO "+(ga>0?"−":"")+ga+" dB"}
 function vadAutoShow(ga,gs){const on=!!P.dsp.rnnVadAuto,sl=document.querySelector('[data-k="rnnVad"]'),b=document.querySelector('b[data-v="rnnVad"]');if(!sl||!b)return;

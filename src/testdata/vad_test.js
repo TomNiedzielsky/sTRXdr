@@ -146,6 +146,18 @@ const base = (o) => Object.assign({ rnn: true, rnnMix: 0.85, rnnPasses: 1, rnnVa
     assert.ok(d > -3, "AUTO: początek mowy ucięty o " + d.toFixed(1) + " dB");
   }
   }
+  // 10) suwak „Czułość mowy” (Tomek 28.12.2026): 50 % = dźwięk bit w bit jak bez suwaka; w prawo bramka uznaje za mowę więcej ramek, w lewo mniej
+  {
+    const { vadSens } = await import(path.join(root, "web/vadauto.js"));
+    for (const t of [0.35, 0.6, 0.85]) { assert.strictEqual(vadSens(t, 0.5), t); assert.strictEqual(vadSens(t), t); let o = 1; for (let s = 0; s <= 1.001; s += 0.05) { const v = vadSens(t, s); assert.ok(v < o && v > 0.05, "czułość: próg ma stale spadać"); o = v; } }
+    const { x } = makeSignal(0.1, 0.14), cnt = {}, ys = {};
+    for (const auto of [true, false]) { for (const s of [undefined, 0, 0.5, 1]) { const p = new Rx(); let n = 0; const g = p.gateTarget.bind(p); p.gateTarget = (v) => { g(v); if (p.gSp) n++; };
+      p.port.onmessage({ data: { t: "set", p: base({ rnnVadAuto: auto, rnnVad: 0.5, rnnSens: s }) } }); const inp = [[new Float32Array(128)]], out = [[new Float32Array(128)]], y = new Float32Array(x.length);
+      for (let i = 0; i + 128 <= x.length; i += 128) { inp[0][0].set(x.subarray(i, i + 128)); p.process(inp, out); y.set(out[0][0], i); } cnt[s] = n; ys[s] = y; }
+      console.log("czułość mowy (" + (auto ? "AUTO" : "ręcznie") + "): ramek uznanych za mowę 0 % " + cnt[0] + ", 50 % " + cnt[0.5] + ", 100 % " + cnt[1]);
+      assert.ok(ys[0.5].every((v, i) => v === ys[undefined][i]), "czułość 50 % musi dawać identyczny dźwięk jak dotąd");
+      assert.ok(cnt[0] < cnt[0.5] && cnt[0.5] < cnt[1], "czułość nie zmienia rozpoznawania mowy"); }
+  }
   // 9) napis przy suwaku (pytanie Tomka 28.12.2026: „AUTO −12 dB” stało także w czasie mowy): w mowie bramka zgłasza „otwarta” (gs), w przerwie nie
   {
     const { x, segs } = makeSignal(0.1, 0.05), p = new Rx(), inp = [[new Float32Array(128)]], out = [[new Float32Array(128)]], ms = [];

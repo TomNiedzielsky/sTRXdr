@@ -17,6 +17,13 @@ export const VAD_LV = [10, 15, 20, 30, 40];
 export function vadAutoDepth(a, lv) { return Math.min(a.depth, VAD_LV[Math.max(1, Math.min(VAD_LV.length, lv | 0 || 3)) - 1]); }
 export const VAD_HOLD = 150; // ramki 10 ms: 1,5 s po ostatniej ramce mowy bez nauki szumu
 
+// Suwak „Czułość mowy” (prośba Tomka 28.12.2026): przesuwa próg rozpoznania mowy bramki, w AUTO i przy bramce ręcznej.
+// s 0…1: 0,5 = próg bez zmian; w prawo próg spada nawet do 1/5 (słabsze głosy, ale i szum), w lewo rośnie aż do 0,95 (tylko pewna mowa).
+export function vadSens(thr, s) {
+  s = s == null ? 0.5 : Math.max(0, Math.min(1, +s));
+  return s === 0.5 ? thr : s > 0.5 ? thr * (1 - 1.6 * (s - 0.5)) : Math.max(thr, thr + (0.95 - thr) * (1 - 2 * s));
+}
+
 export function vadAutoNew() {
   return { nv: 0.1, nv2: 0.02, en: -60, es: -20, thr: 0.5, depth: 0, hold: 0, run: 0 };
 }
