@@ -50,7 +50,10 @@ func TestTuneThenModeOrder(t *testing.T) {
 	if err := cat.attach(f, "FAKE", 38400, 2, false, false); err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { cat.Disconnect() })
+	t.Cleanup(func() {
+		cat.Disconnect()
+		waitUntil(2*time.Second, func() bool { return !catRun.Load() }) // czytnik portu kończy się przed następnym testem (wspólny sterownik)
+	})
 	if !waitUntil(10*time.Second, func() bool { return cat.State().FA == 14074000 }) {
 		t.Fatal("brak odczytu FA")
 	}
