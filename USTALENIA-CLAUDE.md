@@ -64,7 +64,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **STAN 28.12 wieczór – TU ZACZNIJ:** Tomek testuje 3.5.1 (lista w PDF). W kodzie na gałęzi roboczej, po budowie 3.5.1: punkty 7–11 listy „DO 3.6”. Niczego nie budować bez jego słowa.
+- **STAN 28.12 wieczór – TU ZACZNIJ:** **Tomek sprawdził 3.5.1: „działa, nie mam zastrzeżeń”** (ogólnie; nie podał, czy próbował też zegarka i prawdziwego spotu). W kodzie na gałęzi roboczej, po budowie 3.5.1: punkty 7–11 listy „DO 3.6” (tych Tomek jeszcze nie miał u siebie). Niczego nie budować bez jego słowa.
   **Przed 3.6:** (1) wyniki prób Tomka i poprawki; (2) jego decyzja, które opcje kuli DX zostają; (3) pytanie o nowe kawy; (4) budowa na wszystkie systemy i publikacja, na jego słowo; (5) post na FB o 3.6 PL/EN (zaproponowany; „Spot” chwalić dopiero po próbie na prawdziwym klastrze).
   **Czekamy na:** Pawła 161OS222 (czy CAT łączy się sam po restarcie Windows, gdy zaznaczy ptaszek i kliknie „Połącz CAT”), Fabia IS0FVE (instalacja 3.5.0 z IC-7300), Jaya KI5VIR (płytka ESP32 z FTDX10). Odpowiedzi do Fabia i Jaya przygotowane w czacie 28.12.
   **Po 3.6:** podgląd dźwięku (najpierw pokazać Tomkowi obrazek); wyciszanie Fabia od siły sygnału (zaproponowane odłożenie, Tomek nie potwierdził; u niego sąsiad daje +60, więc tylko jako opcja domyślnie wyłączona, z napisem i przyciskiem przywracania).
