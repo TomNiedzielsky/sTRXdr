@@ -146,6 +146,17 @@ const base = (o) => Object.assign({ rnn: true, rnnMix: 0.85, rnnPasses: 1, rnnVa
     assert.ok(d > -3, "AUTO: początek mowy ucięty o " + d.toFixed(1) + " dB");
   }
   }
+  // 9) napis przy suwaku (pytanie Tomka 28.12.2026: „AUTO −12 dB” stało także w czasie mowy): w mowie bramka zgłasza „otwarta” (gs), w przerwie nie
+  {
+    const { x, segs } = makeSignal(0.1, 0.05), p = new Rx(), inp = [[new Float32Array(128)]], out = [[new Float32Array(128)]], ms = [];
+    p.port.onmessage({ data: { t: "set", p: base({ rnnVadAuto: true }) } }); let now = 0; p.port.postMessage = (m) => { if (m.t === "m") ms.push([now, m]); };
+    for (let i = 0; i + 128 <= x.length; i += 128) { now = i; inp[0][0].set(x.subarray(i, i + 128)); p.process(inp, out); }
+    const talk = ms.filter(([t]) => segs.some((q) => t > q.a + S(0.3) && t < q.b - S(0.3))), gap = ms.filter(([t]) => segs.some((q, k) => t > q.b + S(0.7) && t < (segs[k + 1] ? segs[k + 1].a : x.length)));
+    assert.ok(talk.length > 10 && talk.every(([, m]) => m.gs === true), "napis: w czasie mowy bramka ma być zgłoszona jako otwarta");
+    assert.ok(gap.length > 10 && gap.every(([, m]) => m.gs === false && m.ga > 0), "napis: w przerwie bramka ma być zgłoszona jako wyciszająca");
+    const src = fs.readFileSync(path.join(root, "web/panel.js"), "utf8").match(/function vadAutoTxt[^\n]*/)[0], txt = new Function("lx", src + ";return vadAutoTxt")(() => "mowa");
+    assert.deepStrictEqual([txt(12, true), txt(12, false), txt(null, false), txt(0, false)], ["mowa 0 dB", "AUTO −12 dB", "AUTO …", "AUTO 0 dB"], "napis przy suwaku");
+  }
   // 8) zgłoszenie Tomka 18.12.2026: „AUTO walczy cały czas” – w czasie mowy (głośne słowa + ciche sylaby) AUTO nie uczy się
   // szumu: próg i poziom szumu stoją, głębokość nie rośnie; uczy się dopiero w przerwie
   {

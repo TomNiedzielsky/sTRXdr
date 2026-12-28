@@ -180,3 +180,10 @@ Object.assign(window.TX.it,{"catAutoL":"Connetti automaticamente all'avvio","lkC
 Object.assign(window.TX.fr,{"catAutoL":"Se connecter automatiquement au démarrage","lkColH":"La couleur de base teinte légèrement le fond des panneaux (le texte reste toujours lisible : le programme choisit lui-même des caractères clairs ou foncés). Accent : chiffres LCD, textes et indicateurs. Couleur personnalisée : le carré avec la palette au bout de la ligne."});
 Object.assign(window.TX.es,{"catAutoL":"Conectar automáticamente al iniciar","lkColH":"El color base tiñe ligeramente el fondo de los paneles (el texto siempre es legible: el programa elige letras claras u oscuras). Acento: cifras LCD, rótulos e indicadores. Color propio: el cuadro con la paleta al final de la fila."});
 Object.assign(window.TX.pt,{"catAutoL":"Ligar automaticamente ao iniciar","lkColH":"A cor base tinge ligeiramente o fundo dos painéis (o texto fica sempre legível: o programa escolhe letras claras ou escuras). Destaque: dígitos LCD, legendas e indicadores. Cor própria: o quadrado com a paleta no fim da linha."});
+Object.assign(window.TX.de,{"vadTalk":"Stimme"});
+Object.assign(window.TX.ar,{"vadTalk":"كلام"});
+Object.assign(window.TX.ru,{"vadTalk":"речь"});
+Object.assign(window.TX.it,{"vadTalk":"voce"});
+Object.assign(window.TX.fr,{"vadTalk":"voix"});
+Object.assign(window.TX.es,{"vadTalk":"voz"});
+Object.assign(window.TX.pt,{"vadTalk":"voz"});

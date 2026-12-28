@@ -5,7 +5,7 @@
 
 // ---------------- Teksty ----------------
 Object.assign(T.pl,{phoneF:"Fonia",title:"panel SDR",width:"Filtr",power:"Moc",mem:"Pamięć",sources:"Źródła",modeF:"Emisja",bandF:"Pasmo",all:"Wszystkie",allF:"wszystko",
- needed:"tylko nowe (nie w logu)",age:"Wiek",aStart:"▶ Start odbioru",mute:"Wycisz",vol:"Głośność",rnnD:"RNNoise (sieć neuronowa)",mix:"Siła / mieszanie",passes:"Przejścia",vadGate:"Bramka VAD",vadAuto:"Bramka VAD – AUTO",vadAutoLv:"AUTO – najgłębiej (dB)",vadAutoD:"najmniejsze wyciszenie, które usuwa szum",
+ needed:"tylko nowe (nie w logu)",age:"Wiek",aStart:"▶ Start odbioru",mute:"Wycisz",vol:"Głośność",rnnD:"RNNoise (sieć neuronowa)",mix:"Siła / mieszanie",passes:"Przejścia",vadGate:"Bramka VAD",vadAuto:"Bramka VAD – AUTO",vadTalk:"mowa",vadAutoLv:"AUTO – najgłębiej (dB)",vadAutoD:"najmniejsze wyciszenie, które usuwa szum",
  snrD:"spektralny (Wiener)",strength:"Siła",bpD:"pasmowy 48 dB/okt",lowcut:"Dół (Hz)",highcut:"Góra (Hz)",nbD:"wygaszanie impulsów",thr:"Próg",anfD:"auto-notch (LMS)",notchD:"ręczny",
  maxgain:"Maks. wzmocnienie",ingain:"Wzmocnienie wejścia",ingainT:"Głośność sygnału przed filtrami. Działa zawsze, także przy wyłączonym AGC; gdy AGC jest włączone, samo wyrównuje głośność, więc zmianę słabo słychać.",eqD:"korektor 10 pasm (±12 dB)",recRx:"Nagraj odbiór",
  vcNote:"VC-Tune w radiu to preselektor RF przed odbiornikiem — programowo na audio się go nie zastąpi. Te filtry działają na audio z kodeka USB radia.",
@@ -39,7 +39,7 @@ Object.assign(T.pl,{phoneF:"Fonia",title:"panel SDR",width:"Filtr",power:"Moc",m
  rawNote:"jedn. radia 0–255 (skala nieskalibrowana)",rxLoop:"Wyjście odbioru to to samo urządzenie co wyjście do radia – dźwięk odbioru trafiałby z powrotem do radia (pętla, zniekształcona modulacja). Wybierz inne wyjście odbioru (głośniki/słuchawki).",rxLoopMoved:"Wyjście odbioru było tym samym urządzeniem co wyjście do radia (pętla) – przełączyłem odbiór na inne wyjście. Sprawdź Ustawienia → Audio.",phones:"Połączeni:",lanAddr:"Adresy w sieci lokalnej:",tsHow:"Tailscale: tailscale serve --bg 8712 → https://<komputer>.<sieć>.ts.net/",
  none:"(brak)",auto:"(auto)",sysDef:"Domyślne urządzenie systemu",noMic:"— bez mikrofonu PC —",help:"Pomoc"});
 Object.assign(T.en,{phoneF:"Phone",title:"SDR panel",width:"Filter",power:"Power",mem:"Memory",sources:"Sources",modeF:"Mode",bandF:"Band",all:"All",allF:"all",
- needed:"needed only (not in log)",age:"Age",aStart:"▶ Start RX audio",mute:"Mute",vol:"Volume",rnnD:"RNNoise (neural network)",mix:"Strength / mix",passes:"Passes",vadGate:"VAD gate",vadAuto:"VAD gate – AUTO",vadAutoLv:"AUTO – deepest (dB)",vadAutoD:"the smallest attenuation that removes the noise",
+ needed:"needed only (not in log)",age:"Age",aStart:"▶ Start RX audio",mute:"Mute",vol:"Volume",rnnD:"RNNoise (neural network)",mix:"Strength / mix",passes:"Passes",vadGate:"VAD gate",vadAuto:"VAD gate – AUTO",vadTalk:"voice",vadAutoLv:"AUTO – deepest (dB)",vadAutoD:"the smallest attenuation that removes the noise",
  snrD:"spectral (Wiener)",strength:"Strength",bpD:"bandpass 48 dB/oct",lowcut:"Low (Hz)",highcut:"High (Hz)",nbD:"impulse blanker",thr:"Threshold",anfD:"auto-notch (LMS)",notchD:"manual",
  maxgain:"Max gain",ingain:"Input gain",ingainT:"Signal level before the filters. Always active, also with AGC off; with AGC on the loudness is levelled automatically, so the change is hardly audible.",eqD:"10-band EQ (±12 dB)",recRx:"Record RX",
  vcNote:"VC-Tune in the radio is an RF preselector ahead of the receiver — it cannot be replaced by audio processing. These filters work on the radio's USB codec audio.",
@@ -308,9 +308,10 @@ function bindDsp(){
 }
 function toggleDsp(k){P.dsp[k]=!P.dsp[k];save();const el=document.querySelector(`[data-k="${k}"]`);if(el)el.checked=P.dsp[k];host.setDSP(dspParams());syncDock();renderAudChip()}
 function dspLabels(){document.querySelectorAll("[data-v]").forEach(b=>{if(b.tagName==="B"&&P.dsp[b.dataset.v]!=null)b.textContent=P.dsp[b.dataset.v]+({dsMix:" %",lo:" Hz",hi:" Hz",notchF:" Hz",rnnMix:" %",rnnVad:" %",rnnHang:" ms",rnnLA:" ms",snrStr:" %",agcMax:" dB",inGainDb:" dB",boostDb:" dB",haasMs:" ms",xoHz:" Hz"}[b.dataset.v]||"")});$("aVolV").textContent=P.aVol+"%"}
-// 3.1.0: bramka VAD AUTO – suwak nieaktywny, przy nim wyciszenie dobrane przez program
-function vadAutoShow(ga){const on=!!P.dsp.rnnVadAuto,sl=document.querySelector('[data-k="rnnVad"]'),b=document.querySelector('b[data-v="rnnVad"]');if(!sl||!b)return;
-  sl.disabled=on;if(on)b.textContent="AUTO "+(ga==null?"…":(ga>0?"−":"")+ga+" dB");else if(b.textContent.startsWith("AUTO"))dspLabels()}
+// 3.1.0: bramka VAD AUTO – suwak nieaktywny, przy nim to, co bramka robi teraz: „mowa 0 dB” (otwarta) albo „AUTO −12 dB” (wycisza przerwę)
+function vadAutoTxt(ga,gs){return ga==null?"AUTO …":gs?lx("vadTalk")+" 0 dB":"AUTO "+(ga>0?"−":"")+ga+" dB"}
+function vadAutoShow(ga,gs){const on=!!P.dsp.rnnVadAuto,sl=document.querySelector('[data-k="rnnVad"]'),b=document.querySelector('b[data-v="rnnVad"]');if(!sl||!b)return;
+  const was=sl.disabled;sl.disabled=on;b.parentNode.classList.toggle("vadA",on);if(on)b.textContent=vadAutoTxt(ga,gs);else if(was)dspLabels()}
 function syncDock(){$("dRnn").classList.toggle("on",!!P.dsp.rnn);$("dAnf").classList.toggle("on",!!P.dsp.anf);$("dNb").classList.toggle("on",!!P.dsp.nb);
   $("dMute").classList.toggle("on",!!P.aMute);$("aMute").classList.toggle("on",!!P.aMute);$("dMute").textContent=P.aMute?"🔇":"🔊"}
 bindDsp();
@@ -319,7 +320,7 @@ const asc=$("aScope"),actx=asc.getContext("2d");let aSpec=null;
 setInterval(()=>{
   if(aMeters){const m=aMeters;const w=v=>Math.max(0,Math.min(100,(v+60)/60*100))+"%";$("amIn").style.width=w(m.pk);$("amOut").style.width=w(m.out+6);
     $("amNr").textContent=(P.dsp.rnn||P.dsp.snr||P.dsp.anf)?(m.nr>0?"-":"")+Math.abs(m.nr).toFixed(1)+" dB":"—";$("amAgc").textContent=P.dsp.agc?(m.agc>=0?"+":"")+m.agc.toFixed(0)+" dB":"—";
-    $("amVad").style.width=Math.round((m.vad||0)*100)+"%";vadAutoShow(m.ga);if(m.sp)aSpec=m.sp;}
+    $("amVad").style.width=Math.round((m.vad||0)*100)+"%";vadAutoShow(m.ga,m.gs);if(m.sp)aSpec=m.sp;}
   if(micM){const w=Math.max(0,Math.min(100,(micM.pk+60)/60*100));$("micLvl").style.width=w+"%";$("micTestLvl").style.width=w+"%";$("micDb").textContent=micM.pk.toFixed(0)+" dBFS";
     $("micLvl").classList.toggle("clip",micM.pk>-3)}
   drawAScope();

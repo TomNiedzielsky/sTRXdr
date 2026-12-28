@@ -340,7 +340,7 @@ class RxProcessor extends AudioWorkletProcessor {
     this.mN += n;
     if (++this.blk % 19 === 0) { // ~20 Hz mierniki
       const db = (e) => 10 * Math.log10(e / this.mN + 1e-12);
-      const msg = { t: "m", in: db(this.mIn), pk: 20 * Math.log10(this.mPk + 1e-9), out: db(this.mOut), agc: 20 * Math.log10(this.agcGain), vad: this.vad, nr: this.nrRed, ga: p.rnnVadAuto ? Math.round(vadAutoDepth(this.va, p.rnnVadLv)) : null };
+      const msg = { t: "m", in: db(this.mIn), pk: 20 * Math.log10(this.mPk + 1e-9), out: db(this.mOut), agc: 20 * Math.log10(this.agcGain), vad: this.vad, nr: this.nrRed, ga: p.rnnVadAuto && gateOn ? Math.round(vadAutoDepth(this.va, p.rnnVadLv)) : null, gs: this.gSp || this.vadHold > 0 }; // gs: bramka otwarta (mowa albo podtrzymanie)
       if (this.blk % 38 === 0) { // widmo audio 0–4 kHz
         for (let i = 0; i < 2048; i++) { const w = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / 2047); this.sRe[i] = this.scope[(this.scI + 2048 + i) & 4095] * w; this.sIm[i] = 0; }
         this.fftS(this.sRe, this.sIm, false);
