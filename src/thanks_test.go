@@ -12,7 +12,7 @@ func TestThanksAsk(t *testing.T) {
 		{"3.3.5", "", true}, {"3.3.5", "3.3", true}, // odpowiedź z 3.3.0 nie wystarcza (decyzja Tomka 23.12)
 		{"3.3.5", "3.3.5", false}, {"3.3.6", "3.3.5", false}, // poprawka tej samej wersji nie pyta drugi raz
 		{"3.5.1", "3.5", false}, {"3.4.0", "", false}, {"3.4.0", "3.3.5", false}, {"3.2.1", "", false},
-		{"3.5.0", "3.3.5", true}, {"3.11.0", "3.9", true}, {"4.1.0", "3.9", true}, {"4.0.0", "", false}, {"dev", "", false},
+		{"3.5.0", "3.3.5", true}, {"3.5.0", "3.3", true}, {"3.5.0", "", true}, {"3.5.0", "3.5", false}, {"3.11.0", "3.9", true}, {"4.1.0", "3.9", true}, {"4.0.0", "", false}, {"dev", "", false},
 	} {
 		if g := thanksAsk(c.v, c.answered); g != c.want {
 			t.Errorf("wersja %s, odpowiedź w %q: %v", c.v, c.answered, g)
