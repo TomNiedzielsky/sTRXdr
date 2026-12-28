@@ -385,7 +385,7 @@ function renderLk(i){if(!i||!i.call||i.call!==($("lgCall").value||"").trim().toU
     i.qsos?`<span class="d">${i.qsos} ${lx("qsoN")}${i.bands?" ("+esc(i.bands)+")":""}</span>`:"",i.source&&i.source!=="cty"?`<span class="d">${esc(i.source)}</span>`:""].filter(Boolean);
   $("lkInfo").innerHTML=parts.join(" · ")||`<span class="d">${lx("lkNone")}</span>`}
 window.v1LkFields=call=>{const i=lkCur&&lkCur.call===call?lkCur:{};const nm=($("lgName").value||"").trim();return {name:nm||i.name||"",qth:($("lgQth").value||"").trim()||i.qth||"",grid:i.grid||"",country:i.country||"",cqz:i.cq||0,ituz:i.itu||0}};
-$("lgExp").onclick=()=>send({cmd:"export"});
+
 
 // ---------------- Zawody ----------------
 let contests=[],ctCur={};

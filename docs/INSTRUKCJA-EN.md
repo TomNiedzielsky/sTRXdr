@@ -41,7 +41,7 @@ Items marked **“to be confirmed”** have to be checked on your radio — see 
 
 **What is new in version 3.3.0:**
 
-- **🔔 Call sign list** — a notification on the computer, phone, watch and in Android Auto when a station from the list appears in the Cluster (13.8).
+- **🎯 Hunting** — a notification on the computer, phone, watch and Android Auto when a call from your list or a missing DXCC entity appears in the Cluster (13.8).
 - **Black box** — a new player under one large button: waveform, seeking, slower playback, loop, WAV export (15).
 - **S-meter** — 10 new styles with a glass cover, and a separate S-meter window (⧉) with PO / SWR / ALC / COMP (11, 12.7).
 - **3D spectrum** — a new depth grid that follows the perspective, no longer brightens while transmitting, AUTO-HOLD by default, ready-made 3D and audio presets (12.6, 13.2).
@@ -840,9 +840,19 @@ How to use it:
 
 Reports older than 60 minutes disappear. The PSKR tab can also be detached to a separate window or placed on the tab board (12.7).
 
-### 13.8 Call list 🔔 (3.3)
+### 13.8 Hunting 🎯 – calls and DXCC entities (3.6; formerly “Call list”)
 
-**🔔 Call list** (bottom of the DX tab) — enter the calls you are waiting for, e.g. `SQ9TN, 3Y*` (asterisk = start of a call). When the station appears in the Cluster you get a notification on the computer (a click tunes the radio), on the phone, on the watch and in Android Auto (in the line below the frequency). The same station on the same band and mode — at most once every 30 minutes. Stations from the list have a red label on the graph and in the 3D spectrum. Empty list = off. It works when at least one Cluster source is on; the phone must be connected to the program.
+The **🎯 Hunting** button (bottom of the DX tab) opens a window with two tabs. The program checks Cluster spots on all bands, no matter where your radio is tuned. At least one Cluster source must be on.
+
+**Calls** — each call has its own row and a comment shown in the notification. Asterisk = start of a call, e.g. `3Y*`. Into **Paste a whole list** you can paste many calls at once: separated by commas, spaces or one per line; put a comment after the call (`SP9AGB Arek`). **Split into rows** adds them to the list in alphabetical order; a repeated call is kept once. The list holds up to 200 calls. The same station on the same band and mode — at most once every 30 minutes.
+
+**DXCC entities** — the 340 entities of the DXCC list. **✓** means worked; the program marks it from your log (a QSO is enough, no QSL confirmation needed) and shows the number of QSOs and the bands. Click ✓ to correct it, e.g. when the program guessed the entity wrongly from an unusual call; the log itself is not changed. A country with several entities is a group: type “Spain” and you see Spain, the Balearic Islands, the Canary Islands, and Ceuta & Melilla.
+
+- **🔔** next to an entity or a whole group — notify when it appears in the Cluster. It switches off by itself after a QSO with that entity.
+- **Notify about all missing entities** — works when the log contains QSOs or entities are marked by hand. Load your log first (LOG tab → Import).
+- The same entity is announced at most once an hour.
+
+The notification appears on the computer (a click tunes the radio), on the phone, on the watch and in Android Auto; the entity name and the comment are for now shown only on the computer and on the open page on the phone. On the graph and in the 3D spectrum, calls from the list have a red label and stations from hunted entities a green one (also in the spot list).
 
 ### 13.9 DX globe with the band advisor (3.6)
 
@@ -870,7 +880,7 @@ The **🌍 DX globe** button (top of the DX tab) opens a separate window with th
 3. **RST S / RST R**, **NR S / NR R** (the serial number in contests is filled in automatically).
 4. **CONTEST** — "Plain log (no contest)" or the contest name (chapter 18).
 5. **Save QSO (Enter)**. A **DUPE** warning appears if the station was already worked on this band (in contests — according to the contest rules).
-6. **Export** — always saves an **ADIF file on the Desktop** (`sTRXdr-log-YYYY-MM-DD_HHMM.adi`), and when you enter a **QRZ Logbook API key** in Settings, it also uploads new QSOs to QRZ Logbook (the message shows how many).
+6. **Export** — always saves an **ADIF file on the Desktop** (`sTRXdr-log-YYYY-MM-DD_HHMM.adi`), and when you enter a **QRZ Logbook API key** in Settings, it also uploads new QSOs to QRZ Logbook (the message shows how many). Since 3.6 the program asks: **New only** (QSOs not yet on QRZ or in the previous file of this kind; upload the `…-log-nowe-…adi` file to QRZ) or **Whole log** (e.g. as a backup). When importing a file downloaded from QRZ, leave **This is a QRZ log** ticked — the program remembers that these QSOs are already there.
 7. **Clear (Esc)**, **QRZ** — opens the station's page on qrz.com.
 8. **Spot** (3.6) — sends the call from the CALL field and the current frequency to the DX cluster. The program always asks first and lets you add a short comment (up to 30 characters), because stations all over the world will see the spot. You need a connected radio, your callsign in the cluster settings and the **Telnet** source turned on. Some nodes accept spots only after registration — you will then see their reply. The same station on the same band cannot be sent again for 5 minutes. Spots cannot be sent from the phone or remotely.
 

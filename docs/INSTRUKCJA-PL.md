@@ -41,7 +41,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 
 **Nowości w wersji 3.3.0:**
 
-- **🔔 Lista znaków** — powiadomienie na komputerze, w telefonie, na zegarku i w Android Auto, gdy stacja z listy pojawi się w Clusterze (13.8).
+- **🎯 Polowanie** — powiadomienie na komputerze, w telefonie, na zegarku i w Android Auto, gdy w Clusterze pojawi się znak z listy albo brakujący kraj DXCC (13.8).
 - **Czarna skrzynka** — nowy odtwarzacz pod jednym dużym guzikiem: wykres, przewijanie, wolniejsze odtwarzanie, pętla, zapis WAV (15).
 - **S-metr** — 10 nowych stylów ze szklaną szybką oraz osobne okno S-metra (⧉) z PO / SWR / ALC / COMP (11, 12.7).
 - **Widmo 3D** — nowa siatka głębi zgodna z perspektywą, obraz nie jaśnieje przy nadawaniu, AUTO-HOLD domyślnie, gotowe zestawy 3D i audio; rozdział 12.6 napisany od nowa, z podpisanymi obrazkami i pomysłami do wypróbowania (12.6, 13.2).
@@ -840,9 +840,19 @@ Jak używać:
 
 Raporty starsze niż 60 minut znikają. Zakładkę PSKR można też odczepić do osobnego okna albo ułożyć na tablicy zakładek (12.7).
 
-### 13.8 Lista znaków 🔔 (3.3)
+### 13.8 Polowanie 🎯 – znaki i kraje DXCC (3.6; wcześniej „Lista znaków”)
 
-**🔔 Lista znaków** (dół zakładki DX) — wpisz znaki, na które czekasz, np. `SQ9TN, 3Y*` (gwiazdka = początek znaku). Gdy stacja pojawi się w Clusterze, zobaczysz powiadomienie na komputerze (kliknięcie przestraja radio), w telefonie, na zegarku i w Android Auto (w wierszu pod częstotliwością). Ta sama stacja na tym samym paśmie i emisji — najwyżej raz na 30 minut. Na wykresie i w widmie 3D stacje z listy mają czerwony podpis. Pusta lista = wyłączone. Działa, gdy włączone jest choć jedno źródło Clustera; telefon musi być połączony z programem.
+Przycisk **🎯 Polowanie** (dół zakładki DX) otwiera okno z dwiema zakładkami. Program sprawdza spoty z Clustera na wszystkich pasmach, niezależnie od tego, gdzie masz ustawione radio. Musi być włączone choć jedno źródło Clustera.
+
+**Znaki** — każdy znak ma swój wiersz i komentarz, który pokaże się w powiadomieniu. Gwiazdka = początek znaku, np. `3Y*`. W pole **Wklej całą listę** możesz wkleić wiele znaków naraz: po przecinku, po spacji albo każdy w osobnym wierszu; komentarz wpisz za znakiem (`SP9AGB Arek`). **Rozłóż na wiersze** dopisuje je do listy i układa alfabetycznie; powtórzony znak zostaje raz. Lista mieści do 200 znaków. Ta sama stacja na tym samym paśmie i emisji — najwyżej raz na 30 minut.
+
+**Kraje DXCC** — 340 pozycji z listy DXCC. **✓** oznacza kraj zrobiony; program zaznacza go sam z Twojego logu (liczy się sama łączność, bez potwierdzenia QSL) i pokazuje liczbę łączności oraz pasma. Kliknięciem w ✓ możesz to poprawić, np. gdy program źle odgadł kraj z nietypowego znaku; log się od tego nie zmienia. Kraj złożony z kilku pozycji jest grupą: wpisz „Hiszpania”, a zobaczysz Hiszpanię, Baleary, Wyspy Kanaryjskie oraz Ceutę i Melillę.
+
+- **🔔** przy kraju albo przy całej grupie — powiadom, gdy pojawi się w Clusterze. Wyłącza się samo, gdy zrobisz łączność z tym krajem.
+- **Powiadamiaj o wszystkich brakujących krajach** — działa, gdy w logu są łączności albo ręcznie zaznaczone kraje. Najpierw wczytaj swój log (zakładka LOG → Import).
+- O tym samym kraju program przypomina najwyżej raz na godzinę.
+
+Powiadomienie jest na komputerze (kliknięcie przestraja radio), w telefonie, na zegarku i w Android Auto; nazwa kraju i komentarz są na razie tylko na komputerze i na otwartej stronie w telefonie. Na wykresie i w widmie 3D znaki z listy mają czerwony podpis, a stacje z krajów, na które polujesz — zielony (także na liście spotów).
 
 ### 13.9 Kula DX z doradcą pasm (3.6)
 
@@ -870,7 +880,7 @@ Przycisk **🌍 Kula DX** (góra zakładki DX) otwiera osobne okno z kulą ziems
 3. **RST S / RST R**, **NR S / NR R** (numer kolejny w zawodach wpisuje się sam).
 4. **ZAWODY** — „Zwykły log (bez zawodów)” albo nazwa zawodów (rozdział 18).
 5. **Zapisz QSO (Enter)**. Ostrzeżenie **DUPE**, jeśli stacja była już na tym paśmie (w zawodach — według zasad zawodów).
-6. **Eksport** — zawsze zapisuje plik **ADIF na Pulpicie** (`sTRXdr-log-RRRR-MM-DD_GGMM.adi`), a gdy w Ustawieniach podasz **klucz API QRZ Logbook**, dodatkowo wysyła nowe QSO do QRZ Logbook (komunikat pokazuje, ile wysłano).
+6. **Eksport** — zawsze zapisuje plik **ADIF na Pulpicie** (`sTRXdr-log-RRRR-MM-DD_GGMM.adi`), a gdy w Ustawieniach podasz **klucz API QRZ Logbook**, dodatkowo wysyła nowe QSO do QRZ Logbook (komunikat pokazuje, ile wysłano). Od 3.6 program pyta: **Tylko nowe** (łączności, których nie ma jeszcze na QRZ ani w poprzednim takim pliku; plik `…-log-nowe-…adi` wgraj na QRZ) albo **Cały log** (np. jako kopia). Przy imporcie pliku pobranego z QRZ zostaw ptaszek **To log z QRZ** — program zapamięta, że te łączności już tam są.
 7. **Wyczyść (Esc)**, **QRZ** — otwiera stronę stacji na qrz.com.
 8. **Spot** (3.6) — wysyła do klastra DX znak z pola ZNAK i bieżącą częstotliwość. Program zawsze najpierw pyta i pozwala dopisać krótki komentarz (do 30 znaków, bez polskich liter), bo spot widzą stacje na całym świecie. Potrzebne: połączone radio, Twój znak w ustawieniach klastra i włączone źródło **Telnet**. Niektóre węzły przyjmują spoty dopiero po rejestracji — wtedy zobaczysz ich odpowiedź. Tej samej stacji na tym samym paśmie nie wyślesz ponownie przez 5 minut. Z telefonu i zdalnie spotów się nie wysyła.
 

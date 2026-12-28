@@ -427,7 +427,7 @@ function drawSpots(c,xOf,padL,W,ph){
     const x=xOf(s.f); if(x<padL||x>W)continue;
     const age=(spotNow-s.t)/60000, al=Math.max(.3,1-age/maxAge*.75);
     const tw=c.measureText(s.c).width+8; let r=0; while(r<3&&rowsEnd[r]>x-2)r++; if(r>3)r=3; rowsEnd[r]=x+tw;
-    const yy=4+r*17, hl=hlSpot&&hlSpot.c===s.c&&hlSpot.f===s.f,col=window.WATCH?spotCol(s,WATCH.watch()):"#ffd27a";
+    const yy=4+r*17, hl=hlSpot&&hlSpot.c===s.c&&hlSpot.f===s.f,col=window.WATCH?spotCol(s,WATCH.watch(),HUNT.want):"#ffd27a";
     c.globalAlpha=al*.55;c.strokeStyle=hl?"#fff":col;c.setLineDash([2,3]);c.beginPath();c.moveTo(Math.round(x)+.5,yy+14);c.lineTo(Math.round(x)+.5,ph);c.stroke();c.setLineDash([]);
     c.globalAlpha=al;c.fillStyle=hl?"rgba(255,210,122,.95)":"rgba(20,16,10,.82)";c.strokeStyle=col;c.lineWidth=1;
     c.beginPath();c.roundRect?c.roundRect(x,yy,tw,14,3):c.rect(x,yy,tw,14);c.fill();c.stroke();
@@ -441,7 +441,7 @@ function renderDX(){
   else list.innerHTML=vis.map((s,i)=>{const d=new Date(s.t), hh=fmtHM(d,{compact:true});
     const age=(spotNow-s.t)/60000, op=Math.max(.35,1-age/maxAge*.7), cur=F&&Math.abs(s.f-view.v1)<700;
     const lg=loggedCalls.has(s.c+"|"+s.b);
-    return `<div class="dxRow${cur?" cur":""}${lg?" wkd":""}" data-i="${i}" style="opacity:${op.toFixed(2)}"><span class="f">${(s.f/1000).toFixed(1)}</span><span class="c">${esc(s.c)}${lg?' <i class="wk">✓</i>':""}</span><span class="t">${hh}</span><span class="m"><i class="md md-${(s.md||"").toLowerCase()}">${s.md==="PHONE"?"PH":(s.md||"?")}</i> ${esc(s.m||"")}${s.s?" · de "+esc(s.s):""}${s.srcs&&s.srcs.length?' <i class="srcs">'+s.srcs.map(x=>(SRCN[x]||x).slice(0,3)).join("·")+'</i>':""}</span></div>`}).join("");
+    return `<div class="dxRow${cur?" cur":""}${lg?" wkd":""}" data-i="${i}" style="opacity:${op.toFixed(2)}"><span class="f">${(s.f/1000).toFixed(1)}</span><span class="c"${window.HUNT&&s.x&&HUNT.want(s.x)?' style="color:#8fe38a"':""}>${esc(s.c)}${lg?' <i class="wk">✓</i>':""}</span><span class="t">${hh}</span><span class="m"><i class="md md-${(s.md||"").toLowerCase()}">${s.md==="PHONE"?"PH":(s.md||"?")}</i> ${esc(s.m||"")}${s.s?" · de "+esc(s.s):""}${s.srcs&&s.srcs.length?' <i class="srcs">'+s.srcs.map(x=>(SRCN[x]||x).slice(0,3)).join("·")+'</i>':""}</span></div>`}).join("");
   list._vis=vis;
   const cl=status&&status.cluster;
   $("dxFoot").textContent=`${vis.length} / ${spots.length} ${Lx.spotsN} · ≤ ${maxAge} min`;

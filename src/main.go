@@ -291,6 +291,8 @@ func buildMux(h *Hub) http.Handler {
 	mux.HandleFunc("/api/ftdilib", handleFTDILib) // 2.0.0: biblioteki FTDI z wskazanego folderu
 	mux.HandleFunc("/api/locate", handleLocate)
 	mux.HandleFunc("/api/logimport/commit", handleLogImportCommit)
+	mux.HandleFunc("/api/logimport/qrz", handleLogImportQRZ) // 3.6: „te łączności już są na QRZ”
+	mux.HandleFunc("/api/hunt", handleHunt)                  // 3.6: polowanie na kraje DXCC (hunt.go)
 	mux.HandleFunc("/api/keyer/", handleKeyer)
 	mux.HandleFunc("/api/zestawy/", handleZestawy)       // 3.2.0: zestawy audio *.sTRXdr (zestawy.go)
 	mux.HandleFunc("/api/cfgcopy/", handleCfgCopy)       // 3.6: kopia ustawień programu (cfgcopy.go)

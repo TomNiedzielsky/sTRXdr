@@ -30,6 +30,7 @@ type Spot struct {
 	Mode    string   `json:"md"` // CW | PHONE | DIGI | ""
 	Band    string   `json:"b"`
 	Country string   `json:"co,omitempty"`
+	X       string   `json:"x,omitempty"` // kraj DXCC (prefiks z cty.dat, hunt.go)
 	// dokładne położenie z serwisu (Spothole), lat/lon; nil = nieznane (globe.go)
 	DxPos  *[2]float64 `json:"-"`
 	DePos  *[2]float64 `json:"-"`
@@ -69,6 +70,7 @@ func (c *Cluster) Add(s *Spot) {
 		s.Mode = ModeOf(khz, s.Comment, "")
 	}
 	s.Band = BandOf(khz)
+	s.X, _ = dxccOf(s.Call)
 	key := fmt.Sprintf("%s|%d", s.Call, (s.Freq+500)/1000)
 	watchSpot(*s) // 3.3.0: lista znaków (watch.go)
 	globe.add(*s) // 3.6: kula DX (globe.go)

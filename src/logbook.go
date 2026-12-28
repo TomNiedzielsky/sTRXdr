@@ -43,6 +43,7 @@ type QSO struct {
 	ITUZ     int    `json:"ituz,omitempty"`
 	Contest  string `json:"contest,omitempty"` // identyfikator zawodów (CONTEST_ID)
 	Uploaded bool   `json:"up,omitempty"`      // wysłane do QRZ Logbook
+	Exp      bool   `json:"exp,omitempty"`     // 3.6: było już w pliku „tylko nowe”
 }
 
 type Logbook struct {
@@ -207,11 +208,12 @@ func adifField(name, v string) string {
 }
 
 // ADIF 3.1 (adif.org): pola CALL, QSO_DATE, TIME_ON, BAND, MODE, FREQ (MHz), RST_SENT, RST_RCVD, STX_STRING, SRX_STRING.
-func (l *Logbook) ADIF() string {
+func (l *Logbook) ADIF() string { return l.adifOf(l.List()) }
+
+func (l *Logbook) adifOf(qs []QSO) string {
 	var b strings.Builder
 	b.WriteString("sTRXdr log export\n")
 	b.WriteString(adifField("ADIF_VER", "3.1.4") + adifField("PROGRAMID", "sTRXdr") + adifField("PROGRAMVERSION", Version) + "<EOH>\n")
-	qs := l.List()
 	sort.Slice(qs, func(i, j int) bool { return qs[i].T < qs[j].T })
 	for _, q := range qs {
 		b.WriteString(l.adifRecord(q))

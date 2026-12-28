@@ -89,11 +89,12 @@ func watchNote(list []string, notes map[string]string, call string) string {
 func watchSpot(s Spot) {
 	cf := getConfig()
 	list := cf.Watch
-	if len(list) == 0 || !watchMatch(list, s.Call) {
-		return
-	}
 	now := watchNow()
 	if now.UnixMilli()-s.Time > watchFresh.Milliseconds() {
+		return
+	}
+	if !watchMatch(list, s.Call) {
+		huntSpot(s, cf.Hunt) // kraje DXCC (hunt.go)
 		return
 	}
 	key := s.Call + "|" + s.Band + "|" + s.Mode

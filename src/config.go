@@ -130,6 +130,7 @@ type Config struct {
 	Pskr     PskrConf              `json:"pskr"`               // 3.2.0: PSK Reporter / RBN – kto mnie słyszy (pskr.go)
 	Watch    []string              `json:"watch,omitempty"`    // 3.3.0: lista znaków do powiadomień (watch.go)
 	WatchN   map[string]string     `json:"watchN,omitempty"`   // 3.6: komentarze do znaków z listy
+	Hunt     HuntConf              `json:"hunt,omitzero"`      // 3.6: polowanie na kraje DXCC (hunt.go)
 	Thanks   string                `json:"thanks,omitempty"`   // 3.3.0: wersja, w której odpowiedziano w oknie powitalnym (thanks.go)
 }
 

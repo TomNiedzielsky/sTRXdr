@@ -56,6 +56,7 @@ type cmdX struct {
 	Pskr   *PskrConf         `json:"pskr"`   // 3.2.0: PSK Reporter / RBN (pskr.go)
 	Watch  []string          `json:"watch"`  // 3.3.0: lista znaków (watch.go)
 	WatchN map[string]string `json:"watchN"` // 3.6: komentarze do znaków
+	Ps     []string          `json:"ps"`     // 3.6: kraje DXCC (hunt.go)
 }
 
 // handleCmdX: zwraca true, gdy polecenie obsłużone.
@@ -266,6 +267,8 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		n := cleanNotes(l, x.WatchN)
 		setConfig(func(cc *Config) { cc.Watch, cc.WatchN = l, n })
 		reply(toast("saved", ""))
+	case "huntCfg": // 3.6: polowanie na kraje (hunt.go)
+		huntCfg(m.Value, x.Ps, m.On)
 	case "rotorTurn", "rotorStop", "rotorCfg":
 		rotorCmd(c, m, x.Rotor)
 	case "catSrvCfg": // 3.2.0: serwer CAT – włącznik i port, tylko z komputera przy radiu
@@ -533,12 +536,15 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		}()
 	case "export":
 		go func() {
-			p, err := ExportADIFDesktop()
+			p, err := ExportADIFDesktop(m.Value == "new") // „tylko nowe” albo cały log
 			if err != nil {
 				reply(toast("export_err", err.Error()))
 				return
 			}
 			reply(toast("export_ok", p))
+			if m.Value == "new" {
+				clients.Broadcast(jsonMsg(map[string]any{"type": "logChanged"}))
+			}
 			if getConfig().Lookup.QRZLogKey != "" {
 				ok, failed, err := UploadQRZLogbook()
 				msg := fmt.Sprintf("%d / błędy %d", ok, failed)

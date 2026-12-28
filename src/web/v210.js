@@ -59,7 +59,7 @@ let liItems=[];
 $("logImpBtn").onclick=()=>{$("logImpFile").value="";$("logImpFile").click()};
 $("logImpFile").onchange=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;
   try{const r=await fetch("/api/logimport",{method:"POST",body:await file.text()});const txt=await r.text();if(!r.ok)throw new Error(txt.trim());
-    const j=JSON.parse(txt);liItems=j.items||[];if(!liItems.length){showToast(lx("liEmpty"),true);return}
+    const j=JSON.parse(txt);liItems=j.items||[];$("liQrz").checked=!!j.qrz;if(!liItems.length){showToast(lx("liEmpty"),true);return}
     const dups=liItems.filter(x=>x.dup).length;
     $("liSum").textContent=lx("liSum").replace("{f}",file.name+" ("+j.format+")").replace("{n}",liItems.length).replace("{a}",liItems.length-dups).replace("{d}",dups);
     $("liList").innerHTML=dups?liItems.map((x,i)=>x.dup?`<label><input type="checkbox" data-n="${i}"><span>${new Date(x.qso.t).toISOString().slice(0,10)} ${fmtHM(x.qso.t)}</span><b>${esc(x.qso.call)}</b><span>${esc(x.qso.band||"")}</span><span>${esc(x.qso.mode||"")}</span><span class="why">${esc(x.why||"")}</span></label>`:"").join(""):`<p>${esc(lx("liNoDup"))}</p>`;
@@ -69,9 +69,11 @@ $("liAll").onclick=()=>$("liList").querySelectorAll("input").forEach(c=>c.checke
 $("liNone").onclick=()=>$("liList").querySelectorAll("input").forEach(c=>c.checked=false);
 const liClose=()=>{$("logImp").classList.remove("on");liItems=[]};$("liX").onclick=liClose;$("liCancel").onclick=liClose;
 $("liGo").onclick=async()=>{const pick=new Set([...$("liList").querySelectorAll("input:checked")].map(c=>+c.getAttribute("data-n")));
-  const sel=liItems.filter((x,i)=>!x.dup||pick.has(i)).map(x=>x.qso);liClose();if(!sel.length)return;
-  try{const r=await fetch("/api/logimport/commit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sel)});const txt=await r.text();if(!r.ok)throw new Error(txt.trim());
-    const j=JSON.parse(txt);showToast(lx("liDone")+" "+j.added);loadLog()}catch(err){showToast(lx("liErr")+" "+err.message,true)}};
+  const sel=liItems.filter((x,i)=>!x.dup||pick.has(i)).map(x=>x.qso),all=$("liQrz").checked?liItems.map(x=>x.qso):[];liClose();if(!sel.length&&!all.length)return;
+  const hdr={"Content-Type":"application/json"},onQrz=async()=>{if(!all.length)return;const r=await fetch("/api/logimport/qrz",{method:"POST",headers:hdr,body:JSON.stringify(all)});if(!r.ok)throw new Error((await r.text()).trim())}; // lognew.go
+  try{if(!sel.length){await onQrz();showToast(lx("liDone")+" 0");loadLog();return}
+    const r=await fetch("/api/logimport/commit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sel)});const txt=await r.text();if(!r.ok)throw new Error(txt.trim());
+    const j=JSON.parse(txt);await onQrz();showToast(lx("liDone")+" "+j.added);loadLog()}catch(err){showToast(lx("liErr")+" "+err.message,true)}};
 
 // ---------- okno mapy DX (zawsze na wierzchu: Document Picture-in-Picture; zapasowo zwykłe okienko) ----------
 // Mapa lądów: Natural Earth (domena publiczna), jak w Super Cluster; linia dnia/nocy liczona z czasu UTC.

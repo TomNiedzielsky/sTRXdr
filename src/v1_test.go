@@ -151,7 +151,7 @@ func TestContestDupeCabrillo(t *testing.T) {
 			t.Errorf("Cabrillo bez %q:\n%s", want, s)
 		}
 	}
-	a, err := ExportADIFDesktop()
+	a, err := ExportADIFDesktop(false)
 	if err != nil {
 		t.Fatal(err)
 	}

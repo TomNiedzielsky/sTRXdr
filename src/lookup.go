@@ -486,10 +486,17 @@ func TestLogin(svc string) error {
 
 // ---------- eksport ----------
 
-// ExportADIFDesktop: zapis ADIF na Pulpicie (zawsze) – zwraca ścieżkę.
-func ExportADIFDesktop() (string, error) {
-	name := filepath.Join(desktopDir(), exportBase()+"-log-"+time.Now().Format("2006-01-02_1504")+".adi")
-	return name, os.WriteFile(name, []byte(logbook.ADIF()), 0o644)
+// ExportADIFDesktop: zapis ADIF na Pulpicie (zawsze) – zwraca ścieżkę. onlyNew = tylko łączności nowe od ostatniego razu (lognew.go).
+func ExportADIFDesktop(onlyNew bool) (string, error) {
+	kind, qs := "-log-", logbook.List()
+	if onlyNew {
+		kind, qs = "-log-nowe-", newQSOs(qs)
+	}
+	name := filepath.Join(desktopDir(), exportBase()+kind+time.Now().Format("2006-01-02_1504")+".adi")
+	if err := os.WriteFile(name, []byte(logbook.adifOf(qs)), 0o644); err != nil || !onlyNew {
+		return name, err
+	}
+	return name, logbook.markExported(qs)
 }
 
 // UploadQRZLogbook: wysyła QSO jeszcze niewysłane (API QRZ Logbook: KEY, ACTION=INSERT, ADIF).

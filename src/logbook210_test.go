@@ -46,7 +46,7 @@ func TestExportUsesUserCallsign(t *testing.T) {
 			t.Errorf("Cabrillo bez %q:\n%s", want, cb)
 		}
 	}
-	ap, err := ExportADIFDesktop()
+	ap, err := ExportADIFDesktop(false)
 	if err != nil {
 		t.Fatal(err)
 	}
