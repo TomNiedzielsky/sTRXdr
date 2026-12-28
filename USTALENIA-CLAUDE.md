@@ -180,6 +180,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Plan dalej
 
+- **DECYZJA TOMKA 28.12: po 3.6 wysyłanie logu do LoTW, eQSL i Club Log** (wynik porównania z innymi programami: największy brak naszego logu). Dziś log wysyła tylko do QRZ Logbook. Nie zaczynać przed wydaniem 3.6.
 - **DECYZJE TOMKA 28.12:** Auto RF Gain **tylko po kliknięciu przez użytkownika, za każdym razem, na pustej częstotliwości** – etapu B (samo po zmianie pasma) NIE będzie. Rotor zostaje w obecnej formie, uznajemy, że działa, aż ktoś go przetestuje. **Klaster i FT8 na 11 m oraz SCU-LAN10: odpuszczamy** („może kiedyś”), nie proponować.
 - **Plan 23.12.2026 (zaakceptowany; etap A auto RF Gain i rotor w kodzie): auto RF Gain → rotor → SCU-LAN10.** Tomek **nie ma rotora ani SCU-LAN10** („testy w ciemno”).
   (1) **Auto RF Gain – etap A ZROBIONY 23.12 na gałęzi roboczej** (`autorf.go`), poza 3.3.2, na radiu niesprawdzony; Tomek sprawdzi na FT-710. Przyciskiem jest podpis „RF/SQL” (jak AF), układ bez zmian; etapu B nie będzie (28.12). Jednorazowo skręca RF, aż S-metr w spoczynku zacznie rosnąć; drugi klik przywraca;
