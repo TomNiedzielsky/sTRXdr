@@ -18,7 +18,7 @@ niezwiązany szablon Next.js); punktem wyjścia były dwa otwarte opisy (oba MIT
 
 ## Jak działa `accscope.go`
 - Źródło widma `acc` (Ustawienia → Radio, radia z tabeli `accRadios`: FTDX10, FTDX101D), `radio.acc` = płytka i port. Cztery formaty: `mm5agm`, `hub`, `dx10con`, `rp2040`.
-- RTS zawsze niski; DTR niski dla `mm5agm` (inaczej reset płytki), wysoki dla `hub`, `dx10con` i `rp2040` (RP2040 bez DTR nie wysyła).
+- RTS niski (wyjątek: `dx10con` na porcie Espressif 303A); DTR niski dla `mm5agm` (inaczej reset płytki), wysoki dla `hub`, `dx10con` i `rp2040` (RP2040 bez DTR nie wysyła).
 - Portów radia (CAT, CW, każdy CP210x) nie otwiera nigdy: zmiana RTS/DTR mogłaby włączyć nadawanie.
 - Oś jak w FT-710 (0,93): autor zmierzył 790 z 850 punktów w spanie; nośna 864 kHz z nagrania wypada na 864 kHz (`TestAccAxis`).
 - FTDX101: MAIN (VFO 3068, span 3062, brzeg 3076), SUB (widmo od 850, VFO 3094, span 3084, brzeg 3098); 1 = CENTER, 0 = CURSOR, 2 = FIX. Nagrania z FTdx101MP; wersja D ma mieć to samo.

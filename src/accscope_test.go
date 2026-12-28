@@ -259,6 +259,19 @@ func TestAccPortGuard(t *testing.T) {
 	}
 }
 
+// RTS tylko dla płytki DX10 Console na własnym USB układu Espressif.
+func TestAccRTS(t *testing.T) {
+	det := []portInfo{{Name: "COM12", VID: "303a"}, {Name: "COM7", VID: "1A86"}}
+	for _, c := range []struct {
+		board, port string
+		want        bool
+	}{{"dx10con", "com12", true}, {"dx10con", "COM7", false}, {"dx10con", "COM3", false}, {"mm5agm", "COM12", false}, {"hub", "COM12", false}} {
+		if got := accRTS(c.board, c.port, det); got != c.want {
+			t.Errorf("%s %s: %v", c.board, c.port, got)
+		}
+	}
+}
+
 func TestAccScopeModels(t *testing.T) {
 	c := defaultConfig()
 	c.Radio.Model, c.Radio.Scope, c.Radio.Acc.Board = "ftdx10", "acc", "nieznana"
@@ -376,6 +389,13 @@ func TestAccSpanDX10Console(t *testing.T) {
 	raw[DataOffset+62] = 0x06
 	if a, b := span("dx10con"), span("mm5agm"); a != 100000 || b != 20000 {
 		t.Fatal("bajt 62 = 6:", a, b)
+	}
+	// radio podaje SPAN przez CAT: zgodny z naszym miejscem → nasze; inny albo brak CAT → miejsce z opisu płytki
+	for ss, want := range map[string]uint32{"SS0540000": 20000, "SS0560000": 100000, "": 100000} {
+		f, err := parseAccFrame(raw, accRx("ftdx10", "dx10con").spanByCAT(raw, ss))
+		if err != nil || f.SpanHz != want {
+			t.Fatal("CAT", ss, f, err)
+		}
 	}
 	if accRx("ftdx101d", "dx10con").span2 != 0 {
 		t.Fatal("FTDX101: w tym miejscu jest VFO, nie span")

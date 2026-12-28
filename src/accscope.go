@@ -181,6 +181,14 @@ func accRx(model, board string) accLayout {
 	return l
 }
 
+// spanByCAT: gdy oba miejsca spanu się różnią, a radio podaje przez CAT ten z l.span, drugie miejsce nie jest spanem.
+func (l accLayout) spanByCAT(raw []byte, ss05 string) accLayout {
+	if len(ss05) >= 5 && len(raw) == FrameSize && raw[l.span]&0x0F == ss05[4]-'0' {
+		l.span2 = 0
+	}
+	return l
+}
+
 // parseAccFrame: ramka z gniazda ACC. Częstotliwości w Hz (BE); widmo i oś jak w FT-710 (oś przelicza Hub.Frame).
 func parseAccFrame(raw []byte, l accLayout) (*Frame, error) {
 	if len(raw) != FrameSize {
@@ -236,9 +244,20 @@ func accPortErr(port string, c Config, det []portInfo) string {
 	return ""
 }
 
-func accOpen(port string, dtr bool) (serial.Port, error) {
+// accRTS: DX10 Console – obie linie włączone, jak w programie, z którym płytka działała u użytkownika.
+// Tylko na własnym USB układu Espressif: na innym porcie RTS mógłby włączyć nadawanie.
+func accRTS(board, port string, det []portInfo) bool {
+	for _, p := range det {
+		if board == "dx10con" && strings.EqualFold(port, p.Name) && strings.EqualFold(p.VID, "303A") {
+			return true
+		}
+	}
+	return false
+}
+
+func accOpen(port string, dtr, rts bool) (serial.Port, error) {
 	mode := &serial.Mode{BaudRate: 115200, DataBits: 8, StopBits: serial.OneStopBit,
-		InitialStatusBits: &serial.ModemOutputBits{RTS: false, DTR: dtr}}
+		InitialStatusBits: &serial.ModemOutputBits{RTS: rts, DTR: dtr}}
 	p, err := serial.Open(port, mode)
 	if err != nil && strings.Contains(err.Error(), "modem bits") {
 		mode.InitialStatusBits = nil
@@ -269,10 +288,10 @@ func (AccSource) Run(stop <-chan struct{}, h *Hub) {
 			}
 			continue
 		}
-		a := cf.Radio.Acc
-		if code := accPortErr(a.Port, cf, listPortInfo()); code != "" {
+		a, det := cf.Radio.Acc, listPortInfo()
+		if code := accPortErr(a.Port, cf, det); code != "" {
 			h.SetState("wait", code, a.Port)
-		} else if p, err := accOpen(a.Port, accBoards[a.Board].dtr); err != nil {
+		} else if p, err := accOpen(a.Port, accBoards[a.Board].dtr, accRTS(a.Board, a.Port, det)); err != nil {
 			h.SetState("wait", "acc_open", a.Port+": "+err.Error())
 		} else {
 			log.Printf("widmo ACC: płytka %s, port %s", a.Board, a.Port)
@@ -315,10 +334,10 @@ func accRead(stop <-chan struct{}, h *Hub, p serial.Port, board, model string) e
 				buf = append(buf[:0:0], rest...)
 				break
 			}
-			if f, err := parseAccFrame(raw, accRx(model, board)); err != nil {
+			st := rigState()
+			if f, err := parseAccFrame(raw, accRx(model, board).spanByCAT(raw, st.X["SS05"])); err != nil {
 				h.Count("sync")
 			} else {
-				st := rigState()
 				f.VFOB = st.FB
 				if st.SM >= 0 {
 					f.SMeter = byte(st.SM)
