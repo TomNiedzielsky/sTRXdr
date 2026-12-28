@@ -122,7 +122,8 @@ function canTune(){return rig&&rig.connected}
 let tuneHz=0,tuneT=0,tunePend=0,tuneTimer=0;
 function curVfo(){if(Date.now()-tuneT<800&&tuneHz)return tuneHz;return rig.connected&&rig.fa?rig.fa:(F?F.vfo:0)}
 function tuneTo(hz){if(!canTune()){toast(t("tuneNeed"),true);return}hz=Math.round(hz);tuneHz=hz;tuneT=Date.now();tunePend=hz;$("vfo").textContent=fmtVFO(hz);
-  if(!tuneTimer)tuneTimer=setTimeout(()=>{tuneTimer=0;if(tunePend){send({cmd:"tune",hz:tunePend});tunePend=0}},60)}
+  if(!tuneTimer)tuneTimer=setTimeout(tuneFlush,60)}
+function tuneFlush(){clearTimeout(tuneTimer);tuneTimer=0;if(tunePend){send({cmd:"tune",hz:tunePend});tunePend=0}}
 for(const c of [spec,wf]){let sx=0,sv=0,moved=false,id=null;
   c.addEventListener("pointerdown",e=>{id=e.pointerId;try{c.setPointerCapture(id)}catch(_){}sx=e.clientX;sv=curVfo();moved=false});
   c.addEventListener("pointermove",e=>{if(id!==e.pointerId||!F)return;const dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;if(moved){const st=+S.step;const hz=sv-dx/c.clientWidth*V().sp;tuneTo(Math.round(hz/st)*st)}});
@@ -178,7 +179,8 @@ function renderSpots(){
   else vis=list;
   $("spots").innerHTML=vis.map((s,i)=>{const d=new Date(s.t);return `<div class="sp1" data-f="${+s.f}" data-md="${mEsc(s.md)}" data-c="${mEsc(s.c)}"><span class="f">${(s.f/1000).toFixed(1)}</span><span class="c">${mEsc(s.c)}</span><span class="t">${mHM(d,true)}</span><span class="m">${s.md&&!(s.m||"").toUpperCase().startsWith(s.md)?mEsc(TT[S.lang]["md"+s.md]||s.md)+" · ":""}${mEsc(s.m||"")}</span></div>`}).join("");
 }
-function spotTune(s){if(canTune()){const m=s.md==="CW"?"3":s.md==="DIGI"?"C":s.md==="PHONE"?(s.f<10e6&&!(s.f>5e6&&s.f<5.5e6)?"1":"2"):"";if(m&&m!==rig.md)send({cmd:"mode",value:m})}tuneTo(s.f);$("lCall").value=s.c}
+// najpierw częstotliwość, potem emisja (jak spotClick w app.js)
+function spotTune(s){tuneTo(s.f);tuneFlush();if(canTune()){const m=s.md==="CW"?"3":s.md==="DIGI"?"C":s.md==="PHONE"?(s.f<10e6&&!(s.f>5e6&&s.f<5.5e6)?"1":"2"):"";if(m&&m!==rig.md)send({cmd:"mode",value:m})}$("lCall").value=s.c}
 $("spots").addEventListener("click",e=>{const r=e.target.closest(".sp1");if(r)spotTune({f:+r.dataset.f,md:r.dataset.md,c:r.dataset.c})});
 
 // ---------- PTT (tylko przytrzymanie, beat co 150 ms; zerwanie połączenia = TX0 na serwerze < 1 s) ----------

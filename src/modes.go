@@ -391,7 +391,14 @@ func exitFA(saved map[string]string, now uint32) map[string]string {
 // więc FA sprzed modułu wraca zawsze; pozostałe moduły – jak exitFA (QRG wraca tylko po QSY z bandplanu).
 func exitSaved(mode string, saved map[string]string, now uint32) map[string]string {
 	if mode != "fm" {
-		return exitFA(saved, now)
+		out := exitFA(saved, now)
+		if _, back := out["FA"]; !back { // radio zostaje tam, gdzie stoi – wstęga SSB ma pasować do tego pasma
+			out["MD0"] = ssbForBand(out["MD0"], saved["FA"], now)
+			if out["MD0"] == "" {
+				delete(out, "MD0")
+			}
+		}
+		return out
 	}
 	out := make(map[string]string, len(saved))
 	for k, v := range saved {
@@ -403,6 +410,24 @@ func exitSaved(mode string, saved map[string]string, now uint32) map[string]stri
 		delete(out, "MD1")
 	}
 	return out
+}
+
+// ssbMD: zwyczajowa wstęga SSB: LSB poniżej 10 MHz (60 m: USB), wyżej USB.
+func ssbMD(hz uint32) string {
+	if hz < 10000000 && BandOfR1(hz) != "60" {
+		return "MD01"
+	}
+	return "MD02"
+}
+
+// ssbForBand: SSB zapamiętane przy wejściu w moduł, a wyjście na innym paśmie – np. USB z 20 m nie może trafić na 40 m,
+// bo radio zapisałoby je w pamięci tego pasma. Inne emisje i ta sama strona 10 MHz – bez zmian.
+func ssbForBand(md, fa string, now uint32) string {
+	was, err := strconv.ParseUint(strings.TrimPrefix(strings.TrimSuffix(fa, ";"), "FA"), 10, 32)
+	if md != "MD01" && md != "MD02" || err != nil || was == 0 || now == 0 || ssbMD(uint32(was)) == ssbMD(now) {
+		return md
+	}
+	return ssbMD(now)
 }
 
 // restoreAfterMode: 2.2.0 (t607) – przywracanie dopiero po końcu nadawania (inaczej PL odrzucany: errTXBusy)

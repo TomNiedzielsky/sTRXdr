@@ -450,10 +450,12 @@ $("dxList").addEventListener("click",e=>{const r=e.target.closest(".dxRow");if(!
 $("dxList").addEventListener("mouseover",e=>{const r=e.target.closest(".dxRow");hlSpot=r?$("dxList")._vis[+r.dataset.i]:null});
 $("dxList").addEventListener("mouseleave",()=>{hlSpot=null});
 
+// Najpierw częstotliwość, potem emisja: odwrotnie radio zapisuje emisję spotu w pamięci poprzedniego pasma (USB na 40 m).
 function spotClick(s){
+  tuneTo(s.f,true);tuneFlush();
   if(P.spotMode!==false&&canTune()){const m=s.md==="CW"?"3":s.md==="DIGI"?"C":s.md==="PHONE"?((s.f<10e6&&!(s.f>5e6&&s.f<5.5e6))?"1":"2"):"";
     if(m&&catState.md!==m)send({cmd:"mode",value:m})}
-  tuneTo(s.f,true); window.onSpotPicked&&window.onSpotPicked(s);
+  window.onSpotPicked&&window.onSpotPicked(s);
 }
 // ---------------- Strojenie (CAT FA) ----------------
 function canTune(){return !!(catState&&catState.connected)}
@@ -470,8 +472,9 @@ function tuneTo(hz,exact){
   if(!canTune()){showToast(L().cat_needed,true);return}
   hz=Math.round(hz); if(hz<30000||hz>75000000)return;
   lastTuneHz=hz; lastTuneT=performance.now(); tunePend=hz; tuneSrcLast=tuneSrc();
-  if(!tuneTimer)tuneTimer=setTimeout(()=>{tuneTimer=0;if(tunePend){send({cmd:"tune",hz:tunePend,src:tuneSrcLast});tunePend=null}},35);
+  if(!tuneTimer)tuneTimer=setTimeout(tuneFlush,35);
 }
+function tuneFlush(){clearTimeout(tuneTimer);tuneTimer=0;if(tunePend){send({cmd:"tune",hz:tunePend,src:tuneSrcLast});tunePend=null}}
 function xToHz(el,x){return xToHzV(x,view.cs,view.span,SPEC_PADL,el.clientWidth)}
 // 1.0.4: pozycja myszy w pikselach CSS płótna z getBoundingClientRect – poprawna przy skali interfejsu (zoom body),
 // dowolnym DPI i zmianie rozmiaru (e.offsetX przy zoom ≠ 100% dawał przesunięty krzyżyk i strojenie).
