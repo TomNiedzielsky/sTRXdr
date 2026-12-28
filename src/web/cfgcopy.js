@@ -10,5 +10,5 @@ Object.assign(T.en,{ccT:"Program settings backup",ccSave:"Save to Desktop",ccLoa
   const post=async(u,body)=>{const r=await fetch("/api/cfgcopy/"+u,{method:"POST",body});if(!r.ok)throw new Error((await r.text()).trim());return r.json()};
   $("ccSave").onclick=async()=>{try{save();await new Promise(f=>setTimeout(f,1700));showToast(lx("ccSaved")+" "+(await post("zapisz")).plik)}catch(e){showToast(e.message,true)}}; // chwila, aż okno odeśle ostatnie zmiany do pliku
   $("ccLoad").onclick=()=>{$("ccFile").value="";$("ccFile").click()};
-  $("ccFile").onchange=async e=>{const f=e.target.files[0];if(!f||!await confirmBox(lx("ccQ"),lx("ccQD")))return;
-    try{await post("wczytaj",await f.text());showToast(lx("ccDone"))}catch(x){showToast(x.message,true)}}}
+  $("ccFile").onchange=e=>{const f=e.target.files[0];if(f)askYes(lx("ccQ")+"\n\n"+lx("ccQD"),async()=>{
+    try{await post("wczytaj",await f.text());showToast(lx("ccDone"))}catch(x){showToast(x.message,true)}})}}
