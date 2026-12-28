@@ -1,4 +1,4 @@
-# sTRXdr 3.4.0 — user manual
+# sTRXdr 3.5.0 — user manual
 
 **Console for Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 and Icom IC-7300, IC-7300MK2, IC-7610 transceivers (and others via Hamlib) · a program by SQ9TN**
 
@@ -6,7 +6,18 @@ Spectrum and waterfall (from the radio, an SDR or an S-meter sweep) with Peak Ho
 
 Items marked **“to be confirmed”** have to be checked on your radio — see the tester questionnaires (chapter 26). Contact the author: **sq9tn.cq@gmail.com** (also from the program: ⚙ Settings → Contact).
 
-**What is new in version 3.4.0** (details in the chapters in brackets):
+**What is new in version 3.5.0** (details in the chapters in brackets):
+
+- **FTDX10 and FTDX101D spectrum from the radio** — through a small board (ESP32-S3, STM32 or RP2040) in the ACC socket, with a choice of four ready-made projects. Tested on a live FTDX10 with the DX10 Console board; the FTDX101D and the other boards await tests on a live radio (12.8).
+- **Windows return the way you left them** — the main window remembers its size and place, the S-meter opens where it last stood, and a detached tab opens beside the panel and no longer snaps back by itself (12.7).
+- **Phone** — tap the frequency to type it in; the PTT button is always fully on the screen, also in landscape, and on newer Android versions the system bars no longer cover it. Install the new app (APK) as well (19.4).
+- **FM 10 m through repeaters** — also on Icom radios (IC-7300, IC-7300MK2, IC-7610) and in the “Other radio (Hamlib)” profile. A new feature, not yet tested on a real radio (17.5).
+- **First start** — a new installation asks you to choose your radio and no longer requires FTDI drivers or the FT4222 library from people who do not have an FT-710 (4.2).
+- **CAT connection** — mode, WIDTH and power changed right after connecting work at once (6.2).
+- **AUDIO tab** — open in two windows shows the same settings in both (13.2).
+- **New Year’s S-meter** — turns itself on until 15 January; click to change it (10).
+
+**What is new in version 3.4.0:**
 
 - **Stability on Windows** — the cause of the program closing at random with a COM port connected has been removed. The update is recommended for everyone.
 - **Save CPU** — the spectrum, waterfall, 3D and S-meter are drawn about 30 times per second, so the program loads the computer much less. On from the start, can be switched off; **Glow** is now off by default (12.5).
@@ -189,7 +200,7 @@ The two newer radios (FTDX101D, IC-7300) were programmed solely from the officia
 
 ## 3. Installation
 
-The program is installed **only with the installer** `sTRXdr-3.4.0-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
+The program is installed **only with the installer** `sTRXdr-3.5.0-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
 
 ### 3.1 Step by step
 
@@ -210,7 +221,7 @@ The installer does not ask about the radio or the FTDI drivers. You choose the r
 - **Start with the system:** a switch in ⚙ Settings → **Version** (Windows, Linux and macOS; off by default). When on, sTRXdr opens by itself after you sign in to the computer. On Windows, uninstalling the program removes this setting. On a Mac, move sTRXdr to the Applications folder first, and turn the switch off before you delete the program. If you move the program elsewhere, turn it on again.
 - **Anonymous statistics (since 3.0.5):** once a day the program sends to strxdr.netlify.app: a random installation number (not derived from anything on the computer), the program version, the system, the radio model and whether the previous run ended with a crash (and of which version). The country (e.g. PL) is determined by the website from the connection; **the IP address is not stored**. The program **does not send** the call sign, locator, log, passwords or any other personal data. This shows which radios and systems the program runs on and whether a new version crashes. Statistics are on by default; after an update the program tells you about them once (**Turn off** button). You can also turn them off in ⚙ Settings → **Version** → *Anonymous usage statistics*. Since 3.3.0 the program also reports a click on the coffee link: just the click and its place (window, button, phone), without the installation number; the same switch turns it off. In offline mode nothing is sent.
 - **Update:** run the new installer. It detects the older version, **keeps your settings** and saves a copy of them in `%APPDATA%\sTRXdr\backup`.
-- **Uninstall:** Windows Settings → Apps → sTRXdr, or the “Uninstall sTRXdr” shortcut in the Start menu (`odinstaluj.exe`). At the end it asks whether to remove the settings, QSO log and recordings too (`%APPDATA%\sTRXdr`). **No** = keep (recommended). Since 3.4.1 it starts with a voluntary question about the reason. “I prefer not to say” is selected by default and then nothing is sent. If you pick a reason, only the reason and the program version go to strxdr.netlify.app, and the website adds the date and country; no installation number, no call sign, and the IP address is not stored. This choice is independent of the statistics switch.
+- **Uninstall:** Windows Settings → Apps → sTRXdr, or the “Uninstall sTRXdr” shortcut in the Start menu (`odinstaluj.exe`). At the end it asks whether to remove the settings, QSO log and recordings too (`%APPDATA%\sTRXdr`). **No** = keep (recommended). Since 3.5.0 it starts with a voluntary question about the reason. “I prefer not to say” is selected by default and then nothing is sent. If you pick a reason, only the reason and the program version go to strxdr.netlify.app, and the website adds the date and country; no installation number, no call sign, and the IP address is not stored. This choice is independent of the statistics switch.
 - The program data live outside the installation folder, so uninstalling without removing data loses nothing.
 
 ### 3.3 FTDI drivers for the FT-710 spectrum
@@ -274,7 +285,7 @@ On first start a **wizard** opens (you can close it with ✕ and return to the s
 5. **Phone and remote access** — short information (chapter 19).
 6. **Done** — tooltips appear when you hover over an element for 2 s.
 
-The wizard **does not choose the radio**. When you close it, ⚙ Settings → **Radio** opens: choose your radio and click **Save and apply** (4.3). From the next version (3.4.2) you see “Choose your radio” above the spectrum until then, and the program does not look for the FT-710 spectrum libraries. When you connect CAT to an FT-710, the program takes that radio as chosen.
+The wizard **does not choose the radio**. When you close it, ⚙ Settings → **Radio** opens: choose your radio and click **Save and apply** (4.3). You see “Choose your radio” above the spectrum until then, and the program does not look for the FT-710 spectrum libraries. When you connect CAT to an FT-710, the program takes that radio as chosen.
 
 **Program window:** sTRXdr opens in its own Chrome (or Edge) window without browser bars. **Closing the window or the “Quit” button ends the program**, including the browser processes and audio. Starting the shortcut again only shows the existing window.
 
@@ -735,7 +746,7 @@ These radios send no spectrum over USB, but they do provide it on the **ACC** so
 
 **Which radios:** FTDX10 and FTDX101D (on the FTDX101D also the SUB receiver). The FT-710 does not need a board: it has no ACC socket and sends its spectrum over USB. Icom radios send the spectrum over USB (CI-V), and the FTDX3000 and FT-891 do not provide it at all.
 
-**New feature:** tested on recordings from real FTDX10 and FTDX101MP radios, not yet on a live radio. Feedback is welcome.
+**New feature:** tested on a live FTDX10 with the DX10 Console board; the FTDX101D and the other boards have so far been tested only on recordings from real radios. Feedback is welcome.
 
 | Choose in the program | Board | Board firmware (author) |
 |---|---|---|
@@ -1715,9 +1726,9 @@ The Linux version has the same features as the Windows version (no beta label si
 
 ### 29.2 Running it
 
-1. Download `sTRXdr-3.4.0-x86_64.AppImage` from the program website (strxdr.netlify.app).
-2. Make the file executable: `chmod +x sTRXdr-3.4.0-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
-3. Run it: `./sTRXdr-3.4.0-x86_64.AppImage`. FUSE is not needed.
+1. Download `sTRXdr-3.5.0-x86_64.AppImage` from the program website (strxdr.netlify.app).
+2. Make the file executable: `chmod +x sTRXdr-3.5.0-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
+3. Run it: `./sTRXdr-3.5.0-x86_64.AppImage`. FUSE is not needed.
 4. Then as in chapter 4: choose the transceiver, ⚙ Settings → CAT (the port, e.g. `/dev/ttyUSB0`) and Audio.
 
 The program exits when you close its window.
@@ -1828,7 +1839,7 @@ The macOS version (no beta label since 3.2.0) is built the same way as the other
 
 ### 31.2 Installation
 
-1. Download `sTRXdr-3.4.0-macOS.zip` from the program website (strxdr.netlify.app).
+1. Download `sTRXdr-3.5.0-macOS.zip` from the program website (strxdr.netlify.app).
 2. Unzip it and drag **sTRXdr** to the **Applications** folder. The app has to be in Applications, not in Downloads — otherwise the built-in updater will not work.
 
 ### 31.3 First launch

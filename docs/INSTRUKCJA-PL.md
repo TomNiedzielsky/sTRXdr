@@ -1,4 +1,4 @@
-# sTRXdr 3.4.0 — instrukcja obsługi
+# sTRXdr 3.5.0 — instrukcja obsługi
 
 **Konsola do transceiverów Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 i Icom IC-7300, IC-7300MK2, IC-7610 (oraz innych przez Hamlib) · program SQ9TN**
 
@@ -6,7 +6,18 @@ Widmo i wodospad (z radia, SDR albo przemiatanie S-metrem) z Peak Hold i paletam
 
 Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radiu — patrz ankiety dla testerów (rozdział 26). Kontakt z autorem: **sq9tn.cq@gmail.com** (także z programu: ⚙ Ustawienia → Kontakt).
 
-**Nowości w wersji 3.4.0** (szczegóły w rozdziałach w nawiasach):
+**Nowości w wersji 3.5.0** (szczegóły w rozdziałach w nawiasach):
+
+- **Widmo FTDX10 i FTDX101D z radia** — przez małą płytkę (ESP32-S3, STM32 lub RP2040) w gnieździe ACC, do wyboru cztery gotowe projekty. Sprawdzone na żywym FTDX10 z płytką DX10 Console; FTDX101D i pozostałe płytki czekają na próby na żywym radiu (12.8).
+- **Okna wracają tak, jak je zostawiłeś** — główne okno pamięta rozmiar i miejsce, S-metr otwiera się tam, gdzie stał ostatnio, a odczepiona zakładka staje obok panelu i nie wraca sama (12.7).
+- **Telefon** — dotknij częstotliwości, żeby ją wpisać; przycisk PTT jest zawsze cały na ekranie, także w poziomie, a na nowszych Androidach nie zasłaniają go paski systemu. Zainstaluj też nową aplikację (APK) (19.4).
+- **FM 10 m przez przemienniki** — także na Icomach (IC-7300, IC-7300MK2, IC-7610) i w profilu „Inne radio (Hamlib)”. Nowa funkcja, jeszcze niesprawdzona na prawdziwym radiu (17.5).
+- **Pierwszy start** — nowa instalacja prosi o wybór radia i nie wymaga już sterowników FTDI ani biblioteki FT4222 od osób, które nie mają FT-710 (4.2).
+- **Połączenie CAT** — emisja, WIDTH i moc zmienione zaraz po połączeniu działają od razu (6.2).
+- **Zakładka AUDIO** — otwarta w dwóch oknach pokazuje w obu te same ustawienia (13.2).
+- **Sylwestrowy S-metr** — do 15 stycznia włącza się sam, zmienisz go kliknięciem (10).
+
+**Nowości w wersji 3.4.0:**
 
 - **Stabilność w Windows** — usunięta przyczyna losowego zamykania się programu przy połączonym porcie COM. Aktualizacja zalecana wszystkim.
 - **Oszczędzaj procesor** — widmo, wodospad, 3D i S-metr rysują się ok. 30 razy na sekundę, więc program znacznie mniej obciąża komputer. Włączone od razu, można wyłączyć; **Poświata** jest teraz domyślnie wyłączona (12.5).
@@ -119,7 +130,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 
 **Spis treści**
 
-1. Co to jest sTRXdr 3.4.0
+1. Co to jest sTRXdr 3.5.0
 2. Wymagania
 3. Instalacja
 4. Kolejność uruchamiania, wybór radia i pierwsze uruchomienie
@@ -156,7 +167,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 ---
 
 
-## 1. Co to jest sTRXdr 3.4.0
+## 1. Co to jest sTRXdr 3.5.0
 
 **sTRXdr** to konsola do transceiverów krótkofalowych w przeglądarce Chrome (okno programu). Obsługuje **trzy radia**:
 
@@ -189,7 +200,7 @@ Dwa radia (FTDX101D, IC-7300) zostały oprogramowane wyłącznie na podstawie of
 
 ## 3. Instalacja
 
-Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.4.0-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
+Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.5.0-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
 
 ### 3.1 Krok po kroku
 
@@ -210,7 +221,7 @@ Instalator nie pyta o radio ani o sterowniki FTDI. Radio wybierasz w programie (
 - **Uruchamiaj razem z systemem:** przełącznik w ⚙ Ustawienia → **Wersja** (Windows, Linux i macOS; domyślnie wyłączony). Po włączeniu sTRXdr otwiera się sam po zalogowaniu do komputera. Na Windows odinstalowanie programu usuwa to ustawienie. Na Macu najpierw przenieś sTRXdr do folderu Programy, a przed usunięciem programu wyłącz przełącznik. Po przeniesieniu programu w inne miejsce włącz go ponownie.
 - **Anonimowe statystyki (od 3.0.5):** raz na dobę program wysyła na stronę strxdr.netlify.app: losowy numer instalacji (nie wynika z niczego na komputerze), wersję programu, system, model radia i informację, czy poprzednie uruchomienie skończyło się awarią (i której wersji). Kraj (np. PL) ustala strona z połączenia; **adres IP nie jest zapisywany**. Program **nie wysyła** znaku, lokatora, logu, haseł ani innych danych osobowych. Dzięki temu wiadomo, na jakich radiach i systemach program działa i czy nowa wersja się nie wysypuje. Statystyki są włączone domyślnie; po aktualizacji program raz o nich informuje (przycisk **Wyłącz**). Wyłączysz je też w ⚙ Ustawienia → **Wersja** → *Anonimowe statystyki użycia*. Od 3.3.0 program zgłasza też kliknięcie w link z kawą: samo kliknięcie i miejsce (okno, przycisk, telefon), bez numeru instalacji; ten sam wyłącznik. W trybie „bez internetu” nic nie jest wysyłane.
 - **Aktualizacja:** uruchom nowy instalator. Instalator wykrywa starszą wersję, **zachowuje ustawienia** i zapisuje ich kopię w `%APPDATA%\sTRXdr\backup`.
-- **Odinstalowanie:** Ustawienia Windows → Aplikacje → sTRXdr, albo skrót „Odinstaluj sTRXdr” w menu Start (`odinstaluj.exe`). Na końcu program pyta, czy usunąć też ustawienia, log łączności i nagrania (`%APPDATA%\sTRXdr`). **Nie** = zostaw (zalecane). Od 3.4.1 na początku jest dobrowolne pytanie o powód. Domyślnie zaznaczone jest „Nie chcę podawać powodu” i wtedy nic nie jest wysyłane. Po wybraniu powodu na stronę strxdr.netlify.app trafia tylko powód i wersja programu, a strona dopisuje datę i kraj; bez numeru instalacji, znaku i zapisywania adresu IP. Ten wybór działa niezależnie od przełącznika statystyk.
+- **Odinstalowanie:** Ustawienia Windows → Aplikacje → sTRXdr, albo skrót „Odinstaluj sTRXdr” w menu Start (`odinstaluj.exe`). Na końcu program pyta, czy usunąć też ustawienia, log łączności i nagrania (`%APPDATA%\sTRXdr`). **Nie** = zostaw (zalecane). Od 3.5.0 na początku jest dobrowolne pytanie o powód. Domyślnie zaznaczone jest „Nie chcę podawać powodu” i wtedy nic nie jest wysyłane. Po wybraniu powodu na stronę strxdr.netlify.app trafia tylko powód i wersja programu, a strona dopisuje datę i kraj; bez numeru instalacji, znaku i zapisywania adresu IP. Ten wybór działa niezależnie od przełącznika statystyk.
 - Dane programu leżą poza folderem instalacji, więc odinstalowanie bez usuwania danych niczego nie gubi.
 
 ### 3.3 Sterowniki FTDI dla widma FT-710
@@ -274,7 +285,7 @@ Przy pierwszym uruchomieniu otwiera się **kreator** (możesz zamknąć ✕ i wr
 5. **Telefon i dostęp zdalny** — krótka informacja (rozdział 19).
 6. **Gotowe** — dymki z opisem pojawiają się po najechaniu myszą na element i odczekaniu 2 s.
 
-Kreator **nie wybiera radia**. Po jego zamknięciu otwierają się ⚙ Ustawienia → **Radio**: wybierz swoje radio i kliknij **Zapisz i zastosuj** (4.3). Od następnej wersji (3.4.2) do tego czasu nad widmem widać prośbę „Wybierz swoje radio”, a program nie szuka bibliotek do widma FT-710. Gdy połączysz CAT z FT-710, program sam uzna to radio za wybrane.
+Kreator **nie wybiera radia**. Po jego zamknięciu otwierają się ⚙ Ustawienia → **Radio**: wybierz swoje radio i kliknij **Zapisz i zastosuj** (4.3). Do tego czasu nad widmem widać prośbę „Wybierz swoje radio”, a program nie szuka bibliotek do widma FT-710. Gdy połączysz CAT z FT-710, program sam uzna to radio za wybrane.
 
 **Okno programu:** sTRXdr otwiera się w osobnym oknie Chrome (lub Edge) bez pasków przeglądarki. **Zamknięcie okna albo przycisk „Zakończ” kończy program**, także procesy przeglądarki i dźwięk. Drugie uruchomienie skrótu tylko pokazuje istniejące okno.
 
@@ -735,7 +746,7 @@ Te radia nie wysyłają widma przez USB, ale podają je na gnieździe **ACC** (1
 
 **Dla jakich radiów:** FTDX10 i FTDX101D (w FTDX101D także odbiornik SUB). FT-710 płytki nie potrzebuje: nie ma gniazda ACC, a widmo wysyła przez USB. Radia Icom wysyłają widmo przez USB (CI-V), a FTDX3000 i FT-891 nie podają go wcale.
 
-**Nowa funkcja:** sprawdzona na nagraniach z prawdziwych FTDX10 i FTDX101MP, jeszcze nie na żywym radiu. Uwagi mile widziane.
+**Nowa funkcja:** sprawdzona na żywym FTDX10 z płytką DX10 Console; FTDX101D i pozostałe płytki sprawdzone dotąd tylko na nagraniach z prawdziwych radiów. Uwagi mile widziane.
 
 | W programie wybierz | Płytka | Program płytki (autor) |
 |---|---|---|
@@ -1715,9 +1726,9 @@ Wersja na Linuksa ma te same funkcje co wersja na Windows (od 3.2.0 bez oznaczen
 
 ### 29.2 Uruchomienie
 
-1. Pobierz `sTRXdr-3.4.0-x86_64.AppImage` ze strony programu (strxdr.netlify.app).
-2. Nadaj plikowi prawo uruchamiania: `chmod +x sTRXdr-3.4.0-x86_64.AppImage` (albo w menedżerze plików: Właściwości → Zezwól na wykonywanie pliku).
-3. Uruchom: `./sTRXdr-3.4.0-x86_64.AppImage`. FUSE nie jest potrzebny.
+1. Pobierz `sTRXdr-3.5.0-x86_64.AppImage` ze strony programu (strxdr.netlify.app).
+2. Nadaj plikowi prawo uruchamiania: `chmod +x sTRXdr-3.5.0-x86_64.AppImage` (albo w menedżerze plików: Właściwości → Zezwól na wykonywanie pliku).
+3. Uruchom: `./sTRXdr-3.5.0-x86_64.AppImage`. FUSE nie jest potrzebny.
 4. Dalej tak samo jak w rozdziale 4: wybór transceivera, ⚙ Ustawienia → CAT (port, np. `/dev/ttyUSB0`) i Audio.
 
 Program kończy pracę razem z zamknięciem swojego okna.
@@ -1828,7 +1839,7 @@ Wersja na macOS (od 3.2.0 bez oznaczenia beta) jest budowana tak samo jak pozost
 
 ### 31.2 Instalacja
 
-1. Pobierz `sTRXdr-3.4.0-macOS.zip` ze strony programu (strxdr.netlify.app).
+1. Pobierz `sTRXdr-3.5.0-macOS.zip` ze strony programu (strxdr.netlify.app).
 2. Rozpakuj zip i przeciągnij **sTRXdr** do folderu **Programy** (Applications). Aplikacja musi leżeć w Programach, a nie w Pobranych — inaczej nie zadziała wbudowana aktualizacja.
 
 ### 31.3 Pierwsze uruchomienie

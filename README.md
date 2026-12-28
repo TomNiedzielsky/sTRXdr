@@ -2,7 +2,7 @@
 
 **A control panel for amateur radio transceivers: CAT / CI-V over USB, USB audio, a large spectrum with waterfall and Peak Hold, a virtual VFO knob, digital modes and remote operation from a phone.**
 
-Version 3.4.0 · by Tomasz Niedzielski, SQ9TN · licence GPL-3.0-only
+Version 3.5.0 · by Tomasz Niedzielski, SQ9TN · licence GPL-3.0-only
 
 **Download ready-made programs and manuals (PL / EN): <https://strxdr.netlify.app>**
 
@@ -23,9 +23,9 @@ sTRXdr is a single program that runs on the computer next to the transceiver. It
 | Transceiver | Status |
 |---|---|
 | Yaesu FT-710 (including the FT4222 spectrum) | supported |
-| Yaesu FTDX101D (MAIN/SUB, VC Tune) | supported |
+| Yaesu FTDX101D (MAIN/SUB, VC Tune) | supported; spectrum through a small board in the ACC socket or from an SDR |
 | Icom IC-7300 | supported |
-| Yaesu FTDX10, Yaesu FTDX3000, Yaesu FT-891, Icom IC-7300MK2, Icom IC-7610 | supported (official CAT / CI-V manuals) |
+| Yaesu FTDX10, Yaesu FTDX3000, Yaesu FT-891, Icom IC-7300MK2, Icom IC-7610 | supported (official CAT / CI-V manuals); FTDX10: spectrum through a small board in the ACC socket or from an SDR |
 | Other transceivers through Hamlib (`rigctld`) | basic: frequency, mode, PTT, power, S-meter; no radio spectrum |
 
 Only commands taken from the official manufacturers' CAT / CI-V manuals are used.

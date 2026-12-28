@@ -1,19 +1,19 @@
 {
-  "version": "3.4.0",
-  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.4.0-setup.exe",
-  "sha256": "591c5e113e79c9a6b0ef94548c675410931a700b5d6ce6271c4e5a04d0c1f2e0",
+  "version": "3.5.0",
+  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.5.0-setup.exe",
+  "sha256": "9f6dba273b36e5ef16acc378390da04e4e3e176d4fcfa307f9cd8d380e24d03e",
   "linux": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.4.0-x86_64.AppImage",
-    "sha256": "a2951c198fbd16d6894d4ae25694c9a69685410422083c76a6280fd8540e91b3"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.5.0-x86_64.AppImage",
+    "sha256": "12c642c596f9753009c88bb3d6d662e05f23256e495cc2c5a1a80d3f51e06975"
   },
   "mac": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.4.0-macOS.zip",
-    "sha256": "2da5adc77134f2da71f450ccdf426fa4d4d83768babaf5bc3e613673c3296138"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.5.0-macOS.zip",
+    "sha256": "edd290b4bfa266843b65625b329d20b343618f0ae20b459825724762fb803950"
   },
   "android": {
-    "version": "3.4.0",
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.4.0.apk"
+    "version": "3.5.0",
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.5.0.apk"
   },
-  "date": "2026-12-26",
-  "notes": "Usunięta przyczyna losowego zamykania się programu w Windows przy połączonym porcie COM – aktualizacja zalecana wszystkim; „Oszczędzaj procesor”; SSTV rozpoznaje tryb także bez nagłówka; PTT przez RTS/DTR w profilu Hamlib (jeszcze niesprawdzone na prawdziwym radiu); długie znaki w FT8/FT4 w całości; FTDX101: WIDTH do 4 kHz; okna wracają na swój monitor. / The cause of the program closing at random on Windows with a COM port connected has been removed – the update is recommended for everyone; \"Save CPU\"; SSTV detects the mode also without a header; PTT via RTS/DTR in the Hamlib profile (not yet tested on a real radio); long FT8/FT4 calls sent in full; FTDX101: WIDTH up to 4 kHz; windows return to their monitor."
+  "date": "2026-12-28",
+  "notes": "Widmo FTDX10 i FTDX101D przez płytkę w gnieździe ACC; główne okno pamięta rozmiar i miejsce; telefon: wpisywanie częstotliwości i PTT zawsze cały na ekranie (potrzebna też nowa aplikacja APK); FM 10 m przez przemienniki na Icomach i w profilu Hamlib (jeszcze niesprawdzone na prawdziwym radiu); łatwiejszy pierwszy start; polecenia zaraz po połączeniu CAT działają od razu. / FTDX10 and FTDX101D spectrum through a board in the ACC socket; the main window remembers its size and place; phone: typing the frequency and PTT always fully on the screen (the new APK is needed too); FM 10 m through repeaters on Icom radios and in the Hamlib profile (not yet tested on a real radio); easier first start; commands right after connecting CAT work at once."
 }
