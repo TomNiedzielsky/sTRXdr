@@ -148,6 +148,7 @@ function sText(v){if(v==null||v<0)return "—";return String(v)}
 
 // ---------------- Stan z serwera ----------------
 window.onStatus=s=>{
+  renderSrcChips();
   rig=s.rig||{}; const tx=rig.tx>0;
   {const ht=!!host.tx,nw=Date.now();if(ht!==window.__hostTx||(s.audio&&s.audio.hostTx!==ht&&nw-(window.__hostTxAt||0)>3000)){window.__hostTx=ht;window.__hostTxAt=nw;send({cmd:"hostTx",on:ht})}} // 2.0.0: telefon wie, czy PC ma wyjście do radia
   const md=rig.md||""; if(md)fillWidth(md);
@@ -574,9 +575,12 @@ $("lgCall").addEventListener("input",dupeCheck);
 window.onSpotPicked=s=>{$("lgCall").value=s.c;dupeCheck();window.v1Lookup&&v1Lookup(s.c)};
 
 // ---------------- Klaster: źródła i filtry ----------------
+// Kolory źródeł idą za stanem z serwera (co 0,5 s). Podmiana tylko przy zmianie i nie w trakcie kliknięcia (zgubiłoby klik).
+let srcChipsH="";
 function renderSrcChips(){const c=(serverCfg&&serverCfg.cluster)||{},st=(status&&status.cluster&&status.cluster.srcs)||{};
   const items=[["telnet","Telnet",c.telnet],["dxsummit","DXSummit",c.dxsummit],["hamqth","HamQTH",c.hamqth],["spothole","Spothole",c.spothole]];
-  $("srcChips").innerHTML=items.map(([k,n,on])=>{const s=st[k]||{};return `<button class="chip src ${on?"on":""} st-${s.st||"off"}" data-k="${k}" title="${esc(s.err||"")}${k==="telnet"?" "+esc(c.node||""):""}">${n}${on&&s.n?" "+s.n:""}</button>`}).join("")}
+  const h=items.map(([k,n,on])=>{const s=st[k]||{};return `<button class="chip src ${on?"on":""} st-${s.st||"off"}" data-k="${k}" title="${esc(s.err||"")}${k==="telnet"?" "+esc(c.node||""):""}">${n}${on&&s.n?" "+s.n:""}</button>`}).join("");
+  if(h!==srcChipsH&&!$("srcChips").matches(":active")){srcChipsH=h;$("srcChips").innerHTML=h}}
 $("srcChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!serverCfg)return;const k=b.dataset.k,c=serverCfg.cluster;const o={cmd:"cluster",call:c.call||"",maxAge:c.maxAgeMin||30};o[k]=!c[k];
   if(k==="telnet"&&!c.call&&!c[k]){showToast(P.lang==="pl"?"Telnet wymaga znaku – Ustawienia → Klaster":"Telnet needs your call – Settings → Cluster",true)}send(o)});
 seg("fModeSeg","fMode",renderDX);
