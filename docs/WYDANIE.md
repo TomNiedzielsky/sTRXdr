@@ -12,6 +12,7 @@ Dla Claude: kolejne kroki wydania nowej wersji (od 3.0.5). Budowa tylko na „bu
 
 ## 2. Budowa
 - [ ] Windows (instalator `sTRXdr-X.Y.Z-setup.exe`), Linux AppImage, macOS zip (najpierw test mikrofonu u SQ7OTH), Android, Wear OS.
+- [ ] Okno powitalne: `src/web/news.js` – `v` i krótkie punkty „co nowego” w 9 językach (pilnuje `testdata/thanks_test.js`); zrzut pokazać Tomkowi.
 - [ ] `README.md` i `README-PL.md` (numer wersji publicznej i opis nowości) oraz tytuły instrukcji PL/EN. Pilnuje `src/dokumenty_test.go`
       (numery = `strona/latest.json`, w README nie ma funkcji „od” późniejszej wersji).
 - [ ] Instrukcje PDF: `python3 docs/pdf.py` (zrzuty w `docs/zrzuty`). Android przy błędzie 429 z Maven Central: skrypt init Gradle

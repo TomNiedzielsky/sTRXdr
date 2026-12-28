@@ -129,7 +129,7 @@ type Config struct {
 	RigProf  string                `json:"rigProf,omitempty"`  // nazwa profilu w użyciu
 	Pskr     PskrConf              `json:"pskr"`               // 3.2.0: PSK Reporter / RBN – kto mnie słyszy (pskr.go)
 	Watch    []string              `json:"watch,omitempty"`    // 3.3.0: lista znaków do powiadomień (watch.go)
-	Thanks   string                `json:"thanks,omitempty"`   // 3.3.0: wersja (X.Y), w której odpowiedziano na słowo od autora (thanks.go)
+	Thanks   string                `json:"thanks,omitempty"`   // 3.3.0: wersja, w której odpowiedziano w oknie powitalnym (thanks.go)
 }
 
 // CATConf: port i parametry połączenia CAT (też w profilu radiostacji, rigprof.go).
