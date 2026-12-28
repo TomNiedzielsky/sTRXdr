@@ -1,5 +1,5 @@
 // Kula DX: lokator znany z logu albo QRZ jest ważniejszy niż domowe QTH z serwisu spotów
-// (zgłoszenie Tomka 28.12.2026: SP9AGB z JO90MT stał pod Katowicami zamiast obok JO90LS).
+// (zgłoszenie Tomka 28.12.2026: SP9AGB z JO90LS stał pod Katowicami zamiast obok SQ9TN w JO90MT).
 package main
 
 import (
@@ -14,11 +14,11 @@ func TestGlobeKnownGrid(t *testing.T) {
 	saved := logbook
 	logbook = &Logbook{}
 	defer func() { logbook = saved }()
-	logbook.qsos = []QSO{{Call: "SP9AGB", Grid: "JO90MT", T: 5}, {Call: "SP9AGB", Grid: "JO90KG", T: 1}, {Call: "SP9AGB", Grid: "JO90", T: 9}, {Call: "DL1AAA", Grid: "JO62", T: 1}}
+	logbook.qsos = []QSO{{Call: "SP9AGB", Grid: "JO90LS", T: 5}, {Call: "SP9AGB", Grid: "JO90KG", T: 1}, {Call: "SP9AGB", Grid: "JO90", T: 9}, {Call: "DL1AAA", Grid: "JO62", T: 1}}
 	g := globeGrids()
 	near := func(s globeSt, la, lo float64) bool { return math.Abs(s.Lat-la) < 0.02 && math.Abs(s.Lon-lo) < 0.02 }
 	home, _ := globePlace("SP9AGB", &[2]float64{50.26, 18.93})
-	if s := globeKnown(home, g["SP9AGB"]); !near(s, 50.81, 19.04) {
+	if s := globeKnown(home, g["SP9AGB"]); !near(s, 50.77, 18.96) {
 		t.Fatalf("lokator z logu ma pierwszeństwo: %+v", s)
 	}
 	fix := home
@@ -50,7 +50,7 @@ func TestGlobeKnownGrid(t *testing.T) {
 	json.Unmarshal(w.Body.Bytes(), &j)
 	for _, x := range j.St {
 		if x.Call == "SP9AGB" {
-			if !near(x, 50.81, 19.04) {
+			if !near(x, 50.77, 18.96) {
 				t.Fatalf("na kuli: %+v", x)
 			}
 			return
