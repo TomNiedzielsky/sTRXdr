@@ -31,6 +31,7 @@ type globeSt struct {
 	Cont   string  `json:"k,omitempty"`
 	Name   string  `json:"n,omitempty"`
 	Approx bool    `json:"x,omitempty"` // położenie przybliżone (kraj / okręg)
+	Fix    bool    `json:"-"`           // miejsce tej pracy podane przez stację (park, PSK Reporter) – lokator z logu go nie zmienia
 }
 
 // globeRep: Dx nadaje, De odbiera.
@@ -69,6 +70,7 @@ func (g *globeSvc) add(s Spot) {
 	if !ok1 || !ok2 {
 		return
 	}
+	dx.Fix = s.DxPos != nil && !s.DxHome
 	g.mu.Lock()
 	defer g.mu.Unlock()
 	g.reps[k] = globeRep{Dx: dx, De: de, F: s.Freq, Mode: s.Mode, Band: s.Band, T: s.Time}
@@ -187,10 +189,37 @@ func globeMine(me globeSt) []globeRep {
 			pos = &[2]float64{la, lo}
 		}
 		if de, ok := globePlace(h.Rx, pos); ok {
+			de.Fix = len(h.Grid) >= 6
 			out = append(out, globeRep{Dx: me, De: de, F: h.Freq, Mode: ModeOf(float64(h.Freq)/1000, "", h.Mode), Band: h.Band, T: h.T})
 		}
 	}
 	return out
+}
+
+// globeGrids: lokatory, które program już zna: z logu (najnowsza łączność) i z pobranych danych QRZ / HamQTH.
+func globeGrids() map[string]string {
+	m, at := map[string]string{}, map[string]int64{}
+	for _, q := range logbook.List() {
+		if g := strings.TrimSpace(q.Grid); len(g) >= 4 && (m[q.Call] == "" || len(g) > len(m[q.Call]) || len(g) == len(m[q.Call]) && q.T > at[q.Call]) {
+			m[q.Call], at[q.Call] = g, q.T
+		}
+	}
+	lk.mu.Lock()
+	defer lk.mu.Unlock()
+	for c, i := range lk.cache {
+		if len(i.Grid) >= 6 {
+			m[c] = i.Grid
+		}
+	}
+	return m
+}
+
+// globeKnown: serwisy spotów miewają nieaktualne domowe QTH – lokator, który znamy sami, jest ważniejszy (4 znaki tylko zamiast przybliżenia).
+func globeKnown(s globeSt, grid string) globeSt {
+	if la, lo, ok := gridToLatLon(grid); ok && !s.Fix && (len(grid) >= 6 || s.Approx) {
+		s.Lat, s.Lon, s.Approx = round2(la), round2(lo), false
+	}
+	return s
 }
 
 // handleGlobe: GET /api/globe; ?w=<minuty> = tylko świeże zgłoszenia, bez zorzy (kolory pod pasmami, web/bandprop.js). Stacje w tablicy, zgłoszenia jako [nadaje, odbiera, pasmo, emisja, Hz, sekundy].
@@ -207,11 +236,13 @@ func handleGlobe(w http.ResponseWriter, r *http.Request) {
 		}
 		reps = append(globeMine(me), reps...)
 	}
-	idx := map[string]int{}
+	idx, grids := map[string]int{}, globeGrids()
 	sts := []globeSt{}
 	id := func(s globeSt) int {
 		if hasMe && sameCall(s.Call, me.Call) {
 			s = me
+		} else {
+			s = globeKnown(s, grids[s.Call])
 		}
 		i, ok := idx[s.Call]
 		if !ok {

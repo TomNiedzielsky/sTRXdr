@@ -857,7 +857,7 @@ Przycisk **🌍 Kula DX** (góra zakładki DX) otwiera osobne okno z kulą ziems
 - **Panel po prawej:** skąd (cały świat, moja okolica, tylko mój znak), emisja, okno czasu, liczba, kolor, wysokość i grubość łuków; włączniki obracania, zorzy, Księżyca, świateł miast, granic, znaków, zasięgu, szarówki i pól lokatora. **Jakość obrazu → oszczędna** odciąża słabszą kartę graficzną.
 - **Słońce, Księżyc, dzień i noc** są prawdziwe na tę chwilę. Księżyc jest w naturalnej wielkości i odległości, dlatego zwykle go nie widać; **Pokaż Księżyc** ustawia tak widok, żeby był obok Ziemi. **Zorza** to bieżąca mapa amerykańskiej służby NOAA; bez Internetu się nie pokazuje.
 - **▶** odtwarza ostatnie 3 godziny (od chwili, gdy program zaczął zbierać zgłoszenia). Klawisz **H** chowa i przywraca wszystkie panele.
-- Położenie stacji oznaczone **≈** jest przybliżone (środek kraju albo okręgu wywoławczego), gdy serwis nie podał dokładnego.
+- Położenie stacji oznaczone **≈** jest przybliżone (środek kraju albo okręgu wywoławczego), gdy serwis nie podał dokładnego. Lokator z Twojego logu albo z QRZ / HamQTH ma pierwszeństwo przed domowym QTH z serwisu spotów.
 
 ---
 

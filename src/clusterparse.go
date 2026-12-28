@@ -241,7 +241,7 @@ func ParseSpothole(b []byte) ([]*Spot, error) {
 			Src: "spothole", Country: cleanStr(a.DxCountry, 40)}
 		s.Mode = ModeOf(float64(s.Freq)/1000, s.Comment, a.Mode)
 		if a.DxGood && a.DxLocSrc != "" && a.DxLocSrc != "DXCC" { // środek kraju mamy sami z cty.dat
-			s.DxPos = latLon(a.DxLat, a.DxLon)
+			s.DxPos, s.DxHome = latLon(a.DxLat, a.DxLon), a.DxLocSrc == "HOME QTH"
 		}
 		s.DePos = latLon(a.DeLat, a.DeLon)
 		out = append(out, s)

@@ -857,7 +857,7 @@ The **🌍 DX globe** button (top of the DX tab) opens a separate window with th
 - **Panel on the right:** from where (whole world, my area, my call only), mode, time window, number, colour, height and thickness of the arcs; switches for rotation, aurora, the Moon, city lights, borders, callsigns, reach, greyline and locator fields. **Image quality → economy** relieves a weaker graphics card.
 - **The Sun, the Moon, day and night** are real for this moment. The Moon has its natural size and distance, so you usually do not see it; **Show the Moon** sets the view so that it appears next to the Earth. The **aurora** is the current map from the US service NOAA; it is not shown without the Internet.
 - **▶** plays the last 3 hours (since the program started collecting reports). The **H** key hides and restores all panels.
-- A station position marked **≈** is approximate (centre of the country or call area) when the service gave no exact one.
+- A station position marked **≈** is approximate (centre of the country or call area) when the service gave no exact one. A locator from your log or from QRZ / HamQTH takes priority over the home QTH given by the spot service.
 
 ---
 

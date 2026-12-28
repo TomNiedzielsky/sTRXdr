@@ -31,8 +31,9 @@ type Spot struct {
 	Band    string   `json:"b"`
 	Country string   `json:"co,omitempty"`
 	// dokładne położenie z serwisu (Spothole), lat/lon; nil = nieznane (globe.go)
-	DxPos *[2]float64 `json:"-"`
-	DePos *[2]float64 `json:"-"`
+	DxPos  *[2]float64 `json:"-"`
+	DePos  *[2]float64 `json:"-"`
+	DxHome bool        `json:"-"` // DxPos to domowe QTH z bazy znaków, a nie miejsce tej pracy (park, szczyt)
 }
 
 type SrcState struct {
