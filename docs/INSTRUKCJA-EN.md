@@ -741,6 +741,7 @@ These radios send no spectrum over USB, but they do provide it on the **ACC** so
 |---|---|---|
 | **ESP32-S3 – MM5AGM** | ESP32-S3 DevKitC-1 | github.com/mm5agm/Yaesu_ACC_Spectrum |
 | **ESP32-S3 / STM32 – SLTPLAN** | ESP32-S3 or STM32F103 | github.com/SLTPLAN/FTDX10_WF_HUB |
+| **ESP32-S3 – DX10 Console** | ESP32-S3 (FTDX10 only) | dx10console.pl/wodospad.html |
 | **RP2040 – rysiekuk** | RP2040-Zero | github.com/rysiekuk/FTDX10_RP2040_SPI_USB |
 
 1. **Board and cable.** The wiring diagram and the firmware are on the board author's page. Selecting a board in sTRXdr does not load any firmware onto it.

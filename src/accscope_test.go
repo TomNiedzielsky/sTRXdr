@@ -45,6 +45,12 @@ func accWrap(t *testing.T, board, name string) (stream []byte, frames [][]byte) 
 			o = append(o, 0x66, 0xCC, 0xFF, FrameSize>>8, FrameSize&0xFF, x)
 			o = append(o, f...)
 		}
+	case "dx10con":
+		for _, f := range frames {
+			o = append(o, "log\r\n\xAA\x55"...) // tekst i urwany nagłówek przed ramką
+			o = append(o, 0xAA, 0x55, 0x00, 0x10)
+			o = append(o, f...)
+		}
 	case "rp2040":
 		for _, f := range frames {
 			o = append(o, f[:FrameSize-16]...)

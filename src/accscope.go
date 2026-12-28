@@ -30,9 +30,10 @@ type accBoard struct {
 }
 
 var accBoards = map[string]accBoard{
-	"mm5agm": {false, accNextMM5}, // ESP32-S3, własne USB: zmiany DTR/RTS resetują płytkę
-	"hub":    {true, accNextHub},  // SLTPLAN/FTDX10_WF_HUB: ESP32-S3 i STM32F103
-	"rp2040": {true, accNextRP},   // rysiekuk/FTDX10_RP2040_SPI_USB
+	"mm5agm":  {false, accNextMM5}, // ESP32-S3, własne USB: zmiany DTR/RTS resetują płytkę
+	"hub":     {true, accNextHub},  // SLTPLAN/FTDX10_WF_HUB: ESP32-S3 i STM32F103
+	"dx10con": {true, accNextDX10}, // DX10 Console (dx10console.pl): ESP32-S3
+	"rp2040":  {true, accNextRP},   // rysiekuk/FTDX10_RP2040_SPI_USB
 }
 
 func (a *AccConf) norm() {
@@ -107,6 +108,21 @@ func accNextHub(buf []byte) (frame, rest []byte) {
 		}
 		buf = buf[1:]
 	}
+}
+
+// accNextDX10: AA 55, długość LE (00 10 = 4096), dane. Bez sumy kontrolnej; opis od użytkownika płytki (28.12.2026).
+func accNextDX10(buf []byte) (frame, rest []byte) {
+	hdr := []byte{0xAA, 0x55, FrameSize & 0xFF, FrameSize >> 8}
+	i := bytes.Index(buf, hdr)
+	if i < 0 {
+		return nil, accKeep(buf, len(hdr)-1)
+	}
+	buf = buf[i:]
+	if len(buf) < len(hdr)+FrameSize {
+		return nil, buf
+	}
+	buf = buf[len(hdr):]
+	return buf[:FrameSize], buf[FrameSize:]
 }
 
 // accNextRP: gołe ramki 4096 B; płytka wpisuje na końcu 4 × FF 01 EE 01.

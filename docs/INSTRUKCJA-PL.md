@@ -741,6 +741,7 @@ Te radia nie wysyłają widma przez USB, ale podają je na gnieździe **ACC** (1
 |---|---|---|
 | **ESP32-S3 – MM5AGM** | ESP32-S3 DevKitC-1 | github.com/mm5agm/Yaesu_ACC_Spectrum |
 | **ESP32-S3 / STM32 – SLTPLAN** | ESP32-S3 albo STM32F103 | github.com/SLTPLAN/FTDX10_WF_HUB |
+| **ESP32-S3 – DX10 Console** | ESP32-S3 (tylko FTDX10) | dx10console.pl/wodospad.html |
 | **RP2040 – rysiekuk** | RP2040-Zero | github.com/rysiekuk/FTDX10_RP2040_SPI_USB |
 
 1. **Płytka i kabel.** Schemat połączeń i program do wgrania są na stronie autora płytki. Sam wybór płytki w sTRXdr niczego do niej nie wgrywa.
