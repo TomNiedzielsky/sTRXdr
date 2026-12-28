@@ -58,13 +58,16 @@ $("logBkBtn").onclick=()=>send({cmd:"logBackup"});
 let liItems=[];
 $("logImpBtn").onclick=()=>{$("logImpFile").value="";$("logImpFile").click()};
 $("logImpFile").onchange=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;
-  try{const r=await fetch("/api/logimport",{method:"POST",body:await file.text()});const txt=await r.text();if(!r.ok)throw new Error(txt.trim());
+  liOpen("/api/logimport",await file.text(),file.name)};
+// liOpen: okno importu z pliku albo prosto z QRZ (lognew.js)
+async function liOpen(url,body,name){
+  try{const r=await fetch(url,{method:"POST",body});const txt=await r.text();if(!r.ok)throw new Error(txt.trim());
     const j=JSON.parse(txt);liItems=j.items||[];$("liQrz").checked=!!j.qrz;if(!liItems.length){showToast(lx("liEmpty"),true);return}
     const dups=liItems.filter(x=>x.dup).length;
-    $("liSum").textContent=lx("liSum").replace("{f}",file.name+" ("+j.format+")").replace("{n}",liItems.length).replace("{a}",liItems.length-dups).replace("{d}",dups);
+    $("liSum").textContent=lx("liSum").replace("{f}",name+" ("+j.format+")").replace("{n}",liItems.length).replace("{a}",liItems.length-dups).replace("{d}",dups);
     $("liList").innerHTML=dups?liItems.map((x,i)=>x.dup?`<label><input type="checkbox" data-n="${i}"><span>${new Date(x.qso.t).toISOString().slice(0,10)} ${fmtHM(x.qso.t)}</span><b>${esc(x.qso.call)}</b><span>${esc(x.qso.band||"")}</span><span>${esc(x.qso.mode||"")}</span><span class="why">${esc(x.why||"")}</span></label>`:"").join(""):`<p>${esc(lx("liNoDup"))}</p>`;
     $("liAll").style.display=$("liNone").style.display=dups?"":"none";$("logImp").classList.add("on")}
-  catch(err){showToast(lx("liErr")+" "+err.message,true)}};
+  catch(err){showToast(lx("liErr")+" "+err.message,true)}}
 $("liAll").onclick=()=>$("liList").querySelectorAll("input").forEach(c=>c.checked=true);
 $("liNone").onclick=()=>$("liList").querySelectorAll("input").forEach(c=>c.checked=false);
 const liClose=()=>{$("logImp").classList.remove("on");liItems=[]};$("liX").onclick=liClose;$("liCancel").onclick=liClose;

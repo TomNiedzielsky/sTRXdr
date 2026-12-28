@@ -13,7 +13,7 @@ Object.assign(T.pl,{openDiag:"Otwórz log (txt)",diagH:"Dziennik diagnostyczny C
  wizT:"Pierwsze uruchomienie",dnrD:"w radiu",level:"Poziom",mixT:"Mikser",mixD:"bez filtrów ↔ z filtrami",wet:"Udział filtrów",modT:"Modulacja TX",eqNorm:"bez PROC",eqProc:"z PROC",
  readRadio:"Odczytaj z radia",sendRadio:"Zapisz w radiu",swrHold:"Trzymaj – pomiar SWR pasma",
  tune_confirm:"Strojenie skrzynki wymaga potwierdzenia",qmb_empty:"Pusty bank QMB",saved:"Zapisano.",login_ok:"Logowanie OK:",login_err:"Logowanie nieudane:",
- export_ok:"Zapisano plik:",export_err:"Eksport:",qrz_upload:"QRZ Logbook – wysłano:",bb_saved:"Czarna skrzynka zapisana:",backup_ok:"Kopia ustawień radia:",restore_ok:"Przywrócono ustawienia radia:",
+ export_ok:"Zapisano plik:",export_err:"Eksport:",qrz_upload:"QRZ Logbook – wysłano:",qrz_err:"QRZ Logbook, nie wysłano:",bb_saved:"Czarna skrzynka zapisana:",backup_ok:"Kopia ustawień radia:",restore_ok:"Przywrócono ustawienia radia:",
  restore_confirm:"Wymagane potwierdzenie",swr_confirm:"Wymagane potwierdzenie",tx_refused:"Radio nie nadaje na tej częstotliwości (TX odmówiony przez radio):",
  cfTuneT:"Strojenie skrzynki antenowej (TUNE)?",cfTuneD:"Radio nada krótko nośną, żeby dostroić skrzynkę. Upewnij się, że antena jest podłączona i częstotliwość wolna.",
  cfSwrT:"Pomiar SWR pasma?",cfSwrD:"Program ustawi moc 5 W i emisję FM, włączy nadawanie RAZ i przestroi radio przez 41 punktów całego pasma (ok. 10–15 s), mierząc SWR (punkt z SWR powyżej limitu jest od razu przerywany). Pomiar trwa tylko gdy trzymasz przycisk; potem wraca moc, emisja i częstotliwość. Antena podłączona, częstotliwości wolne.",
@@ -29,7 +29,7 @@ Object.assign(T.en,{openDiag:"Open log (txt)",diagH:"CAT diagnostic log (frames 
  wizT:"First run",dnrD:"in the radio",level:"Level",mixT:"Mixer",mixD:"unfiltered ↔ filtered",wet:"Filter share",modT:"TX modulation",eqNorm:"no PROC",eqProc:"with PROC",
  readRadio:"Read from radio",sendRadio:"Write to radio",swrHold:"Hold – band SWR sweep",
  tune_confirm:"Tuner tuning needs confirmation",qmb_empty:"Empty QMB bank",saved:"Saved.",login_ok:"Login OK:",login_err:"Login failed:",
- export_ok:"File saved:",export_err:"Export:",qrz_upload:"QRZ Logbook – uploaded:",bb_saved:"Black box saved:",backup_ok:"Radio settings backup:",restore_ok:"Radio settings restored:",
+ export_ok:"File saved:",export_err:"Export:",qrz_upload:"QRZ Logbook – uploaded:",qrz_err:"QRZ Logbook, not sent:",bb_saved:"Black box saved:",backup_ok:"Radio settings backup:",restore_ok:"Radio settings restored:",
  restore_confirm:"Confirmation required",swr_confirm:"Confirmation required",tx_refused:"The radio does not transmit on this frequency (TX refused by the radio):",
  cfTuneT:"Tune the antenna tuner (TUNE)?",cfTuneD:"The radio will briefly transmit a carrier to tune. Make sure the antenna is connected and the frequency is clear.",
  cfSwrT:"Band SWR sweep?",cfSwrD:"The program sets 5 W and FM mode, keys the transmitter ONCE and retunes the radio through 41 points across the whole band (about 10–15 s), measuring SWR (a point above the SWR limit is cut off at once). It runs only while you hold the button; then power, mode and frequency are restored. Antenna connected, frequencies clear.",
@@ -748,7 +748,7 @@ langHooks.push(()=>drawSwr());
 // ---------------- Ustawienia: stacja i QRZ / HamQTH ----------------
 function fillV1Cfg(c){if(!c)return;const st=c.station||{},lk=c.lookup||{};
   $("stCall").value=st.call||"";$("stGrid").value=st.grid||"";$("stName").value=st.name||"";$("stQth").value=st.qth||"";$("stRig").value=st.rig||"";$("stAnt").value=st.ant||"";$("stPwr").value=st.pwr||"";$("stWx").value=st.wx||"";$("lkQrzU").value=lk.qrzUser||"";$("lkHqU").value=lk.hamqthUser||"";
-  $("lkQrzP").placeholder=lk.qrzPassSet?"••••••":"";$("lkHqP").placeholder=lk.hamqthPassSet?"••••••":"";$("lkKeyS").textContent=lk.qrzLogKeySet?"✓":"";
+  $("lkQrzP").placeholder=lk.qrzPassSet?"••••••":"";$("lkHqP").placeholder=lk.hamqthPassSet?"••••••":"";$("lkKeyS").textContent=lk.qrzLogKeySet?"✓":"";$("lkAuto").checked=!!lk.qrzAuto;lnKey(lk);
   $("stChip").textContent=(st.call||"—")+(st.grid?" · "+st.grid:"");
   if(c.cw){if(document.activeElement!==$("cwWpm")){$("cwWpm").value=c.cw.wpm||22;$("cwWpmV").textContent=c.cw.wpm||22}
     const el=$("cwLeadIn");if(el&&document.activeElement!==el)el.value=c.cw.leadSpaces==null?1:c.cw.leadSpaces}
@@ -760,7 +760,7 @@ function fillV1Cfg(c){if(!c)return;const st=c.station||{},lk=c.lookup||{};
   else if(c.firstRunDone&&!wz.callAsked&&!(c.station&&c.station.call&&c.station.grid)){wz.callAsked=true;setTimeout(()=>{if($("modal").classList.contains("on"))return;showToast(lx("needCall"),true);$("modal").classList.add("on");const b=document.querySelector('#setTabs [data-v="st"]');b&&b.click()},1500)}}
 // 2.0.0: pierwsze uruchomienie (także po aktualizacji) otwiera Ustawienia → Radio
 function openRadioSettings(){wz.radioShown=true;$("modal").classList.add("on");const b=document.querySelector('#setTabs [data-v="radio"]');b&&b.click();send({cmd:"openRadioDone"})}
-$("lkSave").onclick=()=>{const lk={Call:$("stCall").value.trim().toUpperCase(),Grid:$("stGrid").value.trim().toUpperCase(),Name:$("stName").value.trim(),QTH:$("stQth").value.trim(),Rig:$("stRig").value.trim().toUpperCase(),Ant:$("stAnt").value.trim().toUpperCase(),Pwr:$("stPwr").value.replace(/\D/g,""),WX:$("stWx").value.trim().toUpperCase(),QRZUser:$("lkQrzU").value.trim(),HamQTHUser:$("lkHqU").value.trim()};
+$("lkSave").onclick=()=>{const lk={Call:$("stCall").value.trim().toUpperCase(),Grid:$("stGrid").value.trim().toUpperCase(),Name:$("stName").value.trim(),QTH:$("stQth").value.trim(),Rig:$("stRig").value.trim().toUpperCase(),Ant:$("stAnt").value.trim().toUpperCase(),Pwr:$("stPwr").value.replace(/\D/g,""),WX:$("stWx").value.trim().toUpperCase(),QRZUser:$("lkQrzU").value.trim(),HamQTHUser:$("lkHqU").value.trim(),QRZAuto:$("lkAuto").checked};
   if($("lkQrzP").value)lk.QRZPass=$("lkQrzP").value;if($("lkHqP").value)lk.HamQTHPass=$("lkHqP").value;if($("lkKey").value.trim())lk.QRZLogKey=$("lkKey").value.trim();
   send({cmd:"lookupCfg",lk});$("lkQrzP").value="";$("lkHqP").value="";$("lkKey").value="";setTimeout(()=>send({cmd:"getConfig"}),300)};
 $("lkQrzT").onclick=()=>{$("lkSave").click();setTimeout(()=>send({cmd:"lookupTest",value:"qrz"}),500)};

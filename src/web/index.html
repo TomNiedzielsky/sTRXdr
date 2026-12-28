@@ -347,7 +347,7 @@
   <!-- LOG -->
   <div class="pane" id="pane-log">
     <div class="abox">
-      <div class="arow"><span class="mini" id="lgCount"></span><span class="sp"></span><a class="btn sm" href="/api/log.adi" download data-i="adif">ADIF</a><button class="btn sm" id="cabBtn">Cabrillo</button><button class="btn sm" id="logImpBtn" data-i="logImp" data-ti="logImpT">Import</button><button class="btn sm" id="logBkBtn" data-i="logBk" data-ti="logBkT">Kopia</button><button class="btn sm" id="logClear" data-i="logClear">Wyczyść log</button><input type="file" id="logImpFile" accept=".adi,.adif,.cbr,.log,.txt" style="display:none"></div>
+      <div class="arow"><span class="mini" id="lgCount"></span><span class="sp"></span><a class="btn sm" href="/api/log.adi" download data-i="adif">ADIF</a><button class="btn sm" id="cabBtn">Cabrillo</button><button class="btn sm" id="logImpBtn" data-i="logImp" data-ti="logImpT">Import</button><button class="btn sm" id="logQrzBtn" data-i="lnGet" data-ti="lnGetT">Pobierz z QRZ</button><button class="btn sm" id="logBkBtn" data-i="logBk" data-ti="logBkT">Kopia</button><button class="btn sm" id="logClear" data-i="logClear">Wyczyść log</button><input type="file" id="logImpFile" accept=".adi,.adif,.cbr,.log,.txt" style="display:none"></div>
       <div class="arow"><input id="logFind" class="mono" size="12" placeholder="Szukaj…" data-ph="logFindPh" data-ti="logFindT" autocomplete="off" spellcheck="false"><select id="logFBand"></select><select id="logFMode"></select></div>
       <div id="logList"></div>
     </div>
@@ -603,6 +603,7 @@
       <label><span>QRZ.com XML – login</span><span class="ctl"><input id="lkQrzU" size="12"><input id="lkQrzP" type="password" size="12" autocomplete="new-password"><button class="btn sm" id="lkQrzT" data-i="lkTest">Sprawdź</button><span class="mini" id="lkQrzS"></span></span></label>
       <label><span>HamQTH – login</span><span class="ctl"><input id="lkHqU" size="12"><input id="lkHqP" type="password" size="12" autocomplete="new-password"><button class="btn sm" id="lkHqT" data-i="lkTest">Sprawdź</button><span class="mini" id="lkHqS"></span></span></label>
       <label><span data-i="lkKeyL">Klucz API QRZ Logbook</span><span class="ctl"><input id="lkKey" size="24" class="mono" autocomplete="off"><span class="mini" id="lkKeyS"></span></span></label>
+      <label><span data-i="lnAuto">Wysyłaj nowe łączności na QRZ same</span><span class="ctl"><input type="checkbox" id="lkAuto"></span></label>
       <div class="row"><button class="btn warn" id="lkSave" data-i="save">Zapisz</button></div>
       <p class="hint" data-i="lkHint">Dane korespondenta: cty.dat (kraj, strefy) zawsze; QRZ XML / HamQTH (imię, QTH, lokator), gdy podasz login; historia z Twojego logu. Eksport: plik ADIF na Pulpit zawsze, a z kluczem API także wysyłka do QRZ Logbook.</p>
     </div>

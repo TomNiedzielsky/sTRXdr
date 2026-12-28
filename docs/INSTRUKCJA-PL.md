@@ -881,6 +881,11 @@ Przycisk **🌍 Kula DX** (góra zakładki DX) otwiera osobne okno z kulą ziems
 4. **ZAWODY** — „Zwykły log (bez zawodów)” albo nazwa zawodów (rozdział 18).
 5. **Zapisz QSO (Enter)**. Ostrzeżenie **DUPE**, jeśli stacja była już na tym paśmie (w zawodach — według zasad zawodów).
 6. **Eksport** — zawsze zapisuje plik **ADIF na Pulpicie** (`sTRXdr-log-RRRR-MM-DD_GGMM.adi`), a gdy w Ustawieniach podasz **klucz API QRZ Logbook**, dodatkowo wysyła nowe QSO do QRZ Logbook (komunikat pokazuje, ile wysłano). Od 3.6 program pyta: **Tylko nowe** (łączności, których nie ma jeszcze na QRZ ani w poprzednim takim pliku; plik `…-log-nowe-…adi` wgraj na QRZ) albo **Cały log** (np. jako kopia). Przy imporcie pliku pobranego z QRZ zostaw ptaszek **To log z QRZ** — program zapamięta, że te łączności już tam są.
+   **Log na QRZ bez wpisywania na ich stronie (3.6)** — potrzebny jest abonament XML na QRZ.com i klucz API z ustawień Twojego logu na QRZ:
+   - Wpisz klucz w ⚙ Ustawienia → Stacja i QRZ i kliknij **Zapisz**. Klucz działa jak hasło: nikomu go nie podawaj.
+   - W zakładce LOG kliknij **Pobierz z QRZ**. Zobaczysz podgląd; powtórki są pomijane, a w logu na QRZ nic się nie zmienia.
+   - Ptaszek **Wysyłaj nowe łączności na QRZ same** wysyła każdą nową łączność ok. minutę po czasie łączności, więc masz chwilę na poprawienie pomyłki. Bez internetu łączność czeka i wyjdzie później. Łączności sprzed włączenia ptaszka wysyła przycisk **Eksport**.
+   - Program tylko dopisuje: niczego na QRZ nie kasuje ani nie nadpisuje. Gdy poprawisz albo usuniesz w programie łączność już wysłaną, popraw ją też na stronie QRZ.
 7. **Wyczyść (Esc)**, **QRZ** — otwiera stronę stacji na qrz.com.
 8. **Spot** (3.6) — wysyła do klastra DX znak z pola ZNAK i bieżącą częstotliwość. Program zawsze najpierw pyta i pozwala dopisać krótki komentarz (do 30 znaków, bez polskich liter), bo spot widzą stacje na całym świecie. Potrzebne: połączone radio, Twój znak w ustawieniach klastra i włączone źródło **Telnet**. Niektóre węzły przyjmują spoty dopiero po rejestracji — wtedy zobaczysz ich odpowiedź. Tej samej stacji na tym samym paśmie nie wyślesz ponownie przez 5 minut. Z telefonu i zdalnie spotów się nie wysyła.
 
@@ -1250,7 +1255,7 @@ Są dwa sposoby; oba pokazują **pełne okno serwera** (widmo, sterowanie, log, 
 | **Klaster** | Telnet (węzeł, znak), DX Summit, HamQTH, Spothole, wiek spotów. Spot wysyła tylko przycisk **Spot** przy logu, po potwierdzeniu. |
 | **Telefon / Internet** | dostęp, PIN, nadawanie z telefonu, oszczędny dźwięk, sieć lokalna + port, wylogowanie; **Ten komputer: serwer / klient**, adres serwera, zaufane proxy, ważność sesji, „bez połączeń z internetem”, lista serwerów, z którymi program się łączy. |
 | **Wygląd** (z sekcją Wyświetlanie) | skala interfejsu, szerokość panelu, dymki po 2 s, przeciąganie widma myszą, kolor Peak Hold, opadanie, pasmo filtra, plan pasma IARU R1, klik ustawia środek filtra, poświata., wygląd i palety kolorów: tło wodospadu, kolor akcentu, suwak ciemny ↔ jasny + kolor bazowy, szczyty-kropki, **Zeruj wygląd** (12.5) |
-| **Stacja i QRZ** | znak, lokator, imię; QRZ.com XML (login, hasło, Test), HamQTH, klucz API QRZ Logbook. |
+| **Stacja i QRZ** | znak, lokator, imię; QRZ.com XML (login, hasło, Test), HamQTH, klucz API QRZ Logbook, wysyłanie nowych łączności na QRZ. |
 | **Ustawienia CW / FT8 / SSTV** | edycja ustawień radia dla modułów CW, FT8, SSTV, PSK31. |
 | **Kopie radia** | lista kopii ustawień radia z datami, Zrób kopię teraz, Przywróć. |
 | **Diagnostyka** | stan widma, wersja, zrzut ramek, „Kopiuj diagnostykę”, **Otwórz log (txt)** (jedyny dziennik programu `sTRXdr-diag.txt`), **Spakuj dziennik do wysłania** (ZIP, rozdział 24.3). |

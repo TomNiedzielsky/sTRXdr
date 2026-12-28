@@ -69,6 +69,7 @@ type Config struct {
 		HamQTHUser string `json:"hamqthUser"`
 		HamQTHPass string `json:"hamqthPass,omitempty"`
 		QRZLogKey  string `json:"qrzLogKey,omitempty"`
+		QRZAuto    int64  `json:"qrzAuto,omitempty"` // 3.6: łączności od tej chwili (ms) wysyłaj na QRZ same; 0 = wył. (qrzlog.go)
 	} `json:"lookup"`
 	QMB   [5]QMBSlot `json:"qmb"`
 	Modes struct {
@@ -479,7 +480,7 @@ func PublicConfig(local bool) map[string]any {
 		"contest":  c.Contest,
 		"modes":    map[string]any{"cwConf": c.Modes.CWConf, "ft8Conf": c.Modes.FT8Conf, "active": c.Modes.Active},
 		"lookup": map[string]any{"qrzUser": c.Lookup.QRZUser, "qrzPassSet": c.Lookup.QRZPass != "", "hamqthUser": c.Lookup.HamQTHUser,
-			"hamqthPassSet": c.Lookup.HamQTHPass != "", "qrzLogKeySet": c.Lookup.QRZLogKey != ""},
+			"hamqthPassSet": c.Lookup.HamQTHPass != "", "qrzLogKeySet": c.Lookup.QRZLogKey != "", "qrzAuto": c.Lookup.QRZAuto > 0},
 		"radio":        radioPublic(c),
 		"diagPath":     diagPath(),
 		"firstRunDone": c.FirstRunDone,

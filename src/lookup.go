@@ -12,7 +12,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"log"
 	"net/http"
 	"net/url"
 	"os"
@@ -497,45 +496,4 @@ func ExportADIFDesktop(onlyNew bool) (string, error) {
 		return name, err
 	}
 	return name, logbook.markExported(qs)
-}
-
-// UploadQRZLogbook: wysyła QSO jeszcze niewysłane (API QRZ Logbook: KEY, ACTION=INSERT, ADIF).
-func UploadQRZLogbook() (ok, failed int, err error) {
-	key := getConfig().Lookup.QRZLogKey
-	if key == "" {
-		return 0, 0, nil
-	}
-	for _, q := range logbook.List() {
-		if q.Uploaded {
-			continue
-		}
-		rec := logbook.adifRecord(q)
-		form := url.Values{"KEY": {key}, "ACTION": {"INSERT"}, "ADIF": {rec}}
-		r, e := httpc.PostForm("https://logbook.qrz.com/api", form)
-		if e != nil {
-			return ok, failed + 1, e
-		}
-		b, _ := io.ReadAll(io.LimitReader(r.Body, 4096))
-		r.Body.Close()
-		res, _ := url.ParseQuery(strings.TrimSpace(string(b)))
-		switch res.Get("RESULT") {
-		case "OK", "REPLACE":
-			ok++
-			logbook.MarkUploaded(q.ID)
-		default:
-			if strings.Contains(strings.ToLower(res.Get("REASON")), "duplicate") {
-				logbook.MarkUploaded(q.ID)
-				continue
-			}
-			failed++
-			err = fmt.Errorf("QRZ Logbook: %s %s", res.Get("RESULT"), res.Get("REASON"))
-			if strings.Contains(strings.ToLower(res.Get("REASON")), "key") {
-				return ok, failed, err
-			}
-		}
-	}
-	if ok > 0 {
-		log.Printf("QRZ Logbook: wysłano %d QSO", ok)
-	}
-	return ok, failed, err
 }

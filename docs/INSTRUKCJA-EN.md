@@ -881,6 +881,11 @@ The **🌍 DX globe** button (top of the DX tab) opens a separate window with th
 4. **CONTEST** — "Plain log (no contest)" or the contest name (chapter 18).
 5. **Save QSO (Enter)**. A **DUPE** warning appears if the station was already worked on this band (in contests — according to the contest rules).
 6. **Export** — always saves an **ADIF file on the Desktop** (`sTRXdr-log-YYYY-MM-DD_HHMM.adi`), and when you enter a **QRZ Logbook API key** in Settings, it also uploads new QSOs to QRZ Logbook (the message shows how many). Since 3.6 the program asks: **New only** (QSOs not yet on QRZ or in the previous file of this kind; upload the `…-log-nowe-…adi` file to QRZ) or **Whole log** (e.g. as a backup). When importing a file downloaded from QRZ, leave **This is a QRZ log** ticked — the program remembers that these QSOs are already there.
+   **Your QRZ log without typing on their site (3.6)** — requires a QRZ.com XML subscription and the API key from your logbook settings on QRZ:
+   - Enter the key in ⚙ Settings → Station & QRZ and click **Save**. The key works like a password: do not share it.
+   - In the LOG tab click **Get from QRZ**. You will see a preview; duplicates are skipped and nothing changes in your QRZ log.
+   - The **Send new QSOs to QRZ automatically** checkbox sends each new QSO about a minute after the QSO time, so you have a moment to correct a mistake. Without internet the QSO waits and is sent later. QSOs from before you ticked the box are sent by the **Export** button.
+   - The program only adds: it never deletes or overwrites anything on QRZ. If you correct or delete a QSO that was already sent, also correct it on the QRZ site.
 7. **Clear (Esc)**, **QRZ** — opens the station's page on qrz.com.
 8. **Spot** (3.6) — sends the call from the CALL field and the current frequency to the DX cluster. The program always asks first and lets you add a short comment (up to 30 characters), because stations all over the world will see the spot. You need a connected radio, your callsign in the cluster settings and the **Telnet** source turned on. Some nodes accept spots only after registration — you will then see their reply. The same station on the same band cannot be sent again for 5 minutes. Spots cannot be sent from the phone or remotely.
 
@@ -1250,7 +1255,7 @@ There are two ways; both show the **full server window** (spectrum, controls, lo
 | **Cluster** | Telnet (node, callsign), DX Summit, HamQTH, Spothole, spot age. A spot is sent only by the **Spot** button next to the log, after you confirm. |
 | **Phone / Internet** | access, PIN, transmitting from the phone, economy audio, local network + port, logout; **This computer: server / client**, server address, trusted proxies, session lifetime, “no internet connections”, the list of servers the program connects to. |
 | **Appearance** (with the Display section) | interface scale, panel width, tooltips after 2 s, dragging the spectrum with the mouse, Peak Hold colour, decay, filter band, IARU R1 band plan, click sets the filter centre, glow., appearance and colour palettes: waterfall background, accent colour, dark ↔ light slider + base colour, peak dots, **Reset appearance** (12.5) |
-| **Station & QRZ** | callsign, locator, name; QRZ.com XML (login, password, Test), HamQTH, QRZ Logbook API key. |
+| **Station & QRZ** | callsign, locator, name; QRZ.com XML (login, password, Test), HamQTH, QRZ Logbook API key, sending new QSOs to QRZ. |
 | **CW / FT8 / PSK31 / SSTV conf** | editing the radio settings for the CW, FT8, SSTV and PSK31 modules. |
 | **Radio backups** | the list of radio-settings backups with dates, Make a backup now, Restore. |
 | **Diagnostics** | scope state, version, frame dump, “Copy diagnostics”, **Open log (txt)** (the only program log, `sTRXdr-diag.txt`), **Zip logs to send** (ZIP, chapter 24.3). |
