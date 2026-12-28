@@ -94,7 +94,7 @@ function helpHTML(code,lang,dir){
 // ---------------- Nowe teksty v0.2 ----------------
 Object.assign(T.pl,{title:"widmo SDR",settings:"Ustawienia",replayB:"ZRZUT",bands:"Pasma",step:"Krok",decay:"Opada",palette:"Paleta",wfspeed:"Wodospad",
  inView:"w widoku",inBand:"pasmo",call:"Znak",port:"Port",baud:"Prędkość",stop:"Bity stopu",rts:"RTS włączone (tylko jeśli w menu CAT-1 RTS = ENABLE)",
- auto:"Łącz automatycznie przy starcie",connect:"Połącz CAT",disconnect:"Rozłącz",catHint:"Program wysyła tylko FA (ustaw częstotliwość) oraz odczyty FA; MD0;. Nigdy TX/PTT. DTR jest zawsze wyłączone.",
+ catAutoL:"Łącz automatycznie przy starcie",connect:"Połącz CAT",disconnect:"Rozłącz",catHint:"Program wysyła tylko FA (ustaw częstotliwość) oraz odczyty FA; MD0;. Nigdy TX/PTT. DTR jest zawsze wyłączone.",
  clSt:{ok:"połączono",off:"wył.",connecting:"łączenie",error:"błąd",wait:"czekam"},host:"Węzeł",summit:"DX Summit (HTTPS, zapasowo)",maxage:"Pokazuj spoty z ostatnich (min)",saveCl:"Zapisz i połącz",display:"Wyświetlanie",peakcol:"Kolor Peak Hold",perSec:"jedn./s",
  passband:"Pokaż pasmo filtra",bandplan:"Pokaż plan pasma IARU R1",clickCenter:"Kliknięcie ustawia środek filtra (SSB)",glow:"Poświata",axisOff:"Korekta osi (Hz)",
  ro:"Widmo: tylko odczyt. CAT: wyłącznie strojenie (FA), nigdy nadawanie.",
@@ -103,7 +103,7 @@ Object.assign(T.pl,{title:"widmo SDR",settings:"Ustawienia",replayB:"ZRZUT",band
  diag:"oś: VFO z CAT − VFO z widma ="});
 Object.assign(T.en,{clSt:{ok:"connected",off:"off",connecting:"connecting",error:"error",wait:"waiting"},title:"SDR scope",settings:"Settings",replayB:"FILE",bands:"Bands",step:"Step",decay:"Decay",palette:"Palette",wfspeed:"Waterfall",
  inView:"in view",inBand:"band",call:"Call",port:"Port",baud:"Baud",stop:"Stop bits",rts:"RTS on (only if menu CAT-1 RTS = ENABLE)",
- auto:"Connect automatically on start",connect:"Connect CAT",disconnect:"Disconnect",catHint:"Sends only FA (set frequency) and reads FA; MD0;. Never TX/PTT. DTR is always off.",
+ catAutoL:"Connect automatically on start",connect:"Connect CAT",disconnect:"Disconnect",catHint:"Sends only FA (set frequency) and reads FA; MD0;. Never TX/PTT. DTR is always off.",
  host:"Node",summit:"DX Summit (HTTPS, fallback)",maxage:"Show spots from last (min)",saveCl:"Save and connect",display:"Display",peakcol:"Peak Hold colour",perSec:"units/s",
  passband:"Show filter passband",bandplan:"Show IARU R1 band plan",clickCenter:"Click sets filter centre (SSB)",glow:"Glow",axisOff:"Axis correction (Hz)",
  ro:"Scope: read-only. CAT: tuning only (FA), never transmit.",

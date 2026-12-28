@@ -2,10 +2,10 @@
 // 2.2.0: Ustawienia → Wygląd – jasność ciemny↔jasny z kolorem bazowym, kolor akcentu, tło widma i wodospadu,
 // „Zeruj wygląd”; w pasku widma (przy Wodospadzie) kolor Peak Hold i rysowanie linią albo kropkami.
 Object.assign(T.pl,{tLook:"Wygląd",lkMix:"Jasność (ciemny ↔ jasny)",lkBase:"Kolor bazowy tła",lkAcc:"Kolor akcentu",lkBg:"Tło widma i wodospadu",lkTxt:"Kolor czcionki",langT:"Język interfejsu",lkReset:"Zeruj wygląd",
- lkHint:"Kolor bazowy delikatnie barwi tła paneli (tekst zawsze czytelny – program sam dobiera jasny albo ciemny napis). Akcent: cyfry LCD, napisy i wskaźniki. Własny kolor: kwadrat z paletą na końcu rzędu.",
+ lkColH:"Kolor bazowy delikatnie barwi tła paneli (tekst zawsze czytelny – program sam dobiera jasny albo ciemny napis). Akcent: cyfry LCD, napisy i wskaźniki. Własny kolor: kwadrat z paletą na końcu rzędu.",
  lkDef:"domyślny",pkLine:"linia",pkDots:"kropki",lkResetOk:"Przywrócono domyślny wygląd"});
 Object.assign(T.en,{tLook:"Appearance",lkMix:"Brightness (dark ↔ light)",lkBase:"Base background colour",lkAcc:"Accent colour",lkBg:"Spectrum and waterfall background",lkTxt:"Font colour",langT:"Interface language",lkReset:"Reset appearance",
- lkHint:"The base colour gently tints the panel backgrounds (text always stays readable – the program picks light or dark lettering). Accent: LCD digits, labels and indicators. Custom colour: the palette square at the end of the row.",
+ lkColH:"The base colour gently tints the panel backgrounds (text always stays readable – the program picks light or dark lettering). Accent: LCD digits, labels and indicators. Custom colour: the palette square at the end of the row.",
  lkDef:"default",pkLine:"line",pkDots:"dots",lkResetOk:"Default appearance restored"});
 const LOOK={
  base:["","#3a2a18","#1e2a38","#1c2e22","#3a1a1e","#2a2140","#2e2e2e"],

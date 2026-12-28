@@ -10,10 +10,15 @@ const PLCH=/[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/;
 function block(src,start){let i=src.indexOf("{",start),d=0,q=null;for(;i<src.length;i++){const c=src[i];
   if(q){if(c==="\\"){i++;continue}if(c===q)q=null;continue}if(c==='"'||c==="'"||c==="`"){q=c;continue}
   if(c==="{")d++;else if(c==="}"){d--;if(!d)return [src.indexOf("{",start),i+1]}}throw new Error("blok")}
+// Klucze, które późniejszy plik celowo nadpisuje w tym samym miejscu ekranu. Nowych nie dopisywać: nowy tekst = nowa nazwa.
+const OVR=["title","catHint","axisOff","tDiag","copied","tModes","anfD","peakcol","level","saved","reset"],from={};
 const T={pl:{},en:{}},ranges={},EN2={TIPS:{},TT:{}};
 function dicts(file){const s=fs.readFileSync(path.join(W,file),"utf8");ranges[file]=[];
   const re=/const T=\{|Object\.assign\(T\.(pl|en),\{|const TIPS=\{|const TT=\{/g;let m;
   while((m=re.exec(s))){const [a,b]=block(s,m.index);ranges[file].push([a,b]);const obj=vm.runInNewContext("("+s.slice(a,b)+")");
+    // (8) ten sam klucz w dwóch plikach z innym tekstem = tekst z jednego miejsca wchodzi w drugie (3.5.1: „Spot” nadpisał dźwięk przestrzenny)
+    for(const [l,o] of m[1]?[[m[1],obj]]:m[0]==="const T={"?[["pl",obj.pl],["en",obj.en]]:[])for(const k in o){const id=l+"."+k;
+      if(from[id]&&from[id]!==file&&!OVR.includes(k)&&JSON.stringify(T[l][k])!==JSON.stringify(o[k]))fail(`${id}: ten sam klucz w ${from[id]} i ${file}`);from[id]=file}
     if(m[1])Object.assign(T[m[1]],obj);else if(m[0]==="const T={"){Object.assign(T.pl,obj.pl);Object.assign(T.en,obj.en)}
     else if(m[0]==="const TIPS={"){checkPair("TIPS",obj);Object.assign(EN2.TIPS,obj.en)}else{checkPair("telefon TT",obj);Object.assign(EN2.TT,obj.en)}re.lastIndex=b}
   return s}

@@ -451,7 +451,7 @@
       <label><span data-i="baud">Prędkość</span><span class="ctl"><select id="catBaud"><option>4800</option><option>9600</option><option>19200</option><option selected>38400</option><option data-radio="ic7300,ic7300mk2,ic7610">57600</option><option data-radio="ic7300,ic7300mk2,ic7610">115200</option></select></span></label>
       <label><span data-i="stop">Bity stopu</span><span class="ctl"><select id="catStop"><option value="1">1</option><option value="2" selected>2</option></select></span></label>
       <label class="chk" data-radio="ft710,ftdx101d"><input type="checkbox" id="catRts"> <span data-i="rts">RTS włączone (tylko jeśli w menu CAT-1 RTS = ENABLE)</span></label>
-      <label class="chk"><input type="checkbox" id="catAuto"> <span data-i="auto">Łącz automatycznie przy starcie</span></label>
+      <label class="chk"><input type="checkbox" id="catAuto"> <span data-i="catAutoL">Łącz automatycznie przy starcie</span></label>
       <div class="row"><button class="btn warn" id="catConn" data-i="connect">Połącz CAT</button> <button class="btn" id="catDisc" data-i="disconnect">Rozłącz</button></div>
       <div class="row" id="rigClockRow" style="display:none"><button class="btn" id="rigClock" data-i="rigClockB">Ustaw zegar radia</button></div>
       <div class="row" data-radio="ic7300,ftdx101d"><span class="lbl" data-i="drvCP">Sterownik USB (CP210x)</span><button class="btn sm" data-url="https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers">Silicon Labs CP210x</button></div>
@@ -562,7 +562,7 @@
       <label><span data-i="lkTxt">Kolor czcionki</span><span class="ctl swrow" id="lookTxtSw"></span></label>
       <label><span data-i="vfoSz">Wielkość VFO-A ↔ VFO-B</span><span class="ctl"><input type="range" id="vfoSz" min="0" max="100" step="1" list="vfoSzMid" style="width:200px" data-slv="vfo"><datalist id="vfoSzMid"><option value="50"></option></datalist></span></label>
       <div class="row"><button class="btn warn" id="lookReset" data-i="lkReset">Zeruj wygląd</button></div>
-      <p class="hint" data-i="lkHint"></p>
+      <p class="hint" data-i="lkColH"></p>
     </div>
     <h4 data-i="display">Wyświetlanie</h4>
     <div class="form" id="dispForm">
