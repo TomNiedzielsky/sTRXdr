@@ -26,15 +26,16 @@ assert.strictEqual(G.gBest(c, [ix("80m"), ix("15m")]), ix("80m"), "najlepsze z w
 assert.strictEqual(G.gCalc(reps, { ...o, mode: "0" }, now)[ix("20m")].n, 1, "filtr emisji");
 assert.strictEqual(reps.filter(s => G.gOk(s, { ...o, who: "me" }, now)).length, 1, "tylko mój znak");
 assert.strictEqual(G.gParse({ st: [], reps: [] }).q, null, "bez lokatora działa");
-// 80 m w dzień: słabo (bliskie łączności), nie „zamknięte”
-assert.deepStrictEqual([G.gForecast(3.5, 160, 2, 30), G.gForecast(1.8, 160, 2, 30)], [1, 0]);
-// cała droga od odpowiedzi serwera do oceny: liczą się zgłoszenia wszystkich z okolicy, nie tylko mój znak
-{ const l = G.gLevels({ ...j, now, wx: { sfi: 0, kp: -1 } }, 30); assert.deepStrictEqual([l[ix("20m")], l[ix("80m")], l[ix("15m")]], [{ l: 2, n: 2, far: 2 }, { l: 1, n: 1, far: 0 }, { l: null, n: 0, far: 0 }]);
+// 80 i 160 m w dzień: słabo, jak na stronie Super Cluster
+assert.deepStrictEqual([G.gForecast(3.5, 160, 2, 30), G.gForecast(1.8, 160, 2, 30)], [0, 0]);
+// kreski na przyciskach pasm: ta sama ocena co na stronie Super Cluster SQ9TN (zrzut Tomka z 28.12.2026: noc, SFI 105, Kp 2);
+// zgłoszenia (tylko fonia) idą do podpowiedzi i nie zmieniają oceny
+{ const t = Date.UTC(2026, 11, 28, 23, 0) / 1000, wx = { sfi: 105, kp: 2 }, many = Array.from({ length: 9 }, (_, i) => [2, 1, "20m", i ? "CW" : "PHONE", 14025000 + i, t - 60]);
+  const l = G.gLevels({ ...j, reps: many, now: t, wx }, 30), L = b => l[ix(b)].l;
+  assert.deepStrictEqual(["80m", "40m", "20m", "17m", "15m", "12m", "10m", "6m"].map(L), [3, 3, 1, 0, 0, 0, 0, null]);
+  assert.deepStrictEqual(l[ix("20m")], { l: 1, n: 1, far: 1 });
+  assert.strictEqual(G.gLevels({ ...j, reps: many, now: t, wx: { sfi: 0, kp: -1 } }, 30)[ix("20m")].l, null, "bez danych NOAA nie ma kreski");
   assert.strictEqual(G.gLevels({ st: [], reps: [], now, wx: {} }, 30), null, "bez lokatora nie ma kresek"); }
-// kreski pod pasmami: zgłoszenia przed prognozą, sama prognoza najwyżej „średnio”, brak danych = brak kreski
-{ const x = (n, far) => ({ n, far }), L = G.gLevel;
-  assert.deepStrictEqual([L(x(0, 0), 0), L(x(0, 0), 1), L(x(0, 0), 3), L(x(0, 0), null)], [0, 1, 2, null]);
-  assert.deepStrictEqual([L(x(1, 0), 0), L(x(1, 1), 0), L(x(3, 3), 0), L(x(12, 0), null), L(x(1, 0), 3)], [1, 2, 3, 3, 2]); }
 const p = G.gPetal(q, c[ix("20m")].f); assert.ok(Math.max(...p) > 1.5 && Math.min(...p) < 0.3, "zasięg w kierunku stacji");
 // karta stacji: najnowsza częstotliwość i emisja stacji
 { const A = {}, B = {}, s = (a, b, m, f, t) => ({ a, z: { c: "Z" + t }, b, m, f, t }), l = [s(A, 1, 0, 14025000, 10), s(A, 2, 1, 21250000, 50), s(A, 1, 0, 14030000, 90), s(B, 3, 2, 7074000, 99)];

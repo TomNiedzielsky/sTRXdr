@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Kolorowe kreski pod pasmami VFO-A i VFO-B (prośba Tomka 28.12): propagacja z naszego lokatora. Liczy je ten sam doradca co w kuli DX
-// (gLevels w globe-core.js): zgłoszenia z okolicy z 30 min + prognoza ze Słońca (NOAA). Bez lokatora albo danych kreski nie ma.
+// Kolorowe kreski pod pasmami VFO-A i VFO-B (prośba Tomka 28.12): propagacja z naszego lokatora. Ocena jak na stronie Super Cluster SQ9TN
+// (gLevels w globe-core.js): SFI, Kp (NOAA) i pora dnia; zgłoszenia na fonii z okolicy tylko w podpowiedzi. Bez lokatora albo danych kreski nie ma.
 // Wyłącznik: Ustawienia → Wygląd (P.bandProp, domyślnie wł.); wyłączone = nic nie pobiera, a wybrane pasmo ma z powrotem pomarańczowy pasek (v1.css).
-Object.assign(T.pl,{bpOpt:"Propagacja na przyciskach pasm (kolorowe kreski)",bpL:["zamknięte","słabo","średnio","dobrze"],bpT:"Propagacja {b} m: {l}. Zgłoszenia z okolicy w ostatnich 30 min: {n}, w tym dalekie: {d}.",bp11:"Ocena według pasma 10 m."});
-Object.assign(T.en,{bpOpt:"Propagation on the band buttons (coloured bars)",bpL:["closed","poor","fair","good"],bpT:"Propagation on {b} m: {l}. Reports from your area in the last 30 min: {n}, long distance: {d}.",bp11:"Rated by the 10 m band."});
+Object.assign(T.pl,{bpOpt:"Propagacja na przyciskach pasm (kolorowe kreski)",bpL:["słaba","umiarkowana","dobra","bardzo dobra"],bpT:"Propagacja {b} m: {l}. Zgłoszenia na fonii z okolicy w ostatnich 30 min: {n}, w tym dalekie: {d}.",bp11:"Ocena według pasma 10 m."});
+Object.assign(T.en,{bpOpt:"Propagation on the band buttons (coloured bars)",bpL:["poor","fair","good","very good"],bpT:"Propagation on {b} m: {l}. Phone reports from your area in the last 30 min: {n}, long distance: {d}.",bp11:"Rated by the 10 m band."});
 if(!MODV){const WIN=30,SEL="#bandSeg button,#bandSegB button";
   const draw=j=>{const c=j&&gLevels(j,WIN);
     for(const b of document.querySelectorAll(SEL)){const v=b.dataset.v,x=c&&c[G_BANDS.findIndex(g=>g[0]===(v==="11"?"10":v)+"m")]; // na 11 m nie ma zgłoszeń – zachowuje się jak 10 m

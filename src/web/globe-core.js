@@ -38,12 +38,11 @@ function gCalc(reps,o,end){const c=G_BANDS.map(()=>({n:0,far:0,k:{},f:[]}));for(
 const gScore=x=>x.far+x.n*.3; // daleka łączność waży więcej niż bliska
 function gBest(c,on){const l=on.length?on:c.map((_,i)=>i);return l.reduce((m,i)=>gScore(c[i])>gScore(c[m])?i:m,l[0])}
 
-// ocena pasma jedną liczbą (kreski pod przyciskami pasm, bandprop.js): 0 zamknięte, 1 słabo, 2 średnio, 3 dobrze, null = nie wiadomo.
-// Zgłoszenia z okolicy mają pierwszeństwo; sama prognoza daje najwyżej „średnio”, bo nikt jej nie potwierdził.
-function gLevel(x,f){const s=gScore(x),o=s>=3?3:s>=1?2:s>0?1:0;return f==null?o||null:Math.max(o,Math.min(f,2))}
-// gLevels: odpowiedź /api/globe → dla każdego pasma {l: ocena, n, far} albo null, gdy nie ma lokatora
-function gLevels(j,win){const d=gParse(j);if(!d.q)return null;const c=gCalc(d.reps,{mode:"all",who:"all",win,r:1500},j.now),s=gSun(j.now*1000),el=Math.asin(gDot(d.q.v,gV(s.la,s.lo)))/GR;
-  return c.map((x,i)=>({l:gLevel(x,gForecast(G_BANDS[i][2],j.wx.sfi,j.wx.kp,el)),n:x.n,far:x.far}))}
+// gLevels (kreski na przyciskach pasm, bandprop.js): odpowiedź /api/globe → dla każdego pasma {l, n, far} albo null, gdy nie ma lokatora.
+// l = sama prognoza gForecast, tak jak na stronie Super Cluster SQ9TN (decyzja Tomka 28.12): zgłoszenia jej nie zmieniają, bo CW i emisje cyfrowe
+// przechodzą, gdy na fonii jest cisza. n, far = zgłoszenia na fonii z okolicy, tylko do podpowiedzi.
+function gLevels(j,win){const d=gParse(j);if(!d.q)return null;const c=gCalc(d.reps,{mode:G_MODES.indexOf("PHONE"),who:"all",win,r:1500},j.now),s=gSun(j.now*1000),el=Math.asin(gDot(d.q.v,gV(s.la,s.lo)))/GR;
+  return c.map((x,i)=>({l:gForecast(G_BANDS[i][2],j.wx.sfi,j.wx.kp,el),n:x.n,far:x.far}))}
 
 // kształt zasięgu pasma: 48 kierunków, promień w radianach (najdalsza stacja w pobliżu tego azymutu, wygładzone)
 function gPetal(q,f){const t=new Float32Array(48).fill(.05),o=new Float32Array(48);for(const [p,d] of f){const a=gAz(q,p)/(2*Math.PI)*48;for(let i=0;i<48;i++){let e=Math.abs(i-a);e=Math.min(e,48-e);t[i]=Math.max(t[i],Math.min(2.9,d/6371)*Math.exp(-e*e/9))}}
@@ -52,8 +51,8 @@ function gPetal(q,f){const t=new Float32Array(48).fill(.05),o=new Float32Array(4
 // prognoza ze Słońca: 0 zamknięte … 3 dobre, null = brak danych NOAA albo pasmo, którego Słońce nie tłumaczy (6 m i wyżej)
 function gForecast(mhz,sfi,kp,elev){if(!(sfi>0)||!(kp>=0)||mhz>=30)return null;const day=elev>-6;let s;
   if(mhz>=24)s=day?(sfi>=150?3:sfi>=120?2:sfi>=95?1:0):0;else if(mhz>=18)s=day?(sfi>=110?3:sfi>=85?2:1):(sfi>=150?1:0);else if(mhz>=14)s=day?(sfi>=80?3:2):(sfi>=130?2:1);
-  else if(mhz>=10)s=2;else if(mhz>=5)s=day?1:3;else s=mhz<2.5?(day?0:2):(day?1:3); // 80 m w dzień: blisko, po kraju, da się rozmawiać
+  else if(mhz>=10)s=2;else if(mhz>=5)s=day?1:3;else s=mhz<2.5?(day?0:2):(day?0:3);
   return gClamp(s-(kp>=5?2:kp>=4?1:0),0,3)}
 // gTx: na czym nadaje stacja (po jednym wpisie na pasmo i emisję, najnowsze pierwsze) – karta stacji
 const gTx=(l,st)=>{const r=[];for(const s of l)if(s.a===st){const o=r.find(x=>x.b===s.b&&x.m===s.m);if(!o)r.push({b:s.b,m:s.m,f:s.f,t:s.t,z:[s.z]});else{o.z.push(s.z);if(s.t>o.t){o.t=s.t;o.f=s.f}}}return r.sort((a,b)=>b.t-a.t)};
-if(typeof module!=="undefined")module.exports={gTx,gV,gKm,gSun,gMoon,gAz,gParse,gCalc,gBest,gLevel,gLevels,gPetal,gForecast,gOk,G_BANDS};
+if(typeof module!=="undefined")module.exports={gTx,gV,gKm,gSun,gMoon,gAz,gParse,gCalc,gBest,gLevels,gPetal,gForecast,gOk,G_BANDS};
