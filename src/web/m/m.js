@@ -24,7 +24,8 @@ const BANDR=[["160",1810e3,2000e3],["80",3500e3,3800e3],["60",5351e3,5367e3],["4
 const BANDS=[["160","00"],["80","01"],["60","02"],["40","03"],["30","04"],["20","05"],["17","06"],["15","07"],["12","08"],["10","09"],["6","10"]];
 function send(o){if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))}
 function sendBin(b){if(ws&&ws.readyState===1&&ws.bufferedAmount<64*1024)ws.send(b)}
-function toast(m,err){const d=document.createElement("div");d.textContent=m;if(err)d.className="err";$("toast").appendChild(d);setTimeout(()=>d.remove(),3500)}
+function toast(m,err){const b=$("toast");for(const o of [...b.children])if(o.textContent===m)o.remove(); // ten sam komunikat tylko raz – stos zasłaniał przyciski
+  const d=document.createElement("div");d.textContent=m;if(err)d.className="err";b.appendChild(d);setTimeout(()=>d.remove(),3500)}
 const fmtVFO=hz=>{const s=String(Math.round(hz)).padStart(7,"0");return `${s.slice(0,-6)}.${s.slice(-6,-3)}.${s.slice(-3)}`};
 document.documentElement.dataset.theme=S.theme;
 
