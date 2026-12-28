@@ -1259,6 +1259,7 @@ Są dwa sposoby; oba pokazują **pełne okno serwera** (widmo, sterowanie, log, 
 | **Ustawienia CW / FT8 / SSTV** | edycja ustawień radia dla modułów CW, FT8, SSTV, PSK31. |
 | **Kopie radia** | lista kopii ustawień radia z datami, Zrób kopię teraz, Przywróć. |
 | **Diagnostyka** | stan widma, wersja, zrzut ramek, „Kopiuj diagnostykę”, **Otwórz log (txt)** (jedyny dziennik programu `sTRXdr-diag.txt`), **Spakuj dziennik do wysłania** (ZIP, rozdział 24.3). |
+| **Przydatne narzędzia** (3.6) | cztery darmowe strony SQ9TN z krótkim opisem i przyciskiem **Otwórz**: Droga do QSO (nauka telegrafii), Super Cluster (spoty DX), Feeder Trace (straty w torze antenowym), Widoczność anten (profil terenu). |
 | **Kontakt / Kup kawę / Wersja** | e-mail autora sq9tn.cq@gmail.com i **Napisz**; prośba o kawę (link w przeglądarce); numer wersji, aktualizacja i lista **Wspierający projekt** (20.2). |
 
 ![Ustawienia — Stacja i QRZ](zrzuty/pl-ust-st.png)

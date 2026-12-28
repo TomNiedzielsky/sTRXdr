@@ -160,6 +160,11 @@ var driverURLs = []string{
 	"https://github.com/SDRplay/RSPTCPServer",
 	"https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers",
 	"https://www.gnu.org/licenses/gpl-3.0.html",
+	// strony SQ9TN (Ustawienia → Przydatne narzędzia, web/tools.js)
+	"https://cw-sq9tn.netlify.app/",
+	"https://sq9tn-cluster.netlify.app/",
+	"https://feeder-trace-sq9tn.netlify.app/",
+	"https://anteny.netlify.app/",
 }
 
 func openSystemURL(raw string) error {

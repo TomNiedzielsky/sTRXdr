@@ -1259,6 +1259,7 @@ There are two ways; both show the **full server window** (spectrum, controls, lo
 | **CW / FT8 / PSK31 / SSTV conf** | editing the radio settings for the CW, FT8, SSTV and PSK31 modules. |
 | **Radio backups** | the list of radio-settings backups with dates, Make a backup now, Restore. |
 | **Diagnostics** | scope state, version, frame dump, “Copy diagnostics”, **Open log (txt)** (the only program log, `sTRXdr-diag.txt`), **Zip logs to send** (ZIP, chapter 24.3). |
+| **Useful tools** (3.6) | four free SQ9TN web pages, each with a short description and an **Open** button: Road to QSO (learning Morse code), Super Cluster (DX spots), Feeder Trace (antenna line losses), Antenna line of sight (terrain profile). |
 | **Contact / Buy a coffee / Version** | the author's e-mail sq9tn.cq@gmail.com and **Write**; the coffee request (link in the browser); version number, update and the **Project supporters** list (20.2). |
 
 ![Settings — Station & QRZ](zrzuty/en-ust-st.png)

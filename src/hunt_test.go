@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http/httptest"
 	"os/exec"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -143,7 +144,8 @@ func TestHunt(t *testing.T) {
 		Done  []string
 	}
 	json.Unmarshal(w.Body.Bytes(), &j)
-	if len(j.Names) != 340 || strings.Join(j.Done, ",") != "EA,EA8" || j.Wk["EA"].N != 2 || strings.Join(j.Wk["EA"].Bands, ",") != "40m,20m" {
+	slices.Sort(j.Wk["EA"].Bands) // łączności z tej samej milisekundy: kolejność w logu dowolna
+	if len(j.Names) != 340 || strings.Join(j.Done, ",") != "EA,EA8" || j.Wk["EA"].N != 2 || strings.Join(j.Wk["EA"].Bands, ",") != "20m,40m" {
 		t.Errorf("%v %v", j.Done, j.Wk)
 	}
 }

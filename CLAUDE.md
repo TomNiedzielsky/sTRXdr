@@ -88,6 +88,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Polowanie 🎯 (3.6, dawna „Lista znaków”): znaki z komentarzami i kraje DXCC (zrobione liczone z logu, 🔔, brakujące; `Config.Hunt`, `Config.WatchN`) | znaki: `watch.go`, okno i wklejanie `web/watchwin.js`; kraje: `hunt.go` (`/api/hunt`, `huntCfg`, `dxccOf`, `Spot.X`), `web/huntwin.js`, nazwy i grupy `web/huntdx.js`; testy `hunt_test.go`, `testdata/hunt_test.js`, `testdata/watch_test.js` |
 | QRZ Logbook z kluczem API (3.6): „Pobierz z QRZ”, wysyłanie nowych łączności samo (`Lookup.QRZAuto`), eksport | `qrzlog.go` (`uploadQRZ`, `FetchQRZLogbook`, `qrzAutoLoop`), UI `web/lognew.js`, okno importu `liOpen` w `web/v210.js`; test `qrzlog_test.go` (udawany serwer QRZ) |
 | Pogoda dla asystenta CW sama z lokatora (3.6: Open-Meteo, domyślnie wył., `Station.WXAuto`, `wxNow`, wiadomość `wx`) | `weather.go`, UI `web/wxauto.js`; testy `weather_test.go`, `testdata/wxauto_test.js` |
+| Zakładka „Przydatne narzędzia” w Ustawieniach (3.6: strony SQ9TN; adres musi być też w `driverURLs`) | `web/tools.js`, `window.go`; test `tools_test.go` |
 | Eksport logu „tylko nowe” / cały, ptaszek „To log z QRZ” przy imporcie (znaczniki `Uploaded`, `Exp` w QSO) | `lognew.go`, `web/lognew.js`, import `web/v210.js`; test `lognew_test.go` |
 | Sweep S-metra, SWR sweep | `sweep.go`, `swr.go`; UI `web/sweepui.js` |
 | Auto-aktualizacja | `updater*.go`; UI `web/update.js`, `web/updask.js` |
