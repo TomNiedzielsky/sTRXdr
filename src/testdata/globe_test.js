@@ -44,6 +44,9 @@ const p = G.gPetal(q, c[ix("20m")].f); assert.ok(Math.max(...p) > 1.5 && Math.mi
 assert.strictEqual(G.gForecast(14, 0, 2, 30), null); assert.strictEqual(G.gForecast(14, 150, -1, 30), null); assert.strictEqual(G.gForecast(50, 150, 2, 30), null);
 assert.strictEqual(G.gForecast(28, 160, 2, 30), 3); assert.strictEqual(G.gForecast(28, 160, 2, -30), 0); assert.strictEqual(G.gForecast(3.5, 160, 2, -30), 3); assert.strictEqual(G.gForecast(28, 160, 6, 30), 1);
 const R = f => fs.readFileSync(path.join(__dirname, "..", "web", f), "utf8");
+// włącznik Słońca (Tomek 28.12.2026) gasi tylko tarczę i blask; dzień, noc i prognoza dalej liczą się z jego położenia
+{ const gl = R("globe-gl.js"), g = R("globe.js"); assert.strictEqual((gl.match(/\bsn\b/g) || []).length, 3, "sn tylko: deklaracja, blask Słońca, ustawienie");
+  assert.ok(gl.includes("c+=sn*vec3(1.,.93,.8)") && gl.includes('f("sn",+v.o.sun)') && /moon:true,sun:true/.test(g) && g.includes('["sun","glSunO"]') && !/S\.o\.sun/.test(g)); }
 assert.ok(!/localStorage\.setItem/.test(R("globe.js")), "okno kuli nie zapisuje ustawień samo – inaczej nadpisałoby główne okno");
 assert.ok(/m\.t==="gtune"\)\{if\(!canTune\(\)\)/.test(R("globewin.js")) && !/cmd:/.test(R("globe.js")), "radio stroi tylko główne okno");
 console.log("globe OK");

@@ -194,3 +194,10 @@ Object.assign(window.TX.it,{"vadSens":"Sensibilità voce","vadSensT":"50 % = com
 Object.assign(window.TX.fr,{"vadSens":"Sensibilité à la voix","vadSensT":"50 % = comme avant. À droite : capte les voix plus faibles, mais laisse passer le bruit plus souvent. À gauche : parole nette seulement."});
 Object.assign(window.TX.es,{"vadSens":"Sensibilidad a la voz","vadSensT":"50 % = como antes. A la derecha: capta voces más débiles, pero deja pasar ruido más a menudo. A la izquierda: solo voz clara."});
 Object.assign(window.TX.pt,{"vadSens":"Sensibilidade à voz","vadSensT":"50 % = como antes. À direita: apanha vozes mais fracas, mas deixa passar ruído mais vezes. À esquerda: só voz clara."});
+Object.assign(window.TX.de,{"glSunO":"Sonne","glFlyS":"Sonne zeigen"});
+Object.assign(window.TX.ar,{"glSunO":"الشمس","glFlyS":"أظهر الشمس"});
+Object.assign(window.TX.ru,{"glSunO":"Солнце","glFlyS":"Показать Солнце"});
+Object.assign(window.TX.it,{"glSunO":"Sole","glFlyS":"Mostra il Sole"});
+Object.assign(window.TX.fr,{"glSunO":"Soleil","glFlyS":"Voir le Soleil"});
+Object.assign(window.TX.es,{"glSunO":"Sol","glFlyS":"Ver el Sol"});
+Object.assign(window.TX.pt,{"glSunO":"Sol","glFlyS":"Mostrar o Sol"});

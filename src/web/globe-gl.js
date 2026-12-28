@@ -10,13 +10,13 @@ precision highp float;uniform vec3 C,X,Y,Z,sun;uniform vec2 res;uniform float T,
 const prog=(v,f)=>{const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,HEAD+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};return {p,u:n=>u[n]??=gl.getUniformLocation(p,n)}};
 const VQ=`void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0,1);}`;
-const FQ=`out vec4 o;uniform sampler2D day,nb,aur;uniform vec3 mp,Q,Qn,Qe,bc[3];uniform float aon,lights,brd,mr,foc0,grid,grey,reach[144];uniform int nr;
+const FQ=`out vec4 o;uniform sampler2D day,nb,aur;uniform vec3 mp,Q,Qn,Qe,bc[3];uniform float aon,lights,brd,mr,sn,foc0,grid,grey,reach[144];uniform int nr;
 float h1(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
 vec2 sph(vec3 O,vec3 d,float r){float b=dot(O,d);vec3 h=O-d*b;float q=r*r-dot(h,h);return q<0.?vec2(1e9,-1e9):vec2(-b-sqrt(q),-b+sqrt(q));}
 vec3 stars(vec3 d){vec3 c=vec3(0);for(int k=0;k<2;k++){float s=k==0?70.:150.;vec3 g=d*s,i=floor(g);float h=h1(i+float(k)*31.);if(h>.965){vec3 f=fract(g)-.5;float r=length(f);c+=mix(vec3(.7,.8,1.),vec3(1.,.85,.7),fract(h*77.))*exp(-r*r*(k==0?120.:60.))*(h-.965)*26.;}}return c;}
 void main(){vec2 u=(gl_FragCoord.xy-.5*res)/foc;vec3 d=normalize(X*u.x+Y*u.y-Z);float px=1./foc;
- vec3 c=stars(normalize(X*(gl_FragCoord.x-.5*res.x)/foc0+Y*(gl_FragCoord.y-.5*res.y)/foc0-Z));float sd=dot(d,sun);c+=vec3(1.,.93,.8)*(smoothstep(.99994,.99998,sd)*3.+pow(max(sd,0.),900.)*.55+pow(max(sd,0.),40.)*.05);
+ vec3 c=stars(normalize(X*(gl_FragCoord.x-.5*res.x)/foc0+Y*(gl_FragCoord.y-.5*res.y)/foc0-Z));float sd=dot(d,sun);c+=sn*vec3(1.,.93,.8)*(smoothstep(.99994,.99998,sd)*3.+pow(max(sd,0.),900.)*.55+pow(max(sd,0.),40.)*.05);
  if(mr>0.){vec3 mo=C-mp;vec2 m=sph(mo,d,mr);if(m.x<1e8&&m.x>0.){vec3 n=(mo+d*m.x)/mr;float t=.62+.38*smoothstep(.38,.6,ns(n*2.3+4.))+.12*ns(n*14.)-.1*step(.8,ns(n*9.));c=vec3(.93,.91,.87)*t*(max(dot(n,sun),0.)*1.15+.012);}}
  float b=-dot(C,d),q=length(C+d*b);vec2 e=sph(C,d,1.);
  float lim=q-1.,li=max(lim,0.);vec3 pn=normalize(C+d*b);float dl=smoothstep(-.35,.45,dot(pn,sun));
@@ -67,7 +67,7 @@ const arcs=vao([3,3,4],10,1),dots=vao([3,4],7,0);
 function draw(v){
  const setU=p=>{gl.useProgram(p.p);for(const k of "CXYZ")gl.uniform3fv(p.u(k),v[k]);gl.uniform3fv(p.u("sun"),v.sun);gl.uniform2f(p.u("res"),cv.width,cv.height);gl.uniform1f(p.u("T"),v.T);gl.uniform1f(p.u("foc"),v.foc)};
  gl.viewport(0,0,cv.width,cv.height);gl.disable(gl.BLEND);setU(pq);const f=(n,x)=>gl.uniform1f(pq.u(n),x);["day","nb","aur"].forEach((n,i)=>gl.uniform1i(pq.u(n),i));
- gl.uniform3fv(pq.u("mp"),v.moon.p);f("mr",v.o.moon?v.moon.r:0);f("aon",+v.o.aur);f("lights",+v.o.lights);f("brd",+v.o.brd);f("grid",+v.o.grid);f("grey",+v.o.grey);f("foc0",v.foc0);
+ gl.uniform3fv(pq.u("mp"),v.moon.p);f("mr",v.o.moon?v.moon.r:0);f("sn",+v.o.sun);f("aon",+v.o.aur);f("lights",+v.o.lights);f("brd",+v.o.brd);f("grid",+v.o.grid);f("grey",+v.o.grey);f("foc0",v.foc0);
  gl.uniform1fv(pq.u("reach"),v.reach);gl.uniform1i(pq.u("nr"),v.nr);for(const k of ["Q","Qn","Qe","bc"])gl.uniform3fv(pq.u(k),v[k]);
  gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_COLOR);
  setU(pa);gl.uniform1f(pa.u("wd"),v.wd);gl.uniform1f(pa.u("hg"),v.hg);gl.uniform1f(pa.u("mv"),v.move);gl.bindVertexArray(arcs.v);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,128,arcs.n);
