@@ -27,6 +27,10 @@ assert.strictEqual(G.gCalc(reps, { ...o, mode: "0" }, now)[ix("20m")].n, 1, "fil
 assert.strictEqual(reps.filter(s => G.gOk(s, { ...o, who: "me" }, now)).length, 1, "tylko mój znak");
 assert.strictEqual(G.gParse({ st: [], reps: [] }).q, null, "bez lokatora działa");
 const p = G.gPetal(q, c[ix("20m")].f); assert.ok(Math.max(...p) > 1.5 && Math.min(...p) < 0.3, "zasięg w kierunku stacji");
+// podwójne kliknięcie: najnowsza częstotliwość i emisja stacji
+{ const A = {}, B = {}, s = (a, b, m, f, t) => ({ a, z: { c: "Z" + t }, b, m, f, t }), l = [s(A, 1, 0, 14025000, 10), s(A, 2, 1, 21250000, 50), s(A, 1, 0, 14030000, 90), s(B, 3, 2, 7074000, 99)];
+  assert.deepStrictEqual(G.gTx(l, A).map(o => [o.f, o.m, o.z.length]), [[14030000, 0, 2], [21250000, 1, 1]]);
+  assert.deepStrictEqual(G.gTx([s(A, 1, 0, 14e6, 1)], B), [], "tylko odbiera – nie ma na co stroić"); }
 // prognoza: brak danych to nie „zamknięte”
 assert.strictEqual(G.gForecast(14, 0, 2, 30), null); assert.strictEqual(G.gForecast(14, 150, -1, 30), null); assert.strictEqual(G.gForecast(50, 150, 2, 30), null);
 assert.strictEqual(G.gForecast(28, 160, 2, 30), 3); assert.strictEqual(G.gForecast(28, 160, 2, -30), 0); assert.strictEqual(G.gForecast(3.5, 160, 2, -30), 3); assert.strictEqual(G.gForecast(28, 160, 6, 30), 1);
