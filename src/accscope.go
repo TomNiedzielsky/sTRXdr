@@ -145,6 +145,7 @@ func accNextRP(buf []byte) (frame, rest []byte) {
 type accLayout struct {
 	bins, mode, span, vfo, left int
 	span2                       int                               // drugie miejsce spanu (0 = brak): ważniejsze, gdy niezerowe
+	op                          int                               // emisja: numer jak OpModeNames (0 = nieznane miejsce)
 	center                      byte                              // numer trybu CENTER w dwóch górnych bitach bajtu span
 	same                        func(raw []byte, vfo uint32) bool // druga kopia VFO w ramce – sprawdza, czy to to radio
 }
@@ -159,10 +160,10 @@ func accBCD(at int) func([]byte, uint32) bool {
 
 // accRadios: radia z widmem na gnieździe ACC → odbiorniki [MAIN, SUB]. FT-710 nie ma tego gniazda (widmo idzie po USB).
 var accRadios = map[string][]accLayout{
-	"ftdx10": {{0, 2917, 3030, 3038, 3046, 0, 0, func(raw []byte, vfo uint32) bool {
+	"ftdx10": {{0, 2917, 3030, 3038, 3046, 0, 2960, 0, func(raw []byte, vfo uint32) bool {
 		return binary.BigEndian.Uint32(raw[3042:]) == vfo
 	}}},
-	"ftdx101d": {{0, 2917, 3062, 3068, 3076, 0, 1, accBCD(2961)}, {850, 2918, 3084, 3094, 3098, 0, 1, accBCD(3009)}},
+	"ftdx101d": {{0, 2917, 3062, 3068, 3076, 0, 0, 1, accBCD(2961)}, {850, 2918, 3084, 3094, 3098, 0, 0, 1, accBCD(3009)}},
 }
 
 func accModel(id string) bool { return len(accRadios[id]) > 0 }
@@ -195,6 +196,9 @@ func parseAccFrame(raw []byte, l accLayout) (*Frame, error) {
 	}
 	f := &Frame{SpanIdx: byte(idx), SpanHz: SpanHz[idx], VFOA: vfo, VFOABin: vfo, ScopeStart: be(l.left),
 		Raw32: raw[l.span], Raw17: mode, ScopeCode: "0123456789AB"[mode]}
+	if l.op > 0 {
+		f.OpMode = raw[l.op]
+	}
 	for i := range f.Bins {
 		f.Bins[i] = ^raw[l.bins+i]
 	}

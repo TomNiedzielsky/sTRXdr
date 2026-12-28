@@ -115,12 +115,12 @@ func TestAccFrameFTDX10(t *testing.T) {
 	for _, c := range []struct {
 		name            string
 		vfo, span, from uint32
-		fam             byte
+		fam, op         byte
 	}{
-		{"ftdx10-14074-20k", 14074000, 20000, 14064000, FamCenter},
-		{"ftdx10-14074-20k-cursor", 14074000, 20000, 14054000, FamFixed},
-		{"ftdx10-7074-100k-fix", 7074000, 100000, 7022000, FamFixed},
-		{"sp3l-7033-center", 7033940, 20000, 7023940, FamCenter},
+		{"ftdx10-14074-20k", 14074000, 20000, 14064000, FamCenter, 1},
+		{"ftdx10-14074-20k-cursor", 14074000, 20000, 14054000, FamFixed, 1},
+		{"ftdx10-7074-100k-fix", 7074000, 100000, 7022000, FamFixed, 1},
+		{"sp3l-7033-center", 7033940, 20000, 7023940, FamCenter, 3},
 	} {
 		_, fr := accFixture(t, c.name)
 		f, err := parseAccFrame(fr[0], accRadios["ftdx10"][0])
@@ -129,6 +129,9 @@ func TestAccFrameFTDX10(t *testing.T) {
 		}
 		if f.VFOA != c.vfo || f.SpanHz != c.span || f.StartHz != c.from || f.EndHz != c.from+c.span || f.Family != c.fam {
 			t.Fatalf("%s: VFO %d span %d %d–%d fam %d", c.name, f.VFOA, f.SpanHz, f.StartHz, f.EndHz, f.Family)
+		}
+		if f.OpMode != c.op { // 1 = USB, 3 = CW-U
+			t.Fatalf("%s: emisja %s", c.name, f.OpModeName())
 		}
 		if f.Bins[10] != 255-fr[0][10] {
 			t.Fatalf("%s: widmo nieodwrócone", c.name)
