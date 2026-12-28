@@ -63,8 +63,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **3.4.2 – WERSJA TESTOWA (28.12, „zbuduj wersję może”), tylko Windows, bez publikacji:** zakres: „LISTA ZMIAN DO 3.4.2” niżej (10 punktów, z płytką DX10 Console). Pełne testy i `-race` OK. Komputer Tomka niepodłączony: części + `zloz-3.4.2.ps1` na Dysku `sTRXdr/Wersje testowe/3.4.2`; po złożeniu części do kosza. „Nowości” w instrukcji dopisać przy wydaniu publicznym.
-  Czekamy: Tomek składa, potem daje instalator Pawłowi (czy widmo rusza, wraca po ponownym starcie, SPAN, CENTER/FIX). Zapytać Pawła o zgodę na 5 ramek jego nagrania w publicznym kodzie (`dx10con-26405-100k.bin`).
+- **3.4.2 – WERSJA TESTOWA (28.12, „zbuduj wersję może”), tylko Windows, bez publikacji:** zakres: „LISTA ZMIAN DO 3.4.2” niżej (10 punktów, z płytką DX10 Console). Pełne testy i `-race` OK. Złożona 28.12 na PC Tomka (suma zgodna): `sTRXdr_AI\5. Wersje testowe\3.4.2`, cały instalator też na Dysku `sTRXdr/Wersje testowe/3.4.2`. „Nowości” w instrukcji dopisać przy wydaniu publicznym.
+  Czekamy: Tomek daje instalator Pawłowi (czy widmo rusza, wraca po ponownym starcie, SPAN, CENTER/FIX). Zapytać Pawła o zgodę na 5 ramek jego nagrania w publicznym kodzie (`dx10con-26405-100k.bin`).
   Paweł 28.12: w jego przeróbce skala zmienia się razem ze SPAN w radiu, więc 2900+62 w jego radiu może też być spanem; nasze 2900+130 pasuje do wszystkich nagrań.
 - **STAN 27.12 (przed budową 3.4.2):** nic nie jest w toku. Wszystko do następnej budowy (3.4.2, tylko na słowo Tomka) jest na gałęzi `claude/amazing-gates-uh7sos`: „LISTA ZMIAN DO 3.4.2” niżej, 10 punktów. `main` ma z tego tylko README. Pełne testy 27.12 przeszły (też z `socat`), `-race` całości i Windows jeszcze nie – zrobić przy budowie.
   Do sprawdzenia przez Tomka po budowie: emisja/moc/WIDTH kliknięte zaraz po połączeniu CAT (pkt 10), odczepianie zakładki AUDIO (pkt 2). Potrzebni testerzy: Icom i radio z Hamlib na FM 10 m, płytka ACC (Paweł Barwaniec, kolega z FTDX101D).
