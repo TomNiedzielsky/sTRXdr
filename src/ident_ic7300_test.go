@@ -37,7 +37,9 @@ func identICScopeFrames() map[string]string {
 		mode, center, span string
 	}{{"00", "00 00 10 14 00", "00 50 02 00 00"}, {"00", "00 00 07 07 00", "00 00 01 00 00"}, {"01", "00 00 00 14 00", "00 00 35 14 00"}, {"00", "00 00 50 03 00", "00 00 05 00 00"}} {
 		d := newIC7300(0x94)
+		mu.Lock()
 		key = cs.mode + "|" + cs.center + "|" + cs.span
+		mu.Unlock()
 		in := civIn("27 00 00 01 11 " + cs.mode + " " + cs.center + " " + cs.span + " 00")
 		pts := 0
 		for seq := 2; seq <= 11; seq++ {
