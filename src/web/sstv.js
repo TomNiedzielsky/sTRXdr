@@ -11,7 +11,7 @@ Object.assign(T.en,{sstvRx:"Receive",sstvAbort:"Abort receive",sstvClearL:"Clear
   sstvOff:"module off",sstvNoImg:"Choose an image first.",sstvSel:"Select images in the gallery.",sstvSaved:"SSTV image saved to gallery.",sstvExpOk:"Exported images:",
   sstvTxOn:"SSTV transmit",sstvEmpty:"No received images.",modeOnSstv:"SSTV module on – radio set by “SSTV conf”.",sstv_err:"SSTV:",sstvConfirm:"Send SSTV image?",
   sstvConfirmD:"Mode {m}, about {s} s of continuous TX. Stop TX or Esc aborts."});
-const MODES={"Martin M1":[320,256,115],"Martin M2":[320,256,59],"Scottie S1":[320,256,110],"Scottie S2":[320,256,72],"Scottie DX":[320,256,270],"Robot 36":[320,240,37],"Robot 72":[320,240,73],"PD50":[320,256,51],"PD90":[320,256,91],"PD120":[640,496,127],"PD180":[640,496,188]};
+const MODES={"Martin M1":[320,256,115],"Martin M2":[320,256,59],"Scottie S1":[320,256,110],"Scottie S2":[320,256,72],"Scottie DX":[320,256,270],"Robot 36":[320,240,37],"Robot 72":[320,240,73],"PD50":[320,256,51],"PD90":[320,256,91],"PD120":[640,496,127],"PD160":[512,400,161],"PD180":[640,496,188],"PD240":[640,496,248],"PD290":[800,616,289]};
 const S={last:"",items:[],sel:new Set(),src:null,rx:null,txTill:0};
 const cv=$("sstvCv"),cx=cv.getContext("2d"),tcv=$("sstvTxCv"),tcx=tcv.getContext("2d");
 function blank(c,x){x.fillStyle="#05080c";x.fillRect(0,0,c.width,c.height)}

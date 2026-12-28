@@ -1048,7 +1048,7 @@ Tylko gdy jednocześnie: nadawanie z programu jest włączone, **Auto TX** włą
 
 ![EMISJE — SSTV](zrzuty/pl-bok-sstv.png)
 
-- **Tryby:** Martin M1/M2, Scottie S1/S2/DX, Robot 36/72, PD50/90/120/180. Odbiór sam rozpoznaje tryb z nagłówka obrazu (VIS), a gdy nagłówka nie było (włączenie w trakcie obrazu, zanik) — z rytmu linii, po kilku sekundach. Ekran się wtedy czyści i obraz rysuje się od tego miejsca. Nieobsługiwany tryb program pokaże z nazwą i kodem.
+- **Tryby:** Martin M1/M2, Scottie S1/S2/DX, Robot 36/72, PD50/90/120/160/180/240/290. Odbiór sam rozpoznaje tryb z nagłówka obrazu (VIS), a gdy nagłówka nie było (włączenie w trakcie obrazu, zanik) — z rytmu linii, po kilku sekundach. Ekran się wtedy czyści i obraz rysuje się od tego miejsca. Nieobsługiwany tryb program pokaże z nazwą i kodem.
 - **Tryb** pod obrazem: zwykle **Auto**. Gdy rozpoznanie zawodzi, wybierz tryb ręcznie; po ponownym włączeniu modułu wraca Auto.
 - **Radio:** moduł ustawia filtr 3000 Hz (Yaesu), a na 160, 80 i 40 m dolną wstęgę (DATA-L), bo tak nadaje się tam SSTV; wyżej DATA-U. Częstotliwości: 3,735; 7,165; 14,230 MHz. Po ręcznej zmianie pasma wyłącz i włącz moduł, żeby wstęga się zgadzała.
 - **Odbiór:** *Włącz moduł* → obraz pojawia się na bieżąco. **Przerwij odbiór**, **Wyczyść ekran**. Gotowe obrazy trafiają do **Galerii** (zapis w `%APPDATA%\sTRXdr\sstv`); **Zaznacz wszystkie**, **Eksportuj PNG**, **Usuń zaznaczone**.

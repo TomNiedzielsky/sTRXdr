@@ -92,7 +92,10 @@ var Modes = []*Mode{
 	pd("PD50", 93, 320, 256, 91.52),
 	pd("PD90", 99, 320, 256, 170.24),
 	pd("PD120", 95, 640, 496, 121.6),
+	pd("PD160", 98, 512, 400, 195.584),
 	pd("PD180", 96, 640, 496, 183.04),
+	pd("PD240", 97, 640, 496, 244.48),
+	pd("PD290", 94, 800, 616, 228.8),
 }
 
 func ByName(n string) *Mode {
@@ -264,7 +267,7 @@ const visExt = 0x23
 
 // visNames: tryby, których nie dekodujemy – tylko nazwa do komunikatu.
 var visNames = map[int]string{4: "Robot 24", 32: "Martin M4", 36: "Martin M3", 48: "Scottie S4", 52: "Scottie S3",
-	55: "Wraase SC2-180", 63: "Wraase SC2-120", 94: "PD290", 97: "PD240", 98: "PD160", visExt: "MMSSTV MP/MR/ML"}
+	55: "Wraase SC2-180", 63: "Wraase SC2-120", visExt: "MMSSTV MP/MR/ML"}
 
 // VISName: nazwa nieobsługiwanego trybu ("" = nieznana).
 func VISName(v int) string { return visNames[v] }

@@ -46,7 +46,7 @@ func TestRoundTrip(t *testing.T) {
 	// Robot 36 i PD120: chrominancja co 2 linie (i co 2 piksele w Robot 36) – ostre pasy kolorów obniżają PSNR
 	min := map[string]float64{
 		"Martin M1": 28, "Martin M2": 24, "Scottie S1": 28, "Scottie S2": 24, "Scottie DX": 24,
-		"Robot 36": 20, "Robot 72": 20, "PD50": 20, "PD90": 20, "PD120": 20, "PD180": 20,
+		"Robot 36": 20, "Robot 72": 20, "PD50": 20, "PD90": 20, "PD120": 20, "PD180": 20, "PD160": 20, "PD240": 20, "PD290": 20,
 	}
 	for _, m := range Modes {
 		im := testImage(m.W, m.H)

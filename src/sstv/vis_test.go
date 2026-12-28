@@ -13,7 +13,7 @@ func TestVISCodes(t *testing.T) {
 		44: "Martin M1", 40: "Martin M2",
 		60: "Scottie S1", 56: "Scottie S2", 76: "Scottie DX",
 		8: "Robot 36", 12: "Robot 72",
-		93: "PD50", 99: "PD90", 95: "PD120", 96: "PD180",
+		93: "PD50", 99: "PD90", 95: "PD120", 96: "PD180", 98: "PD160", 97: "PD240", 94: "PD290",
 	}
 	if len(Modes) != len(want) {
 		t.Fatalf("trybów %d, oczekiwano %d", len(Modes), len(want))
