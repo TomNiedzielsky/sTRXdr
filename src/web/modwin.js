@@ -93,7 +93,8 @@ else{
     // ustawienia z drugiego okna (ten sam localStorage): bez tego okna nadpisywałyby sobie nawzajem zmiany; zakładka (side) – każde okno swoja
     window.addEventListener("storage",e=>{if(e.key!=="sTRXdr"||!e.newValue)return;const side=P.side;try{Object.assign(P,JSON.parse(e.newValue))}catch(_){return}P.side=side;
       (window.SEGU||[]).forEach(f=>f());$("lo").value=P.lo;$("hi").value=P.hi;$("palSel").value=P.palette;buildLUT();window.applyLayout&&applyLayout();
-      if(!MODV&&typeof host!=="undefined"){host.setDSP(dspParams());syncDock()}}); // AUDIO w osobnym oknie – dźwięk gra w głównym
+      if(typeof host==="undefined")return;dspShow(document,P);dspLabels();syncDock(); // AUDIO w obu oknach pokazuje to samo (dspshow.js)
+      if(!MODV)host.setDSP(dspParams())}); // AUDIO w osobnym oknie – dźwięk gra w głównym
     if(!MODV&&/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){ // główne okno na tym komputerze: miejsce, rozmiar i „na cały monitor”
       setTimeout(()=>{modRescue(window);if(P.winMax)modFill(window)},300);
       setInterval(()=>{if(modRemember(window,P))save()},1000)}

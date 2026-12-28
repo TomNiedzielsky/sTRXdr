@@ -63,9 +63,7 @@ else window.addEventListener("DOMContentLoaded", () => {
 
   // po imporcie: suwaki, przełączniki, przyciski segmentów i korektor pokazują nowe P.dsp; dźwięk dostaje nowe ustawienia
   function refresh() {
-    document.querySelectorAll("[data-k]").forEach(el => { const k = el.dataset.k; if (P.dsp[k] === undefined) return; if (el.type === "checkbox") el.checked = !!P.dsp[k]; else el.value = P.dsp[k] });
-    document.querySelectorAll("[data-seg]").forEach(el => el.querySelectorAll("button").forEach(b => b.classList.toggle("on", String(P.dsp[el.dataset.seg]) === b.dataset.v)));
-    document.querySelectorAll("#eq input[data-eq]").forEach(x => { x.value = P.dsp.eqG[+x.dataset.eq] });
+    dspShow(document, P); // web/dspshow.js
     save(); host.setDSP(dspParams()); dspLabels(); syncDock();
   }
   document.getElementById("zsExp").onclick = async () => {
