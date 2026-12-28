@@ -3,6 +3,8 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
+	"os/exec"
 	"strings"
 	"testing"
 	"time"
@@ -46,7 +48,42 @@ func TestWatch(t *testing.T) {
 	}
 	now = now.Add(31 * time.Minute)
 	add("SQ9TN/P", 14205000, 0, "telnet")
+	if n := getConfig().WatchN; watchNote(getConfig().Watch, n, "SQ9TN/P") != "" {
+		t.Errorf("komentarz bez wpisu: %v", n)
+	}
 	if len(got) != 3 {
 		t.Errorf("po 30 min powinno przypomnieć: %v", got)
+	}
+}
+
+// 3.6: komentarze do znaków i zapis listy z okna.
+func TestWatchNotes(t *testing.T) {
+	l := cleanWatch([]string{"3y*", "3Y0J", "SQ9TN", "sq9tn"})
+	n := cleanNotes(l, map[string]string{"3Y*": "wyprawa", "3Y0J": "  Bouvet \n pilne ", "XX1X": "spoza listy", "SQ9TN": strings.Repeat("ż", 80)})
+	if len(l) != 3 || len(n) != 3 || n["3Y0J"] != "Bouvet pilne" || len([]rune(n["SQ9TN"])) != watchNoteMax {
+		t.Fatalf("%v %v", l, n)
+	}
+	if a, b, c := watchNote(l, n, "3Y0J"), watchNote(l, n, "3Y0K"), watchNote(l, n, "DL1ABC"); a != "Bouvet pilne" || b != "wyprawa" || c != "" {
+		t.Errorf("%q %q %q", a, b, c)
+	}
+	os, oc := watchSend, getConfig()
+	var msg string
+	watchSend = func(b []byte) { msg = string(b) }
+	watchSeen = map[string]time.Time{}
+	cfgMu.Lock()
+	cfg.Watch, cfg.WatchN = l, n
+	cfgMu.Unlock()
+	defer func() {
+		watchSend = os
+		cfgMu.Lock()
+		cfg.Watch, cfg.WatchN = oc.Watch, oc.WatchN
+		cfgMu.Unlock()
+	}()
+	watchSpot(Spot{Call: "3Y0J", Freq: 14195000, Band: "20m", Mode: "PHONE", Time: time.Now().UnixMilli()})
+	if !strings.Contains(msg, `"n":"Bouvet pilne"`) || !strings.Contains(msg, `"b":"20m"`) {
+		t.Errorf("wiadomość: %s", msg)
+	}
+	if out, err := exec.Command("node", "testdata/watch_test.js").CombinedOutput(); err != nil && !errors.Is(err, exec.ErrNotFound) {
+		t.Errorf("%v %s", err, out)
 	}
 }

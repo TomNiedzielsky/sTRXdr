@@ -1,20 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Lista znaków (3.3.0): powiadomienie, gdy stacja z listy pojawi się w DX Clusterze – na komputerze, telefonie, zegarku i w aucie.
 // Wpis = znak („SQ9TN”) albo początek z gwiazdką („3Y*”). Ta sama stacja na tym samym paśmie i emisji – najwyżej raz na 30 min.
-// Wiadomość do wszystkich okien: {"type":"alert","c":znak,"f":Hz,"md":emisja,"b":pasmo}. UI: web/watch.js, web/m/m.js, android RadioCore.
+// Wiadomość do wszystkich okien: {"type":"alert","c":znak,"f":Hz,"md":emisja,"b":pasmo,"n":komentarz}. UI: web/watch.js, okno listy web/watchwin.js, web/m/m.js, android RadioCore.
 package main
 
 import (
 	"regexp"
+	"slices"
 	"strings"
 	"sync"
 	"time"
 )
 
 const (
-	watchMax    = 50
-	watchRepeat = 30 * time.Minute
-	watchFresh  = 10 * time.Minute // starsze spoty (pierwsze pobranie listy po starcie) nie dzwonią
+	watchMax     = 200 // tyle samo w web/watchwin.js
+	watchNoteMax = 60
+	watchRepeat  = 30 * time.Minute
+	watchFresh   = 10 * time.Minute // starsze spoty (pierwsze pobranie listy po starcie) nie dzwonią
 )
 
 var (
@@ -39,30 +41,54 @@ func cleanWatch(in []string) []string {
 	return out
 }
 
-// watchMatch: znak pasuje do listy. „SQ9TN” pasuje też do SQ9TN/P i DL/SQ9TN.
+// cleanNotes: komentarze tylko do znaków z listy, w jednej linii i niedługie.
+func cleanNotes(list []string, in map[string]string) map[string]string {
+	out := map[string]string{}
+	for _, c := range list {
+		n := []rune(strings.Join(strings.Fields(in[c]), " "))
+		if len(n) > watchNoteMax {
+			n = n[:watchNoteMax]
+		}
+		if len(n) > 0 {
+			out[c] = string(n)
+		}
+	}
+	return out
+}
+
+// watchHit: znak pasuje do jednego wpisu. „SQ9TN” pasuje też do SQ9TN/P i DL/SQ9TN.
+func watchHit(w, call string) bool {
+	if p, ok := strings.CutSuffix(w, "*"); ok {
+		return strings.HasPrefix(call, p)
+	}
+	return w == call || slices.Contains(strings.Split(call, "/"), w)
+}
+
+// watchMatch: znak pasuje do listy.
 func watchMatch(list []string, call string) bool {
+	return slices.ContainsFunc(list, func(w string) bool { return watchHit(w, call) })
+}
+
+// watchNote: komentarz do znaku; dokładny wpis („3Y0J”) ma pierwszeństwo przed gwiazdką („3Y*”).
+func watchNote(list []string, notes map[string]string, call string) string {
+	star := ""
 	for _, w := range list {
-		if p, ok := strings.CutSuffix(w, "*"); ok {
-			if strings.HasPrefix(call, p) {
-				return true
+		if n := notes[w]; n != "" && watchHit(w, call) {
+			if !strings.HasSuffix(w, "*") {
+				return n
 			}
-			continue
-		}
-		if w == call {
-			return true
-		}
-		for _, part := range strings.Split(call, "/") {
-			if part == w {
-				return true
+			if star == "" {
+				star = n
 			}
 		}
 	}
-	return false
+	return star
 }
 
 // watchSpot: nowy spot z Clustera (cluster.Add).
 func watchSpot(s Spot) {
-	list := getConfig().Watch
+	cf := getConfig()
+	list := cf.Watch
 	if len(list) == 0 || !watchMatch(list, s.Call) {
 		return
 	}
@@ -83,6 +109,6 @@ func watchSpot(s Spot) {
 	}
 	watchMu.Unlock()
 	if !had {
-		watchSend(jsonMsg(map[string]any{"type": "alert", "c": s.Call, "f": s.Freq, "md": s.Mode, "b": s.Band}))
+		watchSend(jsonMsg(map[string]any{"type": "alert", "c": s.Call, "f": s.Freq, "md": s.Mode, "b": s.Band, "n": watchNote(list, cf.WatchN, s.Call)}))
 	}
 }

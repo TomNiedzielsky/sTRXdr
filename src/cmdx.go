@@ -49,12 +49,13 @@ type cmdX struct {
 		WPM, LeadSpaces    *int
 		Hints, Abbr, Match *bool
 	} `json:"cw"`
-	Radio  *RadioConf  `json:"radio"`  // sTRXdr: Ustawienia → Radio
-	Stats  *StatsSet   `json:"stats"`  // 3.0.5: anonimowe statystyki (stats.go)
-	Rotor  *RotorConf  `json:"rotor"`  // rotor (rotor.go)
-	CatSrv *CatSrvConf `json:"catSrv"` // 3.2.0: serwer CAT (catsrv.go)
-	Pskr   *PskrConf   `json:"pskr"`   // 3.2.0: PSK Reporter / RBN (pskr.go)
-	Watch  []string    `json:"watch"`  // 3.3.0: lista znaków (watch.go)
+	Radio  *RadioConf        `json:"radio"`  // sTRXdr: Ustawienia → Radio
+	Stats  *StatsSet         `json:"stats"`  // 3.0.5: anonimowe statystyki (stats.go)
+	Rotor  *RotorConf        `json:"rotor"`  // rotor (rotor.go)
+	CatSrv *CatSrvConf       `json:"catSrv"` // 3.2.0: serwer CAT (catsrv.go)
+	Pskr   *PskrConf         `json:"pskr"`   // 3.2.0: PSK Reporter / RBN (pskr.go)
+	Watch  []string          `json:"watch"`  // 3.3.0: lista znaków (watch.go)
+	WatchN map[string]string `json:"watchN"` // 3.6: komentarze do znaków
 }
 
 // handleCmdX: zwraca true, gdy polecenie obsłużone.
@@ -262,7 +263,8 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		clients.Broadcast(jsonMsg(pskr.msg()))
 	case "watchCfg": // 3.3.0: lista znaków do powiadomień (watch.go)
 		l := cleanWatch(x.Watch)
-		setConfig(func(cc *Config) { cc.Watch = l })
+		n := cleanNotes(l, x.WatchN)
+		setConfig(func(cc *Config) { cc.Watch, cc.WatchN = l, n })
 		reply(toast("saved", ""))
 	case "rotorTurn", "rotorStop", "rotorCfg":
 		rotorCmd(c, m, x.Rotor)

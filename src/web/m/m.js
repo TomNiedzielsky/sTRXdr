@@ -56,7 +56,7 @@ function connect(){
       case "spots":spots=m.spots||[];renderSpots();break;
       case "updInfo":window.onUpdInfo&&onUpdInfo(m);break; // 3.0.3: aplikacja Android (mapp.js)
       case "toast":toast(m.code==="tx_swr_err"?(S.lang==="pl"?"Nadawanie przerwane: SWR > "+m.detail+" – sprawdź antenę":"Transmission stopped: SWR > "+m.detail+" – check the antenna"):(m.code||"")+" "+(m.detail||""),/err|lost|only/.test(m.code));if(m.code==="auth_lost")location.href="/login.html?next=/m/";break;
-      case "alert":toast(t("wtAl").replace("{c}",m.c).replace("{f}",(m.f/1e6).toFixed(3)).replace("{m}",m.md||""));break; // 3.3.0: lista znaków (watch.go)
+      case "alert":toast(t("wtAl").replace("{c}",m.c).replace("{f}",(m.f/1e6).toFixed(3)).replace("{m}",m.md||"")+(m.n?" – "+m.n:""));break; // 3.3.0: lista znaków (watch.go)
       case "logAdded":loadLog();break;
     }};
   ws.onclose=ev=>{connected=false;$("dot").className="dot";release("ws");setTimeout(async()=>{try{const r=await fetch("/api/whoami",{cache:"no-store"});const j=await r.json();if(!j.auth){location.href="/login.html?next=/m/";return}}catch(e){}connect()},1500)};
