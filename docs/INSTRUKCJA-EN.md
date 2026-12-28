@@ -1237,7 +1237,7 @@ There are two ways; both show the **full server window** (spectrum, controls, lo
 | **Audio** | receive input (USB Audio CODEC), output (speakers), start receive on launch, mute while transmitting., **Output to the radio** (the same field as in the Transmit tab) |
 | **Transmit** | consent to transmit, time limit, PC microphone, output to the radio, microphone test, TX audio band. |
 | **PTT & shortcuts** | the PTT key (keyboard, mouse, pedal), the shortcut table. |
-| **Cluster** | Telnet (node, callsign), DX Summit, HamQTH, Spothole, spot age. The program only receives spots. |
+| **Cluster** | Telnet (node, callsign), DX Summit, HamQTH, Spothole, spot age. A spot is sent only by the **Spot** button next to the log, after you confirm. |
 | **Phone / Internet** | access, PIN, transmitting from the phone, economy audio, local network + port, logout; **This computer: server / client**, server address, trusted proxies, session lifetime, “no internet connections”, the list of servers the program connects to. |
 | **Appearance** (with the Display section) | interface scale, panel width, tooltips after 2 s, dragging the spectrum with the mouse, Peak Hold colour, decay, filter band, IARU R1 band plan, click sets the filter centre, glow., appearance and colour palettes: waterfall background, accent colour, dark ↔ light slider + base colour, peak dots, **Reset appearance** (12.5) |
 | **Station & QRZ** | callsign, locator, name; QRZ.com XML (login, password, Test), HamQTH, QRZ Logbook API key. |
