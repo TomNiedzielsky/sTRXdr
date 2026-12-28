@@ -866,7 +866,7 @@ The **🌍 DX globe** button (top of the DX tab) opens a separate window with th
 ![Log bar](zrzuty/en-logbar.png)
 
 1. **CALL** — type it or click a spot / a station on the spectrum / an FT8 decode / a call in the CW chat (key **L** moves the cursor to the call field).
-2. The program looks up **station data**: country, CQ/ITU zones, continent (cty.dat — always, offline), name and QTH from **your history**, **HamQTH** and **QRZ XML** (when you enter a login in Settings → Station and QRZ), distance and bearing from the locator. You also see how many times you have worked the station and on which bands.
+2. The program looks up **station data**: country, CQ/ITU zones, continent (cty.dat — always, offline), name and QTH from **your history**, **HamQTH** and **QRZ XML** (when you enter a login in Settings → Station and QRZ), distance and bearing from the locator. **A free QRZ.com account does not give programs the locator** (only name and QTH; the rest needs a paid XML subscription), so it is worth entering a login for the free HamQTH too: the program takes from there what QRZ did not give. You can also type the locator by hand when editing a QSO. You also see how many times you have worked the station and on which bands.
 3. **RST S / RST R**, **NR S / NR R** (the serial number in contests is filled in automatically).
 4. **CONTEST** — "Plain log (no contest)" or the contest name (chapter 18).
 5. **Save QSO (Enter)**. A **DUPE** warning appears if the station was already worked on this band (in contests — according to the contest rules).

@@ -354,6 +354,21 @@ func hamqthLookup(call string) (*CallInfo, error) {
 	return ci, nil
 }
 
+// fillGaps: puste pola to uzupełnione z from (to, co już jest, zostaje).
+func fillGaps(to *CallInfo, from CallInfo) {
+	for _, p := range [][2]*string{{&to.Name, &from.Name}, {&to.QTH, &from.QTH}, {&to.Grid, &from.Grid}, {&to.Country, &from.Country}} {
+		if *p[0] == "" {
+			*p[0] = *p[1]
+		}
+	}
+	if to.CQ == 0 {
+		to.CQ = from.CQ
+	}
+	if to.ITU == 0 {
+		to.ITU = from.ITU
+	}
+}
+
 // LookupCall: cty.dat + historia natychmiast; online (QRZ, potem HamQTH) gdy online=true.
 func LookupCall(call string, online bool) CallInfo {
 	call = strings.ToUpper(strings.TrimSpace(call))
@@ -406,6 +421,10 @@ func LookupCall(call string, online bool) CallInfo {
 			on, err = hamqthLookup(call)
 			if err != nil && ci.Err == "" {
 				ci.Err = err.Error()
+			}
+		} else if on.Grid == "" { // darmowe konto QRZ nie dostaje lokatora ani stref – uzupełnij z HamQTH
+			if hq, _ := hamqthLookup(call); hq != nil {
+				fillGaps(on, *hq)
 			}
 		}
 		if on == nil {
