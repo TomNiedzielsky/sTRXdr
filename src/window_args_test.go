@@ -42,3 +42,21 @@ func TestBrowserArgsWindowPos(t *testing.T) {
 		}
 	}
 }
+
+// Zgłoszenie 161OS222 28.12.2026: okno po starcie zawsze w domyślnym rozmiarze 1440×920.
+func TestBrowserArgsWindowSize(t *testing.T) {
+	for ui, want := range map[string]string{
+		`{"winSz":[1100,700],"winAt":[700,300]}`: "1100,700",
+		`{"winSz":[1100,700],"winMax":1}`:        "1100,700",
+		`{"winSz":[160,28]}`:                     "1440,920", // zminimalizowane
+		`{"winSz":[1100]}`:                       "1440,920",
+		`{"winSz":"x"}`:                          "1440,920",
+		`{"winAt":[700,300]}`:                    "1440,920", // ustawienia z 3.4.2 i starszych
+		``:                                       "1440,920",
+	} {
+		a := browserArgs("http://127.0.0.1:8712/", "/tmp/prof", []byte(ui))
+		if !slices.Contains(a, "--window-size="+want) {
+			t.Errorf("%s: brak rozmiaru %s w %v", ui, want, a)
+		}
+	}
+}

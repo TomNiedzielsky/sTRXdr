@@ -177,9 +177,9 @@ func openSystemURL(raw string) error {
 
 // browserArgs: parametry okna Chrome (--app). 3.1.0: --disable-popup-blocking – po starcie program sam otwiera
 // zapamiętane okna odczepionych modułów (web/modwin.js), bez kliknięcia; to własny profil okna sTRXdr na 127.0.0.1.
-// ui = ustawienia okna (Config.UI): zapamiętane miejsce, bo Chrome sam otwiera okno zawsze na pierwszym monitorze.
+// ui = ustawienia okna (Config.UI): zapamiętane miejsce i rozmiar, bo Chrome sam otwiera okno zawsze na pierwszym monitorze.
 func browserArgs(url, prof string, ui json.RawMessage) []string {
-	a := []string{"--app=" + url, "--user-data-dir=" + prof, "--window-size=1440,920",
+	a := []string{"--app=" + url, "--user-data-dir=" + prof, "--window-size=" + windowSize(ui),
 		"--no-first-run", "--no-default-browser-check", "--disable-features=Translate,MediaRouter",
 		"--autoplay-policy=no-user-gesture-required", "--disable-background-timer-throttling",
 		"--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--disable-popup-blocking"}
@@ -203,4 +203,19 @@ func windowPos(ui json.RawMessage) string {
 		return ""
 	}
 	return fmt.Sprintf("%d,%d", x, y)
+}
+
+// windowSize: „szer,wys” okna z ramką z ustawienia winSz (zapisuje web/modwin.js); brak albo bzdura = 1440,920.
+func windowSize(ui json.RawMessage) string {
+	var u struct {
+		WinSz []float64 `json:"winSz"`
+	}
+	if json.Unmarshal(ui, &u) != nil || len(u.WinSz) != 2 {
+		return "1440,920"
+	}
+	w, h := int(u.WinSz[0]), int(u.WinSz[1])
+	if min(w, h) < 200 || max(w, h) > 20000 {
+		return "1440,920"
+	}
+	return fmt.Sprintf("%d,%d", w, h)
 }

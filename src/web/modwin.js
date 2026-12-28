@@ -61,6 +61,13 @@ function modRescue(w){const s=w.screen,L=s.availLeft||0,T=s.availTop||0,x=w.scre
 function modGeoNow(w,o){if(w.document.hidden||w.performance.now()<2000)return null;const s=w.screen;
   if(modIsMax(w))return Object.assign({},o&&o.w?{w:o.w,h:o.h}:{},{x:(s.availLeft||0)+40,y:(s.availTop||0)+40,max:1});
   return {x:w.screenX,y:w.screenY,w:w.innerWidth,h:w.innerHeight}}
+// Główne okno: zapisz w P miejsce (winAt), rozmiar z ramką (winSz, zgłoszenie 161OS222 28.12) i „na cały monitor” (winMax); true = coś się
+// zmieniło. Przy oknie na cały monitor winSz zostaje sprzed niego. Czyta to window.go przy następnym starcie.
+function modRemember(w,P){const g=modGeoNow(w);if(!g)return false;
+  const at=[Math.round(g.x),Math.round(g.y)],sz=g.max?P.winSz:[Math.round(w.outerWidth),Math.round(w.outerHeight)];
+  if(!!g.max===!!P.winMax&&String(at)===String(P.winAt)&&String(sz)===String(P.winSz))return false;
+  if(g.max)P.winMax=1;else delete P.winMax;
+  P.winAt=at;if(sz)P.winSz=sz;return true}
 // Okno modułu / S-metra po otwarciu: &max=1 = wypełnij monitor, inaczej miejsce i rozmiar z &g=x,y,w,h (Chrome potrafi otworzyć
 // okno zmaksymalizowane albo w rozmiarze okna głównego). Zwraca [x,y,w,h] z adresu albo [].
 function modPlace(){const q=new URLSearchParams(location.search),g=(q.get("g")||"").split(",").map(Number);
@@ -72,7 +79,7 @@ function modPlace(){const q=new URLSearchParams(location.search),g=(q.get("g")||
 function modWantMax(g,av){return !!(g&&(g.max||g.w&&!modSavedOk(g,av)))}
 // rozmiar prawie całego ekranu = okno było zmaksymalizowane, nie jest to jego zwykły rozmiar
 function modSavedOk(g,av){return !!(g&&g.w&&g.h&&!(g.w>=av.w*0.95&&g.h>=av.h*0.9))}
-if(typeof module!=="undefined")module.exports={modBeside,modMoved,modIsMax,modRescue,modFillAt,modFillRect,modGeoNow,modWantMax,modAskScreens,modScreenRect,modOver,modSnapStep,MOD_SNAP_MS,MOD_TABS,modFixSize,modSavedOk};
+if(typeof module!=="undefined")module.exports={modBeside,modMoved,modIsMax,modRescue,modFillAt,modFillRect,modGeoNow,modRemember,modWantMax,modAskScreens,modScreenRect,modOver,modSnapStep,MOD_SNAP_MS,MOD_TABS,modFixSize,modSavedOk};
 else{
   if(MODV)document.body.classList.add("modv","modv-"+(MODV==="spec"?"spec":MODV==="smeter"?"sm":"tab"));
   window.addEventListener("DOMContentLoaded",()=>{
@@ -87,11 +94,9 @@ else{
     window.addEventListener("storage",e=>{if(e.key!=="sTRXdr"||!e.newValue)return;const side=P.side;try{Object.assign(P,JSON.parse(e.newValue))}catch(_){return}P.side=side;
       (window.SEGU||[]).forEach(f=>f());$("lo").value=P.lo;$("hi").value=P.hi;$("palSel").value=P.palette;buildLUT();window.applyLayout&&applyLayout();
       if(!MODV&&typeof host!=="undefined"){host.setDSP(dspParams());syncDock()}}); // AUDIO w osobnym oknie – dźwięk gra w głównym
-    if(!MODV&&/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){ // główne okno na tym komputerze: monitor (winAt) i „na cały monitor” (winMax)
+    if(!MODV&&/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){ // główne okno na tym komputerze: miejsce, rozmiar i „na cały monitor”
       setTimeout(()=>{modRescue(window);if(P.winMax)modFill(window)},300);
-      setInterval(()=>{const g=modGeoNow(window);if(!g)return;const at=[Math.round(g.x),Math.round(g.y)];
-        if(!!g.max===!!P.winMax&&String(at)===String(P.winAt))return;
-        if(g.max)P.winMax=1;else delete P.winMax;P.winAt=at;save()},1000)}
+      setInterval(()=>{if(modRemember(window,P))save()},1000)}
     if(!MODV)modMain(bc);else if(MODV!=="smeter")modChild(bc); // S-metr: smwin.js
     applyLang();
   });
