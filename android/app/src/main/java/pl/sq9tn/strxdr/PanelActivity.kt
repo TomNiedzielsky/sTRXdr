@@ -54,7 +54,7 @@ class PanelActivity : AppCompatActivity(), RadioCore.Listener {
         overlay.addView(overlayText)
         overlay.addView(Button(this).apply { setText(R.string.retry); setOnClickListener { reconnect() } })
         overlay.addView(Button(this).apply { setText(R.string.profiles); setOnClickListener { toProfiles(false) } })
-        setContentView(FrameLayout(this).apply { addView(web); addView(this@PanelActivity.overlay) })
+        setContentView(FrameLayout(this).apply { addView(web); addView(this@PanelActivity.overlay); fitBars() })
 
         with(web.settings) {
             javaScriptEnabled = true; domStorageEnabled = true; mediaPlaybackRequiresUserGesture = false
@@ -206,7 +206,7 @@ renderTx();}
 // 2) wygląd: niższy obszar wykresu, widmo i wodospad po połowie, duże suwaki w zakładce Poziom
 try{
 var s=document.getElementById("strxAppFix")||document.head.appendChild(document.createElement("style"));s.id="strxAppFix";
-s.textContent="@media (orientation:portrait){.scope{height:22vh!important;min-height:130px!important}}#spec,#wf{flex:1 1 0!important;min-height:0!important}"+
+s.textContent="@media (orientation:portrait){.scope{height:22vh!important;min-height:105px!important}}#spec,#wf{flex:1 1 0!important;min-height:0!important}"+
 ".tabs button{padding:8px 2px;min-width:0}#p-level .lvrow{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}#p-level .lvrow .lbl{font-size:13px;color:var(--txt)}#p-level .lvrow b{color:var(--amber);font-size:14px}#p-level .lvsl{width:100%;height:44px;accent-color:var(--amber);margin:0}";
 }catch(e){}
 // 3) zakładka Poziom (backend 2.2.5)

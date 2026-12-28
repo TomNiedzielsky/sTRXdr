@@ -30,6 +30,7 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, PanelActivity::class.java)); finish(); return
         }
         setContentView(R.layout.activity_main)
+        findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0).fitBars()
         profSel = findViewById(R.id.profSel); name = findViewById(R.id.name); addr = findViewById(R.id.addr); pin = findViewById(R.id.pin)
         status = findViewById(R.id.status); connect = findViewById(R.id.connect); progress = findViewById(R.id.progress); openTs = findViewById(R.id.openTs)
 

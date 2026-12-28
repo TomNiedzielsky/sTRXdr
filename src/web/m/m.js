@@ -268,7 +268,7 @@ setInterval(()=>{if(window.__errs&&__errs.length)document.body.dataset.errs=__er
 // (AC003 → serwer: TuneATU z zabezpieczeniami TX – nadawanie włączone, zgoda na TX z telefonu, potwierdzenie).
 {const w=document.createElement("div");w.className="row atu";w.innerHTML=`<span class="lbl" id="atuL"></span><div class="seg sm" id="atuSeg"><button data-v="1" id="atuOnB"></button><button data-v="0" id="atuOffB"></button></div><button class="btn warn" id="atuTuneB"></button>`;
  const ctl=document.querySelector(".ctlr");if(ctl)ctl.appendChild(w);
- const tx=()=>{$("atuL").textContent=t("atuL");$("atuOnB").textContent=t("atuOn");$("atuOffB").textContent=t("atuOff");$("atuTuneB").textContent="⚡ "+t("atuTune")};tx();
+ const tx=()=>{$("atuL").textContent=t("atuL");$("atuOnB").textContent=t("atuOn");$("atuOffB").textContent=t("atuOff");$("atuTuneB").textContent=t("atuTune")};tx();
  const ot=window.texts;if(typeof texts==="function"){const o=texts;texts=function(){o.apply(this,arguments);tx()}}
  $("atuSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(!rig||!rig.connected){toast(t("noCat"),true);return}send({cmd:"cat",value:"AC00"+b.dataset.v+";"})});
  $("atuTuneB").onclick=()=>{const r=txReason();if(r&&r!==t("noHostTx")){toast(r,true);return}if(!confirm(t("atuQ")))return;send({cmd:"atuTune",confirm:true})};

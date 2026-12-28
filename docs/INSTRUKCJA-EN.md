@@ -1155,7 +1155,7 @@ Every connection from outside this computer requires the **PIN** (a session cook
 
 1. Open the Tailscale address (`…ts.net/` — redirects to `/m/`) → PIN.
 2. Android (Chrome): ⋮ → **Add to Home screen**. iPhone (Safari): Share → **Add to Home Screen**.
-3. Screen: frequency, S-meter, spectrum and waterfall (drag or tap = tune; tapping a spot = tune + mode), tuning knob, step, modes, bands, tabs DX / AUDIO / METERS / LOG / LEVEL, **PTT** (hold). The spectrum takes the upper and the waterfall the lower half of the display.
+3. Screen: frequency (**tap it to type a new one** — `14.250` is MHz, `14250` is kHz — then **OK**), S-meter, spectrum and waterfall (drag or tap = tune; tapping a spot = tune + mode), tuning knob, step, modes, bands, tabs DX / AUDIO / METERS / LOG / LEVEL, **PTT** (hold). The spectrum takes the upper and the waterfall the lower half of the display.
    - **LEVEL** tab: two large full-width sliders — **spectrum level** (moves the picture up and down) and **range** (contrast: the smaller it is, the clearer weak signals become). The spectrum and waterfall stay visible above the sliders, so you see the change at once. The settings are remembered.
 4. **Menu ☰**: interface language (9 languages), light/dark, spectrum smoothing, “default spectrum”, keep the screen on, microphone consent, log out.
 5. **PTT** works from the first press: on the first touch the phone asks for the microphone — allow it. **Transmitting from the phone needs the consents from 19.2.** When you release the button (or lose the link) transmitting ends by itself (watchdog, 16.4). During your own transmission the phone's receive audio is muted (without delaying PTT) and comes back about 0.1 s after you release the button.

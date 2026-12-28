@@ -1155,7 +1155,7 @@ Każde połączenie spoza tego komputera wymaga **PIN-u** (sesja w ciasteczku). 
 
 1. Otwórz adres Tailscale (`…ts.net/` — przekierowuje na `/m/`) → PIN.
 2. Android (Chrome): ⋮ → **Dodaj do ekranu głównego**. iPhone (Safari): Udostępnij → **Do ekranu początkowego**.
-3. Ekran: częstotliwość, S-metr, widmo i wodospad (przeciągnij lub dotknij = strojenie; dotknięcie spotu = strojenie + emisja), pokrętło, krok, emisje, pasma, karty DX / AUDIO / METRY / LOG / POZIOM, **PTT** (trzymaj). Widmo zajmuje górną, a wodospad dolną połowę wykresu.
+3. Ekran: częstotliwość (**dotknij jej, żeby wpisać nową** — `14.250` to MHz, `14250` to kHz — i **OK**), S-metr, widmo i wodospad (przeciągnij lub dotknij = strojenie; dotknięcie spotu = strojenie + emisja), pokrętło, krok, emisje, pasma, karty DX / AUDIO / METRY / LOG / POZIOM, **PTT** (trzymaj). Widmo zajmuje górną, a wodospad dolną połowę wykresu.
    - Karta **POZIOM**: dwa duże suwaki na całą szerokość ekranu — **poziom widma** (przesuwa obraz w górę i w dół) i **zakres** (kontrast: im mniejszy, tym słabsze sygnały są wyraźniejsze). Widmo i wodospad zostają widoczne nad suwakami, więc zmianę widać od razu. Ustawienia są zapamiętywane.
 4. **Menu ☰**: język interfejsu (9 języków), jasny/ciemny, wygładzanie widma, „widmo domyślnie”, nie wygaszaj ekranu, zgoda na mikrofon, wyloguj.
 5. **PTT** działa od pierwszego naciśnięcia: przy pierwszym dotknięciu telefon zapyta o mikrofon — zezwól. **Nadawanie z telefonu wymaga zgód z 19.2.** Przy zwolnieniu przycisku (albo utracie łącza) nadawanie kończy się samo (watchdog, 16.4). Na czas własnego nadawania odsłuch w telefonie jest wyciszany (bez opóźniania PTT) i wraca ok. 0,1 s po puszczeniu przycisku.

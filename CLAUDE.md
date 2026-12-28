@@ -96,9 +96,9 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | UI na PC | `web/index.html`, `web/app.js` (teksty, `esc()`), okienka pytań `web/askdlg.js` (zamiast prompt/confirm – te zatrzymują stronę), `web/panel.js`, `web/v1.js`, `web/radio.js`, `web/smeter.js` |
 | Wyskakujące okna: przesuwanie za pasek tytułu (z przeliczeniem pomniejszenia) i zamykanie kliknięciem obok; miejsce Ustawień `P.setXY`, rozmiar `P.setWH` (`web/look.js`), okno 3D `P.s3XY` | `web/windrag.js` (`winDrag`, `bgClick`); wyjątek: `web/sweepui.js` (wspólny z telefonem); test `testdata/windrag_test.js` |
 | Tłumaczenia | `web/i18n.js` (generowany), teksty PL/EN w `web/app.js` |
-| UI na telefon (PWA) | `web/m/m.js`, `web/m/mapp.js`, `web/m/sw.js` |
+| UI na telefon (PWA) | `web/m/m.js`, `web/m/mapp.js`, `web/m/sw.js`; wpisywanie częstotliwości `web/m/freqin.js` (test `testdata/freqin_test.js`) |
 | Budowanie | `src/build.sh`, `build-linux.sh`, `build-mac.sh`, `pakuj.sh`; instalator `instalator/sTRXdr.nsi`; `linux/`, `mac/` |
-| Android, Android Auto | `android/app` (`RadioService.kt`, `RadioCore.kt`, `PanelActivity.kt`), logika w `android/core` |
+| Android, Android Auto | `android/app` (`RadioService.kt`, `RadioCore.kt`, `PanelActivity.kt`, odsunięcie od pasków systemu `Bars.kt`), logika w `android/core` |
 | Wear OS | `android/wear` |
 | Instrukcje dla użytkownika | `docs/INSTRUKCJA-PL.md`, `docs/INSTRUKCJA-EN.md` |
 | Dokumentacja techniczna | `docs/ARCHITEKTURA.md`, `docs/MAPA-FUNKCJI.md` (CAT/CI-V modeli), `docs/ANALIZA.md` (oś widma), `docs/SCU-LAN10.md` |
