@@ -193,9 +193,10 @@ func globeMine(me globeSt) []globeRep {
 	return out
 }
 
-// handleGlobe: GET /api/globe?v=<wersja>. Stacje w tablicy, zgłoszenia jako [nadaje, odbiera, pasmo, emisja, Hz, sekundy].
+// handleGlobe: GET /api/globe; ?w=<minuty> = tylko świeże zgłoszenia, bez zorzy (kolory pod pasmami, web/bandprop.js). Stacje w tablicy, zgłoszenia jako [nadaje, odbiera, pasmo, emisja, Hz, sekundy].
 func handleGlobe(w http.ResponseWriter, r *http.Request) {
-	spaceWx.touch()
+	win, _ := strconv.Atoi(r.URL.Query().Get("w"))
+	spaceWx.touch(win == 0)
 	reps, ver := globe.List()
 	cf := getConfig()
 	me, hasMe := globeSt{Call: myCall()}, false
@@ -224,6 +225,9 @@ func handleGlobe(w http.ResponseWriter, r *http.Request) {
 	}
 	out := make([][6]any, 0, len(reps))
 	for _, x := range reps {
+		if win > 0 && x.T < time.Now().Add(-time.Duration(win)*time.Minute).UnixMilli() {
+			continue
+		}
 		out = append(out, [6]any{id(x.Dx), id(x.De), x.Band, x.Mode, x.F, x.T / 1000})
 	}
 	m := map[string]any{"v": ver, "now": time.Now().Unix(), "st": sts, "reps": out, "wx": spaceWx.info(), "offline": cf.Net.Offline, "src": cluster.State().Srcs}

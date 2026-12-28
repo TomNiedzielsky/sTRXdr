@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Pogoda kosmiczna dla kuli DX (globe.go): Kp i SFI z NOAA SWPC oraz mapa zorzy OVATION. Pobierane tylko, gdy okno kuli jest otwarte
-// i internet nie jest wyłączony w ustawieniach. Brak danych = pusto (niczego nie zgadujemy). Test: spacewx_test.go.
+// Pogoda kosmiczna dla kuli DX (globe.go): Kp i SFI z NOAA SWPC oraz mapa zorzy OVATION. Kp i SFI pobierane, gdy program jest otwarty
+// (kolory pod pasmami), duża mapa zorzy tylko przy otwartej kuli; nic, gdy internet jest wyłączony w ustawieniach. Brak danych = pusto (niczego nie zgadujemy). Test: spacewx_test.go.
 package main
 
 import (
@@ -34,7 +34,8 @@ type spaceWxSvc struct {
 	mu     sync.Mutex
 	in     wxInfo
 	aurora []byte
-	next   time.Time
+	next   time.Time // Kp i SFI
+	nextAu time.Time // zorza
 	busy   bool
 }
 
@@ -42,18 +43,18 @@ var spaceWx = &spaceWxSvc{in: wxInfo{Kp: -1}}
 
 func (s *spaceWxSvc) info() wxInfo { s.mu.Lock(); defer s.mu.Unlock(); return s.in }
 
-// touch: okno kuli pyta o dane – odśwież w tle, gdy są stare.
-func (s *spaceWxSvc) touch() {
+// touch: okno pyta o dane – odśwież w tle, gdy są stare; au = potrzebna też mapa zorzy (kula).
+func (s *spaceWxSvc) touch(au bool) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if s.busy || getConfig().Net.Offline || time.Now().Before(s.next) {
+	if s.busy || getConfig().Net.Offline || (time.Now().Before(s.next) && !(au && time.Now().After(s.nextAu))) {
 		return
 	}
 	s.busy = true
-	go s.fetch()
+	go s.fetch(au)
 }
 
-func (s *spaceWxSvc) fetch() {
+func (s *spaceWxSvc) fetch(withAu bool) {
 	var kp, sfi float64
 	var au []byte
 	var errs [3]error
@@ -61,7 +62,12 @@ func (s *spaceWxSvc) fetch() {
 	for i, f := range []func() error{
 		func() (e error) { kp, e = wxGet("/products/noaa-planetary-k-index.json", parseKp); return },
 		func() (e error) { sfi, e = wxGet("/json/f107_cm_flux.json", parseSFI); return },
-		func() (e error) { au, e = wxGet("/json/ovation_aurora_latest.json", parseAurora); return },
+		func() (e error) {
+			if withAu {
+				au, e = wxGet("/json/ovation_aurora_latest.json", parseAurora)
+			}
+			return
+		},
 	} {
 		wg.Add(1)
 		go func() { defer wg.Done(); errs[i] = f() }()
@@ -76,6 +82,9 @@ func (s *spaceWxSvc) fetch() {
 		s.next = now.Add(2 * time.Minute)
 		diagf("pogoda kosmiczna: %v", err)
 	}
+	if withAu {
+		s.nextAu = s.next
+	}
 	old := now.Unix()-s.in.T > 3*3600 // starsze niż 3 h nie udają bieżących
 	if errs[0] == nil {
 		s.in.Kp = kp
@@ -87,9 +96,9 @@ func (s *spaceWxSvc) fetch() {
 	} else if old {
 		s.in.SFI = 0
 	}
-	if errs[2] == nil {
+	if errs[2] == nil && withAu {
 		s.aurora, s.in.Aurora = au, now.Unix()
-	} else if old {
+	} else if withAu && old {
 		s.aurora, s.in.Aurora = nil, 0
 	}
 	s.in.Err = ""

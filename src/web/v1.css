@@ -10,6 +10,10 @@ body{padding:5px 5px 12px;gap:5px}
 #vfo{font-size:var(--fA,32px);line-height:32.4px}#vfob{font-size:var(--fB,24px);line-height:32.4px}#lcd .lbl,#lcdB .lbl{white-space:nowrap}#vfo small{line-height:normal}
 .seg.bands{display:grid;grid-template-columns:repeat(6,1fr);border-radius:5px}
 .seg.bands button{padding:2px 0;font-size:11px;border-left:0!important;border-top:1px solid var(--line)}
+/* propagacja pod pasmami (bandprop.js): kreska leży NA przycisku, więc układ się nie zmienia */
+.seg.bands button{position:relative}
+.seg.bands button[data-prop]::after{content:"";position:absolute;left:22%;right:22%;bottom:1px;height:2px;border-radius:2px;background:var(--pr);pointer-events:none}
+.seg.bands [data-prop="3"]{--pr:#3fe06a}.seg.bands [data-prop="2"]{--pr:#ffd23d}.seg.bands [data-prop="1"]{--pr:#ff8a2b}.seg.bands [data-prop="0"]{--pr:#e2404c}
 .seg.bands button:nth-child(-n+6){border-top:0}
 .seg.bands button:not(:nth-child(6n+1)){border-left:1px solid var(--line)!important}
 .vrow{display:flex;align-items:center;gap:5px;flex-wrap:wrap}

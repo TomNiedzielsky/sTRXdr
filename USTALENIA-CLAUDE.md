@@ -64,7 +64,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **STAN 28.12 wieczór – TU ZACZNIJ:** Tomek testuje 3.5.1 (lista w PDF). W kodzie na gałęzi roboczej, po budowie 3.5.1: punkty 7–9 listy „DO 3.6”. Niczego nie budować bez jego słowa.
+- **STAN 28.12 wieczór – TU ZACZNIJ:** Tomek testuje 3.5.1 (lista w PDF). W kodzie na gałęzi roboczej, po budowie 3.5.1: punkty 7–10 listy „DO 3.6”. Niczego nie budować bez jego słowa.
   **Przed 3.6:** (1) wyniki prób Tomka i poprawki; (2) jego decyzja, które opcje kuli DX zostają; (3) pytanie o nowe kawy; (4) budowa na wszystkie systemy i publikacja, na jego słowo; (5) post na FB o 3.6 PL/EN (zaproponowany; „Spot” chwalić dopiero po próbie na prawdziwym klastrze).
   **Czekamy na:** Pawła 161OS222 (czy CAT łączy się sam po restarcie Windows, gdy zaznaczy ptaszek i kliknie „Połącz CAT”), Fabia IS0FVE (instalacja 3.5.0 z IC-7300), Jaya KI5VIR (płytka ESP32 z FTDX10). Odpowiedzi do Fabia i Jaya przygotowane w czacie 28.12.
   **Po 3.6:** podgląd dźwięku (najpierw pokazać Tomkowi obrazek); wyciszanie Fabia od siły sygnału (zaproponowane odłożenie, Tomek nie potwierdził; u niego sąsiad daje +60, więc tylko jako opcja domyślnie wyłączona, z napisem i przyciskiem przywracania).
@@ -92,6 +92,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
      Do zrobienia przez niego: zaznaczyć ptaszek, kliknąć „Połącz CAT” w Ustawieniach, zrestartować Windows. Czekamy na potwierdzenie.
   8. **PO budowie 3.5.1** (zgoda Tomka 28.12): na kuli DX podwójne kliknięcie stacji od razu przestraja radio na jej ostatnią częstotliwość i emisję (`gTx` w `globe-core.js`); jedno kliknięcie nadal pokazuje kartę. Do komentarza spotu nazwy programu nie dopisywać (Tomek).
   9. **PO budowie 3.5.1** (ze zrzutu 161OS222, zgoda Tomka 28.12): na telefonie ten sam komunikat pokazuje się tylko raz, nie układa się w stos (`toast` w `web/m/m.js`, test `testdata/mtoast_test.js`). Nowy APK niepotrzebny, stronę podaje komputer. Na prawdziwym telefonie niesprawdzone.
+  10. **PO budowie 3.5.1** (prośba Tomka 28.12): kolorowe kreski propagacji na przyciskach pasm VFO-A i VFO-B, z naszego lokatora (`web/bandprop.js`); leżą na przycisku, układ bez zmian. Kp i SFI z NOAA pobierane teraz zawsze, gdy program jest otwarty (mapa zorzy tylko przy kuli).
 - **Stan 28.12 przed wydaniem 3.5:** czekaliśmy na próby 3.4.2. Instalator jest u Tomka (`5. Wersje testowe\3.4.2` i Dysk).
   **161OS222** (FTDX10 + ESP32-S3 DX10 Console, płytka na COM12, CAT na COM18) dostaje instalator od Tomka i sprawdza: (1) widmo rusza po wybraniu płytki i portu, (2) wraca po ponownym uruchomieniu programu, (3) skala idzie za SPAN, (4) CENTER i FIX. Nie wiadomo jeszcze, czy zgadza się na 5 ramek nagrania w publicznym kodzie.
   **28.12: 161OS222 potwierdził 3.4.2 na żywym FTDX10, płytce i Windows:** widmo rusza i wraca po restarcie programu, skala idzie za SPAN, tryby działają (film na YouTube, Claude go nie widział: sieć sesji blokuje). Punkty 1–4 załatwione; została tylko zgoda na 5 ramek nagrania w publicznym kodzie.

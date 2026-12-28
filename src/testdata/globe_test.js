@@ -26,6 +26,15 @@ assert.strictEqual(G.gBest(c, [ix("80m"), ix("15m")]), ix("80m"), "najlepsze z w
 assert.strictEqual(G.gCalc(reps, { ...o, mode: "0" }, now)[ix("20m")].n, 1, "filtr emisji");
 assert.strictEqual(reps.filter(s => G.gOk(s, { ...o, who: "me" }, now)).length, 1, "tylko mój znak");
 assert.strictEqual(G.gParse({ st: [], reps: [] }).q, null, "bez lokatora działa");
+// 80 m w dzień: słabo (bliskie łączności), nie „zamknięte”
+assert.deepStrictEqual([G.gForecast(3.5, 160, 2, 30), G.gForecast(1.8, 160, 2, 30)], [1, 0]);
+// cała droga od odpowiedzi serwera do oceny: liczą się zgłoszenia wszystkich z okolicy, nie tylko mój znak
+{ const l = G.gLevels({ ...j, now, wx: { sfi: 0, kp: -1 } }, 30); assert.deepStrictEqual([l[ix("20m")], l[ix("80m")], l[ix("15m")]], [{ l: 2, n: 2, far: 2 }, { l: 1, n: 1, far: 0 }, { l: null, n: 0, far: 0 }]);
+  assert.strictEqual(G.gLevels({ st: [], reps: [], now, wx: {} }, 30), null, "bez lokatora nie ma kresek"); }
+// kreski pod pasmami: zgłoszenia przed prognozą, sama prognoza najwyżej „średnio”, brak danych = brak kreski
+{ const x = (n, far) => ({ n, far }), L = G.gLevel;
+  assert.deepStrictEqual([L(x(0, 0), 0), L(x(0, 0), 1), L(x(0, 0), 3), L(x(0, 0), null)], [0, 1, 2, null]);
+  assert.deepStrictEqual([L(x(1, 0), 0), L(x(1, 1), 0), L(x(3, 3), 0), L(x(12, 0), null), L(x(1, 0), 3)], [1, 2, 3, 3, 2]); }
 const p = G.gPetal(q, c[ix("20m")].f); assert.ok(Math.max(...p) > 1.5 && Math.min(...p) < 0.3, "zasięg w kierunku stacji");
 // podwójne kliknięcie: najnowsza częstotliwość i emisja stacji
 { const A = {}, B = {}, s = (a, b, m, f, t) => ({ a, z: { c: "Z" + t }, b, m, f, t }), l = [s(A, 1, 0, 14025000, 10), s(A, 2, 1, 21250000, 50), s(A, 1, 0, 14030000, 90), s(B, 3, 2, 7074000, 99)];

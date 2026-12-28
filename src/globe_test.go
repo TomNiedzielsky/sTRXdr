@@ -55,6 +55,15 @@ func TestGlobeReports(t *testing.T) {
 	if err := json.Unmarshal(w.Body.Bytes(), &j); err != nil || len(j.Reps) != 2 || len(j.St) != 3 {
 		t.Fatalf("%v %s", err, w.Body)
 	}
+	o.Spotter, o.Time = "G4AAA", now-int64(time.Hour/time.Millisecond)
+	globe.add(o)
+	for q, n := range map[string]int{"/api/globe": 3, "/api/globe?w=30": 2} { // kreski pod pasmami biorą tylko świeże
+		w = httptest.NewRecorder()
+		handleGlobe(w, httptest.NewRequest("GET", q, nil))
+		if json.Unmarshal(w.Body.Bytes(), &j); len(j.Reps) != n {
+			t.Fatalf("%s: %d zgłoszeń, ma być %d", q, len(j.Reps), n)
+		}
+	}
 	for i := 0; i < globeMax+900; i++ {
 		globe.add(s(fmt.Sprintf("K1%c%c%c", 'A'+i%26, 'A'+i/26%26, 'A'+i/676%26), "SP9PG"))
 	}
@@ -117,7 +126,11 @@ func TestSpaceWx(t *testing.T) {
 	noaaBase = srv.URL
 	defer func() { noaaBase = old }()
 	s := &spaceWxSvc{in: wxInfo{Kp: -1}}
-	s.fetch()
+	s.fetch(false)
+	if i := s.info(); i.Kp != 5 || i.Aurora != 0 || !s.nextAu.IsZero() {
+		t.Fatalf("kolory pod pasmami nie pobierają zorzy: %+v", i)
+	}
+	s.fetch(true)
 	if i := s.info(); i.Kp != 5 || i.SFI != 0 || i.Aurora == 0 || i.Err == "" || s.aurora[(65+90)*360+20] != 77 {
 		t.Fatalf("%+v", i)
 	}
