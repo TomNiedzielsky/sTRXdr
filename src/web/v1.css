@@ -312,7 +312,7 @@ header{padding:9px 12px;min-height:56px;align-items:center} /* 2.0.0 p.8: wyższ
 .fwbody [hidden]{display:none!important}
 .trcfg[hidden]{display:none}
 .cwmsg small.tro{margin-top:3px;font-style:italic;opacity:.85}
-#d-sp>b{color:var(--amber)}
+#d-sp>b{font-size:11.5px} /* nagłówek jak podpisy sąsiednich filtrów: mały, bez koloru (Tomek 28.12) */
 /* 2.2.0 (t632): plakietka stylu S-metra + Problemy i rozwiązania */
 .smeter2{position:relative}
 .smbadge{position:absolute;top:4px;left:50%;transform:translateX(-50%);padding:2px 9px;border-radius:9px;background:rgba(0,0,0,.72);color:#f2f2f2;font:600 11px "Segoe UI",Arial,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s;z-index:2}
