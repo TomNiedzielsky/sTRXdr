@@ -17,6 +17,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
@@ -178,12 +183,15 @@ class WearActivity : ComponentActivity() {
         Text(t, color = Amber, fontSize = 26.sp, modifier = Modifier.padding(horizontal = 4.dp).pointerInput(Unit) { detectTapGestures(onTap = { onClick() }) })
     }
 
+    /** Płynny pasek (3.6): stan przychodzi najwyżej 5 razy na sekundę, więc pasek dojeżdża do nowej wartości – w górę szybciej, w dół łagodniej.
+     *  Ruch czytany dopiero przy rysowaniu (drawBehind), bez układania ekranu od nowa – oszczędza baterię. */
     @Composable
     private fun SMeter(v: Int) {
-        val f = (v.coerceIn(0, 255) / 255f)
-        Box(Modifier.padding(top = 3.dp).width(120.dp).height(7.dp).clip(RoundedCornerShape(3.dp)).background(Color(0xFF111214)).border(1.dp, Color(0xFF2B2D31), RoundedCornerShape(3.dp))) {
-            Box(Modifier.fillMaxHeight().fillMaxWidth(f).background(Brush.horizontalGradient(listOf(Green, Amber, Red))))
-        }
+        val f = v.coerceIn(0, 255) / 255f
+        val shown = remember { Animatable(f) }
+        LaunchedEffect(f) { shown.animateTo(f, tween(if (f > shown.value) 140 else 320, easing = LinearOutSlowInEasing)) }
+        Box(Modifier.padding(top = 3.dp).width(120.dp).height(7.dp).clip(RoundedCornerShape(3.dp)).background(Color(0xFF111214)).border(1.dp, Color(0xFF2B2D31), RoundedCornerShape(3.dp))
+            .drawBehind { drawRect(Brush.horizontalGradient(listOf(Green, Amber, Red)), size = Size(size.width * shown.value, size.height)) })
     }
 
     @Composable

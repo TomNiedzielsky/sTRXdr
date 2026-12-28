@@ -391,6 +391,9 @@ func loadConfig() {
 	} else if os.IsNotExist(err) {
 		c.RadioAsk = true
 	}
+	if cfgCopyApply(&c) { // wczytana kopia ustawień (cfgcopy.go)
+		defer func() { setConfig(func(*Config) {}) }()
+	}
 	// 2.0.0: instalator nie pyta o radio – radio wybiera się w Ustawienia → Radio (otwierane przy pierwszym uruchomieniu)
 	if !c.V2 {
 		migrateV2(&c)
