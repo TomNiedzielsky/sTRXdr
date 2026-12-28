@@ -81,6 +81,15 @@ func TestWeatherAuto(t *testing.T) {
 	}
 }
 
+func TestSetKeepJS(t *testing.T) {
+	if _, err := exec.LookPath("node"); err != nil {
+		t.Skip("brak node")
+	}
+	if b, err := exec.Command("node", "testdata/setkeep_test.js").CombinedOutput(); err != nil {
+		t.Fatalf("%v\n%s", err, b)
+	}
+}
+
 func TestWeatherJS(t *testing.T) {
 	if _, err := exec.LookPath("node"); err != nil {
 		t.Skip("brak node")

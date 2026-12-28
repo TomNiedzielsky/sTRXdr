@@ -718,7 +718,7 @@ function connect(){
   ws=new WebSocket(`${location.protocol==="https:"?"wss":"ws"}://${location.host}/ws`);ws.binaryType="arraybuffer";
   ws.onopen=()=>{connected=true;renderStatus();window.onWsOpen&&window.onWsOpen()};
   ws.onmessage=e=>{if(typeof e.data!=="string"){const t=new Uint8Array(e.data,0,1)[0];if(t===2)onFrame(e.data);else window.onBin&&window.onBin(t,e.data);return}
-    const m=JSON.parse(e.data);
+    const m=JSON.parse(e.data),kept=m.type==="config"&&window.setKeep&&setKeep(); // setkeep.js: niezapisane pola Ustawień
     window.onMsg&&window.onMsg(m);
     switch(m.type){
       case "status":status=m;{const r=m.rig||{};SMV.feed(r.sm,r.po,r.tx>0||r.radioTx)}renderStatus();window.onStatus&&window.onStatus(m);break;
@@ -728,7 +728,8 @@ function connect(){
       case "ports":fillPorts(m.ports);break;
       case "config":applyConfig(m.config);break;
       case "toast":{const Lx=L();const err=/err|needed|only|lost|confirm/.test(m.code);let tt=Lx[m.code]||m.code;tt=tt.includes("{l}")?tt.replace("{l}",m.detail||"4"):tt.includes("{p}")?tt.split("{p}").join(m.detail||"?"):tt+(m.detail?" "+m.detail:"");showToast(tt,err);if(m.code==="cat_ok")modal.classList.remove("on");break}
-    }};
+    }
+    kept&&kept()};
   ws.onclose=()=>{connected=false;ws=null;renderStatus();window.onWsClose&&window.onWsClose();setTimeout(connect,1500)};
 }
 readCss(); buildLUT(); applyLang(); requestAnimationFrame(loop);
