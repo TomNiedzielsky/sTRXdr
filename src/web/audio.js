@@ -55,6 +55,12 @@ const S710A = (() => {
     const c = (list || []).find(d => d.deviceId && isRadioCodec(d.label));
     return c ? c.deviceId : "";
   }
+  // Odbiór do przełączenia na kartę radia (zgłoszenie Tomka 28.12.2026): program włączony przed radiem bierze domyślny mikrofon komputera,
+  // a po wyłączeniu i włączeniu radia trzyma zamknięte już wejście. want = karta do odbioru z bieżącej listy ("" = radia nie widać, nic nie rób).
+  function rxStale(rx, want) {
+    if (!rx || rx.silent || !want) return false;
+    return rx.inDev !== want || (!!rx.stream && rx.stream.getTracks().some(t => t.readyState === "ended"));
+  }
   // Źródła z prawdziwego radia (FT-710 FT4222, IC-7300 CI-V, SDR, sweep, brak widma) to nie DEMO.
   // Tylko „replay” (zrzut z pliku) nie bierze audio z USB radia; radio/sweep/sdr/none/icscope – tak.
   function isSimSource(source) { return source === "replay"; }
@@ -110,7 +116,7 @@ const S710A = (() => {
     for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, f32[i])) * 32767, true);
     return b;
   }
-  return { decodeFrame, encodeFrame, listDevices, isRadioCodec, pickDev, isSimSource, txAudioPlan, txGates, rxOutSafe, wavEncode, lin2ulaw, radioOut, txOutCheck };
+  return { decodeFrame, encodeFrame, listDevices, isRadioCodec, pickDev, rxStale, isSimSource, txAudioPlan, txGates, rxOutSafe, wavEncode, lin2ulaw, radioOut, txOutCheck };
 })();
 
 // =====================================================================
@@ -145,7 +151,7 @@ class S710Host {
         else if (m.t === "ready") { this.rnn = m.rnn; this.h.onState && this.h.onState(); }
         else if (m.t === "err") this.h.toast(m.m, true);
       };
-      this.rx = { ctx, node, stream, src, sink };
+      this.rx = { ctx, node, stream, src, sink, inDev: opts.inDev || "", silent: !!opts.silent };
       this.setDSP(Object.assign({}, opts.dsp));
       if (ctx.state === "suspended") { try { await ctx.resume(); } catch (e) { } }
       this.state.rx = ctx.state === "running" ? "on" : "suspended"; this.state.err = "";

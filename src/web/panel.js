@@ -214,6 +214,9 @@ async function startRx(){if(MODV)return; // 3.1.0: okno modułu bez audio
   {const r=S710A.rxOutSafe(devs.outputs,P.aOut,host.tx?host.tx.outDev:P.txOut);if(r.warn){outDev=r.dev;showToast(lx(r.warn==="loop"?"rxLoop":"rxLoopMoved"),true)}}
   await host.startRX({silent,inDev,outDev,dsp:dspParams()});
 }
+// po zmianie listy kart: odbiór sam przechodzi na kartę radia włączonego później; odbioru zatrzymanego ręcznie nie rusza
+async function rxFollow(){await host._rxq; // trwający start mógł wybrać kartę ze starej listy
+  if(S710A.rxStale(host.rx,pickDev(devs.inputs,P.aIn))||(!host.rx&&P.aAuto&&host.state.rx==="error"))await startRx()}
 async function refreshDevices(ask){try{devs=await S710A.listDevices(ask)}catch(e){devs={inputs:[],outputs:[]}}remapDevIds();fillDevSelects()}
 // t567–t570: Chrome na Windows potrafi zmienić deviceId (np. po zgodzie na mikrofon / devicechange). Zapamiętujemy etykietę i groupId
 // wybranego urządzenia (P.<klucz>Dev) i gdy zapisane id zniknie z listy, odnajdujemy to samo urządzenie po etykiecie – wybór nie wraca do „(brak)”.
@@ -645,7 +648,7 @@ refreshDevices(false).then(async()=>{if(P.aAuto&&status)await startRx();await ap
 if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener){
   // 2.0.0: devicechange z opóźnieniem 1 s; tor TX restartowany tylko, gdy lista urządzeń naprawdę się zmieniła
   let dcT=0;const devSig=()=>JSON.stringify([devs.inputs,devs.outputs].map(l=>(l||[]).map(d=>d.deviceId+"|"+d.label)));
-  navigator.mediaDevices.addEventListener("devicechange",()=>{clearTimeout(dcT);dcT=setTimeout(async()=>{const a=devSig();await refreshDevices(false);if(devSig()!==a)applyTxAudio({force:true})},1000)})}
+  navigator.mediaDevices.addEventListener("devicechange",()=>{clearTimeout(dcT);dcT=setTimeout(async()=>{const a=devSig();await refreshDevices(false);if(devSig()!==a){await rxFollow();applyTxAudio({force:true})}},1000)})}
 window.applyTxAudio=applyTxAudio;
 // 1.1.0: odświeżenie treści zależnych od języka po przełączeniu PL/ENG
 langHooks.push(()=>{if(widthMd!==""){const m=widthMd,v=$("widthSel").value;widthMd="";fillWidth(m);$("widthSel").value=v}},
