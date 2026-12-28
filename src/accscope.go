@@ -110,7 +110,7 @@ func accNextHub(buf []byte) (frame, rest []byte) {
 	}
 }
 
-// accNextDX10: AA 55, długość LE (00 10 = 4096), dane. Bez sumy kontrolnej; opis od użytkownika płytki (28.12.2026).
+// accNextDX10: AA 55, długość LE (00 10 = 4096), dane. Bez sumy kontrolnej; sprawdzone na nagraniu z płytki (testdata/acc/dx10con-…).
 func accNextDX10(buf []byte) (frame, rest []byte) {
 	hdr := []byte{0xAA, 0x55, FrameSize & 0xFF, FrameSize >> 8}
 	i := bytes.Index(buf, hdr)
@@ -144,7 +144,6 @@ func accNextRP(buf []byte) (frame, rest []byte) {
 // accLayout: gdzie w ramce leży widmo i strojenie jednego odbiornika (numery bajtów).
 type accLayout struct {
 	bins, mode, span, vfo, left int
-	span2                       int                               // drugie miejsce spanu (0 = brak): ważniejsze, gdy niezerowe
 	op                          int                               // emisja: numer jak OpModeNames (0 = nieznane miejsce)
 	center                      byte                              // numer trybu CENTER w dwóch górnych bitach bajtu span
 	same                        func(raw []byte, vfo uint32) bool // druga kopia VFO w ramce – sprawdza, czy to to radio
@@ -160,33 +159,21 @@ func accBCD(at int) func([]byte, uint32) bool {
 
 // accRadios: radia z widmem na gnieździe ACC → odbiorniki [MAIN, SUB]. FT-710 nie ma tego gniazda (widmo idzie po USB).
 var accRadios = map[string][]accLayout{
-	"ftdx10": {{0, 2917, 3030, 3038, 3046, 0, 2960, 0, func(raw []byte, vfo uint32) bool {
+	"ftdx10": {{0, 2917, 3030, 3038, 3046, 2960, 0, func(raw []byte, vfo uint32) bool {
 		return binary.BigEndian.Uint32(raw[3042:]) == vfo
 	}}},
-	"ftdx101d": {{0, 2917, 3062, 3068, 3076, 0, 0, 1, accBCD(2961)}, {850, 2918, 3084, 3094, 3098, 0, 0, 1, accBCD(3009)}},
+	"ftdx101d": {{0, 2917, 3062, 3068, 3076, 0, 1, accBCD(2961)}, {850, 2918, 3084, 3094, 3098, 0, 1, accBCD(3009)}},
 }
 
 func accModel(id string) bool { return len(accRadios[id]) > 0 }
 
 // accRx: odbiornik, którego widmo pokazuje okno (FTDX101D: przyciski MAIN/SUB).
-func accRx(model, board string) accLayout {
-	rx := accRadios[model]
-	l := rx[0]
-	if len(rx) > 1 && rxSub.Load() {
-		l = rx[1]
+func accRx(model string) accLayout {
+	l := accRadios[model]
+	if len(l) > 1 && rxSub.Load() {
+		return l[1]
 	}
-	if model == "ftdx10" && board == "dx10con" {
-		l.span2 = DataOffset + 62 // tak odczytał to użytkownik płytki DX10 Console; w innych nagraniach FTDX10 jest tu 0
-	}
-	return l
-}
-
-// spanByCAT: gdy oba miejsca spanu się różnią, a radio podaje przez CAT ten z l.span, drugie miejsce nie jest spanem.
-func (l accLayout) spanByCAT(raw []byte, ss05 string) accLayout {
-	if len(ss05) >= 5 && len(raw) == FrameSize && raw[l.span]&0x0F == ss05[4]-'0' {
-		l.span2 = 0
-	}
-	return l
+	return l[0]
 }
 
 // parseAccFrame: ramka z gniazda ACC. Częstotliwości w Hz (BE); widmo i oś jak w FT-710 (oś przelicza Hub.Frame).
@@ -196,9 +183,6 @@ func parseAccFrame(raw []byte, l accLayout) (*Frame, error) {
 	}
 	be := func(i int) uint32 { return binary.BigEndian.Uint32(raw[i:]) }
 	vfo, idx, mode := be(l.vfo), int(raw[l.span]&0x0F), raw[l.mode]
-	if l.span2 > 0 && raw[l.span2]&0x0F != 0 {
-		idx = int(raw[l.span2] & 0x0F)
-	}
 	if vfo == 0 || vfo > 500_000_000 || !l.same(raw, vfo) || idx >= len(SpanHz) || mode > 11 {
 		return nil, errors.New("to nie jest ramka wybranego radia")
 	}
@@ -244,20 +228,9 @@ func accPortErr(port string, c Config, det []portInfo) string {
 	return ""
 }
 
-// accRTS: DX10 Console – obie linie włączone, jak w programie, z którym płytka działała u użytkownika.
-// Tylko na własnym USB układu Espressif: na innym porcie RTS mógłby włączyć nadawanie.
-func accRTS(board, port string, det []portInfo) bool {
-	for _, p := range det {
-		if board == "dx10con" && strings.EqualFold(port, p.Name) && strings.EqualFold(p.VID, "303A") {
-			return true
-		}
-	}
-	return false
-}
-
-func accOpen(port string, dtr, rts bool) (serial.Port, error) {
+func accOpen(port string, dtr bool) (serial.Port, error) {
 	mode := &serial.Mode{BaudRate: 115200, DataBits: 8, StopBits: serial.OneStopBit,
-		InitialStatusBits: &serial.ModemOutputBits{RTS: rts, DTR: dtr}}
+		InitialStatusBits: &serial.ModemOutputBits{RTS: false, DTR: dtr}}
 	p, err := serial.Open(port, mode)
 	if err != nil && strings.Contains(err.Error(), "modem bits") {
 		mode.InitialStatusBits = nil
@@ -288,15 +261,15 @@ func (AccSource) Run(stop <-chan struct{}, h *Hub) {
 			}
 			continue
 		}
-		a, det := cf.Radio.Acc, listPortInfo()
-		if code := accPortErr(a.Port, cf, det); code != "" {
+		a := cf.Radio.Acc
+		if code := accPortErr(a.Port, cf, listPortInfo()); code != "" {
 			h.SetState("wait", code, a.Port)
-		} else if p, err := accOpen(a.Port, accBoards[a.Board].dtr, accRTS(a.Board, a.Port, det)); err != nil {
+		} else if p, err := accOpen(a.Port, accBoards[a.Board].dtr); err != nil {
 			h.SetState("wait", "acc_open", a.Port+": "+err.Error())
 		} else {
 			log.Printf("widmo ACC: płytka %s, port %s", a.Board, a.Port)
 			h.SetState("wait", "acc", a.Port)
-			err := accRead(stop, h, p, a.Board, cf.Radio.Model)
+			err := accRead(stop, h, p, accBoards[a.Board], cf.Radio.Model)
 			p.Close()
 			if err == nil {
 				return // zatrzymane przez użytkownika
@@ -310,8 +283,7 @@ func (AccSource) Run(stop <-chan struct{}, h *Hub) {
 }
 
 // accRead: czyta ramki do zatrzymania (nil) albo błędu portu (np. płytka odłączona).
-func accRead(stop <-chan struct{}, h *Hub, p serial.Port, board, model string) error {
-	b := accBoards[board]
+func accRead(stop <-chan struct{}, h *Hub, p serial.Port, b accBoard, model string) error {
 	const quiet = 4 * time.Second
 	var buf []byte
 	chunk := make([]byte, 16384)
@@ -334,10 +306,10 @@ func accRead(stop <-chan struct{}, h *Hub, p serial.Port, board, model string) e
 				buf = append(buf[:0:0], rest...)
 				break
 			}
-			st := rigState()
-			if f, err := parseAccFrame(raw, accRx(model, board).spanByCAT(raw, st.X["SS05"])); err != nil {
+			if f, err := parseAccFrame(raw, accRx(model)); err != nil {
 				h.Count("sync")
 			} else {
+				st := rigState()
 				f.VFOB = st.FB
 				if st.SM >= 0 {
 					f.SMeter = byte(st.SM)

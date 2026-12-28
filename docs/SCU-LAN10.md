@@ -18,7 +18,7 @@ niezwiązany szablon Next.js); punktem wyjścia były dwa otwarte opisy (oba MIT
 
 ## Jak działa `accscope.go`
 - Źródło widma `acc` (Ustawienia → Radio, radia z tabeli `accRadios`: FTDX10, FTDX101D), `radio.acc` = płytka i port. Cztery formaty: `mm5agm`, `hub`, `dx10con`, `rp2040`.
-- RTS niski (wyjątek: `dx10con` na porcie Espressif 303A); DTR niski dla `mm5agm` (inaczej reset płytki), wysoki dla `hub`, `dx10con` i `rp2040` (RP2040 bez DTR nie wysyła).
+- RTS zawsze niski; DTR niski dla `mm5agm` (inaczej reset płytki), wysoki dla `hub`, `dx10con` i `rp2040` (RP2040 bez DTR nie wysyła).
 - Portów radia (CAT, CW, każdy CP210x) nie otwiera nigdy: zmiana RTS/DTR mogłaby włączyć nadawanie.
 - Oś jak w FT-710 (0,93): autor zmierzył 790 z 850 punktów w spanie; nośna 864 kHz z nagrania wypada na 864 kHz (`TestAccAxis`).
 - FTDX101: MAIN (VFO 3068, span 3062, brzeg 3076), SUB (widmo od 850, VFO 3094, span 3084, brzeg 3098); 1 = CENTER, 0 = CURSOR, 2 = FIX. Nagrania z FTdx101MP; wersja D ma mieć to samo.
@@ -35,8 +35,7 @@ niezwiązany szablon Next.js); punktem wyjścia były dwa otwarte opisy (oba MIT
 - Dane po USB: nagłówek `YA`, typ `F`/`T`, znaczniki, długość LE, numer LE, potem ramka 4096 B, 25/s. Port otwierać z DTR i RTS w stanie niskim (inaczej płytka się resetuje).
 - FTDX10: widmo 0–849 (odwrócone: 255 − bajt), span i tryb w bajcie 3030, VFO 3038 (BE), lewy brzeg 3046 (BE). Brak znacznika końca `FF 01 EE 01`, więc `ParseFrame` z FT-710 się nie nada – potrzebny osobny, mały parser. FTDX101 ma inne położenia (VFO 3068, span 3062).
 - W repozytorium są nagrania z dwóch prawdziwych FTDX10 (`captures/ftdx10`); odczytane próbnie 27.12: VFO, span i 850 punktów zgodne z opisem. Da się na nich pisać testy bez radia.
-- Inne mostki mają inny format USB: SLTPLAN/FTDX10_WF_HUB (`66 CC FF`, długość BE, XOR), rysiekuk/FTDX10_RP2040_SPI_USB (gołe 4096 B). DX10 Console (dx10console.pl): `AA 55`, długość LE (`00 10`), 4096 B bez stopki – wg opisu użytkownika z 28.12.2026,
-  bez nagrania. VFO w tym samym bajcie co u nas (2900+138). Span podaje on w 2900+62, w naszych nagraniach jest tam 0,
-  a span siedzi w 2900+130 – program dla tej płytki bierze 2900+62, a gdy jest tam 0, 2900+130; do sprawdzenia na nagraniu.
+- Inne mostki mają inny format USB: SLTPLAN/FTDX10_WF_HUB (`66 CC FF`, długość BE, XOR), rysiekuk/FTDX10_RP2040_SPI_USB (gołe 4096 B). DX10 Console (dx10console.pl): `AA 55`, długość LE (`00 10`), 4096 B bez stopki, między ramkami wiersze dziennika płytki.
+  Sprawdzone na nagraniu z płytki (143 ramki, 28.12.2026): układ ramki jak w innych nagraniach FTDX10, span w 2900+130. Bajt 2900+62 to nie span (w nagraniu ze 100 kHz z innej płytki jest tam 0).
   Strona autora (czytana 28.12, firmware 4.0.0 r26) formatu nie podaje; płytka ESP32-S3-DevKitC-1 N16R8, gniazdo „USB”, nie „UART”; ok. 25 ramek/s.
 - Źródła podają różny tryb SPI (SLTPLAN: 1, MM5AGM: 2); to sprawa programu płytki, nie sTRXdr.

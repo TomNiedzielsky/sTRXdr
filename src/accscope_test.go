@@ -259,19 +259,6 @@ func TestAccPortGuard(t *testing.T) {
 	}
 }
 
-// RTS tylko dla płytki DX10 Console na własnym USB układu Espressif.
-func TestAccRTS(t *testing.T) {
-	det := []portInfo{{Name: "COM12", VID: "303a"}, {Name: "COM7", VID: "1A86"}}
-	for _, c := range []struct {
-		board, port string
-		want        bool
-	}{{"dx10con", "com12", true}, {"dx10con", "COM7", false}, {"dx10con", "COM3", false}, {"mm5agm", "COM12", false}, {"hub", "COM12", false}} {
-		if got := accRTS(c.board, c.port, det); got != c.want {
-			t.Errorf("%s %s: %v", c.board, c.port, got)
-		}
-	}
-}
-
 func TestAccScopeModels(t *testing.T) {
 	c := defaultConfig()
 	c.Radio.Model, c.Radio.Scope, c.Radio.Acc.Board = "ftdx10", "acc", "nieznana"
@@ -369,35 +356,35 @@ func TestAccMM5Header(t *testing.T) {
 	}
 }
 
-// Płytka DX10 Console: SPAN z bajtu 2900+62 (0x06 = 100 kHz), a gdy jest tam 0 – z miejsca jak w innych płytkach.
-func TestAccSpanDX10Console(t *testing.T) {
-	_, fr := accFixture(t, "ftdx10-14074-20k")
-	raw := append([]byte(nil), fr[0]...)
-	span := func(board string) uint32 {
-		f, err := parseAccFrame(raw, accRx("ftdx10", board))
+// Prawdziwe nagranie z płytki DX10 Console (ESP32-S3, FTDX10, 26,405 MHz USB, 100 kHz): koniec tekstu startowego,
+// ramki i wiersz dziennika między nimi. Stacja SSB musi wypaść tuż nad VFO, w paśmie 0,1–3,7 kHz.
+func TestAccDX10ConsoleRecording(t *testing.T) {
+	in, err := os.ReadFile("testdata/acc/dx10con-26405-100k.bin")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, step := range []int{1, 777, 1 << 20} {
+		if got := accSplit("dx10con", in, step); len(got) != 5 {
+			t.Fatalf("po %d B: %d ramek, chcę 5", step, len(got))
+		}
+	}
+	for i, raw := range accSplit("dx10con", in, 4096) {
+		f, err := parseAccFrame(raw, accRx("ftdx10"))
 		if err != nil {
-			t.Fatal(board, err)
+			t.Fatal(i, err)
 		}
-		if f.EndHz-f.StartHz != f.SpanHz || f.StartHz+f.SpanHz/2 != 14074000 {
-			t.Fatal(board, f.StartHz, f.EndHz)
+		if f.VFOA != 26405000 || f.SpanHz != 100000 || f.StartHz != 26355000 || f.Family != FamCenter || f.OpModeName() != "USB" {
+			t.Fatalf("ramka %d: VFO %d span %d od %d fam %d %s", i, f.VFOA, f.SpanHz, f.StartHz, f.Family, f.OpModeName())
 		}
-		return f.SpanHz
-	}
-	if a, b := span("dx10con"), span("mm5agm"); a != 20000 || b != 20000 {
-		t.Fatal("bajt 62 = 0:", a, b)
-	}
-	raw[DataOffset+62] = 0x06
-	if a, b := span("dx10con"), span("mm5agm"); a != 100000 || b != 20000 {
-		t.Fatal("bajt 62 = 6:", a, b)
-	}
-	// radio podaje SPAN przez CAT: zgodny z naszym miejscem → nasze; inny albo brak CAT → miejsce z opisu płytki
-	for ss, want := range map[string]uint32{"SS0540000": 20000, "SS0560000": 100000, "": 100000} {
-		f, err := parseAccFrame(raw, accRx("ftdx10", "dx10con").spanByCAT(raw, ss))
-		if err != nil || f.SpanHz != want {
-			t.Fatal("CAT", ss, f, err)
+		applyAxisK(f)
+		k := 0
+		for j, v := range f.Bins {
+			if v > f.Bins[k] {
+				k = j
+			}
 		}
-	}
-	if accRx("ftdx101d", "dx10con").span2 != 0 {
-		t.Fatal("FTDX101: w tym miejscu jest VFO, nie span")
+		if hz := float64(f.StartHz) + (float64(k)+0.5)*float64(f.EndHz-f.StartHz)/WFSize - 26405000; hz < 100 || hz > 3700 {
+			t.Fatalf("ramka %d: najsilniejszy sygnał %.0f Hz od VFO", i, hz)
+		}
 	}
 }
