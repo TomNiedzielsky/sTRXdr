@@ -66,10 +66,21 @@ func startRadio101(t *testing.T) *radio101 {
 	if err != nil {
 		t.Fatal(err)
 	}
+	oldDone, done := onCatConnected, make(chan struct{}, 1)
+	onCatConnected = func() { done <- struct{}{} } // wołane po skończonej kopii ustawień
 	if err := cat.attach(&hamlibPort{conn: c}, "TEST101", 38400, 1, false, false); err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { cat.Disconnect(); ln.Close() })
+	t.Cleanup(func() {
+		select { // kopia pracuje w tle: poczekaj, żeby nie weszła w folder danych następnego testu (wyścig przy -race)
+		case <-done:
+			onCatConnected = oldDone
+		case <-time.After(15 * time.Second):
+			t.Error("kopia ustawień radia nie skończyła się w 15 s")
+		}
+		cat.Disconnect()
+		ln.Close()
+	})
 	for i := 0; i < 80 && !slices.Contains(r.sent(), "NB0;"); i++ { // kopia ustawień ruszyła
 		time.Sleep(50 * time.Millisecond)
 	}

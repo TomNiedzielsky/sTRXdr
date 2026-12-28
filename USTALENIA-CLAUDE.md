@@ -39,7 +39,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 - **Numeracja (18.12.2026):** X.Y.0 = pełne wydania publiczne (strona, GitHub Release, `latest.json`); X.Y.Z (Z>0) =
   testowe tylko dla Tomka (Dysk / `5. Wersje testowe`, bez publikacji). Wyjątek: krytyczna poprawka publicznie jako X.Y.Z.
   Na stronie krótko „3.1” (teksty, `title`/`og:title`/`twitter:title`); w programie i plikach pełny numer `3.1.0`.
-- **Przed budową wersji finalnej (publicznej) ZAPYTAĆ Tomka o kawy (jego prośba 24.12):** kto nowy postawił kawę i jak go podpisać; dopisać w programie (`web/supporters.js`) i na stronie, dopiero potem budować. SP9PG i IS0FVE są od 3.4.0; **bozzman33 (wspierający) i tester 161OS222 (płytka ACC; wszędzie sam znak, bez imienia – Tomek 28.12) dopisani 28.12, wychodzą publicznie w 3.5 (decyzja Tomka; swoje notatki skasował)**; pytać tylko o nowych.
+- **Przed budową wersji finalnej (publicznej) ZAPYTAĆ Tomka o kawy (jego prośba 24.12):** kto nowy postawił kawę i jak go podpisać; dopisać w programie (`web/supporters.js`) i na stronie, dopiero potem budować. SP9PG i IS0FVE są od 3.4.0; **bozzman33 (wspierający) i tester 161OS222 (płytka ACC; wszędzie sam znak, bez imienia – Tomek 28.12) dopisani 28.12, są od 3.5.0**; pytać tylko o nowych.
 - **Po budowie:** GitHub (kod + tag) → GitHub Release: instalatory + **instrukcje PDF osobno** (instalator bez PDF)
   + źródła programów SDR (lista w `docs/WYDANIE.md`) → strona Netlify. Lista kontrolna: `docs/WYDANIE.md`.
 - Release tworzy się **z komputera Tomka** (`%TEMP%\strx-wydanie\wydaj.ps1`, Git Credential Manager, za zgodą Tomka) –
@@ -64,12 +64,15 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **STAN 28.12 – TU ZACZNIJ (przed `/clear`):** nic nie jest w toku, czekamy na próby 3.4.2. Instalator jest u Tomka (`5. Wersje testowe\3.4.2` i Dysk).
+- **STAN 28.12 – TU ZACZNIJ: 3.5.0 OPUBLIKOWANA** („budujemy – wszystkie platformy, wrzucaj od razu na stronę”, bez próby Tomka przed wydaniem): `main` = tag v3.5.0 = 27154f4, Release 9 plików (pobrane, sumy zgodne), strona Netlify wgrana i sprawdzona. Nic nie jest w toku.
+  Zakres: lista 3.4.2 niżej + wszystko z „W kodzie PO budowie 3.4.2”. Instalator i APK u Tomka: `5. Wersje testowe\3.5.0` i Dysk `sTRXdr/Wersje testowe/3.5.0`. Pełne testy OK; `-race`: jedyne trafienie to kolizja dwóch testów (nie program), poprawiona po wydaniu w `catstart_test.go`.
+  **Czekamy na opinie:** okno na Windows (czy nie rośnie/nie przesuwa się przy kolejnych startach), telefon Pawła (161OS222, Android 15+, nowy APK), FM 10 m na Icomie i Hamlib, FTDX101D z płytką ACC, Fabio (Chrome czy Firefox), zgoda 161OS222 na 5 ramek nagrania. Okno z kawą następne samo w 3.7. Następna testowa = 3.5.1.
+- **Stan 28.12 przed wydaniem 3.5:** czekaliśmy na próby 3.4.2. Instalator jest u Tomka (`5. Wersje testowe\3.4.2` i Dysk).
   **161OS222** (FTDX10 + ESP32-S3 DX10 Console, płytka na COM12, CAT na COM18) dostaje instalator od Tomka i sprawdza: (1) widmo rusza po wybraniu płytki i portu, (2) wraca po ponownym uruchomieniu programu, (3) skala idzie za SPAN, (4) CENTER i FIX. Nie wiadomo jeszcze, czy zgadza się na 5 ramek nagrania w publicznym kodzie.
   **28.12: 161OS222 potwierdził 3.4.2 na żywym FTDX10, płytce i Windows:** widmo rusza i wraca po restarcie programu, skala idzie za SPAN, tryby działają (film na YouTube, Claude go nie widział: sieć sesji blokuje). Punkty 1–4 załatwione; została tylko zgoda na 5 ramek nagrania w publicznym kodzie.
   Gdy widmo nie ruszy: zrzut całego okna z komunikatem, potem sprawdzić DTR/RTS (u nas DTR wł., RTS wył.; w jego przeróbce prawdopodobnie oba wł.) i warunek dwóch zgodnych zapisów VFO w ramce (`same` w `accscope.go`).
   **Tomek na FT-710, 28.12: 3.4.2 sprawdzona, wszystko działa** (emisja, WIDTH i moc zaraz po połączeniu CAT; odczepianie AUDIO; widmo, strojenie, PTT) – punkty 2 i 10 listy 3.4.2 potwierdzone. Następne: wydanie publiczne 3.5, tylko na słowo Tomka.
-- **W kodzie PO budowie 3.4.2 (do 3.5):** bozzman33 na liście wspierających (program, telefon, strona – strona niewgrana), 161OS222 wśród testerów (Ustawienia → Wersja). Następne wydanie publiczne = 3.5 (Tomek 28.12).
+- **W 3.5.0 (po budowie 3.4.2):** bozzman33 na liście wspierających (program, telefon, strona – strona niewgrana), 161OS222 wśród testerów (Ustawienia → Wersja). Następne wydanie publiczne = 3.5 (Tomek 28.12).
   **S-metr sylwestrowy (prośba Tomka 28.12) – W KODZIE:** od 28.12 program raz w sezonie sam włącza styl 24 (nowa instalacja i aktualizacja, także po choince albo własnym stylu), zmiana kliknięciem zostaje, po 15.01 wraca styl sprzed świąt (`xmasStart`, `P.smY`).
   Okno z kawą w 3.5 pokaże się samo po instalacji i aktualizacji, także tym, którzy odpowiedzieli w 3.3 (`thanks.go`, test dopisany). Tomek chce 3.5 przed sylwestrem, jeśli się uda (budowa na jego słowo).
   **Rozmiar głównego okna (zgłoszenie 161OS222 28.12) – W KODZIE:** okno startowało zawsze w 1440×920, a Chrome przesuwał takie duże okno, żeby się zmieściło, więc ginęło też miejsce. Teraz `P.winSz` (`modRemember` w `web/modwin.js`) → `--window-size` (`windowSize` w `window.go`).
@@ -107,7 +110,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   Testy z `socat` (w chmurze i na GitHubie pomijane, bo go nie ma; `apt-get install socat`): `TestCatSocat` wykrywał błąd z punktu 10; wzorce `TestIdentFT710` i `TestIdentIC7300` nagrane od nowa 27.12, bo były sprzed celowych zmian (suwaki AF/RF/SQL, filtr SSTV, QRG po wyjściu z modułu).
 - **3.4.1 – WERSJA TESTOWA (26.12, „Lista powodów pasuje, buduj 3.4.1”), tylko Windows, bez publikacji:** zakres: 3.4.0 + powód odinstalowania. Testy i `-race` OK. Komputer Tomka nie odpowiadał: części + `zloz-3.4.1.ps1` (składa, sprawdza, kopiuje cały instalator też na Dysk) na Dysku `sTRXdr/Wersje testowe/3.4.1`; po złożeniu części do kosza.
   Strona niewgrana, więc powód wybrany przy odinstalowaniu na razie nie zapisze się w panelu.
-- **Powód odinstalowania (prośba Tomka 26.12, listę zatwierdził) – ZROBIONE, w 3.4.1, strona NIEWGRANA:** pierwsze okno deinstalatora Windows (`instalator/powod.nsh`), 10 powodów, domyślnie „Nie chcę podawać powodu” = nic nie wychodzi. Wysyłany tylko powód i wersja, po potwierdzeniu odinstalowania; w panelu 2 nowe karty.
+- **Powód odinstalowania (prośba Tomka 26.12, listę zatwierdził) – ZROBIONE, publicznie od 3.5.0, strona wgrana 28.12:** pierwsze okno deinstalatora Windows (`instalator/powod.nsh`), 10 powodów, domyślnie „Nie chcę podawać powodu” = nic nie wychodzi. Wysyłany tylko powód i wersja, po potwierdzeniu odinstalowania; w panelu 2 nowe karty.
   Sprawdzone w emulatorze Windows (Wine) z podstawionym `curl`, na prawdziwym Windows i prawdziwej stronie nie. **Stronę wgrać PRZED wydaniem programu** (stary serwer odrzuca `bye`). Działa dopiero przy odinstalowaniu wersji 3.4.1+; Linux, macOS i Android nie mają deinstalatora z pytaniem. To nie jest liczba wszystkich odinstalowań.
   Wine w chmurze: uruchamiać przez `env -i PATH=… HOME=… WINEPREFIX=…` (inaczej się wywala), potrzebne `wine32:i386`.
 - **DECYZJA TOMKA 26.12: w każdą sobotę podsumowanie tygodnia ze statystyk** (pierwsze: 2.01.2027). Liczyć pełne doby sobota–piątek, bez koloryzowania; pobrania ≠ instalacje, a sumy dni ≠ liczba osób. Odczyt: `/api/panel?dni=all`, gotowy skrypt `python3 -I /root/.config/strxdr/panel.py`, hasło obok w `panel-haslo` (za zgodą Tomka 27.12; poza git, nie wypisywać). Gdy kontener będzie nowy i pliku nie ma: poprosić Tomka, nie szukać.
@@ -174,7 +177,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   PTT na SSB a jasność 3D, czarna skrzynka, S-metr ⧉ na 2. monitorze, siatka 3D, 🔔 na telefonie/zegarku/w aucie, okna po 3.3.7 na PC Tomka.
   **Do zbadania przy okazji:** okno miało raz ok. 15 kl./s (23.12, 16:24–16:33). Hasło panelu statystyk nie w repo.
   Dawna awaria portu COM (3.3.1, 3.3.5) = biblioteka `go.bug.st/serial`, naprawiona od 3.3.6 własną kopią; ślady: `sTRXdr_AI\4. BACKUP\awaria-2026-12-23`.
-- **Ostatnie wydanie publiczne: 3.4.0 (26.12.2026)**; wcześniej 3.3.5 (tag = 2b7e4aa), 3.3.0, 3.2.0, 3.1.0. Przy wydaniu źródła SDR trzeba wgrać na Dysk od nowa.
+- **Ostatnie wydanie publiczne: 3.5.0 (28.12.2026)**; wcześniej 3.4.0, 3.3.5 (tag = 2b7e4aa), 3.3.0, 3.2.0, 3.1.0. Przy wydaniu źródła SDR trzeba wgrać na Dysk od nowa.
 - **Archiwum: `docs/USTALENIA-ARCHIWUM.md`** (pełne wpisy, czytać tylko przy pracy nad danym tematem, najlepiej przez `grep`). 3D stroimy pod SSB, sklejanie wstęg zostaje; nowe pomysły 3D = opcje domyślnie wyłączone; TX i EMISJE nie do odczepienia,
   jeden moduł emisji naraz; dane statystyk w Netlify Blobs (tylko dopisywać); tag Search Console w `strona/index.html` nie usuwać. **Plik ustaleń się nie zeruje** – powyżej ok. 200 linii przenosić zamknięte tematy do archiwum.
 
