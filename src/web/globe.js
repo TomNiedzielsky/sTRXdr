@@ -85,12 +85,13 @@ function draw(){basis();const t=(Date.now()/1000+off*60)*1000,s=gSun(t),m=gMoon(
 
 // ---------- karta stacji ----------
 function pick(p){sel=p&&!p.me?p:null;refresh()}
-function card(){const c=$("card");c.hidden=!sel;if(!sel)return;const l=vis.filter(mine),tx1=gTx(l,sel),hears=l.filter(s=>s.a!==sel).map(s=>s.a.c);
-  const some=a=>[...new Set(a)].slice(0,5).join(", ");
+function card(){const c=$("card");c.hidden=!sel;if(!sel)return;const l=vis.filter(mine),tx1=gTx(l,sel),hears=l.filter(s=>s.a!==sel).map(s=>s.a);
+  // znaki w karcie są przyciskami: klik przechodzi do tej stacji (stamtąd można przestroić radio)
+  const some=(k,a)=>esc(tx(k,{c:"\n"})).replace("\n",()=>[...new Set(a)].slice(0,5).map(p=>p.me?esc(p.c):`<button class="cs" data-c="${esc(p.c)}">${esc(p.c)}</button>`).join(", "));
   c.innerHTML=`<b>${esc(sel.c)}</b><p>${esc(sel.n)}${Q?"<br>"+esc(tx("glPos",{d:Math.round(sel.d/10)*10,a:Math.round(gAz(Q,sel)/GR)})):""}${sel.x?"<br>≈ "+esc(tx("glApx")):""}</p>`+
-    tx1.slice(0,4).map((o,i)=>`<button data-n="${i}">${esc(tx("glTune",{f:khz(o.f),m:["CW",tx("glPh"),tx("glDg")][o.m]||""}))}</button><p>${esc(tx("glAgo",{n:Math.max(0,Math.round((now-o.t)/60))}))} · ${esc(tx("glHeard",{c:some(o.z)}))}</p>`).join("")+(tx1.length?"":`<p>${esc(tx("glOnlyRx",{c:some(hears)}))}</p>`);
-  const z=sel;c.onclick=e=>{const b=e.target.closest("[data-n]");if(b)tuneTo(z,tx1[+b.dataset.n])};if(bas)place()}
-const tuneTo=(p,o)=>o?bc.postMessage({t:"gtune",f:o.f,c:p.c,md:G_MODES[o.m]||""}):say(tx("glOnlyRx",{c:[...new Set(vis.filter(s=>s.z===p).map(s=>s.a.c))].slice(0,5).join(", ")}),4000);
+    tx1.slice(0,4).map((o,i)=>`<button data-n="${i}">${esc(tx("glTune",{f:khz(o.f),m:["CW",tx("glPh"),tx("glDg")][o.m]||""}))}</button><p>${esc(tx("glAgo",{n:Math.max(0,Math.round((now-o.t)/60))}))} · ${some("glHeard",o.z)}</p>`).join("")+(tx1.length?"":`<p>${some("glOnlyRx",hears)}</p>`);
+  const z=sel;c.onclick=e=>{const b=e.target.closest("[data-n]");if(b)return tuneTo(z,tx1[+b.dataset.n]);const w=e.target.closest("[data-c]"),p=w&&l.map(s=>s.a===z?s.z:s.a).find(x=>x.c===w.dataset.c);if(p){go(gClamp(p.la,-60,60),p.lo);pick(p)}};if(bas)place()}
+const tuneTo=(p,o)=>bc.postMessage({t:"gtune",f:o.f,c:p.c,md:G_MODES[o.m]||""});
 function place(){const [a,b]=scr(sel.v),c=$("card");c.style.left=gClamp(a+26,8,W-c.offsetWidth-8)+"px";c.style.top=gClamp(b-60,8,H-c.offsetHeight-8)+"px"}
 
 // ---------- obsługa ----------
@@ -103,7 +104,7 @@ cv.onpointercancel=up;cv.onpointerup=e=>{up(e);if(mv>5)return;let b=null,d=20;fo
 cv.addEventListener("wheel",e=>{e.preventDefault();cam.td=gClamp(cam.td*Math.exp(e.deltaY*.0011),1.35,14)},{passive:false});
 addEventListener("keydown",e=>{const m={ArrowLeft:[0,-8],ArrowRight:[0,8],ArrowUp:[8,0],ArrowDown:[-8,0]}[e.key];if(m&&!/INPUT|SELECT/.test(e.target.tagName)){cam.tla=gClamp(cam.tla+m[0],-85,85);cam.tlo+=m[1]}
   if(e.key==="+")cam.td=Math.max(1.35,cam.td*.85);if(e.key==="-")cam.td=Math.min(14,cam.td*1.18);if(e.key==="Escape")pick(null);if(e.key==="h"||e.key==="H")clean()});
-const clean=()=>{if(document.body.classList.toggle("clean"))say(tx("glCleanT"),3500)};cv.ondblclick=()=>{if(sel)tuneTo(sel,gTx(vis,sel)[0]);else if(document.body.classList.contains("clean"))clean()}; // 2× stacja = od razu na jej ostatnią częstotliwość
+const clean=()=>{if(document.body.classList.toggle("clean"))say(tx("glCleanT"),3500)};cv.ondblclick=()=>{if(document.body.classList.contains("clean"))clean()};
 const set=(k,v)=>{S.o[k]=v;const b=document.querySelector(`[data-o=${k}]`);if(b)b.setAttribute("aria-pressed",v);keep()};
 function panel(){const mins=[5,15,30,60].map(n=>[n,n+" min"]),sl=(k,t,o)=>`<label>${esc(tx(t))}<select data-s="${k}">${o.map(([v,n])=>`<option value="${v}"${String(S[k])===String(v)?" selected":""}>${esc(n)}</option>`).join("")}</select></label>`,rg=(k,t,a,b)=>`<label>${esc(tx(t))}<input data-r="${k}" type="range" min="${a}" max="${b}" step="any" value="${S[k]}"></label>`;
   $("opt").innerHTML=`<div class="half" id="acts">${[["fly","glFly"],["home","glHome"],["fs","glFs"],["clean","glClean"]].map(([k,t])=>`<button id="${k}" class="go">${esc(tx(t))}</button>`).join("")}</div><details open><summary>${esc(tx("glGQ"))}</summary>${sl("who","glWho",[["all",tx("glWAll")],["near",tx("glWNear")],["me",tx("glWMe")]])}${sl("r","glR",[500,1000,1500,3000].map(n=>[n,n+" km"]))}${sl("mode","glMode",[["all",tx("glAll")],["0","CW"],["1",tx("glPh")],["2",tx("glDg")]])}${sl("win","glWin",mins)}${sl("max","glMax",[100,300,600,1200].map(n=>[n,n]))}${sl("col","glCol",[["band",tx("glCB")],["mode",tx("glCM")]])}<div class="half">${rg("hg","glHg",0,1)}${rg("wd","glWd",1.4,6)}</div></details>`+

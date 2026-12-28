@@ -36,7 +36,7 @@ assert.deepStrictEqual([G.gForecast(3.5, 160, 2, 30), G.gForecast(1.8, 160, 2, 3
   assert.deepStrictEqual([L(x(0, 0), 0), L(x(0, 0), 1), L(x(0, 0), 3), L(x(0, 0), null)], [0, 1, 2, null]);
   assert.deepStrictEqual([L(x(1, 0), 0), L(x(1, 1), 0), L(x(3, 3), 0), L(x(12, 0), null), L(x(1, 0), 3)], [1, 2, 3, 3, 2]); }
 const p = G.gPetal(q, c[ix("20m")].f); assert.ok(Math.max(...p) > 1.5 && Math.min(...p) < 0.3, "zasięg w kierunku stacji");
-// podwójne kliknięcie: najnowsza częstotliwość i emisja stacji
+// karta stacji: najnowsza częstotliwość i emisja stacji
 { const A = {}, B = {}, s = (a, b, m, f, t) => ({ a, z: { c: "Z" + t }, b, m, f, t }), l = [s(A, 1, 0, 14025000, 10), s(A, 2, 1, 21250000, 50), s(A, 1, 0, 14030000, 90), s(B, 3, 2, 7074000, 99)];
   assert.deepStrictEqual(G.gTx(l, A).map(o => [o.f, o.m, o.z.length]), [[14030000, 0, 2], [21250000, 1, 1]]);
   assert.deepStrictEqual(G.gTx([s(A, 1, 0, 14e6, 1)], B), [], "tylko odbiera – nie ma na co stroić"); }

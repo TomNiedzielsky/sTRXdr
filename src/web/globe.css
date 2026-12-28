@@ -42,6 +42,7 @@ footer{position:fixed;left:24px;right:24px;bottom:16px;display:grid;grid-templat
 #card b{font-size:22px;font-weight:600}
 #card p{margin:2px 0 8px;color:#cddae3;font-size:15px}
 #card button{background:var(--c);color:#111;border-radius:7px;width:100%;font-weight:600;min-height:34px;margin-top:5px}
+#card .cs{background:none;color:var(--c);width:auto;min-height:0;margin:0;padding:3px 0;border-radius:3px;text-decoration:underline;text-underline-offset:3px}
 #msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--glass);padding:10px 16px;border-radius:8px;border:1px solid var(--line)}
 #msg:empty{display:none}
 @media(max-width:820px){h1{font-size:27px}header{left:14px;top:12px;width:calc(100vw - 190px)}header p,header small{font-size:14px}

@@ -54,6 +54,6 @@ function gForecast(mhz,sfi,kp,elev){if(!(sfi>0)||!(kp>=0)||mhz>=30)return null;c
   if(mhz>=24)s=day?(sfi>=150?3:sfi>=120?2:sfi>=95?1:0):0;else if(mhz>=18)s=day?(sfi>=110?3:sfi>=85?2:1):(sfi>=150?1:0);else if(mhz>=14)s=day?(sfi>=80?3:2):(sfi>=130?2:1);
   else if(mhz>=10)s=2;else if(mhz>=5)s=day?1:3;else s=mhz<2.5?(day?0:2):(day?1:3); // 80 m w dzień: blisko, po kraju, da się rozmawiać
   return gClamp(s-(kp>=5?2:kp>=4?1:0),0,3)}
-// gTx: na czym nadaje stacja (po jednym wpisie na pasmo i emisję, najnowsze pierwsze) – karta i podwójne kliknięcie
-const gTx=(l,st)=>{const r=[];for(const s of l)if(s.a===st){const o=r.find(x=>x.b===s.b&&x.m===s.m);if(!o)r.push({b:s.b,m:s.m,f:s.f,t:s.t,z:[s.z.c]});else{o.z.push(s.z.c);if(s.t>o.t){o.t=s.t;o.f=s.f}}}return r.sort((a,b)=>b.t-a.t)};
+// gTx: na czym nadaje stacja (po jednym wpisie na pasmo i emisję, najnowsze pierwsze) – karta stacji
+const gTx=(l,st)=>{const r=[];for(const s of l)if(s.a===st){const o=r.find(x=>x.b===s.b&&x.m===s.m);if(!o)r.push({b:s.b,m:s.m,f:s.f,t:s.t,z:[s.z]});else{o.z.push(s.z);if(s.t>o.t){o.t=s.t;o.f=s.f}}}return r.sort((a,b)=>b.t-a.t)};
 if(typeof module!=="undefined")module.exports={gTx,gV,gKm,gSun,gMoon,gAz,gParse,gCalc,gBest,gLevel,gLevels,gPetal,gForecast,gOk,G_BANDS};
