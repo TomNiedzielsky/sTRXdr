@@ -37,6 +37,6 @@ niezwiązany szablon Next.js); punktem wyjścia były dwa otwarte opisy (oba MIT
 - W repozytorium są nagrania z dwóch prawdziwych FTDX10 (`captures/ftdx10`); odczytane próbnie 27.12: VFO, span i 850 punktów zgodne z opisem. Da się na nich pisać testy bez radia.
 - Inne mostki mają inny format USB: SLTPLAN/FTDX10_WF_HUB (`66 CC FF`, długość BE, XOR), rysiekuk/FTDX10_RP2040_SPI_USB (gołe 4096 B). DX10 Console (dx10console.pl): `AA 55`, długość LE (`00 10`), 4096 B bez stopki – wg opisu użytkownika z 28.12.2026,
   bez nagrania. VFO w tym samym bajcie co u nas (2900+138). Span podaje on w 2900+62, w naszych nagraniach jest tam 0,
-  a span siedzi w 2900+130 – program czyta 2900+130; do sprawdzenia na nagraniu z tej płytki.
+  a span siedzi w 2900+130 – program dla tej płytki bierze 2900+62, a gdy jest tam 0, 2900+130; do sprawdzenia na nagraniu.
   Strona autora (czytana 28.12, firmware 4.0.0 r26) formatu nie podaje; płytka ESP32-S3-DevKitC-1 N16R8, gniazdo „USB”, nie „UART”; ok. 25 ramek/s.
 - Źródła podają różny tryb SPI (SLTPLAN: 1, MM5AGM: 2); to sprawa programu płytki, nie sTRXdr.

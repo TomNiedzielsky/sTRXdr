@@ -352,3 +352,29 @@ func TestAccMM5Header(t *testing.T) {
 		t.Fatal("nagłówek nagrania")
 	}
 }
+
+// Płytka DX10 Console: SPAN z bajtu 2900+62 (0x06 = 100 kHz), a gdy jest tam 0 – z miejsca jak w innych płytkach.
+func TestAccSpanDX10Console(t *testing.T) {
+	_, fr := accFixture(t, "ftdx10-14074-20k")
+	raw := append([]byte(nil), fr[0]...)
+	span := func(board string) uint32 {
+		f, err := parseAccFrame(raw, accRx("ftdx10", board))
+		if err != nil {
+			t.Fatal(board, err)
+		}
+		if f.EndHz-f.StartHz != f.SpanHz || f.StartHz+f.SpanHz/2 != 14074000 {
+			t.Fatal(board, f.StartHz, f.EndHz)
+		}
+		return f.SpanHz
+	}
+	if a, b := span("dx10con"), span("mm5agm"); a != 20000 || b != 20000 {
+		t.Fatal("bajt 62 = 0:", a, b)
+	}
+	raw[DataOffset+62] = 0x06
+	if a, b := span("dx10con"), span("mm5agm"); a != 100000 || b != 20000 {
+		t.Fatal("bajt 62 = 6:", a, b)
+	}
+	if accRx("ftdx101d", "dx10con").span2 != 0 {
+		t.Fatal("FTDX101: w tym miejscu jest VFO, nie span")
+	}
+}
