@@ -38,7 +38,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 - **Numeracja (18.12.2026):** X.Y.0 = pełne wydania publiczne (strona, GitHub Release, `latest.json`); X.Y.Z (Z>0) =
   testowe tylko dla Tomka (Dysk / `5. Wersje testowe`, bez publikacji). Wyjątek: krytyczna poprawka publicznie jako X.Y.Z.
   Na stronie krótko „3.1” (teksty, `title`/`og:title`/`twitter:title`); w programie i plikach pełny numer `3.1.0`.
-- **Przed budową wersji finalnej (publicznej) ZAPYTAĆ Tomka o kawy (jego prośba 24.12):** kto nowy postawił kawę i jak go podpisać; dopisać w programie (`web/supporters.js`) i na stronie, dopiero potem budować. SP9PG i IS0FVE są od 3.4.0; pytać tylko o nowych.
+- **Przed budową wersji finalnej (publicznej) ZAPYTAĆ Tomka o kawy (jego prośba 24.12):** kto nowy postawił kawę i jak go podpisać; dopisać w programie (`web/supporters.js`) i na stronie, dopiero potem budować. SP9PG i IS0FVE są od 3.4.0; **bozzman33 (wspierający) i tester 161OS222 (Paweł z płytką ACC) dopisani 28.12, wychodzą publicznie w 3.5 (decyzja Tomka; swoje notatki skasował)**; pytać tylko o nowych.
 - **Po budowie:** GitHub (kod + tag) → GitHub Release: instalatory + **instrukcje PDF osobno** (instalator bez PDF)
   + źródła programów SDR (lista w `docs/WYDANIE.md`) → strona Netlify. Lista kontrolna: `docs/WYDANIE.md`.
 - Release tworzy się **z komputera Tomka** (`%TEMP%\strx-wydanie\wydaj.ps1`, Git Credential Manager, za zgodą Tomka) –
@@ -63,6 +63,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
+- **W kodzie PO budowie 3.4.2 (do 3.5):** bozzman33 na liście wspierających (program, telefon, strona – strona niewgrana), 161OS222 wśród testerów (Ustawienia → Wersja). Następne wydanie publiczne = 3.5 (Tomek 28.12).
 - **3.4.2 – WERSJA TESTOWA (28.12, „zbuduj wersję może”), tylko Windows, bez publikacji:** zakres: „LISTA ZMIAN DO 3.4.2” niżej (10 punktów, z płytką DX10 Console). Pełne testy i `-race` OK. Złożona 28.12 na PC Tomka (suma zgodna): `sTRXdr_AI\5. Wersje testowe\3.4.2`, cały instalator też na Dysku `sTRXdr/Wersje testowe/3.4.2`. „Nowości” w instrukcji dopisać przy wydaniu publicznym.
   Czekamy: Tomek daje instalator Pawłowi (czy widmo rusza, wraca po ponownym starcie, SPAN, CENTER/FIX). Zapytać Pawła o zgodę na 5 ramek jego nagrania w publicznym kodzie (`dx10con-26405-100k.bin`).
   Paweł 28.12: w jego przeróbce skala zmienia się razem ze SPAN w radiu, więc 2900+62 w jego radiu może też być spanem; nasze 2900+130 pasuje do wszystkich nagrań.
