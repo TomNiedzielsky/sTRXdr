@@ -63,9 +63,12 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
+- **STAN 28.12 – TU ZACZNIJ (przed `/clear`):** nic nie jest w toku, czekamy na próby 3.4.2. Instalator jest u Tomka (`5. Wersje testowe\3.4.2` i Dysk).
+  **161OS222** (FTDX10 + ESP32-S3 DX10 Console, płytka na COM12, CAT na COM18) dostaje instalator od Tomka i sprawdza: (1) widmo rusza po wybraniu płytki i portu, (2) wraca po ponownym uruchomieniu programu, (3) skala idzie za SPAN, (4) CENTER i FIX. Nie wiadomo jeszcze, czy zgadza się na 5 ramek nagrania w publicznym kodzie.
+  Gdy widmo nie ruszy: zrzut całego okna z komunikatem, potem sprawdzić DTR/RTS (u nas DTR wł., RTS wył.; w jego przeróbce prawdopodobnie oba wł.) i warunek dwóch zgodnych zapisów VFO w ramce (`same` w `accscope.go`).
+  **Tomek na FT-710:** emisja, WIDTH i moc zaraz po połączeniu CAT; odczepianie AUDIO; zwykła praca (widmo, strojenie, PTT). Potem wydanie publiczne 3.5, tylko na jego słowo.
 - **W kodzie PO budowie 3.4.2 (do 3.5):** bozzman33 na liście wspierających (program, telefon, strona – strona niewgrana), 161OS222 wśród testerów (Ustawienia → Wersja). Następne wydanie publiczne = 3.5 (Tomek 28.12).
 - **3.4.2 – WERSJA TESTOWA (28.12, „zbuduj wersję może”), tylko Windows, bez publikacji:** zakres: „LISTA ZMIAN DO 3.4.2” niżej (10 punktów, z płytką DX10 Console). Pełne testy i `-race` OK. Złożona 28.12 na PC Tomka (suma zgodna): `sTRXdr_AI\5. Wersje testowe\3.4.2`, cały instalator też na Dysku `sTRXdr/Wersje testowe/3.4.2`. „Nowości” w instrukcji dopisać przy wydaniu publicznym.
-  Czekamy: Tomek daje instalator 161OS222 (czy widmo rusza, wraca po ponownym starcie, SPAN, CENTER/FIX). Zapytać 161OS222 o zgodę na 5 ramek jego nagrania w publicznym kodzie (`dx10con-26405-100k.bin`).
   161OS222 28.12: w jego przeróbce skala zmienia się razem ze SPAN w radiu, więc 2900+62 w jego radiu może też być spanem; nasze 2900+130 pasuje do wszystkich nagrań.
 - **STAN 27.12 (przed budową 3.4.2):** nic nie jest w toku. Wszystko do następnej budowy (3.4.2, tylko na słowo Tomka) jest na gałęzi `claude/amazing-gates-uh7sos`: „LISTA ZMIAN DO 3.4.2” niżej, 10 punktów. `main` ma z tego tylko README. Pełne testy 27.12 przeszły (też z `socat`), `-race` całości i Windows jeszcze nie – zrobić przy budowie.
   Do sprawdzenia przez Tomka po budowie: emisja/moc/WIDTH kliknięte zaraz po połączeniu CAT (pkt 10), odczepianie zakładki AUDIO (pkt 2). Potrzebni testerzy: Icom i radio z Hamlib na FM 10 m, płytka ACC (161OS222, kolega z FTDX101D).
