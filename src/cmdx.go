@@ -210,6 +210,10 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 			}
 		})
 		reply(toast("saved", ""))
+	case "catAuto": // ptaszek „Łącz automatycznie przy starcie”: zapis od razu, nie dopiero po „Połącz CAT” (catauto.go)
+		if c.Local {
+			catAutoSet(m.Value == "on")
+		}
 	case "autostart": // „Uruchamiaj razem z systemem” (autostart.go) – tylko z komputera przy radiu
 		if !c.Local {
 			reply(toast("local_only", m.Cmd))

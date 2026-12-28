@@ -146,6 +146,13 @@ func catAutoLoop() {
 	}
 }
 
+// catAutoSet: ptaszek „Łącz automatycznie przy starcie”. Do 3.5.1 zapisywał się tylko razem z „Połącz CAT”, więc
+// samo zaznaczenie ginęło i po restarcie komputera radio nie łączyło się samo (zgłoszenie 161OS222).
+func catAutoSet(on bool) {
+	setConfig(func(cc *Config) { cc.CAT.AutoConnect = on })
+	log.Printf("CAT: łączenie automatyczne przy starcie: %v", on)
+}
+
 // catUserDisconnect: „Rozłącz” w Ustawieniach – TX0, rozłączenie, wstrzymanie autopołączenia do końca sesji.
 // (do 1.0.6 kasowało też zapisane „auto”, przez co po restarcie nie było autopołączenia)
 func catUserDisconnect() {

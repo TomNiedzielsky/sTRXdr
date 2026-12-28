@@ -577,6 +577,7 @@ $("mClose").onclick=()=>modal.classList.remove("on");
 bgClick(modal,()=>modal.classList.remove("on"));
 $("catRefresh").onclick=()=>send({cmd:"ports"});
 $("catConn").onclick=()=>send({cmd:"catConnect",port:$("catPort").value,baud:+$("catBaud").value,stopBits:+$("catStop").value,rts:$("catRts").checked,auto:$("catAuto").checked});
+$("catAuto").onchange=e=>send({cmd:"catAuto",value:e.target.checked?"on":"off"}); // zapis od razu (catauto.go)
 $("catDisc").onclick=()=>send({cmd:"catDisconnect"});
 let catGoT=0;$("catGo").onclick=()=>{catGoT=Date.now();const p=$("catPort")&&$("catPort").value;if(p)send({cmd:"catConnect",port:p,baud:+$("catBaud").value,stopBits:+$("catStop").value,rts:$("catRts").checked,auto:$("catAuto").checked});else send({cmd:"catGo"});$("catGo").textContent=L().catGoing;$("catGo").classList.add("busy")};
 function fillDisp(){$("pkDecay").value=P.pkDecay;$("optPass").checked=P.pass;$("optPlan").checked=P.plan;$("optCenter").checked=P.center;$("optGlow").checked=P.glow}

@@ -45,3 +45,30 @@ func TestCatAutoNotDisabledByDisconnect(t *testing.T) {
 	}
 	catManualOff.Store(false)
 }
+
+// Samo zaznaczenie „Łącz automatycznie przy starcie” ma przetrwać restart (bez klikania „Połącz CAT”).
+func TestCatAutoSavedAtOnce(t *testing.T) {
+	dataDirOverride = t.TempDir()
+	defer func() { dataDirOverride = "" }()
+	setConfig(func(cc *Config) { cc.CAT = CATConf{Port: "COM18", Baud: 38400, StopBits: 1} })
+	run := func(local bool, v string) bool {
+		raw := []byte(`{"cmd":"catAuto","value":"` + v + `"}`)
+		if !handleCmdX(nil, &Client{Local: local, text: make(chan []byte, 4)}, &cmdMsg{Cmd: "catAuto", Value: v}, raw) {
+			t.Fatal("polecenie catAuto nieobsłużone")
+		}
+		loadConfig() // jak po restarcie programu
+		return getConfig().CAT.AutoConnect
+	}
+	if run(false, "on") {
+		t.Fatal("zdalnie nie wolno zmieniać")
+	}
+	if !run(true, "on") {
+		t.Fatal("zaznaczenie zginęło po restarcie")
+	}
+	if c := getConfig().CAT; c.Port != "COM18" || c.Baud != 38400 {
+		t.Fatalf("zmieniły się ustawienia portu: %+v", c)
+	}
+	if run(true, "off") {
+		t.Fatal("odznaczenie nie zapisane")
+	}
+}
