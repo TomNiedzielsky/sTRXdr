@@ -45,6 +45,7 @@ body.cpusave .mbar i,body.cpusave .smeter i{transition:none}
 .mtr .mm{grid-column:2;display:flex;justify-content:space-between;font-size:8.5px;color:var(--dim);margin-top:-3px}
 .kcol .kv{gap:1px}
 .kcol .kv #stepSeg,.kcol .kv #fnSeg{align-self:flex-start}
+.kcol #stepSeg button,.kcol #fnSeg button{padding-left:5px;padding-right:5px} /* z krokiem 5k oba zestawy mają zostać w jednym wierszu (okna 1280–1600) */
 .kcol .modes button{padding:4px 7px}
 .kcol.rx input[type=range].sm,.kcol input[type=range].sm{width:58px}
 #pwr,.kcol.txc input[type=range]{width:100px}

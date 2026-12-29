@@ -188,3 +188,14 @@ func TestSpec3DJS(t *testing.T) {
 		t.Fatalf("%v\n%s", err, out)
 	}
 }
+
+// Krok 5 kHz (CB na 11 m) i strzałki ↑↓ po tej samej liście co przyciski.
+func TestStepList(t *testing.T) {
+	node, err := exec.LookPath("node")
+	if err != nil {
+		t.Skip("node")
+	}
+	if out, err := exec.Command(node, "testdata/step_test.js").CombinedOutput(); err != nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+}

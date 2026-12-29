@@ -456,7 +456,7 @@ window.addEventListener("keydown",e=>{
   if(window.vfoDigKey&&vfoDigKey(e))return; // wybrana cyfra VFO
   switch(e.key){
     case "ArrowLeft":case "ArrowRight":{e.preventDefault();if(!canTune())return;const st=(+P.step||100)*(e.shiftKey?10:1);tuneTo(stepFrom(st,e.key==="ArrowRight"?1:-1));break}
-    case "ArrowUp":case "ArrowDown":{e.preventDefault();const steps=["10","50","100","500","1000"];let i=steps.indexOf(String(P.step));i=Math.max(0,Math.min(4,i+(e.key==="ArrowUp"?1:-1)));P.step=steps[i];save();document.querySelectorAll("#stepSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===P.step));break}
+    case "ArrowUp":case "ArrowDown":{e.preventDefault();const steps=[...document.querySelectorAll("#stepSeg button")].map(b=>b.dataset.v);let i=steps.indexOf(String(P.step));i=Math.max(0,Math.min(steps.length-1,i+(e.key==="ArrowUp"?1:-1)));P.step=steps[i];save();document.querySelectorAll("#stepSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===P.step));break}
     case "m":case "M":$("dMute").click();break;
     case "n":case "N":toggleDsp("rnn");break;
     case "a":case "A":toggleDsp("anf");break;
