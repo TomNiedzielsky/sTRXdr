@@ -17,4 +17,6 @@ assert.strictEqual(f("hiszpania",e=>e.p!=="EA"),"EA6+EA9+EA8","tylko brakujące"
 for(const l of ["de","ar","ru","it","fr","es","pt","en"])assert.strictEqual(hdGroups(names,l,reg(l)).reduce((n,g)=>n+g.rows.length,0),340);
 const {lnNew}=require("../web/lognew.js"),{spotCol}=require("../web/watch.js");assert.strictEqual(lnNew([{},{up:true},{exp:true}]),1);
 assert.strictEqual(spotCol({c:"EA8AA",x:"EA8"},[],p=>p==="EA8"),"#8fe38a");assert.strictEqual(spotCol({c:"EA8AA",x:"EA8"},["EA8AA"],()=>true),"#ff8f7a");
+// wybór emisji: kolor na widmie i liście pyta też o emisję spotu
+assert.strictEqual(spotCol({c:"EA8AA",x:"EA8",md:"CW"},[],(p,m)=>m!=="CW"),"#ffd27a");assert.strictEqual(spotCol({c:"EA8AA",x:"EA8",md:"PHONE"},[],(p,m)=>m!=="CW"),"#8fe38a");
 console.log("hunt OK");

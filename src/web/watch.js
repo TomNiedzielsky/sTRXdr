@@ -4,7 +4,7 @@
 "use strict";
 // kolor podpisu na widmie i w 3D: z listy znaków – czerwony, zwykły spot – jak dotąd
 // hunt(kraj) = polujemy na ten kraj DXCC (huntwin.js) – zielony
-function spotCol(s,watch,hunt){return watchHit(watch,s.c)?"#ff8f7a":s.x&&hunt&&hunt(s.x)?"#8fe38a":"#ffd27a"}
+function spotCol(s,watch,hunt){return watchHit(watch,s.c)?"#ff8f7a":s.x&&hunt&&hunt(s.x,s.md)?"#8fe38a":"#ffd27a"}
 // jak watchMatch w watch.go: „SQ9TN” pasuje też do SQ9TN/P, „3Y*” = początek znaku
 function watchHit(l,c){if(!l||!l.length)return false;const p=c.split("/");return l.some(w=>w.endsWith("*")?c.startsWith(w.slice(0,-1)):c===w||p.includes(w))}
 // treść powiadomienia: {b} = pasmo („20 m · ”)

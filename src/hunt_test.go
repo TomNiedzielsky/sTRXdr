@@ -150,6 +150,38 @@ func TestHunt(t *testing.T) {
 	}
 }
 
+// Wybór emisji (Tomek 29.12): odznaczona milczy i nie zużywa godzinnej przerwy, jedna emisja zawsze zostaje.
+func TestHuntModes(t *testing.T) {
+	got := huntSetup(t, []QSO{{Call: "EA1ABC", Freq: 14200000, Mode: "USB", Band: "20m"}})
+	spot := func(call, md string) string {
+		*got = nil
+		huntSpot(Spot{Call: call, Freq: 14195000, Mode: md, Band: "20m"}, getConfig().Hunt)
+		return strings.Join(*got, ";")
+	}
+	h := HuntConf{On: true}.set("mode", []string{"CW"}, false).set("mode", []string{"DIGI"}, false)
+	setHunt(h)
+	if s := spot("EA8ABC", "CW") + spot("EA8ABC", "DIGI"); s != "" {
+		t.Errorf("odznaczone emisje dzwonią: %s", s)
+	}
+	if s := spot("EA8ABC", "PHONE"); s != "EA8ABC EA8 nowy" {
+		t.Errorf("fonia po odznaczonym CW: %q", s)
+	}
+	if s := spot("JA1ABC", ""); s == "" {
+		t.Error("spot o nieznanej emisji ma przejść")
+	}
+	if h = h.set("mode", []string{"PHONE"}, false); len(h.Off) != 2 {
+		t.Errorf("ostatnia emisja ma zostać: %v", h.Off)
+	}
+	if h = h.set("mode", []string{"CW"}, true).set("mode", []string{"DIGI"}, true); len(h.Off) != 0 || !h.On {
+		t.Errorf("wszystkie z powrotem: %+v", h)
+	}
+	w := httptest.NewRecorder()
+	handleHunt(w, httptest.NewRequest("GET", "/api/hunt", nil))
+	if !strings.Contains(w.Body.String(), `"off":["CW","DIGI"]`) {
+		t.Error("okno nie dostaje wyboru emisji")
+	}
+}
+
 func TestHuntJS(t *testing.T) {
 	if _, err := exec.LookPath("node"); err != nil {
 		t.Skip("brak node")

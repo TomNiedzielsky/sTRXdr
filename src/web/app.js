@@ -443,7 +443,7 @@ function renderDX(){
   else list.innerHTML=vis.map((s,i)=>{const d=new Date(s.t), hh=fmtHM(d,{compact:true});
     const age=(spotNow-s.t)/60000, op=Math.max(.35,1-age/maxAge*.7), cur=Math.abs(s.f-(F?view.v1:curVfo()))<700;
     const lg=loggedCalls.has(s.c+"|"+s.b);
-    return `<div class="dxRow${cur?" cur":""}${lg?" wkd":""}" data-i="${i}" style="opacity:${op.toFixed(2)}"><span class="f">${(s.f/1000).toFixed(1)}</span><span class="c"${window.HUNT&&s.x&&HUNT.want(s.x)?' style="color:#8fe38a"':""}>${esc(s.c)}${lg?' <i class="wk">✓</i>':""}</span><span class="t">${hh}</span><span class="m"><i class="md md-${(s.md||"").toLowerCase()}">${s.md==="PHONE"?"PH":(s.md||"?")}</i> ${esc(s.m||"")}${s.s?" · de "+esc(s.s):""}${s.srcs&&s.srcs.length?' <i class="srcs">'+s.srcs.map(x=>(SRCN[x]||x).slice(0,3)).join("·")+'</i>':""}</span></div>`}).join("");
+    return `<div class="dxRow${cur?" cur":""}${lg?" wkd":""}" data-i="${i}" style="opacity:${op.toFixed(2)}"><span class="f">${(s.f/1000).toFixed(1)}</span><span class="c"${window.HUNT&&s.x&&HUNT.want(s.x,s.md)?' style="color:#8fe38a"':""}>${esc(s.c)}${lg?' <i class="wk">✓</i>':""}</span><span class="t">${hh}</span><span class="m"><i class="md md-${(s.md||"").toLowerCase()}">${s.md==="PHONE"?"PH":(s.md||"?")}</i> ${esc(s.m||"")}${s.s?" · de "+esc(s.s):""}${s.srcs&&s.srcs.length?' <i class="srcs">'+s.srcs.map(x=>(SRCN[x]||x).slice(0,3)).join("·")+'</i>':""}</span></div>`}).join("");
   list._vis=vis;
   const cl=status&&status.cluster;
   $("dxFoot").textContent=`${vis.length} / ${spots.length} ${Lx.spotsN} · ≤ ${maxAge} min`;

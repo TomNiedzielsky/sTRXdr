@@ -851,6 +851,7 @@ Przycisk **🎯 Polowanie** (dół zakładki DX) otwiera okno z dwiema zakładka
 
 - **🔔** przy kraju albo przy całej grupie — powiadom, gdy pojawi się w Clusterze. Wyłącza się samo, gdy zrobisz łączność z tym krajem.
 - **Powiadamiaj o wszystkich brakujących krajach** — działa, gdy w logu są łączności albo ręcznie zaznaczone kraje. Najpierw wczytaj swój log (zakładka LOG → Import).
+- **Powiadamiaj o emisjach** — **Fonia**, **CW**, **Cyfrowe**; dotyczy wszystkich krajów, także tych z 🔔. Odznaczona emisja nie daje powiadomienia ani zielonego podpisu. Domyślnie włączone są wszystkie, a jedna zawsze musi zostać. Listy **Znaki** ten wybór nie dotyczy.
 - O tym samym kraju program przypomina najwyżej raz na godzinę.
 
 Powiadomienie jest na komputerze (kliknięcie przestraja radio), w telefonie, na zegarku i w Android Auto; nazwa kraju i komentarz są na razie tylko na komputerze i na otwartej stronie w telefonie. Na wykresie i w widmie 3D znaki z listy mają czerwony podpis, a stacje z krajów, na które polujesz — zielony (także na liście spotów).

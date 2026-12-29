@@ -851,6 +851,7 @@ The **🎯 Hunting** button (bottom of the DX tab) opens a window with two tabs.
 
 - **🔔** next to an entity or a whole group — notify when it appears in the Cluster. It switches off by itself after a QSO with that entity.
 - **Notify about all missing entities** — works when the log contains QSOs or entities are marked by hand. Load your log first (LOG tab → Import).
+- **Notify about modes** — **Phone**, **CW**, **Digital**; applies to all entities, including those with 🔔. A mode that is off gives no notification and no green label. All are on by default, and one always has to stay on. The **Calls** list is not affected.
 - The same entity is announced at most once an hour.
 
 The notification appears on the computer (a click tunes the radio), on the phone, on the watch and in Android Auto; the entity name and the comment are for now shown only on the computer and on the open page on the phone. On the graph and in the 3D spectrum, calls from the list have a red label and stations from hunted entities a green one (also in the spot list).

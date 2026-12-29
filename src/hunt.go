@@ -2,7 +2,7 @@
 // Polowanie na kraje DXCC (3.6, pomysł Tomka 28.12.2026): co już zrobione (liczone z logu, log nie jest zmieniany),
 // czego brakuje i powiadomienie, gdy taka stacja pojawi się w Clusterze. Kraj = prefiks z cty.dat, np. „EA8”.
 // Znaki z listy (osobne powiadomienie): watch.go. Okno: web/huntwin.js, nazwy krajów: web/huntdx.js. Testy: hunt_test.go.
-// Polecenie huntCfg: value = on | bell | done; ps = kraje, on = włącz/wyłącz. Odczyt: GET /api/hunt.
+// Polecenie huntCfg: value = on | bell | done | mode; ps = kraje (mode: emisje), on = włącz/wyłącz. Odczyt: GET /api/hunt.
 package main
 
 import (
@@ -20,7 +20,10 @@ type HuntConf struct {
 	On   bool            `json:"on,omitempty"`   // powiadamiaj o wszystkich brakujących
 	Bell map[string]int  `json:"bell,omitempty"` // wskazane kraje → liczba łączności w chwili wskazania (nowa łączność = koniec polowania)
 	Mark map[string]bool `json:"mark,omitempty"` // ręczna poprawka: true = zrobiony, false = brakuje
+	Off  []string        `json:"off,omitempty"`  // emisje bez powiadomień; puste = wszystkie
 }
+
+var huntModes = []string{"PHONE", "CW", "DIGI"} // jak Spot.Mode; spot o nieznanej emisji przechodzi zawsze
 
 type huntWk struct {
 	N     int      `json:"n"`
@@ -121,6 +124,9 @@ func (h HuntConf) wants(p string) (want, nw bool) {
 
 // huntSpot: nowy spot z Clustera, którego nie ma na liście znaków (watchSpot).
 func huntSpot(s Spot, h HuntConf) {
+	if slices.Contains(h.Off, s.Mode) {
+		return
+	}
 	p, name := dxccOf(s.Call)
 	want, nw := h.wants(p)
 	if !want {
@@ -152,6 +158,18 @@ func (h HuntConf) set(what string, ps []string, on bool) HuntConf {
 	}
 	if what == "on" {
 		h.On = on
+		return h
+	}
+	if what == "mode" {
+		off := []string{}
+		for _, m := range huntModes {
+			if x := slices.Contains(h.Off, m); slices.Contains(ps, m) && !on || !slices.Contains(ps, m) && x {
+				off = append(off, m)
+			}
+		}
+		if len(off) < len(huntModes) { // choć jedna emisja musi zostać
+			h.Off = off
+		}
 		return h
 	}
 	wk, names := huntWorked(), dxccNames()
@@ -207,5 +225,5 @@ func handleHunt(w http.ResponseWriter, r *http.Request) {
 	slices.Sort(done)
 	w.Header().Set("Content-Type", "application/json")
 	w.Header().Set("Cache-Control", "no-store")
-	json.NewEncoder(w).Encode(map[string]any{"names": names, "wk": wk, "done": done, "bell": bell, "on": h.On})
+	json.NewEncoder(w).Encode(map[string]any{"names": names, "wk": wk, "done": done, "bell": bell, "on": h.On, "off": append([]string{}, h.Off...)})
 }
