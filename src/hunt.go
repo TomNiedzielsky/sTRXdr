@@ -178,6 +178,17 @@ func (h HuntConf) set(what string, ps []string, on bool) HuntConf {
 func huntCfg(what string, ps []string, on bool) {
 	setConfig(func(cc *Config) { cc.Hunt = cc.Hunt.set(what, ps, on) })
 	clients.Broadcast(jsonMsg(map[string]any{"type": "hunt"}))
+	if what == "bell" && on { // kraj już jest w Clusterze – powiedz od razu, jak przy znakach (watchListed)
+		cf := getConfig()
+		for _, s := range newestSpots(cluster.List(cf.Cluster.MaxAge), func(s Spot) string {
+			if p, _ := dxccOf(s.Call); slices.Contains(ps, p) {
+				return p
+			}
+			return ""
+		}) {
+			huntSpot(s, cf.Hunt)
+		}
+	}
 }
 
 // handleHunt: stan dla okna „Polowanie”.

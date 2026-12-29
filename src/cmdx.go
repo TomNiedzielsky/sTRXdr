@@ -266,8 +266,10 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 	case "watchCfg": // 3.3.0: lista znaków do powiadomień (watch.go)
 		l := cleanWatch(x.Watch)
 		n := cleanNotes(l, x.WatchN)
-		setConfig(func(cc *Config) { cc.Watch, cc.WatchN = l, n })
+		var old []string
+		setConfig(func(cc *Config) { old, cc.Watch, cc.WatchN = cc.Watch, l, n })
 		reply(toast("saved", ""))
+		watchListed(old, cluster.List(getConfig().Cluster.MaxAge)) // znak już jest w Clusterze – powiedz od razu
 	case "huntCfg": // 3.6: polowanie na kraje (hunt.go)
 		huntCfg(m.Value, x.Ps, m.On)
 	case "rotorTurn", "rotorStop", "rotorCfg":

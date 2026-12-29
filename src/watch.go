@@ -5,6 +5,7 @@
 package main
 
 import (
+	"cmp"
 	"regexp"
 	"slices"
 	"strings"
@@ -97,6 +98,12 @@ func watchSpot(s Spot) {
 		huntSpot(s, cf.Hunt) // kraje DXCC (hunt.go)
 		return
 	}
+	watchRing(s, cf, now)
+}
+
+// watchRing: powiadomienie o znaku z listy, ten sam znak na paśmie i emisji raz na watchRepeat.
+func watchRing(s Spot, cf Config, now time.Time) {
+	list := cf.Watch
 	key := s.Call + "|" + s.Band + "|" + s.Mode
 	watchMu.Lock()
 	for k, t := range watchSeen {
@@ -112,4 +119,41 @@ func watchSpot(s Spot) {
 	if !had {
 		watchSend(jsonMsg(map[string]any{"type": "alert", "c": s.Call, "f": s.Freq, "md": s.Mode, "b": s.Band, "n": watchNote(list, cf.WatchN, s.Call)}))
 	}
+}
+
+const watchNowMax = 4 // tyle powiadomień naraz mieści okno (web/watch.js)
+
+// watchListed: znaki dopisane do listy (nie ma ich w old), które już są w Clusterze – powiadom od razu,
+// od najnowszego spotu, każdy znak raz.
+func watchListed(old []string, spots []Spot) {
+	cf, now := getConfig(), watchNow()
+	var add []string
+	for _, w := range cf.Watch {
+		if !slices.Contains(old, w) {
+			add = append(add, w)
+		}
+	}
+	for _, s := range newestSpots(spots, func(s Spot) string {
+		if watchMatch(add, s.Call) {
+			return s.Call
+		}
+		return ""
+	}) {
+		watchRing(s, cf, now)
+	}
+}
+
+// newestSpots: najnowszy spot dla każdego klucza ("" = pomiń), najwyżej watchNowMax, od najnowszego.
+func newestSpots(spots []Spot, key func(Spot) string) []Spot {
+	spots = slices.Clone(spots)
+	slices.SortStableFunc(spots, func(a, b Spot) int { return cmp.Compare(b.Time, a.Time) })
+	seen := map[string]bool{}
+	var out []Spot
+	for _, s := range spots {
+		if k := key(s); k != "" && !seen[k] && len(out) < watchNowMax {
+			seen[k] = true
+			out = append(out, s)
+		}
+	}
+	return out
 }
