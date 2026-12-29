@@ -502,7 +502,8 @@ Od góry:
 - **CB ▾** (pod pasmami VFO-A) — lista **40 kanałów CB** i sąsiednich zakresów; **★ zakres podstawowy CB** jest podpisany i w ramce. Lista kończy się przed 28,000 MHz, żeby nie wchodzić w pasmo 10 m. Wybierz **Zera – Polska** (kanał 19 = 27,180 MHz) albo **Piątki – świat** (kanał 19 = 27,185 MHz); program zapamięta wybór. Kliknięcie kanału stroi VFO-A, emisji (AM/FM/SSB) nie zmienia. Zakresy są opisane częstotliwością, bo litery A, B, C… oznaczają co innego w różnych radiach CB. Przestrzegaj przepisów swojego kraju.
 - Pod VFO-A: **IPO / AMP1 / AMP2** (przedwzmacniacz) i **ATT** (WYŁ / 6 / 12 / 18 dB).
 - Pod VFO-B: **A⇄B** (zamiana), **A→B** (kopiowanie), **SPLIT** (nadawanie na VFO-B).
-- **Strojenie myszą:** kółko nad widmem, wodospadem lub cyfrą VFO; przeciągnięcie cyfr VFO w poziomie stroi z **bezwładnością** (szybki ruch = dalej, potem płynne hamowanie).
+- **Strojenie myszą:** kółko nad widmem, wodospadem lub cyfrą VFO; przeciągnięcie cyfr VFO w poziomie stroi z **bezwładnością** (szybki ruch = dalej, potem płynne hamowanie). Nad VFO-A z klawiszem **Shift** kółko zmienia 10 kroków naraz, z **Ctrl** 100 kroków.
+- **Strojenie po cyfrze** (od 3.6): kliknij cyfrę częstotliwości VFO-A albo VFO-B. Cyfra miga, a kółko myszy i strzałki ↑ ↓ zmieniają właśnie ją (np. setki kHz); ← → przechodzą na sąsiednią cyfrę. Program nie wyjdzie poza zakres radia. Koniec: Esc, klik obok, drugi klik w tę cyfrę albo 15 sekund bez ruchu.
 - **Klik w widmo/wodospad** stroi na klikniętą stację (w SSB na środek filtra).
 - **Pomocnik Split / pile-up:** **Ctrl+klik** (lub Alt+klik) w widmo/wodospad tam, gdzie DX słucha / odpowiada stacja → program ustawia **VFO-B** na tę częstotliwość i włącza **SPLIT**, VFO-A zostaje na częstotliwości DX-a. Niebieska linia **„B”** pokazuje na widmie, gdzie nadajesz.
 
@@ -1321,7 +1322,7 @@ Wszystkie zmiany zapisują się **na stałe** (plik `sTRXdr.json` w `%APPDATA%\s
 | F1–F4 | voice keyer |
 | Esc | stop keyera / wyczyść log |
 | ← → | strojenie o krok (Shift ×10) |
-| ↑ ↓ | zmiana kroku |
+| ↑ ↓ | zmiana kroku (przy wybranej cyfrze VFO: zmiana tej cyfry) |
 | kółko myszy | strojenie (widmo, wodospad, VFO) |
 | Ctrl/Alt + klik w widmo | Split: VFO-B na tę częstotliwość |
 | L | pole znaku w logu; Enter = zapisz |

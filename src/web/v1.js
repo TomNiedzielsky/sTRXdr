@@ -224,7 +224,7 @@ function isSweep(){return !!(window.RADIO&&RADIO.conf&&RADIO.conf.scope==="sweep
 window.swUI=SweepUI({host:$("specWrap"),tab:$("swTab"),send,lang:()=>P.lang});
 const onStatus0=window.onStatus;
 window.onStatus=s=>{onStatus0(s);swUI.update(s.sweep);const r=s.rig||{},x=r.x||{};
-  $("vfob").textContent=r.fb?fmtVFO(r.fb):"—.———.———";bandHL("bandSegB",r.fb);bandHL("bandSeg",r.fa||(F&&F.vfoA));
+  setHtml($("vfob"),r.fb?vfoText("vfob",r.fb):"—.———.———");bandHL("bandSegB",r.fb);bandHL("bandSeg",r.fa||(F&&F.vfoA));
 
   const split=(x.ST||"").slice(-1)==="1";tgl("xST",split);$("splitInd").textContent=split?"SPLIT TX":"";window.splitMark.on=split;
   segOn("paSeg",(x.PA0||"").slice(3,4));segOn("raSeg",(x.RA0||"").slice(3,4));
@@ -256,9 +256,9 @@ window.splitMark={on:false};
  // 1.0.3: gałka nie może „zostać wciśnięta” – bez pointerup (utrata przechwytu, Alt-Tab, wyjście poza okno) sam ruch myszy nad wyświetlaczem
  // przestrajał VFO A (dryf częstotliwości bez klikania). Teraz: ruch liczy się tylko przy wciśniętym lewym przycisku, a pointercancel/blur/utrata przechwytu kończy gest.
  const halt=()=>{cancelAnimationFrame(raf);raf=0;d=null;vel=0;acc=0};
- el.addEventListener("pointerdown",e=>{if(!canTune()||(e.button||0)!==0)return;halt();d={x:e.clientX,t:performance.now()};el.setPointerCapture(e.pointerId)});
- el.addEventListener("pointermove",e=>{if(!d)return;if(!(e.buttons&1)){halt();return}const now=performance.now(),dx=e.clientX-d.x,dt=Math.max(1,now-d.t);vel=vel*0.6+(dx/dt)*0.4;d={x:e.clientX,t:now};apply(dx)});
- el.addEventListener("pointerup",()=>{if(!d)return;const idle=performance.now()-d.t;d=null;let v=idle>60?0:vel*16;if(Math.abs(v)<0.4)return;const glide=()=>{v*=0.93;if(Math.abs(v)<0.4||!canTune()){raf=0;return}apply(v);raf=requestAnimationFrame(glide)};raf=requestAnimationFrame(glide)});
+ el.addEventListener("pointerdown",e=>{if(!canTune()||(e.button||0)!==0)return;halt();d={x:e.clientX,x0:e.clientX,far:false,t:performance.now()};el.setPointerCapture(e.pointerId)});
+ el.addEventListener("pointermove",e=>{if(!d)return;if(!(e.buttons&1)){halt();return}const now=performance.now(),dx=e.clientX-d.x,dt=Math.max(1,now-d.t);vel=vel*0.6+(dx/dt)*0.4;d={x:e.clientX,x0:d.x0,far:d.far||Math.abs(e.clientX-d.x0)>=5,t:now};if(d.far)apply(dx)});
+ el.addEventListener("pointerup",()=>{if(!d)return;if(!d.far){halt();return} /* klik w cyfrę (vfodigit.js), nie przeciąganie */ const idle=performance.now()-d.t;d=null;let v=idle>60?0:vel*16;if(Math.abs(v)<0.4)return;const glide=()=>{v*=0.93;if(Math.abs(v)<0.4||!canTune()){raf=0;return}apply(v);raf=requestAnimationFrame(glide)};raf=requestAnimationFrame(glide)});
  el.addEventListener("pointercancel",halt);el.addEventListener("lostpointercapture",()=>{if(d)halt()});window.addEventListener("blur",halt);
  $("vfob").addEventListener("wheel",e=>{if(!canTune()||!rig||!rig.fb)return;e.preventDefault();const st=stepHz();send({cmd:"tuneB",hz:Math.round(rig.fb/st)*st+(e.deltaY<0?st:-st)})},{passive:false});}
 
@@ -295,7 +295,7 @@ seg("gStyleSeg","gStyle");$("gColSel").value=P.gCol;$("gColSel").onchange=e=>{P.
 
 // ---------------- Dymki z opisem (po 2 s, do wyłączenia) ----------------
 const TIPS={pl:{
- vfo:"VFO-A. Kółko myszy lub przeciąganie w poziomie stroi (z bezwładnością). Krok – obok.",vfob:"VFO-B. Kółko myszy stroi VFO-B. Ctrl+klik na widmie ustawia tu częstotliwość nadawania (split).",
+ vfo:"VFO-A. Kółko myszy lub przeciąganie w poziomie stroi (z bezwładnością). Krok – obok. Kliknij cyfrę: miga, a kółko i strzałki ↑ ↓ zmieniają właśnie ją (Esc = koniec).",vfob:"VFO-B. Kółko myszy stroi VFO-B. Ctrl+klik na widmie ustawia tu częstotliwość nadawania (split). Kliknij cyfrę: miga, a kółko i strzałki ↑ ↓ zmieniają właśnie ją (Esc = koniec).",
  bandSeg:"Pasma VFO-A (pamięć pasm radia). 11 m – strojenie bezpośrednie.",bandSegB:"Pasma VFO-B.",paSeg:"Przedwzmacniacz: IPO (wył.), AMP1, AMP2.",raSeg:"Tłumik wejściowy radia.",
  xSV:"Zamień VFO-A i VFO-B.",xAB:"Kopiuj VFO-A do VFO-B.",xST:"SPLIT – nadawanie na VFO-B.",fnSeg:"Strojenie pokrętłem radia: FINE (dokładne), STD, FAST (szybkie).",
  smNeedle:"S-metr (uśredniony). Pod spodem pasek z kropką najsilniejszego wychylenia. Kliknij lewą/prawą stronę tarczy, aby zmienić styl S-metra (10 stylów).",meters:"Mierniki nadawania: moc, SWR, ALC, kompresja. Liczba za paskiem i biała kreska = maksimum z ostatniej sekundy (wartości przybliżone, przeliczone ze skali miernika radia).",
@@ -311,7 +311,7 @@ const TIPS={pl:{
  cwIn:"Wpisz tekst i naciśnij Enter – radio nada go swoim kluczem CW.",cwMatch:"Dopasuj moją prędkość do prędkości korespondenta.",cwAbbr:"Tłumacz skróty CW w rozmowie.",cwRaw:"WŁ (domyślnie): dekoder CW słucha dźwięku z radia przed filtrami zakładki AUDIO. WYŁ: dekoduje to, co słyszysz po filtrach (NR, NOTCH, pasmo).",cwHints:"Podpowiedzi, co nadać.",
  ft8Wf:"Wodospad audio 0–3 kHz (jak w WSJT-X). Zielony znacznik = RX (korespondent), czerwony = TX (50 Hz). Najedź, by zobaczyć dokładną częstotliwość; kliknij wolne miejsce, aby ustawić TX.",ft8CQ:"Wywołaj CQ.",ft8Auto:"Automatyczne nadawanie. Dopóki włączone, program nadaje; po 5 emisjach bez odpowiedzi wraca do CQ (ostatni wariant). Wyłączenie albo Stop TX kończy nadawanie.",ft8Halt:"Zatrzymaj nadawanie FT8.",
  cwConfBtn:"Ustawienia radia dla CW (edytowalne).",ft8ConfBtn:"Ustawienia radia dla FT8 (edytowalne).",xDnrL:"Poziom DNR radia.",swrBtn:"Trzymaj: pomiar SWR w całym paśmie (5 W, nośna FM, jedno nadawanie, 41 punktów)."},
- en:{vfo:"VFO-A. Mouse wheel or horizontal drag tunes (with inertia).",vfob:"VFO-B. Wheel tunes VFO-B. Ctrl+click on the spectrum sets the TX frequency here (split).",
+ en:{vfo:"VFO-A. Mouse wheel or horizontal drag tunes (with inertia). Click a digit: it blinks, and the wheel and ↑ ↓ keys change just that digit (Esc = done).",vfob:"VFO-B. Wheel tunes VFO-B. Ctrl+click on the spectrum sets the TX frequency here (split). Click a digit: it blinks, and the wheel and ↑ ↓ keys change just that digit (Esc = done).",
  bandSeg:"VFO-A bands (radio band stack). 11 m tunes directly.",bandSegB:"VFO-B bands.",paSeg:"Preamp: IPO (off), AMP1, AMP2.",raSeg:"Radio attenuator.",
  xSV:"Swap VFO-A and VFO-B.",xAB:"Copy VFO-A to VFO-B.",xST:"SPLIT – transmit on VFO-B.",fnSeg:"Radio dial tuning: FINE, STD, FAST.",
  smNeedle:"S-meter (averaged). Below: bar with a peak dot. Click the left/right side of the dial to change the S-meter style (10 styles).",meters:"TX meters: power, SWR, ALC, compression. The number after the bar and the white mark = maximum of the last second (approximate, converted from the radio meter scale).",

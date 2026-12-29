@@ -333,6 +333,7 @@ const spec=$("spec"), sctx=spec.getContext("2d");
 function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
 let CS={};function readCss(){CS={cyan:css("--cyan"),grid:css("--grid"),axis:css("--axis"),txt:css("--txt"),dim:css("--dim"),red:css("--red"),amber:css("--amber"),line:css("--line"),light:document.documentElement.dataset.theme==="light"}}
 function fmtMHz(hz,dec){return (hz/1e6).toFixed(dec)}
+window.vfoText=(id,hz)=>fmtVFO(hz); // vfodigit.js podmienia: wyróżniona cyfra
 function fmtVFO(hz){const s=String(Math.round(hz)).padStart(7,"0");return `${s.slice(0,-6)}.${s.slice(-6,-3)}.${s.slice(-3)}`}
 function niceStep(span){for(const s of [100,200,250,500,1000,2000,2500,5000,10000,20000,25000,50000,100000,200000,250000])if(span/s<=10)return s;return 500000}
 function rgba(c,a){return `rgba(${c[0]},${c[1]},${c[2]},${a})`}
@@ -633,7 +634,7 @@ function showToast(t,err){const d=document.createElement("div");d.textContent=t;
 function vfoHz(cat,frameVfo){if(cat&&cat.connected&&cat.fa&&cat.lastRx>=0&&cat.lastRx<2000)return cat.fa;return frameVfo||0}
 function paintVfo(){ // bez ramek widma (źródło none) – tylko LCD z CAT, bez zerowania osi widma
   const hz=vfoHz(catState,0),useCat=!!(catState&&catState.connected&&hz&&hz===catState.fa);
-  $("vfo").innerHTML=hz?`${fmtVFO(hz)}<small>MHz</small>`:"—.———.———<small>MHz</small>";
+  setHtml($("vfo"),hz?`${vfoText("vfo",hz)}<small>MHz</small>`:"—.———.———<small>MHz</small>");
   $("vfoSrc").textContent=useCat?"CAT":"";
   if(useCat&&catState.md)$("opmode").textContent=CATMD[catState.md]||$("opmode").textContent;
   $("tx").classList.toggle("on",!!(catState&&(catState.tx>0||catState.radioTx)));
@@ -643,7 +644,7 @@ const setTxt=(e,v)=>{v=String(v);if(e.textContent!==v)e.textContent=v}, setHtml=
 function updInfo(f,tx){
   $("tx").classList.toggle("on",tx);
   const hz=vfoHz(catState,f&&f.vfoA),useCat=!!(catState&&catState.connected&&hz&&hz===catState.fa);
-  setHtml($("vfo"),hz?`${fmtVFO(hz)}<small>MHz</small>`:"—.———.———<small>MHz</small>"); setTxt($("vfoSrc"),useCat?"CAT":"");
+  setHtml($("vfo"),hz?`${vfoText("vfo",hz)}<small>MHz</small>`:"—.———.———<small>MHz</small>"); setTxt($("vfoSrc"),useCat?"CAT":"");
   setTxt($("opmode"),(useCat&&catState.md?CATMD[catState.md]:OPN[f.op])||("?"+(f&&f.op||"")));
   const sp=f.end-f.start;setTxt($("span"),sp>=1e6?(sp/1e6)+" MHz":(sp/1e3)+" kHz");
   {const r=$("spanRO");if(r){const v=Math.round(sp*KAX/500)*500;setTxt(r,(v>=1e6?(v/1e6)+" MHz":(v/1e3)+" kHz")+((+P.zoom||1)>1?" ×"+P.zoom:""))}} // 2.0.0: faktyczny span z osi ramki (każde radio i źródło)

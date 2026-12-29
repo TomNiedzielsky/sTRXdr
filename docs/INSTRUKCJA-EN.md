@@ -502,7 +502,8 @@ From the top:
 - **CB ▾** (below the VFO-A bands) — a list of the **40 CB channels** and the neighbouring ranges; the **★ standard CB band** is labelled and framed. The list ends below 28.000 MHz so it does not enter the 10 m band. Choose **Fives – worldwide** (channel 19 = 27.185 MHz) or **Zeros – Poland** (channel 19 = 27.180 MHz); the program remembers your choice. Clicking a channel tunes VFO-A and does not change the mode (AM/FM/SSB). Ranges are labelled by frequency because the letters A, B, C… mean different things on different CB radios. Follow your country's regulations.
 - Under VFO-A: **IPO / AMP1 / AMP2** (preamp) and **ATT** (OFF / 6 / 12 / 18 dB).
 - Under VFO-B: **A⇄B** (swap), **A→B** (copy), **SPLIT** (transmit on VFO-B).
-- **Mouse tuning:** wheel over the spectrum, waterfall or VFO digits; dragging the VFO digits sideways tunes with **inertia** (a fast flick goes further, then smoothly slows down).
+- **Mouse tuning:** wheel over the spectrum, waterfall or VFO digits; dragging the VFO digits sideways tunes with **inertia** (a fast flick goes further, then smoothly slows down). Over VFO-A the wheel moves 10 steps at a time with **Shift** and 100 steps with **Ctrl**.
+- **Tune by digit** (since 3.6): click a digit of the VFO-A or VFO-B frequency. The digit blinks, and the mouse wheel and the ↑ ↓ keys change just that digit (e.g. hundreds of kHz); ← → move to the neighbouring digit. The program does not leave the radio's range. To finish: Esc, a click elsewhere, a second click on the same digit, or 15 seconds without a change.
 - **Click on the spectrum/waterfall** tunes to the clicked station (in SSB to the filter centre).
 - **Split / pile-up helper:** **Ctrl+click** (or Alt+click) on the spectrum/waterfall where the DX listens / where a station answers → the program sets **VFO-B** to that frequency and turns **SPLIT** on, VFO-A stays on the DX frequency. A blue **"B"** line shows where you transmit.
 
@@ -1321,7 +1322,7 @@ All changes are saved **permanently** (the `sTRXdr.json` file in `%APPDATA%\sTRX
 | F1–F4 | voice keyer |
 | Esc | stop keyer / clear log |
 | ← → | tune by one step (Shift ×10) |
-| ↑ ↓ | change step |
+| ↑ ↓ | change step (with a VFO digit selected: change that digit) |
 | mouse wheel | tune (spectrum, waterfall, VFO) |
 | Ctrl/Alt + click on spectrum | Split: VFO-B to that frequency |
 | L | log call field; Enter = save |

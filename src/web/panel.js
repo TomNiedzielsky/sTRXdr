@@ -129,7 +129,7 @@ $("modeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(
 let pwrT=0;$("pwr").oninput=e=>{$("pwrV").textContent=e.target.value+" W";clearTimeout(pwrT);pwrT=setTimeout(()=>send({cmd:"power",n:+e.target.value}),250)};
 {const s=$("memSel");for(let i=1;i<=99;i++){const o=document.createElement("option");o.value=i;o.textContent="M"+String(i).padStart(2,"0");s.appendChild(o)}}
 $("memGo").onclick=()=>{if(!canTune()){showToast(L().cat_needed,true);return}send({cmd:"mem",n:+$("memSel").value})};
-$("lcd").addEventListener("wheel",e=>{if(!canTune())return;e.preventDefault();const st=(+P.step||100)*(e.shiftKey?10:e.ctrlKey?100:1);tuneTo(stepFrom(st,e.deltaY<0?1:-1))},{passive:false});
+$("lcd").addEventListener("wheel",e=>{if(!canTune())return;e.preventDefault();const st=(+P.step||100)*(e.shiftKey?10:e.ctrlKey?100:1);tuneTo(stepFrom(st,(e.deltaY||e.deltaX)<0?1:-1))},{passive:false}); // Shift: Chrome podaje ruch kółka w deltaX
 
 // ---------------- Mierniki ----------------
 const METERS=[["sm","S"],["po","PO"],["swr","SWR"],["alc","ALC"],["comp","COMP"]];
@@ -156,7 +156,6 @@ window.onStatus=s=>{
   syncWidth(rig,md)
   syncIS(rig)
   if(rig.power>0&&document.activeElement!==$("pwr")&&Date.now()-pwrSent>1500){$("pwr").value=rig.power;$("pwrV").textContent=rig.power+" W"}
-  $("vfob").textContent=rig.fb?`B ${fmtVFO(rig.fb)}`:"";
   setMeter("mt-po",rig.po,tx);setMeter("mt-swr",rig.swr,tx);setMeter("mt-alc",rig.alc,tx);setMeter("mt-comp",rig.comp,tx);
   for(const k of ["po","swr","alc","comp"])setMeter("tm-"+k,rig[k],tx);
   // telefon / zdalni
@@ -450,10 +449,11 @@ window.addEventListener("keydown",e=>{
   if(k&&k.t==="key"&&e.code===k.code){
     if(isTyping()&&(printable(e)||!P.pttInInput)){return}
     e.preventDefault();if(!e.repeat)pttPress("key");return}
-  if(e.code==="Escape"){host.stopKeyer();send({cmd:"keyerStop"});cancelRepeat();}
+  if(e.code==="Escape"){host.stopKeyer();send({cmd:"keyerStop"});cancelRepeat();window.vfoDigKey&&vfoDigKey(e)}
   if(isTyping())return;
   if(/^F[1-4]$/.test(e.key)&&!e.ctrlKey&&!e.altKey){e.preventDefault();keyerPlay(+e.key.slice(1));return}
   if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(window.vfoDigKey&&vfoDigKey(e))return; // wybrana cyfra VFO
   switch(e.key){
     case "ArrowLeft":case "ArrowRight":{e.preventDefault();if(!canTune())return;const st=(+P.step||100)*(e.shiftKey?10:1);tuneTo(stepFrom(st,e.key==="ArrowRight"?1:-1));break}
     case "ArrowUp":case "ArrowDown":{e.preventDefault();const steps=["10","50","100","500","1000"];let i=steps.indexOf(String(P.step));i=Math.max(0,Math.min(4,i+(e.key==="ArrowUp"?1:-1)));P.step=steps[i];save();document.querySelectorAll("#stepSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===P.step));break}
