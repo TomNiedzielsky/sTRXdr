@@ -406,7 +406,8 @@ function drawSpec(now){
 
 // ---------------- Spoty ----------------
 function spotsInView(){
-  if(!F)return [];
+  // bez widma (np. FTDX10 bez płytki) nie ma „widoku”: pasmo z VFO radia, a bez CAT wszystkie spoty
+  if(!F){const v=P.dxRange!=="all"&&curVfo(),b=v&&bandOf(v);return spots.filter(s=>spotOK(s)&&(!b||s.f>=b[1]-20e3&&s.f<=b[2]+20e3))}
   // YAE-29: przy wybranej emisji (CW/Fonia/Digi) „w widoku” rozszerza się do całego pasma – inaczej np. Fonia przy VFO w części CW dawała pustą listę
   const rng=P.dxRange==="view"&&P.fMode&&P.fMode!=="ALL"?"band":P.dxRange, b=rng==="band"&&bandOf(view.cv);
   const lo=b?b[1]-20e3:view.cs, hi=b?b[2]+20e3:view.cs+view.span;
@@ -440,7 +441,7 @@ function renderDX(){
   const list=$("dxList"), vis=spotsInView(), Lx=L();
   if(!vis.length){list.innerHTML=`<div class="dxEmpty">${Lx.noSpots}</div>`}
   else list.innerHTML=vis.map((s,i)=>{const d=new Date(s.t), hh=fmtHM(d,{compact:true});
-    const age=(spotNow-s.t)/60000, op=Math.max(.35,1-age/maxAge*.7), cur=F&&Math.abs(s.f-view.v1)<700;
+    const age=(spotNow-s.t)/60000, op=Math.max(.35,1-age/maxAge*.7), cur=Math.abs(s.f-(F?view.v1:curVfo()))<700;
     const lg=loggedCalls.has(s.c+"|"+s.b);
     return `<div class="dxRow${cur?" cur":""}${lg?" wkd":""}" data-i="${i}" style="opacity:${op.toFixed(2)}"><span class="f">${(s.f/1000).toFixed(1)}</span><span class="c"${window.HUNT&&s.x&&HUNT.want(s.x)?' style="color:#8fe38a"':""}>${esc(s.c)}${lg?' <i class="wk">✓</i>':""}</span><span class="t">${hh}</span><span class="m"><i class="md md-${(s.md||"").toLowerCase()}">${s.md==="PHONE"?"PH":(s.md||"?")}</i> ${esc(s.m||"")}${s.s?" · de "+esc(s.s):""}${s.srcs&&s.srcs.length?' <i class="srcs">'+s.srcs.map(x=>(SRCN[x]||x).slice(0,3)).join("·")+'</i>':""}</span></div>`}).join("");
   list._vis=vis;
