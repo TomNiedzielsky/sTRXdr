@@ -23,4 +23,7 @@ eq(wheelTicks(st, { deltaY: -100, deltaMode: 0 }), 1, "ząbek w górę = +1");
 eq(wheelTicks(st, { deltaY: 0, deltaX: 100, deltaMode: 0 }), -1, "Shift: ruch w deltaX");
 eq(wheelTicks(st, { deltaY: 3, deltaMode: 1 }), -1, "Firefox: linie");
 eq([1, 2, 3, 4, 5].map(() => wheelTicks(st, { deltaY: -10, deltaMode: 0 })).join(), "0,0,0,1,0", "gładzik nie przeskakuje");
+// 29.12 (Tomek): łapka nad oboma VFO; strzałka w bok tylko przy wciśniętym przycisku (przeciąganie VFO-A)
+const css = require("fs").readFileSync(__dirname + "/../web/v1.css", "utf8");
+assert.ok(/\.lcd \.freq\{cursor:pointer/.test(css) && /#vfo:active\{cursor:ew-resize\}/.test(css), "łapka nad cyframi");
 console.log("vfodigit OK");

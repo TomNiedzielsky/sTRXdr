@@ -5,7 +5,7 @@ body{padding:5px 5px 12px;gap:5px}
 .lcd .lbl{display:flex;align-items:center;gap:6px}
 .lcd .opm{color:var(--amber);font-size:12px;letter-spacing:.06em}
 .lcd.b .freq{font-size:24px;color:var(--cyan);text-shadow:0 0 10px rgba(56,232,255,.35)}
-.lcd .freq{cursor:ew-resize;user-select:none}#vfob{cursor:pointer}
+.lcd .freq{cursor:pointer;user-select:none}#vfo:active{cursor:ew-resize}
 .vdig{font-weight:inherit;border-radius:3px;box-shadow:0 2px 0 currentColor;animation:vdig 1s steps(1) infinite}@keyframes vdig{0%{opacity:1}60%{opacity:.25}}
 /* 3.2.0: suwak proporcji VFO (vfosize.js) – zmienia cyfry i szerokość okienek; wysokość wiersza stała i równa w obu, więc belki stoją w miejscu */
 #vfo{font-size:var(--fA,32px);line-height:32.4px}#vfob{font-size:var(--fB,24px);line-height:32.4px}#lcd .lbl,#lcdB .lbl{white-space:nowrap}#vfo small{line-height:normal}
