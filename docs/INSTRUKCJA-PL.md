@@ -601,7 +601,7 @@ Pasek nad widmem (od lewej):
 - **Poziomy** AUTO / Ręcznie + suwaki dół/góra; **Natężenie** — jasność wodospadu.
 - **Wykres: linia / słupki** i **kolor** wykresu, **Paleta** wodospadu, **Wodospad** ×1 / ×2 / ×3 (prędkość).
 
-Na widmie: **czerwony kursor** = częstotliwość VFO; **jaśniejsze pole przy kursorze** = pasmo, którego słuchasz (USB w prawo od kursora, LSB w lewo, CW po obu stronach). **Spoty z klastra** — znaki u góry; kliknięcie spotu stroi i wpisuje znak do logu. **Przeciąganie widma myszą** = strojenie (włącz w ⚙ Ustawienia → Wygląd). **Najechanie myszą** pokazuje częstotliwość i poziom.
+Na widmie: **czerwony kursor** = częstotliwość VFO; **jaśniejsze pole przy kursorze** = pasmo, którego słuchasz (USB w prawo od kursora, LSB w lewo, CW po obu stronach). **Spoty z klastra** — znaki u góry; kliknięcie spotu stroi i wpisuje znak do logu. **Przytrzymanie lewego przycisku i odsunięcie myszy w bok** (3.6) = szybkie strojenie: im dalej od miejsca kliknięcia, tym szybciej; w prawo częstotliwość rośnie, w lewo maleje, a puszczenie przycisku albo powrót w miejsce kliknięcia zatrzymuje strojenie. **Przeciąganie widma myszą** = strojenie razem z obrazem (włącz w ⚙ Ustawienia → Wygląd; zastępuje wtedy strojenie przytrzymaniem). **Najechanie myszą** pokazuje częstotliwość i poziom.
 
 ### 12.5 Wygląd i palety kolorów
 

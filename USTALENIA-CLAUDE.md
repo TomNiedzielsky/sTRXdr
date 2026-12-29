@@ -64,7 +64,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **STAN 29.12 noc – TU ZACZNIJ:** Tomek testuje **3.5.5** i będzie zgłaszał kolejne rzeczy. Poprawki zbieramy w kodzie na gałęzi roboczej jako kolejne punkty listy „DO 3.6”, **następna testowa = 3.5.6, budowa tylko na jego słowo**.
+- **STAN 29.12 noc – TU ZACZNIJ OD BUDOWY 3.5.6:** Tomek przed snem: „jutro budujemy następną wersję”, po `/clear` napisze „budujemy”. Zakres = 3.5.5 + punkty 31–33 listy „DO 3.6” (łapka nad VFO-A, powiadomienie od razu po dodaniu znaku, strojenie przytrzymaniem na widmie).
+  Kod gotowy i na gałęzi, pełne testy OK 29.12. Do zrobienia: numer 3.5.6 (`main.go`, `winres/sTRXdr.rc`, `winres/sTRXdr.manifest`, `instalator/sTRXdr.nsi`), pełne testy, tylko Windows, Dysk + `5. Wersje testowe\3.5.6`, bez publikacji. Potem lista „co sprawdzić” dla Tomka.
   **3.5.5 – WERSJA TESTOWA (Tomek 29.12: „buduj od razu instalator z tą poprawką”), tylko Windows, bez publikacji:** 3.5.4 (= 3.5.3 + punkty 21–28 listy „DO 3.6”) + strojenie po cyfrze (punkt 30). **ZBUDOWANA, pełne testy OK (`-race` na 3.5.4, potem doszedł tylko kod okna), czekamy na próby.** Instalator u Tomka w `5. Wersje testowe\3.5.5` i na Dysku `sTRXdr/Wersje testowe/3.5.5`. Klucz API QRZ ma już wpisany.
   **Czeka na jego decyzję:** punkt 29 (40 i 30 m w zimową noc).
   **Bez odpowiedzi Tomka:** 3.6 publicznie po Nowym Roku – moja propozycja.
@@ -138,6 +139,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
       Przeciąganie cyfr z bezwładnością zostaje, ale rusza dopiero po 5 px, żeby sam klik nie przestrajał. Kółko nad VFO-A: Shift ×10, Ctrl ×100 (było już wcześniej). Sprawdzone prawdziwym kółkiem w Chrome na Linuksie z radiem testowym Hamlib (VFO-B na udawanym odczycie), na FT-710 nie.
   31. **PO budowie 3.5.5** (Tomek 29.12): nad cyframi VFO-A łapka jak nad VFO-B; strzałka w obie strony tylko w czasie przeciągania (`web/v1.css`).
   32. **PO budowie 3.5.5** (zgłoszenie Tomka 29.12: znak czerwony na widmie, a bez powiadomienia): powiadomienie szło tylko o spotach, które przyszły po dodaniu znaku. Teraz po dodaniu znaku albo włączeniu 🔔 przy kraju program od razu powiadamia o stacjach, które już są w Clusterze (najwyżej 4 naraz, `watchListed` w `watch.go`, `huntCfg`; `watchlisted_test.go`).
+  33. **PO budowie 3.5.5 – strojenie przytrzymaniem na widmie (pomysł Tomka 29.12):** lewy przycisk na widmie albo wodospadzie i mysz w bok; im dalej od miejsca kliknięcia, tym szybciej (cała szerokość = pół widocznego zakresu na sekundę), puszczenie, powrót albo nadawanie = stop (`web/specjog.js`).
+      Rusza od bieżącej częstotliwości, zwykłe kliknięcie bez zmian (do 10 px ruchu). Przy ptaszku „Przesuwanie widma myszą” (Wygląd; u Tomka wyłączony) działa stare przesuwanie, nie ten gest. Sprawdzone w Chrome z radiem testowym i sztucznym widmem, na FT-710 nie: zapytać Tomka, czy szybkość pasuje.
   **Życzenia Jeffa (28.12, do decyzji Tomka, nie zaczynać):** szablony logu i log POTA z numerem parku (dziś brak takiego pola); więcej klastrów DX (dziś jeden węzeł Telnet naraz). Propozycja: POTA po 3.6.
   **Znak SQ9TN: DECYZJA TOMKA 28.12 – nie ruszać, nie proponować.** Od 2.1.0 program nie ma wpisanego znaku (nowa instalacja czysta, sprawdzone). Sama aktualizacja go nie usuwa: zostaje tylko u tych, którzy zaczynali od 2.0.5 lub starszej i nigdzie nie wpisali własnego (jak SP9AGB); takim radzić wpisanie znaku w Ustawienia → Stacja i QRZ.
 - **Stan 28.12 przed wydaniem 3.5:** czekaliśmy na próby 3.4.2. Instalator jest u Tomka (`5. Wersje testowe\3.4.2` i Dysk).

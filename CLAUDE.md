@@ -89,6 +89,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | QRZ Logbook z kluczem API (3.6): „Pobierz z QRZ”, wysyłanie nowych łączności samo (`Lookup.QRZAuto`), eksport | `qrzlog.go` (`uploadQRZ`, `FetchQRZLogbook`, `qrzAutoLoop`), UI `web/lognew.js`, okno importu `liOpen` w `web/v210.js`; test `qrzlog_test.go` (udawany serwer QRZ) |
 | Pogoda dla asystenta CW sama z lokatora (3.6: Open-Meteo, domyślnie wył., `Station.WXAuto`, `wxNow`, wiadomość `wx`) | `weather.go`, UI `web/wxauto.js`; testy `weather_test.go`, `testdata/wxauto_test.js` |
 | Strojenie po cyfrze VFO (3.6: klik w cyfrę, miga, kółko i strzałki zmieniają ją; granice radia `VFO_TOP`) | `web/vfodigit.js`; test `testdata/vfodigit_test.js` |
+| Strojenie przytrzymaniem na widmie i wodospadzie (3.6: im dalej od miejsca kliknięcia, tym szybciej; `P.drag` ma pierwszeństwo) | `web/specjog.js`; test `testdata/specjog_test.js` |
 | Niezapisane pola Ustawień nie znikają po wiadomości „config” (3.6; nowe pole z przyciskiem „Zapisz” dopisać do `KEEP`) | `web/setkeep.js`; test `testdata/setkeep_test.js` |
 | Zakładka „Przydatne narzędzia” w Ustawieniach (3.6: strony SQ9TN; adres musi być też w `driverURLs`) | `web/tools.js`, `window.go`; test `tools_test.go` |
 | Eksport logu „tylko nowe” / cały, ptaszek „To log z QRZ” przy imporcie (znaczniki `Uploaded`, `Exp` w QSO) | `lognew.go`, `web/lognew.js`, import `web/v210.js`; test `lognew_test.go` |

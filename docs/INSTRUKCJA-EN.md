@@ -601,7 +601,7 @@ The bar above the spectrum (from the left):
 - **Levels** AUTO / Manual + low/high sliders; **Intensity** — waterfall brightness.
 - **Chart: line / bars** and chart **colour**, waterfall **Palette**, **Waterfall** ×1 / ×2 / ×3 (speed).
 
-On the spectrum: the **red cursor** = the VFO frequency; the **lighter area at the cursor** = the band you are listening to (USB to the right of the cursor, LSB to the left, CW on both sides). **Cluster spots** — callsigns at the top; clicking a spot tunes and puts the callsign in the log. **Dragging the spectrum with the mouse** = tuning (enable in ⚙ Settings → Appearance). **Hovering** shows the frequency and level.
+On the spectrum: the **red cursor** = the VFO frequency; the **lighter area at the cursor** = the band you are listening to (USB to the right of the cursor, LSB to the left, CW on both sides). **Cluster spots** — callsigns at the top; clicking a spot tunes and puts the callsign in the log. **Holding the left button and moving the mouse sideways** (3.6) = fast tuning: the farther from where you clicked, the faster; right goes up in frequency, left goes down, and releasing the button or returning to the starting point stops it. **Dragging the spectrum with the mouse** = tuning together with the picture (enable in ⚙ Settings → Appearance; it then replaces hold-to-tune). **Hovering** shows the frequency and level.
 
 ### 12.5 Appearance and colour palettes
 

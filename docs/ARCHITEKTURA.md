@@ -448,6 +448,7 @@ Po E1 wolno ruszać E2. Profile FTDX10 / FTDX101D można dodać, gdy FT-710 dzia
 - **QRZ Logbook przez klucz API (3.6)** – src/qrzlog.go: `uploadQRZ` (INSERT), `FetchQRZLogbook` (FETCH stronami → okno importu, `/api/logimport/fetch`), `qrzAutoLoop` (`Lookup.QRZAuto` = chwila włączenia).
 - **Pogoda dla asystenta CW (3.6)** – src/weather.go (Open-Meteo.com, co godzinę, położenie zaokrąglone do 0,1°, po 3 h znika), web/wxauto.js.
 - **Strojenie po cyfrze VFO (3.6)** – web/vfodigit.js: wybrana cyfra, granice radia (`VFO_TOP`), `vfoText` dla obu wyświetlaczy, `vfoDigKey` wołane z panel.js.
+- **Strojenie przytrzymaniem na widmie (3.6)** – web/specjog.js: szybkość od wychylenia myszy (`jogRate`), przy włączonym `P.drag` nieczynne; `dragS.moved` blokuje zwykły klik po puszczeniu.
 - **Niezapisane pola Ustawień (3.6)** – web/setkeep.js: wpisane wartości zostają, gdy program przyśle konfigurację.
 - **Przydatne narzędzia (3.6)** – web/tools.js: zakładka Ustawień z linkami do stron SQ9TN (dozwolone adresy: `driverURLs` w src/window.go).
 - **Eksport „tylko nowe” (3.6)** – src/lognew.go (`/api/logimport/qrz`, znaczniki `Uploaded` i `Exp`), web/lognew.js.
