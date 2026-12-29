@@ -64,8 +64,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **STAN 29.12 noc – TU ZACZNIJ:** Tomek testuje **3.5.4** i będzie zgłaszał kolejne rzeczy. Poprawki zbieramy w kodzie na gałęzi roboczej jako kolejne punkty listy „DO 3.6”, **następna testowa = 3.5.5, budowa tylko na jego słowo**.
-  **3.5.4 – WERSJA TESTOWA (Tomek 29.12: „zbuduj nową wersję, będziemy testować”), tylko Windows, bez publikacji:** 3.5.3 + punkty 21–28 listy „DO 3.6”. **ZBUDOWANA, pełne testy i `-race` OK, czekamy na próby.** Instalator u Tomka w `5. Wersje testowe\3.5.4` i na Dysku `sTRXdr/Wersje testowe/3.5.4`. Klucz API QRZ ma już wpisany.
+- **STAN 29.12 noc – TU ZACZNIJ:** Tomek testuje **3.5.5** i będzie zgłaszał kolejne rzeczy. Poprawki zbieramy w kodzie na gałęzi roboczej jako kolejne punkty listy „DO 3.6”, **następna testowa = 3.5.6, budowa tylko na jego słowo**.
+  **3.5.5 – WERSJA TESTOWA (Tomek 29.12: „buduj od razu instalator z tą poprawką”), tylko Windows, bez publikacji:** 3.5.4 (= 3.5.3 + punkty 21–28 listy „DO 3.6”) + strojenie po cyfrze (punkt 30). **ZBUDOWANA, pełne testy OK (`-race` na 3.5.4, potem doszedł tylko kod okna), czekamy na próby.** Instalator u Tomka w `5. Wersje testowe\3.5.5` i na Dysku `sTRXdr/Wersje testowe/3.5.5`. Klucz API QRZ ma już wpisany.
   **Czeka na jego decyzję:** punkt 29 (40 i 30 m w zimową noc).
   **Bez odpowiedzi Tomka:** 3.6 publicznie po Nowym Roku – moja propozycja.
   **Przed 3.6:** (1) wyniki prób Tomka i poprawki; (2) opcje kuli DX: zostają wszystkie (decyzja 28.12); (3) pytanie o nowe kawy; (4) budowa na wszystkie systemy i publikacja, na jego słowo; (5) post na FB o 3.6 PL/EN (zaproponowany; „Spot” chwalić dopiero po próbie na prawdziwym klastrze).
