@@ -1,6 +1,6 @@
 # Ustalenia z Tomkiem (SQ9TN) – praca z Claude
 
-Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-29 (noc).
+Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-29 (rano).
 Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendację.
 Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd repo): `git log` tego pliku.
 
@@ -64,8 +64,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **STAN 29.12 noc – TU ZACZNIJ OD BUDOWY 3.5.6:** Tomek przed snem: „jutro budujemy następną wersję”, po `/clear` napisze „budujemy”. Zakres = 3.5.5 + punkty 31–34 listy „DO 3.6” (łapka nad VFO-A, powiadomienie od razu po dodaniu znaku, strojenie przytrzymaniem na widmie, lista DX bez widma).
-  Kod gotowy i na gałęzi, pełne testy OK 29.12. Do zrobienia: numer 3.5.6 (`main.go`, `winres/sTRXdr.rc`, `winres/sTRXdr.manifest`, `instalator/sTRXdr.nsi`), pełne testy, tylko Windows, Dysk + `5. Wersje testowe\3.5.6`, bez publikacji. Potem lista „co sprawdzić” dla Tomka.
+- **STAN 29.12 rano: 3.5.6 – WERSJA TESTOWA („budujemy”), tylko Windows, bez publikacji:** 3.5.5 + punkty 31–34 listy „DO 3.6” (łapka nad VFO-A, powiadomienie od razu po dodaniu znaku, strojenie przytrzymaniem na widmie, lista DX bez widma).
+  **ZBUDOWANA, pełne testy i `-race` W TOKU; u Tomka plik ma na razie końcówkę „.sprawdzane”, na Dysku jeszcze go nie ma** (potem zapytać Tomka, czy szybkość strojenia przytrzymaniem pasuje). Instalator u Tomka w `5. Wersje testowe\3.5.6` i na Dysku `sTRXdr/Wersje testowe/3.5.6`.
   **3.5.5 – WERSJA TESTOWA (Tomek 29.12: „buduj od razu instalator z tą poprawką”), tylko Windows, bez publikacji:** 3.5.4 (= 3.5.3 + punkty 21–28 listy „DO 3.6”) + strojenie po cyfrze (punkt 30). **ZBUDOWANA, pełne testy OK (`-race` na 3.5.4, potem doszedł tylko kod okna), czekamy na próby.** Instalator u Tomka w `5. Wersje testowe\3.5.5` i na Dysku `sTRXdr/Wersje testowe/3.5.5`. Klucz API QRZ ma już wpisany.
   **Czeka na jego decyzję:** punkt 29 (40 i 30 m w zimową noc).
   **Bez odpowiedzi Tomka:** 3.6 publicznie po Nowym Roku – moja propozycja.
@@ -144,6 +144,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   34. **PO budowie 3.5.5 – lista DX pusta bez widma (zdjęcie Jaya KI5VIR, FTDX10, 29.12: „0 / 1947”) – POPRAWIONE:** `spotsInView` w `web/app.js` czekało na ramkę widma, więc od 3.0.0 lista DX była pusta u każdego bez źródła widma. Teraz bez widma pasmo bierze się z VFO radia („w widoku” = pasmo), a bez CAT widać wszystkie spoty; z widmem bez zmian (`testdata/spotsnospec_test.js`). Sprawdzone na uruchomionym programie, u Jaya nie.
   **Życzenia Jeffa (28.12, do decyzji Tomka, nie zaczynać):** szablony logu i log POTA z numerem parku (dziś brak takiego pola); więcej klastrów DX (dziś jeden węzeł Telnet naraz). Propozycja: POTA po 3.6.
   **Życzenia Fabia IS0FVE (29.12, do decyzji Tomka, nie zaczynać):** większe cyfry VFO (małe monitory), numer kanału CB widoczny przy częstotliwości na 27 MHz (dziś tylko po otwarciu „CB ▾”; `cbFind` już liczy kanał), zapisywana lista częstotliwości (dziś 5 pamięci QMB). Propozycja: numer kanału CB jako pierwszy (mały), lista częstotliwości po 3.6.
+  **Chromebook (pytanie po francusku, 29.12: IC-7300 + Acer CB514-4H, i3-N305):** nikt nie sprawdzał. Teoretycznie wersja Linux w „środowisku Linux” ChromeOS, bez Chrome w Linuksie (okno otwiera wtedy zwykły Chrome Chromebooka i to on ma widzieć kartę radia). Odpowiedź FR przygotowana w czacie; czekamy na próbę.
   **Serwer TCI (pytanie Dave'a: OpsLog + IC-7300MK2; Tomek 29.12: „zbadaj temat”, ma być uniwersalny) – ZBADANE, nie zaczynać bez słowa Tomka:** wyniki w `docs/TCI.md`. Licencja MIT, wersja 2.1. Propozycja: po 3.6, najpierw samo sterowanie, dźwięk później.
   Dave dostał radę: dwa porty COM radia (A = sTRXdr, B = OpsLog); czekamy, czy działa.
   **Znak SQ9TN: DECYZJA TOMKA 28.12 – nie ruszać, nie proponować.** Od 2.1.0 program nie ma wpisanego znaku (nowa instalacja czysta, sprawdzone). Sama aktualizacja go nie usuwa: zostaje tylko u tych, którzy zaczynali od 2.0.5 lub starszej i nigdzie nie wpisali własnego (jak SP9AGB); takim radzić wpisanie znaku w Ustawienia → Stacja i QRZ.
