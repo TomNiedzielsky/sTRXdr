@@ -484,8 +484,8 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		}
 	case "lookup":
 		call := strings.ToUpper(strings.TrimSpace(m.Value))
-		reply(jsonMsg(map[string]any{"type": "lookup", "info": LookupCall(call, false)}))
-		go func() { reply(jsonMsg(map[string]any{"type": "lookup", "info": LookupCall(call, true)})) }()
+		reply(jsonMsg(map[string]any{"type": "lookup", "info": withNear(LookupCall(call, false))}))
+		go func() { reply(jsonMsg(map[string]any{"type": "lookup", "info": withNear(LookupCall(call, true))})) }()
 	case "lookupCfg":
 		if !local() || x.Lk == nil {
 			return true

@@ -380,8 +380,8 @@ const lkPut=s=>{$("lgName").value=s.name;$("lgQth").value=s.qth;$("lgName").data
 $("lgName").addEventListener("input",()=>{$("lgName").dataset.auto=""});$("lgQth").addEventListener("input",()=>{$("lgQth").dataset.auto=""});
 $("lgCall").addEventListener("input",e=>{lkPut(lkReset(lkSt()));v1Lookup(e.target.value)});
 function renderLk(i){if(!i||!i.call||i.call!==($("lgCall").value||"").trim().toUpperCase())return;lkCur=i;lkPut(lkAutofill(i,i.call,lkSt()));
-  const db=i.grid&&myGrid()?distBrg(myGrid(),i.grid):null;
-  const parts=[i.country?`<b>${esc(i.country)}</b>`:"",i.cq?"CQ "+i.cq:"",i.itu?"ITU "+i.itu:"",i.name?esc(i.name):"",i.qth?esc(i.qth):"",i.grid?esc(i.grid):"",db?`${db[0]} ${lx("km")} · ${db[1]}°`:"",
+  const dir=lkDir(i.grid&&myGrid()?distBrg(myGrid(),i.grid):null,i.near,lx("km"),i.country);
+  const parts=[i.country?`<b>${esc(i.country)}</b>`:"",i.cq?"CQ "+i.cq:"",i.itu?"ITU "+i.itu:"",i.name?esc(i.name):"",i.qth?esc(i.qth):"",i.grid?esc(i.grid):"",dir?`<span title="${esc(dir.tip)}">${esc(dir.t)}</span>`:"",
     i.qsos?`<span class="d">${i.qsos} ${lx("qsoN")}${i.bands?" ("+esc(i.bands)+")":""}</span>`:"",i.source&&i.source!=="cty"?`<span class="d">${esc(i.source)}</span>`:""].filter(Boolean);
   $("lkInfo").innerHTML=parts.join(" · ")||`<span class="d">${lx("lkNone")}</span>`}
 window.v1LkFields=call=>{const i=lkCur&&lkCur.call===call?lkCur:{};const nm=($("lgName").value||"").trim();return {name:nm||i.name||"",qth:($("lgQth").value||"").trim()||i.qth||"",grid:i.grid||"",country:i.country||"",cqz:i.cq||0,ituz:i.itu||0}};
@@ -871,7 +871,7 @@ window.onMsg=m=>{onMsg0&&onMsg0(m);
     case "ft8":ft8Decodes(m);break;
     case "ft8st":ft8St(m.st);break;
     case "lookup":renderLk(m.info);break;
-    case "dupe":if(m.call===($("lgCall").value||"").trim().toUpperCase()){if(m.info)renderLk(m.info);if(m.dupe){$("lgDupe").innerHTML=`<b class="dupeT">DUPE</b> ${esc(m.call)} (${esc($("ctSel").selectedOptions[0]?$("ctSel").selectedOptions[0].textContent:"")})`;$("lgCall").classList.add("dupe")}
+    case "dupe":if(m.call===($("lgCall").value||"").trim().toUpperCase()){if(m.info&&!(lkCur&&lkCur.call===m.call))renderLk(m.info);/* dane z „lookup” są pełniejsze (QRZ, stopnie) */if(m.dupe){$("lgDupe").innerHTML=`<b class="dupeT">DUPE</b> ${esc(m.call)} (${esc($("ctSel").selectedOptions[0]?$("ctSel").selectedOptions[0].textContent:"")})`;$("lgCall").classList.add("dupe")}
       if(v1Contest()&&m.serial&&$("lgEs").dataset.auto==="1"){const c=contests.find(x=>x.id===v1Contest());if(c&&c.serial)$("lgEs").value=String(m.serial).padStart(3,"0")}}break;
     case "contests":contests=m.list||[];ctCur=m.cur||{};renderContests();break;
     case "contestCur":ctCur=m.cur||{};renderContests();break;

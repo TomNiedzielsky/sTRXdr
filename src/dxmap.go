@@ -90,6 +90,30 @@ func locateCall(call, grid string) (mapPoint, bool) {
 	return p, p.Src != ""
 }
 
+// lookupNear: odpowiedź „lookup” + przybliżone [km, azymut] do środka kraju, gdy lokatora stacji nie znamy (wiersz pod znakiem w logu).
+// Bez podpowiedzi w obrębie własnego kraju, bo kierunek na jego środek nic nie mówi.
+type lookupNear struct {
+	CallInfo
+	Near []int `json:"near,omitempty"`
+}
+
+func withNear(ci CallInfo) lookupNear {
+	out := lookupNear{CallInfo: ci}
+	if _, _, ok := gridToLatLon(ci.Grid); ok {
+		return out
+	}
+	lat, lon, ok := gridToLatLon(getConfig().Station.Grid)
+	e, known := LookupEntity(ci.Call)
+	if !ok || !known || strings.HasSuffix(ci.Call, "/MM") || strings.HasSuffix(ci.Call, "/AM") { // statek, samolot – nie wiadomo gdzie
+		return out
+	}
+	if my, ok := LookupEntity(myCall()); ok && my.Name == e.Name {
+		return out
+	}
+	out.Near = []int{int(math.Round(distKm(lat, lon, e.Lat, e.Lon))), bearing(lat, lon, e.Lat, e.Lon)}
+	return out
+}
+
 func handleLocate(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	out := map[string]any{}

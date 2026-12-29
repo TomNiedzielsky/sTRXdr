@@ -11,6 +11,10 @@ function lkAutofill(info,call,st){
   return r}
 // zmiana znaku: pola wypełnione automatycznie (a nie ręcznie) są czyszczone, ręcznie wpisanych nie ruszamy
 function lkReset(st){const r=Object.assign({},st);if(r.nameAuto){r.name="";r.nameAuto=false}if(r.qthAuto){r.qth="";r.qthAuto=false}return r}
-g.lkAutofill=lkAutofill;g.lkReset=lkReset;
-if(typeof module!=="undefined")module.exports={lkAutofill,lkReset};
+// odległość i azymut przy znaku: db = [km, stopnie] z lokatora stacji, near = to samo do środka kraju (gdy lokatora brak) – wtedy z „~”.
+// t = napis, tip = dymek z krótką (SP) i długą (LP) drogą
+function lkDir(db,near,km,country){const v=db||near;if(!v)return null;const a=db?"":"~",d=v[1]%360;
+  return {t:a+v[0]+" "+km+" · "+a+d+"°",tip:"SP "+a+d+"° · LP "+a+(d+180)%360+"°"+(db||!country?"":" (~ "+country+")")}}
+g.lkAutofill=lkAutofill;g.lkReset=lkReset;g.lkDir=lkDir;
+if(typeof module!=="undefined")module.exports={lkAutofill,lkReset,lkDir};
 })(typeof window!=="undefined"?window:globalThis);
