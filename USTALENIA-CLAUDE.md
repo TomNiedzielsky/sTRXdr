@@ -1,6 +1,6 @@
 # Ustalenia z Tomkiem (SQ9TN) – praca z Claude
 
-Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-28 (późny wieczór).
+Plik dla Claude: przeczytaj na początku każdej sesji. Ostatnia aktualizacja: 2026-12-29 (noc).
 Tomasz (SQ9TN) nie jest programistą: tłumacz prosto, dawaj jedną rekomendację.
 Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd repo): `git log` tego pliku.
 
@@ -64,8 +64,9 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **STAN 28.12 późny wieczór – TU ZACZNIJ:** Tomek testuje **3.5.3** (zbudowana, testy OK) i będzie zgłaszał kolejne rzeczy. Poprawki zbieramy w kodzie na gałęzi roboczej, **następna testowa = 3.5.4, budowa tylko na jego słowo** (28.12: „do kolejnej wersji wrzucimy tę poprawkę, na razie testuję i raportuję”).
-  **Czeka na 3.5.4:** punkty 21–27 listy „DO 3.6” (dźwięk sam przechodzi na radio włączone po programie; Polowanie; eksport „tylko nowe”; log na QRZ przez klucz API; pogoda do CW; kreski propagacji jak na stronie; „Przydatne narzędzia”). Nowe poprawki dopisywać jako kolejne punkty tej listy.
+- **STAN 29.12 noc – TU ZACZNIJ:** Tomek testuje **3.5.4** i będzie zgłaszał kolejne rzeczy. Poprawki zbieramy w kodzie na gałęzi roboczej jako kolejne punkty listy „DO 3.6”, **następna testowa = 3.5.5, budowa tylko na jego słowo**.
+  **3.5.4 – WERSJA TESTOWA (Tomek 29.12: „zbuduj nową wersję, będziemy testować”), tylko Windows, bez publikacji:** 3.5.3 + punkty 21–28 listy „DO 3.6”. **ZBUDOWANA, pełne testy i `-race` OK, czekamy na próby.** Instalator u Tomka w `5. Wersje testowe\3.5.4` i na Dysku `sTRXdr/Wersje testowe/3.5.4`. Klucz API QRZ ma już wpisany.
+  **Czeka na jego decyzję:** punkt 29 (40 i 30 m w zimową noc).
   **Bez odpowiedzi Tomka:** 3.6 publicznie po Nowym Roku – moja propozycja.
   **Przed 3.6:** (1) wyniki prób Tomka i poprawki; (2) opcje kuli DX: zostają wszystkie (decyzja 28.12); (3) pytanie o nowe kawy; (4) budowa na wszystkie systemy i publikacja, na jego słowo; (5) post na FB o 3.6 PL/EN (zaproponowany; „Spot” chwalić dopiero po próbie na prawdziwym klastrze).
   **Czekamy na:** Pawła 161OS222 (czy CAT łączy się sam po restarcie Windows, gdy zaznaczy ptaszek i kliknie „Połącz CAT”), Fabia IS0FVE (instalacja 3.5.0 z IC-7300), Jaya KI5VIR (płytka ESP32 z FTDX10). Odpowiedzi do Fabia i Jaya przygotowane w czacie 28.12.
@@ -124,7 +125,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
   23. **PO budowie 3.5.3:** Eksport pyta „Tylko nowe” / „Cały log”, a import ma ptaszek „To log z QRZ” (zaznacza się sam dla pliku z QRZ). Tomek bez klucza API: raz wczytuje log z QRZ, potem wgrywa na QRZ pliki „tylko nowe”. Prawdziwy plik z QRZ niesprawdzony (czy ptaszek zaznaczy się sam).
   24. **PO budowie 3.5.3 – LOG NA QRZ PRZEZ PROGRAM (Tomek 28.12: „chcę prowadzić fajnie sobie log na qrz przez nasz program”, na stronie QRZ wpisywanie jest dla niego uciążliwe; zamierza kupić XML):** „Pobierz z QRZ” (zakładka LOG, podgląd w oknie importu) i ptaszek „Wysyłaj nowe łączności na QRZ same” (minutę po łączności; bez internetu czeka) – `qrzlog.go`.
       Program na QRZ tylko dopisuje, nic nie kasuje i nie nadpisuje. Domyślnie wyłączone, zaznacza się samo przy wpisywaniu pierwszego klucza. Sprawdzone tylko na udawanym serwerze zrobionym z opisu QRZ (qrz.com jest zablokowane w sieci sesji); **na prawdziwym koncie sprawdzi Tomek po zakupie XML**. Klucza nie przyjmować w czacie.
-      Przed wydaniem 3.6: dopisać Polowanie i QRZ do `web/news.js` (9 języków).
+      Polowanie i QRZ są już w `web/news.js` (9 języków).
   25. **PO budowie 3.5.3 – pogoda do CW sama z lokatora** (pomysł Tomka 28.12, „Dorób pogodę”): ptaszek pod polem „Pogoda (CW QSO)”, domyślnie wyłączony; `weather.go`. Ręczny wpis nie ginie. Sprawdzone na udawanym serwisie; na prawdziwym Open-Meteo (zablokowany w sieci sesji) sprawdzi Tomek po budowie.
   26. **PO budowie 3.5.3 – kreski propagacji jak na stronie Super Cluster** (Tomek 28.12: „na mojej stronie wierniej to pokazuje”, „cw i digi nie bierz pod uwagę”, „tylko phone ma znaczenie”): dotąd 3 dalekie zgłoszenia, także CW i cyfrowe, z okolicy 1500 km dawały zielone. Teraz sama prognoza (SFI, Kp, dzień/noc), nazwy ocen jak na stronie; w dymku tylko zgłoszenia na fonii.
       Zasady co do joty jak na stronie, też 80 m w dzień „słaba” (kula DX ma tę samą prognozę). 6 m bez kreski.
