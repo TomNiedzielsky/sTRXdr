@@ -84,3 +84,11 @@ test("te same powody w deinstalatorze, na serwerze i w panelu", () => {
   const panel = /const POWOD=\{(.*)\};/.exec(read("strona/staty/index.html"))![1]
   assert.deepEqual([...panel.matchAll(/(\w+):"/g)].map((m) => m[1]), BYE)
 })
+
+test("okno odinstalowania podaje adres pomocy po polsku i angielsku", () => {
+  const nsh = readFileSync(new URL("../../instalator/powod.nsh", import.meta.url), "utf8")
+  assert.match(nsh, /!define WHYMAIL "sq9tn\.cq@gmail\.com"/)
+  for (const lang of ["POLISH", "ENGLISH"])
+    assert.match(nsh, new RegExp(`LangString WhyHelp \\$\\{LANG_${lang}\\} ".*\\$\\{WHYMAIL\\}`))
+  assert.match(nsh, /NSD_CreateLink\} .*WhyHelp/)
+})
