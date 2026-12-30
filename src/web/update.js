@@ -25,11 +25,12 @@ function errText(s){const k="updE_"+(s.code||""),h=/HTTP \d+/.exec(s.err||"");re
 async function poll(){clearTimeout(U.poll);let s;
   try{s=await (await fetch("/api/update/status",{cache:"no-store"})).json()}catch(e){if(U.launching){say(lx("updGone"));$("updProg").hidden=true}else U.poll=setTimeout(poll,1000);return}
   show(s);if(s.busy||s.phase)U.poll=setTimeout(poll,500)}
-$("updBtn").onclick=async()=>{say(lx("updChk"));$("updNotes").hidden=true;
-  let s;try{const r=await fetch("/api/update/install",{method:"POST"});if(r.status===403){say(lx("updLocal"),true);return}s=await r.json()}catch(e){say(lx("updErr")+" "+e.message,true);return}
+async function run(q){say(lx("updChk"));$("updNotes").hidden=true;
+  let s;try{const r=await fetch("/api/update/install"+q,{method:"POST"});if(r.status===403){say(lx("updLocal"),true);return}s=await r.json()}catch(e){say(lx("updErr")+" "+e.message,true);return}
   if(s.err){show(s);return}
   if(!s.newer){say(lx("updLatest").replace("{v}",s.current||""));return}
-  say(lx("updNew").replace("{v}",s.latest));show(s);poll()};
+  say(lx("updNew").replace("{v}",s.latest));show(s);poll()}
+$("updBtn").onclick=()=>run("");window.Upd={run,say,errText}; // Upd: wspólne z wersją z poprawkami (updfix.js)
 // 3.0.3 (t994u/t995u): ciche sprawdzenie kilka sekund po starcie (offline / zdalnie = bez komunikatu); „Tak” = ta sama
 // ścieżka co „Sprawdź aktualizacje” (pobranie, instalator, zamknięcie; nadawanie blokuje)
 $("updAuto").checked=P.updAuto!==false;$("updAuto").onchange=()=>{P.updAuto=$("updAuto").checked;save()};

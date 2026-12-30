@@ -203,6 +203,8 @@ h2{margin:8px 0 0;font-size:clamp(26px,3.2vw,34px);line-height:1.2;letter-spacin
 html:not([data-lang=en]) #media .btn[data-en]{display:none}
 #media .btn{text-align:center}
 #media .meta{flex:none;color:var(--tx)}
+.fixes{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:22px;padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.fixes>div:first-child{flex:1 1 380px}.fixes h3{margin:0 0 6px;font-size:17px}.fixes p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.6}.fixes .fb{display:flex;flex-wrap:wrap;gap:10px}
 .how{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
 .how .box{padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .how h3{margin:0 0 8px;font-size:17px}
@@ -468,6 +470,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
         <div class="dlc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="3.5"/><path d="M9 6.5l.7-3.5h4.6l.7 3.5M9 17.5l.7 3.5h4.6l.7-3.5M12 10v2.5l1.6 1"/></svg></div>
           <h3>Wear OS</h3><p><span data-pl>Aplikacja na zegarek (Wear OS 3+, ok. 2 MB). Wymaga aplikacji na telefonie.</span><span data-en>Watch app (Wear OS 3+, approx. 2 MB). Requires the phone app.</span></p>
           <a class="btn pri" href="https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-wear-3.6.1.apk" download><span data-pl>Pobierz APK</span><span data-en>Download APK</span></a></div>
+      </div>
+      <div class="fixes">
+        <div><h3><span data-pl>Wersja z poprawkami</span><span data-en>Version with fixes</span></h3>
+          <p><span data-pl>Coś nie działa? Może już to naprawiliśmy. To najnowsze poprawki, zanim trafią do wersji publicznej. <a href="https://github.com/TomNiedzielsky/sTRXdr/releases/tag/fixes" target="_blank" rel="noopener">Co poprawiono</a></span><span data-en>Something not working? We may have fixed it already. These are the latest fixes before they reach the public version. <a href="https://github.com/TomNiedzielsky/sTRXdr/releases/tag/fixes" target="_blank" rel="noopener">What was fixed</a></span></p></div>
+        <div class="fb">
+          <a class="btn sec" href="https://github.com/TomNiedzielsky/sTRXdr/releases/download/fixes/sTRXdr-fixes-setup.exe" download>Windows</a>
+          <a class="btn sec" href="https://github.com/TomNiedzielsky/sTRXdr/releases/download/fixes/sTRXdr-fixes-x86_64.AppImage" download>Linux</a>
+          <a class="btn sec" href="https://github.com/TomNiedzielsky/sTRXdr/releases/download/fixes/sTRXdr-fixes-macOS.zip" download>macOS</a>
+        </div>
       </div>
 
       <div class="how">

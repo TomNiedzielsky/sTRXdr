@@ -47,6 +47,18 @@ Dla Claude: kolejne kroki wydania nowej wersji (od 3.0.5). Budowa tylko na „bu
       plików, które idą do Release (od 3.0.5 program bez zgodnej sumy NIE zainstaluje aktualizacji).
 - [ ] `node --test netlify/lib/strona.test.mts` – sprawdza, że przyciski i `latest.json` się zgadzają.
 
+## Wersja z poprawkami (X.Y.Z między wydaniami publicznymi, tylko na słowo Tomka)
+**Najpierw `docs/POPRAWKI.md`** (zasady i spis). W tekstach dla ludzi nie pisać „beta” ani „z błędami” (Tomek 30.12): „wersja z poprawkami” / “version with fixes”.
+Program (`src/updfix.go`) i strona patrzą na jedno stałe wydanie GitHub z tagiem `fixes`.
+- [ ] Pełne testy (także `-race`), wszystkie systemy z jednym numerem. Wiersz w `docs/POPRAWKI.md`.
+- [ ] Tag `vX.Y.Z` na commicie, z którego zbudowano pliki (GPL: kod musi odpowiadać plikom).
+- [ ] Wydanie `fixes` ustawione jako **pre-release** – inaczej GitHub uzna je za „latest” i zwykłe pobieranie ze strony przestanie działać. Podmienić pliki, w opisie PL/EN numer, zmiany i link do tagu `vX.Y.Z`; dołączyć źródła programów SDR.
+- [ ] `fixes.json` (wgrać jako ostatni): zapis jak `strona/latest.json`, adresy `https://github.com/TomNiedzielsky/sTRXdr/releases/download/fixes/<plik>`, sumy SHA-256.
+- [ ] Sprawdzić, że `releases/latest` dalej prowadzi do wersji publicznej.
+- [ ] Stronę z linkiem wgrać dopiero, gdy wydanie `fixes` istnieje (inaczej link pokaże 404).
+- [ ] **Stałe nazwy plików** (strona i program linkują do nich, strony nie trzeba wgrywać): `sTRXdr-fixes-setup.exe`, `sTRXdr-fixes-x86_64.AppImage`, `sTRXdr-fixes-macOS.zip`, `sTRXdr-fixes-android.apk`, `sTRXdr-fixes-wear.apk`. Numer podać w opisie i w `fixes.json`.
+- [ ] Po każdym wydaniu publicznym wgrać do `fixes` te same pliki co w wydaniu publicznym (pod stałymi nazwami, z nowym `fixes.json`), żeby przyciski na stronie zawsze działały i nie podawały starszej wersji; w opisie „teraz to samo co wersja publiczna”. Uzupełnić `docs/POPRAWKI.md`.
+
 ## 4. Publikacja (po „OK” Tomka), w tej kolejności
 1. GitHub: kod na `main` + tag `vX.Y.Z`.
 2. GitHub Release `vX.Y.Z` (nie „draft”, nie „pre-release” – inaczej `releases/latest` go nie widzi):

@@ -99,7 +99,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Zakładka „Przydatne narzędzia” w Ustawieniach (3.6: strony SQ9TN; adres musi być też w `driverURLs`) | `web/tools.js`, `window.go`; test `tools_test.go` |
 | Eksport logu „tylko nowe” / cały, ptaszek „To log z QRZ” przy imporcie (znaczniki `Uploaded`, `Exp` w QSO) | `lognew.go`, `web/lognew.js`, import `web/v210.js`; test `lognew_test.go` |
 | Sweep S-metra, SWR sweep | `sweep.go`, `swr.go`; UI `web/sweepui.js` |
-| Auto-aktualizacja | `updater*.go`; UI `web/update.js`, `web/updask.js` |
+| Auto-aktualizacja | `updater*.go`; UI `web/update.js`, `web/updask.js`; wersja z poprawkami na kliknięcie (stałe wydanie `fixes` na GitHubie): `updfix.go`, `web/updfix.js`, testy `updfix_test.go`, `testdata/updfix_test.js` |
 | Okno powitalne w każdej nowej wersji (nowości, kontakt, pytanie o kawę; Tak/Nie = do następnej wersji, Później = przy następnym starcie) | `thanks.go` (kiedy pokazać), `web/thanks.js`, treść nowości w 9 językach `web/news.js` (zmieniać przed każdym wydaniem), `Config.Thanks`, polecenie `thanksCfg` w `cmdx.go`; testy `thanks_test.go`, `testdata/thanks_test.js` |
 | Licznik kliknięć w kawę (3.3.0: strona, okno, program, telefon; wyłącznik wspólny ze statystykami) | `coffeehit.go` (polecenie `coffeeHit`), `window.coffeeHit` w `web/supporters.js`; strona: `netlify/lib/staty.mts` (`COFFEE`), karty w `strona/staty/`; testy `coffeehit_test.go`, `testdata/coffee_test.js` |
 | Dobrowolny powód odinstalowania (tylko Windows; `bye:<powód>:<wersja>` na `/api/hit`; lista powodów w 3 miejscach, pilnuje jej test) | okno `instalator/powod.nsh`, serwer `BYE` w `netlify/lib/staty.mts`, liczenie `zestawienie.mts` (`byeWhy`, `byeVer`), panel `strona/staty/index.html` (`POWOD`); testy `netlify/lib/staty.test.mts`, `zestawienie.test.mts` |
@@ -122,7 +122,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Dokumentacja techniczna | `docs/ARCHITEKTURA.md`, `docs/MAPA-FUNKCJI.md` (CAT/CI-V modeli), `docs/ANALIZA.md` (oś widma), `docs/SCU-LAN10.md` |
 | Strona strxdr.netlify.app | `strona/` (statyczna; pliki do pobrania nie w repo; sekcja „Inne narzędzia” = inne strony SQ9TN; sekcja „Media” = artykuły o programie); funkcje statystyk `netlify/functions/` (`stats.mts`, `hit.mts`, `panel.mts`), reguły `netlify/lib/staty.mts`, `zestawienie.mts`; prywatne statystyki `strona/staty/` (w kodzie tylko odcisk SHA-256 hasła); `netlify.toml` |
 | Testy automatyczne GitHub | `.github/workflows/testy.yml` |
-| Lista kontrolna wydania | `docs/WYDANIE.md` |
+| Lista kontrolna wydania | `docs/WYDANIE.md`; spis wersji z poprawkami (numer, dla kogo, co) `docs/POPRAWKI.md` |
 
 Testy leżą obok kodu (`*_test.go`). Wszystkie: `cd src && CGO_ENABLED=1 go test ./...`
 (go.mod wymaga Go 1.27; przy starszym Go ustaw `GOTOOLCHAIN=auto`).

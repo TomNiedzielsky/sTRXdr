@@ -176,9 +176,11 @@ func updTxBusy() bool {
 var errUpdTX = &updError{"tx", "radio nadaje – zakończ nadawanie i spróbuj ponownie"}
 
 // updCheck: pobranie manifestu i porównanie z bieżącą wersją.
-func updCheck() (updManifest, bool, error) {
+func updCheck() (updManifest, bool, error) { return updCheckAt(updateManifestURL) }
+
+func updCheckAt(from string) (updManifest, bool, error) {
 	var m updManifest
-	resp, err := updCl.Get(updateManifestURL)
+	resp, err := updCl.Get(from)
 	if err != nil {
 		return m, false, updErrf("net", "brak połączenia ze stroną programu (%v)", err)
 	}
@@ -294,7 +296,11 @@ func handleUpdate(w http.ResponseWriter, r *http.Request) {
 		enc.Encode(updStatus())
 	case "check", "install":
 		updMu.Lock()
-		m, newer, err := updCheck()
+		chk := updCheck
+		if r.URL.Query().Get("fix") == "1" {
+			chk = updCheckFix // updfix.go
+		}
+		m, newer, err := chk()
 		updMu.Unlock()
 		out := updStatus()
 		out["newer"] = newer

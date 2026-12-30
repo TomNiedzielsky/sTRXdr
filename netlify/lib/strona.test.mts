@@ -12,7 +12,8 @@ const GH = "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/"
 test("wszystkie linki do plików prowadzą do GitHub Releases", () => {
   const hrefs = [...html.matchAll(/href="([^"#]+\.(?:exe|AppImage|zip|apk|pdf))"/g)].map((m) => m[1])
   assert.ok(hrefs.length >= 7, "za mało linków: " + hrefs.length)
-  for (const h of hrefs) assert.ok(h.startsWith(GH), "link poza GitHub Releases: " + h)
+  const FIX = "https://github.com/TomNiedzielsky/sTRXdr/releases/download/fixes/sTRXdr-fixes-"
+  for (const h of hrefs) assert.ok(h.startsWith(GH) || h.startsWith(FIX), "link poza GitHub Releases: " + h)
 })
 
 test("latest.json = te same pliki co przyciski, numer wersji zgodny", () => {
@@ -118,4 +119,13 @@ test("śnieg na belce tylko od 1 grudnia do 15 stycznia", () => {
     return n
   }
   assert.deepEqual(["2026-11-30", "2026-12-01", "2027-01-15", "2027-01-16", "2027-07-01"].map(pada), [0, 1, 1, 0, 0])
+})
+
+// Wersja z poprawkami (30.12.2026): stały link do wydania „fixes”, a zwykłe pobieranie i latest.json nigdy na nie nie wskazują.
+test("link do wersji z poprawkami jest osobny od zwykłego pobierania", () => {
+  assert.ok(html.includes('href="https://github.com/TomNiedzielsky/sTRXdr/releases/tag/fixes"'))
+  // stałe nazwy bez numeru: kolejna wersja z poprawkami nie wymaga wgrywania strony
+  for (const f of ["sTRXdr-fixes-setup.exe", "sTRXdr-fixes-x86_64.AppImage", "sTRXdr-fixes-macOS.zip"])
+    assert.ok(html.includes(`href="https://github.com/TomNiedzielsky/sTRXdr/releases/download/fixes/${f}"`), "brak przycisku " + f)
+  assert.ok(!JSON.stringify(latest).includes("/fixes/"), "latest.json wskazuje na wersję z poprawkami")
 })

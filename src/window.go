@@ -165,6 +165,7 @@ var driverURLs = []string{
 	"https://sq9tn-cluster.netlify.app/",
 	"https://feeder-trace-sq9tn.netlify.app/",
 	"https://anteny.netlify.app/",
+	"https://strxdr.netlify.app/", // Ustawienia → Wersja: „Wersja publiczna” (web/updfix.js)
 }
 
 func openSystemURL(raw string) error {
