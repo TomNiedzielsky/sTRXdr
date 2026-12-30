@@ -36,10 +36,10 @@ function st(){tgl("rttyOn",on());$("rttyOn").textContent=lx(on()?"modOff":"modOn
   const mk=P.rttyRev?S.hz:S.hz+SHIFT,sp=P.rttyRev?S.hz+SHIFT:S.hz;$("rttyHz").textContent="M "+mk+" · S "+sp+" Hz"}
 function setHz(lo){S.hz=Math.max(300,Math.min(2700,Math.round(lo)));P.rttyHz=S.hz;save();cfg();st()}
 function bubble(kind,txt){const c=$("rttyChat"),el=document.createElement("div");el.className="cwmsg "+kind;el.innerHTML='<div class="pskt"></div>';
-  el.firstChild.textContent=txt;c.appendChild(el);while(c.children.length>200)c.firstChild.remove();c.scrollTop=c.scrollHeight;return el}
+  el.firstChild.textContent=txt;c.appendChild(el);while(c.children.length>200)c.firstChild.remove();chatEnd(c);return el}
 function rxText(txt){txt=String(txt).replace(/[^\x20-\x7e\n]/g,"");if(!txt)return;
   if(!S.cur||Date.now()-S.curAt>6000||txt.startsWith("\n"))S.cur=bubble("rx","");S.curAt=Date.now();
-  const p=S.cur.firstChild;p.textContent=(p.textContent+txt).replace(/^\n+/,"");const c=$("rttyChat");c.scrollTop=c.scrollHeight}
+  const p=S.cur.firstChild;p.textContent=(p.textContent+txt).replace(/^\n+/,"");chatEnd($("rttyChat"))}
 $("rttySq").value=P.rttySq!=null?P.rttySq:20;$("rttySqV").textContent=$("rttySq").value+" %";
 let sqT=0;$("rttySq").oninput=e=>{$("rttySqV").textContent=e.target.value+" %";P.rttySq=+e.target.value;save();clearTimeout(sqT);sqT=setTimeout(cfg,200)};
 $("rttyRev").onclick=()=>{P.rttyRev=!P.rttyRev;save();cfg();st()};

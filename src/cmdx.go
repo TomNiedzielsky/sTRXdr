@@ -305,6 +305,14 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 			return true
 		}
 		openFolder(exeDir())
+	case "winTop": // 3.6: okno kuli DX zawsze na wierzchu (wintop.go) – tylko na komputerze przy radiu
+		if !c.Local {
+			reply(toast("local_only", m.Cmd))
+			return true
+		}
+		if winTopOK(m.Value) {
+			winTop(m.Value, m.On)
+		}
 	case "openLogs":
 		_ = os.MkdirAll(logiDir(), 0o755)
 		openFolder(logiDir())

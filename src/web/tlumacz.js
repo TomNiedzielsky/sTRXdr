@@ -38,7 +38,7 @@ function trBubble(j){const c=$("trChat"),el=document.createElement("div");el.cla
   el.innerHTML='<small></small><div class="pskt"></div>';el.querySelector("small").textContent=new Date().toTimeString().slice(0,8)+(P.trTo?" → "+P.trTo.toUpperCase():"");
   el.querySelector(".pskt").textContent=j.text;
   if(j.orig||j.note){const o=document.createElement("small");o.className="tro";o.textContent=j.note?lx(j.note):lx("trOrig")+": "+j.orig;el.appendChild(o)}
-  c.appendChild(el);while(c.children.length>200)c.firstChild.remove();c.scrollTop=c.scrollHeight}
+  c.appendChild(el);while(c.children.length>200)c.firstChild.remove();chatEnd(c)}
 async function trSend(f32){const rms=Math.sqrt(f32.reduce((a,v)=>a+v*v,0)/f32.length);
   if(rms<Math.max(0.004,TR.floor*2.2)){TR.floor=0.9*TR.floor+0.1*rms;return} // bramka energii: cisza/szum pomijane
   if(TR.busy)return;TR.busy=true;

@@ -858,7 +858,7 @@ Powiadomienie jest na komputerze (kliknięcie przestraja radio), w telefonie, na
 
 ### 13.9 Kula DX z doradcą pasm (3.6)
 
-Przycisk **🌍 Kula DX** (góra zakładki DX) otwiera osobne okno z kulą ziemską. Możesz je przenieść na inny monitor; program pamięta miejsce i rozmiar okna, a gdy zostanie otwarte przy zamykaniu programu, wróci samo przy następnym uruchomieniu.
+Przycisk **🌍 Kula DX** (góra zakładki DX) otwiera osobne okno z kulą ziemską. Możesz je przenieść na inny monitor; program pamięta miejsce i rozmiar okna, a gdy zostanie otwarte przy zamykaniu programu, wróci samo przy następnym uruchomieniu. W Windows okno kuli stoi **zawsze na wierzchu**, więc nie chowa się pod programem; wyłącza to przycisk **Zawsze na wierzchu** w panelu po prawej (część „Widok”).
 
 ![Kula DX](zrzuty/pl-kula.jpg)
 

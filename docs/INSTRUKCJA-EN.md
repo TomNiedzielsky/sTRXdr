@@ -858,7 +858,7 @@ The notification appears on the computer (a click tunes the radio), on the phone
 
 ### 13.9 DX globe with the band advisor (3.6)
 
-The **🌍 DX globe** button (top of the DX tab) opens a separate window with the globe. You can move it to another monitor; the program remembers its position and size, and if it was open when you closed the program, it comes back by itself at the next start.
+The **🌍 DX globe** button (top of the DX tab) opens a separate window with the globe. You can move it to another monitor; the program remembers its position and size, and if it was open when you closed the program, it comes back by itself at the next start. On Windows the globe window stays **always on top**, so it does not hide under the program; turn this off with the **Always on top** button in the panel on the right ("View" section).
 
 ![DX globe](zrzuty/en-kula.jpg)
 

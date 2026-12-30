@@ -42,8 +42,8 @@ function rxText(txt){S.rxAt=Date.now();
       S.cur=bubble("rx");S.curT=S.pend;S.pend=""}else S.curT+=seg;
     S.cur.querySelector(".pskt").textContent=S.curT;S.cur.querySelector(".pskfrom").textContent=callOf(S.curT);
     S.cur.classList.toggle("junk",!pskSensible(S.curT))});
-  const c=$("pskChat");c.scrollTop=c.scrollHeight}
-function txText(txt){S.cur=null;const el=bubble("tx");el.querySelector(".pskt").textContent=txt;const c=$("pskChat");c.scrollTop=c.scrollHeight}
+  chatEnd($("pskChat"))}
+function txText(txt){S.cur=null;const el=bubble("tx");el.querySelector(".pskt").textContent=txt;chatEnd($("pskChat"))}
 function showAll(v){P.pskAll=!!v;save();$("pskChat").classList.toggle("all",!!v);tgl("pskAll",!!v)}
 $("pskAll").onclick=()=>showAll(!P.pskAll);showAll(!!P.pskAll);
 let sqT=0;function sqSend(){send({cmd:"pskSq",sq:+$("pskSq").value})}

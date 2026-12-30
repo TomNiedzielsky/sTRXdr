@@ -494,6 +494,9 @@ func PublicConfig(local bool) map[string]any {
 	if local {
 		m["cat"] = c.CAT
 		m["autostart"] = autostartGet()
+		if winTopCan {
+			m["winTop"] = true // okno kuli DX może stać zawsze na wierzchu (wintop.go)
+		}
 		m["thanks"] = thanksAsk(Version, c.Thanks)
 		m["rigProfs"], m["rigProf"] = rigProfPublic(c), c.RigProf
 	}

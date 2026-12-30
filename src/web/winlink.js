@@ -67,7 +67,7 @@ function wlRender(){const s=WL.st;if(!$("wlSt"))return;
 function wlSched(){clearTimeout(WL.poll);if(!paneVis("winlink"))return;WL.poll=setTimeout(wlTick,WL.st&&(WL.st.busy||WL.st.on)?1000:4000)}
 async function wlStatus(){try{WL.st=await wlApi("status")}catch(e){WL.st=null}wlRender()}
 async function wlLogPull(){try{const j=await wlApi("log?since="+WL.since);if(!j.lines||!j.lines.length){WL.since=j.n||WL.since;return}
-  WL.since=j.n;const el=$("wlLog");el.textContent=(el.textContent+"\n"+j.lines.join("\n")).trim().split("\n").slice(-400).join("\n");el.scrollTop=el.scrollHeight}catch(e){}}
+  WL.since=j.n;const el=$("wlLog");el.textContent=(el.textContent+"\n"+j.lines.join("\n")).trim().split("\n").slice(-400).join("\n");chatEnd(el)}catch(e){}}
 async function wlTick(){await wlStatus();await wlLogPull();wlSched()}
 const wlAddr=a=>Array.isArray(a)?a.map(x=>x&&x.Addr||"").join(", "):(a&&a.Addr)||"";
 async function wlLoadBox(){const L0=$("wlList");if(!wlOnNow()){L0.innerHTML='<p class="hint"></p>';L0.firstChild.textContent=lx("wlNeedOn");return}

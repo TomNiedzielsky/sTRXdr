@@ -440,7 +440,7 @@ const CALLRE=/\b([A-Z0-9]{1,3}[0-9][A-Z0-9]{0,3}[A-Z](?:\/[A-Z0-9]+)?)\b/g;
 function cwFmt(t){return cwMark(t,abbr,P.lang==="pl"?"pl":"en",myCall(),P.cwAbbrOn)} // 1.0.8: cwtip.js
 function cwBubble(cls,text,meta){const d=document.createElement("div");d.className="cwmsg "+cls;d.innerHTML=cwFmt(text)+(meta?`<small>${esc(meta)}</small>`:"");d._t=text;$("cwChat").appendChild(d);
   d._e=cwEntry(/\btx\b/.test(cls)?"tx":"rx",text,{wpm:+$("cwWpm").value||0});
-  const ch=$("cwChat");while(ch.children.length>200)ch.firstChild.remove();ch.scrollTop=ch.scrollHeight;return d}
+  const ch=$("cwChat");while(ch.children.length>200)ch.firstChild.remove();chatEnd(ch);return d}
 function cwRx(m){
   if(m.wpm>0)cwRxWpm=Math.round(m.wpm);$("cwInfo").textContent=(cwRxWpm?cwRxWpm+" WPM":"")+(m.tone?" · "+m.tone+" Hz":"");
   if(!m.text||Date.now()<cwTxUntil||(!cwLive&&!/\S/.test(m.text)))return;
@@ -451,7 +451,7 @@ function cwRx(m){
   if(cwRxWpm)cwLive._wpm=cwRxWpm;if(tone&&(!cwLive._tone||Math.abs(tone-cwLive._tone)<50))cwLive._tone=tone;
   const at=cwSplitAt(cwLive._t,myCall());
   if(at>0){const tail=cwLive._t.slice(at);cwLive._t=cwLive._t.slice(0,at);cwTurnUpd(cwLive);cwTurnNew(tone);cwLive._t=tail;cwLive._last=now}
-  cwTurnUpd(cwLive);$("cwChat").scrollTop=1e9;
+  cwTurnUpd(cwLive);chatEnd($("cwChat"));
   // tempo nadawania: jak korespondent (jego zapamiętane tempo), nie jak dowolna stacja na częstotliwości
   const pw=cwPartner(),fw=cwLive._w&&cwLive._w.from,tw=pw&&cwProf[pw]&&cwProf[pw].wpm?Math.round(cwProf[pw].wpm):(!pw||fw===pw?cwRxWpm:0);
   if(P.cwMatchOn!==false&&tw>=8&&tw<=40&&Math.abs(tw-+$("cwWpm").value)>=2){$("cwWpm").value=tw;$("cwWpmV").textContent=tw}
@@ -536,7 +536,7 @@ function cwLogClear(){for(const id of ["cqCall","cqName","cqRr"])$(id).value="";
 $("cqNew").onclick=()=>{cwLogClear();$("lgCall").value="";$("lgName").value="";$("lgQth").value="";dupeCheck()};
 // Koniec QSO: separator, zapis do logu (pytanie, pola wypełnione), czyszczenie partnera
 $("cwEnd").onclick=async()=>{const dx=cwPartner()||($("cqCall").value||"").trim().toUpperCase();cwTurnEnd();cwFocus=null;cwLastTurn=null;
-  const e=cwEntry("sep","",{dx});cwSepEl(e);$("cwChat").scrollTop=1e9;
+  const e=cwEntry("sep","",{dx});cwSepEl(e);chatEnd($("cwChat"));
   if(dx&&$("cqCall").value&&await confirmBox(lx("cwSaveT"),lx("cwSaveD").replace("{c}",dx)))$("cqSave").click();
   cwSetPartner("");cwLogClear();if($("cwIn").value===cwQAuto)$("cwIn").value="";cwQAuto="";cwQsoRender()};
 // eksport rozmowy (.txt UTF-8, okno zapisu z domyślną nazwą na Pulpicie)
@@ -553,7 +553,7 @@ $("cwContB").onclick=()=>{const m=[...document.querySelectorAll("#cwChat .cwmsg.
 function cwChatRestore(es){if(cwChatLoaded)return;cwChatLoaded=true;if(!es||!es.length)return;const ch=$("cwChat"),keep=[...ch.children];ch.innerHTML="";cwEs=es.concat(cwEs);
   for(const e of es){if(e.k==="sep"){cwSepEl(e);continue}const d=document.createElement("div");d.className="cwmsg "+(e.k==="tx"?"tx":"rx");
     if(e.fr)d._w={from:e.fr,to:e.to||"",guess:!!e.g};if(e.fr)d.style.setProperty("--h",cwHue(e.fr));d.innerHTML=(e.fr?cwWhoHtml(d._w):"")+cwFmt(e.t||"")+`<small>${esc(cwUtcS(e.ts))}${e.f?" · "+(e.f/1e6).toFixed(4)+" MHz":""}</small>`;d._t=e.t;d._e=e;ch.appendChild(d)}
-  for(const k of keep)ch.appendChild(k);ch.scrollTop=1e9}
+  for(const k of keep)ch.appendChild(k);chatEnd(ch,true)}
 function cwUtcS(ts){const d=new Date(ts);return d.toISOString().slice(0,10)+" "+fmtHM(d)+" UTC"}
 $("cwHint").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.h){$("cwIn").value=b.dataset.h;$("cwIn").focus()}
   else if(b.dataset.log){$("lgCall").value=b.dataset.log;$("lgRs").value="599";$("lgRr").value="599";dupeCheck();v1Lookup(b.dataset.log);$("lgAdd").click();cwDx=""}});
@@ -608,9 +608,11 @@ const FT8M_DEF=[["CQ DX","CQ DX {MY} {GRID4}"],["CQ POTA","CQ POTA {MY} {GRID4}"
 function ft8Row(d){const t=fmtHM((d.slot||0)*1000,{sec:true,compact:true});const cls=[d.cq?"cq":"",d.toMe?"me":"",d.dupe?"dupe":""].join(" ");
   return `<div class="ft8row ${cls}" data-i="${ft8.rows.indexOf(d)}"><span>${t}</span><span>${Math.round(d.snr)}</span><span>${(d.dt||0).toFixed(1)}</span><span>${Math.round(d.f)}</span><span class="m">${esc(d.text)}${d.cty?`<span class="cty">${esc(d.cty)}</span>`:""}</span></div>`}
 function ft8Decodes(m){if(m.st)ft8St(m.st);const list=m.decodes||[];if(!list.length&&m.slot==null)return;
+  // lista rysuje się od nowa: gdy użytkownik czyta starsze, wraca ten sam wiersz w to samo miejsce
+  const el=$("ft8List"),top=el.scrollTop,i=chatUp(el)?[...el.children].findIndex(r=>r.offsetTop+r.offsetHeight>el.offsetTop+top):-1,seen=ft8.rows[i],dy=i<0?0:el.children[i].offsetTop-top;
   if(m.slot==null){ft8.rows=list.slice(-150)}else{ft8.rows=ft8.rows.concat(list).slice(-150)}ft8Hear(list);
-  const el=$("ft8List");let h="",prev=null;for(const d of ft8.rows){h+=ft8Row(d).replace('class="ft8row',d.slot!==prev&&prev!=null?'class="ft8row sep':'class="ft8row');prev=d.slot}
-  el.innerHTML=h;el.scrollTop=el.scrollHeight}
+  let h="",prev=null;for(const d of ft8.rows){h+=ft8Row(d).replace('class="ft8row',d.slot!==prev&&prev!=null?'class="ft8row sep':'class="ft8row');prev=d.slot}
+  el.innerHTML=h;const j=ft8.rows.indexOf(seen);if(i>=0)el.scrollTop=j>=0?el.children[j].offsetTop-dy:m.slot==null?top:0;chatEnd(el)}
 $("ft8List").addEventListener("click",e=>{const r=e.target.closest(".ft8row");if(!r)return;const d=ft8.rows[+r.dataset.i];if(!d)return;
   if(!d.from||d.from===myCall())return;send({cmd:"ft8Call",msg:d});$("lgCall").value=d.from;dupeCheck();v1Lookup(d.from)});
 function ft8St(st){ft8.st=st||{};const s=ft8.st,L2=P.lang==="pl";const ntp=s.ntp||{};

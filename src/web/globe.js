@@ -7,7 +7,7 @@ Object.assign(T.pl,{glTitle:"Kula DX",glBest:"Teraz najlepiej {b}",glSelBest:"Z 
   glNoQth:"Wpisz swój lokator w Ustawieniach (Stacja), wtedy kula pokaże Twój dom, a doradca oceni pasma z Twojej okolicy.",glNoData:"Nie ma jeszcze zgłoszeń. Sprawdź, czy w zakładce DX są włączone źródła. Kula zapełnia się w ciągu kilku minut.",glOffline:"Praca bez internetu jest włączona w Ustawieniach, więc nie ma zgłoszeń ani zorzy.",
   glLoad:"Wczytuję mapę Ziemi…",glNoGl:"Ten komputer nie ma włączonej grafiki 3D (WebGL2).",glConn:"Brak połączenia z programem.",glGQ:"Łączności",glWho:"Skąd",glWAll:"cały świat",glWNear:"moja okolica",glWMe:"tylko mój znak",glR:"Moja okolica to",glMode:"Emisja",glAll:"wszystkie",glPh:"fonia",glDg:"cyfrowe",
   glWin:"Okno czasu",glCol:"Kolor łuków",glCB:"według pasma",glCM:"według emisji",glMax:"Najwięcej łuków",glHg:"Wysokość łuków",glWd:"Grubość łuków",glGV:"Widok",glSpin:"Obracaj sama",glAur:"Zorza polarna",glMoonO:"Księżyc",glSunO:"Słońce",glLights:"Światła miast",glBrd:"Granice państw",glLab:"Znaki stacji",glRch:"Zasięg z mojej okolicy",
-  glGrey:"Szarówka",glGrid:"Pola lokatora",glFc:"Prognoza ze Słońca",glQ:"Jakość obrazu",glQ0:"oszczędna",glQ1:"zwykła",glQ2:"najwyższa",glFly:"Pokaż Księżyc",glFlyS:"Pokaż Słońce",glHome:"Nad mój dom",glFs:"Pełny ekran",glClean:"Sama kula (H)",glCleanT:"Klawisz H albo dwuklik przywraca panele.",
+  glGrey:"Szarówka",glGrid:"Pola lokatora",glFc:"Prognoza ze Słońca",glQ:"Jakość obrazu",glQ0:"oszczędna",glQ1:"zwykła",glQ2:"najwyższa",glFly:"Pokaż Księżyc",glFlyS:"Pokaż Słońce",glTop:"Zawsze na wierzchu",glHome:"Nad mój dom",glFs:"Pełny ekran",glClean:"Sama kula (H)",glCleanT:"Klawisz H albo dwuklik przywraca panele.",
   glAllB:"Wszystkie",glBands:"pasma",glClose:"blisko",glSil:"cisza",glClick:"Kliknięcie dodaje albo zdejmuje pasmo, podwójne zostawia tylko to.",glF:["Prognoza ze Słońca: zamknięte","Prognoza ze Słońca: słabo","Prognoza ze Słońca: średnio","Prognoza ze Słońca: dobrze"],
   glPos:"{d} km, azymut {a}°",glApx:"położenie przybliżone",glHeard:"słyszą go: {c}",glOnlyRx:"Tylko odbiera. Słyszy: {c}",glTune:"Przestrój na {f} {m}",glTuned:"Radio: {f} kHz, znak {c} wpisany do logu.",glNow:"Teraz",glAgo:"{n} min temu",glPlay:"Odtwórz ostatnie 3 godziny",glTimeA:"Czas",glNoAur:"NOAA nie podało mapy zorzy.",glCont:{EU:"Europa",NA:"Ameryka Płn.",SA:"Ameryka Płd.",AS:"Azja",OC:"Oceania",AF:"Afryka",AN:"Antarktyda"}});
 Object.assign(T.en,{glTitle:"DX globe",glBest:"Best right now: {b}",glSelBest:"Best of the selected: {b}",glWorld:"{b}: the world is audible",glNearH:"{b}: nearby stations only",glQuiet:"{b}: quiet",glQuietAll:"No reports right now",glWait:"Collecting reports",
@@ -15,7 +15,7 @@ Object.assign(T.en,{glTitle:"DX globe",glBest:"Best right now: {b}",glSelBest:"B
   glNoQth:"Enter your locator in Settings (Station): the globe will show your home and the advisor will rate the bands from your area.",glNoData:"No reports yet. Check that sources are turned on in the DX tab. The globe fills up within a few minutes.",glOffline:"Working without internet is turned on in Settings, so there are no reports and no aurora.",
   glLoad:"Loading the map of the Earth…",glNoGl:"3D graphics (WebGL2) is not available on this computer.",glConn:"No connection to the program.",glGQ:"Contacts",glWho:"From",glWAll:"whole world",glWNear:"my area",glWMe:"my call only",glR:"My area is",glMode:"Mode",glAll:"all",glPh:"phone",glDg:"digital",
   glWin:"Time window",glCol:"Arc colour",glCB:"by band",glCM:"by mode",glMax:"Maximum arcs",glHg:"Arc height",glWd:"Arc thickness",glGV:"View",glSpin:"Rotate by itself",glAur:"Aurora",glMoonO:"Moon",glSunO:"Sun",glLights:"City lights",glBrd:"Country borders",glLab:"Callsigns",glRch:"Reach from my area",
-  glGrey:"Greyline",glGrid:"Locator fields",glFc:"Forecast from the Sun",glQ:"Image quality",glQ0:"economy",glQ1:"normal",glQ2:"highest",glFly:"Show the Moon",glFlyS:"Show the Sun",glHome:"Over my home",glFs:"Full screen",glClean:"Globe only (H)",glCleanT:"Press H or double-click to bring the panels back.",
+  glGrey:"Greyline",glGrid:"Locator fields",glFc:"Forecast from the Sun",glQ:"Image quality",glQ0:"economy",glQ1:"normal",glQ2:"highest",glFly:"Show the Moon",glFlyS:"Show the Sun",glTop:"Always on top",glHome:"Over my home",glFs:"Full screen",glClean:"Globe only (H)",glCleanT:"Press H or double-click to bring the panels back.",
   glAllB:"All",glBands:"bands",glClose:"nearby",glSil:"quiet",glClick:"A click adds or removes the band, a double click leaves only this one.",glF:["Forecast from the Sun: closed","Forecast from the Sun: poor","Forecast from the Sun: fair","Forecast from the Sun: good"],
   glPos:"{d} km, azimuth {a}°",glApx:"approximate position",glHeard:"heard by: {c}",glOnlyRx:"Receiving only. Hears: {c}",glTune:"Tune to {f} {m}",glTuned:"Radio: {f} kHz, call {c} entered in the log.",glNow:"Now",glAgo:"{n} min ago",glPlay:"Play the last 3 hours",glTimeA:"Time",glNoAur:"NOAA has not provided the aurora map.",glCont:{EU:"Europe",NA:"North America",SA:"South America",AS:"Asia",OC:"Oceania",AF:"Africa",AN:"Antarctica"}});
 
@@ -27,7 +27,7 @@ const still=matchMedia("(prefers-reduced-motion:reduce)").matches,bc=new Broadca
 
 // ---------- ustawienia okna (pamięta je główne okno w P.globe) ----------
 const S=Object.assign({on:[],mode:"all",who:"all",win:15,col:"band",max:300,r:1500,hg:.5,wd:2.6,q:1,o:{}},P.globe);
-S.o=Object.assign({spin:!still,aur:true,moon:true,sun:true,lights:true,brd:true,lab:true,rch:true,fc:true,grey:false,grid:false},S.o);
+S.o=Object.assign({top:true,spin:!still,aur:true,moon:true,sun:true,lights:true,brd:true,lab:true,rch:true,fc:true,grey:false,grid:false},S.o);
 const on=new Set(S.on);let kT=0;const keep=()=>{S.on=[...on];clearTimeout(kT);kT=setTimeout(()=>bc.postMessage({t:"gopt",o:S}),400)};
 const cam={la:34,lo:8,d:5.1,t:1,tt:1,tla:34,tlo:8,td:5.1,vla:0,vlo:0};
 
@@ -108,12 +108,12 @@ const clean=()=>{if(document.body.classList.toggle("clean"))say(tx("glCleanT"),3
 const set=(k,v)=>{S.o[k]=v;const b=document.querySelector(`[data-o=${k}]`);if(b)b.setAttribute("aria-pressed",v);keep()};
 function panel(){const mins=[5,15,30,60].map(n=>[n,n+" min"]),sl=(k,t,o)=>`<label>${esc(tx(t))}<select data-s="${k}">${o.map(([v,n])=>`<option value="${v}"${String(S[k])===String(v)?" selected":""}>${esc(n)}</option>`).join("")}</select></label>`,rg=(k,t,a,b)=>`<label>${esc(tx(t))}<input data-r="${k}" type="range" min="${a}" max="${b}" step="any" value="${S[k]}"></label>`;
   $("opt").innerHTML=`<div class="half" id="acts">${[["fly","glFly"],["flyS","glFlyS"],["home","glHome"],["fs","glFs"],["clean","glClean"]].map(([k,t])=>`<button id="${k}" class="go">${esc(tx(t))}</button>`).join("")}</div><details open><summary>${esc(tx("glGQ"))}</summary>${sl("who","glWho",[["all",tx("glWAll")],["near",tx("glWNear")],["me",tx("glWMe")]])}${sl("r","glR",[500,1000,1500,3000].map(n=>[n,n+" km"]))}${sl("mode","glMode",[["all",tx("glAll")],["0","CW"],["1",tx("glPh")],["2",tx("glDg")]])}${sl("win","glWin",mins)}${sl("max","glMax",[100,300,600,1200].map(n=>[n,n]))}${sl("col","glCol",[["band",tx("glCB")],["mode",tx("glCM")]])}<div class="half">${rg("hg","glHg",0,1)}${rg("wd","glWd",1.4,6)}</div></details>`+
-    `<details open><summary>${esc(tx("glGV"))}</summary>${[["spin","glSpin"],["aur","glAur"],["moon","glMoonO"],["sun","glSunO"],["lights","glLights"],["brd","glBrd"],["lab","glLab"],["rch","glRch"],["fc","glFc"],["grey","glGrey"],["grid","glGrid"]].map(([k,t])=>`<button data-o="${k}" aria-pressed="${!!S.o[k]}">${esc(tx(t))}</button>`).join("")}${sl("q","glQ",[[0,tx("glQ0")],[1,tx("glQ1")],[2,tx("glQ2")]])}</details>`;
+    `<details open><summary>${esc(tx("glGV"))}</summary>${[["spin","glSpin"],["aur","glAur"],["moon","glMoonO"],["sun","glSunO"],["lights","glLights"],["brd","glBrd"],["lab","glLab"],["rch","glRch"],["fc","glFc"],["grey","glGrey"],["grid","glGrid"],["top","glTop"]].map(([k,t])=>`<button data-o="${k}"${k==="top"?" hidden":""} aria-pressed="${!!S.o[k]}">${esc(tx(t))}</button>`).join("")}${sl("q","glQ",[[0,tx("glQ0")],[1,tx("glQ1")],[2,tx("glQ2")]])}</details>`;
   if(innerWidth<820||innerHeight<860)document.querySelectorAll("#opt details").forEach((d,i)=>d.open=innerWidth>=820&&!i);
   const beside=(o,f,a,b,d,z)=>()=>{cam.vlo=cam.vla=0;set("spin",false);set(o,true);pick(null);const m=f((now+off*60)*1000);cam.td=d;cam.tt=z;go(gClamp(-m.la+a,-60,60),m.lo+180-b/Math.cos(m.la*GR))};
   $("fly").onclick=beside("moon",gMoon,.8,3.2,6.4,14);$("flyS").onclick=beside("sun",gSun,5,15,5.1,1); // tuż obok brzegu Ziemi; Księżyc w naturalnej skali z daleka, Słońce bez zbliżenia (blask zalałby obraz)
   $("home").onclick=home;$("clean").onclick=clean;$("fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
-$("opt").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b){set(b.dataset.o,!S.o[b.dataset.o]);refresh()}});
+$("opt").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b){set(b.dataset.o,!S.o[b.dataset.o]);if(b.dataset.o==="top")pin();refresh()}});
 $("opt").addEventListener("change",e=>{const k=e.target.dataset.s;if(!k)return;const v=e.target.value;S[k]=["win","max","r","q"].includes(k)?+v:v;keep();if(k==="q")size();pick(null)});
 $("opt").addEventListener("input",e=>{const k=e.target.dataset.r;if(k){S[k]=+e.target.value;keep()}});
 let lb=-1,lt=0;$("bands").onclick=e=>{const b=e.target.closest("[data-b]");if(!b)return;if(b.dataset.b==="all")on.clear();else{const n=+b.dataset.b,t=performance.now();if(lb===n&&t-lt<350){on.clear();on.add(n)}else on.has(n)?on.delete(n):on.add(n);lb=n;lt=t}keep();pick(null)};
@@ -121,12 +121,14 @@ const stopPlay=()=>{rep=0;$("play").textContent="▶"};$("tr").oninput=e=>{stopP
 
 // ---------- okno: miejsce, zamykanie razem z programem ----------
 modPlace();let hb=Date.now(),geo=null,gk="";
-bc.onmessage=e=>{const m=e.data||{};if(m.t==="hb")hb=Date.now();if(m.t==="gtuned")say(tx("glTuned",{f:khz(m.f),c:m.c}),4000);if(m.t==="gmsg")say(m.m,5000)};
+bc.onmessage=e=>{const m=e.data||{};if(m.t==="hb")hb=Date.now();if(m.t==="gtuned")say(tx("glTuned",{f:khz(m.f),c:m.c}),4000);if(m.t==="gmsg")say(m.m,5000);if(m.t==="gtopok")document.querySelector("[data-o=top]").hidden=false};
+// zawsze na wierzchu: okno prosi główne okno, a ono program (wintop.go); przełącznik widać dopiero, gdy program to umie
+const pin=()=>bc.postMessage({t:"gtop",on:!!S.o.top,title:document.title});addEventListener("fullscreenchange",pin);
 setInterval(()=>{if(Date.now()-hb>MOD_LOST_MS*2){window.close();return}if(document.fullscreenElement)return;const g=modGeoNow(window,geo);if(!g)return;geo=g;const k=JSON.stringify(g);if(k!==gk){gk=k;bc.postMessage({t:"gpos",g})}},500);
 addEventListener("pagehide",()=>bc.postMessage({t:"gbye"}));
 addEventListener("resize",size);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 
-(async()=>{say(tx("glLoad"));$("play").setAttribute("aria-label",tx("glPlay"));$("play").title=tx("glPlay");$("tr").setAttribute("aria-label",tx("glTimeA"));cv.setAttribute("aria-label",tx("glTitle"));panel();
+(async()=>{say(tx("glLoad"));$("play").setAttribute("aria-label",tx("glPlay"));$("play").title=tx("glPlay");$("tr").setAttribute("aria-label",tx("glTimeA"));cv.setAttribute("aria-label",tx("glTitle"));panel();pin();
   const img=s=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=s});G=globeGL(cv,await Promise.all([img("globe-day.jpg"),img("globe-nb.jpg")]));
   if(!G){say(tx("glNoGl"));return}
   size();refresh();requestAnimationFrame(frame);await load();setInterval(load,15000)})().catch(e=>say(String(e.message||e)));
