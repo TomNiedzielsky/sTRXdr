@@ -83,6 +83,11 @@ type Decoder struct {
 	ev     []string
 	hold   int // >0: próbki do zebrania po złapaniu tonu przed dekodowaniem pre-rollu
 	held   int
+	tEnv   []float64 // surowa obwiednia ostatnich 3 s – niezależny pomiar tempa (tempo.go)
+	tPos   int
+	lGaps  []float64 // ostatnie przerwy (ramki) i próg litery z nich wyliczony (letter.go)
+	letTh  float64
+	symG   []float64 // przerwy wewnątrz bieżącego znaku
 }
 
 const (
@@ -184,7 +189,8 @@ func (d *Decoder) replay(held int) {
 	}
 	fl, pk := s[len(s)/5], s[len(s)*95/100]
 	d.floor, d.peak, d.envS, d.on, d.run, d.pend = fl, pk, fl, false, 0, 0
-	d.sym.Reset()
+	d.symReset()
+	d.letterReset()
 	mk := d.marks
 	for _, e := range envs {
 		d.frame(e)
@@ -295,6 +301,7 @@ func (d *Decoder) autoTone(x []float32) bool {
 }
 
 func (d *Decoder) frame(env float64) {
+	d.tempoFrame(env)
 	// wygładzenie obwiedni dopasowane do prędkości (~1/5 kropki)
 	d.envS += (env - d.envS) / (1 + d.ditF/5)
 	env = d.envS
@@ -359,6 +366,8 @@ func (d *Decoder) minRatio() float64 {
 	return 2.5
 }
 
+func (d *Decoder) symReset() { d.sym.Reset(); d.symG = d.symG[:0] }
+
 func (d *Decoder) mark(n float64) {
 	if n < 0.3*d.ditF { // trzask
 		return
@@ -392,24 +401,29 @@ func (d *Decoder) mark(n float64) {
 	d.spaceSent = false
 }
 
-// checkGap: przy przerwie – koniec znaku (>2,2 kropki) lub słowa (>wordTh, zwykle 5,5 kropki; gaps.go).
+// checkGap: przy przerwie – koniec znaku (letterGap, zwykle 2,2 kropki) lub słowa (>wordTh, zwykle 5,5 kropki; gaps.go).
 func (d *Decoder) checkGap(ended bool) {
 	n := float64(d.run)
-	if ended && d.marks > 0 && n > 2.2*d.ditF {
+	if ended && d.marks > 0 {
+		d.letterSeen(n)
+		if d.sym.Len() > 0 && n <= d.letterGap() {
+			d.symG = append(d.symG, n)
+		}
+	}
+	if ended && d.marks > 0 && n > d.letterGap() {
 		d.gapSeen(n / d.ditF)
 		d.wordTh = d.wordGap()
+		if w := d.wordShort(); w > 0 && w < d.wordTh && d.wordTh == 5.5 {
+			d.wordTh = w
+		}
 	}
 	if d.wordTh == 0 {
 		d.wordTh = 5.5
 	}
-	if d.sym.Len() > 0 && n > 2.2*d.ditF {
+	if d.sym.Len() > 0 && n > d.letterGap() {
 		d.chars++
-		if c, ok := morse[d.sym.String()]; ok {
-			d.out.WriteString(c)
-		} else if d.sym.Len() > 0 {
-			d.out.WriteString("_")
-		}
-		d.sym.Reset()
+		d.out.WriteString(decodeSym(d.sym.String(), d.symG))
+		d.symReset()
 	}
 	if !d.spaceSent && d.sym.Len() == 0 && n > d.wordTh*d.ditF && d.marks > 0 {
 		d.out.WriteByte(' ')
