@@ -84,6 +84,16 @@ test("inne narzędzia: link w menu i cztery strony SQ9TN", () => {
     assert.ok(sek.includes(`href="https://${s}.netlify.app/"`), "brak narzędzia: " + s)
 })
 
+// Sekcja „Media” (prośba Tomka 30.12.2026): artykuły o programie, każdy z linkiem w obu językach
+test("media: link w menu, każda karta ma link po polsku i po angielsku", () => {
+  assert.ok(html.includes('<a href="#media">'), "brak linku w menu")
+  const sek = html.match(/<section id="media"[\s\S]*?<\/section>/)?.[0] ?? ""
+  const karty = sek.split('<div class="dlc">').slice(1)
+  assert.ok(karty.length >= 2, "za mało artykułów: " + karty.length)
+  for (const k of karty)
+    for (const l of ["pl", "en"]) assert.match(k, new RegExp(`<a class="btn sec" data-${l} href="https://[^"]+" target="_blank" rel="noopener">`))
+})
+
 // Karta „Dla sponsora” (22.12.2026): „użytkownicy w N krajach” = kraje instalacji, bez krajów samych wejść na stronę
 test("karta dla sponsora: kraje tylko z instalacji", () => {
   const js = readFileSync(new URL("../../strona/staty/wzrost.js", import.meta.url), "utf8")

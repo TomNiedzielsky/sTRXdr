@@ -198,6 +198,11 @@ h2{margin:8px 0 0;font-size:clamp(26px,3.2vw,34px);line-height:1.2;letter-spacin
 .dlc h3{margin:0;font-size:17px}
 .dlc p{margin:0;color:var(--mut);font-size:14px;line-height:1.5;flex:1}
 .dlc .btn{margin-top:10px;justify-content:center;padding:10px 14px;font-size:14.5px}
+/* media: osobny link dla każdego języka, dwie karty w rzędzie */
+#media .dls{grid-template-columns:repeat(2,1fr)}
+html:not([data-lang=en]) #media .btn[data-en]{display:none}
+#media .btn{text-align:center}
+#media .meta{flex:none;color:var(--tx)}
 .how{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
 .how .box{padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .how h3{margin:0 0 8px;font-size:17px}
@@ -234,6 +239,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
   .brand .v{display:none}
   .bar{gap:12px}
 }
+@media (max-width:860px){nav{gap:9px;font-size:12.5px}}
+@media (max-width:760px){nav a:not(.coffee-nav){display:none}}
 @media (max-width:720px){
   nav{display:flex;margin-left:auto;padding-left:10px}
   nav a:not(.coffee-nav){display:none}
@@ -247,6 +254,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
   .shot figcaption span:last-child{display:none}
 }
 @media (max-width:520px){
+  #media .dls{grid-template-columns:1fr}
   .bar{gap:8px}
   .brand{font-size:17px;gap:7px}
   .brand .v{display:none}
@@ -281,6 +289,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
       <a href="#start"><span data-pl>Szybki start</span><span data-en>Quick start</span></a>
       <a href="#pobierz"><span data-pl>Pobierz</span><span data-en>Download</span></a>
       <a href="#narzedzia"><span data-pl>Inne narzędzia</span><span data-en>Other tools</span></a>
+      <a href="#media"><span data-pl>Media</span><span data-en>Press</span></a>
       <a class="coffee-nav" data-coffee href="https://buymeacoffee.com/strxdr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-1.6h1.5a.9.9 0 0 0 0-1.8H17V9zM7 2.5c.8.8.8 1.7 0 2.5M10.5 2.5c.8.8.8 1.7 0 2.5M14 2.5c.8.8.8 1.7 0 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect x="3" y="20.3" width="15" height="1.7" rx=".8" fill="currentColor"/></svg><span data-pl>Postaw kawę</span><span data-en>Buy me a coffee</span></a>
     </nav>
     <div class="ctl">
@@ -512,6 +521,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
         <div class="dlc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></div><h3>Super Cluster</h3><p><span data-pl>Spoty DX z kilku źródeł w jednej tabeli: filtry pasm i emisji, odległość od Ciebie, orientacyjna ocena propagacji, eksport CSV.</span><span data-en>DX spots from several sources in one table: band and mode filters, distance from you, an indicative propagation estimate, CSV export.</span></p><a class="btn sec" href="https://sq9tn-cluster.netlify.app/" target="_blank" rel="noopener"><span data-pl>Otwórz</span><span data-en>Open</span></a></div>
         <div class="dlc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="9" width="6" height="6" rx="1.5"/><path d="M8.5 12H14M14 12l5-7M19 5v14M16 19h6"/></svg></div><h3>Feeder Trace</h3><p><span data-pl>Ile mocy dociera do anteny? Ułóż tor z kabli, złączy i przełączników, a zobaczysz straty, SWR przy radiu i EIRP. Dane 87 kabli i linii.</span><span data-en>How much power reaches the antenna? Build the line from cables, connectors and switches to see the losses, SWR at the radio and EIRP. Data for 87 cables and lines.</span></p><a class="btn sec" href="https://feeder-trace-sq9tn.netlify.app/" target="_blank" rel="noopener"><span data-pl>Otwórz</span><span data-en>Open</span></a></div>
         <div class="dlc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19l6-7 4 4 4-6 6 9z"/><path d="M4 5h16" stroke-dasharray="2.5 2.5"/></svg></div><h3><span data-pl>Widoczność anten</span><span data-en>Antenna line of sight</span></h3><p><span data-pl>Czy dwie anteny się „widzą”? Profil terenu między dwoma punktami z krzywizną Ziemi i strefą Fresnela, od 20 m do 23 cm.</span><span data-en>Can two antennas “see” each other? A terrain profile between two points with Earth curvature and the Fresnel zone, from 20 m to 23 cm.</span></p><a class="btn sec" href="https://anteny.netlify.app/" target="_blank" rel="noopener"><span data-pl>Otwórz</span><span data-en>Open</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Media: nowy artykuł = nowa karta na początku listy -->
+  <section id="media">
+    <div class="wrap">
+      <div class="shead">
+        <div class="kicker"><span data-pl>Prasa i media</span><span data-en>Press and media</span></div>
+        <h2><span data-pl>Napisali o sTRXdr</span><span data-en>sTRXdr in the media</span></h2>
+        <p><span data-pl>Artykuły i wzmianki na portalach i blogach krótkofalarskich.</span><span data-en>Articles and mentions on ham radio portals and blogs.</span></p>
+      </div>
+      <div class="dls">
+        <div class="dlc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg></div><h3>CQ.sk</h3><p class="meta"><b><span data-pl>OM0AAO, Słowacja · 30.12.2026</span><span data-en>OM0AAO, Slovakia · 30 Dec 2026</span></b></p><p><span data-pl>Obszerny artykuł o całym programie: obsługiwane radia, instalacja, widmo i 3D, emisje, log, bezpieczeństwo nadawania i praca zdalna. Opisuje wersję 3.5.</span><span data-en>An in-depth article on the whole program: supported radios, installation, spectrum and 3D, modes, logbook, transmit safety and remote operation. Covers version 3.5.</span></p><a class="btn sec" data-pl href="https://cq.sk/pl/strxdr-autorstwa-sq9tn/" target="_blank" rel="noopener">Czytaj</a><a class="btn sec" data-en href="https://cq.sk/en/strxdr-by-sq9tn/" target="_blank" rel="noopener">Read</a></div>
+        <div class="dlc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg></div><h3>Simon the Wizard</h3><p class="meta"><b><span data-pl>Blog o CB i krótkofalarstwie · 30.12.2026</span><span data-en>CB and ham radio blog · 30 Dec 2026</span></b></p><p><span data-pl>Krótka wzmianka o sTRXdr w nowościach (po angielsku).</span><span data-en>A short news post about sTRXdr.</span></p><a class="btn sec" data-pl href="https://simonthewizard.com/2026/12/30/new-strxdr-supporting-some-icom-yaesu-hf-transceivers/" target="_blank" rel="noopener">Czytaj</a><a class="btn sec" data-en href="https://simonthewizard.com/2026/12/30/new-strxdr-supporting-some-icom-yaesu-hf-transceivers/" target="_blank" rel="noopener">Read</a></div>
       </div>
     </div>
   </section>
