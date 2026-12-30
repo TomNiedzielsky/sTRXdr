@@ -2,7 +2,7 @@
 // przyciski „Pobierz” i latest.json wskazują na GitHub Releases i na TE SAME nazwy plików.
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { readFileSync } from "node:fs"
+import { readFileSync, statSync } from "node:fs"
 
 const root = new URL("../../strona/", import.meta.url)
 const html = readFileSync(new URL("index.html", root), "utf8")
@@ -128,4 +128,12 @@ test("link do wersji z poprawkami jest osobny od zwykłego pobierania", () => {
   for (const f of ["sTRXdr-fixes-setup.exe", "sTRXdr-fixes-x86_64.AppImage", "sTRXdr-fixes-macOS.zip"])
     assert.ok(html.includes(`href="https://github.com/TomNiedzielsky/sTRXdr/releases/download/fixes/${f}"`), "brak przycisku " + f)
   assert.ok(!JSON.stringify(latest).includes("/fixes/"), "latest.json wskazuje na wersję z poprawkami")
+})
+
+// Miniatura linku (30.12.2026): robot Facebooka pobierał ją ponad 2000 razy na dobę = ok. 80% transferu Netlify.
+// Dlatego podajemy adres na GitHubie, a plik pod starym adresem (dawne posty) ma być lekki.
+test("miniatura linku idzie z GitHuba i jest lekka", () => {
+  const url = "https://raw.githubusercontent.com/TomNiedzielsky/sTRXdr/main/strona/assets/og-3.0.4.png"
+  assert.ok(html.includes(`property="og:image" content="${url}"`) && html.includes(`name="twitter:image" content="${url}"`))
+  assert.ok(statSync(new URL("assets/og-3.0.4.png", root)).size < 130_000, "miniatura za ciężka")
 })
