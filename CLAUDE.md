@@ -46,6 +46,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | CAT Yaesu, port, autopołączenie | `cat.go`, `catx.go`, `catbackup.go` (kopia ustawień radia, czytana w tle za poleceniami użytkownika: `readBackground`, test `catstart_test.go`), `catauto.go`, `catprobe.go`, `catmodem*.go`, `portenum*.go`, `ioreg.go` |
 | Biblioteka portu COM (własna poprawiona kopia go.bug.st/serial: bez losowych awarii w Windows) | `third_party/serial` (`ZMIANY-sTRXdr.md`), `replace` w `go.mod`; test `serialheap_test.go` |
 | PTT (jedyne kluczowanie TX) | `ptt.go`; PTT linią RTS/DTR w profilu Hamlib `hamlibptt.go` (`HamlibConf.PTT`/`PTTPort`, test `hamlibptt_test.go`); ochrona SWR `swrguard.go`; suwaki `setguard.go` |
+| Hamlib: odczyty odrzucane przez radio, tempo pytań (`answered`, `Busy`) | `hamlibslow.go`; test `hamlibslow_test.go` |
 | Polecenia z okna/telefonu (WebSocket) | `cmdx.go`, `hub.go` (stan co 0,5 s), `clients.go` |
 | FM 10 m (przemienniki): panel `web/v1.js` (`fmApply`), wejście/wyjście `modes.go`; Icom nadaje na drugim VFO (SPLIT) | `icomvfob.go` („MD1” = emisja drugiego VFO, 26 01), `OS0` w `drv_ic7300.go`; Hamlib (SPLIT i ton przez rigctld): `hamlibfm.go`, test `hamlibfm_test.go`; testy `fmrig_test.go`, `icomvfob_test.go`, `testdata/fmicom_test.js` |
 | Serwer CAT (3.2.0: udawany rigctld, 127.0.0.1:4532, JTDX/WSJT-X/Log4OM) | `catsrv.go` (start, klienci, PTT), `catsrvcmd.go` (polecenia, `dump_state`); UI `web/catsrv.js` (dół Ustawienia → CAT); test `catsrv_test.go` (też z prawdziwym `rigctl`) |

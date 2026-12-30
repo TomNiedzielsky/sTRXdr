@@ -75,6 +75,7 @@ type hamlibDrv struct {
 	keyed bool     // ostatnie T 1 bez T 0 (PTT z programu)
 	offAt time.Time
 	off   map[string]bool // poziomy (STRENGTH/SWR/RFPOWER), których radio nie ma – nie są już odpytywane
+	slow  hamlibSlow      // odrzucone odczyty i pytania bez odpowiedzi (hamlibslow.go)
 	fm    hamlibFM        // panel FM 10 m: przesunięcie i ton (hamlibfm.go)
 }
 
@@ -83,7 +84,7 @@ func (d *hamlibDrv) Init() []byte { return []byte(hamlibPowerQ) }
 func (d *hamlibDrv) Reset() {
 	d.mu.Lock()
 	d.acc, d.hdr, d.vals, d.keyed, d.off = nil, "", nil, false, nil
-	d.fm = hamlibFM{off: 100000}
+	d.fm, d.slow = hamlibFM{off: 100000}, hamlibSlow{}
 	hamlibW.Store(0)
 	d.mu.Unlock()
 }
@@ -164,6 +165,7 @@ func (d *hamlibDrv) Encode(cmd string) ([]byte, error) {
 		d.mu.Lock()
 		defer d.mu.Unlock()
 		l, err := d.fm.encode(b)
+		d.slow.sent(strings.Count(l, "\n"))
 		return []byte(l), err
 	}
 	l, ok := hamlibLine(cmd)
@@ -180,6 +182,7 @@ func (d *hamlibDrv) Encode(cmd string) ([]byte, error) {
 	case "TX0":
 		d.keyed, d.offAt = false, time.Now()
 	}
+	d.slow.sent(1)
 	d.mu.Unlock()
 	return []byte(l + "\n"), nil
 }
@@ -220,6 +223,7 @@ func (d *hamlibDrv) line(l string) string {
 		code := atoiDef(strings.TrimSpace(l[4:]), -1)
 		hdr, vals := d.hdr, d.vals
 		d.hdr, d.vals = "", nil
+		d.answered(hdr, code)
 		if code != 0 {
 			if s, ok := d.fm.fail(hdr, code); ok {
 				return s

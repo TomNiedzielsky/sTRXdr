@@ -741,6 +741,9 @@ func (c *Cat) poller(stop chan struct{}) {
 				c.setErr(err)
 			}
 		default:
+			if b, ok := c.drv.(interface{ Busy() bool }); ok && b.Busy() { // Hamlib: czekamy na odpowiedzi (hamlibslow.go)
+				continue
+			}
 			list := pollRXFor(c.drv)
 			if keyOn || offRecent {
 				list = pollTX
