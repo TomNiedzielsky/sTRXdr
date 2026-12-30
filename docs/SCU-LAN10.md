@@ -2,8 +2,8 @@
 
 **Stan 27.12.2026: widmo FTDX10 i FTDX101D (MAIN/SUB) z gniazda ACC przez płytkę USB jest w programie** (`src/accscope.go`, `src/web/accui.js`,
 testy `accscope_test.go` na nagraniach z `src/testdata/acc`); na żywym radiu niesprawdzone. SCU-LAN10 po sieci: nie ma.
-Dawny szkielet `scu_acc.go` usunięty. Projektu „mango-remote” (GPL-3.0+) nie udało się znaleźć jako kodu do SCU-LAN10 (repozytorium o tej nazwie na GitHubie to
-niezwiązany szablon Next.js); punktem wyjścia były dwa otwarte opisy (oba MIT, zgodne z GPL-3.0):
+Dawny szkielet `scu_acc.go` usunięty. Projekt „mango-remote” znaleziony 30.12.2026 (opis na końcu);
+punktem wyjścia były dwa otwarte opisy (oba MIT, zgodne z GPL-3.0):
 
 1. **SCU-LAN10 po sieci** – *CarrierWaveApp/sculan10-protocol* (github.com/CarrierWaveApp/sculan10-protocol, SPEC.md):
    inżynieria wsteczna protokołu UDP (porty 50000–50003) między aplikacją FT-Control a skrzynką SCU-LAN10:
@@ -39,3 +39,10 @@ niezwiązany szablon Next.js); punktem wyjścia były dwa otwarte opisy (oba MIT
   Sprawdzone na nagraniu z płytki (143 ramki, 28.12.2026): układ ramki jak w innych nagraniach FTDX10, span w 2900+130. Bajt 2900+62 miał tu tę samą wartość, ale w nagraniach z innych FTDX10 jest tam 0, więc go nie używamy.
   Strona autora (czytana 28.12, firmware 4.0.0 r26) formatu nie podaje; płytka ESP32-S3-DevKitC-1 N16R8, gniazdo „USB”, nie „UART”; ok. 25 ramek/s.
 - Źródła podają różny tryb SPI (SLTPLAN: 1, MM5AGM: 2); to sprawa programu płytki, nie sTRXdr.
+
+## Rozeznanie 30.12.2026: mango-remote (przysłał Edin, użytkownik FT-710)
+- Oryginał: git.syslinx.org/phil/mango-remote (z sesji niedostępny); przeczytany fork github.com/szymek07/mango-remote (commit b518701, GPL-3.0-or-later, język C).
+- Router GL.iNet Mango (OpenWrt, mipsel, ok. 30 euro) podłączony po USB do FT-710 i udający SCU-LAN10: UDP od portu 50000 (sterowanie, +1 CAT, +2 audio, +3 widmo). Jeden klient naraz. Sprawdzany przez autora z FT-710.
+- Widmo z FT4222 bez biblioteki FTDI, ramki 4096 B ze znacznikiem `FF 01 EE 01`, ok. 15/s; w radiu menu SCU-LAN10 = ON. Nadawanie domyślnie wyłączone (`allow_tx`).
+- Tylko fork (nie wiadomo, czy oryginał) ma port `rigctld` 4532: częstotliwość, emisja, moc; bez nadawania, audio i widma. Nasz profil Hamlib łączy się z zewnętrznym rigctld, więc może zadziałać; niesprawdzone.
+- Znaczenie: otwarty serwer SCU-LAN10 do prób bez skrzynki Yaesu, z symulatorem radia (`c/test`). Obsługi SCU-LAN10 w sTRXdr nadal nie zaczynać bez słowa Tomka (decyzja 28.12).
