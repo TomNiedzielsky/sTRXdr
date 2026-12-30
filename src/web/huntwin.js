@@ -9,7 +9,7 @@ window.HUNT=(()=>{
   const lang=()=>P.lang||"en",reg=c=>{try{return new Intl.DisplayNames([lang()],{type:"region",fallback:"none"}).of(c)||""}catch(e){return ""}};
   const name=(p,en)=>hdEntry(p,st&&st.names[p]||en||p,lang(),reg).name;
   // polujemy na ten kraj: dzwonek albo „wszystkie brakujące” (jak wants w hunt.go); md = emisja spotu, odznaczone emisje pomijamy
-  const want=(p,md)=>!!st&&!(st.off||[]).includes(md)&&(bell.has(p)||st.on&&done.size>0&&!done.has(p)&&p in st.names);
+  const want=(p,md)=>!!st&&!(st.off||[]).includes(md)&&p in st.names&&hdLit(p,done,bell,st.on);
   const active=()=>!!st&&(bell.size>0||st.on),label=()=>st&&(done.size||bell.size)?`DXCC ${done.size}/${Object.keys(st.names).length}`:"";
   async function load(){try{const r=await fetch("/api/hunt",{cache:"no-store"});if(!r.ok)return;st=await r.json()}catch(e){return}
     done=new Set(st.done);bell=new Set(st.bell);groups=null;if(window.WATCH)WATCH.show();if(el&&el.isConnected)draw()}
@@ -20,10 +20,11 @@ window.HUNT=(()=>{
     $("huCnt").textContent=lx("huCnt").replace("{n}",done.size).replace("{a}",all);
     $("huOn").checked=!!st.on&&done.size>0;$("huOn").disabled=!done.size;for(const b of $("huMd").querySelectorAll("input"))b.checked=!st.off.includes(b.dataset.md);
     $("huNo").style.display=done.size?"none":"";
-    const bl=(ps,on,tip)=>`<button class="btn sm bl${on?" on":""}" data-bell="${esc(ps.join(" "))}" title="${esc(tip)}">🔔</button>`;
-    const row=(e,sub)=>{const w=st.wk[e.p],d=done.has(e.p);return `<div class="hur${sub?" hus":""}${d?" dn":""}"><button class="btn sm ck" data-done="${esc(e.p)}" title="${esc(lx("huDoneT"))}">${d?"✓":""}</button><span class="nm">${esc(e.name)} <i>${esc(e.p.split("/")[0])}</i></span><span class="bd">${w?w.n+"× · "+esc(w.b.slice().sort((a,b)=>parseFloat(b)-parseFloat(a)).join(" ")):""}</span>${bl([e.p],bell.has(e.p),lx("huBellT"))}</div>`};
-    box.innerHTML=hdFind(groups,$("huFind").value,e=>!miss||!done.has(e.p)).map(g=>g.all.length<2?row(g.rows[0]):
-      `<div class="hur hd"><span></span><span class="nm">${esc(g.name)}</span><span class="bd">${esc(lx("huParts").replace("{n}",g.all.filter(e=>done.has(e.p)).length).replace("{a}",g.all.length))}</span>${bl(g.rows.map(e=>e.p),g.rows.every(e=>bell.has(e.p)),lx("huGrpT"))}</div>`+g.rows.map(e=>row(e,true)).join("")).join("")||`<p class="hint">${esc(lx("huNone"))}</p>`;
+    const lit=p=>hdLit(p,done,bell,st.on),auto=ps=>st.on&&ps.every(p=>lit(p)&&!done.has(p)); // auto: świeci z „wszystkie brakujące”, wyłącza to ptaszek u góry
+    const bl=(ps,on,tip)=>auto(ps)?`<button class="btn sm bl on" disabled title="${esc(lx("huOn"))}">🔔</button>`:`<button class="btn sm bl${on?" on":""}" data-bell="${esc(ps.join(" "))}" title="${esc(tip)}">🔔</button>`;
+    const row=(e,sub)=>{const w=st.wk[e.p],d=done.has(e.p);return `<div class="hur${sub?" hus":""}${d?" dn":""}"><button class="btn sm ck" data-done="${esc(e.p)}" title="${esc(lx("huDoneT"))}">${d?"✓":""}</button><span class="nm">${esc(e.name)} <i>${esc(e.p.split("/")[0])}</i></span><span class="bd">${w?w.n+"× · "+esc(w.b.slice().sort((a,b)=>parseFloat(b)-parseFloat(a)).join(" ")):""}</span>${bl([e.p],lit(e.p),lx("huBellT"))}</div>`};
+    box.innerHTML=hdFind(groups,$("huFind").value,e=>!miss||hdMissing(e.p,done,st.wk)).map(g=>g.all.length<2?row(g.rows[0]):
+      `<div class="hur hd"><span></span><span class="nm">${esc(g.name)}</span><span class="bd">${esc(lx("huParts").replace("{n}",g.all.filter(e=>done.has(e.p)).length).replace("{a}",g.all.length))}</span>${bl(g.rows.map(e=>e.p),g.rows.every(e=>lit(e.p)),lx("huGrpT"))}</div>`+g.rows.map(e=>row(e,true)).join("")).join("")||`<p class="hint">${esc(lx("huNone"))}</p>`;
     box.scrollTop=top}
   window.huntPane=(host,close)=>{el=host;quit=close;
     if(!host.firstChild){host.innerHTML=`<div class="hut"><b id="huCnt"></b><label><input type="checkbox" id="huOn"> ${esc(lx("huOn"))}</label></div><p class="hint" id="huNo" style="color:var(--amber)">${esc(lx("huNoLog"))}</p>`+
@@ -34,7 +35,7 @@ window.HUNT=(()=>{
   const s=document.createElement("style");
   s.textContent=".hut{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.hut label{display:flex;gap:6px;align-items:center}#huFind{flex:1 1 220px;min-width:0}#huList{overflow:auto;height:46vh;flex:1 1 auto;min-height:120px;border:1px solid var(--line);border-radius:6px;padding:4px 6px}"+
     ".hur{display:grid;grid-template-columns:30px minmax(0,1fr) auto 38px;gap:8px;align-items:center;padding:2px 0}.hur.hus{padding-inline-start:22px}.hur.hd{font-weight:bold;margin-top:4px}.hur .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hur .nm i{color:var(--dim);font-style:normal;font-weight:normal;margin-inline-start:4px}.hur .bd{color:var(--dim);font-size:12px}"+
-    ".hur .btn{padding:2px 0;width:100%;min-height:24px}.hur .ck{color:#8fe38a;font-weight:bold}.hur .bl:not(.on){opacity:.35}.hur.dn .nm{color:var(--dim)}";
+    ".hur .btn{padding:2px 0;width:100%;min-height:24px}.hur .ck{color:#8fe38a;font-weight:bold}.hur .bl:not(.on){opacity:.35}.hur .bl:disabled{opacity:1;cursor:default}.hur.dn .nm{color:var(--dim)}";
   document.head.appendChild(s);
   const om=window.onMsg;window.onMsg=m=>{om&&om(m);if(m.type==="hunt"||m.type==="logAdded"||m.type==="logChanged"||m.type==="config")later()};
   langHooks.push(()=>{groups=null;if(window.WATCH)WATCH.show()});later();

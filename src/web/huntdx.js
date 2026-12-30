@@ -33,9 +33,13 @@ function hdGroups(names,lang,reg){
   return out.sort((a,b)=>cmp(a.name,b.name))}
 const hdFold=s=>String(s).toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 // szukanie: trafiona grupa = wszystkie jej części („hiszpania” → 4 pozycje), inaczej tylko trafione kraje; też prefiks i nazwa angielska
+// „tylko brakujące”: chowamy kraj zrobiony w logu; zaznaczony ręcznie, bez łączności (wk), zostaje na liście z ✓, żeby klik dało się cofnąć (Tomek 30.12)
+const hdMissing=(p,done,wk)=>!done.has(p)||!wk[p];
+// czy dzwonek przy kraju świeci: włączony ręcznie albo przez „wszystkie brakujące” (jak wants w hunt.go)
+const hdLit=(p,done,bell,on)=>bell.has(p)||!!on&&done.size>0&&!done.has(p);
 function hdFind(groups,text,keep){
   const t=hdFold(text).trim(),out=[];
   for(const g of groups){const all=!t||hdFold(g.name).startsWith(t),rows=g.rows.filter(e=>keep(e)&&(all||hdFold(e.name).includes(t)||hdFold(e.en).includes(t)||hdFold(e.p).split("/")[0]===t));
     if(rows.length)out.push({...g,all:g.rows,rows})}
   return out}
-if(typeof module!=="undefined")module.exports={HUNT_DX,hdEntry,hdGroups,hdFind,hdFold};
+if(typeof module!=="undefined")module.exports={HUNT_DX,hdMissing,hdLit,hdEntry,hdGroups,hdFind,hdFold};

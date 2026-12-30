@@ -1,5 +1,5 @@
 // 3.6: kraje DXCC w oknie „Polowanie” – komplet nazw, grupy i szukanie (web/huntdx.js)
-const fs=require("fs"),assert=require("assert"),{HUNT_DX,hdEntry,hdGroups,hdFind}=require("../web/huntdx.js");
+const fs=require("fs"),assert=require("assert"),{HUNT_DX,hdMissing,hdLit,hdEntry,hdGroups,hdFind}=require("../web/huntdx.js");
 const names={};for(const l of fs.readFileSync(__dirname+"/../cty.dat","utf8").split("\n")){const f=l.split(":");if(/^\S/.test(l)&&f.length>7&&!f[7].trim().startsWith("*"))names[f[7].trim()]=f[0]}
 const reg=l=>{const d=new Intl.DisplayNames([l],{type:"region",fallback:"none"});return c=>d.of(c)};
 assert.deepStrictEqual(Object.keys(HUNT_DX).sort(),Object.keys(names).sort(),"te same kraje co w cty.dat");assert.strictEqual(Object.keys(names).length,340);
@@ -15,6 +15,11 @@ assert.strictEqual(f("hiszpania"),"EA+EA6+EA9+EA8");assert.strictEqual(f("Włoch
 assert.strictEqual(f("sardynia"),"IS");assert.strictEqual(f("canary"),"EA8");assert.strictEqual(f("ea8"),"EA8");assert.strictEqual(f("rosja").split("+").length,4);
 assert.strictEqual(f("hiszpania",e=>e.p!=="EA"),"EA6+EA9+EA8","tylko brakujące");assert.strictEqual(f("").split(/[ +]/).length,340);
 for(const l of ["de","ar","ru","it","fr","es","pt","en"])assert.strictEqual(hdGroups(names,l,reg(l)).reduce((n,g)=>n+g.rows.length,0),340);
+// klik w kwadrat przy kraju bez łączności: kraj zostaje na liście „tylko brakujące” (z ✓), znika dopiero zrobiony w logu
+{const done=new Set(["ZA","SP"]),wk={SP:{n:3,b:["40m"]}},m=p=>hdMissing(p,done,wk);assert(m("ZA"),"ręczny ✓ nie chowa kraju");assert(!m("SP"),"zrobiony w logu schowany");assert(m("YA"),"brakujący widać");
+assert.strictEqual(f("albania",e=>m(e.p)),"ZA");assert(fs.readFileSync(__dirname+"/../web/huntwin.js","utf8").includes("hdMissing(e.p,done,st.wk)"),"okno używa hdMissing")}
+// „wszystkie brakujące” zapala dzwonki przy krajach niezrobionych; po odznaczeniu zostają włączone ręcznie
+{const d=new Set(["SP"]),b=new Set(["YA"]),l=(p,on)=>hdLit(p,d,b,on);assert(l("ZA",true)&&l("YA",true)&&!l("SP",true));assert(!l("ZA",false)&&l("YA",false));assert(!hdLit("ZA",new Set(),b,true),"bez logu cisza")}
 const {lnNew}=require("../web/lognew.js"),{spotCol}=require("../web/watch.js");assert.strictEqual(lnNew([{},{up:true},{exp:true}]),1);
 assert.strictEqual(spotCol({c:"EA8AA",x:"EA8"},[],p=>p==="EA8"),"#8fe38a");assert.strictEqual(spotCol({c:"EA8AA",x:"EA8"},["EA8AA"],()=>true),"#ff8f7a");
 // wybór emisji: kolor na widmie i liście pyta też o emisję spotu
