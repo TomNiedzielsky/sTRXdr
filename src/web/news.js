@@ -14,8 +14,8 @@ pl:{h:"Co nowego w sTRXdr {v}",c:"Chcesz, żeby pojawiła się jakaś funkcja, a
 "Przycisk „Spot” przy logu wysyła Twój spot do klastra DX (zawsze pyta)",
 "SSTV: nowe tryby PD160, PD240 i PD290",
 "Kopia ustawień programu w jednym pliku (Ustawienia → Kopie radia)",
-"Bramka VAD w NR AI ma suwak „Czułość mowy”",
-"Poprawki: „Łącz automatycznie przy starcie” zapisuje się od razu, emisja po kliknięciu spotu"]},
+"CW: dużo mniej „_” na mocnych stacjach i podpowiedź niepewnego znaku z klastra",
+"Poprawki: JTDX działa z IC-7300 po zamknięciu programu, czat nie ucieka przy czytaniu starszych wiadomości"]},
 en:{h:"What's new in sTRXdr {v}",c:"Would you like to see a new feature, or do you have trouble setting up the program? Write to me:",n:[
 "DX globe (DX tab): who hears whom and which band is best right now",
 "Hunt 🎯 (DX tab): alerts for chosen calls and missing DXCC entities",
@@ -26,8 +26,8 @@ en:{h:"What's new in sTRXdr {v}",c:"Would you like to see a new feature, or do y
 "The “Spot” button next to the log sends your spot to the DX cluster (always asks)",
 "SSTV: new modes PD160, PD240 and PD290",
 "Program settings backup in a single file (Settings → Radio backups)",
-"The VAD gate in AI NR has a “Speech sensitivity” slider",
-"Fixes: “Connect automatically at start” is saved right away, mode after clicking a spot"]},
+"CW: far fewer “_” on strong stations, and a hint from the cluster when a call sign is uncertain",
+"Fixes: JTDX works with the IC-7300 after closing the program, chats stay put while you read older text"]},
 de:{h:"Neu in sTRXdr {v}",c:"Wünschst du dir eine Funktion oder hast du Probleme beim Einrichten des Programms? Schreib mir:",n:[
 "DX-Globus (Tab DX): wer wen hört und welches Band gerade am besten ist",
 "Jagd 🎯 (Tab DX): Meldungen zu gewählten Rufzeichen und fehlenden DXCC-Gebieten",
@@ -38,8 +38,8 @@ de:{h:"Neu in sTRXdr {v}",c:"Wünschst du dir eine Funktion oder hast du Problem
 "Die Taste „Spot“ neben dem Log sendet deinen Spot an den DX-Cluster (fragt immer nach)",
 "SSTV: neue Modi PD160, PD240 und PD290",
 "Sicherung der Programmeinstellungen in einer Datei",
-"Das VAD-Gate in NR AI hat einen Regler „Sprachempfindlichkeit“",
-"Korrekturen: automatische CAT-Verbindung beim Start wird sofort gespeichert, Betriebsart nach Klick auf einen Spot"]},
+"CW: viel weniger „_“ bei starken Stationen und Rufzeichen-Vorschlag aus dem Cluster",
+"Korrekturen: JTDX läuft mit dem IC-7300 nach dem Schließen, der Chat springt beim Lesen nicht mehr weg"]},
 ar:{h:"الجديد في sTRXdr {v}",c:"هل ترغب في إضافة ميزة ما، أو تواجه مشكلة في إعداد البرنامج؟ اكتب إليّ:",n:[
 "كرة DX الأرضية (تبويب DX): من يسمع من، وأي نطاق هو الأفضل الآن",
 "الصيد 🎯 (تبويب DX): تنبيهات للنداءات المختارة وكيانات DXCC الناقصة",
@@ -50,8 +50,8 @@ ar:{h:"الجديد في sTRXdr {v}",c:"هل ترغب في إضافة ميزة �
 "زر «Spot» بجانب السجل يرسل إشعارك إلى DX Cluster (يسأل دائمًا)",
 "SSTV: أنماط جديدة PD160 وPD240 وPD290",
 "نسخة احتياطية من إعدادات البرنامج في ملف واحد",
-"بوابة VAD في NR AI لها منزلق «حساسية الكلام»",
-"إصلاحات: يُحفظ خيار اتصال CAT التلقائي عند البدء فورًا، ونمط الإرسال بعد النقر على إشعار"]},
+"CW: رموز «_» أقل بكثير مع المحطات القوية، واقتراح النداء غير المؤكد من الكلستر",
+"إصلاحات: يعمل JTDX مع IC-7300 بعد إغلاق البرنامج، ولا تقفز المحادثة أثناء قراءة النص الأقدم"]},
 ru:{h:"Что нового в sTRXdr {v}",c:"Хотите новую функцию или не получается настроить программу? Напишите мне:",n:[
 "Глобус DX (вкладка DX): кто кого слышит и какой диапазон сейчас лучший",
 "Охота 🎯 (вкладка DX): уведомления о выбранных позывных и недостающих странах DXCC",
@@ -62,8 +62,8 @@ ru:{h:"Что нового в sTRXdr {v}",c:"Хотите новую функц�
 "Кнопка «Spot» рядом с журналом отправляет ваш спот в DX-кластер (всегда спрашивает)",
 "SSTV: новые режимы PD160, PD240 и PD290",
 "Копия настроек программы в одном файле",
-"У VAD-гейта в NR AI есть ползунок «Чувствительность к речи»",
-"Исправления: автоподключение CAT при запуске сохраняется сразу, вид модуляции после щелчка по споту"]},
+"CW: намного меньше «_» на сильных станциях и подсказка неуверенного позывного из кластера",
+"Исправления: JTDX работает с IC-7300 после закрытия программы, чат не прокручивается при чтении"]},
 it:{h:"Novità di sTRXdr {v}",c:"Vorresti una nuova funzione o hai problemi con la configurazione del programma? Scrivimi:",n:[
 "Globo DX (scheda DX): chi sente chi e quale banda è la migliore adesso",
 "Caccia 🎯 (scheda DX): avvisi per i nominativi scelti e i paesi DXCC mancanti",
@@ -74,8 +74,8 @@ it:{h:"Novità di sTRXdr {v}",c:"Vorresti una nuova funzione o hai problemi con 
 "Il pulsante “Spot” accanto al log invia il tuo spot al DX cluster (chiede sempre conferma)",
 "SSTV: nuovi modi PD160, PD240 e PD290",
 "Copia delle impostazioni del programma in un solo file",
-"Il gate VAD in NR AI ha il cursore “Sensibilità voce”",
-"Correzioni: la connessione CAT automatica all'avvio si salva subito, modo dopo il clic su uno spot"]},
+"CW: molti meno “_” sulle stazioni forti e suggerimento del nominativo incerto dal cluster",
+"Correzioni: JTDX funziona con l’IC-7300 dopo la chiusura, la chat resta ferma mentre leggi"]},
 fr:{h:"Nouveautés de sTRXdr {v}",c:"Vous souhaitez une nouvelle fonction ou vous avez du mal à configurer le programme ? Écrivez-moi :",n:[
 "Globe DX (onglet DX) : qui entend qui et quelle bande est la meilleure en ce moment",
 "Chasse 🎯 (onglet DX) : alertes pour les indicatifs choisis et les pays DXCC manquants",
@@ -86,8 +86,8 @@ fr:{h:"Nouveautés de sTRXdr {v}",c:"Vous souhaitez une nouvelle fonction ou vou
 "Le bouton « Spot » à côté du log envoie votre spot au DX cluster (demande toujours confirmation)",
 "SSTV : nouveaux modes PD160, PD240 et PD290",
 "Copie des réglages du programme dans un seul fichier",
-"La porte VAD de NR AI a un curseur « Sensibilité à la voix »",
-"Corrections : la connexion CAT automatique au démarrage est enregistrée aussitôt, mode après un clic sur un spot"]},
+"CW : beaucoup moins de « _ » sur les stations fortes et indicatif incertain suggéré par le cluster",
+"Corrections : JTDX fonctionne avec l’IC-7300 après la fermeture, le chat ne défile plus pendant la lecture"]},
 es:{h:"Novedades de sTRXdr {v}",c:"¿Quieres que añada alguna función o tienes problemas para configurar el programa? Escríbeme:",n:[
 "Globo DX (pestaña DX): quién oye a quién y qué banda es la mejor ahora",
 "Caza 🎯 (pestaña DX): avisos de los indicativos elegidos y de los países DXCC que faltan",
@@ -98,8 +98,8 @@ es:{h:"Novedades de sTRXdr {v}",c:"¿Quieres que añada alguna función o tienes
 "El botón “Spot” junto al log envía tu spot al DX cluster (siempre pregunta)",
 "SSTV: nuevos modos PD160, PD240 y PD290",
 "Copia de los ajustes del programa en un solo archivo",
-"La puerta VAD de NR AI tiene el control “Sensibilidad a la voz”",
-"Correcciones: la conexión CAT automática al inicio se guarda al momento, modo tras hacer clic en un spot"]},
+"CW: muchos menos “_” en estaciones fuertes y sugerencia del indicativo dudoso desde el clúster",
+"Correcciones: JTDX funciona con el IC-7300 tras cerrar el programa, el chat no salta mientras lees"]},
 pt:{h:"Novidades do sTRXdr {v}",c:"Gostaria de ver uma nova função ou tem problemas a configurar o programa? Escreva-me:",n:[
 "Globo DX (separador DX): quem ouve quem e qual a melhor banda neste momento",
 "Caça 🎯 (separador DX): avisos dos indicativos escolhidos e dos países DXCC em falta",
@@ -110,5 +110,5 @@ pt:{h:"Novidades do sTRXdr {v}",c:"Gostaria de ver uma nova função ou tem prob
 "O botão “Spot” junto ao log envia o seu spot para o DX cluster (pergunta sempre)",
 "SSTV: novos modos PD160, PD240 e PD290",
 "Cópia das definições do programa num único ficheiro",
-"A porta VAD do NR AI tem o controlo “Sensibilidade à voz”",
-"Correções: a ligação CAT automática ao iniciar é guardada de imediato, modo após clicar num spot"]}}};
+"CW: muito menos “_” em estações fortes e sugestão do indicativo incerto a partir do cluster",
+"Correções: o JTDX funciona com o IC-7300 após fechar o programa, o chat não salta durante a leitura"]}}};

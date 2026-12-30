@@ -8,9 +8,10 @@ const CW_OVER=/(^|\s)(K|KN|BK|SK|AR|EE|TU|73|E E)\s*$/;
 const CW_CALL="[A-Z0-9]{1,4}\\/?[A-Z0-9]*[0-9][A-Z0-9\\/]*";
 
 // długość znaków w kropkach (kropka 1, kreska 3, przerwa w znaku 1) – do liczenia samej ciszy
-const CW_LEN=(()=>{const m={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",
+const CW_CODE={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",
   O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..",0:"-----",1:".----",2:"..---",3:"...--",
-  4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----.","/":"-..-.","?":"..--..",".":".-.-.-",",":"--..--","=":"-...-","+":".-.-."},o={};
+  4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----.","/":"-..-.","?":"..--..",".":".-.-.-",",":"--..--","=":"-...-","+":".-.-."};
+const CW_LEN=(()=>{const m=CW_CODE,o={};
   for(const k in m){let n=m[k].length-1;for(const c of m[k])n+=c==="-"?3:1;o[k]=n}return o})();
 // cwDurMs: czas nadawania tekstu (znaki + przerwy 3 między znakami; dekoder wypisuje znak ~2,2 kropki po końcu)
 function cwDurMs(t,wpm){const dit=1200/Math.max(5,wpm||20);let u=0;for(const c of (t||"").toUpperCase())u+=c===" "?0:(CW_LEN[c]||7)+3;return u*dit}
@@ -80,4 +81,4 @@ function cwWhoLabel(w,lang){if(!w||!w.from)return "";const g=w.guess?"?":"";
 // kolor stacji (stały dla znaku): odcień z prostego skrótu znaku
 function cwHue(call){let h=0;for(const ch of call||"")h=(h*31+ch.charCodeAt(0))%360;return h}
 
-if(typeof module!=="undefined")module.exports={cwDurMs,cwNewTurn,cwWho,cwSplitAt,cwProfAdd,cwGuess,cwWhoLabel,cwHue};
+if(typeof module!=="undefined")module.exports={CW_CODE,cwDurMs,cwNewTurn,cwWho,cwSplitAt,cwProfAdd,cwGuess,cwWhoLabel,cwHue};

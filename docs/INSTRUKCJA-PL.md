@@ -973,9 +973,10 @@ Moduł CW działa jak komunikator: **to, co odbierasz, pojawia się jako dymki p
 6. **Dopasuj** (włączone) — Twoja prędkość nadawania dopasowuje się do prędkości korespondenta (8–40 WPM). Suwak **WPM** — ręcznie.
 7. **Szybki log** pod polem nadawania: **Znak**, **Imię**, **Otrz.** (RST otrzymany), **Nad.** (RST nadany), częstotliwość i czas UTC — pola są wypełniane podpowiedziami z rozmowy (można je poprawić); **ZAPISZ** zapisuje QSO, **NOWE** czyści pola. Te same dane są w pasku logu na dole okna.
 8. **Wypowiedzi** (3.2): odbierany tekst dzieli się na osobne dymki — nowy dymek zaczyna się po dłuższej przerwie, po zakończeniu typu K / KN / BK / SK albo gdy zmieni się nadawca. Program rozpoznaje nadawcę z treści („DE SP5ABC”), z wysokości tonu i z tempa — każda osoba nadaje trochę inaczej, więc rozmowa dwóch stacji nie zlewa się w jeden tekst. Kliknięcie znaku w dymku wpisuje go jako korespondenta.
-9. **Koniec QSO** — w rozmowie pojawia się linia z czasem UTC, znakiem i częstotliwością, program pyta o zapis QSO do logu i zaczyna nową łączność. **⤓ TXT** zapisuje całą rozmowę (wszystkie QSO, odebrane i nadane, separatory, czasy UTC, częstotliwość) do pliku .txt (UTF-8, domyślnie na Pulpicie, nazwa sTRXdr-CW-RRRRMMDD-GGMM.txt). **✕** czyści rozmowę (z potwierdzeniem). Rozmowa jest pamiętana po restarcie programu.
-10. **Makra**: CQ, QRZ?, 5NN, TU, AGN, ?, QTH, 73 — klik wysyła. **Shift+klik** edytuje makro. Zmienne: `{MY}` Twój znak, `{CALL}` znak korespondenta, `{RST}`, `{GRID}`.
-11. **Wyłącz moduł** (albo zamknij program) — radio **wraca do ustawień sprzed CW** (fonia).
+9. **Podpowiedź znaku** (3.6): gdy znak wyszedł niepewny (np. „RTUM7NY”), a w klastrze albo wcześniej w rozmowie jest na tej częstotliwości podobna stacja, pod tekstem pojawia się linia „może: RT27NY?”. Gdy QRZ albo HamQTH zna ten znak, przy podpowiedzi stoi ✓. Odebrany tekst się nie zmienia, a znak trafia do pola dopiero po kliknięciu. Podpowiedź wyłącza przycisk **podpowiedzi**.
+10. **Koniec QSO** — w rozmowie pojawia się linia z czasem UTC, znakiem i częstotliwością, program pyta o zapis QSO do logu i zaczyna nową łączność. **⤓ TXT** zapisuje całą rozmowę (wszystkie QSO, odebrane i nadane, separatory, czasy UTC, częstotliwość) do pliku .txt (UTF-8, domyślnie na Pulpicie, nazwa sTRXdr-CW-RRRRMMDD-GGMM.txt). **✕** czyści rozmowę (z potwierdzeniem). Rozmowa jest pamiętana po restarcie programu.
+11. **Makra**: CQ, QRZ?, 5NN, TU, AGN, ?, QTH, 73 — klik wysyła. **Shift+klik** edytuje makro. Zmienne: `{MY}` Twój znak, `{CALL}` znak korespondenta, `{RST}`, `{GRID}`.
+12. **Wyłącz moduł** (albo zamknij program) — radio **wraca do ustawień sprzed CW** (fonia).
 
 #### 17.1.3 CW na FTDX101D i FTDX10 — drugi port USB (Port CW)
 

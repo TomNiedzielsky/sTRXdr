@@ -468,7 +468,7 @@ function cwTurnUpd(b){const my=myCall()||"";let w=cwWho(b._t,my);const pv=b._pre
   b._w=w;if(b._e){b._e.t=b._t;b._e.fr=w.from||"";b._e.to=w.to||"";b._e.g=!!w.guess;cwChatSave()}
   if(w.from)b.style.setProperty("--h",cwHue(w.from));
   b.classList.toggle("dx",!!w.from&&w.from===cwPartner());b.classList.toggle("tome",!!my&&w.to===my);
-  b.innerHTML=cwWhoHtml(w)+cwFmt(b._t)+`<small>${fmtHM(new Date())} UTC${b._wpm?" · "+b._wpm+" WPM":""}${b._tone?" · "+b._tone+" Hz":""}</small>`}
+  b.innerHTML=cwWhoHtml(w)+cwFmt(b._t)+cwSpotHtml(b)+`<small>${fmtHM(new Date())} UTC${b._wpm?" · "+b._wpm+" WPM":""}${b._tone?" · "+b._tone+" Hz":""}</small>`}
 function cwWhoHtml(w){const l=cwWhoLabel(w);return l?`<div class="cwwho" style="--h:${cwHue(w.from)}">${esc(l)}</div>`:""}
 function cwHintsRender(t){if(P.cwHintsOn===false){$("cwHint").innerHTML="";return}const me=myCall()||"",dx=cwDx||"";const h=[];
   t=t||"";if(/CQ/.test(t)&&dx)h.push(`${dx} DE ${me} K`);
@@ -872,7 +872,7 @@ window.onMsg=m=>{onMsg0&&onMsg0(m);
     case "toast":if(m.code==="ptt_err"||m.code==="cw_err")cwQStop();break;
     case "ft8":ft8Decodes(m);break;
     case "ft8st":ft8St(m.st);break;
-    case "lookup":renderLk(m.info);break;
+    case "lookup":renderLk(m.info);cwSpotLk(m.info);break;
     case "dupe":if(m.call===($("lgCall").value||"").trim().toUpperCase()){if(m.info&&!(lkCur&&lkCur.call===m.call))renderLk(m.info);/* dane z „lookup” są pełniejsze (QRZ, stopnie) */if(m.dupe){$("lgDupe").innerHTML=`<b class="dupeT">DUPE</b> ${esc(m.call)} (${esc($("ctSel").selectedOptions[0]?$("ctSel").selectedOptions[0].textContent:"")})`;$("lgCall").classList.add("dupe")}
       if(v1Contest()&&m.serial&&$("lgEs").dataset.auto==="1"){const c=contests.find(x=>x.id===v1Contest());if(c&&c.serial)$("lgEs").value=String(m.serial).padStart(3,"0")}}break;
     case "contests":contests=m.list||[];ctCur=m.cur||{};renderContests();break;
