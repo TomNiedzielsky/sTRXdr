@@ -1,4 +1,4 @@
-# sTRXdr 3.6.0 — instrukcja obsługi
+# sTRXdr 3.6.1 — instrukcja obsługi
 
 **Konsola do transceiverów Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 i Icom IC-7300, IC-7300MK2, IC-7610 (oraz innych przez Hamlib) · program SQ9TN**
 
@@ -6,7 +6,15 @@ Widmo i wodospad (z radia, SDR albo przemiatanie S-metrem) z Peak Hold i paletam
 
 Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radiu — patrz ankiety dla testerów (rozdział 26). Kontakt z autorem: **sq9tn.cq@gmail.com** (także z programu: ⚙ Ustawienia → Kontakt).
 
-**Nowości w wersji 3.6.0** (szczegóły w rozdziałach w nawiasach):
+**Nowości w wersji 3.6.1** (szczegóły w rozdziałach w nawiasach):
+
+- **FT8 i FT4** — długa lista spotów DX potrafiła zatrzymać okno na kilka sekund i program przerywał wtedy nadawanie. Lista jest teraz dużo lżejsza (24).
+- **Inne radio (Hamlib)** — połączenie CAT nie znika już co kilka sekund, gdy radio nie zna któregoś odczytu (głośność, RF, squelch) (4.6).
+- **Ukryj widmo i wodospad** — nowa opcja dla radia bez widma: w tym miejscu ułożysz zakładki, a program zapamięta układ (12.5).
+- **Polowanie 🎯** — kraje z logu są liczone także z numeru DXCC, więc zaliczają się dawne wyprawy, np. Bouvet. Po aktualizacji wczytaj log jeszcze raz: „Pobierz z QRZ” albo Import (13.8).
+- **Poprawki** — moduł włączony zaraz po połączeniu CAT nie wyłącza się sam; w profilu Hamlib po wyłączeniu modułu wraca poprzednia moc i emisja; przy odinstalowaniu widać adres do autora (3.2).
+
+**Nowości w wersji 3.6.0:**
 
 - **Kula DX** — trójwymiarowa kula ziemska w osobnym oknie pokazuje, kto kogo teraz słyszy, zorzę oraz dzień i noc, a doradca podpowiada najlepsze pasmo. Karta stacji ma przycisk „Przestrój na…” (13.9).
 - **Polowanie 🎯** — wpisz znaki, których szukasz, albo włącz dzwonek przy brakujących krajach DXCC (zrobione program liczy z Twojego logu). Powiadomienie przyjdzie, gdy stacja pojawi się w Clusterze; możesz wybrać fonię, CW albo emisje cyfrowe (13.8).
@@ -149,7 +157,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 
 **Spis treści**
 
-1. Co to jest sTRXdr 3.6.0
+1. Co to jest sTRXdr 3.6.1
 2. Wymagania
 3. Instalacja
 4. Kolejność uruchamiania, wybór radia i pierwsze uruchomienie
@@ -186,7 +194,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 ---
 
 
-## 1. Co to jest sTRXdr 3.6.0
+## 1. Co to jest sTRXdr 3.6.1
 
 **sTRXdr** to konsola do transceiverów krótkofalowych w przeglądarce Chrome (okno programu). Obsługuje **trzy radia**:
 
@@ -219,7 +227,7 @@ Dwa radia (FTDX101D, IC-7300) zostały oprogramowane wyłącznie na podstawie of
 
 ## 3. Instalacja
 
-Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.6.0-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
+Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.6.1-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
 
 ### 3.1 Krok po kroku
 
@@ -241,7 +249,7 @@ Instalator nie pyta o radio ani o sterowniki FTDI. Radio wybierasz w programie (
 - **Radio zdalne po zaniku prądu:** żeby stacja wróciła sama, potrzebne są: start komputera po powrocie zasilania (BIOS), automatyczne logowanie do systemu, *Uruchamiaj razem z systemem*, **łącz automatycznie przy starcie** (⚙ Ustawienia → CAT) oraz włączone radio. Program próbuje połączyć CAT aż do skutku. Sprawdź to w domu, zanim wyjedziesz.
 - **Anonimowe statystyki (od 3.0.5):** raz na dobę program wysyła na stronę strxdr.netlify.app: losowy numer instalacji (nie wynika z niczego na komputerze), wersję programu, system, model radia i informację, czy poprzednie uruchomienie skończyło się awarią (i której wersji). Kraj (np. PL) ustala strona z połączenia; **adres IP nie jest zapisywany**. Program **nie wysyła** znaku, lokatora, logu, haseł ani innych danych osobowych. Dzięki temu wiadomo, na jakich radiach i systemach program działa i czy nowa wersja się nie wysypuje. Statystyki są włączone domyślnie; po aktualizacji program raz o nich informuje (przycisk **Wyłącz**). Wyłączysz je też w ⚙ Ustawienia → **Wersja** → *Anonimowe statystyki użycia*. Od 3.3.0 program zgłasza też kliknięcie w link z kawą: samo kliknięcie i miejsce (okno, przycisk, telefon), bez numeru instalacji; ten sam wyłącznik. W trybie „bez internetu” nic nie jest wysyłane.
 - **Aktualizacja:** uruchom nowy instalator. Instalator wykrywa starszą wersję, **zachowuje ustawienia** i zapisuje ich kopię w `%APPDATA%\sTRXdr\backup`.
-- **Odinstalowanie:** Ustawienia Windows → Aplikacje → sTRXdr, albo skrót „Odinstaluj sTRXdr” w menu Start (`odinstaluj.exe`). Na końcu program pyta, czy usunąć też ustawienia, log łączności i nagrania (`%APPDATA%\sTRXdr`). **Nie** = zostaw (zalecane). Od 3.5.0 na początku jest dobrowolne pytanie o powód. Nad nim jest adres sq9tn.cq@gmail.com (od następnej wersji po 3.6.0): gdy coś nie działa, wystarczy napisać, a usterkę naprawimy. Domyślnie zaznaczone jest „Nie chcę podawać powodu” i wtedy nic nie jest wysyłane. Po wybraniu powodu na stronę strxdr.netlify.app trafia tylko powód i wersja programu, a strona dopisuje datę i kraj; bez numeru instalacji, znaku i zapisywania adresu IP. Ten wybór działa niezależnie od przełącznika statystyk.
+- **Odinstalowanie:** Ustawienia Windows → Aplikacje → sTRXdr, albo skrót „Odinstaluj sTRXdr” w menu Start (`odinstaluj.exe`). Na końcu program pyta, czy usunąć też ustawienia, log łączności i nagrania (`%APPDATA%\sTRXdr`). **Nie** = zostaw (zalecane). Od 3.5.0 na początku jest dobrowolne pytanie o powód. Nad nim jest adres sq9tn.cq@gmail.com (od wersji 3.6.1): gdy coś nie działa, wystarczy napisać, a usterkę naprawimy. Domyślnie zaznaczone jest „Nie chcę podawać powodu” i wtedy nic nie jest wysyłane. Po wybraniu powodu na stronę strxdr.netlify.app trafia tylko powód i wersja programu, a strona dopisuje datę i kraj; bez numeru instalacji, znaku i zapisywania adresu IP. Ten wybór działa niezależnie od przełącznika statystyk.
 - Dane programu leżą poza folderem instalacji, więc odinstalowanie bez usuwania danych niczego nie gubi.
 
 ### 3.3 Sterowniki FTDI dla widma FT-710
@@ -875,7 +883,7 @@ Przycisk **🎯 Polowanie** (dół zakładki DX) otwiera okno z dwiema zakładka
 
 **Znaki** — każdy znak ma swój wiersz i komentarz, który pokaże się w powiadomieniu. Gwiazdka = początek znaku, np. `3Y*`. W pole **Wklej całą listę** możesz wkleić wiele znaków naraz: po przecinku, po spacji albo każdy w osobnym wierszu; komentarz wpisz za znakiem (`SP9AGB Arek`). **Rozłóż na wiersze** dopisuje je do listy i układa alfabetycznie; powtórzony znak zostaje raz. Lista mieści do 200 znaków. Ta sama stacja na tym samym paśmie i emisji — najwyżej raz na 30 minut. Gdy dodasz znak (albo włączysz 🔔 przy kraju), który już jest w Clusterze, powiadomienie pokaże się od razu.
 
-**Kraje DXCC** — 340 pozycji z listy DXCC. **✓** oznacza kraj zrobiony; program zaznacza go sam z Twojego logu (liczy się sama łączność, bez potwierdzenia QSL) i pokazuje liczbę łączności oraz pasma. Kliknięciem w ✓ możesz to poprawić, np. gdy program źle odgadł kraj z nietypowego znaku; log się od tego nie zmienia, a drugie kliknięcie cofa zaznaczenie. Od następnej wersji po 3.6.0 program bierze kraj z numeru DXCC zapisanego w pliku ADIF (mają go pliki z QRZ i większości programów), a gdy go nie ma — z nazwy wyspy lub terytorium w logu, na końcu ze znaku; dzięki temu wyprawy takie jak 3Y0J (Bouvet) czy K1N (Navassa) trafiają do właściwego kraju. Gdy log był wczytany wcześniej, wczytaj ten sam plik jeszcze raz (albo kliknij „Pobierz z QRZ”) i kliknij **Importuj** bez zaznaczania duplikatów: łączności się nie podwoją, program tylko uzupełni numery krajów. Przy włączonym **tylko brakujące** chowają się kraje zrobione w logu; kraj zaznaczony ręcznie zostaje na liście z ✓. Kraj złożony z kilku pozycji jest grupą: wpisz „Hiszpania”, a zobaczysz Hiszpanię, Baleary, Wyspy Kanaryjskie oraz Ceutę i Melillę.
+**Kraje DXCC** — 340 pozycji z listy DXCC. **✓** oznacza kraj zrobiony; program zaznacza go sam z Twojego logu (liczy się sama łączność, bez potwierdzenia QSL) i pokazuje liczbę łączności oraz pasma. Kliknięciem w ✓ możesz to poprawić, np. gdy program źle odgadł kraj z nietypowego znaku; log się od tego nie zmienia, a drugie kliknięcie cofa zaznaczenie. Od wersji 3.6.1 program bierze kraj z numeru DXCC zapisanego w pliku ADIF (mają go pliki z QRZ i większości programów), a gdy go nie ma — z nazwy wyspy lub terytorium w logu, na końcu ze znaku; dzięki temu wyprawy takie jak 3Y0J (Bouvet) czy K1N (Navassa) trafiają do właściwego kraju. Gdy log był wczytany wcześniej, wczytaj ten sam plik jeszcze raz (albo kliknij „Pobierz z QRZ”) i kliknij **Importuj** bez zaznaczania duplikatów: łączności się nie podwoją, program tylko uzupełni numery krajów. Przy włączonym **tylko brakujące** chowają się kraje zrobione w logu; kraj zaznaczony ręcznie zostaje na liście z ✓. Kraj złożony z kilku pozycji jest grupą: wpisz „Hiszpania”, a zobaczysz Hiszpanię, Baleary, Wyspy Kanaryjskie oraz Ceutę i Melillę.
 
 - **🔔** przy kraju albo przy całej grupie — powiadom, gdy pojawi się w Clusterze. Wyłącza się samo, gdy zrobisz łączność z tym krajem.
 - **Powiadamiaj o wszystkich brakujących krajach** — działa, gdy w logu są łączności albo ręcznie zaznaczone kraje. Najpierw wczytaj swój log (zakładka LOG → Import). Przy wszystkich brakujących krajach zapalają się wtedy dzwonki 🔔; po odznaczeniu zostają tylko te, które włączysz sam.
@@ -1800,9 +1808,9 @@ Wersja na Linuksa ma te same funkcje co wersja na Windows (od 3.2.0 bez oznaczen
 
 ### 29.2 Uruchomienie
 
-1. Pobierz `sTRXdr-3.6.0-x86_64.AppImage` ze strony programu (strxdr.netlify.app).
-2. Nadaj plikowi prawo uruchamiania: `chmod +x sTRXdr-3.6.0-x86_64.AppImage` (albo w menedżerze plików: Właściwości → Zezwól na wykonywanie pliku).
-3. Uruchom: `./sTRXdr-3.6.0-x86_64.AppImage`. FUSE nie jest potrzebny.
+1. Pobierz `sTRXdr-3.6.1-x86_64.AppImage` ze strony programu (strxdr.netlify.app).
+2. Nadaj plikowi prawo uruchamiania: `chmod +x sTRXdr-3.6.1-x86_64.AppImage` (albo w menedżerze plików: Właściwości → Zezwól na wykonywanie pliku).
+3. Uruchom: `./sTRXdr-3.6.1-x86_64.AppImage`. FUSE nie jest potrzebny.
 4. Dalej tak samo jak w rozdziale 4: wybór transceivera, ⚙ Ustawienia → CAT (port, np. `/dev/ttyUSB0`) i Audio.
 
 Program kończy pracę razem z zamknięciem swojego okna.
@@ -1843,7 +1851,7 @@ Aplikacje **nie sterują transceiverem bezpośrednio**. Łączą się z programe
 ### 30.1 Przygotowanie i instalacja
 
 1. Na komputerze: ⚙ Ustawienia → **Telefon / Internet** — włącz dostęp z telefonu i ustaw PIN; Tailscale skonfiguruj według 19.3. Nadawanie z telefonu wymaga zgód z 19.2.
-2. Pobierz `sTRXdr-android-3.6.0.apk` ze strony programu (Android 8.0 lub nowszy).
+2. Pobierz `sTRXdr-android-3.6.1.apk` ze strony programu (Android 8.0 lub nowszy).
 3. Zezwól na instalację spoza sklepu: Ustawienia → Aplikacje → Specjalny dostęp → **Instalowanie nieznanych aplikacji** → wybierz przeglądarkę albo aplikację Pliki → **Zezwól** (nazwy menu zależą od producenta telefonu).
 4. Otwórz pobrany plik i zainstaluj aplikację.
 
@@ -1882,7 +1890,7 @@ Ponieważ aplikacja nie pochodzi ze sklepu Google Play, trzeba włączyć niezna
 ### 30.5 Wear OS
 
 1. Najpierw zainstaluj aplikację na telefonie (30.1) i połącz ją z programem.
-2. Plik `sTRXdr-wear-3.6.0.apk` zainstaluj na zegarku przez **ADB** (na zegarku włącz Opcje programisty i debugowanie ADB, potem na komputerze `adb connect adres-zegarka:port` i `adb install sTRXdr-wear-3.6.0.apk`) albo aplikacją **Wear Installer**. Wymagany jest Wear OS 3 lub nowszy.
+2. Plik `sTRXdr-wear-3.6.1.apk` zainstaluj na zegarku przez **ADB** (na zegarku włącz Opcje programisty i debugowanie ADB, potem na komputerze `adb connect adres-zegarka:port` i `adb install sTRXdr-wear-3.6.1.apk`) albo aplikacją **Wear Installer**. Wymagany jest Wear OS 3 lub nowszy.
 3. Zegarek łączy się z transceiverem **przez telefon** — nie potrzebuje własnego internetu, ale telefon musi mieć uruchomioną aplikację z aktywnym połączeniem. Bez telefonu zegarek pokazuje „Brak telefonu z sTRXdr”.
 4. Ekran: częstotliwość, emisja i S-metr (od 3.6 porusza się płynnie). **Koronka lub bezel** zmienia częstotliwość o wybrany krok (z wibracją). **MENU:** krok, pasmo, emisja, odbiór audio. **PTT:** przytrzymaj przycisk — nadajesz tylko, dopóki trzymasz.
 
@@ -1913,7 +1921,7 @@ Wersja na macOS (od 3.2.0 bez oznaczenia beta) jest budowana tak samo jak pozost
 
 ### 31.2 Instalacja
 
-1. Pobierz `sTRXdr-3.6.0-macOS.zip` ze strony programu (strxdr.netlify.app).
+1. Pobierz `sTRXdr-3.6.1-macOS.zip` ze strony programu (strxdr.netlify.app).
 2. Rozpakuj zip i przeciągnij **sTRXdr** do folderu **Programy** (Applications). Aplikacja musi leżeć w Programach, a nie w Pobranych — inaczej nie zadziała wbudowana aktualizacja.
 
 ### 31.3 Pierwsze uruchomienie

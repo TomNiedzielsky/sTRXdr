@@ -1,4 +1,4 @@
-# sTRXdr 3.6.0 — user manual
+# sTRXdr 3.6.1 — user manual
 
 **Console for Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 and Icom IC-7300, IC-7300MK2, IC-7610 transceivers (and others via Hamlib) · a program by SQ9TN**
 
@@ -6,7 +6,15 @@ Spectrum and waterfall (from the radio, an SDR or an S-meter sweep) with Peak Ho
 
 Items marked **“to be confirmed”** have to be checked on your radio — see the tester questionnaires (chapter 26). Contact the author: **sq9tn.cq@gmail.com** (also from the program: ⚙ Settings → Contact).
 
-**What is new in version 3.6.0** (details in the chapters in brackets):
+**What is new in version 3.6.1** (details in the chapters in brackets):
+
+- **FT8 and FT4** — a long DX spot list could freeze the window for a few seconds, and the program then cut the transmission. The list is now much lighter (24).
+- **Other radio (Hamlib)** — the CAT connection no longer drops every few seconds when the radio does not know one of the readings (volume, RF, squelch) (4.6).
+- **Hide spectrum and waterfall** — a new option for radios without a spectrum: place tabs there, and the program remembers the layout (12.5).
+- **Hunting 🎯** — entities in your log are now also worked out from the DXCC number, so past expeditions such as Bouvet count. After updating, load the log again: download from QRZ or Import (13.8).
+- **Fixes** — a module switched on right after the CAT connection no longer turns itself off; in the Hamlib profile the previous power and mode return when a module is switched off; uninstalling shows the author's address (3.2).
+
+**What was new in version 3.6.0:**
 
 - **DX globe** — a 3D globe in its own window shows who hears whom right now, the aurora, and day and night, and an advisor suggests the best band. Each station card has a “Tune to…” button (13.9).
 - **Hunting 🎯** — enter the calls you are after, or switch on the bell next to missing DXCC entities (the program works out the ones you have from your log). You get an alert when the station appears in the Cluster; choose phone, CW or digital modes (13.8).
@@ -219,7 +227,7 @@ The two newer radios (FTDX101D, IC-7300) were programmed solely from the officia
 
 ## 3. Installation
 
-The program is installed **only with the installer** `sTRXdr-3.6.0-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
+The program is installed **only with the installer** `sTRXdr-3.6.1-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
 
 ### 3.1 Step by step
 
@@ -241,7 +249,7 @@ The installer does not ask about the radio or the FTDI drivers. You choose the r
 - **Remote station after a power cut:** for the station to come back by itself you need: the computer starting when power returns (BIOS), automatic sign-in to the system, *Start with the system*, **connect automatically on start** (⚙ Settings → CAT) and the radio switched on. The program keeps trying to connect CAT until it succeeds. Test this at home before you leave.
 - **Anonymous statistics (since 3.0.5):** once a day the program sends to strxdr.netlify.app: a random installation number (not derived from anything on the computer), the program version, the system, the radio model and whether the previous run ended with a crash (and of which version). The country (e.g. PL) is determined by the website from the connection; **the IP address is not stored**. The program **does not send** the call sign, locator, log, passwords or any other personal data. This shows which radios and systems the program runs on and whether a new version crashes. Statistics are on by default; after an update the program tells you about them once (**Turn off** button). You can also turn them off in ⚙ Settings → **Version** → *Anonymous usage statistics*. Since 3.3.0 the program also reports a click on the coffee link: just the click and its place (window, button, phone), without the installation number; the same switch turns it off. In offline mode nothing is sent.
 - **Update:** run the new installer. It detects the older version, **keeps your settings** and saves a copy of them in `%APPDATA%\sTRXdr\backup`.
-- **Uninstall:** Windows Settings → Apps → sTRXdr, or the “Uninstall sTRXdr” shortcut in the Start menu (`odinstaluj.exe`). At the end it asks whether to remove the settings, QSO log and recordings too (`%APPDATA%\sTRXdr`). **No** = keep (recommended). Since 3.5.0 it starts with a voluntary question about the reason. Above it is the address sq9tn.cq@gmail.com (from the next version after 3.6.0): if something does not work, just write and we will fix it. “I prefer not to say” is selected by default and then nothing is sent. If you pick a reason, only the reason and the program version go to strxdr.netlify.app, and the website adds the date and country; no installation number, no call sign, and the IP address is not stored. This choice is independent of the statistics switch.
+- **Uninstall:** Windows Settings → Apps → sTRXdr, or the “Uninstall sTRXdr” shortcut in the Start menu (`odinstaluj.exe`). At the end it asks whether to remove the settings, QSO log and recordings too (`%APPDATA%\sTRXdr`). **No** = keep (recommended). Since 3.5.0 it starts with a voluntary question about the reason. Above it is the address sq9tn.cq@gmail.com (from version 3.6.1): if something does not work, just write and we will fix it. “I prefer not to say” is selected by default and then nothing is sent. If you pick a reason, only the reason and the program version go to strxdr.netlify.app, and the website adds the date and country; no installation number, no call sign, and the IP address is not stored. This choice is independent of the statistics switch.
 - The program data live outside the installation folder, so uninstalling without removing data loses nothing.
 
 ### 3.3 FTDI drivers for the FT-710 spectrum
@@ -875,7 +883,7 @@ The **🎯 Hunting** button (bottom of the DX tab) opens a window with two tabs.
 
 **Calls** — each call has its own row and a comment shown in the notification. Asterisk = start of a call, e.g. `3Y*`. Into **Paste a whole list** you can paste many calls at once: separated by commas, spaces or one per line; put a comment after the call (`SP9AGB Arek`). **Split into rows** adds them to the list in alphabetical order; a repeated call is kept once. The list holds up to 200 calls. The same station on the same band and mode — at most once every 30 minutes. When you add a call (or turn on 🔔 for an entity) that is already in the Cluster, the notification appears right away.
 
-**DXCC entities** — the 340 entities of the DXCC list. **✓** means worked; the program marks it from your log (a QSO is enough, no QSL confirmation needed) and shows the number of QSOs and the bands. Click ✓ to correct it, e.g. when the program guessed the entity wrongly from an unusual call; the log itself is not changed, and a second click undoes the mark. From the next version after 3.6.0 the program takes the entity from the DXCC number stored in the ADIF file (files from QRZ and most programs have it) then the name of the island or territory in the log, and the call only when there is neither; expeditions such as 3Y0J (Bouvet) or K1N (Navassa) then count for the right entity. If your log was loaded earlier, load the same file again (or click “Get from QRZ”) and click **Import** without ticking the duplicates: no QSO is doubled, the program only fills in the entity numbers. With **missing only** on, entities worked in your log are hidden; one you marked by hand stays on the list with ✓. A country with several entities is a group: type “Spain” and you see Spain, the Balearic Islands, the Canary Islands, and Ceuta & Melilla.
+**DXCC entities** — the 340 entities of the DXCC list. **✓** means worked; the program marks it from your log (a QSO is enough, no QSL confirmation needed) and shows the number of QSOs and the bands. Click ✓ to correct it, e.g. when the program guessed the entity wrongly from an unusual call; the log itself is not changed, and a second click undoes the mark. From version 3.6.1 the program takes the entity from the DXCC number stored in the ADIF file (files from QRZ and most programs have it) then the name of the island or territory in the log, and the call only when there is neither; expeditions such as 3Y0J (Bouvet) or K1N (Navassa) then count for the right entity. If your log was loaded earlier, load the same file again (or click “Get from QRZ”) and click **Import** without ticking the duplicates: no QSO is doubled, the program only fills in the entity numbers. With **missing only** on, entities worked in your log are hidden; one you marked by hand stays on the list with ✓. A country with several entities is a group: type “Spain” and you see Spain, the Balearic Islands, the Canary Islands, and Ceuta & Melilla.
 
 - **🔔** next to an entity or a whole group — notify when it appears in the Cluster. It switches off by itself after a QSO with that entity.
 - **Notify about all missing entities** — works when the log contains QSOs or entities are marked by hand. Load your log first (LOG tab → Import). The 🔔 bells next to all missing entities then light up; when you untick it, only the ones you switched on yourself remain.
@@ -1800,9 +1808,9 @@ The Linux version has the same features as the Windows version (no beta label si
 
 ### 29.2 Running it
 
-1. Download `sTRXdr-3.6.0-x86_64.AppImage` from the program website (strxdr.netlify.app).
-2. Make the file executable: `chmod +x sTRXdr-3.6.0-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
-3. Run it: `./sTRXdr-3.6.0-x86_64.AppImage`. FUSE is not needed.
+1. Download `sTRXdr-3.6.1-x86_64.AppImage` from the program website (strxdr.netlify.app).
+2. Make the file executable: `chmod +x sTRXdr-3.6.1-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
+3. Run it: `./sTRXdr-3.6.1-x86_64.AppImage`. FUSE is not needed.
 4. Then as in chapter 4: choose the transceiver, ⚙ Settings → CAT (the port, e.g. `/dev/ttyUSB0`) and Audio.
 
 The program exits when you close its window.
@@ -1843,7 +1851,7 @@ The apps **do not control the transceiver directly**. They connect to the sTRXdr
 ### 30.1 Preparation and installation
 
 1. On the computer: ⚙ Settings → **Phone / Internet** — enable phone access and set a PIN; set up Tailscale as in 19.3. Transmitting from the phone needs the consents from 19.2.
-2. Download `sTRXdr-android-3.6.0.apk` from the program website (Android 8.0 or newer).
+2. Download `sTRXdr-android-3.6.1.apk` from the program website (Android 8.0 or newer).
 3. Allow installation from outside the store: Settings → Apps → Special access → **Install unknown apps** → pick your browser or the Files app → **Allow** (menu names depend on the phone maker).
 4. Open the downloaded file and install the app.
 
@@ -1882,7 +1890,7 @@ Because the app does not come from Google Play, you have to enable unknown sourc
 ### 30.5 Wear OS
 
 1. First install the phone app (30.1) and connect it to the program.
-2. Install `sTRXdr-wear-3.6.0.apk` on the watch through **ADB** (on the watch enable Developer options and ADB debugging, then on the computer `adb connect watch-address:port` and `adb install sTRXdr-wear-3.6.0.apk`) or with the **Wear Installer** app. Wear OS 3 or newer is required.
+2. Install `sTRXdr-wear-3.6.1.apk` on the watch through **ADB** (on the watch enable Developer options and ADB debugging, then on the computer `adb connect watch-address:port` and `adb install sTRXdr-wear-3.6.1.apk`) or with the **Wear Installer** app. Wear OS 3 or newer is required.
 3. The watch reaches the transceiver **through the phone** — it needs no internet of its own, but the phone must have the app running with an active connection. Without the phone the watch shows “No phone with sTRXdr”.
 4. The screen: frequency, mode and S-meter (moves smoothly since 3.6). The **crown or bezel** changes the frequency by the chosen step (with a vibration). **MENU:** step, band, mode, receive audio. **PTT:** hold the button — you transmit only while you hold it.
 
@@ -1913,7 +1921,7 @@ The macOS version (no beta label since 3.2.0) is built the same way as the other
 
 ### 31.2 Installation
 
-1. Download `sTRXdr-3.6.0-macOS.zip` from the program website (strxdr.netlify.app).
+1. Download `sTRXdr-3.6.1-macOS.zip` from the program website (strxdr.netlify.app).
 2. Unzip it and drag **sTRXdr** to the **Applications** folder. The app has to be in Applications, not in Downloads — otherwise the built-in updater will not work.
 
 ### 31.3 First launch

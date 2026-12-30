@@ -1,19 +1,19 @@
 {
-  "version": "3.6.0",
-  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.6.0-setup.exe",
-  "sha256": "0e3ac6815ea3c058a7ea841311a181fa1b4b3976abed6957ee0ced7574205a54",
+  "version": "3.6.1",
+  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.6.1-setup.exe",
+  "sha256": "79db1f59bc55395489c716051267b19417afb5b13958ba81e333d350bd6765aa",
   "linux": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.6.0-x86_64.AppImage",
-    "sha256": "889636e2141ea25eaf42964c3e6185a7de060cd1e96af99418dfcf8c305c1569"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.6.1-x86_64.AppImage",
+    "sha256": "46940b5f232c0c63a53c0e6135c6cd832082bd377c763960e1e49fcfbfbe1661"
   },
   "mac": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.6.0-macOS.zip",
-    "sha256": "10211368f67ece19c651f23125402d2d2f74060f33ed5b8fe1a23c02bb103b33"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.6.1-macOS.zip",
+    "sha256": "ca04b337573a87fd7b331d92350676b9a1c481b0692b33d2b2b61666a4895dad"
   },
   "android": {
-    "version": "3.6.0",
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.6.0.apk"
+    "version": "3.6.1",
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.6.1.apk"
   },
   "date": "2026-12-30",
-  "notes": "Kula DX z doradcą pasm; Polowanie: powiadomienia o znakach i brakujących krajach DXCC; propagacja na przyciskach pasm; dużo lepszy dekoder CW z podpowiedzią znaku; szybsze strojenie; log na QRZ; przycisk „Spot”; nowe tryby SSTV; kopia ustawień programu; poprawka dla JTDX z IC-7300. / DX globe with a band advisor; Hunting: alerts for call signs and missing DXCC entities; propagation on the band buttons; a much better CW decoder with call sign hints; faster tuning; QRZ log; “Spot” button; new SSTV modes; program settings backup; a fix for JTDX with the IC-7300."
+  "notes": "Poprawki: FT8 i FT4 nie urywają się przy długiej liście DX; połączenie przez Hamlib nie znika co kilka sekund; Polowanie liczy kraje także z numeru DXCC w logu (wczytaj log jeszcze raz). Nowość: „Ukryj widmo i wodospad” dla radia bez widma. / Fixes: FT8 and FT4 no longer cut out with a long DX list; the Hamlib connection no longer drops every few seconds; Hunting also uses the DXCC number from the log (load your log again). New: “Hide spectrum and waterfall” for radios without a spectrum."
 }

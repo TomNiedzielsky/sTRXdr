@@ -2,7 +2,7 @@
 
 **Panel sterowania transceiverami krótkofalarskimi: CAT / CI-V po USB, audio z karty USB, duże widmo z wodospadem i Peak Hold, wirtualne pokrętło VFO, emisje cyfrowe i praca zdalna z telefonu.**
 
-Wersja 3.6.0 · autor: Tomasz Niedzielski, SQ9TN · licencja GPL-3.0-only
+Wersja 3.6.1 · autor: Tomasz Niedzielski, SQ9TN · licencja GPL-3.0-only
 
 **Gotowe programy i instrukcje (PL / EN) do pobrania: <https://strxdr.netlify.app>**
 

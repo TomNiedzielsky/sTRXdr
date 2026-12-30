@@ -2,7 +2,7 @@
 
 **A control panel for amateur radio transceivers: CAT / CI-V over USB, USB audio, a large spectrum with waterfall and Peak Hold, a virtual VFO knob, digital modes and remote operation from a phone.**
 
-Version 3.6.0 · by Tomasz Niedzielski, SQ9TN · licence GPL-3.0-only
+Version 3.6.1 · by Tomasz Niedzielski, SQ9TN · licence GPL-3.0-only
 
 **Download ready-made programs and manuals (PL / EN): <https://strxdr.netlify.app>**
 

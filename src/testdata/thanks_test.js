@@ -24,5 +24,5 @@ for(const t of [false,undefined]){const r=run();r.cfg(t);r.sec(10);assert.strict
   for(const l of L){const t=N.t[l];assert.ok(t.h.includes("{v}")&&t.c,l);assert.strictEqual(t.n.length,N.t.pl.n.length,"liczba punktów "+l);assert.ok(t.n.every(x=>x&&x.length<=125),"punkty mają być krótkie: "+l)}
   // przed wydaniem trzeba wpisać nowe punkty: X.Y.0 = nowości X.Y, wersja testowa X.Y.Z = X.Y albo już następna X.(Y+1)
   const [x,y,z]=fs.readFileSync(path.join(__dirname,"..","main.go"),"utf8").match(/Version\s*=\s*"(\d+)\.(\d+)\.(\d+)"/).slice(1).map(Number);
-  assert.ok(N.v===x+"."+y||z>0&&N.v===x+"."+(y+1),"nowości w web/news.js są dla "+N.v+", a program ma "+[x,y,z].join("."))}
+  assert.ok(N.v===(z?[x,y,z].join("."):x+"."+y)||z>0&&N.v===x+"."+y||z>0&&N.v===x+"."+(y+1),"nowości w web/news.js są dla "+N.v+", a program ma "+[x,y,z].join("."))}
 console.log("thanks OK");
