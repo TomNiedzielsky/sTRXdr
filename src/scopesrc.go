@@ -212,6 +212,10 @@ func (c *Cat) civScopeW(on, scopeOn bool) {
 	if p == nil || !ok {
 		return
 	}
+	if !on {
+		sendScopeOff(p, ic.ScopeOff()) // samą ramkę wśród odpytywania radio może pominąć (scopeoff.go)
+		return
+	}
 	p.Write(civScopeFrames(ic, on, scopeOn))
 }
 

@@ -183,6 +183,7 @@ func shutdown(why string) {
 		audio.StopRec()
 		wlStop("zamknięcie programu") // 2.2.0: Pat i ardopcf nie zostają w tle
 		modeExitAll()                 // CW/FT8: przywróć ustawienia radia sprzed trybu
+		catManualOff.Store(true)      // autopołączenie nie może w ostatniej chwili znów otworzyć portu i włączyć widma w Icomie
 		cat.Disconnect()
 		stopRTL() // 2.0.0: własny rtl_tcp nie zostaje w tle
 		killBrowserWindows()

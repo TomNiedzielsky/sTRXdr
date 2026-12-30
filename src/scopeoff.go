@@ -2,7 +2,8 @@ package main
 
 // Wyłączenie danych widma CI-V przed zamknięciem portu (Icom). Radio, które dalej wysyła widmo, może przeszkadzać
 // następnemu programowi na tym porcie (zgłoszenie: IC-7300, błąd Hamlib w JTDX po zamknięciu sTRXdr).
-// Jedna ramka wysłana tuż przed zamknięciem portu mogła przepaść, dlatego idzie kilka razy, z przerwą także po ostatniej.
+// IC-7300 pomija ramkę, która przychodzi zaraz po poprzedniej (civGap w cat.go), a ta szła tuż po odpytywaniu radia,
+// raz i bez przerwy. Dlatego idzie kilka razy, z przerwą także po ostatniej (przed zamknięciem portu).
 
 import (
 	"io"
