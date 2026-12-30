@@ -1,19 +1,19 @@
 {
-  "version": "3.5.0",
-  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.5.0-setup.exe",
-  "sha256": "9f6dba273b36e5ef16acc378390da04e4e3e176d4fcfa307f9cd8d380e24d03e",
+  "version": "3.6.0",
+  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.6.0-setup.exe",
+  "sha256": "9d645ee5e59c5ea576a933321fdc3d4d8269e777ff9e689f3301f10ea5a192df",
   "linux": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.5.0-x86_64.AppImage",
-    "sha256": "12c642c596f9753009c88bb3d6d662e05f23256e495cc2c5a1a80d3f51e06975"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.6.0-x86_64.AppImage",
+    "sha256": "632adc595d4b35186c360e523860fa98480e96a8ec5f8164e860875ded557050"
   },
   "mac": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.5.0-macOS.zip",
-    "sha256": "edd290b4bfa266843b65625b329d20b343618f0ae20b459825724762fb803950"
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.6.0-macOS.zip",
+    "sha256": "e9454211fdd4b67e9b93d9fafcecaa02316ab9b19cbf5378a53c70b30be28235"
   },
   "android": {
-    "version": "3.5.0",
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.5.0.apk"
+    "version": "3.6.0",
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.6.0.apk"
   },
-  "date": "2026-12-28",
-  "notes": "Widmo FTDX10 i FTDX101D przez płytkę w gnieździe ACC; główne okno pamięta rozmiar i miejsce; telefon: wpisywanie częstotliwości i PTT zawsze cały na ekranie (potrzebna też nowa aplikacja APK); FM 10 m przez przemienniki na Icomach i w profilu Hamlib (jeszcze niesprawdzone na prawdziwym radiu); łatwiejszy pierwszy start; polecenia zaraz po połączeniu CAT działają od razu. / FTDX10 and FTDX101D spectrum through a board in the ACC socket; the main window remembers its size and place; phone: typing the frequency and PTT always fully on the screen (the new APK is needed too); FM 10 m through repeaters on Icom radios and in the Hamlib profile (not yet tested on a real radio); easier first start; commands right after connecting CAT work at once."
+  "date": "2026-12-30",
+  "notes": "Kula DX z doradcą pasm; Polowanie: powiadomienia o znakach i brakujących krajach DXCC; propagacja na przyciskach pasm; dużo lepszy dekoder CW z podpowiedzią znaku; szybsze strojenie; log na QRZ; przycisk „Spot”; nowe tryby SSTV; kopia ustawień programu; poprawka dla JTDX z IC-7300. / DX globe with a band advisor; Hunting: alerts for call signs and missing DXCC entities; propagation on the band buttons; a much better CW decoder with call sign hints; faster tuning; QRZ log; “Spot” button; new SSTV modes; program settings backup; a fix for JTDX with the IC-7300."
 }

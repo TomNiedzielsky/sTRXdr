@@ -2,7 +2,7 @@
 
 **Panel sterowania transceiverami krótkofalarskimi: CAT / CI-V po USB, audio z karty USB, duże widmo z wodospadem i Peak Hold, wirtualne pokrętło VFO, emisje cyfrowe i praca zdalna z telefonu.**
 
-Wersja 3.5.0 · autor: Tomasz Niedzielski, SQ9TN · licencja GPL-3.0-only
+Wersja 3.6.0 · autor: Tomasz Niedzielski, SQ9TN · licencja GPL-3.0-only
 
 **Gotowe programy i instrukcje (PL / EN) do pobrania: <https://strxdr.netlify.app>**
 
@@ -14,7 +14,7 @@ sTRXdr to jeden program uruchamiany na komputerze przy transceiverze. Otwiera si
 - Pełne sterowanie **CAT / CI-V**: VFO A/B, pasma, emisje, filtry, funkcje odbiornika i nadajnika, pamięci, kopie ustawień transceivera.
 - **Audio** z karty USB z DSP (sieć neuronowa do redukcji szumu, NB, notch, equalizer, bramka VAD), nagrywanie, opcjonalny tłumacz mowy.
 - **Nadawanie z mikrofonu komputera** z zabezpieczeniami: PTT tylko przy przytrzymaniu, watchdog, limit czasu TX i ochrona SWR.
-- Moduły: **CW** (keyer, dekoder, czat), **FT8** i **FT4** z automatem QSO, **PSK31**, **RTTY**, **SSTV**, **FM 10 m**, **Winlink** (Pat + ardopcf), klaster DX z powiadomieniami o znakach, raporty „kto mnie słyszy” (PSK Reporter, RBN), mapa DX, log z zawodami, ADIF / Cabrillo, QRZ / HamQTH i wysyłanie do QRZ Logbook.
+- Moduły: **CW** (keyer, dekoder, czat), **FT8** i **FT4** z automatem QSO, **PSK31**, **RTTY**, **SSTV**, **FM 10 m**, **Winlink** (Pat + ardopcf), klaster DX z powiadomieniami o szukanych znakach i brakujących krajach DXCC, trójwymiarowa kula DX z doradcą pasm, raporty „kto mnie słyszy” (PSK Reporter, RBN), mapa DX, log z zawodami, ADIF / Cabrillo, QRZ / HamQTH oraz wysyłanie do QRZ Logbook i pobieranie z niego.
 - **Serwer CAT** dla innych programów (WSJT-X, JTDX, Log4OM), profile kilku radiostacji i rotor anteny przez `rotctld` (jeszcze nie sprawdzony na prawdziwym rotorze).
 - **Praca zdalna**: program na komputerze przy transceiverze jest serwerem; klientem jest drugi komputer albo telefon (przeglądarka lub aplikacja) przez Tailscale lub sieć domową, z PIN-em i osobnymi zgodami na nadawanie.
 
@@ -71,7 +71,7 @@ Patrz [THIRD-PARTY.md](THIRD-PARTY.md). Bibliotek FTDI (`ftd2xx`, `LibFT4222`) *
 
 ## Prywatność
 
-Od 3.0.5 program raz na dobę wysyła anonimowe statystyki (losowy numer instalacji, wersja, system, model radia, znacznik awarii; strona dopisuje kod kraju, adres IP nie jest zapisywany). Bez znaku, lokatora, logu i innych danych osobowych. Domyślnie włączone; wyłączenie w Ustawienia → Wersja (szczegóły: `docs/INSTRUKCJA-PL.md`, rozdział 3.2). Od 3.3.0 liczone jest też kliknięcie w link z kawą (samo kliknięcie i miejsce, ten sam wyłącznik). Od następnego wydania przy odinstalowaniu w Windows można dobrowolnie podać powód (wysyłany tylko powód i wersja). Strona liczy wejścia, kliknięcia „Pobierz” i w kawę bez ciasteczek.
+Od 3.0.5 program raz na dobę wysyła anonimowe statystyki (losowy numer instalacji, wersja, system, model radia, znacznik awarii; strona dopisuje kod kraju, adres IP nie jest zapisywany). Bez znaku, lokatora, logu i innych danych osobowych. Domyślnie włączone; wyłączenie w Ustawienia → Wersja (szczegóły: `docs/INSTRUKCJA-PL.md`, rozdział 3.2). Od 3.3.0 liczone jest też kliknięcie w link z kawą (samo kliknięcie i miejsce, ten sam wyłącznik). Od 3.5.0 przy odinstalowaniu w Windows można dobrowolnie podać powód (wysyłany tylko powód i wersja). Strona liczy wejścia, kliknięcia „Pobierz” i w kawę bez ciasteczek.
 
 ## Licencja
 

@@ -1,4 +1,4 @@
-# sTRXdr 3.5.0 — user manual
+# sTRXdr 3.6.0 — user manual
 
 **Console for Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 and Icom IC-7300, IC-7300MK2, IC-7610 transceivers (and others via Hamlib) · a program by SQ9TN**
 
@@ -6,7 +6,26 @@ Spectrum and waterfall (from the radio, an SDR or an S-meter sweep) with Peak Ho
 
 Items marked **“to be confirmed”** have to be checked on your radio — see the tester questionnaires (chapter 26). Contact the author: **sq9tn.cq@gmail.com** (also from the program: ⚙ Settings → Contact).
 
-**What is new in version 3.5.0** (details in the chapters in brackets):
+**What is new in version 3.6.0** (details in the chapters in brackets):
+
+- **DX globe** — a 3D globe in its own window shows who hears whom right now, the aurora, and day and night, and an advisor suggests the best band. Each station card has a “Tune to…” button (13.9).
+- **Hunting 🎯** — enter the calls you are after, or switch on the bell next to missing DXCC entities (the program works out the ones you have from your log). You get an alert when the station appears in the Cluster; choose phone, CW or digital modes (13.8).
+- **Propagation on the band buttons** — a coloured bar under each band shows the predicted conditions at your location (SFI, Kp, time of day) (9).
+- **CW** — the decoder learns the sender’s speed and spacing, so strong stations show far fewer “_”. When a call sign is uncertain, the program suggests one from the cluster, and the partner’s call you clicked is always set apart from the rest of the text (17.1.2).
+- **Faster tuning** — click a VFO digit and turn the wheel, or hold the mouse on the spectrum and move it sideways. There is also a new 5 kHz step (9).
+- **QRZ log** — new QSOs can go to QRZ Logbook by themselves, and a button downloads your whole log into the program (needs an API key and a QRZ.com XML subscription). Export asks whether to save only the new QSOs (14).
+- **Your own spot** — the “Spot” button next to the log sends the call and frequency to the DX cluster; the program always asks first (14).
+- **Weather and tools** — the CW assistant can fetch the weather for your locator by itself, and Settings have a “Useful tools” tab (20).
+- **VAD gate** — a **Speech sensitivity** slider (13.2.1).
+- **Antenna heading** — the CALL field shows the distance and heading, also when the station gave no locator (then approximately, to the centre of the country) (14).
+- **SSTV** — new modes PD160, PD240 and PD290 (17.4).
+- **Program settings backup** — all settings in one file, for example before changing computers (without passwords and the PIN) (21).
+- **Log by e-mail** — “Zip logs to send” opens the folder with the file and a new message to the author at once (24.3).
+- **Windows** — the VFO-A ↔ VFO-B size slider also changes the width of the displays (12.5), and after each update the program shows a short list of what is new (4.2).
+- **Watch** — the S-meter moves smoothly; install the new app (30.5).
+- **Fixes** — JTDX and other programs work with the IC-7300 after sTRXdr is closed; when the radio is switched on, receive moves to its sound card by itself; chats stay put while you read older text; the DX list also works without a spectrum; settings you typed no longer vanish before saving (24).
+
+**What is new in version 3.5.0:**
 
 - **FTDX10 and FTDX101D spectrum from the radio** — through a small board (ESP32-S3, STM32 or RP2040) in the ACC socket, with a choice of four ready-made projects. Tested on a live FTDX10 with the DX10 Console board; the FTDX101D and the other boards await tests on a live radio (12.8).
 - **Windows return the way you left them** — the main window remembers its size and place, the S-meter opens where it last stood, and a detached tab opens beside the panel and no longer snaps back by itself (12.7).
@@ -200,7 +219,7 @@ The two newer radios (FTDX101D, IC-7300) were programmed solely from the officia
 
 ## 3. Installation
 
-The program is installed **only with the installer** `sTRXdr-3.5.0-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
+The program is installed **only with the installer** `sTRXdr-3.6.0-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
 
 ### 3.1 Step by step
 
@@ -274,6 +293,8 @@ On Linux you run the program from an AppImage file — chapter 29. On a Mac you 
 
 If the program was started before the radio was switched on — click ⚙ Settings → CAT → **Connect CAT** (or restart the program). The wrong order breaks nothing, but CAT and audio need to see the ports that appear only after the radio is on.
 
+Since version 3.6 the audio moves by itself: when you switch the radio on while the program is running, receive changes to the radio’s sound card (also after switching the radio off and on again).
+
 ### 4.2 First start (wizard)
 
 ![First-start wizard](zrzuty/en-kreator.png)
@@ -289,6 +310,8 @@ On first start a **wizard** opens (you can close it with ✕ and return to the s
 The wizard **does not choose the radio**. When you close it, ⚙ Settings → **Radio** opens: choose your radio and click **Save and apply** (4.3). You see “Choose your radio” above the spectrum until then, and the program does not look for the FT-710 spectrum libraries. When you connect CAT to an FT-710, the program takes that radio as chosen.
 
 **Program window:** sTRXdr opens in its own Chrome (or Edge) window without browser bars. **Closing the window or the “Quit” button ends the program**, including the browser processes and audio. Starting the shortcut again only shows the existing window.
+
+**Welcome window** (since 3.6 in every new version): a short list of what is new, the author’s address and a request for support. **Yes** and **No** close it until the next version, **Later** shows it again at the next start.
 
 ### 4.3 Choosing the radio (Settings → Radio)
 
@@ -450,6 +473,8 @@ Only one program can open the radio's COM port. The CAT server lets you work in 
 4. Log4OM v2: CAT settings → **Hamlib**, radio *Hamlib NET rigctl*, address 127.0.0.1, port 4532.
 
 Several programs can be connected at once (e.g. JTDX and Log4OM). The server passes only frequency, mode, split and PTT – it does not change other radio settings. The other program takes FT8 audio from the radio's sound card as before (USB Audio CODEC). The server works on this computer only (127.0.0.1). If you see “Cannot open port”, another program (e.g. rigctld) uses the port – close it or enter another port in both programs.
+
+**IC-7300 and other programs after closing sTRXdr (3.6):** when closing, sTRXdr switches off the spectrum data in the radio, so JTDX and similar programs can connect to the radio’s port at once. In older versions JTDX could report a Hamlib error then; switching the radio off and on helped.
 
 ### 6.4 Antenna rotator (rotctld)
 
@@ -772,6 +797,8 @@ When there is no spectrum, the program says what to check: “the board sends no
 
 Spot sources: Telnet, DX Summit, HamQTH, Spothole (POTA/SOTA). Filters: mode, band, "in view / band / all", **new only (not in log)**, spot age. **Clicking a spot** tunes the radio, sets the mode and **puts the call into the log** with a station data lookup.
 
+The colour of a source shows its current state: green = working. If Telnet does not connect, choose another node in ⚙ Settings → **Cluster** (some networks block port 23). Since 3.6 the list also works without a spectrum: “in view” then means the whole band the radio is on. Clicking a spot sets the frequency first and the mode second, so a band button no longer recalls the wrong sideband.
+
 ### 13.2 AUDIO (receive + program DSP)
 ![AUDIO panel](zrzuty/en-bok-audio.png)
 
@@ -1025,6 +1052,8 @@ The module is good for a free conversation: type sentences and press Enter — l
 - For very weak signals a narrower radio filter and a matching tone help (the radio’s sidetone = the decoder tone).
 - **Noise and fading (3.2):** the decoder tells characters from noise better and does not lose letters when the signal fades (QSB). In plain noise, with no station, it does not print random letters.
 - **Farnsworth (3.2):** many stations send letters fast but with stretched gaps between them (e.g. 25 WPM letters with 15 WPM spacing). The decoder learns the gaps a station makes, so word spaces come out right (earlier such text broke into single letters).
+- **The sender’s speed and spacing (3.6):** the decoder also learns the gaps between letters and between words from the sender, and when noise drags the speed too low it returns to the right one by itself. Strong stations therefore show far fewer “_” and run-together letters. Errors still happen when the signal fades deeply.
+- **Reading older text (3.6):** when you scroll the conversation up, the view stays put and new text is added at the bottom. Scroll all the way down to follow reception again. PSK31, RTTY, FT8, FT4, the translator and the Winlink log work the same way.
 
 ---
 
@@ -1247,6 +1276,8 @@ There are two ways; both show the **full server window** (spectrum, controls, lo
 ---
 
 ## 20. Settings — all tabs
+
+Fields you have typed but not yet saved stay in place until you click **Save** or close the Settings window (3.6).
 
 | Tab | What it contains |
 |---|---|
@@ -1768,9 +1799,9 @@ The Linux version has the same features as the Windows version (no beta label si
 
 ### 29.2 Running it
 
-1. Download `sTRXdr-3.5.0-x86_64.AppImage` from the program website (strxdr.netlify.app).
-2. Make the file executable: `chmod +x sTRXdr-3.5.0-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
-3. Run it: `./sTRXdr-3.5.0-x86_64.AppImage`. FUSE is not needed.
+1. Download `sTRXdr-3.6.0-x86_64.AppImage` from the program website (strxdr.netlify.app).
+2. Make the file executable: `chmod +x sTRXdr-3.6.0-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
+3. Run it: `./sTRXdr-3.6.0-x86_64.AppImage`. FUSE is not needed.
 4. Then as in chapter 4: choose the transceiver, ⚙ Settings → CAT (the port, e.g. `/dev/ttyUSB0`) and Audio.
 
 The program exits when you close its window.
@@ -1811,7 +1842,7 @@ The apps **do not control the transceiver directly**. They connect to the sTRXdr
 ### 30.1 Preparation and installation
 
 1. On the computer: ⚙ Settings → **Phone / Internet** — enable phone access and set a PIN; set up Tailscale as in 19.3. Transmitting from the phone needs the consents from 19.2.
-2. Download `sTRXdr-android-3.0.2.apk` from the program website (Android 8.0 or newer).
+2. Download `sTRXdr-android-3.6.0.apk` from the program website (Android 8.0 or newer).
 3. Allow installation from outside the store: Settings → Apps → Special access → **Install unknown apps** → pick your browser or the Files app → **Allow** (menu names depend on the phone maker).
 4. Open the downloaded file and install the app.
 
@@ -1850,9 +1881,9 @@ Because the app does not come from Google Play, you have to enable unknown sourc
 ### 30.5 Wear OS
 
 1. First install the phone app (30.1) and connect it to the program.
-2. Install `sTRXdr-wear-3.0.2.apk` on the watch through **ADB** (on the watch enable Developer options and ADB debugging, then on the computer `adb connect watch-address:port` and `adb install sTRXdr-wear-3.0.2.apk`) or with the **Wear Installer** app. Wear OS 3 or newer is required.
+2. Install `sTRXdr-wear-3.6.0.apk` on the watch through **ADB** (on the watch enable Developer options and ADB debugging, then on the computer `adb connect watch-address:port` and `adb install sTRXdr-wear-3.6.0.apk`) or with the **Wear Installer** app. Wear OS 3 or newer is required.
 3. The watch reaches the transceiver **through the phone** — it needs no internet of its own, but the phone must have the app running with an active connection. Without the phone the watch shows “No phone with sTRXdr”.
-4. The screen: frequency, mode and S-meter. The **crown or bezel** changes the frequency by the chosen step (with a vibration). **MENU:** step, band, mode, receive audio. **PTT:** hold the button — you transmit only while you hold it.
+4. The screen: frequency, mode and S-meter (moves smoothly since 3.6). The **crown or bezel** changes the frequency by the chosen step (with a vibration). **MENU:** step, band, mode, receive audio. **PTT:** hold the button — you transmit only while you hold it.
 
 The Wear OS app is new. If something does not work on your watch, report it to the author (24.2) with the watch model.
 
@@ -1881,7 +1912,7 @@ The macOS version (no beta label since 3.2.0) is built the same way as the other
 
 ### 31.2 Installation
 
-1. Download `sTRXdr-3.5.0-macOS.zip` from the program website (strxdr.netlify.app).
+1. Download `sTRXdr-3.6.0-macOS.zip` from the program website (strxdr.netlify.app).
 2. Unzip it and drag **sTRXdr** to the **Applications** folder. The app has to be in Applications, not in Downloads — otherwise the built-in updater will not work.
 
 ### 31.3 First launch
