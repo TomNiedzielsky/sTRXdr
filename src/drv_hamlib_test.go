@@ -597,6 +597,7 @@ func TestHamlibRealRigctld(t *testing.T) {
 // Moduł włączony od razu po połączeniu i drugi zaraz po pierwszym: program ma zapamiętać emisję i moc odczytane
 // z radia w tej chwili, a nie poprzednie (radio zostawało w DATA i na mocy modułu).
 func TestHamlibModuleSavesFreshState(t *testing.T) {
+	t.Cleanup(func() { ft8e.SetProto("ft8") }) // silnik wspólny: następne testy FT8 liczą sloty 15 s
 	m := newMockRig(14074000)
 	useRadio(t, "hamlib", HamlibConf{Mode: "external", Host: "127.0.0.1", TCPPort: mockListen(t, m)})
 	if err := cat.ConnectHamlib(getConfig().Radio.Hamlib); err != nil {
