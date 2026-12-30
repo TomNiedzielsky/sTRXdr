@@ -21,6 +21,7 @@ sTRXdr itself is **GPL-3.0-only** (see `LICENSE`). The components below are comp
 | @jitsi/rnnoise-wasm 0.2.1 (8x8 / Jitsi) — `src/web/rnnoise-sync.js` | Apache-2.0 | RNNoise compiled to WebAssembly, used unchanged. `licencje/jitsi-rnnoise-wasm-Apache-2.0.txt` |
 | FT4222 scope frame layout and init sequence | GPL-3.0 | ported from wfview (W6EL, M0VSE) and n1mm-scope-bridge (N0RC) |
 | cty.dat (DXCC prefixes) | free for use | AD1C Country Files, <https://www.country-files.com/> |
+| `src/dxold.txt` (past DXpeditions: call signs, dates, DXCC numbers) | GPL-2.0-or-later | selected from CQRLOG `ctyfiles/CallResolution.tbl` (Martin OK1RR; CQRLOG by Petr OK2CQR), <https://github.com/ok2cqr/cqrlog> |
 | web/land.json (land map) | public domain | Natural Earth, <https://www.naturalearthdata.com/> |
 | `src/rspshim/pthread_shim.c` | own code | small shim used when building the SDRplay helper |
 

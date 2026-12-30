@@ -64,7 +64,7 @@ func TestQsoDXCC(t *testing.T) {
 }
 
 func TestDxccImport(t *testing.T) {
-	adi := "<EOH><CALL:4>3Y0J<QSO_DATE:8>20230205<TIME_ON:6>120000<BAND:3>20M<MODE:2>CW<DXCC:2>24<EOR>"
+	adi := "<EOH><CALL:4>3Y0Q<QSO_DATE:8>20230205<TIME_ON:6>120000<BAND:3>20M<MODE:2>CW<DXCC:2>24<EOR>"
 	qs := ParseADIF(adi)
 	if len(qs) != 1 || qs[0].DXCC != 24 {
 		t.Fatalf("DXCC nieodczytany: %+v", qs)
@@ -92,6 +92,9 @@ func TestDxccImport(t *testing.T) {
 	r.RemoteAddr, r.Host = "127.0.0.1:50000", "127.0.0.1:8712"
 	w := httptest.NewRecorder()
 	handleLogImportQRZ(w, r)
+	if s := strings.TrimSpace(w.Body.String()); s != `{"dxcc":1,"none":0}` {
+		t.Error("odpowiedź dla komunikatu:", s)
+	}
 	q := logbook.List()
 	if w.Code != 200 || len(q) != 1 || q[0].DXCC != 24 || q[0].Uploaded || q[0].Note != "moja" {
 		t.Fatalf("po uzupełnieniu: %d %+v", w.Code, q)

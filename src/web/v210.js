@@ -5,13 +5,13 @@ Object.assign(T.pl,{timeFmtL:"Format godziny",testersL:"Testerzy:",testerPiotr:"
  logImp:"Import",logImpT:"Dopisz do logu QSO z pliku ADIF albo Cabrillo (duplikaty do wyboru)",logBk:"Kopia",logBkT:"Kopia zapasowa logu teraz (folder danych, sTRXdr-log-kopie). Program robi też kopie automatycznie.",
  logFindPh:"Szukaj…",logFindT:"Szukaj w logu: znak, komentarz, imię, QTH, kraj, lokator",lgNoteL:"Komentarz",qeT:"Edycja QSO",qeDate:"Data i czas UTC",qeEx:"Nr S / R",qeDel:"Usuń QSO",cancel:"Anuluj",
  qeSaveT:"Zapisać zmiany?",qeSaveD:"Zmienić QSO z {c}?",liT:"Import logu",liAll:"zaznacz wszystkie",liNone:"odznacz wszystkie",liGo:"Importuj",
- liSum:"Plik {f}: {n} QSO. Nowe: {a} (zostaną dodane). Duplikaty: {d} – zaznacz te, które mimo to dodać.",liNoDup:"Brak duplikatów.",liDone:"Zaimportowano QSO:",liErr:"Import nieudany:",liEmpty:"W pliku nie ma QSO.",
+ liSum:"Plik {f}: {n} QSO. Nowe: {a} (zostaną dodane). Duplikaty: {d} – zaznacz te, które mimo to dodać.",liNoDup:"Brak duplikatów.",liDone:"Zaimportowano nowych QSO:",liFill:"Numer kraju dostało łączności: {n}.",liNone:"Bez numeru kraju: {n}.",liErr:"Import nieudany:",liEmpty:"W pliku nie ma QSO.",
  log_backup:"Kopia logu:",allBands:"wszystkie pasma",allModes:"wszystkie emisje",dxMapB:"Mapa",mapCap:"cień = noc, półcień = zmierzch",mapNoMe:"ustaw lokator w Ustawieniach",dxMapT:"Okno mapy świata (zawsze na wierzchu): linia dnia i nocy, klik na stację w DX/logu zaznacza ją z linią i odległością"});
 Object.assign(T.en,{timeFmtL:"Time format",testersL:"Testers:",testerPiotr:"Piotr (Czestochowa)",testersThx:"thank you!",mapClose:"Close map",
  logImp:"Import",logImpT:"Append QSOs from an ADIF or Cabrillo file (you pick duplicates)",logBk:"Backup",logBkT:"Back up the log now (data folder, sTRXdr-log-kopie). The program also makes backups automatically.",
  logFindPh:"Search…",logFindT:"Search the log: call, comment, name, QTH, country, locator",lgNoteL:"Comment",qeT:"Edit QSO",qeDate:"Date and time UTC",qeEx:"Exch S / R",qeDel:"Delete QSO",cancel:"Cancel",
  qeSaveT:"Save changes?",qeSaveD:"Change the QSO with {c}?",liT:"Log import",liAll:"select all",liNone:"select none",liGo:"Import",
- liSum:"File {f}: {n} QSOs. New: {a} (will be added). Duplicates: {d} – tick the ones to add anyway.",liNoDup:"No duplicates.",liDone:"QSOs imported:",liErr:"Import failed:",liEmpty:"No QSOs in the file.",
+ liSum:"File {f}: {n} QSOs. New: {a} (will be added). Duplicates: {d} – tick the ones to add anyway.",liNoDup:"No duplicates.",liDone:"New QSOs imported:",liFill:"QSOs given a DXCC number: {n}.",liNone:"Without a DXCC number: {n}.",liErr:"Import failed:",liEmpty:"No QSOs in the file.",
  log_backup:"Log backup:",allBands:"all bands",allModes:"all modes",dxMapB:"Map",mapCap:"shade = night, half-shade = twilight",mapNoMe:"set your locator in Settings",dxMapT:"World map window (always on top): day/night line; clicking a station in DX/log marks it with a line and distance"});
 applyLang();
 
@@ -73,10 +73,11 @@ $("liNone").onclick=()=>$("liList").querySelectorAll("input").forEach(c=>c.check
 const liClose=()=>{$("logImp").classList.remove("on");liItems=[]};$("liX").onclick=liClose;$("liCancel").onclick=liClose;
 $("liGo").onclick=async()=>{const pick=new Set([...$("liList").querySelectorAll("input:checked")].map(c=>+c.getAttribute("data-n")));
   const sel=liItems.filter((x,i)=>!x.dup||pick.has(i)).map(x=>x.qso),all=liItems.map(x=>x.qso),mark=$("liQrz").checked?"":"?mark=0";liClose();if(!sel.length&&!all.length)return;
-  const hdr={"Content-Type":"application/json"},onQrz=async()=>{if(!all.length)return;const r=await fetch("/api/logimport/qrz"+mark,{method:"POST",headers:hdr,body:JSON.stringify(all)});if(!r.ok)throw new Error((await r.text()).trim())}; // lognew.go
-  try{if(!sel.length){await onQrz();showToast(lx("liDone")+" 0");loadLog();return}
+  let fill="";const hdr={"Content-Type":"application/json"},onQrz=async()=>{if(!all.length)return;const r=await fetch("/api/logimport/qrz"+mark,{method:"POST",headers:hdr,body:JSON.stringify(all)});const t=await r.text();if(!r.ok)throw new Error(t.trim());const j=JSON.parse(t); // lognew.go
+    fill=(j.dxcc?" "+lx("liFill").replace("{n}",j.dxcc):"")+(j.none?" "+lx("liNone").replace("{n}",j.none):"")};
+  try{if(!sel.length){await onQrz();showToast(lx("liDone")+" 0."+fill);loadLog();return}
     const r=await fetch("/api/logimport/commit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sel)});const txt=await r.text();if(!r.ok)throw new Error(txt.trim());
-    const j=JSON.parse(txt);await onQrz();showToast(lx("liDone")+" "+j.added);loadLog()}catch(err){showToast(lx("liErr")+" "+err.message,true)}};
+    const j=JSON.parse(txt);await onQrz();showToast(lx("liDone")+" "+j.added+"."+fill);loadLog()}catch(err){showToast(lx("liErr")+" "+err.message,true)}};
 
 // ---------- okno mapy DX (zawsze na wierzchu: Document Picture-in-Picture; zapasowo zwykłe okienko) ----------
 // Mapa lądów: Natural Earth (domena publiczna), jak w Super Cluster; linia dnia/nocy liczona z czasu UTC.

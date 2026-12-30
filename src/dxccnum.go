@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Kraj DXCC łączności z logu (zgłoszenie Bogdana 30.12.2026: Bouvet, Navassa i Rotuma „nie zaliczone” w Polowaniu).
 // Sam znak nie wystarcza: cty.dat zna tylko obecnie czynne wyprawy, więc 3Y0J wychodził jako Antarktyda, a K1N jako USA.
-// Kolejność: numer kraju z pliku logu (pole DXCC w ADIF) → nazwa wyspy z pola COUNTRY → znak (dxccOf w hunt.go).
+// Kolejność: numer kraju z pliku logu (pole DXCC w ADIF) → nazwa wyspy z pola COUNTRY → lista dawnych wypraw (dxold.go) → znak (dxccOf w hunt.go).
 // Testy: dxccnum_test.go.
 package main
 
@@ -75,19 +75,24 @@ func qsoDXCC(q QSO) string {
 	if p := dxccByNum()[q.DXCC]; p != "" {
 		return p
 	}
+	byCall, _ := dxccOf(q.Call)
 	if c := strings.ToUpper(q.Country); c != "" {
 		for name, p := range dxccPlaces {
-			if strings.Contains(c, name) {
+			// nazwa zgodna ze znakiem nic nie wnosi: przy imporcie bez COUNTRY program sam ją wpisuje ze znaku
+			if strings.Contains(c, name) && p != byCall {
 				return p
 			}
 		}
 	}
-	p, _ := dxccOf(q.Call)
-	return p
+	if p := dxOld(q.Call, q.T); p != "" {
+		return p
+	}
+	return byCall
 }
 
-// fillDXCC: łączności, które już są w logu, dostają brakujący numer kraju z wczytanego pliku. Reszta bez zmian.
-func (l *Logbook) fillDXCC(qs []QSO) error {
+// fillDXCC: łączności, które już są w logu, dostają brakujący numer kraju z wczytanego pliku. Reszta bez zmian. Zwraca, ile
+// łączności dostało numer.
+func (l *Logbook) fillDXCC(qs []QSO) (int, error) {
 	by := map[string][]QSO{}
 	for _, q := range qs {
 		if q.DXCC > 0 {
@@ -95,18 +100,32 @@ func (l *Logbook) fillDXCC(qs []QSO) error {
 			by[c] = append(by[c], q)
 		}
 	}
-	return l.mark(func(q *QSO) bool {
+	n := 0
+	err := l.mark(func(q *QSO) bool {
 		if q.DXCC > 0 {
 			return false
 		}
 		for _, f := range by[strings.ToUpper(q.Call)] {
 			if sameQSO(f, *q) {
 				q.DXCC = f.DXCC
+				n++
 				return true
 			}
 		}
 		return false
 	})
+	return n, err
+}
+
+// noDXCC: łączności bez numeru kraju (kraj ustalony tylko z nazwy, listy wypraw albo znaku).
+func (l *Logbook) noDXCC() int {
+	n := 0
+	for _, q := range l.List() {
+		if q.DXCC == 0 {
+			n++
+		}
+	}
+	return n
 }
 
 // qsoEntity: kraj i strefy do uzupełnienia pustych pól przy imporcie. Gdy plik wskazuje inny kraj niż znak,
