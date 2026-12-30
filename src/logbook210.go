@@ -52,11 +52,12 @@ func (l *Logbook) Update(q QSO) (QSO, error) {
 			}
 		}
 		if q.Call != old.Call {
-			q.Country, q.CQZ, q.ITUZ = "", 0, 0
+			q.Country, q.CQZ, q.ITUZ, q.DXCC = "", 0, 0, 0
 			if e, ok := LookupEntity(q.Call); ok {
 				q.Country, q.CQZ, q.ITUZ = e.Name, e.CQ, e.ITU
 			}
 		} else {
+			q.DXCC = old.DXCC
 			if q.Country == "" {
 				q.Country = old.Country
 			}
@@ -262,6 +263,7 @@ func adifToQSO(r map[string]string) (QSO, bool) {
 	q.Grid = strings.ToUpper(r["GRIDSQUARE"])
 	q.QTH, q.Country, q.Contest = r["QTH"], r["COUNTRY"], r["CONTEST_ID"]
 	q.CQZ, _ = strconv.Atoi(strings.TrimSpace(r["CQZ"]))
+	q.DXCC, _ = strconv.Atoi(strings.TrimSpace(r["DXCC"]))
 	q.ITUZ, _ = strconv.Atoi(strings.TrimSpace(r["ITUZ"]))
 	if p, err := strconv.ParseFloat(strings.TrimSpace(r["TX_PWR"]), 64); err == nil {
 		q.Power = int(p + 0.5)

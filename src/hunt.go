@@ -86,7 +86,7 @@ func huntWorked() map[string]huntWk {
 	}
 	wk := map[string]huntWk{}
 	for _, q := range logbook.List() {
-		p, _ := dxccOf(q.Call)
+		p := qsoDXCC(q)
 		if p == "" {
 			continue
 		}

@@ -69,7 +69,8 @@ func (l *Logbook) mark(fn func(*QSO) bool) error {
 // fromQRZ: plik wygląda na pobrany z QRZ Logbook (własne pola app_qrzlog_…).
 func fromQRZ(s string) bool { return strings.Contains(strings.ToLower(s), "qrzlog") }
 
-// handleLogImportQRZ: POST JSON []QSO z pliku QRZ → oznacza je w logu jako wysłane (niczego nie dodaje).
+// handleLogImportQRZ: POST JSON []QSO z wczytanego pliku → uzupełnia numery krajów (fillDXCC) i oznacza łączności jako
+// wysłane na QRZ; z „?mark=0” (plik nie z QRZ) tylko numery. Niczego nie dodaje.
 func handleLogImportQRZ(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost || !isLocalReq(r) {
 		http.Error(w, "tylko z komputera (POST)", http.StatusForbidden)
@@ -80,7 +81,11 @@ func handleLogImportQRZ(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "zły JSON", http.StatusBadRequest)
 		return
 	}
-	if err := logbook.markOnQRZ(qs); err != nil {
+	err := logbook.fillDXCC(qs)
+	if err == nil && r.URL.Query().Get("mark") != "0" {
+		err = logbook.markOnQRZ(qs)
+	}
+	if err != nil {
 		http.Error(w, err.Error(), 500)
 		return
 	}

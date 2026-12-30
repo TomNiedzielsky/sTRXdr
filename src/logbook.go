@@ -44,6 +44,7 @@ type QSO struct {
 	Contest  string `json:"contest,omitempty"` // identyfikator zawodów (CONTEST_ID)
 	Uploaded bool   `json:"up,omitempty"`      // wysłane do QRZ Logbook
 	Exp      bool   `json:"exp,omitempty"`     // 3.6: było już w pliku „tylko nowe”
+	DXCC     int    `json:"dxcc,omitempty"`    // numer kraju z pliku ADIF (dxccnum.go); 0 = nieznany
 }
 
 type Logbook struct {
@@ -303,6 +304,9 @@ func (l *Logbook) adifRecord(q QSO) string {
 		b.WriteString(adifField("GRIDSQUARE", q.Grid))
 		b.WriteString(adifField("QTH", q.QTH))
 		b.WriteString(adifField("COUNTRY", q.Country))
+		if q.DXCC > 0 {
+			b.WriteString(adifField("DXCC", fmt.Sprint(q.DXCC)))
+		}
 		if q.CQZ > 0 {
 			b.WriteString(adifField("CQZ", fmt.Sprint(q.CQZ)))
 		}
