@@ -8,6 +8,10 @@ Dla Claude: kolejne kroki wydania nowej wersji (od 3.0.5). Budowa tylko na „bu
 - [ ] Publicznie tylko X.Y.0 (wyjątek: krytyczna poprawka X.Y.Z); X.Y.Z to wersje testowe – bez publikacji.
       Na stronie numer krótki („3.1”), w programie i nazwach plików pełny (`3.1.0`).
 - [ ] Pełne testy: `cd src && CGO_ENABLED=1 go test ./...` oraz `-race`; `node --test netlify/lib/*.test.mts`.
+- [ ] **Nowe wyprawy DX (prośba Tomka 30.12.2026, przy każdej wersji):** pobrać świeżą tabelę z CQRLOG (`git clone --depth 1 https://github.com/ok2cqr/cqrlog`),
+      `cd src && DXOLD=<cqrlog>/ctyfiles/CallResolution.tbl go test -run TestMakeDxOld .`; `git diff dxold.txt` pokaże, co doszło.
+      Każdą nową wyprawę do rzadkiego kraju dopisać do próbnego logu `src/testdata/wyprawy.txt` (znak, dzień, numer DXCC) i uruchomić `go test -run 'DxOld|Expedition|Dxcc' .`
+      Przy okazji sprawdzić, czy jest nowszy `src/cty.dat` (country-files.com; z chmury może być zablokowane – wtedy z komputera Tomka).
 - [ ] Lista kontrolna dla Tomka z radiem – tylko punkty dotknięte zmianami.
 
 ## 2. Budowa

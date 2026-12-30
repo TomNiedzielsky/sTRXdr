@@ -56,6 +56,31 @@ func TestDxOldLog(t *testing.T) {
 	}
 }
 
+// Próbny log dawnych i nowych wypraw, bez numerów DXCC. Przed każdym wydaniem dopisujemy do niego nowe (docs/WYDANIE.md).
+func TestExpeditionLog(t *testing.T) {
+	b, err := os.ReadFile("testdata/wyprawy.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	n := 0
+	for _, l := range strings.Split(string(b), "\n") {
+		f := strings.Fields(l)
+		if len(f) < 3 || f[0] == "#" {
+			continue
+		}
+		var num int
+		fmt.Sscan(f[2], &num)
+		want := dxccByNum()[num]
+		if p := qsoDXCC(QSO{Call: f[0], T: dxDay(f[1])}); want == "" || p != want {
+			t.Errorf("%s → %q, ma być %q", l, p, want)
+		}
+		n++
+	}
+	if n < 30 {
+		t.Error("za krótki próbny log:", n)
+	}
+}
+
 // TestMakeDxOld: tworzy dxold.txt z tabeli CQRLOG (tylko ręcznie, DXOLD=ścieżka).
 func TestMakeDxOld(t *testing.T) {
 	src := os.Getenv("DXOLD")
