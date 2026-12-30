@@ -13,6 +13,13 @@ const CW_CODE={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",
   4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----.","/":"-..-.","?":"..--..",".":".-.-.-",",":"--..--","=":"-...-","+":".-.-."};
 const CW_LEN=(()=>{const m=CW_CODE,o={};
   for(const k in m){let n=m[k].length-1;for(const c of m[k])n+=c==="-"?3:1;o[k]=n}return o})();
+// cwApart: znak korespondenta zawsze osobno („RK3QDE” → „RK3Q DE”); zmienia tylko odstępy. Inny, dłuższy znak („RK3QD”) zostaje cały.
+const CW_BY=/^(CQ|DE|K|KN|BK|SK|AR|TU|UR|ES|5NN|599|73)$/;
+function cwApart(t,call,my){if(!call||call.length<4)return t;
+  const cut=w=>{const i=w.indexOf(call);if(i<0||w===call)return w;const a=w.slice(0,i),b=w.slice(i+call.length);
+    if(cwIsCall(w)&&![a,b].some(x=>CW_BY.test(x)||(my&&x===my)))return w;
+    return [a,call,b&&cut(b)].filter(Boolean).join(" ")};
+  return t.replace(/[A-Z0-9_\/?]+/g,w=>/[\/?]/.test(w)?w:cut(w))}
 // cwDurMs: czas nadawania tekstu (znaki + przerwy 3 między znakami; dekoder wypisuje znak ~2,2 kropki po końcu)
 function cwDurMs(t,wpm){const dit=1200/Math.max(5,wpm||20);let u=0;for(const c of (t||"").toUpperCase())u+=c===" "?0:(CW_LEN[c]||7)+3;return u*dit}
 
@@ -81,4 +88,4 @@ function cwWhoLabel(w,lang){if(!w||!w.from)return "";const g=w.guess?"?":"";
 // kolor stacji (stały dla znaku): odcień z prostego skrótu znaku
 function cwHue(call){let h=0;for(const ch of call||"")h=(h*31+ch.charCodeAt(0))%360;return h}
 
-if(typeof module!=="undefined")module.exports={CW_CODE,cwDurMs,cwNewTurn,cwWho,cwSplitAt,cwProfAdd,cwGuess,cwWhoLabel,cwHue};
+if(typeof module!=="undefined")module.exports={CW_CODE,cwApart,cwDurMs,cwNewTurn,cwWho,cwSplitAt,cwProfAdd,cwGuess,cwWhoLabel,cwHue};

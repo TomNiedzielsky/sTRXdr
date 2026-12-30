@@ -64,7 +64,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
-- **STAN 30.12: 3.5.9 – WERSJA TESTOWA (Tomek: „zbuduj 3.5.9 ale dorzuć tam już teraz mój pomysł”), tylko Windows, bez publikacji:** 3.5.8 + punkty 41 i 42 listy „DO 3.6” (dekoder CW, podpowiedź znaku).
+- **STAN 30.12: 3.5.9 – WERSJA TESTOWA (Tomek: „zbuduj 3.5.9 ale dorzuć tam już teraz mój pomysł”), tylko Windows, bez publikacji:** 3.5.8 + punkty 41–43 listy „DO 3.6” (dekoder CW, podpowiedź znaku, znak osobno).
   Instalator u Tomka w `5. Wersje testowe\3.5.9` i na Dysku `sTRXdr/Wersje testowe/3.5.9`; czekamy na próby Tomka.
   **PLAN TOMKA 30.12: testuje 3.5.9 → publiczna 3.6 na wszystkie systemy → post na FB (PL i EN).** Przed budową 3.6: pytanie o nowe kawy i zrzut kredytów Netlify; publikacja po jego „OK”.
 - **3.5.8 – WERSJA TESTOWA (Tomek: „Buduj testową 3.5.8”), tylko Windows, bez publikacji:** 3.5.7 + punkty 36–40 listy „DO 3.6” + poprawka widma IC-7300 (zgłoszenie Bogdana).
@@ -160,7 +160,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
       Sprawdzone na 4 minutach prawdziwego odbioru Tomka (4 stacje, stary i nowy dekoder obok siebie: „__Y” → „CQ RT27NY”); ręczny klucz bez zmian. Nagrania u Tomka: `5. Wersje testowe\3.5.8\cw-probka*.wav` (nie do repo). Na żywo sprawdzi Tomek na następnej wersji.
   42. **W 3.5.9 – podpowiedź znaku w czacie CW (pomysł Tomka 30.12, „dorzuć tam już teraz mój pomysł”):** gdy znak wyszedł niepewny („RTUM7NY”), a w klastrze (CW, do 30 min, ±400 Hz) albo wcześniej w rozmowie na tej częstotliwości jest podobna stacja, pod tekstem stoi „może: RT27NY?”; QRZ/HamQTH potwierdza ✓ (raz na znak, darmowe QRZ ma 100 zapytań dziennie).
       Odebranego tekstu nie zmienia, znak trafia do pola dopiero po kliknięciu; wyłącza przycisk „podpowiedzi” (`web/cwspot.js`, `testdata/cwspot_test.js`). Sprawdzone w Chrome z podstawionym spotem, na żywo sprawdzi Tomek.
-  43. **POMYSŁ TOMKA 30.12, DO NASTĘPNEJ WERSJI (nie ma go w 3.5.9):** kliknięty znak (korespondent) ma być w czacie CW zawsze oddzielany od sąsiednich liter („RK3QDE” → „RK3Q DE”). Tylko odstępy, bez zmiany liter.
+  43. **W 3.5.9 (druga budowa, 30.12, Tomek: „zrób to teraz”) – kliknięty znak korespondenta stoi w czacie CW zawsze osobno:** „RK3QDE” → „RK3Q DE”, tylko odstępy, bez zmiany liter (`cwApart` w `web/cwturns.js`, test `cwturns_test.js` pkt 0). Dłuższy podobny znak („RK3QD”) zostaje cały.
   **Życzenia Jeffa (28.12, do decyzji Tomka, nie zaczynać):** szablony logu i log POTA z numerem parku (dziś brak takiego pola); więcej klastrów DX (dziś jeden węzeł Telnet naraz). Propozycja: POTA po 3.6.
   **Jeff (29.12) = możliwy pierwszy tester prawdziwego rotora:** ma antenę Yagi, zapytany o model rotora i sterownika.
   **Życzenia Fabia IS0FVE (29.12, do decyzji Tomka, nie zaczynać):** większe cyfry VFO (małe monitory), numer kanału CB widoczny przy częstotliwości na 27 MHz (dziś tylko po otwarciu „CB ▾”; `cbFind` już liczy kanał), zapisywana lista częstotliwości (dziś 5 pamięci QMB). Propozycja: numer kanału CB jako pierwszy (mały), lista częstotliwości po 3.6.

@@ -19,6 +19,12 @@ function run(evs,prof={}){const out=[];let cur=null,last=null;
     const at=T.cwSplitAt(cur.t,MY);if(at>0){const tail=cur.t.slice(at);cur.t=cur.t.slice(0,at);upd(cur);nw(e);cur.t=tail}upd(cur)}
   end();return out.map(b=>({t:b.t.trim().replace(/\s+/g," "),from:b.w&&b.w.from,to:b.w&&b.w.to,g:!!(b.w&&b.w.guess)}))}
 
+// 0) znak korespondenta zawsze osobno (Tomek 30.12)
+for(const [t,c,want] of [["RK3QDE U5SHS","RK3Q","RK3Q DE U5SHS"],["CQRT27NY","RT27NY","CQ RT27NY"],["RT27NYRT27NY K","RT27NY","RT27NY RT27NY K"],["SQ9TNRK3QK","RK3Q","SQ9TN RK3Q K"],
+  ["_RK3Q_ 5NN","RK3Q","_ RK3Q _ 5NN"],["RK3QD K","RK3Q","RK3QD K"],["RK3Q/P RK3Q?","RK3Q","RK3Q/P RK3Q?"],["CQ RK3Q  K ","RK3Q","CQ RK3Q  K "],["RK3QDE","","RK3QDE"]])
+  ok(T.cwApart(t,c,MY)===want,"osobno: "+t+" → "+T.cwApart(t,c,MY));
+// znak po znaku, jak z dekodera
+{let t="";for(const c of "RK3QDE SQ9TNRK3QKN")t=T.cwApart(t+c,"RK3Q",MY);ok(t==="RK3Q DE SQ9TN RK3Q KN","na żywo: "+t)}
 // 1) dwie stacje rozmawiają, szybkie przejścia (0,8 s), różne tempa i tony
 let r=run(stream([
   {t:"CQ CQ DE SP9ABC SP9ABC K",wpm:18,tone:650},

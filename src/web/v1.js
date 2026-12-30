@@ -462,7 +462,7 @@ function cwTurnNew(tone){cwTurnEnd();cwLive=cwBubble("rx live","",fmtHM(new Date
 function cwTurnEnd(){if(!cwLive)return;cwLive.classList.remove("live");const w=cwLive._w;
   if(w&&w.from){if(!w.guess)cwProfAdd(cwProf,w.from,cwLive._tone,cwLive._wpm);cwLastTurn={k:"rx",from:w.from,to:w.to}}cwLive=null}
 // kto nadaje w okienku: z treści („X DE Y”, CQ), a bez tego – zgadywany (naprzemienność + profil tonu/tempa)
-function cwTurnUpd(b){const my=myCall()||"";let w=cwWho(b._t,my);const pv=b._prev;
+function cwTurnUpd(b){const my=myCall()||"";b._t=cwApart(b._t,cwPartner(),my);let w=cwWho(b._t,my);const pv=b._prev;
   if(!w.from){const g=cwGuess(cwProf,pv,cwPartner(),{tone:b._tone,wpm:b._wpm},my);if(g)w={from:g,to:"",guess:true}}
   if(w.from&&!w.to&&pv)w.to=pv.k==="tx"?my:(pv.from&&pv.from!==w.from?pv.from:"");
   b._w=w;if(b._e){b._e.t=b._t;b._e.fr=w.from||"";b._e.to=w.to||"";b._e.g=!!w.guess;cwChatSave()}
