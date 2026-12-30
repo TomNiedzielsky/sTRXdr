@@ -2,7 +2,7 @@
 body.modv>header,body.modv>section.info,body.modv #wizard,body.modv #side,body.modv #sideH,body.modv #splitL,body.modv #logbar,body.modv>.pwrw{display:none!important}
 body.modv{padding:4px}
 body.modv:fullscreen,body.modv :fullscreen{padding:0}
-#modPh{display:none;position:absolute;inset:0;z-index:40;background:var(--panel);border-radius:8px;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted,#9aa)}
+#modPh{display:none;position:absolute;inset:0;z-index:10;background:var(--panel);border-radius:8px;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted,#9aa)} /* 10: nad widmem, pod oknami programu (.modal 20) – zgłoszenie SP7LK */
 #modPh b{font-size:16px}
 body.specOut #modPh,body.specHid #modPh{display:flex}
 #modPh .hidT,body.specHid:not(.specOut) #modPh>b:not(.hidT){display:none}body.specHid:not(.specOut) #modPh:not(.hasBoard)>.hidT{display:inline} /* 3.6.1: „Ukryj widmo” (spechide.js) */
