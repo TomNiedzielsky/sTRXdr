@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Kraj DXCC łączności z logu (zgłoszenie Bogdana 30.12.2026: Bouvet, Navassa i Rotuma „nie zaliczone” w Polowaniu).
 // Sam znak nie wystarcza: cty.dat zna tylko obecnie czynne wyprawy, więc 3Y0J wychodził jako Antarktyda, a K1N jako USA.
-// Kolejność: numer kraju z pliku logu (pole DXCC w ADIF) → nazwa rzadkiej wyspy z pola COUNTRY → znak (dxccOf w hunt.go).
+// Kolejność: numer kraju z pliku logu (pole DXCC w ADIF) → nazwa wyspy z pola COUNTRY → znak (dxccOf w hunt.go).
 // Testy: dxccnum_test.go.
 package main
 
@@ -46,15 +46,28 @@ var dxccByNum = sync.OnceValue(func() map[int]string {
 	return out
 })
 
-// dxccIslands: nazwa w polu COUNTRY → kraj. Tylko miejsca bez stałych adresów: COUNTRY bywa też krajem z adresu
-// operatora (QRZ), np. „Spain” przy EA8, więc zwykłym krajom z tego pola nie wierzymy.
-var dxccIslands = map[string]string{
+// dxccPlaces: nazwa w polu COUNTRY → kraj. Tylko wyspy i terytoria, których nie da się pewnie poznać po znaku
+// (np. TO… = pół tuzina wysp, K… na Hawajach). Zwykłym państwom z tego pola nie wierzymy: bywa tam kraj z adresu
+// operatora, np. „Spain” przy EA8. Żadna nazwa nie może pasować do dwóch krajów (pilnuje test).
+var dxccPlaces = map[string]string{
 	"BOUVET": "3Y/b", "PETER 1": "3Y/p", "PETER I ": "3Y/p", "CONWAY": "3D2/c", "ROTUMA": "3D2/r", "NAVASSA": "KP1", "DESECHEO": "KP5",
 	"BAKER": "KH1", "JOHNSTON I": "KH3", "MIDWAY": "KH4", "PALMYRA": "KH5", "KURE": "KH7K", "SWAINS": "KH8/s", "WAKE I": "KH9",
 	"CLIPPERTON": "FO/c", "CHESTERFIELD": "FK/c", "GLORIOSO": "FT/g", "JUAN DE NOVA": "FT/j", "TROMELIN": "FT/t", "CROZET": "FT/w",
 	"KERGUELEN": "FT/x", "AMSTERDAM &": "FT/z", "SOUTH GEORGIA": "VP8/g", "SOUTH SHETLAND": "VP8/h", "SOUTH ORKNEY": "VP8/o",
 	"SOUTH SANDWICH": "VP8/s", "HEARD": "VK0H", "MACQUARIE": "VK0M", "MELLISH": "VK9M", "WILLIS": "VK9W", "DUCIE": "VP6/d",
-	"MALPELO": "HK0/m", "SAN FELIX": "CE0X", "KERMADEC": "ZL8", "SUBANTARCTIC": "ZL9", "MARQUESAS": "FO/m",
+	"MALPELO": "HK0/m", "SAN FELIX": "CE0X", "KERMADEC": "ZL8", "SUBANTARCTIC": "ZL9", "MARQUESAS": "FO/m", "AUSTRAL I": "FO/a",
+	"ATHOS": "SV/a", "FRANZ JOSEF": "R1FJ", "GUANTANAMO": "KG4", "NORTH COOK": "E5/n", "SOUTH COOK": "E5/s", "MINAMI TORISHIMA": "JD/m",
+	"OGASAWARA": "JD/o", "SAN ANDRES": "HK0/a", "SPRATLY": "1S", "SCARBOROUGH": "BS7", "PRATAS": "BV9P", "TRINDADE": "PY0T",
+	"ST. PETER &": "PY0S", "NORONHA": "PY0F", "SABLE": "CY0", "AVES I": "YV0", "REVILLA": "XF4", "COCOS I": "TI9", "KEELING": "VK9C",
+	"GALAPAGOS": "HC8", "EASTER I": "CE0Y", "JUAN FERNANDEZ": "CE0Z", "LORD HOWE": "VK9L", "NORFOLK I": "VK9N", "CHRISTMAS I": "VK9X",
+	"CHAGOS": "VQ9", "MARION": "ZS8", "AGALEGA": "3B6", "RODRIG": "3B9", "TEMOTU": "H40", "CHATHAM I": "ZL7", "TOKELAU": "ZK3",
+	"PITCAIRN": "VP6", "TRISTAN": "ZD9", "ASCENSION": "ZD8", "ST. HELENA": "ZD7", "MARKET REEF": "OJ0", "ALAND I": "OH0",
+	"JAN MAYEN": "JX", "SVALBARD": "JW", "ANTARCTICA": "CE9", "ANDAMAN": "VU4", "LAKSHADWEEP": "VU7", "ANNOBON": "3C0", "BANABA": "T33",
+	"DODECANESE": "SV5", "CRETE": "SV9", "HAWAII": "KH6", "ALASKA": "KL", "PUERTO RICO": "KP4", "GUAM": "KH2", "AMERICAN SAMOA": "KH8",
+	"MARIANA": "KH0", "GUADELOUPE": "FG", "MARTINIQUE": "FM", "REUNION": "FR", "MAYOTTE": "FH", "FRENCH GUIANA": "FY",
+	"NEW CALEDONIA": "FK", "FRENCH POLYNESIA": "FO", "WALLIS": "FW", "MIQUELON": "FP", "CORSICA": "TK", "SARDINIA": "IS",
+	"BALEARIC": "EA6", "CANARY": "EA8", "CEUTA": "EA9", "AZORES": "CU", "MADEIRA": "CT3", "GREENLAND": "OX", "FAROE": "OY",
+	"KALININGRAD": "UA2", "ASIATIC RUSSIA": "UA9", "UNITED NATIONS HQ": "4U1U", "ITU HQ": "4U1I",
 }
 
 // qsoDXCC: kraj łączności z logu; "" = nieznany.
@@ -63,7 +76,7 @@ func qsoDXCC(q QSO) string {
 		return p
 	}
 	if c := strings.ToUpper(q.Country); c != "" {
-		for name, p := range dxccIslands {
+		for name, p := range dxccPlaces {
 			if strings.Contains(c, name) {
 				return p
 			}
@@ -94,4 +107,15 @@ func (l *Logbook) fillDXCC(qs []QSO) error {
 		}
 		return false
 	})
+}
+
+// qsoEntity: kraj i strefy do uzupełnienia pustych pól przy imporcie. Gdy plik wskazuje inny kraj niż znak,
+// podaje samą nazwę – strefy znaku byłyby z innego miejsca.
+func qsoEntity(q QSO) (Entity, bool) {
+	e, ok := LookupEntity(q.Call)
+	c, _ := dxccOf(q.Call)
+	if p := qsoDXCC(q); p != "" && p != c {
+		return Entity{Name: dxccNames()[p], Pfx: p}, true
+	}
+	return e, ok
 }

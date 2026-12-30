@@ -20,9 +20,15 @@ func TestDxccNumbers(t *testing.T) {
 	if len(m) != len(names) {
 		t.Errorf("numerów %d, krajów %d", len(m), len(names))
 	}
-	for name, p := range dxccIslands {
-		if names[p] == "" {
-			t.Errorf("%s: nieznany kraj %s", name, p)
+	// każda nazwa z listy trafia tylko w swój kraj; nazwy pozostałych krajów nie pasują do niczego
+	for p, full := range names {
+		for name, q := range dxccPlaces {
+			if names[q] == "" {
+				t.Errorf("%s: nieznany kraj %s", name, q)
+			}
+			if strings.Contains(strings.ToUpper(full), name) && q != p {
+				t.Errorf("„%s” (%s) pasuje do „%s” (%s)", full, p, name, q)
+			}
 		}
 	}
 	for n, p := range map[int]string{24: "3Y/b", 182: "KP1", 460: "3D2/r", 269: "SP", 291: "K"} {
@@ -42,6 +48,8 @@ func TestQsoDXCC(t *testing.T) {
 		{"3Y0J", "", 24, "3Y/b"}, {"K1N", "", 182, "KP1"}, {"3D2AG/P", "", 460, "3D2/r"}, // numer z pliku
 		{"3Y0J", "Bouvet", 0, "3Y/b"}, {"K1N", "Navassa Island", 0, "KP1"}, {"3D2AG/P", "ROTUMA ISLAND", 0, "3D2/r"}, // log wczytany dawniej
 		{"3Y0Z", "Peter I Island", 0, "3Y/p"}, {"W4DXCC", "United States", 0, "K"},
+		{"TO4E", "Juan de Nova, Europa", 0, "FT/j"}, {"TO1A", "GUADELOUPE", 0, "FG"}, {"W1ABC", "Hawaii", 0, "KH6"}, {"TX5T", "AUSTRAL ISLANDS", 0, "FO/a"},
+		{"4L1AA", "Georgia", 0, "4L"}, {"VK2AB", "Australia", 0, "VK"}, {"TO7X", "", 453, "FR"},
 		{"EA8ABC", "Spain", 0, "EA8"},    // COUNTRY z adresu nie zmienia zwykłego kraju
 		{"SQ9TN", "", 0, "SP"},           // bez danych: jak dotąd ze znaku
 		{"SQ9TN", "", 9999, "SP"},        // nieznany numer
@@ -90,6 +98,13 @@ func TestDxccImport(t *testing.T) {
 	}
 	if huntWorked()["3Y/b"].N != 1 || huntWorked()["CE9"].N != 0 {
 		t.Error("Polowanie:", huntWorked())
+	}
+	// import pliku bez COUNTRY: nazwa kraju z numeru, a nie ze znaku (Antarktyda)
+	if _, _, err := logbook.AddMany(ParseADIF(strings.Replace(adi, "2023", "2022", 1))); err != nil {
+		t.Fatal(err)
+	}
+	if l := logbook.List(); len(l) != 2 || l[1].Country != "Bouvet" || l[1].CQZ != 0 {
+		t.Errorf("import: %+v", l)
 	}
 	// zwykła edycja nie gubi numeru, zmiana znaku go kasuje
 	e := q[0]

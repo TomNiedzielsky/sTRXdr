@@ -430,7 +430,7 @@ func (l *Logbook) AddMany(qs []QSO) (int, int, error) {
 			q.Band = b
 		}
 		if q.Country == "" || q.CQZ == 0 {
-			if e, ok := LookupEntity(q.Call); ok {
+			if e, ok := qsoEntity(q); ok {
 				if q.Country == "" {
 					q.Country = e.Name
 				}
