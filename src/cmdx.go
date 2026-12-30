@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"time"
@@ -288,7 +289,12 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		if err != nil {
 			reply(toast("log_err", err.Error()))
 		} else {
-			reply(jsonMsg(map[string]any{"type": "packLogs", "path": p}))
+			r := map[string]any{"type": "packLogs", "path": p}
+			if c.Local { // folder z zaznaczonym plikiem i mail (web/logmail.js) – tylko na komputerze, na którym jest plik
+				openSelected(p)
+				r["info"] = fmt.Sprintf("sTRXdr %s · %s · %s", Version, curDriver().Caps().Model, runtime.GOOS)
+			}
+			reply(jsonMsg(r))
 		}
 	case "openDiag":
 		if !c.Local {

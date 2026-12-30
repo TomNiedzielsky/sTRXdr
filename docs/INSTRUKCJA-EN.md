@@ -1420,7 +1420,7 @@ The program writes **one diagnostic log: `sTRXdr-diag.txt`**. It is the only fil
 
 **Where the file is:** Windows — `%APPDATA%\sTRXdr\sTRXdr-diag.txt`; Linux — `~/.config/sTRXdr/sTRXdr-diag.txt`; macOS — `~/Library/Application Support/sTRXdr/sTRXdr-diag.txt`. The file is about 2 MB; the older part is in `sTRXdr-diag-1.txt` — if it exists, attach both files.
 
-**How to send it:** ⚙ Settings → **Diagnostics**. **Open log (txt)** opens the file, **Copy folder** copies the folder path, **Zip logs to send** gathers the log into one file **`sTRXdr-logi-YYYYMMDD-HHMMSS.zip`** in the `logi` folder and shows its path, and **Open log folder** opens that folder. **Passwords and keys are masked in the log** (`***`). Attach the file to your mail and write what you clicked and at what time the problem occurred.
+**How to send it:** ⚙ Settings → **Diagnostics**. **Open log (txt)** opens the file, **Copy folder** copies the folder path, **Zip logs to send** gathers the log into one file **`sTRXdr-logi-YYYYMMDD-HHMMSS.zip`** in the `logi` folder, opens that folder with the file selected (on Linux just the folder) and a new e-mail to the author. Drag the file into the message, describe the problem and click *Send* (the program itself sends nothing). If no message opens, the window shows the address with a **Copy address** button. **Open log folder** opens the folder only. **Passwords and keys are masked in the log** (`***`). Attach the file to your mail and write what you clicked and at what time the problem occurred.
 
 ---
 

@@ -103,6 +103,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Anonimowe statystyki (3.0.5) | `stats.go` (raz na dobę, `Config.Stats`, polecenie `statsCfg`); UI `web/stats.js` |
 | Pierwszy start: „Wybierz swoje radio” zamiast szukania bibliotek FT-710 (`Config.RadioAsk`) | `pickradio.go`; test `pickradio_test.go` |
 | Uruchamiaj razem z systemem (Ustawienia → Wersja; stan tylko w systemie: rejestr Windows albo plik startowy Linux/macOS; polecenie `autostart`) | `autostart*.go`, `web/autostart.js`, odinstalowanie w `instalator/sTRXdr.nsi`; testy `autostart*_test.go` |
+| „Spakuj dziennik do wysłania”: folder z zaznaczonym plikiem i mail do autora (3.6; załącznik przeciąga użytkownik) | `openSelected` w `openfolder.go`, `web/logmail.js`; testy `packmail_test.go`, `testdata/logmail_test.js` |
 | Dziennik, diagnostyka, awarie, watchdog | `applog.go`, `diag.go`, `logi.go`, `crashlog.go`, `hang.go` |
 | Okno programu (Chrome) | `window*.go`, `hidden*.go` |
 | Tłumacz mowy (whisper.cpp) | `translator.go`; UI `web/tlumacz.js` |

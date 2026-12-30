@@ -4,6 +4,7 @@
 package main
 
 import (
+	"os/exec"
 	"syscall"
 	"time"
 	"unsafe"
@@ -61,4 +62,12 @@ func raiseWindow(h uintptr) {
 	procSetWindowPos.Call(h, hwndTop, 0, 0, 0, 0, noSizeNoMove)
 	procSetWindowPos.Call(h, hwndNoTop, 0, 0, 0, 0, noSizeNoMove) // na wierzchu, ale nie „zawsze na wierzchu”
 	procSetForeground.Call(h)
+}
+
+// selectCmd: Eksplorator z zaznaczonym plikiem. Cudzysłów musi stać tuż przy ścieżce (/select,"C:\…"): zwykłe
+// cytowanie Go obejmuje cały argument i przy spacji w ścieżce Eksplorator otwiera inny folder.
+func selectCmd(path string) *exec.Cmd {
+	c := exec.Command("explorer.exe")
+	c.SysProcAttr = &syscall.SysProcAttr{CmdLine: `explorer.exe /select,"` + path + `"`}
+	return c
 }

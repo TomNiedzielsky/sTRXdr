@@ -25,6 +25,20 @@ var openFolder = func(dir string) {
 	_ = c.Start()
 }
 
+// openSelected: folder z zaznaczonym plikiem (Windows, macOS); Linux – sam folder (zmienna: testy podmieniają).
+var openSelected = func(path string) {
+	switch runtime.GOOS {
+	case "windows":
+		up := raiseFolder(filepath.Dir(path))
+		_ = selectCmd(path).Start()
+		go up()
+	case "darwin":
+		_ = exec.Command("open", "-R", path).Start()
+	default:
+		openFolder(filepath.Dir(path))
+	}
+}
+
 // pickFolderWindow: okno Eksploratora do podniesienia – nowe albo takie, które właśnie przeszło na ten folder (karta);
 // 0 = jeszcze go nie ma. Okna: uchwyt → tytuł. Pierwszeństwo ma okno z nazwą folderu w tytule.
 func pickFolderWindow(before, now map[uintptr]string, dir string) uintptr {

@@ -888,7 +888,7 @@ window.onMsg=m=>{onMsg0&&onMsg0(m);
     case "tone":host.tone(m.on,m.hz);break;
     case "focus":window.focus();break;
     case "diagPath":if($("diagPathInfo"))$("diagPathInfo").textContent=m.path||"";break;
-    case "packLogs":if($("packLogsInfo"))$("packLogsInfo").textContent=m.path||"";if(m.path)showToast(m.path);break;
+    case "packLogs":if($("packLogsInfo"))$("packLogsInfo").textContent=m.path||"";if(m.info)logMail(m);else if(m.path)showToast(m.path);break;
   }};
 const onBin0=window.onBin;
 window.onBin=(t,buf)=>{if(t===0x54){host.ft8Play(buf,send);return}onBin0&&onBin0(t,buf)};

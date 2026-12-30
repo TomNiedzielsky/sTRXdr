@@ -1420,7 +1420,7 @@ Program zapisuje **jeden dziennik diagnostyczny: `sTRXdr-diag.txt`**. To jedyny 
 
 **Gdzie jest plik:** Windows — `%APPDATA%\sTRXdr\sTRXdr-diag.txt`; Linux — `~/.config/sTRXdr/sTRXdr-diag.txt`; macOS — `~/Library/Application Support/sTRXdr/sTRXdr-diag.txt`. Plik ma ok. 2 MB; starsza część jest w `sTRXdr-diag-1.txt` — jeśli istnieje, dołącz oba pliki.
 
-**Jak wysłać:** ⚙ Ustawienia → **Diagnostyka**. **Otwórz log (txt)** otwiera plik, **Kopiuj folder** kopiuje ścieżkę folderu, **Spakuj dziennik do wysłania** zbiera dziennik w jeden plik **`sTRXdr-logi-RRRRMMDD-GGMMSS.zip`** w folderze `logi` i pokazuje jego ścieżkę, a **Otwórz folder dziennika** otwiera ten folder. **Hasła i klucze są w dzienniku zasłonięte** (`***`). Dołącz plik do maila i napisz, co kliknąłeś i o której godzinie wystąpił problem.
+**Jak wysłać:** ⚙ Ustawienia → **Diagnostyka**. **Otwórz log (txt)** otwiera plik, **Kopiuj folder** kopiuje ścieżkę folderu, **Spakuj dziennik do wysłania** zbiera dziennik w jeden plik **`sTRXdr-logi-RRRRMMDD-GGMMSS.zip`** w folderze `logi`, otwiera ten folder z zaznaczonym plikiem (w Linuksie sam folder) i nową wiadomość e-mail do autora. Przeciągnij plik do wiadomości, opisz problem i kliknij *Wyślij* (program sam niczego nie wysyła). Jeśli wiadomość się nie otworzy, okienko pokazuje adres z przyciskiem **Kopiuj adres**. **Otwórz folder dziennika** otwiera ten folder. **Hasła i klucze są w dzienniku zasłonięte** (`***`). Dołącz plik do maila i napisz, co kliknąłeś i o której godzinie wystąpił problem.
 
 ---
 
