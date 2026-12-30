@@ -69,7 +69,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Przewijanie czatów i list (CW, PSK, RTTY, FT8/FT4, tłumacz, dziennik Winlink: stoi, gdy użytkownik przewinął w górę; po dopisaniu wołać `chatEnd`, nie `scrollTop`) | `web/chatscroll.js`; test `testdata/chatscroll_test.js` |
 | PSK31 / RTTY / SSTV | `pskx.go` + `psk/`, `rttyx.go` + `rtty/`, `sstvx.go` + `sstv/` (tryb z rytmu linii bez VIS: `sstv/rhythm.go`; ręczny tryb odbioru, wstęga: `sstvrx.go`); UI `web/psk.js`, `web/rtty.js`, `web/sstv.js` |
 | Winlink | `winlink*.go`; UI `web/winlink.js`, lista kart dla ardopcf `web/wlcard.js` (test `testdata/wlcard_test.js`) |
-| DX Cluster, mapa, dane korespondenta | `cluster.go` (spoty, źródła), `clusterparse.go` (parsery), `dxmap.go`, `lookup.go`, `cty.dat` |
+| DX Cluster, mapa, dane korespondenta | `cluster.go` (spoty, źródła), `clusterparse.go` (parsery), `dxmap.go`, `lookup.go`, `cty.dat`; lista DX w oknie `renderDX` (`web/app.js`: tylko widoczna, po 100 wierszy, test `testdata/dxrows_test.js`) |
 | Log QSO, ADIF, zawody | `logbook.go`, `logbook210.go`, `contest.go` |
 | Suwak proporcji VFO-A ↔ VFO-B (3.2.0, Ustawienia → Wygląd, `P.vfoSz`, domyślnie 28) | `web/vfosize.js` (cyfry `--fA/--fB` w `web/v1.css`, od 3.6 też szerokość okienek `vfoShift`; pasma i S-metr stoją w miejscu); test `testdata/vfosize_test.js` |
 | „Oszczędzaj procesor” (Ustawienia → Wygląd, `P.cpuSave`, domyślnie wł. (`P.cpuV2` = raz włączone wszystkim): rysowanie ok. 30/s; Poświata osobno; `cpuSkip(t)` w pętlach `loop`, `smAnim`, `smval.js`, `bbplayer.js`; nie w `padLoop` = PTT) | `web/cpusave.js`; test `testdata/cpusave_test.js` |

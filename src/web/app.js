@@ -437,10 +437,13 @@ function drawSpots(c,xOf,padL,W,ph){
     spotRects.push({x,y:yy,w:tw,h:14,s});
   }
 }
+// Tylko widoczna zakładka i na początek 100 wierszy (dalsze przy przewijaniu): setki wierszy zatrzymywały okno w Edge
+// na 5–10 s, a wtedy program puszczał PTT w połowie nadawania FT8 (SP9AQF 30.12).
+let dxMax=100;
 function renderDX(){
-  const list=$("dxList"), vis=spotsInView(), Lx=L();
+  const list=$("dxList"), vis=spotsInView(), Lx=L(), show=typeof paneVis!=="function"||paneVis("dx");
   if(!vis.length){list.innerHTML=`<div class="dxEmpty">${Lx.noSpots}</div>`}
-  else list.innerHTML=vis.map((s,i)=>{const d=new Date(s.t), hh=fmtHM(d,{compact:true});
+  else list.innerHTML=vis.slice(0,show?dxMax:0).map((s,i)=>{const d=new Date(s.t), hh=fmtHM(d,{compact:true});
     const age=(spotNow-s.t)/60000, op=Math.max(.35,1-age/maxAge*.7), cur=Math.abs(s.f-(F?view.v1:curVfo()))<700;
     const lg=loggedCalls.has(s.c+"|"+s.b);
     return `<div class="dxRow${cur?" cur":""}${lg?" wkd":""}" data-i="${i}" style="opacity:${op.toFixed(2)}"><span class="f">${(s.f/1000).toFixed(1)}</span><span class="c"${window.HUNT&&s.x&&HUNT.want(s.x,s.md)?' style="color:#8fe38a"':""}>${esc(s.c)}${lg?' <i class="wk">✓</i>':""}</span><span class="t">${hh}</span><span class="m"><i class="md md-${(s.md||"").toLowerCase()}">${s.md==="PHONE"?"PH":(s.md||"?")}</i> ${esc(s.m||"")}${s.s?" · de "+esc(s.s):""}${s.srcs&&s.srcs.length?' <i class="srcs">'+s.srcs.map(x=>(SRCN[x]||x).slice(0,3)).join("·")+'</i>':""}</span></div>`}).join("");
@@ -448,6 +451,9 @@ function renderDX(){
   const cl=status&&status.cluster;
   $("dxFoot").textContent=`${vis.length} / ${spots.length} ${Lx.spotsN} · ≤ ${maxAge} min`;
 }
+$("dxList").addEventListener("scroll",()=>{const l=$("dxList");if(!l.scrollTop)dxMax=100;
+  else if(l._vis&&l._vis.length>dxMax&&l.scrollTop+l.clientHeight>l.scrollHeight-300){dxMax+=100;renderDX()}});
+$("sideTabs").addEventListener("click",()=>setTimeout(renderDX,0)); // wejście na DX: lista od razu, nie po 2 s
 $("dxList").addEventListener("click",e=>{const r=e.target.closest(".dxRow");if(!r)return;const s=$("dxList")._vis[+r.dataset.i];if(s)spotClick(s)});
 $("dxList").addEventListener("mouseover",e=>{const r=e.target.closest(".dxRow");hlSpot=r?$("dxList")._vis[+r.dataset.i]:null});
 $("dxList").addEventListener("mouseleave",()=>{hlSpot=null});
