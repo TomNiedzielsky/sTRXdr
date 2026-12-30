@@ -372,7 +372,11 @@ Modele **FTDX10, FTDX3000, FT-891, IC-7300MK2 i IC-7610** są od wersji 3.2.0 pe
 3. **PTT (nadawanie)**: zostaw **przez CAT**, a gdy radio nie ma PTT przez CAT (np. IC-725) — wybierz **RTS** albo **DTR**, tak jak w WSJT-X. Puste pole portu = ten sam port co CAT; wpisz inny, jeśli PTT idzie osobnym portem. Pierwszą próbę zrób na sztucznym obciążeniu i małej mocy. Na Linuksie system na ułamek sekundy podnosi te linie przy otwieraniu portu, więc radio może krótko „mrugnąć” nadawaniem przy łączeniu.
 4. Albo tryb **zewnętrzny rigctld**: podaj `host:port` (domyślnie 4532) już działającego `rigctld` (PTT przez RTS/DTR ustawia się wtedy w nim: `-P RTS`).
 
-Przez Hamlib działa: częstotliwość VFO-A, emisja, PTT (z watchdogiem i limitem czasu TX), moc i S-metr, a w module FM 10 m także przesunięcie i ton (17.5). Hamlib **nie daje widma radia** — wybierz zewnętrzny SDR, przemiatanie S-metrem albo brak widma. `rigctld` działa tylko przy tym profilu i jest zamykany razem z połączeniem; FT-710, FTDX101D i IC-7300 działają bez zmian.
+Przez Hamlib zawsze działa: częstotliwość VFO-A, emisja, PTT (z watchdogiem i limitem czasu TX), moc i S-metr, a w module FM 10 m także przesunięcie i ton (17.5), jeśli radio je zna.
+
+**Od następnej wersji po 3.6.1** program po połączeniu sprawdza w Hamlib, co umie wybrane radio, i włącza dla niego: **NB**, **DNR** i **DNF** (z poziomami), **przedwzmacniacz (AMP)**, **ATT**, **AGC**, **WIDTH**, **SHIFT**, **MIC GAIN**, **PROC LEVEL**, **ATU** i **TUNE**, **SPLIT**, **VFO-B**, **A⇄B**, **A→B**, przyciski pasm i mierniki PO / ALC / COMP przy nadawaniu. Czego radio nie ma, jest wyszarzone albo ukryte — np. FT-991A ma prawie wszystko, a IC-725 nic z tej listy. Hamlib nie zna przycisku NAR i korektora radia. Tekstu CW przez Hamlib program nie nadaje, bo w wielu radiach nie da się go przerwać. Można też stroić na **2 m i 70 cm** (np. FT-991A): kliknij cyfrę częstotliwości albo zmień pasmo w radiu; osobnych przycisków tych pasm nie ma. Sprawdzone z prawdziwym Hamlib i udawanym radiem, na prawdziwym radiu jeszcze nie.
+
+ Hamlib **nie daje widma radia** — wybierz zewnętrzny SDR, przemiatanie S-metrem albo brak widma. `rigctld` działa tylko przy tym profilu i jest zamykany razem z połączeniem; FT-710, FTDX101D i IC-7300 działają bez zmian.
 
 ---
 
@@ -1405,7 +1409,7 @@ Program ukrywa w interfejsie funkcje, których dane radio nie ma lub których ni
 |---|---|---|---|---|---|
 | Połączenie | CAT, 38400, Enhanced COM | CAT, Enhanced COM | CI-V, adres B6h | CI-V, adres 98h | rigctld (własny lub host:port) |
 | Widmo | **brak po USB** — płytka na gnieździe ACC (12.8) / zewnętrzny SDR (np. sprzętowe wyjście IF) / sweep | zewnętrzny SDR (IF / RX OUT) / sweep | z radia (CI-V 27) | z radia (CI-V 27) | brak — SDR / sweep |
-| Uwagi | radio testowe | bez komend BS02 / SS / EX | — | ATT 6/12/18 dB | VFO-A, emisja, PTT, moc, S-metr |
+| Uwagi | radio testowe | bez komend BS02 / SS / EX | — | ATT 6/12/18 dB | podstawy zawsze; reszta przycisków zależnie od radia (4.6) |
 
 Wspólne ograniczenia:
 - Program wysyła wyłącznie polecenia z oficjalnych instrukcji (biała lista) — to, czego nie ma w tabeli komend, nie jest dostępne.

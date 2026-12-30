@@ -5,7 +5,7 @@
 // Test: testdata/vfodigit_test.js.
 "use strict";
 // Najwyższa częstotliwość radia (Hz). FTDX3000 i FT-891: instrukcje CAT; Icomy: Hamlib (rx_range_list); pozostałe: 75 MHz (cat.go FormatFA).
-const VFO_MIN = 30000, VFO_TOP = { ftdx3000: 60e6, ft891: 56e6, ic7300: 74.8e6, ic7300mk2: 74.8e6, ic7610: 60e6 };
+const VFO_MIN = 30000, VFO_TOP = { ftdx3000: 60e6, ft891: 56e6, ic7300: 74.8e6, ic7300mk2: 74.8e6, ic7610: 60e6, hamlib: 470e6 };
 const vfoTop = id => VFO_TOP[id] || 75e6;
 // digStep: n ząbków na cyfrze o wadze w; poza zakres radia nie wychodzi (staje na ostatniej dobrej wartości).
 function digStep(hz, w, n, top) {

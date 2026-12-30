@@ -149,6 +149,9 @@ func (m *hamlibFM) fail(hdr string, code int) (s string, handled bool) {
 		}()
 		return "", true
 	case "set_ctcss_tone", "set_func":
+		if name == "set_func" && !strings.HasPrefix(arg, "TONE") && !strings.HasPrefix(arg, "TSQL") {
+			return "", false // NB, DNR… (hamlibmore.go)
+		}
 		if m.ct == 0 {
 			return "", true
 		}

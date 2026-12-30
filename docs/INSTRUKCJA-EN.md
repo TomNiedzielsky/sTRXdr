@@ -372,7 +372,11 @@ Element size: ⚙ Settings → Appearance → **Interface scale** and **Side pan
 3. **PTT (transmit)**: leave **via CAT**, and if the radio has no PTT via CAT (e.g. IC-725) choose **RTS** or **DTR**, as in WSJT-X. Empty port field = the same port as CAT; enter another one if PTT uses a separate port. Make the first test into a dummy load at low power. On Linux the system raises these lines for a fraction of a second when the port is opened, so the radio may briefly key when connecting.
 4. Or use **external rigctld** mode: enter `host:port` (default 4532) of an already running `rigctld` (PTT via RTS/DTR is then set there: `-P RTS`).
 
-Via Hamlib you get: VFO-A frequency, mode, PTT (with watchdog and TX time limit), power and S-meter, plus the repeater shift and tone in the FM 10 m module (17.5). Hamlib **provides no radio spectrum** — choose an external SDR, the S-meter sweep or no spectrum. `rigctld` runs only with this profile and is closed together with the connection; FT-710, FTDX101D and IC-7300 work unchanged.
+Via Hamlib you always get: VFO-A frequency, mode, PTT (with watchdog and TX time limit), power and S-meter, plus the repeater shift and tone in the FM 10 m module (17.5) if the radio supports them.
+
+**From the next version after 3.6.1** the program asks Hamlib what the selected radio can do and enables: **NB**, **DNR** and **DNF** (with levels), **preamp (AMP)**, **ATT**, **AGC**, **WIDTH**, **SHIFT**, **MIC GAIN**, **PROC LEVEL**, **ATU** and **TUNE**, **SPLIT**, **VFO-B**, **A⇄B**, **A→B**, the band buttons and the PO / ALC / COMP meters while transmitting. Anything the radio lacks is greyed out or hidden — the FT-991A has almost everything, the IC-725 nothing from this list. Hamlib has no NAR button and no radio equaliser. CW text is not sent through Hamlib, because on many radios it cannot be stopped. You can also tune on **2 m and 70 cm** (e.g. FT-991A): click a frequency digit or change the band on the radio; there are no separate buttons for these bands. Tested with the real Hamlib and a simulated radio, not yet on a real one.
+
+ Hamlib **provides no radio spectrum** — choose an external SDR, the S-meter sweep or no spectrum. `rigctld` runs only with this profile and is closed together with the connection; FT-710, FTDX101D and IC-7300 work unchanged.
 
 ---
 
@@ -1405,7 +1409,7 @@ The program hides in the interface the functions that a radio lacks or that cann
 |---|---|---|---|---|---|
 | Connection | CAT, 38400, Enhanced COM | CAT, Enhanced COM | CI-V, address B6h | CI-V, address 98h | rigctld (own or host:port) |
 | Spectrum | **none over USB** — board on the ACC socket (12.8) / external SDR (e.g. hardware IF output) / sweep | external SDR (IF / RX OUT) / sweep | from the radio (CI-V 27) | from the radio (CI-V 27) | none — SDR / sweep |
-| Notes | test radio | no BS02 / SS / EX commands | — | ATT 6/12/18 dB | VFO-A, mode, PTT, power, S-meter |
+| Notes | test radio | no BS02 / SS / EX commands | — | ATT 6/12/18 dB | basics always; other buttons depend on the radio (4.6) |
 
 Common limitations:
 - The program sends only commands from the official manuals (a whitelist) — what is not in the command table is not available.

@@ -11,7 +11,7 @@ func TestHamlibPowerMax(t *testing.T) {
 	d := &hamlibDrv{}
 	d.Reset()
 	defer d.Reset()
-	if string(d.Init()) != hamlibPowerQ || hamlibMaxW() != 100 {
+	if string(d.Init()) != hamlibPowerQ+hamlibCapsQ || hamlibMaxW() != 100 {
 		t.Fatalf("start: init %q, moc %d", d.Init(), hamlibMaxW())
 	}
 	dec := func(s string) { d.Decode([]byte(s), func(string) {}) }

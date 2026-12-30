@@ -186,6 +186,7 @@ func useRadio(t *testing.T, model string, h HamlibConf) {
 		cat.Disconnect()
 		setConfig(func(c *Config) { c.Radio = old })
 		resetDriver()
+		hamlibNow.Store(nil) // opis radia z tego testu
 	})
 }
 
@@ -203,6 +204,7 @@ func mockListen(t *testing.T, m *mockRig) int {
 
 func TestHamlibEncode(t *testing.T) {
 	d := &hamlibDrv{}
+	d.Reset()
 	for in, want := range map[string]string{"FA;": "+f\n", "FA014074000;": "+F 14074000\n", "MD0;": "+m\n", "MD0C;": "+M PKTUSB 0\n",
 		"MD02;": "+M USB 0\n", "MD03;": "+M CW 0\n", "TX;": "+t\n", "TX1;": "+T 1\n", "TX0;": "+T 0\n", "SM0;": "+l STRENGTH\n",
 		"RM6;": "+l SWR\n", "PC;": "+l RFPOWER\n", "PC050;": "+L RFPOWER 0.500\n", "PC100;": "+L RFPOWER 1.000\n"} {
@@ -230,6 +232,7 @@ const rigctldDump = "get_freq:\nFrequency: 145000000\nRPRT 0\nset_freq: 14074000
 
 func TestHamlibDecode(t *testing.T) {
 	d := &hamlibDrv{}
+	d.Reset()
 	var got []string
 	in := []byte(rigctldDump)
 	for i := 0; i < len(in); i += 7 { // odpowiedzi pocięte na kawałki jak z gniazda

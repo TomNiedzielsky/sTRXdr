@@ -14,7 +14,7 @@ const run = (code, md, spots) => {
   return sent.join(" ");
 };
 const app = fs.readFileSync("web/app.js", "utf8"), m = fs.readFileSync("web/m/m.js", "utf8");
-const pc = "let lastTuneHz,lastTuneT,tunePend,tuneSrcLast,tuneTimer=0;" + cut(app, "function spotClick(", "// ---------------- Strojenie") + cut(app, "function canTune(", "const SRCN") + cut(app, "function tuneTo(", "function xToHz(") + ";this.click=spotClick";
+const pc = "const vfoTop=()=>75e6;let lastTuneHz,lastTuneT,tunePend,tuneSrcLast,tuneTimer=0;" + cut(app, "function spotClick(", "// ---------------- Strojenie") + cut(app, "function canTune(", "const SRCN") + cut(app, "function tuneTo(", "function xToHz(") + ";this.click=spotClick";
 const tel = cut(m, "function canTune(", "function curVfo(") + cut(m, "function tuneTo(", "for(const c of [spec,wf])") + cut(m, "function spotTune(", '$("spots")') + ";this.click=spotTune";
 for (const [name, code] of [["okno", pc], ["telefon", tel]]) {
   assert.strictEqual(run(code, "1", [{ f: 14250000, md: "PHONE", c: "A" }]), "tune:14250000 mode:2", name + ": z 40 m na 20 m");

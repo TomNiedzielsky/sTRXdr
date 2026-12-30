@@ -110,7 +110,11 @@ type Cat struct {
 var cat = &Cat{wake: make(chan struct{}, 1), keyReq: -1, st: RigState{Src: "cat", SM: -1, SMSub: -1, VS: -1, PO: -1, SWR: -1, ALC: -1, COMP: -1, VDD: -1, IDD: -1, Width: -1, Power: -1}}
 
 func FormatFA(hz uint32) (string, error) {
-	if hz < 30000 || hz > 75000000 {
+	top := uint32(75000000)
+	if curDriver().ID() == "hamlib" { // radia z 2 m i 70 cm (np. FT-991A)
+		top = 470000000
+	}
+	if hz < 30000 || hz > top {
 		return "", fmt.Errorf("częstotliwość poza zakresem radia: %d Hz", hz)
 	}
 	return fmt.Sprintf("FA%09d;", hz), nil
@@ -672,7 +676,9 @@ func pollPlanFor(d Driver) pollPlan {
 			p.list = append(append([]string{}, p.list...), k[0])
 		}
 	}
-	pollPlans.Store(id, p)
+	if id != "hamlib" { // Hamlib: możliwości zależą od podłączonego radia (hamlibcaps.go)
+		pollPlans.Store(id, p)
+	}
 	return p
 }
 

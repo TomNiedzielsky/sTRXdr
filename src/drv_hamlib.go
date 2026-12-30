@@ -13,6 +13,7 @@
 // Komendy w trybie rozszerzonym „+”: każda odpowiedź to nagłówek „nazwa: argumenty”, wartości i „RPRT n”,
 // więc odpowiedź rozpoznajemy po nagłówku (bez kolejki oczekujących, bez rozjazdu przy zgubionej ramce).
 // Kanoniczne komendy FT-710 → rigctld: FA → f/F, MD0 → m/M, TX → t/T, SM0 → l STRENGTH, RM6 → l SWR, PC → l/L RFPOWER, RG0/SQ0 → l/L RF/SQL.
+// Pozostałe przyciski i suwaki (NB, DNR, AMP, ATT, SPLIT…): hamlibcaps.go (co radio umie), hamlibmore.go (polecenia).
 // Panel FM 10 m (OS0, CN00, CT0, EX010318): hamlibfm.go.
 // Hamlib nie przesyła widma radia (Caps.Scope = "") – wodospad z SDR, sweep albo bez widma.
 // rigctld dla Windows (oficjalne wydanie Hamlib, GPL/LGPL) pobierany na żądanie do %LOCALAPPDATA%\sTRXdr\hamlib\ –
@@ -72,20 +73,23 @@ type hamlibDrv struct {
 	acc   []byte
 	hdr   string   // nagłówek bieżącej odpowiedzi („get_freq:”, „get_level: STRENGTH”)
 	vals  []string // wartości bieżącej odpowiedzi
+	extra []string // dodatkowe odpowiedzi z tej samej linii (szerokość przy emisji, SPLIT przy przesunięciu FM)
 	keyed bool     // ostatnie T 1 bez T 0 (PTT z programu)
 	offAt time.Time
 	off   map[string]bool // poziomy (STRENGTH/SWR/RFPOWER), których radio nie ma – nie są już odpytywane
 	slow  hamlibSlow      // odrzucone odczyty i pytania bez odpowiedzi (hamlibslow.go)
 	fm    hamlibFM        // panel FM 10 m: przesunięcie i ton (hamlibfm.go)
+	more  hamlibMore      // NB, DNR, AMP, SPLIT, WIDTH… (hamlibmore.go)
 }
 
 func (d *hamlibDrv) ID() string   { return "hamlib" }
-func (d *hamlibDrv) Init() []byte { return []byte(hamlibPowerQ) }
+func (d *hamlibDrv) Init() []byte { return []byte(hamlibPowerQ + hamlibCapsQ) }
 func (d *hamlibDrv) Reset() {
 	d.mu.Lock()
 	d.acc, d.hdr, d.vals, d.keyed, d.off = nil, "", nil, false, nil
-	d.fm, d.slow = hamlibFM{off: 100000}, hamlibSlow{}
+	d.fm, d.slow, d.more = hamlibFM{off: 100000}, hamlibSlow{}, hamlibMore{}
 	hamlibW.Store(0)
+	hamlibNow.Store(nil)
 	d.mu.Unlock()
 }
 
@@ -94,9 +98,11 @@ func (d *hamlibDrv) Caps() Caps {
 	for k := range (&ft710Drv{}).Caps().Has { // nic z funkcji specyficznych dla FT-710 – tylko VFO, emisja, PTT, moc, mierniki
 		has[k] = false
 	}
-	return Caps{ID: "hamlib", Model: "Hamlib", Proto: "hamlib", MaxW: hamlibMaxW(), MinW: 0, Baud: 38400, StopBits: 1,
+	c := Caps{ID: "hamlib", Model: "Hamlib", Proto: "hamlib", MaxW: hamlibMaxW(), MinW: 0, Baud: 38400, StopBits: 1,
 		Bauds: []int{4800, 9600, 19200, 38400, 57600, 115200}, Att: []string{"OFF"}, Pre: []string{"OFF"}, AGC: []int{},
 		Modes: "123456789ABCD", Scope: "", Has: has}
+	hamlibNow.Load().apply(&c)
+	return c
 }
 
 // hamlibLine: kanoniczna komenda → linia rigctld (tryb rozszerzony „+”); false = brak odpowiednika.
@@ -150,13 +156,40 @@ func (d *hamlibDrv) Supports(cmd string) bool {
 	if hamlibFMCmd(cmdBody(cmd)) {
 		return true
 	}
-	l, ok := hamlibLine(cmd)
-	if ok && strings.HasPrefix(l, "+l ") {
-		d.mu.Lock()
-		ok = !d.off[l[3:]]
-		d.mu.Unlock()
-	}
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	_, ok := d.lines(cmd)
 	return ok
+}
+
+// lines (pod d.mu): polecenie → linie rigctld; false = radio tego nie ma albo odrzuciło już taki odczyt.
+func (d *hamlibDrv) lines(cmd string) (string, bool) {
+	f := hamlibNow.Load()
+	l, ok := hamlibLine(cmd)
+	if !ok {
+		l, ok = d.more.line(cmdBody(cmd), f)
+	} else if n := strings.Fields(l); f != nil && len(n) > 1 && (n[1] == "AF" || n[1] == "RF" || n[1] == "SQL") {
+		ok = f.lv[n[1]]
+	}
+	for _, x := range strings.Split(l, "\n") {
+		ok = ok && !d.off[hamlibReadKey(x)]
+	}
+	return l, ok
+}
+
+// hamlibReadKey: odczyt („+l AF”, „+u NB”, „+i”) → nazwa na liście odczytów wyłączonych ("" = nie odczyt).
+func hamlibReadKey(l string) string {
+	switch {
+	case strings.HasPrefix(l, "+l "):
+		return l[3:]
+	case strings.HasPrefix(l, "+u "):
+		return "func " + l[3:]
+	case l == "+i":
+		return "split_freq"
+	case l == "+j":
+		return "rit"
+	}
+	return ""
 }
 
 func (d *hamlibDrv) Encode(cmd string) ([]byte, error) {
@@ -168,13 +201,17 @@ func (d *hamlibDrv) Encode(cmd string) ([]byte, error) {
 		d.slow.sent(strings.Count(l, "\n"))
 		return []byte(l), err
 	}
-	l, ok := hamlibLine(cmd)
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	l, ok := d.lines(cmd)
 	if !ok {
 		return nil, errUnsupported
 	}
-	d.mu.Lock()
-	if strings.HasPrefix(l, "+F ") {
+	if strings.HasPrefix(b, "FA") && len(b) == 11 {
 		d.fm.setFA(uint32(atoiDef(b[2:], 0)))
+	}
+	if s := d.more.sent(b, l, &d.fm); s != "" {
+		d.fm.local = append(d.fm.local, s)
 	}
 	switch b {
 	case "TX1":
@@ -182,8 +219,10 @@ func (d *hamlibDrv) Encode(cmd string) ([]byte, error) {
 	case "TX0":
 		d.keyed, d.offAt = false, time.Now()
 	}
-	d.slow.sent(1)
-	d.mu.Unlock()
+	if l == "" { // tylko zapamiętane w programie
+		return nil, nil
+	}
+	d.slow.sent(1 + strings.Count(l, "\n"))
 	return []byte(l + "\n"), nil
 }
 
@@ -204,6 +243,7 @@ func (d *hamlibDrv) Decode(in []byte, emit func(string)) {
 		if s := d.line(l); s != "" {
 			out = append(out, s)
 		}
+		out, d.extra = append(out, d.extra...), nil
 	}
 	if len(d.acc) > 4096 { // śmieci bez końca linii
 		d.acc = nil
@@ -225,10 +265,15 @@ func (d *hamlibDrv) line(l string) string {
 		d.hdr, d.vals = "", nil
 		d.answered(hdr, code)
 		if code != 0 {
+			d.refused(hdr, code)
 			if s, ok := d.fm.fail(hdr, code); ok {
 				return s
 			}
 			d.fail(hdr, code)
+			return ""
+		}
+		if hdr == "dump_caps:" {
+			d.gotCaps(vals)
 			return ""
 		}
 		if strings.HasPrefix(hdr, "power2mW:") { // moc maksymalna radia w mW (1–2000 W, inaczej zostaje 100 W)
@@ -240,12 +285,18 @@ func (d *hamlibDrv) line(l string) string {
 			}
 			return ""
 		}
+		more, ok := d.more.answer(hdr, vals, hamlibNow.Load(), d.fm.fa)
+		d.extra = append(d.extra, more...)
+		if ok {
+			return ""
+		}
 		if s, ok := d.fm.answer(hdr, vals); ok {
 			return s
 		}
 		s := hamlibAnswer(hdr, vals, d.keyed || time.Since(d.offAt) < 3*time.Second)
 		if strings.HasPrefix(s, "FA") {
 			d.fm.readFA(uint32(atoiDef(s[2:], 0)))
+			d.more.sawFA(uint32(atoiDef(s[2:], 0)))
 		}
 		return s
 	}
@@ -253,7 +304,7 @@ func (d *hamlibDrv) line(l string) string {
 		d.hdr = l
 		return ""
 	}
-	if i := strings.LastIndex(l, ": "); i >= 0 {
+	if i := strings.LastIndex(l, ": "); i >= 0 && d.hdr != "dump_caps:" {
 		l = l[i+2:]
 	}
 	d.vals = append(d.vals, strings.TrimSpace(l))
@@ -268,8 +319,8 @@ func (d *hamlibDrv) fail(hdr string, code int) {
 		go hamlibNotify("hl_ptt_err", strconv.Itoa(code))
 		return
 	}
-	lv, isLevel := strings.CutPrefix(hdr, "get_level: ")
-	if !isLevel || (code != -1 && code != -4 && code != -11) {
+	lv := hamlibAnsKey(hdr)
+	if lv == "" || (code != -1 && code != -4 && code != -11) {
 		diagf("Hamlib: %s → RPRT %d", hdr, code)
 		return
 	}
@@ -278,7 +329,7 @@ func (d *hamlibDrv) fail(hdr string, code int) {
 	}
 	if !d.off[lv] {
 		d.off[lv] = true
-		log.Printf("Hamlib: radio nie podaje poziomu %s (RPRT %d) – pomijam ten odczyt", lv, code)
+		log.Printf("Hamlib: radio nie podaje %s (RPRT %d) – pomijam ten odczyt", lv, code)
 	}
 }
 

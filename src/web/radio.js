@@ -23,7 +23,7 @@ Object.assign(T.pl,{openExe:"📁 Otwórz folder programu",rxSelTip:"FTDX101D / 
  ioIF:"Wyjście IF: ",ioRF:"Wyjście w.cz.: ",
  rdHamlib:"Inne radio (Hamlib)",hlMode:"Połączenie z rigctld",hlLocal:"własny rigctld (uruchamia sTRXdr)",hlExt:"zewnętrzny rigctld (host:port)",hlDl:"Pobierz Hamlib",
  hlModel:"Model radia (Hamlib)",hlFindPh:"szukaj…",hlPort:"Port COM / prędkość",hlPortPh:"COM3",hlPtt:"PTT (nadawanie)",hlPttCat:"przez CAT",hlPttPh:"port jak CAT",hlPttH:"Dla radiów bez PTT przez CAT (np. IC-725): wybierz tę samą linię, RTS albo DTR, która działa w WSJT-X. Puste pole portu = ten sam port co CAT. Pierwszą próbę zrób na sztucznym obciążeniu i małej mocy.",hlBaudDef:"domyślna modelu",hlDir:"Folder z rigctld (opcjonalnie)",hlDirPh:"C:\Hamlib\bin",
- hlHost:"Serwer rigctld",hlH:"Hamlib obsługuje kilkaset transceiverów: częstotliwość VFO A, emisja, PTT, moc i S-metr. Widma z radia przez Hamlib nie ma – wodospad z SDR, sweep albo bez widma. rigctld działa tylko przy tym profilu i jest zamykany razem z połączeniem.",
+ hlHost:"Serwer rigctld",hlH:"Hamlib obsługuje kilkaset transceiverów: częstotliwość, emisja, PTT, moc i S-metr, a także NB, DNR, DNF, przedwzmacniacz, tłumik, AGC, SPLIT i inne – jeśli zna je Twoje radio (reszta przycisków jest wyszarzona). Widma z radia przez Hamlib nie ma – wodospad z SDR, sweep albo bez widma. rigctld działa tylko przy tym profilu i jest zamykany razem z połączeniem.",
  catHintHL:"Hamlib: model radia, port COM i prędkość ustawiasz w Ustawienia → Radio (pola portu powyżej są dla transceiverów natywnych). Połącz CAT uruchamia rigctld albo łączy z zewnętrznym rigctld.",
  hlBinOk:"rigctld: ",hlBinNo:"Brak rigctld – pobierz Hamlib (ok. 3 MB, oficjalne wydanie) albo wskaż folder z rigctld.",hlBinNoOs:"Brak rigctld w PATH – zainstaluj Hamlib z pakietów systemu.",
  hlDling:"Pobieranie",hlDlErr:"Hamlib – błąd pobierania: ",hlDlOk:"Hamlib pobrany – rigctld gotowy.",hlPick:"— wybierz model —",hlNoList:"(lista modeli po pobraniu Hamlib – albo wpisz numer)",
@@ -50,7 +50,7 @@ Object.assign(T.en,{openExe:"📁 Open program folder",rxSelTip:"FTDX101D / IC-7
  ioIF:"IF output: ",ioRF:"RF output: ",
  rdHamlib:"Other radio (Hamlib)",hlMode:"rigctld connection",hlLocal:"own rigctld (started by sTRXdr)",hlExt:"external rigctld (host:port)",hlDl:"Download Hamlib",
  hlModel:"Radio model (Hamlib)",hlFindPh:"search…",hlPort:"COM port / speed",hlPortPh:"COM3",hlPtt:"PTT (transmit)",hlPttCat:"via CAT",hlPttPh:"same port as CAT",hlPttH:"For radios without PTT via CAT (e.g. IC-725): choose the same line, RTS or DTR, that works in WSJT-X. Empty port field = the same port as CAT. Make the first test into a dummy load at low power.",hlBaudDef:"model default",hlDir:"rigctld folder (optional)",hlDirPh:"C:\Hamlib\bin",
- hlHost:"rigctld server",hlH:"Hamlib supports hundreds of transceivers: VFO A frequency, mode, PTT, power and S-meter. Hamlib provides no radio spectrum – use an external SDR, the S-meter sweep or no spectrum. rigctld runs only with this profile and is closed together with the connection.",
+ hlHost:"rigctld server",hlH:"Hamlib supports hundreds of transceivers: frequency, mode, PTT, power and S-meter, plus NB, DNR, DNF, preamp, attenuator, AGC, SPLIT and more if your radio supports them (other buttons are greyed out). Hamlib provides no radio spectrum – use an external SDR, the S-meter sweep or no spectrum. rigctld runs only with this profile and is closed together with the connection.",
  catHintHL:"Hamlib: the radio model, COM port and speed are set in Settings → Radio (the port fields above are for native radios). Connect CAT starts rigctld or connects to an external rigctld.",
  hlBinOk:"rigctld: ",hlBinNo:"rigctld not found – download Hamlib (about 3 MB, official release) or point to a folder with rigctld.",hlBinNoOs:"rigctld not found in PATH – install Hamlib from your system packages.",
  hlDling:"Downloading",hlDlErr:"Hamlib – download error: ",hlDlOk:"Hamlib downloaded – rigctld ready.",hlPick:"— choose a model —",hlNoList:"(model list after downloading Hamlib – or type the number)",
@@ -69,16 +69,17 @@ function applyRadio(r){if(!r||!r.caps)return;window.RADIO=r;const c=r.caps,h=c.h
   // tabele szerokości (indeks SH/1A 03 → Hz)
   if(c.ssbw&&c.ssbw.length){SSBW=c.ssbw.map((w,i)=>i===0&&c.proto==="yaesu"?"(def)":w);CWW=c.cww.map((w,i)=>i===0&&c.proto==="yaesu"?"(def)":w);widthMd=""}
   // ATT/PRE wg radia
-  const raS=$("raSeg");if(raS&&raS.children.length!==c.att.length)rebuildSeg("raSeg",c.att.map(t=>t==="OFF"?(D().off||"OFF"):t.replace(" dB","")));
+  const raS=$("raSeg");if(raS&&[...raS.children].slice(1).map(b=>b.textContent).join()!==c.att.slice(1).map(t=>t.replace(" dB","")).join())rebuildSeg("raSeg",c.att.map(t=>t==="OFF"?(D().off||"OFF"):t.replace(" dB","")));
   const paS=$("paSeg");if(paS&&paS.children.length!==c.pre.length||paS&&paS.firstChild&&paS.firstChild.textContent!==(c.pre[0]==="OFF"?(D().off||"OFF"):c.pre[0]))rebuildSeg("paSeg",c.pre.map(t=>t==="OFF"?(D().off||"OFF"):t));
   // AGC
   document.querySelectorAll("#gtSeg button").forEach(b=>show(b,(c.agc||[]).includes(+b.dataset.v)));
   // FINE/FAST
   document.querySelectorAll("#fnSeg button").forEach(b=>show(b,h.fine!==false&&(b.dataset.v!=="2"||h.fast!==false)));
   show($("fnSeg"),h.fine!==false);
+  hamlibDim(id==="hamlib"?h:null,c);
   // SHIFT, NAR, CONTOUR/APF, AMC, P-EQ, span/tryb widma, BK delay
   const is=$("ifShift");if(is){show(is.parentElement,h.shift!==false);const l=is.parentElement.previousElementSibling;if(l&&l.classList.contains("lbl"))show(l,h.shift!==false)}
-  show($("xNA"),h.nar!==false);show($("xNL"),h.nbLevel!==false);show($("xRL"),h.dnrLevel!==false);
+  show($("xNA"),h.nar!==false);show($("xNL"),h.nbLevel!==false);show($("xRL"),h.dnrLevel!==false);show($("xDnrL")&&$("xDnrL").parentElement,h.dnrLevel!==false);
   show($("d-co"),h.contour!==false);
   hideRow("xAo2",h.amc!==false,".vrow");hideRow("xAo",h.amc!==false,".arow");
   hideRow("xEqOn",h.eq!==false,".arow");show($("txEqCv"),h.eq!==false);show($("txEq"),h.eq!==false);
@@ -94,6 +95,10 @@ function applyRadio(r){if(!r||!r.caps)return;window.RADIO=r;const c=r.caps,h=c.h
   {const v=r.rxSub&&(id==="ftdx101d"||id==="ic7610")?"sub":"main";document.querySelectorAll("#rxSelSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));rxSubMark(v)}
   fillForm(r);formVis()}
 window.applyRadio=applyRadio;
+// Hamlib: przyciski funkcji, których wybrane radio nie ma, są wyszarzone (h=null: inne radia – wszystko czynne)
+const HL_DIM={xNB:"nb",xNR:"dnr",xDnr:"dnr",xBC:"dnf",xST:"split",xSV:"swap",xAB:"copy",atuBtn:"atu",tuneBtn:"tune",xMg:"mic",xMg2:"mic",xPl:"proc",xPl2:"proc"};
+function hamlibDim(h,c){for(const id in HL_DIM){const e=$(id);if(e)e.disabled=!!h&&!h[HL_DIM[id]]}
+  for(const [id,n] of [["paSeg",c.pre.length],["raSeg",c.att.length]])for(const b of $(id).children)b.disabled=!!h&&n<2}
 // 3.1.2 (zgłoszenie IK3CHK): przy SUB widać, czym steruje program – klasa body.rxsub (v1.css: znaczek „SUB” w Odbiorniku, ramka ATT/IPO)
 function rxSubMark(v){document.body.classList.toggle("rxsub",v==="sub")}
 $("rxSelSeg")&&$("rxSelSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;send({cmd:"rxSel",value:b.dataset.v});document.querySelectorAll("#rxSelSeg button").forEach(x=>x.classList.toggle("on",x===b));rxSubMark(b.dataset.v)});

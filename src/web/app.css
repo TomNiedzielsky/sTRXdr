@@ -28,7 +28,7 @@ header{background:var(--panel);border:1px solid var(--line);border-radius:8px;pa
 .seg button,.btn{background:var(--btn);color:var(--txt);border:0;padding:4px 9px;font:inherit;font-size:12px;cursor:pointer;font-weight:600}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button.on{background:var(--btnon);color:var(--amber);box-shadow:inset 0 -2px 0 var(--amber)}
-.seg button:disabled{opacity:.4;cursor:default}
+.seg button:disabled,.btn.tog:disabled,#xSV:disabled,#xAB:disabled,#tuneBtn:disabled,.chk input:disabled+b,input[type=range]:disabled{opacity:.4;cursor:default}
 .btn{border:1px solid var(--line);border-radius:6px}.btn.sm{padding:3px 8px}
 .btn:hover,.seg button:hover{filter:brightness(1.25)}
 .btn.warn{border-color:var(--amber);color:var(--amber)}

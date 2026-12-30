@@ -478,7 +478,7 @@ function stepFrom(st,n){const v=curVfo();if(v%st===0)return v+n*st;return n>0?Ma
 function tuneSrc(){try{return (new Error().stack||"").split("\n").slice(3,6).map(l=>l.trim().replace(/^at /,"").replace(/\(.*[\\\/]/,"(")).join(" < ").slice(0,160)}catch(e){return ""}}
 function tuneTo(hz,exact){
   if(!canTune()){showToast(L().cat_needed,true);return}
-  hz=Math.round(hz); if(hz<30000||hz>75000000)return;
+  hz=Math.round(hz); if(hz<30000||hz>vfoTop(window.RADIO&&RADIO.caps&&RADIO.caps.id))return;
   lastTuneHz=hz; lastTuneT=performance.now(); tunePend=hz; tuneSrcLast=tuneSrc();
   if(!tuneTimer)tuneTimer=setTimeout(tuneFlush,35);
 }
