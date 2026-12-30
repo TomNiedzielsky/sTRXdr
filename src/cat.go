@@ -100,6 +100,7 @@ type Cat struct {
 	ansAt    map[string]time.Time
 	setAt    map[string]time.Time // 1.1.0: kiedy program ostatnio USTAWIŁ dany parametr (stary odczyt nie cofa nowej wartości)
 	mdAt     time.Time            // ostatni odczyt MD0 (IF nie nadpisuje innego trybu)
+	pcAt     time.Time            // ostatni odczyt mocy (PC)
 	drv      Driver               // sTRXdr: sterownik wybranego radia (radio.go)
 	swrN     int                  // 2.2.0 (E5): liczba odczytów RM6 (świeżość pomiaru w sweepie SWR)
 	userGen  uint64               // 3.0.3: licznik strojeń programu/użytkownika (sweep S-metrem nie nadpisuje nowej częstotliwości)
@@ -214,6 +215,7 @@ func (c *Cat) attach(p serial.Port, port string, baud, stopBits int, rts, modem 
 	p.SetReadTimeout(100 * time.Millisecond)
 	drv := curDriver()
 	drv.Reset()
+	modeEntered.Store(false) // moduł zapisany do tej chwili = ślad po poprzednim połączeniu albo awarii
 	c.mu.Lock()
 	c.drv = drv
 	c.port = p
@@ -924,6 +926,7 @@ func (c *Cat) handle(s string) {
 		}
 	case strings.HasPrefix(s, "PC") && len(s) == 5:
 		c.st.Power = atoiDef(s[2:5], -1)
+		c.pcAt = time.Now()
 	case strings.HasPrefix(s, "RI0") && len(s) == 10: // P2 Hi-SWR, P3 rec/play, P4 0 RX 1 TX 2 INHIBIT – str. 19
 		c.st.HiSWR = s[3] == '1'
 		c.st.Inhibit = s[5] == '2'

@@ -307,6 +307,7 @@ func ModeEnter(mode string) error {
 		putFA(saved, at)
 		keepRealPL(saved)
 		setConfig(func(c *Config) { c.Modes.Active, c.Modes.Saved = mode, saved })
+		modeEntered.Store(true)
 		n := cat.Restore(conf)
 		markPlan(applyPlan(mode, at))
 		if mode == "fm" { // OS/CN/CT/EX010318 odczytujemy już w FM (OS działa tylko w FM), przed ustawieniem z panelu
@@ -513,8 +514,17 @@ func modeExitLocked() {
 // modeExitAll: przy zamykaniu programu.
 func modeExitAll() { ModeExit() }
 
+// modeEntered: moduł włączono już po bieżącym połączeniu z radiem. Kopia ustawień po połączeniu trwa kilka sekund;
+// moduł włączony w tym czasie nie jest śladem po awarii i nie wolno go wycofać (radio wracało z DATA na SSB).
+var modeEntered atomic.Bool
+
 // modeRecoverOnConnect: program padł w trybie – po połączeniu CAT przywróć ustawienia.
 func modeRecoverOnConnect() {
+	modeMu.Lock()
+	defer modeMu.Unlock()
+	if modeEntered.Load() {
+		return
+	}
 	c := getConfig()
 	if c.Modes.Active != "" && len(c.Modes.Saved) > 0 {
 		log.Printf("poprzednio program zakończył się w trybie %s – przywracam ustawienia radia", c.Modes.Active)

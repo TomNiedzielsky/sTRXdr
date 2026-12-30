@@ -593,3 +593,27 @@ func TestHamlibRealRigctld(t *testing.T) {
 		t.Fatalf("lista modeli: %d, FT-710 1049: %v", len(m), found)
 	}
 }
+
+// Moduł włączony od razu po połączeniu i drugi zaraz po pierwszym: program ma zapamiętać emisję i moc odczytane
+// z radia w tej chwili, a nie poprzednie (radio zostawało w DATA i na mocy modułu).
+func TestHamlibModuleSavesFreshState(t *testing.T) {
+	m := newMockRig(14074000)
+	useRadio(t, "hamlib", HamlibConf{Mode: "external", Host: "127.0.0.1", TCPPort: mockListen(t, m)})
+	if err := cat.ConnectHamlib(getConfig().Radio.Hamlib); err != nil {
+		t.Fatal(err)
+	}
+	hlWait(t, "odczyt FA/MD", 3*time.Second, func() bool { s := cat.State(); return s.FA == 14074000 && s.MD == "2" })
+	for _, mode := range []string{"ft8", "ft4"} {
+		if err := ModeEnter(mode); err != nil {
+			t.Fatal(err)
+		}
+		if s := getConfig().Modes.Saved; s["MD0"] != "MD02" || s["PC"] != "PC100" {
+			t.Errorf("%s: zapamiętano MD0=%q PC=%q, chcę MD02 i PC100", mode, s["MD0"], s["PC"])
+		}
+		hlWait(t, mode+": DATA i 40 W", 3*time.Second, func() bool { _, md, _, p := m.get(); return md == "PKTUSB" && p == 0.4 })
+		ModeExit()
+		if _, md, _, p := m.get(); md != "USB" || p != 1 {
+			t.Errorf("%s: po wyłączeniu %s, moc %.1f, chcę USB i 1.0", mode, md, p)
+		}
+	}
+}

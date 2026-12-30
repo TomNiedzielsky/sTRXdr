@@ -62,7 +62,7 @@ wersja na telefon w `src/web/m/`. Serwer na 127.0.0.1:8712, okno to Chrome w try
 | Zestawy audio *.sTRXdr (3.2.0: eksport/import/folder, tylko `P.dsp`) | `zestawy.go` (`/api/zestawy/…`), UI `web/zestawy.js`; testy `zestawy_test.go`, `testdata/zestawy_test.js` |
 | Otwieranie folderów 📁 (na Windows okno na wierzch) | `openfolder.go`, `openfolder_windows.go`; test `openfolder_test.go` |
 | Tryby radia (CW/FT8 wejście-wyjście) | `modes.go` |
-| FT8 | `ft8engine.go`, `ntp.go`, pakiet `ft8/` (C: ft8_lib; druga runda z odejmowaniem `ft8/subtract.go`; bramka „nie zepsuć” `ft8/ft8gate_test.go`) |
+| FT8 | `ft8engine.go`, `ntp.go`, pakiet `ft8/` (C: ft8_lib; druga runda z odejmowaniem `ft8/subtract.go`; bramka „nie zepsuć” `ft8/ft8gate_test.go`); próba FT8 i FT4 od CQ do końca nadawania na każdym modelu (udawane radia): `FT_RADIA=1`, `ftallradios_test.go` |
 | FT4 (3.2.0: osobna zakładka EMISJE, ten sam silnik co FT8, sloty 7,5 s) | `ftproto.go` (protokół FT8/FT4, sloty), `ft8/ft4.go` (dekoder/nadajnik); UI `web/ft4tab.js` (treść panelu FT8 przenoszona do `#pane-ft4`); testy `ft8/ft4_test.go`, `ft4_timeline_test.go`, `testdata/ft4tab_test.js` |
 | PSKR – kto mnie słyszy (3.2.0: PSK Reporter + RBN, zakładka obok DX) | `pskr.go` (polecenia `pskrGet`/`pskrCfg`, `Config.Pskr`); UI `web/pskr.js`; testy `pskr_test.go`, `testdata/pskr_test.js` |
 | CW | pakiet `cw/` (wyjście ze zbyt wolnego tempa `tempo.go`, granica liter i spacji wg nadawcy `letter.go`; bramka „nie zepsuć” `cwregr_test.go`), `cwdtr.go`, `cwchat.go`; UI `web/cwqso.js`, `web/cwtip.js`, podpowiedź znaku z klastra `web/cwspot.js` (test `testdata/cwspot_test.js`), podział czatu na wypowiedzi i nadawca (ton/tempo/naprzemienność) `web/cwturns.js` (test `testdata/cwturns_test.js`) |

@@ -142,3 +142,33 @@ func TestCWDuringBackup(t *testing.T) {
 		}
 	}
 }
+
+// Moduł włączony w pierwszych sekundach po połączeniu (trwa kopia ustawień) to nie ślad po awarii: ma zostać włączony,
+// a radio w DATA. Ustawienia, które zostały po awarii programu, nadal wracają po połączeniu.
+func TestModeEnteredDuringBackupStays(t *testing.T) {
+	r := startRadio101(t)
+	if err := ModeEnter("ft8"); err != nil {
+		t.Fatal(err)
+	}
+	defer ModeExit()
+	n := len(r.sent())
+	modeRecoverOnConnect() // tak woła go koniec kopii ustawień
+	if a := getConfig().Modes.Active; a != "ft8" {
+		t.Errorf("moduł FT8 wyłączył się sam po połączeniu (aktywny: %q)", a)
+	}
+	if got := r.sent()[n:]; slices.Contains(got, "MD02;") {
+		t.Errorf("radio cofnięte z DATA na USB: %v", got)
+	}
+}
+
+func TestModeLeftAfterCrashIsRestored(t *testing.T) {
+	old := getConfig().Modes
+	t.Cleanup(func() { setConfig(func(c *Config) { c.Modes = old }) })
+	setConfig(func(c *Config) { switchRadio(c, "ftdx101d") })
+	setConfig(func(c *Config) { c.Modes.Active, c.Modes.Saved = "ft8", map[string]string{"MD0": "MD02"} })
+	r := startRadio101(t)
+	modeRecoverOnConnect()
+	if a := getConfig().Modes.Active; a != "" || !slices.Contains(r.sent(), "MD02;") {
+		t.Errorf("po awarii: aktywny %q, ramki %v", a, r.sent())
+	}
+}
