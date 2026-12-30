@@ -462,13 +462,13 @@ function cwTurnNew(tone){cwTurnEnd();cwLive=cwBubble("rx live","",fmtHM(new Date
 function cwTurnEnd(){if(!cwLive)return;cwLive.classList.remove("live");const w=cwLive._w;
   if(w&&w.from){if(!w.guess)cwProfAdd(cwProf,w.from,cwLive._tone,cwLive._wpm);cwLastTurn={k:"rx",from:w.from,to:w.to}}cwLive=null}
 // kto nadaje w okienku: z treści („X DE Y”, CQ), a bez tego – zgadywany (naprzemienność + profil tonu/tempa)
-function cwTurnUpd(b){const my=myCall()||"";b._t=cwApart(b._t,cwPartner(),my);let w=cwWho(b._t,my);const pv=b._prev;
+function cwTurnUpd(b){const my=myCall()||"";b._t=cwApart(b._t,cwPartner(),my);const txt=cwFixUpd(b,my);let w=cwWho(b._f,my);const pv=b._prev;
   if(!w.from){const g=cwGuess(cwProf,pv,cwPartner(),{tone:b._tone,wpm:b._wpm},my);if(g)w={from:g,to:"",guess:true}}
   if(w.from&&!w.to&&pv)w.to=pv.k==="tx"?my:(pv.from&&pv.from!==w.from?pv.from:"");
   b._w=w;if(b._e){b._e.t=b._t;b._e.fr=w.from||"";b._e.to=w.to||"";b._e.g=!!w.guess;cwChatSave()}
   if(w.from)b.style.setProperty("--h",cwHue(w.from));
   b.classList.toggle("dx",!!w.from&&w.from===cwPartner());b.classList.toggle("tome",!!my&&w.to===my);
-  b.innerHTML=cwWhoHtml(w)+cwFmt(b._t)+cwSpotHtml(b)+`<small>${fmtHM(new Date())} UTC${b._wpm?" · "+b._wpm+" WPM":""}${b._tone?" · "+b._tone+" Hz":""}</small>`}
+  b.innerHTML=cwWhoHtml(w)+txt+cwSpotHtml(b)+`<small>${fmtHM(new Date())} UTC${b._wpm?" · "+b._wpm+" WPM":""}${b._tone?" · "+b._tone+" Hz":""}</small>`}
 function cwWhoHtml(w){const l=cwWhoLabel(w);return l?`<div class="cwwho" style="--h:${cwHue(w.from)}">${esc(l)}</div>`:""}
 function cwHintsRender(t){if(P.cwHintsOn===false){$("cwHint").innerHTML="";return}const me=myCall()||"",dx=cwDx||"";const h=[];
   t=t||"";if(/CQ/.test(t)&&dx)h.push(`${dx} DE ${me} K`);
