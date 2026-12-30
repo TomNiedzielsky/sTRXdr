@@ -8,7 +8,7 @@ const el = () => { let t = "", h = "", n; return { classList: { toggle() {} }, d
   get textContent() { return t }, set textContent(v) { writes++; t = String(v) }, get innerHTML() { return h }, set innerHTML(v) { writes++; h = v } } };
 const $ = (id) => els[id] = els[id] || el();
 let cat = { connected: true, fa: 14200000, md: "2" };
-const upd = new Function("$", "getCat", `const P={zoom:1},KAX=.93,CATMD={2:"USB"},OPN=["LSB","USB"],vfoHz=(c,v)=>c&&c.fa||v,fmtVFO=h=>String(h),fmtMHz=(h,d)=>(h/1e6).toFixed(d),L=()=>({txNote:"tx",approx:"ok",diag:"d"});
+const upd = new Function("$", "getCat", `const P={zoom:1},KAX=.93,CATMD={2:"USB"},OPN=["LSB","USB"],vfoHz=(c,v)=>c&&c.fa||v,fmtVFO=h=>String(h),vfoText=(id,h)=>fmtVFO(h),fmtMHz=(h,d)=>(h/1e6).toFixed(d),L=()=>({txNote:"tx",approx:"ok",diag:"d"});
   return (f,tx)=>{const catState=getCat();${k > 0 && k < i ? src.slice(k, i) : ""}${src.slice(i, j)};updInfo(f,tx)}`)($, () => cat);
 const f = { vfoA: 14200000, op: 1, start: 14150000, end: 14250000, code: "4", r27: 0, fam: 0 };
 upd(f, false); assert.ok(writes > 5);
