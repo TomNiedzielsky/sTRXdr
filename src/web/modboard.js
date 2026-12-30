@@ -24,7 +24,7 @@ else if(!MODV)window.addEventListener("DOMContentLoaded",()=>{
   const refresh=id=>{if(id==="log"&&typeof loadLog==="function")loadLog();if(id==="qmb"&&typeof renderQMB==="function")renderQMB();
     if(id==="tx"&&typeof renderEqFromX==="function"){renderEqFromX(X());eqUI();drawSwr()}
     if(id==="ft8"||id==="ft4")send({cmd:"ft8State"});if(id==="sstv")send({cmd:"sstvList"});if(id==="winlink"&&typeof wlTick==="function")wlTick().then(wlLoadBox)};
-  let cur=[],curP=[];
+  let cur=[],curP=[],was="";
   const firstFree=()=>[...document.querySelectorAll("#sideTabs>button")].find(x=>x.dataset.v&&!x.classList.contains("bdHid")&&!x.classList.contains("modHid"));
   const place=list=>{ // układa tablicę według listy; reszta paneli wraca do prawego panelu
     for(const id of curP){const p=$("pane-"+id);if(p)side.insertBefore(p,$("modPhSide"))} // najpierw wszystkie z powrotem
@@ -41,11 +41,12 @@ else if(!MODV)window.addEventListener("DOMContentLoaded",()=>{
       const b=tabBtn(m);if(b)b.classList.add("bdHid");
       if(P.side===id||(m==="em"&&BOARD_EMS.includes(P.side))){const f=firstFree();if(f)f.click()}
       if(!curP.includes(id))refresh(id)}
-    cur=list;curP=placed;ph.classList.toggle("hasBoard",list.length>0);
+    cur=list;curP=placed;if(was==="hid"){P.board=list;save()} // ukryte widmo: układ zostaje po ponownym uruchomieniu
+    ph.classList.toggle("hasBoard",list.length>0);
     bar.innerHTML='<span class="lbl">'+esc(lx("bdHint"))+"</span>";
     for(const m of BOARD_TABS){if(tabBtn(m)&&tabBtn(m).classList.contains("modHid"))continue; // zakładka w osobnym oknie
       const b=document.createElement("button");b.className="btn sm"+(list.includes(m)?" on":"");b.textContent=name(m);b.onclick=()=>place(boardNext(cur,m));bar.appendChild(b)}};
-  // widmo odczepione → pusta tablica z przyciskami; widmo wraca → zakładki wracają do prawego panelu
-  let was=false;new MutationObserver(()=>{const out=document.body.classList.contains("specOut");if(out!==was){was=out;place([])}})
-    .observe(document.body,{attributes:true,attributeFilter:["class"]});
+  // widmo odczepione → pusta tablica z przyciskami; „Ukryj widmo” → zapamiętany układ (spechide.js); widmo wraca → zakładki do prawego panelu
+  const upd=()=>{const now=boardState(document.body.classList);if(now!==was){was=now;place(boardStart(now,P.board,BOARD_TABS))}};
+  new MutationObserver(upd).observe(document.body,{attributes:true,attributeFilter:["class"]});upd();
 });

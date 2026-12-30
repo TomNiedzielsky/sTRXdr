@@ -133,7 +133,7 @@ function modChild(bc){
 
 // ---------- główne okno ----------
 function modMain(bc){
-  const ph=document.createElement("div");ph.id="modPh";ph.innerHTML='<b data-i="modPh"></b><button class="btn" data-i="modBack"></button>';
+  const ph=document.createElement("div");ph.id="modPh";ph.innerHTML='<b data-i="modPh"></b><b class="hidT" data-i="specHidT"></b><button class="btn" data-i="modBack"></button>';
   document.querySelector("main").appendChild(ph);
   const phS=document.createElement("div");phS.id="modPhSide";phS.innerHTML="<b></b>";$("side").appendChild(phS);
   const M={}; // mod → {win, seen, pos, st}
@@ -155,7 +155,7 @@ function modMain(bc){
       if(!on&&b)b.click()} // wraca na swoje miejsce i od razu widać zakładkę
     mark(m,on);tabUpd()};
   const dock=m=>{bc.postMessage({t:"dock",mod:m});const s=M[m];try{s&&s.win&&s.win.close()}catch(_){}out(m,false)};
-  ph.querySelector("button").onclick=()=>dock("spec");
+  ph.querySelector("button").onclick=()=>isOut("spec")?dock("spec"):specHideSet(false);
   const open=(m,x,y,gw,gh,max)=>{const r=modScreenRect((m==="spec"?document.querySelector("main"):$("side")).getBoundingClientRect(),window,1);
     const w=Math.round(gw||Math.max(r.w,m==="spec"?0:420)),h=Math.round(gh||r.h+40);if(x==null)({x,y}=modBeside(r,w,h,{x:screen.availLeft||0,y:screen.availTop||0,w:screen.availWidth,h:screen.availHeight}));
     if(!gw)modAskScreens(window); // raz: zgoda Chrome na okna na drugim monitorze

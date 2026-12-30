@@ -4,7 +4,8 @@ body.modv{padding:4px}
 body.modv:fullscreen,body.modv :fullscreen{padding:0}
 #modPh{display:none;position:absolute;inset:0;z-index:40;background:var(--panel);border-radius:8px;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted,#9aa)}
 #modPh b{font-size:16px}
-body.specOut #modPh{display:flex}
+body.specOut #modPh,body.specHid #modPh{display:flex}
+#modPh .hidT,body.specHid:not(.specOut) #modPh>b:not(.hidT){display:none}body.specHid:not(.specOut) #modPh:not(.hasBoard)>.hidT{display:inline} /* 3.6.1: „Ukryj widmo” (spechide.js) */
 #modPh.hot{outline:3px dashed var(--green,#2fd07a);outline-offset:-8px;background:color-mix(in srgb,var(--green,#2fd07a) 14%,var(--panel));color:var(--txt)}
 .modbtn{margin-left:2px}
 /* etap 2: zakładka w osobnym oknie (?mod=audio…) i jej miejsce w głównym oknie */
