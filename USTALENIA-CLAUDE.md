@@ -65,7 +65,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
 - **STAN 30.12: 3.5.8 – WERSJA TESTOWA (Tomek: „Buduj testową 3.5.8”), tylko Windows, bez publikacji:** 3.5.7 + punkty 36–40 listy „DO 3.6” + poprawka widma IC-7300 (zgłoszenie Bogdana).
-  **ZBUDOWANA, pełne testy i `-race` W TOKU, jeszcze nieprzekazana Tomkowi.** Potem: Bogdan (IC-7300: sTRXdr z widmem, zamknąć, JTDX bez wyłączania radia, 3–4 razy), Tomek (FT-710); po OK obu → publiczna 3.6.0.
+  **ZBUDOWANA, pełne testy i `-race` OK, czekamy na próby.** Instalator u Tomka w `5. Wersje testowe\3.5.8` i na Dysku `sTRXdr/Wersje testowe/3.5.8`. Próby: Bogdan (IC-7300: sTRXdr z widmem, zamknąć, JTDX bez wyłączania radia, 3–4 razy), Tomek (FT-710); po OK obu → publiczna 3.6.0.
 - **3.5.7 – WERSJA TESTOWA (Tomek: „zbuduj 3.5.7 z wyborem emisji”), tylko Windows, bez publikacji:** 3.5.6 + punkt 35 listy „DO 3.6”.
   **ZBUDOWANA, pełne testy i `-race` OK, czekamy na próby Tomka.** Instalator u Tomka w `5. Wersje testowe\3.5.7` i na Dysku `sTRXdr/Wersje testowe/3.5.7`. Zastępuje 3.5.6 (próby z listy 3.5.6 robić na niej). **29.12: Tomek wysłał 3.5.7 testerom** (m.in. Radio Fanatyk SQ8MSM, FT-710; reszty nie podał); zbierać uwagi, zgłoszenia od nich dotyczą tej wersji.
 - **3.5.6 – WERSJA TESTOWA („budujemy”), tylko Windows, bez publikacji:** 3.5.5 + punkty 31–34 listy „DO 3.6” (łapka nad VFO-A, powiadomienie od razu po dodaniu znaku, strojenie przytrzymaniem na widmie, lista DX bez widma).
