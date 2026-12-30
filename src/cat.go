@@ -293,7 +293,7 @@ func (c *Cat) Disconnect() {
 			log.Printf("CAT: TX0; przed rozłączeniem")
 		}
 		if scopeOff != nil {
-			p.Write(scopeOff)
+			sendScopeOff(p, scopeOff)
 		}
 		p.Close()
 	}()
