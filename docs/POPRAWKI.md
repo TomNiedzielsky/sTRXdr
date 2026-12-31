@@ -17,11 +17,12 @@ Nic (wydania jeszcze nie założono).
 - Polowanie: dawne wyprawy bez numeru DXCC (Bogdan)
 - FT-710: obraz w FIX stoi przy nadawaniu; suwak „Poziom nadawania” ręcznie; wodospad FT8/FT4 na dużym miejscu (Tomek)
 - FT-991A przez Hamlib: „wskaźniki reagują” (Leszek; nie napisał które)
+- Płynniejszy wodospad na IC-7610: „teraz wodospad tak nie skacze” (Jerzy SP7ISV 31.12, wieczorem)
 
 **B. Jest w 3.6.6, czekamy na potwierdzenie**
 - Tablica zakładek nie zasłania Ustawień (Łukasz SP7LK)
 - Przyciski Hamlib: NB, DNR, AMP, ATT, AGC, SPLIT itd. (Leszek: „fajnie to działa”, bez listy przycisków)
-- Płynny znacznik VFO w FIX i płynniejszy wodospad na Icomach; pasmo filtra na wodospadzie (Jerzy IC-7610, Bogdan IC-7300)
+- Płynny znacznik VFO w FIX i pasmo filtra na wodospadzie (Jerzy IC-7610, Bogdan IC-7300); płynniejszy wodospad na IC-7300 (Bogdan)
 
 **C. Zrobione po 3.6.6, nie ma w żadnym instalatorze – wejdzie do następnej wersji**
 - FT8/FT4 nie wraca na częstotliwość przesuniętą o kilkaset Hz (Leszek)
