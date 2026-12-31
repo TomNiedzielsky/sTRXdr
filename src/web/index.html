@@ -108,7 +108,7 @@
     <span class="grp pkpick"><span class="lbl" data-i="lgPk">szczyty</span><span id="pkSw" class="swrow"></span><span class="seg sm" id="pkStyleSeg"><button data-v="line" data-i="pkLine">linia</button><button data-v="dots" data-i="pkDots">kropki</button></span></span>
     <span class="sp"></span>
   </div>
-  <div id="banner"></div>
+  <div id="bannerBox"><div id="banner"></div></div>
   <div id="specWrap"><canvas id="spec"></canvas></div>
   <div id="splitH" class="splitH"></div>
   <div id="wfWrap"><canvas id="wf"></canvas><div id="wfTime" class="mono"></div></div>
@@ -569,6 +569,7 @@
     <div class="form" id="dispForm">
       <label><span data-i="decay">Opada</span><span class="ctl"><input id="pkDecay" size="4"> <span data-i="perSec">jedn./s</span></span></label>
       <label class="chk"><input type="checkbox" id="optPass"> <span data-i="passband">Pokaż pasmo filtra</span></label>
+      <label class="chk"><input type="checkbox" id="optWfPass"> <span data-i="wfPass">Pasmo filtra także na wodospadzie</span></label>
       <label class="chk"><input type="checkbox" id="optPlan"> <span data-i="bandplan">Pokaż plan pasma IARU R1</span></label>
       <label class="chk"><input type="checkbox" id="optCenter"> <span data-i="clickCenter">Kliknięcie ustawia środek filtra (SSB)</span></label>
       <label class="chk"><input type="checkbox" id="optGlow"> <span data-i="glow">Poświata</span></label>
@@ -688,7 +689,7 @@
 <div id="qsoEdit" class="modal"><div class="mbox small"><div class="mhead"><b data-i="qeT">Edycja QSO</b><span class="sp"></span><button class="btn sm" id="qeX">✕</button></div>
   <div class="form qeform">
     <label><span data-i="call">Znak</span><span class="ctl"><input id="qeCall" class="mono" size="12"></span></label>
-    <label><span data-i="qeDate">Data i czas UTC</span><span class="ctl"><input id="qeDate" type="date"> <input id="qeTime" type="time" step="60"></span></label>
+    <label><span data-i="qeDate">Data i czas UTC</span><span class="ctl"><input id="qeDate" type="date"> <input id="qeTime" class="mono" size="5" maxlength="5" inputmode="numeric" placeholder="18:30"></span></label>
     <label><span>MHz</span><span class="ctl"><input id="qeFreq" class="mono" size="10"></span></label>
     <label><span data-i="mode">Emisja</span><span class="ctl"><input id="qeMode" class="mono" size="6"></span></label>
     <label><span>RST S / R</span><span class="ctl"><input id="qeRs" class="mono" size="4"> <input id="qeRr" class="mono" size="4"></span></label>
@@ -740,6 +741,7 @@
 <script src="autoscale.js"></script>
 <script src="opendir.js"></script>
 <script src="txfloor.js"></script>
+<script src="txfix.js"></script>
 <script src="app.js"></script>
 <script src="panel.js"></script>
 <script src="sweepui.js"></script>
@@ -773,6 +775,7 @@
 <script src="spechide.js"></script>
 <script src="hold.js"></script>
 <script src="vfofresh.js"></script>
+<script src="wfsmooth.js"></script>
 <script src="scopeback.js"></script>
 <script src="smwin.js"></script>
 <script src="globewin.js"></script>

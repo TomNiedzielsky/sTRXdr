@@ -636,7 +636,7 @@ The bar above the spectrum (from the left):
 - **PEAK** (OFF / 10 s / Decay / ∞) — the maxima trace (Peak Hold), **Reset**.
 - **Averaging** (OFF, 2, 4, 8, 16, 32) — smooths the chart.
 - **Levels** AUTO / Manual + low/high sliders; **Intensity** — waterfall brightness.
-- **Chart: line / bars** and chart **colour**, waterfall **Palette**, **Waterfall** ×1 / ×2 / ×3 (speed).
+- **Chart: line / bars** and chart **colour**, waterfall **Palette**, **Waterfall** ×1 / ×2 / ×3 (speed). **From the next version after 3.6.1:** when the radio sends its picture slowly (Icom over USB: about 4 times a second), the waterfall scrolls smoothly instead of jumping, and in ⚙ Settings → Appearance you can turn on **Filter passband also on the waterfall**.
 
 On the spectrum: the **red cursor** = the VFO frequency; the **lighter area at the cursor** = the band you are listening to (USB to the right of the cursor, LSB to the left, CW on both sides). **Cluster spots** — callsigns at the top; clicking a spot tunes and puts the callsign in the log. **Holding the left button and moving the mouse sideways** (3.6) = fast tuning: the farther from where you clicked, the faster; right goes up in frequency, left goes down, and releasing the button or returning to the starting point stops it. **Dragging the spectrum with the mouse** = tuning together with the picture (enable in ⚙ Settings → Appearance; it then replaces hold-to-tune). **Hovering** shows the frequency and level.
 

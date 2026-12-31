@@ -6,7 +6,7 @@ off:"WYŁ",reset:"Reset",avg:"Uśrednianie",low:"Małe",high:"Duże",levels:"Poz
 fps:"ramek/s",frames:"ramki",sync:"utraty synchr.",reopens:"ponowne otwarcia",readerr:"błędy odczytu",short:"niepełne odczyty",
 dump:"Zapisz surowe ramki (300)",dumping:"Zapisuję… zostało",saved:"Zapisano:",ro:"Tylko odczyt — program nic nie wysyła do radia.",
 approx:"Tryb CURSOR nieobsługiwany – ustaw FIX lub CENTER (program przełącza radio na CENTER).",fixedNote:"Tryb FIXED: oś z bloku parametrów (niepotwierdzone).",
-txNote:"Radio chyba nadaje — wodospad i Peak Hold wstrzymane.",noconn:"Brak połączenia z programem. Czy okno konsoli „sTRXdr” jest otwarte?",
+noconn:"Brak połączenia z programem. Czy okno konsoli „sTRXdr” jest otwarte?",
 sim:"dane symulowane",rec:"nagranie z pliku",level:"poziom",units:"jedn. radia 0–255",
 st:{"sdr-wrongdriver":"RTL-SDR: zły sterownik (DVB-T)","sdr-nodevice":"RTL-SDR: nie widzę odbiornika","sdr-busy":"RTL-SDR zajęty przez inny program","sdr-bind":"Port rtl_tcp zajęty","sdr-openfail":"rtl_tcp: błąd otwarcia RTL-SDR","sdr-limit":"rtl_tcp zatrzymany","sdr-missing":"Brak dołączonego rtl_tcp","sdr-nohf":"Ten SDR nie odbiera KF",ok:"Odbieram widmo z radia",opened:"FT4222 otwarty, czekam na pierwsze ramki…",replay:"Odtwarzanie zrzutu z pliku",none:"Widmo wyłączone",sweep:"Sweep S-metrem",sdr:"Widmo z SDR",icscope:"Widmo CI-V (IC-7300)",icscope_nodata:"Brak danych widma z IC-7300",
 sync_lost:"Utrata synchronizacji — odzyskuję…",stalled:"Strumień stanął — ponownie otwieram FT4222…",no_frames:"FT4222 otwarty, ale nie przychodzą poprawne ramki",
@@ -18,7 +18,7 @@ off:"OFF",reset:"Reset",avg:"Averaging",low:"Low",high:"High",levels:"Levels",ma
 fps:"frames/s",frames:"frames",sync:"sync losses",reopens:"re-opens",readerr:"read errors",short:"short reads",
 dump:"Save raw frames (300)",dumping:"Saving… left",saved:"Saved:",ro:"Read-only — nothing is sent to the radio.",
 approx:"CURSOR mode not supported – set FIX or CENTER (the program switches the radio to CENTER).",fixedNote:"FIXED mode: axis from the parameter block (unverified).",
-txNote:"Radio seems to be transmitting — waterfall and Peak Hold paused.",noconn:"No connection to the program. Is the “sTRXdr” console window open?",
+noconn:"No connection to the program. Is the “sTRXdr” console window open?",
 sim:"simulated data",rec:"recorded file",level:"level",units:"radio units 0–255",
 st:{"sdr-wrongdriver":"RTL-SDR: wrong driver (DVB-T)","sdr-nodevice":"RTL-SDR: receiver not found","sdr-busy":"RTL-SDR busy (another program)","sdr-bind":"rtl_tcp port busy","sdr-openfail":"rtl_tcp: cannot open RTL-SDR","sdr-limit":"rtl_tcp stopped","sdr-missing":"Bundled rtl_tcp missing","sdr-nohf":"This SDR has no HF",ok:"Receiving the radio scope",opened:"FT4222 opened, waiting for the first frames…",replay:"Replaying a capture file",none:"Scope off",sweep:"S-meter sweep",sdr:"SDR scope",icscope:"CI-V scope (IC-7300)",icscope_nodata:"No scope data from IC-7300",
 sync_lost:"Sync lost — recovering…",stalled:"Stream stalled — re-opening FT4222…",no_frames:"FT4222 opened, but no valid frames arrive",
@@ -193,6 +193,8 @@ function passband(mode){ // [od, do] Hz względem VFO – pojaśnienie zaczyna s
    case "CW-U":case "CW-L":return [-W/2,W/2];case "AM":return [-4500,4500];case "AM-N":return [-3000,3000];case "FM":case "DATA-FM":return [-8000,8000];
    case "FM-N":case "DATA-FM-N":return [-5000,5000];default:return [-1500,1500]}}
 
+function passNow(){return passband(catState&&catState.connected&&catState.md?CATMD[catState.md]:curMode)}
+
 // ---------------- Stan danych ----------------
 const N=850;
 let status=null,lastSource=null,ws=null,connected=false,curMode="";
@@ -202,7 +204,7 @@ const dispA=new Float32Array(N), dispB=new Float32Array(N), disp=new Float32Arra
 let tFrame=0, frameIv=90, haveData=false;
 const peak=new Float32Array(N); let buckets=[]; const peakInf=new Float32Array(N); let lastDecayT=0;
 let view={s0:0,s1:0,v0:0,v1:0,span:0}; // animacja widoku: start od->do, VFO od->do
-let autoLo=70,autoHi=170, floorEst=80; const txFl={}; // stan txQuiet
+let autoLo=70,autoHi=170, floorEst=80; const txFl={}, fixSt={}; // stan txQuiet
 let spots=[], spotNow=Date.now(), maxAge=30, spotRects=[], hlSpot=null;
 let hover=null, lastTuneHz=0, lastTuneT=0, wheelAcc=0, tunePend=null, tuneTimer=0, tuneSrcLast="";
 let catState=null, dragS={on:false,moved:false};
@@ -237,15 +239,17 @@ function drawWF(){
   c.imageSmoothingEnabled=true; c.imageSmoothingQuality="high";
   const rowPx=(+P.wf)*dpr, rows=Math.min(rowsFilled,Math.ceil(ph/rowPx)+1);
   const vs=view.cs, vsp=view.span, padL=SPEC_PADL*dpr, pwW=pw-padL;
+  const up=window.wfSlideNow?wfSlideNow():0; // wfsmooth.js
   let k=0;
   while(k<rows){ // grupuj kolejne wiersze o tym samym starcie/spanie (bez zawijania bufora w grupie)
     const r=(rTop+k)%RH, m=rowMeta[r]; if(!m){k++;continue}
     let n=1;
     while(k+n<rows&&r+n<RH){const m2=rowMeta[r+n];if(!m2||m2.s!==m.s||m2.sp!==m.sp)break;n++}
     const x0=hzToX(m.s,vs,vsp,padL,pw), w=m.sp/vsp*pwW;
-    c.drawImage(ring,0,r,N,n,x0,k*rowPx,w,n*rowPx);
+    c.drawImage(ring,0,r,N,n,x0,k*rowPx-up,w,n*rowPx);
     k+=n;
   }
+  if(window.wfPassDraw)wfPassDraw(c,hz=>hzToX(hz,vs,vsp,padL,pw),ph,dpr);
   // linia VFO i kursor
   if(F){const xv=hzToX(view.cv,vs,vsp,padL,pw); c.strokeStyle="rgba(255,77,61,.55)"; c.lineWidth=1*dpr; c.setLineDash([4*dpr,4*dpr]); c.beginPath(); c.moveTo(xv,0); c.lineTo(xv,ph); c.stroke(); c.setLineDash([])}
   if(hover&&hover.el===wf){c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=dpr;c.beginPath();c.moveTo(hover.x*dpr,0);c.lineTo(hover.x*dpr,ph);c.stroke()}
@@ -275,6 +279,7 @@ function onFrame(buf){
   // percentyle (poziom szumu, maksimum)
   const s=Array.from(f.bins).sort((x,y)=>x-y); const p10=s[85], p50=s[425], mx=s[N-1];
   const txq=txQuiet(txFl,tx||!!(catState&&(catState.tx>0||catState.radioTx)),now); // nadawanie + 0,6 s po nim: poziomy stoją (txfloor.js)
+  if(fixHold(fixSt,F,f,txq,now))return; // FIX: obraz przy nadawaniu stoi (txfix.js)
   if(!txq)floorEst=floorEst*0.9+p50*0.1;
   else window.S3D&&S3D.txKeep(); // AUTO-HOLD trzyma miarkę przez nadawanie
   // obecnie wyświetlana (interpolowana) linia -> punkt startowy nowej interpolacji
@@ -363,8 +368,7 @@ function drawSpec(now){
   if(P.plan){const y0=ph+1;for(const [a,b,k] of PLAN){const x0=xOf(a*1e3),x1=xOf(b*1e3);if(x1<padL||x0>W)continue;c.fillStyle=PLANCOL[k];c.globalAlpha=.75;c.fillRect(Math.max(padL,x0),y0,Math.min(W,x1)-Math.max(padL,x0),planH-2);c.globalAlpha=1;
     if(x1-x0>40){c.fillStyle=CS.light?"#000":"#fff";c.font="8px Consolas,monospace";c.globalAlpha=.8;c.fillText(k,Math.max(padL,x0)+3,y0+planH-2.5);c.globalAlpha=1;c.font="11px Consolas,'DejaVu Sans Mono',monospace"}}}
   // filtr (pasmo przepuszczania)
-  const md=catState&&catState.connected&&catState.md?CATMD[catState.md]:curMode;
-  if(P.pass){const [a,b]=passband(md);const x0=xOf(view.cv+a),x1=xOf(view.cv+b);
+  if(P.pass){const [a,b]=passNow();const x0=xOf(view.cv+a),x1=xOf(view.cv+b);
     const g=c.createLinearGradient(0,0,0,ph);g.addColorStop(0,"rgba(120,200,255,.16)");g.addColorStop(1,"rgba(120,200,255,.05)");
     c.fillStyle=g;c.fillRect(x0,0,x1-x0,ph);c.strokeStyle="rgba(140,210,255,.45)";c.beginPath();c.moveTo(Math.round(x0)+.5,0);c.lineTo(Math.round(x0)+.5,ph);c.moveTo(Math.round(x1)+.5,0);c.lineTo(Math.round(x1)+.5,ph);c.stroke()}
   c.save();c.beginPath();c.rect(padL,0,pw,ph);c.clip();
@@ -661,7 +665,7 @@ function updInfo(f,tx){
   setTxt($("edges"),`${fmtMHz(f.start,3)} – ${fmtMHz(f.end,3)}`);
   setTxt($("preatt"),`${["IPO","AMP1","AMP2","?"][f.r27>>2&3]} / ${["OFF","6 dB","12 dB","18 dB"][f.r27&3]}`);
   // 1.0.6: bez surowego bajtu 27 w diagnostyce
-  const Lx=L(); let note=tx?Lx.txNote:(f.fam===1?Lx.approx:"");
+  const Lx=L(); const note=!tx&&f.fam===1?Lx.approx:""; // przy nadawaniu bez komunikatu (Tomek 31.12)
   if($("banner").dataset.note!==note)$("banner").dataset.note=note;
   if(useCat&&f&&f.vfoA){const d=catState.fa-f.vfoA;setTxt($("axisDiag"),`${Lx.diag} ${d} Hz`)}else setTxt($("axisDiag"),"");
 }
@@ -699,7 +703,8 @@ function renderStatus(){
   const tb=canTune(); bandSeg.querySelectorAll("button").forEach(b=>b.disabled=!tb);
   if(s.state==="error"){help.style.display="flex";banner.style.display="none";
     {const hh=`<h2>${Lx.st[s.code]||s.code}</h2>${helpHTML(s.code,P.lang,s.exeDir||".")}${s.detail?`<span class="det">${esc(s.detail)}</span>`:""}`;if(hh!==helpLast){helpLast=hh;$("helpBox").innerHTML=hh}}}
-  else{help.style.display="none";const note=banner.dataset.note||"";const show=s.state==="wait"||note;
+  else{help.style.display="none";const note=banner.dataset.note||"",rg=s.rig||{};
+    const show=s.state==="wait"?!((s.code==="sync_lost"||s.code==="stalled")&&(rg.tx>0||rg.radioTx)):note; // przerwa w widmie przy nadawaniu jest normalna
     banner.style.display=show?"block":"none";
     if(s.state==="wait")banner.textContent=(Lx.st[s.code]||s.code)+(s.detail?" — "+s.detail:"")+(s.code==="sync_lost"||s.code==="stalled"?(P.lang==="pl"?" (podczas nadawania to normalne)":" (normal while transmitting)"):"");
     else if(note)banner.textContent=note;else banner.textContent="";}
@@ -713,8 +718,9 @@ function loop(now){
   if(window.cpuSkip&&cpuSkip(now)){requestAnimationFrame(loop);return} // „Oszczędzaj procesor” (cpusave.js)
   drawSpec(now);
   const key=rTop+"|"+(view.cs|0)+"|"+(view.cv|0)+"|"+(hover&&hover.el===wf?hover.x:"")+"|"+wf.clientWidth+"x"+wf.clientHeight+"|"+P.wf;
+  const kx=key+(window.wfxKey?wfxKey():"");
   if(window.S3D&&S3D.on())S3D.draw(); // 3.1.0: widmo 3D zamiast wodospadu
-  else if(key!==lastWfKey||wfDirtyAll){drawWF();lastWfKey=key;wfDirtyAll=false}
+  else if(kx!==lastWfKey||wfDirtyAll){drawWF();lastWfKey=kx;wfDirtyAll=false}
   requestAnimationFrame(loop);
 }
 setInterval(()=>{const d=new Date();$("utc").textContent=fmtHM(d,{sec:true})},500);

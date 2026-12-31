@@ -3,13 +3,13 @@
 // z listą duplikatów, kopia zapasowa), okno mapy DX.
 Object.assign(T.pl,{timeFmtL:"Format godziny",testersL:"Testerzy:",testerPiotr:"Piotr (Częstochowa)",testersThx:"dziękuję!",mapClose:"Zamknij mapę",
  logImp:"Import",logImpT:"Dopisz do logu QSO z pliku ADIF albo Cabrillo (duplikaty do wyboru)",logBk:"Kopia",logBkT:"Kopia zapasowa logu teraz (folder danych, sTRXdr-log-kopie). Program robi też kopie automatycznie.",
- logFindPh:"Szukaj…",logFindT:"Szukaj w logu: znak, komentarz, imię, QTH, kraj, lokator",lgNoteL:"Komentarz",qeT:"Edycja QSO",qeDate:"Data i czas UTC",qeEx:"Nr S / R",qeDel:"Usuń QSO",cancel:"Anuluj",
+ logFindPh:"Szukaj…",logFindT:"Szukaj w logu: znak, komentarz, imię, QTH, kraj, lokator",lgNoteL:"Komentarz",qeT:"Edycja QSO",qeDate:"Data i czas UTC",qeTimeBad:"Wpisz godzinę UTC od 00:00 do 23:59, np. 18:30.",qeEx:"Nr S / R",qeDel:"Usuń QSO",cancel:"Anuluj",
  qeSaveT:"Zapisać zmiany?",qeSaveD:"Zmienić QSO z {c}?",liT:"Import logu",liAll:"zaznacz wszystkie",liNone:"odznacz wszystkie",liGo:"Importuj",
  liSum:"Plik {f}: {n} QSO. Nowe: {a} (zostaną dodane). Duplikaty: {d} – zaznacz te, które mimo to dodać.",liNoDup:"Brak duplikatów.",liDone:"Zaimportowano nowych QSO:",liFill:"Numer kraju dostało łączności: {n}.",liNone:"Bez numeru kraju: {n}.",liErr:"Import nieudany:",liEmpty:"W pliku nie ma QSO.",
  log_backup:"Kopia logu:",allBands:"wszystkie pasma",allModes:"wszystkie emisje",dxMapB:"Mapa",mapCap:"cień = noc, półcień = zmierzch",mapNoMe:"ustaw lokator w Ustawieniach",dxMapT:"Okno mapy świata (zawsze na wierzchu): linia dnia i nocy, klik na stację w DX/logu zaznacza ją z linią i odległością"});
 Object.assign(T.en,{timeFmtL:"Time format",testersL:"Testers:",testerPiotr:"Piotr (Czestochowa)",testersThx:"thank you!",mapClose:"Close map",
  logImp:"Import",logImpT:"Append QSOs from an ADIF or Cabrillo file (you pick duplicates)",logBk:"Backup",logBkT:"Back up the log now (data folder, sTRXdr-log-kopie). The program also makes backups automatically.",
- logFindPh:"Search…",logFindT:"Search the log: call, comment, name, QTH, country, locator",lgNoteL:"Comment",qeT:"Edit QSO",qeDate:"Date and time UTC",qeEx:"Exch S / R",qeDel:"Delete QSO",cancel:"Cancel",
+ logFindPh:"Search…",logFindT:"Search the log: call, comment, name, QTH, country, locator",lgNoteL:"Comment",qeT:"Edit QSO",qeDate:"Date and time UTC",qeTimeBad:"Enter the UTC time from 00:00 to 23:59, e.g. 18:30.",qeEx:"Exch S / R",qeDel:"Delete QSO",cancel:"Cancel",
  qeSaveT:"Save changes?",qeSaveD:"Change the QSO with {c}?",liT:"Log import",liAll:"select all",liNone:"select none",liGo:"Import",
  liSum:"File {f}: {n} QSOs. New: {a} (will be added). Duplicates: {d} – tick the ones to add anyway.",liNoDup:"No duplicates.",liDone:"New QSOs imported:",liFill:"QSOs given a DXCC number: {n}.",liNone:"Without a DXCC number: {n}.",liErr:"Import failed:",liEmpty:"No QSOs in the file.",
  log_backup:"Log backup:",allBands:"all bands",allModes:"all modes",dxMapB:"Map",mapCap:"shade = night, half-shade = twilight",mapNoMe:"set your locator in Settings",dxMapT:"World map window (always on top): day/night line; clicking a station in DX/log marks it with a line and distance"});
@@ -34,6 +34,8 @@ $("logFind").addEventListener("input",()=>renderLog());$("logFBand").onchange=()
 langHooks.push(()=>{lfOpts="";renderLog()});
 
 // ---------- log: edycja ----------
+// qeHM: godzina wpisana ręcznie (24 h, UTC) → „HH:MM”, "" = zła. Pole type=time w Windows po amerykańsku pokazywało AM/PM (Jeff 31.12)
+function qeHM(s){const m=/^(\d{1,2})[:. ]?(\d{2})$/.exec(String(s).trim());return m&&+m[1]<24&&+m[2]<60?m[1].padStart(2,"0")+":"+m[2]:""}
 let qeQ=null;const q2=n=>String(n).padStart(2,"0");
 function qeOpen(q){qeQ=q;const d=new Date(q.t);
   $("qeCall").value=q.call||"";$("qeDate").value=`${d.getUTCFullYear()}-${q2(d.getUTCMonth()+1)}-${q2(d.getUTCDate())}`;$("qeTime").value=`${q2(d.getUTCHours())}:${q2(d.getUTCMinutes())}`;
@@ -44,7 +46,8 @@ function qeClose(){$("qsoEdit").classList.remove("on");qeQ=null}
 $("logList").addEventListener("click",e=>{const b=e.target.closest(".ledit");if(!b)return;const q=logList.find(x=>x.id===Number(b.dataset.id));if(q)qeOpen(q)});
 $("qeX").onclick=qeClose;$("qeCancel").onclick=qeClose;
 $("qeSave").onclick=async()=>{if(!qeQ)return;const q=Object.assign({},qeQ);
-  const t=Date.parse($("qeDate").value+"T"+($("qeTime").value||"00:00")+":00Z");if(!isNaN(t))q.t=t;
+  const hm=qeHM($("qeTime").value);if(!hm){showToast(lx("qeTimeBad"),true);$("qeTime").focus();return}
+  const t=Date.parse($("qeDate").value+"T"+hm+":00Z");if(!isNaN(t))q.t=t;
   const f=parseFloat(($("qeFreq").value||"").replace(",","."));if(f>0)q.f=Math.round(f*1e6);
   Object.assign(q,{call:$("qeCall").value.trim().toUpperCase(),mode:$("qeMode").value.trim().toUpperCase(),rsts:$("qeRs").value.trim(),rstr:$("qeRr").value.trim(),exs:$("qeEs").value.trim(),exr:$("qeEr").value.trim(),
     name:$("qeName").value.trim(),qth:$("qeQth").value.trim(),grid:$("qeGrid").value.trim().toUpperCase(),note:$("qeNote").value.trim()});

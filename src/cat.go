@@ -948,6 +948,9 @@ func (c *Cat) handle(s string) {
 		c.st.Tuning = s[7] == '1'
 	case strings.HasPrefix(s, "TX") && len(s) == 3:
 		c.st.TX = atoiDef(s[2:], 0)
+		if c.drv != nil && c.drv.ID() == "hamlib" { // Hamlib nie ma RI0: nadawanie z mikrofonu radia widać tylko tu, a bez tego nikt nie pytał o SWR, PO i ALC
+			c.st.RadioTX = c.st.TX == 2
+		}
 		if c.st.TX == 0 {
 			c.st.PO, c.st.ALC, c.st.COMP = 0, 0, 0
 		}

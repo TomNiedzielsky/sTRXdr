@@ -73,7 +73,9 @@ aside{width:300px;flex:none;background:var(--panel);border:1px solid var(--line)
 #help h2{margin:0 0 8px;color:var(--red);font-size:18px}#help ol{margin:6px 0 8px 18px;padding:0}#help li{margin:4px 0}
 #help code,#help .det{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12px;background:rgba(255,178,63,.1);padding:1px 5px;border-radius:3px}
 #help .det{display:block;margin-top:8px;color:var(--dim);white-space:pre-wrap;word-break:break-all}#help a{color:var(--amber)}
-#banner{display:none;border:1px solid var(--amber);color:var(--amber);border-radius:6px;padding:3px 10px;font-weight:600}
+/* komunikat nad widmem: nie zajmuje miejsca, więc nie przesuwa obrazu (margines znosi odstęp „gap” z main) */
+#bannerBox{position:relative;height:0;margin-bottom:-5px;z-index:7;pointer-events:none}
+#banner{position:absolute;top:26px;left:50%;transform:translateX(-50%);max-width:80%;box-sizing:border-box;background:var(--panel);opacity:.92;display:none;border:1px solid var(--amber);color:var(--amber);border-radius:6px;padding:3px 10px;font-weight:600}
 .status{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px;gap:14px;font-size:12px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--dim);display:inline-block}
 .dot.ok{background:var(--green);box-shadow:0 0 6px var(--green)}.dot.wait{background:var(--amber);box-shadow:0 0 6px var(--amber)}.dot.error{background:var(--red);box-shadow:0 0 6px var(--red)}
@@ -193,7 +195,7 @@ input.dupe{border-color:var(--red)!important;color:var(--red)}
 body.t12 .lrow{grid-template-columns:66px minmax(44px,1fr) 46px 32px 44px 20px 20px}
 .lrow .lnote{grid-column:1/-1;font-size:11px;opacity:.75;padding-left:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #logFind{flex:1;min-width:60px}
-.qeform label{display:flex;gap:8px;align-items:center;margin:3px 0}.qeform label>span:first-child{min-width:110px}
+.qeform input{max-width:100%;min-width:0}.qeform .ctl{flex:1}.qeform label{display:flex;gap:8px;align-items:center;margin:3px 0}.qeform label>span:first-child{min-width:110px}
 .lilist{max-height:50vh;overflow:auto;font-size:12px;margin:6px 0}.lilist label{display:flex;gap:6px;padding:2px 0;border-top:1px solid rgba(128,128,128,.12)}
 .lilist .why{opacity:.7}
 /* dolny pasek szybkiego dostępu */

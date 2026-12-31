@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"slices"
 	"testing"
+	"time"
 )
 
 // Program ma naprawdę pytać radio o mierniki. Pozycja VS (przy Hamlib: sprawdzanie
@@ -86,5 +87,25 @@ func TestHamlibRawALCFallback(t *testing.T) {
 		if g := hlEnc(d, "VS;"); g != "+l ALC" {
 			t.Errorf("%s: %q", f, g)
 		}
+	}
+}
+
+// Nadawanie z mikrofonu radia (nie z programu): mierniki też mają być pytane, inaczej SWR, PO i ALC stoją na „—”.
+func TestHamlibMicTXMeters(t *testing.T) {
+	m := newMockRig(14195000)
+	m.noSWR = false
+	useRadio(t, "hamlib", HamlibConf{Mode: "external", Host: "127.0.0.1", TCPPort: mockListen(t, m)})
+	if err := cat.ConnectHamlib(getConfig().Radio.Hamlib); err != nil {
+		t.Fatal(err)
+	}
+	defer cat.Disconnect()
+	hlWait(t, "odczyt FA", 3*time.Second, func() bool { return cat.State().FA == 14195000 })
+	set := func(v int) { m.mu.Lock(); m.ptt = v; m.mu.Unlock() }
+	set(1)
+	hlWait(t, "SWR przy nadawaniu z mikrofonu radia", 4*time.Second, func() bool { s := cat.State(); return s.TX == 2 && s.RadioTX && s.SWR == 48 })
+	set(0)
+	hlWait(t, "powrót do odbioru", 3*time.Second, func() bool { s := cat.State(); return s.TX == 0 && !s.RadioTX })
+	if m.count("T 1") != 0 {
+		t.Fatal("program sam włączył nadawanie")
 	}
 }
