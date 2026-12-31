@@ -15,9 +15,10 @@ function show(){sessionStorage.setItem(KEY,"1");
   w.innerHTML=`<div class="mbox" tabindex="-1" style="width:min(50em,96%);height:auto;max-width:none;max-height:none;overflow:visible;min-width:0;min-height:0;resize:none;display:block;padding:1.4em 1.7em;outline:none">`+
     `<div data-n="h" style="font-size:1.45em;font-weight:700"></div><ul data-n="n" style="margin:.6em 0 .9em;padding-inline-start:1.3em;line-height:1.5"></ul>`+
     `<div style="line-height:1.5"><span data-n="c"></span> <a href="#" data-a="mail" dir="ltr" style="color:var(--amber);font-weight:700;user-select:text"></a></div>`+
-    `<hr style="border:0;border-top:1px solid var(--line);margin:1.1em 0"><div data-k="thText" style="white-space:pre-line;line-height:1.5"></div>`+
-    `<div style="font-size:1.15em;font-weight:700;margin:1em 0 .7em">☕ <span data-k="thAsk"></span></div><div style="display:flex;flex-wrap:wrap;gap:10px">`+
-    `<button class="btn on" data-a="yes" data-k="thYes" style="font-size:1em"></button><button class="btn" data-a="no" data-k="thNo" style="font-size:1em"></button><span style="flex:1"></span><button class="btn" data-a="later" data-k="thLater" style="font-size:1em"></button></div></div>`;
+    `<div style="margin-top:1.1em;padding:1em 1.2em 1.1em;border:2px solid var(--amber);border-radius:12px;background:color-mix(in srgb,var(--amber) 12%,transparent)">`+ // prośba o kawę dobrze widoczna (Tomek 30.12.2026)
+    `<div style="font-size:1.6em;font-weight:700;color:var(--amber);margin-bottom:.45em">☕ <span data-k="thAsk"></span></div><div data-k="thText" style="white-space:pre-line;line-height:1.5"></div>`+
+    `<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:1em">`+
+    `<button class="btn on" data-a="yes" data-k="thYes" style="font-size:1.25em;padding:.45em 2.2em"></button><button class="btn" data-a="no" data-k="thNo" style="font-size:1em"></button><span style="flex:1"></span><button class="btn" data-a="later" data-k="thLater" style="font-size:1em"></button></div></div></div>`;
   const text=()=>{w.querySelectorAll("[data-k]").forEach(e=>{e.textContent=lx(e.dataset.k)});
     const n=NEWS.t[P.lang]||NEWS.t.en;w.querySelectorAll("[data-n]").forEach(e=>{const k=e.dataset.n;
       if(k==="n")e.replaceChildren(...n.n.map(x=>{const l=document.createElement("li");l.textContent=x;return l}));else e.textContent=n[k].replace("{v}",ver)});
