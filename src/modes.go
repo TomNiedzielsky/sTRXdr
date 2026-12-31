@@ -237,8 +237,8 @@ func applyPlan(mode string, atHz uint32) uint32 {
 	if f == 0 {
 		return 0
 	}
-	if f == atHz { // częstotliwość w programie może być sprzed chwili (gałka ruszona tuż przed włączeniem) – wyślij mimo to
-		if cat.State().Connected {
+	if f == atHz { // Hamlib: częstotliwość w programie bywa sprzed chwili (gałka ruszona tuż przed włączeniem) – wyślij mimo to
+		if cat.State().Connected && curDriver().ID() == "hamlib" {
 			_ = cat.Tune(f)
 		}
 		return 0

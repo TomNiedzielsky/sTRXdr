@@ -99,7 +99,7 @@ func TestIdentFT710(t *testing.T) {
 	time.Sleep(9 * time.Second) // kopia ustawień radia kończy się ~7 s po połączeniu
 	mark := func(s string) { mu.Lock(); got = append(got, "#"+s); mu.Unlock() }
 	mark("tune")
-	cat.Tune(14075500)
+	cat.Tune(14078500)
 	time.Sleep(400 * time.Millisecond)
 	mark("set")
 	cat.Set("PC045;")
