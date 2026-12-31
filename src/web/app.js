@@ -236,7 +236,7 @@ function drawWF(){
   if(wf.width!==pw||wf.height!==ph){wf.width=pw;wf.height=ph}
   const c=wctx; c.setTransform(1,0,0,1,0,0); c.fillStyle="#000"; c.fillRect(0,0,pw,ph);
   if(!F)return;
-  c.imageSmoothingEnabled=true; c.imageSmoothingQuality="high";
+  c.imageSmoothingQuality="high";
   const rowPx=(+P.wf)*dpr, rows=Math.min(rowsFilled,Math.ceil(ph/rowPx)+1);
   const vs=view.cs, vsp=view.span, padL=SPEC_PADL*dpr, pwW=pw-padL;
   const up=window.wfSlideNow?wfSlideNow():0; // wfsmooth.js
@@ -246,6 +246,7 @@ function drawWF(){
     let n=1;
     while(k+n<rows&&r+n<RH){const m2=rowMeta[r+n];if(!m2||m2.s!==m.s||m2.sp!==m.sp)break;n++}
     const x0=hzToX(m.s,vs,vsp,padL,pw), w=m.sp/vsp*pwW;
+    c.imageSmoothingEnabled=!(window.wfSharp&&wfSharp(P.wfSharp,w,N)); // „Ostry wodospad” (wfsmooth.js)
     c.drawImage(ring,0,r,N,n,x0,k*rowPx-up,w,n*rowPx);
     k+=n;
   }

@@ -636,7 +636,7 @@ Pasek nad widmem (od lewej):
 - **PEAK** (WYŁ / 10 s / Opada / ∞) — ślad szczytów (Peak Hold), **Reset**.
 - **Uśrednianie** (WYŁ, 2, 4, 8, 16, 32) — wygładzenie wykresu.
 - **Poziomy** AUTO / Ręcznie + suwaki dół/góra; **Natężenie** — jasność wodospadu.
-- **Wykres: linia / słupki** i **kolor** wykresu, **Paleta** wodospadu, **Wodospad** ×1 / ×2 / ×3 (prędkość). **Od następnej wersji po 3.6.1:** gdy radio wysyła obraz rzadko (Icom przez USB: ok. 4 razy na sekundę), wodospad opada płynnie zamiast skokami, a w ⚙ Ustawienia → Wygląd możesz włączyć **Pasmo filtra także na wodospadzie**.
+- **Wykres: linia / słupki** i **kolor** wykresu, **Paleta** wodospadu, **Wodospad** ×1 / ×2 / ×3 (prędkość). **Od następnej wersji po 3.6.1:** gdy radio wysyła obraz rzadko (Icom przez USB: ok. 4 razy na sekundę), wodospad opada płynnie zamiast skokami, a w ⚙ Ustawienia → Wygląd możesz włączyć **Pasmo filtra także na wodospadzie** oraz **Ostry wodospad (bez wygładzania)**: szum jest ostrzejszy i bardziej ziarnisty, najlepiej przy prędkości ×1.
 
 Na widmie: **czerwony kursor** = częstotliwość VFO; **jaśniejsze pole przy kursorze** = pasmo, którego słuchasz (USB w prawo od kursora, LSB w lewo, CW po obu stronach). **Spoty z klastra** — znaki u góry; kliknięcie spotu stroi i wpisuje znak do logu. **Przytrzymanie lewego przycisku i odsunięcie myszy w bok** (3.6) = szybkie strojenie: im dalej od miejsca kliknięcia, tym szybciej; w prawo częstotliwość rośnie, w lewo maleje, a puszczenie przycisku albo powrót w miejsce kliknięcia zatrzymuje strojenie. **Przeciąganie widma myszą** = strojenie razem z obrazem (włącz w ⚙ Ustawienia → Wygląd; zastępuje wtedy strojenie przytrzymaniem). **Najechanie myszą** pokazuje częstotliwość i poziom.
 

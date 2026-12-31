@@ -17,17 +17,18 @@ Nic (wydania jeszcze nie założono).
 - Polowanie: dawne wyprawy bez numeru DXCC (Bogdan)
 - FT-710: obraz w FIX stoi przy nadawaniu; suwak „Poziom nadawania” ręcznie; wodospad FT8/FT4 na dużym miejscu (Tomek)
 - FT-991A przez Hamlib: „wskaźniki reagują” (Leszek; nie napisał które)
-- Płynniejszy wodospad na IC-7610: „teraz wodospad tak nie skacze” (Jerzy SP7ISV 31.12, wieczorem)
+- Płynniejszy wodospad na IC-7610: „teraz wodospad tak nie skacze” (Jerzy SP7ISV 31.12, wieczorem); na IC-7300: „jest dobrze, chyba dobrze” (Bogdan 31.12, bez szczegółów)
 
 **B. Jest w 3.6.6, czekamy na potwierdzenie**
 - Tablica zakładek nie zasłania Ustawień (Łukasz SP7LK)
 - Przyciski Hamlib: NB, DNR, AMP, ATT, AGC, SPLIT itd. (Leszek: „fajnie to działa”, bez listy przycisków)
-- Płynny znacznik VFO w FIX i pasmo filtra na wodospadzie (Jerzy IC-7610, Bogdan IC-7300); płynniejszy wodospad na IC-7300 (Bogdan)
+- Płynny znacznik VFO w FIX i pasmo filtra na wodospadzie (Jerzy IC-7610, Bogdan IC-7300)
 
 **C. Zrobione po 3.6.6, nie ma w żadnym instalatorze – wejdzie do następnej wersji**
 - FT8/FT4 nie wraca na częstotliwość przesuniętą o kilkaset Hz (Leszek)
 - FT-991A przez Hamlib: AUTO nie ściszało, bo ALC w programie dochodziło tylko do 27% (Leszek)
 - Powiększone okno logu (i innych zakładek) nie wskakuje z powrotem do programu przy przesuwaniu (Jeff)
+- Opcja „Ostry wodospad (bez wygładzania)”, Ustawienia → Wygląd, domyślnie wył. (pomysł Tomka po uwadze Jerzego)
 - Zakładka PSKR: „Włącz” nic nie robił, od 3.2.0 u wszystkich (Tomek)
 
 **D. Bez zmian w kodzie, czekamy na odpowiedź**
