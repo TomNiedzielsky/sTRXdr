@@ -21,6 +21,7 @@ type hamlibMore struct {
 	rit    int
 	ritOn  bool
 	probe  map[string]bool   // mierniki TX: false = już sprawdzany, true = odpowiada
+	rawALC int               // ALC bez przeliczania (hamlibalc.go)
 	bandHz map[string]uint32 // ostatnia częstotliwość na paśmie (kod BS)
 }
 
@@ -194,12 +195,21 @@ func (m *hamlibMore) line(b string, f *hamlibFeats) (string, bool) {
 		}
 	case b == "VS": // przy odbiorze: po jednym sprawdzamy mierniki nadawania; radio, które na któryś nie odpowiada, wstrzymałoby puszczenie PTT
 		for _, x := range hlMeters {
+			if x.lv == "ALC" && f.rawALC && m.rawALC < rawOK {
+				if m.rawALC == rawNew {
+					return hamlibRawALC, true
+				}
+				continue // czekamy na odpowiedź
+			}
 			if _, seen := m.probe[x.lv]; f.get[x.lv] && !seen {
 				return "+l " + x.lv, true
 			}
 		}
 	}
 	for _, x := range hlMeters {
+		if b == "RM4" && m.rawALC == rawOK {
+			return hamlibRawALC, true
+		}
 		if b == x.cmd {
 			return "+l " + x.lv, f.get[x.lv] && m.probe[x.lv]
 		}
@@ -238,6 +248,8 @@ func (m *hamlibMore) sent(b, l string, fm *hamlibFM) (show string) {
 		m.rit = atoiDef(b[5:], 0)
 	case strings.HasPrefix(b, "CF000"):
 		m.ritOn = b[5] == '1'
+	case b == "VS" && l == hamlibRawALC:
+		m.rawALC = rawAsked
 	case b == "VS":
 		if m.probe == nil {
 			m.probe = map[string]bool{}

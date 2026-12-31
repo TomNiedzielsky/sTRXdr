@@ -192,12 +192,12 @@ func TestHamlibTXMetersProven(t *testing.T) {
 	if d.Supports("RM5;") {
 		t.Fatal("miernik mocy niesprawdzony, a już czytany przy TX")
 	}
-	for _, w := range []string{"+l RFPOWER_METER", "+l ALC", "+l COMP_METER", "-"} {
+	for _, w := range []string{"+l RFPOWER_METER", hamlibRawALC, "+l COMP_METER", "-"} {
 		if g := hlEnc(d, "VS;"); g != w {
 			t.Fatalf("sprawdzanie mierników: %q, chcę %q", g, w)
 		}
 	}
-	if g := hlDec(d, "get_level: RFPOWER_METER\n0.5\nRPRT 0\nget_level: ALC\nRPRT -5\nget_freq:\nFrequency: 14195000\nRPRT 0\n"); g != "RM5128000 FA014195000" {
+	if g := hlDec(d, "get_level: RFPOWER_METER\n0.5\nRPRT 0\nsend_cmd: RM4;\nRPRT -5\nget_freq:\nFrequency: 14195000\nRPRT 0\n"); g != "RM5128000 FA014195000" {
 		t.Fatalf("miernik mocy: %q", g)
 	}
 	if !d.Supports("RM5;") || d.Supports("RM4;") || d.Supports("RM3;") {

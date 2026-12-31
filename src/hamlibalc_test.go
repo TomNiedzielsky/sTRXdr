@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Mierniki przy nadawaniu przez Hamlib (Leszek 31.12, FT-991A: radio pokazywało ALC, program wcale; PO i COMP też nie).
+package main
+
+import (
+	"fmt"
+	"slices"
+	"testing"
+)
+
+// Program ma naprawdę pytać radio o mierniki. Pozycja VS (przy Hamlib: sprawdzanie
+// mierników PO, ALC i COMP) zawsze wypadała na podmianę na pollMid/pollSlow i pytania nigdy nie szły.
+func TestHamlibMeterProbePolled(t *testing.T) {
+	d := hlDrv(t, "ft991-472")
+	if p := pollPlanFor(d); !slices.Contains(p.list, "VS;") || !p.keep["VS;"] {
+		t.Fatal("VS nigdy nie idzie do radia, mierniki przy nadawaniu nie ruszą")
+	}
+	for range hlMeters {
+		hlEnc(d, "VS;")
+	}
+	if pollPlanFor(d).keep["VS;"] {
+		t.Fatal("po sprawdzeniu mierników VS dalej zabiera miejsce odczytom przycisków")
+	}
+}
+
+// Każde radio czyta przy nadawaniu PO, SWR, ALC i COMP.
+func TestTXMetersAllRigs(t *testing.T) {
+	for _, id := range []string{"ft710", "ftdx101d", "ftdx10", "ftdx3000", "ft891", "ic7300", "ic7300mk2", "ic7610"} {
+		d := newDriver(id)
+		if d.ID() != id {
+			t.Fatalf("%s: nieznane radio", id)
+		}
+		for _, c := range []string{"RM3;", "RM4;", "RM5;", "RM6;"} {
+			if !d.Supports(c) || !slices.Contains(pollTX, c) {
+				t.Errorf("%s: brak odczytu %s przy nadawaniu", id, c)
+			}
+		}
+	}
+}
+
+// Yaesu, Hamlib 4.7: ALC bez umownej tabeli Hamlib – 127 z radia to połowa skali także w oknie.
+func TestHamlibRawALC(t *testing.T) {
+	d := hlDrv(t, "ft991-472")
+	for i, w := range []string{"+l RFPOWER_METER", hamlibRawALC, "+l COMP_METER", "-"} {
+		if g := hlEnc(d, "VS;"); g != w {
+			t.Fatalf("pytanie %d: %q, chcę %q", i, g, w)
+		}
+	}
+	if d.Supports("RM4;") {
+		t.Fatal("ALC niesprawdzone, a już czytane przy TX")
+	}
+	// odpowiedź prawdziwego rigctld 4.7.2: bajt 0 zamiast końca linii
+	if g := hlDec(d, "send_cmd: RM4;\nReply: RM4127;\x00RPRT 0\nget_freq:\nFrequency: 14195000\nRPRT 0\n"); g != "RM4127000 FA014195000" {
+		t.Fatalf("ALC: %q", g)
+	}
+	if g := hlEnc(d, "RM4;"); g != hamlibRawALC {
+		t.Fatalf("ALC przy TX: %q", g)
+	}
+	if g := hlDec(d, "send_cmd: RM4;\nReply: RM4255000;\x00RPRT 0\n"); g != "RM4255000" {
+		t.Fatalf("ALC 6 cyfr: %q", g)
+	}
+}
+
+// Radio nie odpowiada na surowe pytanie → zwykły odczyt Hamlib. Starszy Hamlib i inne marki: od razu zwykły.
+func TestHamlibRawALCFallback(t *testing.T) {
+	for i, r := range []string{"Reply: RPRT 0\n", "Reply: ?;\x00RPRT 0\n", "RPRT -5\n"} {
+		t.Run(fmt.Sprint(i), func(t *testing.T) {
+			d := hlDrv(t, "ft991-472")
+			hlEnc(d, "VS;")
+			hlEnc(d, "VS;")
+			if g := hlDec(d, "send_cmd: RM4;\n"+r); g != "" {
+				t.Fatalf("pusta odpowiedź dała %q", g)
+			}
+			if g := hlEnc(d, "VS;"); g != "+l ALC" {
+				t.Fatalf("po nieudanej próbie: %q", g)
+			}
+			hlDec(d, "get_level: ALC\n0.5\nRPRT 0\n")
+			if g := hlEnc(d, "RM4;"); g != "+l ALC" {
+				t.Fatalf("ALC przy TX: %q", g)
+			}
+		})
+	}
+	for _, f := range []string{"ft991-455", "ts590-472"} {
+		d := hlDrv(t, f)
+		hlEnc(d, "VS;")
+		if g := hlEnc(d, "VS;"); g != "+l ALC" {
+			t.Errorf("%s: %q", f, g)
+		}
+	}
+}

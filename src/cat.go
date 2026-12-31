@@ -676,6 +676,11 @@ func pollPlanFor(d Driver) pollPlan {
 			p.list = append(append([]string{}, p.list...), k[0])
 		}
 	}
+	// Hamlib: pozycja VS (sprawdzanie mierników TX, hamlibmore.go) zawsze wypadała na podmianę i PO/ALC/COMP nie ruszały
+	// (Leszek 31.12, FT-991A). Po sprawdzeniu wszystkich znów oddaje miejsce odczytom przycisków.
+	if id == "hamlib" && d.Supports("VS;") {
+		p.keep["VS;"] = true
+	}
 	if id != "hamlib" { // Hamlib: możliwości zależą od podłączonego radia (hamlibcaps.go)
 		pollPlans.Store(id, p)
 	}

@@ -18,18 +18,19 @@ const hamlibCapsQ = "+\\dump_caps\n"
 
 // hamlibFeats: możliwości modelu; po zapisaniu niezmienne (zmiana = kopia), bo czytają je różne wątki.
 type hamlibFeats struct {
-	fn    map[string]bool // funkcje do odczytu i ustawiania (NB, NR, ANF…)
-	lv    map[string]bool // poziomy do odczytu i ustawiania (NR, PREAMP…)
-	get   map[string]bool // poziomy do odczytu (też mierniki)
-	op    map[string]bool // operacje VFO (XCHG, CPY, TUNE)
-	pre   []int           // wzmocnienia przedwzmacniacza w dB
-	att   []int           // stopnie tłumika w dB
-	agc   map[int]bool    // tryby ARW Hamlib
-	split bool
-	splR  bool // odczyt częstotliwości nadawania nie przełącza VFO w radiu
-	rit   bool
-	width bool    // co najmniej dwie szerokości filtra na SSB
-	nbMax float64 // poziom NB: 1 = ułamek, 10 = wartość 0–10
+	fn     map[string]bool // funkcje do odczytu i ustawiania (NB, NR, ANF…)
+	lv     map[string]bool // poziomy do odczytu i ustawiania (NR, PREAMP…)
+	get    map[string]bool // poziomy do odczytu (też mierniki)
+	op     map[string]bool // operacje VFO (XCHG, CPY, TUNE)
+	pre    []int           // wzmocnienia przedwzmacniacza w dB
+	att    []int           // stopnie tłumika w dB
+	agc    map[int]bool    // tryby ARW Hamlib
+	split  bool
+	splR   bool // odczyt częstotliwości nadawania nie przełącza VFO w radiu
+	rit    bool
+	width  bool    // co najmniej dwie szerokości filtra na SSB
+	nbMax  float64 // poziom NB: 1 = ułamek, 10 = wartość 0–10
+	rawALC bool    // ALC czytamy bez przeliczania Hamlib (hamlibalc.go)
 }
 
 // hamlibNow: możliwości podłączonego radia; nil = nieznane.
@@ -129,6 +130,7 @@ func parseHamlibCaps(lines []string) *hamlibFeats {
 	if m := hlVerRe.FindStringSubmatch(v["Hamlib version"]); m != nil && strings.EqualFold(v["Mfg name"], "Yaesu") {
 		if maj, mi := atoiDef(m[1], 0), atoiDef(m[2], 0); maj > 4 || maj == 4 && mi >= 6 {
 			f.nbMax = 10
+			f.rawALC = (maj > 4 || mi >= 7) && f.get["ALC"] && hlRawModels[v["Caps dump for model"]]
 		}
 	}
 	return f

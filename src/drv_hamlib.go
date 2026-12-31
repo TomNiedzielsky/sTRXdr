@@ -259,11 +259,17 @@ func (d *hamlibDrv) line(l string) string {
 	if l == "" {
 		return ""
 	}
+	if v, end, ok := splitRaw(d.hdr, l); ok {
+		d.vals, l = append(d.vals, v), end
+	}
 	if strings.HasPrefix(l, "RPRT") {
 		code := atoiDef(strings.TrimSpace(l[4:]), -1)
 		hdr, vals := d.hdr, d.vals
 		d.hdr, d.vals = "", nil
 		d.answered(hdr, code)
+		if strings.HasPrefix(hdr, "send_cmd:") {
+			return d.more.gotRaw(vals, code)
+		}
 		if code != 0 {
 			d.refused(hdr, code)
 			if s, ok := d.fm.fail(hdr, code); ok {
