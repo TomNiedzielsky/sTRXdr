@@ -63,5 +63,17 @@ function paths(a, b, seen = new Set(), via = []) {
   assert(t.digGate.gain.v === 1 && t.out.gain.v === 1, "PTT keyer: bramka cyfrowa i wyjście otwarte");
   h.applyPTT({ on: false }, "me");
   assert(t.digGate.gain.v === 0 && t.out.gain.v === 0, "po PTT: cisza");
+  // suwak „Poziom nadawania” (web/diglevel.js): tylko emisje cyfrowe, bez niego pełny poziom jak dotąd
+  assert(t.digVol.gain.v === 1, "bez ustawienia: 100%");
+  assert(ft8.outs[0].outs[0] === t.digVol && t.keyGate.outs[0] !== t.digVol, "poziom tylko na torze cyfrowym");
+  h.setTxParams({ digLvl: 30 });
+  assert(t.digVol.gain.v === 0.3 && t.micGain.gain.v === 1 && t.digGate.gain.v === 0, "30%: ciszej tylko cyfra, bramka PTT nietknięta");
+  h.applyPTT({ on: true, owner: "keyer", kind: "keyer" }, "me");
+  assert(t.digGate.gain.v === 1 && t.digVol.gain.v === 0.3, "nadawanie zachowuje poziom");
+  h.applyPTT({ on: false }, "me");
+  await h.startTX({ outDev: "", micDev: "none", digLvl: 45 });
+  assert(h.tx.digVol.gain.value === 0.45, "poziom po ponownym otwarciu toru");
+  await h.startTX({ outDev: "", micDev: "none", digLvl: 500 });
+  assert(h.tx.digVol.gain.value === 1, "zła wartość = 100%, nigdy głośniej");
   console.log("txdigi OK");
 })().catch(e => { console.error("FAIL", e); process.exit(1); });

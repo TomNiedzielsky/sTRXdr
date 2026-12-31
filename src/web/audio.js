@@ -121,6 +121,8 @@ const S710A = (() => {
 
 // =====================================================================
 // Host audio (okno PC)
+// digGain: suwak „Poziom nadawania” emisji cyfrowych (1–100%) → wzmocnienie; brak lub zła wartość = 100% (jak przed suwakiem)
+function digGain(v) { return v >= 1 && v <= 100 ? v / 100 : 1; }
 class S710Host {
   constructor(hooks) {
     this.h = hooks; // {send(obj), sendBin(buf), onMeters(m), onTxMeters(m), onState(), toast(msg,err)}
@@ -208,9 +210,10 @@ class S710Host {
       // keyer
       const keyGate = ctx.createGain(); keyGate.gain.value = 0; keyGate.connect(gate);
       // emisje cyfrowe (FT8/PSK31/RTTY/SSTV): prosto do wyjścia, bez filtra pasma TX i kompresora (jak WSJT-X) – ta sama bramka PTT co keyer
-      const digGate = ctx.createGain(); digGate.gain.value = 0; digGate.connect(out);
+      const digGate = ctx.createGain(); digGate.gain.value = 0;
+      const digVol = ctx.createGain(); digVol.gain.value = digGain(opts.digLvl); digGate.connect(digVol); digVol.connect(out); // suwak „Poziom nadawania” (web/diglevel.js)
       // monitor (podsłuch nadawania w słuchawkach PC – opcjonalny)
-      this.tx = { ctx, sink, gate, micGate, remGate, keyGate, digGate, player, micStream, cap, out, micGain, comp, hp, lp, outDev: opts.outDev || "", micDev: opts.micDev || "" };
+      this.tx = { ctx, sink, gate, micGate, remGate, keyGate, digGate, digVol, player, micStream, cap, out, micGain, comp, hp, lp, outDev: opts.outDev || "", micDev: opts.micDev || "" };
       if (ctx.state === "suspended") { try { await ctx.resume(); } catch (e) { } }
       this.state.tx = ctx.state === "running" ? "on" : (ctx.state === "suspended" ? "suspended" : "on"); this.state.txErr = "";
       if (this._lastPtt) this.applyPTT(this._lastPtt, this._myId); // tor odtworzony w trakcie PTT (np. keyer) – bramki jak trzeba
@@ -220,6 +223,7 @@ class S710Host {
   async stopTX() { if (!this.tx) return; const t = this.tx; this.tx = null; try { t.sink && t.sink.close(); t.micStream && t.micStream.getTracks().forEach(x => x.stop()); await t.ctx.close(); } catch (e) { } this.state.tx = "off"; }
   setTxParams(p) { if (!this.tx) return; const t = this.tx, now = t.ctx.currentTime;
     if (p.micGain != null) t.micGain.gain.setTargetAtTime(Math.pow(10, p.micGain / 20), now, 0.02);
+    if (p.digLvl != null) t.digVol.gain.setTargetAtTime(digGain(p.digLvl), now, 0.02);
     if (p.txHP) t.hp.frequency.value = p.txHP; if (p.txLP) t.lp.frequency.value = p.txLP;
     if (p.txComp != null) { t.comp.threshold.value = p.txComp ? -24 : 0; t.comp.ratio.value = p.txComp ? 4 : 1; } }
   micMeter(on) { if (this.tx && this.tx.cap) this.tx.cap.port.postMessage({ t: "on", v: false }); this._micMeter = on; }

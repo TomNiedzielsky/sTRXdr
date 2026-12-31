@@ -1091,7 +1091,7 @@ FT8 is a digital mode: stations transmit in turns in 15-second periods, and a QS
 6. **Auto TX** — when on, the program transmits by itself in its periods (only when the conditions in 17.2.3 are met). **Stop TX** interrupts at once.
 7. **Back to CQ** — returns to the last CQ call.
 8. **Auto-log** — after RR73 / 73 the QSO is saved by itself (mode FT8, reports, locator).
-9. The small **0–3 kHz waterfall** at the top shows the channels; **clicking** sets your transmit frequency (**TX Hz**, preferably a free spot). **even / odd** — the transmit period.
+9. The small **0–3 kHz waterfall** at the top shows the channels; **clicking** sets your transmit frequency (**TX Hz**, preferably a free spot). **even / odd** — the transmit period. **From the next version after 3.6.1:** the **⧉** button in the list header moves the waterfall to a separate window (FT8 and FT4): resize it as you like, a taller window shows a longer time, and the message list takes the place of the waterfall. On Windows the window always stays on top. The program remembers its position; closing the window or clicking **⧉** again puts the waterfall back in the tab.
 10. **Macros**: CQ DX, CQ POTA, 73, RR73.
 11. **Switch module off** — the radio returns to its phone settings.
 
@@ -1106,7 +1106,7 @@ Only when all of these hold at once: transmitting from the program is enabled, *
 - The safeguards of a single transmission do not change: time limit, SWR, consent, **Stop TX**. Switching Auto TX or the module off ends transmitting.
 
 #### 17.2.5 Hints
-- The **ALC** level in FT8 should be zero or minimal — too strong a signal from the computer distorts. Reduce the USB modulation level in the radio (FT-710 USB MOD GAIN, IC-7300 USB MOD Level) or the power.
+- The **ALC** level in FT8 should not exceed half — too strong a signal from the computer may be distorted. **From the next version after 3.6.1** you lower it with the **TX level** slider below the **Stop TX** button (shared by FT8, FT4, PSK31, RTTY and SSTV; it does not change the microphone). When ALC goes above half, the program shows a message, and with **AUTO** on it lowers the signal by itself while transmitting; it never raises it. Keep **PROC LEVEL** low (the program sets it to the lowest level by itself while the module is on). Closing or changing the module returns the level to 100%. In older versions reduce the USB modulation level in the radio (FT-710 USB MOD GAIN, IC-7300 USB MOD Level) or the power.
 - Call stations with a good SNR. Transmit on a free frequency.
 - **Two decoding passes (3.2):** after the first pass the program “subtracts” the decoded stations from the period recording and searches again — weak stations hidden next to strong ones come out. In tests on 77 recordings: about 13% more decodes (about 70% of what WSJT-X decodes), no previously decoded station was lost, and decoding finishes in time before your transmission.
 - **SNR report** (3.2) computed as in WSJT-X — strong stations also get a true report (earlier all strong ones got about −08).

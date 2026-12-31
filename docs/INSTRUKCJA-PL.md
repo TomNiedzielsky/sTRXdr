@@ -1091,7 +1091,7 @@ FT8 to emisja cyfrowa: stacje nadają na zmianę w 15-sekundowych okresach, a ł
 6. **Auto TX** — gdy włączone, program nadaje sam w swoich okresach (tylko gdy spełnione są warunki z 17.2.3). **Stop TX** natychmiast przerywa.
 7. **Wróć do CQ** — wraca do ostatniego wywołania CQ.
 8. **Auto-log** — po RR73 / 73 QSO zapisuje się samo (emisja FT8, raporty, lokator).
-9. Mały **wodospad 0–3 kHz** u góry pokazuje kanały; **kliknięcie** ustawia Twoją częstotliwość nadawania (**TX Hz**, najlepiej wolne miejsce). **parz. / nieparz.** — okres nadawania.
+9. Mały **wodospad 0–3 kHz** u góry pokazuje kanały; **kliknięcie** ustawia Twoją częstotliwość nadawania (**TX Hz**, najlepiej wolne miejsce). **parz. / nieparz.** — okres nadawania. **Od następnej wersji po 3.6.1:** przycisk **⧉** w nagłówku listy przenosi wodospad do osobnego okna (FT8 i FT4): możesz je dowolnie powiększać, wyższe okno pokazuje dłuższy czas, a lista łączności zajmuje miejsce wodospadu. W Windows okno jest zawsze na wierzchu. Program pamięta jego miejsce; zamknięcie okna albo ponowny klik **⧉** przywraca wodospad w zakładce.
 10. **Makra**: CQ DX, CQ POTA, 73, RR73.
 11. **Wyłącz moduł** — radio wraca do ustawień fonii.
 
@@ -1106,7 +1106,7 @@ Tylko gdy jednocześnie: nadawanie z programu jest włączone, **Auto TX** włą
 - Bezpieczniki pojedynczego nadawania nie zmieniają się: limit czasu, SWR, zgoda, **Stop TX**. Wyłączenie Auto TX albo modułu kończy nadawanie.
 
 #### 17.2.5 Wskazówki
-- Poziom **ALC** przy FT8 powinien być zerowy lub minimalny — za mocny sygnał z komputera zniekształca. Zmniejsz poziom modulacji USB w radiu (FT-710 USB MOD GAIN, IC-7300 USB MOD Level) albo moc.
+- Poziom **ALC** przy FT8 nie powinien przekraczać połowy — za mocny sygnał z komputera może się zniekształcać. **Od następnej wersji po 3.6.1** zmniejszasz go suwakiem **Poziom nadawania** pod przyciskiem **Stop TX** (wspólny dla FT8, FT4, PSK31, RTTY i SSTV; mikrofonu nie zmienia). Gdy ALC przekracza połowę, program pokazuje komunikat, a z włączonym **AUTO** sam ścisza sygnał przy nadawaniu; sam nigdy nie podgłaśnia. **PROC LEVEL** trzymaj nisko (program ustawia go sam na najniższy poziom na czas pracy modułu). Po zamknięciu lub zmianie modułu poziom wraca do 100%. W starszych wersjach zmniejsz poziom modulacji USB w radiu (FT-710 USB MOD GAIN, IC-7300 USB MOD Level) albo moc.
 - Wywołuj stacje z dobrym SNR. Nadawaj na wolnej częstotliwości.
 - **Dwie rundy dekodowania (3.2):** po pierwszym przejściu program „odejmuje” odebrane stacje z nagrania okresu i szuka jeszcze raz — wtedy wychodzą słabe stacje schowane obok mocnych. W testach na 77 nagraniach: o ok. 13% więcej dekodów (ok. 70% tego, co dekoduje WSJT-X), żadna wcześniej odbierana stacja nie zginęła, a dekodowanie mieści się w czasie przed Twoim nadawaniem.
 - **Raport SNR** (3.2) liczony jak w WSJT-X — także mocne stacje dostają prawdziwy raport (dawniej wszystkie silne miały ok. −08).

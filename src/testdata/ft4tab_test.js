@@ -13,7 +13,7 @@ const v1=fs.readFileSync(__dirname+"/../web/v1.js","utf8");
 ok(v1.includes('value:ftMode')&&!v1.includes('value:"ft8"})'),"Włącz moduł wysyła ft8 albo ft4");
 // Zgłoszenie Tomka 20.12: w FT4 nie działał wodospad – rysował się tylko przy P.side==="ft8"
 ok(/audioWf\(\$\("ft8Wf"\),\["ft8","ft4"\]/.test(v1),"wodospad FT8 też w zakładce FT4");
-ok(/setInterval\(\(\)=>\{if\(!wfVis\(side\)/.test(v1)&&!/if\(P\.side!==side/.test(v1),"wodospad wg widoczności panelu");
+ok(/setInterval\(\(\)=>\{if\(side&&!wfVis\(side\)/.test(v1)&&!/if\(P\.side!==side/.test(v1),"wodospad wg widoczności panelu");
 {const P={side:"ft4"},src=v1.match(/const wfVis=[^\n]*/)[0];
  const wfVis=new Function("P","paneVis",src+";return wfVis");
  const pv=m=>m==="ft4"; // FT4 widoczna (zakładka albo tablica)
