@@ -1091,7 +1091,7 @@ FT8 to emisja cyfrowa: stacje nadają na zmianę w 15-sekundowych okresach, a ł
 6. **Auto TX** — gdy włączone, program nadaje sam w swoich okresach (tylko gdy spełnione są warunki z 17.2.3). **Stop TX** natychmiast przerywa.
 7. **Wróć do CQ** — wraca do ostatniego wywołania CQ.
 8. **Auto-log** — po RR73 / 73 QSO zapisuje się samo (emisja FT8, raporty, lokator).
-9. Mały **wodospad 0–3 kHz** u góry pokazuje kanały; **kliknięcie** ustawia Twoją częstotliwość nadawania (**TX Hz**, najlepiej wolne miejsce). **parz. / nieparz.** — okres nadawania. **Od następnej wersji po 3.6.1:** przycisk **⧉** w nagłówku listy przenosi wodospad do osobnego okna (FT8 i FT4): możesz je dowolnie powiększać, wyższe okno pokazuje dłuższy czas, a lista łączności zajmuje miejsce wodospadu. W Windows okno jest zawsze na wierzchu. Program pamięta jego miejsce; zamknięcie okna albo ponowny klik **⧉** przywraca wodospad w zakładce.
+9. Mały **wodospad 0–3 kHz** u góry pokazuje kanały; **kliknięcie** ustawia Twoją częstotliwość nadawania (**TX Hz**, najlepiej wolne miejsce). **parz. / nieparz.** — okres nadawania. **Od następnej wersji po 3.6.1:** przycisk **⇤** w nagłówku listy przenosi go na miejsce dużego wodospadu (FT8 i FT4): widać dłuższy czas i wolne miejsca, górny wykres zostaje, a lista łączności jest dłuższa. Widmo 3D jest na ten czas wyłączone i wraca razem z dużym wodospadem. Wysokość zmieniasz, przeciągając pasek między wykresem a wodospadem. Duży wodospad wraca po ponownym kliknięciu albo po wyłączeniu modułu; program pamięta wybór do następnego włączenia FT8/FT4.
 10. **Makra**: CQ DX, CQ POTA, 73, RR73.
 11. **Wyłącz moduł** — radio wraca do ustawień fonii.
 

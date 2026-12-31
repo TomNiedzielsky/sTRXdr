@@ -177,7 +177,8 @@ function init(){if(prog)return true;if(!gl)return false;
   for(const n of ["uD","uM","uL","uZ","uN","uRows","uTop","uVis","uSz","uVs","uVsp","uPadL","uCx","uCy","uKmax","uLo","uKc","uRowPx","uPa","uPb","uSeed","uFx","uPt","uBri","uFar","uMtn","uA"])U[n]=gl.getUniformLocation(prog,n);
   clear();return true}
 function clear(){filled=0;base=0;dirty=true;mH.fill(0);if(!tM)return;gl.bindTexture(gl.TEXTURE_2D,tM);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,1,RING,gl.RG,gl.FLOAT,new Float32Array(RING*2))}
-const active=()=>!!P.s3d&&!!prog&&!(typeof isSweep==="function"&&isSweep());
+const ftBig=()=>document.body.classList.contains("ftBig"); // w miejscu wodospadu jest FT8/FT4 (ftbig.js): 3D wyłączone (Tomek 31.12)
+const active=()=>!!P.s3d&&!!prog&&!ftBig()&&!(typeof isSweep==="function"&&isSweep());
 // wiersz z wfPush (app.js) – te same surowe biny co wodospad
 function push(f,bins){if(!active())return;
   if(!filled||Math.abs(f.start-base)>5e6){clear();base=f.start;trk.tr=[]}
@@ -325,7 +326,7 @@ wrap.addEventListener("click",e=>{if(active()&&(P.s3Drag||S3D0.s3Drag)==="on"&&e
 // ---- przełącznik i suwaki ----
 const btn=$("s3dBtn"),set=$("s3dSetBtn");
 let was=false;
-function apply(){const ok=!!gl&&!(typeof isSweep==="function"&&isSweep());btn.style.display=ok?"":"none";
+function apply(){const ok=!!gl&&!(typeof isSweep==="function"&&isSweep());btn.style.display=ok&&!ftBig()?"":"none";
   const on=active();btn.classList.toggle("on",!!P.s3d);set.style.display=on?"":"none";if(!on&&window.S3UI)S3UI.close();cv.style.display=ov.style.display=on?"block":"none";
   document.body.classList.toggle("s3ng",on&&P.s3Graph==="off"); // 3.2.0: samo 3D bez górnego wykresu
   if(on&&!was){lut();dirty=true}else if(!on&&was)wfDirtyAll=true;was=on}
@@ -336,5 +337,5 @@ set.onclick=()=>window.S3UI&&S3UI.toggle();
 if(P.s3d&&!init())P.s3d=false;
 const os=window.onStatus;window.onStatus=m=>{os&&os(m);apply()};
 apply();applyLang();
-window.S3D={on:active,apply,spotAt:(x,y)=>active()&&P.s3Lbl==="on"?s3SpotAt(lblRects,x,y):null,push,draw,lut:()=>{if(active())lut()},clearTracks:()=>{trk.tr=[]},txKeep:()=>s3HoldKeep(hold,Date.now())};
+window.S3D={on:active,apply,clear,spotAt:(x,y)=>active()&&P.s3Lbl==="on"?s3SpotAt(lblRects,x,y):null,push,draw,lut:()=>{if(active())lut()},clearTracks:()=>{trk.tr=[]},txKeep:()=>s3HoldKeep(hold,Date.now())};
 })();

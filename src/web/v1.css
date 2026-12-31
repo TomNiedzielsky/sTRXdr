@@ -117,7 +117,8 @@ aside{width:var(--sidew,340px)}
 .pskrx{color:var(--fg);white-space:pre-wrap;word-break:break-word}.psktx{color:var(--amber);white-space:pre-wrap}
 .ft8cols,.ft8row{display:grid;grid-template-columns:52px 34px 34px 42px minmax(0,1fr);gap:4px;padding:2px 8px;font-size:12px}
 .ft8cols{color:var(--dim);font-size:10px;grid-template-columns:52px 34px 34px 42px minmax(0,1fr) auto;align-items:center}
-body.ftOut #ft8Wf{display:none} /* wodospad w osobnym oknie (ftwin.js): jego miejsce zajmuje lista */
+#wfWrap>#ft8Wf{position:absolute;inset:0;height:100%;border-radius:0;z-index:6} /* ftbig.js: na miejscu dużego wodospadu */
+#ftBigX{position:absolute;right:6px;top:22px;z-index:7}
 .ft8list{flex:1;overflow-y:auto;min-height:0}
 .ft8row{cursor:pointer;border-top:1px solid rgba(128,128,128,.1)}
 .ft8row:hover{background:rgba(255,178,63,.12)}
