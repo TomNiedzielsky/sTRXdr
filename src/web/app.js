@@ -350,6 +350,7 @@ function drawSpec(now){
   // interpolacja między ramkami (płynne 60 fps)
   const t=Math.min(1,(now-tFrame)/frameIv), e=t<1?t*(2-t):1;
   view.cs=view.s0+(view.s1-view.s0)*e; view.cv=view.v0+(view.v1-view.v0)*e;
+  if(window.vfoMark)view.cv=vfoMark(view.cv,now); // Icom w FIX: świeża częstotliwość (vfofresh.js)
   for(let i=0;i<N;i++)disp[i]=dispA[i]+(dispB[i]-dispA[i])*t;
   const span=view.span, vs=view.cs, xOf=hz=>hzToX(hz,vs,span,padL,W), binHz=(F.end-F.start)/N, ds=F.start;
   const gx=i=>xOf(ds+(i+0.5)*binHz);
@@ -711,7 +712,7 @@ let lastWfKey="";
 function loop(now){
   if(window.cpuSkip&&cpuSkip(now)){requestAnimationFrame(loop);return} // „Oszczędzaj procesor” (cpusave.js)
   drawSpec(now);
-  const key=rTop+"|"+(view.cs|0)+"|"+(hover&&hover.el===wf?hover.x:"")+"|"+wf.clientWidth+"x"+wf.clientHeight+"|"+P.wf;
+  const key=rTop+"|"+(view.cs|0)+"|"+(view.cv|0)+"|"+(hover&&hover.el===wf?hover.x:"")+"|"+wf.clientWidth+"x"+wf.clientHeight+"|"+P.wf;
   if(window.S3D&&S3D.on())S3D.draw(); // 3.1.0: widmo 3D zamiast wodospadu
   else if(key!==lastWfKey||wfDirtyAll){drawWF();lastWfKey=key;wfDirtyAll=false}
   requestAnimationFrame(loop);
@@ -730,7 +731,7 @@ function connect(){
     window.onMsg&&window.onMsg(m);
     switch(m.type){
       case "status":status=m;{const r=m.rig||{};SMV.feed(r.sm,r.po,r.tx>0||r.radioTx)}renderStatus();window.onStatus&&window.onStatus(m);break;
-      case "m":SMV.feed(m.sm,m.po,m.tx);break; // 3.0.3: S-metr co 100 ms (smval.js)
+      case "m":SMV.feed(m.sm,m.po,m.tx);window.vfoFeed&&vfoFeed(m.fa);break; // 3.0.3: S-metr co 100 ms (smval.js)
       case "sweepMute":if(typeof host!=="undefined")host.sweepMute(m.on);break; // 3.0.3: pomiary sweepu poza QRG
       case "spots":spots=m.spots||[];spotNow=m.now||Date.now();renderDX();break;
       case "ports":fillPorts(m.ports);break;
