@@ -268,7 +268,11 @@ func (d *hamlibDrv) line(l string) string {
 		d.hdr, d.vals = "", nil
 		d.answered(hdr, code)
 		if strings.HasPrefix(hdr, "send_cmd:") {
-			return d.more.gotRaw(vals, code)
+			full := 0
+			if f := hamlibNow.Load(); f != nil {
+				full = f.alcMax
+			}
+			return d.more.gotRaw(vals, code, full)
 		}
 		if code != 0 {
 			d.refused(hdr, code)

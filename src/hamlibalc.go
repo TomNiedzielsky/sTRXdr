@@ -7,6 +7,7 @@
 package main
 
 import (
+	"fmt"
 	"regexp"
 	"strings"
 )
@@ -16,6 +17,10 @@ const hamlibRawALC = "+w RM4;"
 // hlRawModels: modele Hamlib, które pytają radio o ALC przez RM4 i liczą tą tabelą (FTDX101D, 1040, ma własną).
 var hlRawModels = map[string]bool{"1027": true, "1028": true, "1029": true, "1032": true, "1034": true, "1035": true,
 	"1036": true, "1037": true, "1042": true, "1044": true, "1046": true, "1049": true}
+
+// hlALCFull: najwyższa wartość ALC, jaką podaje radio (pełna skala), gdy jest niższa niż 255. FT-991A: Leszek 31.12 podnosił
+// głośność od 11 do 100%, a ALC zatrzymało się na 27% z 255 (ok. 69; umowna tabela Hamlib ma 64). AUTO czekało na 50% i nie ruszało.
+var hlALCFull = map[string]int{"1035": 69}
 
 var hlRawRe = regexp.MustCompile(`^RM4(\d{3})(?:000)?;`)
 
@@ -37,7 +42,7 @@ func splitRaw(hdr, l string) (string, string, bool) {
 }
 
 // gotRaw (pod d.mu): odpowiedź na hamlibRawALC → „RM4…”; "" = radio nie podało wartości.
-func (m *hamlibMore) gotRaw(vals []string, code int) string {
+func (m *hamlibMore) gotRaw(vals []string, code, full int) string {
 	var a []string
 	if code == 0 && len(vals) > 0 {
 		a = hlRawRe.FindStringSubmatch(strings.TrimSpace(strings.TrimPrefix(vals[0], "Reply:")))
@@ -53,5 +58,9 @@ func (m *hamlibMore) gotRaw(vals []string, code int) string {
 		m.probe = map[string]bool{}
 	}
 	m.probe["ALC"] = true
-	return "RM4" + a[1] + "000"
+	v := atoiDef(a[1], 0)
+	if full > 0 {
+		v = clamp255(float64(v) * 255 / float64(full))
+	}
+	return fmt.Sprintf("RM4%03d000", v)
 }

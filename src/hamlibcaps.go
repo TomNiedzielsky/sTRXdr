@@ -31,6 +31,7 @@ type hamlibFeats struct {
 	width  bool    // co najmniej dwie szerokości filtra na SSB
 	nbMax  float64 // poziom NB: 1 = ułamek, 10 = wartość 0–10
 	rawALC bool    // ALC czytamy bez przeliczania Hamlib (hamlibalc.go)
+	alcMax int     // pełna skala surowego ALC (hlALCFull), 0 = 255
 }
 
 // hamlibNow: możliwości podłączonego radia; nil = nieznane.
@@ -131,6 +132,7 @@ func parseHamlibCaps(lines []string) *hamlibFeats {
 		if maj, mi := atoiDef(m[1], 0), atoiDef(m[2], 0); maj > 4 || maj == 4 && mi >= 6 {
 			f.nbMax = 10
 			f.rawALC = (maj > 4 || mi >= 7) && f.get["ALC"] && hlRawModels[v["Caps dump for model"]]
+			f.alcMax = hlALCFull[v["Caps dump for model"]]
 		}
 	}
 	return f

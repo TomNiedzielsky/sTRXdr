@@ -22,11 +22,11 @@ Nic (wydania jeszcze nie założono).
 - Tablica zakładek nie zasłania Ustawień (Łukasz SP7LK)
 - Przyciski Hamlib: NB, DNR, AMP, ATT, AGC, SPLIT itd. (Leszek: „fajnie to działa”, bez listy przycisków)
 - Płynny znacznik VFO w FIX i płynniejszy wodospad na Icomach; pasmo filtra na wodospadzie (Jerzy IC-7610, Bogdan IC-7300)
-- AUTO przy „Poziomie nadawania”: w próbach działa, u Leszka nie; potrzebny ALC w % w programie i na radiu
 - Godzina w edycji logu 24 h UTC (Jeff)
 
 **C. Zrobione po 3.6.6, nie ma w żadnym instalatorze – wejdzie do następnej wersji**
 - FT8/FT4 nie wraca na częstotliwość przesuniętą o kilkaset Hz (Leszek)
+- FT-991A przez Hamlib: AUTO nie ściszało, bo ALC w programie dochodziło tylko do 27% (Leszek)
 - Zakładka PSKR: „Włącz” nic nie robił, od 3.2.0 u wszystkich (Tomek)
 
 **D. Bez zmian w kodzie, czekamy na odpowiedź**

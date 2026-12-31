@@ -39,7 +39,7 @@ func TestTXMetersAllRigs(t *testing.T) {
 	}
 }
 
-// Yaesu, Hamlib 4.7: ALC bez umownej tabeli Hamlib – 127 z radia to połowa skali także w oknie.
+// Yaesu, Hamlib 4.7: ALC bez umownej tabeli Hamlib; FT-991A ma pełną skalę przy ok. 69 (pomiar Leszka 31.12).
 func TestHamlibRawALC(t *testing.T) {
 	d := hlDrv(t, "ft991-472")
 	for i, w := range []string{"+l RFPOWER_METER", hamlibRawALC, "+l COMP_METER", "-"} {
@@ -51,7 +51,7 @@ func TestHamlibRawALC(t *testing.T) {
 		t.Fatal("ALC niesprawdzone, a już czytane przy TX")
 	}
 	// odpowiedź prawdziwego rigctld 4.7.2: bajt 0 zamiast końca linii
-	if g := hlDec(d, "send_cmd: RM4;\nReply: RM4127;\x00RPRT 0\nget_freq:\nFrequency: 14195000\nRPRT 0\n"); g != "RM4127000 FA014195000" {
+	if g := hlDec(d, "send_cmd: RM4;\nReply: RM4034;\x00RPRT 0\nget_freq:\nFrequency: 14195000\nRPRT 0\n"); g != "RM4126000 FA014195000" {
 		t.Fatalf("ALC: %q", g)
 	}
 	if g := hlEnc(d, "RM4;"); g != hamlibRawALC {
@@ -59,6 +59,15 @@ func TestHamlibRawALC(t *testing.T) {
 	}
 	if g := hlDec(d, "send_cmd: RM4;\nReply: RM4255000;\x00RPRT 0\n"); g != "RM4255000" {
 		t.Fatalf("ALC 6 cyfr: %q", g)
+	}
+	for raw, w := range map[string]string{"005": "018", "034": "126", "038": "140", "069": "255"} { // głośność 11%, połowa, 13% i 33–100%
+		if g := hlDec(d, "send_cmd: RM4;\nReply: RM4"+raw+";\x00RPRT 0\n"); g != "RM4"+w+"000" {
+			t.Errorf("FT-991A, z radia %s: %q, chcę %s", raw, g, w)
+		}
+	}
+	hamlibNow.Load().alcMax = 0 // inne radia Yaesu: bez zmian
+	if g := hlDec(d, "send_cmd: RM4;\nReply: RM4127;\x00RPRT 0\n"); g != "RM4127000" {
+		t.Errorf("bez własnej skali: %q", g)
 	}
 }
 
