@@ -22,15 +22,15 @@ Nic (wydania jeszcze nie założono).
 - Tablica zakładek nie zasłania Ustawień (Łukasz SP7LK)
 - Przyciski Hamlib: NB, DNR, AMP, ATT, AGC, SPLIT itd. (Leszek: „fajnie to działa”, bez listy przycisków)
 - Płynny znacznik VFO w FIX i płynniejszy wodospad na Icomach; pasmo filtra na wodospadzie (Jerzy IC-7610, Bogdan IC-7300)
-- Godzina w edycji logu 24 h UTC (Jeff)
 
 **C. Zrobione po 3.6.6, nie ma w żadnym instalatorze – wejdzie do następnej wersji**
 - FT8/FT4 nie wraca na częstotliwość przesuniętą o kilkaset Hz (Leszek)
 - FT-991A przez Hamlib: AUTO nie ściszało, bo ALC w programie dochodziło tylko do 27% (Leszek)
+- Powiększone okno logu (i innych zakładek) nie wskakuje z powrotem do programu przy przesuwaniu (Jeff)
 - Zakładka PSKR: „Włącz” nic nie robił, od 3.2.0 u wszystkich (Tomek)
 
 **D. Bez zmian w kodzie, czekamy na odpowiedź**
-- Jeff: sprzężenie w głośnikach przy nadawaniu (czym nadaje: programem czy radiem)
+- Nic (Jeff 31.12: „All good now” – sprzężenie i godzina w logu)
 
 ## Tabela
 | Numer | Data | Systemy | Dla kogo | Co nowego | Potwierdzone | Weszło do |

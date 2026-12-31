@@ -10,13 +10,14 @@ const MOD_SNAP_MS=600,MOD_LOST_MS=3000,MOD_TABS=["dx","pskr","audio","qmb","log"
 // Prostokąt elementu na ekranie (px CSS ekranu): r = getBoundingClientRect, w = okno (screenX, outer*, inner*), z = zoom strony.
 function modScreenRect(r,w,z){z=z||1;const bx=Math.max(0,(w.outerWidth-w.innerWidth*1)/2),by=Math.max(0,w.outerHeight-w.innerHeight-bx);
   return {x:w.screenX+bx+r.left*z,y:w.screenY+by+r.top*z,w:r.width*z,h:r.height*z}}
-// Czy okno modułu a „siedzi” na miejscu t: wspólna część ≥ 60% mniejszego z prostokątów.
-function modOver(a,t){const ix=Math.max(0,Math.min(a.x+a.w,t.x+t.w)-Math.max(a.x,t.x)),iy=Math.max(0,Math.min(a.y+a.h,t.y+t.h)-Math.max(a.y,t.y));
-  const m=Math.min(a.w*a.h,t.w*t.h);return m>0&&ix*iy>=0.6*m}
+// Czy okno modułu a „siedzi” na miejscu t: wspólna część ≥ 60% mniejszego z prostokątów. Zakładka (tab): ≥ 60% samego okna – powiększone
+// okno logu zakrywało cały wąski panel przy zwykłym przesuwaniu i magnes je zabierał (zgłoszenie Jeffa 31.12); wraca przez ⤓ albo krzyżyk.
+function modOver(a,t,tab){const ix=Math.max(0,Math.min(a.x+a.w,t.x+t.w)-Math.max(a.x,t.x)),iy=Math.max(0,Math.min(a.y+a.h,t.y+t.h)-Math.max(a.y,t.y));
+  const m=tab?a.w*a.h:Math.min(a.w*a.h,t.w*t.h);return m>0&&ix*iy>=0.6*m}
 // Magnes: krok decyzji. st = {at, key}; p = pozycja z okna modułu (moved: przesunięte od otwarcia; fs: pełny ekran).
 // Zwraca "dock" (przypnij), "hot" (podświetl miejsce) albo "" (nic). Przypięcie dopiero po MOD_SNAP_MS bez ruchu.
 function modSnapStep(st,p,t,now){
-  if(!p||!t||!p.moved||p.fs||p.max||!modOver(p,t)){st.at=0;st.key="";return ""}
+  if(!p||!t||!p.moved||p.fs||p.max||!modOver(p,t,p.mod&&p.mod!=="spec")){st.at=0;st.key="";return ""}
   const key=[p.x,p.y,p.w,p.h].map(Math.round).join(",");
   if(key!==st.key){st.key=key;st.at=now;return "hot"}
   return now-st.at>=MOD_SNAP_MS?"dock":"hot"}

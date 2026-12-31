@@ -86,4 +86,11 @@ L=boardNext(L,"dx");ok(L.join()==="audio","zabierz "+L);
  const e=box({x:5,y:200,w:1500,h:700},1500,740,A);ok(e.x>=0&&e.x+e.w<=1920&&e.y+e.h<=1040,"widmo całe na ekranie "+JSON.stringify(e));
  const s={};ok(!modMoved(s,"0,0",250)&&!modMoved(s,"1484,279",500)&&!modMoved(s,"1484,279",9000),"ustawianie okna przez program to nie ruch użytkownika");
  ok(modMoved(s,"1490,279",9250)&&modMoved(s,"1484,279",9500),"ruch użytkownika włącza magnes na stałe")}
-if(fails){console.log(fails+" błędów");process.exit(1)}console.log("modwin OK");
+if(fails){console.log(fails+" błędów");process.exit(1)}// Zgłoszenie Jeffa 31.12 (log): powiększone okno logu przesuwane po ekranie wracało do programu, bo zakrywało cały panel.
+{const A=require("assert"),t={x:1475,y:230,w:430,h:690},st=()=>({at:0,key:""});
+  const dock=a=>{const s=st(),p=Object.assign({moved:true,mod:"log"},a);require("../web/modwin.js").modSnapStep(s,p,t,0);return require("../web/modwin.js").modSnapStep(s,p,t,700)};
+  A.strictEqual(dock({x:900,y:150,w:1000,h:800}),"","powiększony log zakrywa panel, ale ma zostać oknem");
+  A.strictEqual(dock({x:1100,y:200,w:800,h:760}),"","powiększony log przy prawym brzegu");
+  A.strictEqual(dock({x:1470,y:200,w:446,h:770}),"dock","okno w zwykłym rozmiarze na swoim miejscu dalej się przypina");
+  A.strictEqual(dock({x:1500,y:300,w:300,h:300}),"dock","małe okno nad panelem dalej się przypina");}
+console.log("modwin OK");
