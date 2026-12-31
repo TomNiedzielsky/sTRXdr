@@ -88,7 +88,7 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 	if strings.HasPrefix(m.Cmd, "sstv") {
 		return handleSSTV(c, m.Cmd, raw)
 	}
-	if strings.HasPrefix(m.Cmd, "psk") {
+	if strings.HasPrefix(m.Cmd, "psk") && !strings.HasPrefix(m.Cmd, "pskr") { // pskrGet, pskrCfg = zakładka PSKR (niżej), nie PSK31
 		return handlePSK(c, m.Cmd, raw)
 	}
 	if strings.HasPrefix(m.Cmd, "rtty") {

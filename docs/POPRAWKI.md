@@ -12,6 +12,26 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 ## Teraz do pobrania w wydaniu `fixes`
 Nic (wydania jeszcze nie założono).
 
+## Co mamy teraz (stan 31.12.2026, wszystko od 3.6.1) – aktualizować przy każdej poprawce
+**A. Jest w 3.6.6 i ktoś potwierdził na swoim sprzęcie**
+- Polowanie: dawne wyprawy bez numeru DXCC (Bogdan)
+- FT-710: obraz w FIX stoi przy nadawaniu; suwak „Poziom nadawania” ręcznie; wodospad FT8/FT4 na dużym miejscu (Tomek)
+- FT-991A przez Hamlib: „wskaźniki reagują” (Leszek; nie napisał które)
+
+**B. Jest w 3.6.6, czekamy na potwierdzenie**
+- Tablica zakładek nie zasłania Ustawień (Łukasz SP7LK)
+- Przyciski Hamlib: NB, DNR, AMP, ATT, AGC, SPLIT itd. (Leszek: „fajnie to działa”, bez listy przycisków)
+- Płynny znacznik VFO w FIX i płynniejszy wodospad na Icomach; pasmo filtra na wodospadzie (Jerzy IC-7610, Bogdan IC-7300)
+- AUTO przy „Poziomie nadawania”: w próbach działa, u Leszka nie; potrzebny ALC w % w programie i na radiu
+- Godzina w edycji logu 24 h UTC (Jeff)
+
+**C. Zrobione po 3.6.6, nie ma w żadnym instalatorze – wejdzie do następnej wersji**
+- FT8/FT4 nie wraca na częstotliwość przesuniętą o kilkaset Hz (Leszek)
+- Zakładka PSKR: „Włącz” nic nie robił, od 3.2.0 u wszystkich (Tomek)
+
+**D. Bez zmian w kodzie, czekamy na odpowiedź**
+- Jeff: sprzężenie w głośnikach przy nadawaniu (czym nadaje: programem czy radiem)
+
 ## Tabela
 | Numer | Data | Systemy | Dla kogo | Co nowego | Potwierdzone | Weszło do |
 |---|---|---|---|---|---|---|

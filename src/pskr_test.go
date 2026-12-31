@@ -72,3 +72,25 @@ func TestPskrStore(t *testing.T) {
 		t.Fatal("sameCall")
 	}
 }
+
+// Zgłoszenie Tomka 31.12: „Włącz” w PSKR nic nie robiło – pskrGet i pskrCfg trafiały do modułu PSK31 (wspólny początek „psk”) i ginęły.
+func TestPskrCommands(t *testing.T) {
+	old := getConfig()
+	oldB := pskr.bcast
+	t.Cleanup(func() {
+		setConfig(func(c *Config) { *c = old })
+		pskr.Apply()
+		pskr.bcast = oldB
+	})
+	setConfig(func(c *Config) { c.Pskr.On, c.Station.Call = false, "" }) // bez znaku nic nie wychodzi do internetu
+	cl := &Client{Local: true, text: make(chan []byte, 8)}
+	for _, on := range []bool{true, false} {
+		raw := []byte(`{"cmd":"pskrCfg","pskr":{"on":` + map[bool]string{true: "true", false: "false"}[on] + `}}`)
+		if !handleCmdX(nil, cl, &cmdMsg{Cmd: "pskrCfg"}, raw) || getConfig().Pskr.On != on {
+			t.Fatalf("pskrCfg on=%v: w ustawieniach %v", on, getConfig().Pskr.On)
+		}
+	}
+	if !handleCmdX(nil, cl, &cmdMsg{Cmd: "pskrGet"}, []byte(`{"cmd":"pskrGet"}`)) || len(cl.text) != 1 {
+		t.Fatalf("pskrGet: brak odpowiedzi (%d)", len(cl.text))
+	}
+}
