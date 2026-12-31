@@ -18,6 +18,6 @@ Nic (wydania jeszcze nie założono).
 | 3.6.2 | 30.12.2026 | Windows | Bogdan SP7GRV | dawne wyprawy w Polowaniu bez numeru DXCC | tak, Bogdan 30.12 | – |
 | 3.6.3 | 30.12.2026 | Windows | Łukasz SP7LK | tablica zakładek nie zasłania Ustawień | czekamy | – |
 | 3.6.4 | 30.12.2026 | Windows | Leszek (FT-991A) | wszystkie przyciski Hamlib, które zna radio | czekamy | – |
-| 3.6.5 | 31.12.2026 | Windows, Linux, macOS | Jerzy SP7ISV (IC-7610, Mac), Tomek (FT-710) | płynny znacznik VFO na wodospadzie w FIX i HOLD; większa prośba o kawę w oknie powitalnym; przycisk „Sprawdź wersję z poprawkami” | Tomek 31.12 (FT-710: bez zmian, OK); Jerzy: czekamy | – |
+| 3.6.5 | 31.12.2026 | Windows, Linux, macOS | Jerzy SP7ISV (IC-7610, Mac), Tomek (FT-710) | płynny znacznik VFO na wodospadzie w FIX i HOLD; większa prośba o kawę w oknie powitalnym; przycisk „Sprawdź wersję z poprawkami” | Tomek 31.12 (FT-710: bez zmian, OK); Jerzy (IC-7610) i Bogdan SP7GRV (IC-7300): czekamy | – |
 
 3.6.2–3.6.5 rozdane przez Dysk Google, przed przyciskiem w programie.
