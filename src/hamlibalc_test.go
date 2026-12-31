@@ -109,3 +109,19 @@ func TestHamlibMicTXMeters(t *testing.T) {
 		t.Fatal("program sam włączył nadawanie")
 	}
 }
+
+// Gałka ruszona tuż przed włączeniem FT8: program widzi jeszcze 14.074.000, a radio stoi na 14.074.800 (Leszek 31.12).
+func TestFT8EnterSendsFreqAlways(t *testing.T) {
+	m := newMockRig(14074000)
+	useRadio(t, "hamlib", HamlibConf{Mode: "external", Host: "127.0.0.1", TCPPort: mockListen(t, m)})
+	if err := cat.ConnectHamlib(getConfig().Radio.Hamlib); err != nil {
+		t.Fatal(err)
+	}
+	defer cat.Disconnect()
+	hlWait(t, "odczyt FA", 3*time.Second, func() bool { return cat.State().FA == 14074000 })
+	if err := ModeEnter("ft8"); err != nil {
+		t.Fatal(err)
+	}
+	defer ModeExit()
+	hlWait(t, "FA wysłane mimo tej samej częstotliwości", 3*time.Second, func() bool { return m.count("F 14074000") > 0 })
+}

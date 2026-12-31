@@ -1175,7 +1175,7 @@ Polskie litery w treści są zamieniane na łacińskie (Winlink używa ISO-8859-
 1. Zakładka **EMISJE → FT4 → Włącz moduł**. Program zapamiętuje ustawienia radia, ustawia je jak do FT8 (te same **Ustawienia FT8**: DATA-U, modulacja z USB, PROC wył., moc z ustawień modułu) i **przestraja radio na częstotliwość FT4 bieżącego pasma**: **3,575 · 7,0475 · 10,140 · 14,080 · 18,104 · 21,140 · 24,919 · 28,180 · 50,318 MHz** (na 160 i 60 m radio zostaje na swojej częstotliwości).
 2. Panel FT4 wygląda i działa jak FT8 (17.2): lista dekodów, mały wodospad, **CQ**, **Auto TX**, **Dalej**, **Wróć do CQ**, **Stop TX**, TX Hz, okres parz. / nieparz., makra. Te same zabezpieczenia: zgoda na nadawanie, NTP, tryb DATA, watchdog emisji i obecności operatora.
 3. Łączność zapisuje się w logu z emisją **FT4** (w pliku ADIF jako MFSK / FT4, jak wymaga standard).
-4. **Wyłącz moduł** — radio wraca do ustawień i częstotliwości sprzed FT4. Włączenie FT8 (albo innego modułu) przy włączonym FT4 najpierw wyłącza FT4.
+4. **Wyłącz moduł** — radio wraca do ustawień i częstotliwości sprzed FT4. Jeśli przed włączeniem stało najwyżej 3 kHz od częstotliwości FT4 (albo FT8), zostaje na niej. Włączenie FT8 (albo innego modułu) przy włączonym FT4 najpierw wyłącza FT4.
 
 FT8 i FT4 korzystają z jednego panelu — zakładka, którą wybierzesz, decyduje, który moduł włącza przycisk **Włącz moduł**.
 

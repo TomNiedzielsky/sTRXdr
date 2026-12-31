@@ -67,3 +67,16 @@ func TestV220FTDX101DataShift(t *testing.T) {
 		t.Fatalf("DATA SHIFT FTDX101D: %q %v", b, err)
 	}
 }
+
+// Odstrojenie o 800 Hz (strojenie skrzynki) nie wraca przy wyłączaniu FT8/FT4; dalsza częstotliwość wraca jak dotąd.
+func TestExitFTStaysNearPlan(t *testing.T) {
+	for _, c := range []struct {
+		mode, fa string
+		back     bool
+	}{{"ft8", "FA014074800", false}, {"ft4", "FA014073200", false}, {"ft8", "FA014195000", true}, {"ft8", "FA014070900", true}, {"psk31", "FA014074800", true}} {
+		out := exitSaved(c.mode, map[string]string{"FA": c.fa, "MD0": "MD02", planFAKey: "14074000"}, 14074000)
+		if (out["FA"] != "") != c.back || out["MD0"] != "MD02" {
+			t.Errorf("%s po %s: %v", c.mode, c.fa, out)
+		}
+	}
+}
