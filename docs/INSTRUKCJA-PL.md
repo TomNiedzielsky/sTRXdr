@@ -944,7 +944,8 @@ Kolor źródła pokazuje jego bieżący stan: zielony = działa. Gdy Telnet się
 - **Suwaki bramki** (w sekcji NR AI): **Bramka VAD** (0–100 %) — im wyżej, tym wyższy próg rozpoznania mowy i tym głębsze wyciszenie przerw; 0 = bramka wyłączona, dźwięk bez zmian. **Czułość mowy** (0–100 %, domyślnie 50 %) — jak łatwo bramka uznaje dźwięk za mowę, także w AUTO: w prawo łapie słabsze i zanikające głosy, ale częściej przepuszcza szum; w lewo otwiera się tylko na wyraźną mowę. **Podtrzymanie VAD** (0–1000 ms) — jak długo bramka zostaje otwarta po ostatniej sylabie: za krótkie ucina końcówki słów, za długie przepuszcza szum. **Wyprzedzenie VAD** (0–30 ms, domyślnie 30 ms) — o ile program opóźnia dźwięk przy włączonej bramce, żeby bramka zdążyła się otworzyć przed pierwszą sylabą i jej nie ucięła; przy bramce 0 dźwięk nie jest opóźniany. Przy zamkniętej bramce AGC nie podbija szumu w przerwach.
 - **Bramka VAD – AUTO** (3.1): program sam dobiera najmniejsze wyciszenie przerw, które jeszcze usuwa szum (próg tuż nad oceną samego szumu, wyciszenie tylko tyle, ile brakuje do ciszy). Suwak *Bramka VAD* jest wtedy nieaktywny, a obok widać, co bramka robi w tej chwili: „mowa 0 dB” — wykryty głos, bramka otwarta, nic nie jest wyciszane; „AUTO −12 dB” — przerwa, wyciszenie dobrane przez program. Działa tylko z włączonym NR AI. *Czułość mowy*, *Podtrzymanie* i *Wyprzedzenie* ustawia się dalej ręcznie. **AUTO – najgłębiej (dB): 10 / 15 / 20 / 30 / 40** — granica wyciszenia, od łagodnej do najmocniejszej (domyślnie 20; od około 30 dB głos korespondenta może się już psuć, 40 dB = maksimum); dobierz do warunków na paśmie. Gdy bramka rozpozna głos, AUTO przestaje się uczyć szumu (uczy się tylko w przerwach).
 
-- **Kiedy wyłączyć:** dla **CW i trybów cyfrowych** (FT8, PSK31, SSTV) wyłącz NR AI i bramkę VAD — są stworzone dla mowy i mogą „przycinać” tony. Na SSB zacznij od mieszania 50/50 (suwak **Mikser**), potem zwiększaj siłę.
+- **CW i emisje cyfrowe** (FT8, FT4, PSK31, RTTY, SSTV): przy włączonym module **niczego nie musisz wyłączać** — dekoder dostaje dźwięk z radia sprzed filtrów programu, więc NR AI i bramka VAD mu nie szkodzą. Wyjątek: gdy w module CW wyłączysz przycisk **przed filtrami**, dekoder CW słucha dźwięku po filtrach. Filtry zmieniają za to to, co **słyszysz**: gdy odbierasz CW na słuch, wyłącz NR AI i bramkę VAD — są stworzone dla mowy i mogą „przycinać” tony.
+- **Na SSB** zacznij od mieszania 50/50 (suwak **Mikser**), potem zwiększaj siłę.
 
 **Nie działa? Sprawdź:** dźwięk ucina początki albo końce słów — **Bramka VAD** na 0 albo dłuższe **Podtrzymanie**; głos brzmi metalicznie — zmniejsz siłę **NR AI** i **Mikser**; filtr nic nie zmienia — **Mikser** na 100% i sprawdź, czy słuchasz programu, a nie głośnika radia; brak dźwięku — rozdział 7.
 
@@ -2075,8 +2076,8 @@ To **najczęstszy błąd** początkujących.
 
 1. Windows → *Ustawienia → Czas i język → Data i godzina* → włącz **Ustaw czas automatycznie** i kliknij **Synchronizuj teraz**. W nagłówku FT8 „NTP ±0,x s” ma być poniżej 1 s.
 2. Ustaw w radiu emisję **USB / DATA-U** (po włączeniu modułu program robi to sam — sprawdź, czy ktoś jej nie zmienił ręcznie).
-3. Poszerz filtr w radiu do co najmniej 2,4–3 kHz (w programie BPF: preset DATA).
-4. Wejście audio = *USB Audio CODEC*, poziom **WE** ok. −30…−10 dBFS; wyłącz NR AI i bramkę VAD (13.2.1).
+3. Poszerz filtr w radiu do co najmniej 2,4–3 kHz.
+4. Wejście audio = *USB Audio CODEC*, poziom **WE** ok. −30…−10 dBFS. Filtry programu (NR AI, BPF, bramka VAD) nie mają wpływu na dekodowanie (13.2.1).
 5. Dial na standardowej częstotliwości FT8 (17.2.2, krok 2).
 
 ### 28.8 CW: radio nie kluczuje / dekoder gubi początek / nie łapie słabych stacji

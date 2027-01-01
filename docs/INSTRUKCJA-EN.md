@@ -944,7 +944,8 @@ The colour of a source shows its current state: green = working. If Telnet does 
 - **Gate sliders** (in the AI NR section): **VAD gate** (0–100 %) — the higher, the higher the speech-detection threshold and the deeper the attenuation of the gaps; 0 = gate off, sound unchanged. **Speech sensitivity** (0–100 %, default 50 %) — how easily the gate takes the sound for speech, also in AUTO: to the right it catches weaker and fading voices but lets noise through more often; to the left it opens only for clear speech. **VAD hangover** (0–1000 ms) — how long the gate stays open after the last syllable: too short clips word endings, too long lets noise through. **VAD lookahead** (0–30 ms, default 30 ms) — how much the program delays the audio while the gate is on, so the gate can open before the first syllable instead of clipping it; with the gate at 0 the audio is not delayed. With the gate closed the AGC does not raise the noise in the gaps.
 - **VAD gate – AUTO** (3.1): the program picks the smallest gap attenuation that still removes the noise (threshold just above how RNNoise rates the noise itself, attenuation only as much as is missing for silence). The *VAD gate* slider is then inactive and what the gate is doing right now is shown next to it: “voice 0 dB” — a voice is detected, the gate is open and nothing is attenuated; “AUTO −12 dB” — a gap, with the attenuation picked by the program. Works only with AI NR on. *Speech sensitivity*, *Hangover* and *Lookahead* stay manual. **AUTO – deepest (dB): 10 / 15 / 20 / 30 / 40** — the attenuation limit, from gentle to strongest (default 20; from about 30 dB the other station's voice may suffer, 40 dB = maximum); pick it for the band conditions. Once the gate recognises a voice, AUTO stops learning the noise (it learns only in the gaps).
 
-- **When to switch off:** for **CW and digital modes** (FT8, PSK31, SSTV) switch AI NR and the VAD gate off — they are made for speech and can “clip” tones. On SSB start with a 50/50 mix (the **Mixer** slider), then increase the strength.
+- **CW and digital modes** (FT8, FT4, PSK31, RTTY, SSTV): with the module on **you do not have to switch anything off** — the decoder gets the radio audio from before the program's filters, so AI NR and the VAD gate do not harm it. Exception: if you switch off the **pre-filter** button in the CW module, the CW decoder listens after the filters. The filters do change what **you hear**: when copying CW by ear, switch AI NR and the VAD gate off — they are made for speech and can “clip” tones.
+- **On SSB** start with a 50/50 mix (the **Mixer** slider), then increase the strength.
 
 **Not working? Check:** word beginnings or ends are cut — set **VAD gate** to 0 or a longer **hangover**; the voice sounds metallic — lower the **AI NR** strength and the **mixer**; a filter changes nothing — **mixer** at 100%, and check you are listening to the program, not the radio speaker; no sound — chapter 7.
 
@@ -2076,8 +2077,8 @@ This is the **most common mistake** of beginners.
 
 1. Windows → *Settings → Time & language → Date & time* → turn on **Set time automatically** and click **Sync now**. In the FT8 header “NTP ±0.x s” should be under 1 s.
 2. Set the radio mode to **USB / DATA-U** (the program does it when the module is switched on — check that nobody changed it manually).
-3. Widen the radio filter to at least 2.4–3 kHz (in the program BPF: DATA preset).
-4. Audio input = *USB Audio CODEC*, IN level about −30…−10 dBFS; switch AI NR and the VAD gate off (13.2.1).
+3. Widen the radio filter to at least 2.4–3 kHz.
+4. Audio input = *USB Audio CODEC*, IN level about −30…−10 dBFS. The program's own filters (AI NR, BPF, VAD gate) do not affect decoding (13.2.1).
 5. Dial on the standard FT8 frequency (17.2.2, step 2).
 
 ### 28.8 CW: the radio does not key / the decoder loses the start / does not catch weak stations
