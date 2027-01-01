@@ -241,13 +241,16 @@ func handleGlobe(w http.ResponseWriter, r *http.Request) {
 		}
 		reps = append(globeMine(me), reps...)
 	}
-	idx, grids := map[string]int{}, globeGrids()
+	idx, known := map[string]int{}, globeGrids()
 	sts := []globeSt{}
 	id := func(s globeSt) int {
 		if hasMe && sameCall(s.Call, me.Call) {
 			s = me
 		} else {
-			s = globeKnown(s, grids[s.Call])
+			s = globeKnown(s, known[s.Call])
+			if s.Approx {
+				s = globeKnown(s, grids.get(s.Call))
+			}
 		}
 		i, ok := idx[s.Call]
 		if !ok {

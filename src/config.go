@@ -499,6 +499,7 @@ func PublicConfig(local bool) map[string]any {
 	if local {
 		m["cat"] = c.CAT
 		m["lotw"] = lotwInfo()
+		m["grids"] = grids.count()
 		m["autostart"] = autostartGet()
 		if winTopCan {
 			m["winTop"] = true // okno kuli DX może stać zawsze na wierzchu (wintop.go)

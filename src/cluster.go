@@ -74,6 +74,7 @@ func (c *Cluster) Add(s *Spot) {
 	key := fmt.Sprintf("%s|%d", s.Call, (s.Freq+500)/1000)
 	watchSpot(*s) // 3.3.0: lista znaków (watch.go)
 	globe.add(*s) // 3.6: kula DX (globe.go)
+	grids.spot(*s)
 	c.mu.Lock()
 	old, ok := c.spots[key]
 	switch {

@@ -94,9 +94,6 @@ func sendLotw(c LogSend, qs []QSO) (map[int64]string, error) {
 	if ctx.Err() != nil {
 		return nil, &sendErr{Code: "lotwslow", Dead: true}
 	}
-	if err := tqslResult(string(out), err); err != nil {
-		return nil, err
-	}
 	// odrzucone łączności (np. nieznana emisja) TQSL wypisuje polami „CALL: …”, resztę wysyła
 	bad := map[int64]string{}
 	for _, m := range reTqslBad.FindAllStringSubmatch(string(out), -1) {
@@ -106,7 +103,10 @@ func sendLotw(c LogSend, qs []QSO) (map[int64]string, error) {
 			}
 		}
 	}
-	return bad, nil
+	if len(bad) == len(qs) {
+		return bad, nil
+	}
+	return bad, tqslResult(string(out), err)
 }
 
 // tqslResult: 0 = wysłane; 9 = wysłane, a pominięte to powtórki albo łączności spoza dat certyfikatu. 8 = nie wysłano nic i TQSL
@@ -140,6 +140,9 @@ func tqslResult(out string, err error) error {
 			text = l
 			break
 		}
+	}
+	if code == 8 && strings.HasPrefix(text, "No records to upload") { // bez żadnego powodu = wszystkie już są w LoTW
+		return nil
 	}
 	if code == 8 {
 		return &sendErr{Code: "lotwnone", Text: cleanStr(text, 200), Dead: true}

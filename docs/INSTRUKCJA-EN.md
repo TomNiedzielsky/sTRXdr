@@ -285,7 +285,7 @@ No need to look for the program folder: the window asking for the library and �
 ### 3.4 Where things are
 
 - Program: `C:\Program Files\sTRXdr` (`sTRXdr.exe`, `odinstaluj.exe`, licences).
-- Data: `%APPDATA%\sTRXdr` (chapter 27).
+- Data: `%APPDATA%\sTRXdr` (chapter 27), also your own locator base `sTRXdr-lokatory.txt` (14.2).
 - The program window profile (Chrome): `%LOCALAPPDATA%\sTRXdr`; speech translator model (optional): `%LOCALAPPDATA%\sTRXdr\whisper` (13.6).
 
 ### 3.5 Quick start (a few minutes)
@@ -1079,6 +1079,138 @@ The **🌍 Log globe** button (LOG tab, next to the band and mode selectors) ope
 
 ---
 
+### 14.1 Sending the log to LoTW, eQSL and Club Log (from the next version after 3.7.0)
+
+**What is it?** Three websites where radio amateurs confirm contacts and count countries. When you and the other station both send the same contact, the service confirms it. You do not have to use any of them. You can turn on one, two or all — they work side by side, and alongside QRZ.
+
+| Service | What it is for | What you need |
+|---|---|---|
+| **LoTW** | confirmations accepted for ARRL awards such as DXCC | the free **TQSL** program and a certificate for your call (it usually takes a few days) |
+| **eQSL** | electronic QSL cards | an account on eqsl.cc |
+| **Club Log** | a summary of countries and bands | an account on clublog.org and a token |
+
+**Club Log or eQSL is the easiest place to start**, because LoTW needs proof of your licence.
+
+![Service fields in the settings](zrzuty/en-logsend.png)
+
+#### Before you start
+
+1. Click **⚙ Settings** at the top of the window.
+2. Click the **Station & QRZ** card.
+3. Check that the callsign field holds your call. If not, type it and click **Save**.
+
+#### Club Log, step by step
+
+A “token” is a long string of letters and digits that lets the program into your account instead of a password.
+
+1. Open **clublog.org** in your browser and log in. If you have no account, create one and add your call there.
+2. On that site click **Settings**.
+3. Click **API**.
+4. Click **Create token**.
+5. The token is shown **only once**. Select it and copy it (Ctrl+C).
+6. Go back to sTRXdr: **⚙ Settings → Station & QRZ**.
+7. Click the **Club Log – API token** field and paste the token (Ctrl+V).
+8. If new contacts should go out by themselves, tick **send new ones** next to it.
+9. Click **Save**. A ✓ appears next to the field and the field itself is empty — that is normal, the program does not show a saved token.
+
+The token works like a password: do not share it. If you lose it, create a new one the same way. Club Log deletes a token not used for 6 months.
+
+#### eQSL, step by step
+
+1. Create an account on **www.eqsl.cc**. If you already have one, go on.
+2. In sTRXdr open **⚙ Settings → Station & QRZ**.
+3. In the **eQSL.cc – login** row type your user name (usually your call) in the first field and your eQSL password in the second.
+4. If new contacts should go out by themselves, tick **send new ones** next to it.
+5. Click **Save**.
+
+An eQSL account has a **start date**. eQSL does not accept contacts older than that date. If you have an old log, correct the date on the eQSL site, in your profile.
+
+#### LoTW, step by step
+
+LoTW accepts only electronically “signed” contacts. The free **TQSL** program signs them, using a **certificate**: a file from ARRL proving that the call is yours. You do this once. **Do you already have TQSL with a certificate and a location? Go to step D.**
+
+**A. Install TQSL and request a certificate**
+
+1. Go to **lotw.arrl.org/lotw-help/installation**, download TQSL and install it.
+2. Start TQSL. It asks whether to request a certificate — click **Yes**. If it does not ask, choose **Callsign Certificate → Request New Callsign Certificate** from the menu.
+3. Enter your call, choose your country and give the date of your **first contact** with this call. Leave the end date empty.
+4. Enter your name, address and e-mail. When asked for a certificate password, **leave it empty**: with a password, sending from sTRXdr may stop.
+5. Finish and send the request. Do not send it twice, because that cancels the first one.
+
+**B. Prove that the call is yours**
+
+- **Licence from outside the USA:** e-mail a scan or photo of your **licence** and of **one more official document with your name and address** (e.g. a driving licence or a bill) to **LoTW-help@arrl.org**, the address given by ARRL on its site. You may cover document numbers.
+- **US licence:** wait for a postcard with a code and enter the code at **lotw.arrl.org/lotw/postcard**.
+
+Then wait for an e-mail with the file **YourCall.tq6** and a login and password for the LoTW site. Check your spam folder too.
+
+**C. Load the certificate and create a location** — on the same computer that sent the request
+
+1. Save the **.tq6** file from the e-mail to your disk.
+2. In TQSL click the **Callsign Certificates** tab, then **Load a Callsign Certificate**, and choose that file.
+3. Click the **Station Locations** tab and create a new location. A “location” is the place you transmit from: choose your call and enter your locator.
+4. At the end give it a name, e.g. `Home`.
+
+**D. Turn on LoTW in sTRXdr**
+
+1. Open **⚙ Settings → Station & QRZ**. If you have only just installed TQSL, close and restart sTRXdr first.
+2. In the **LoTW – station location from TQSL** row choose your location from the list.
+3. If new contacts should go out by themselves, tick **send new ones** next to it.
+4. Click **Save**.
+
+#### Sending
+
+**By itself:** with **send new ones** ticked, a contact goes out about a minute after the contact time, so you have a moment to correct a mistake. Contacts go to LoTW in batches, at most every 10 minutes. Without internet a contact waits and goes out later.
+
+**Older contacts** (from before you ticked the box) are sent by hand:
+
+1. Click **Export** at the bottom of the window, next to the log.
+2. Click **Send** next to the service. The number in brackets is how many contacts are waiting.
+3. Wait for the message, e.g. “Club Log: sent 25”. A large log may take a few minutes.
+
+![The Export window with the services](zrzuty/en-logexp.png)
+
+**Is the whole log already there?** Click **Mark as sent**. Nothing goes out then; the program only remembers that these contacts are already in the service. Do this only when you are sure.
+
+**Good to know:**
+
+- The service receives only the contact data: calls, date, band and frequency, mode, reports. Names and notes stay with you.
+- The program only adds. If you delete a contact in the program, delete it on the service's site too. A corrected contact is sent again; remove the old version on the site yourself.
+- Contacts from the CB band (11 m) are not sent.
+- The password and token are encrypted on the disk and do not go into the settings backup. On a new computer enter them again.
+
+**Not working? Check:**
+
+| Message | What to do |
+|---|---|
+| “turn on in Settings → Station & QRZ” | This service is not set up yet. Fill in its fields and click **Save**. |
+| “wrong password or token” | Type the password again. In Club Log create a new token. |
+| “wrong eQSL password or QSOs older than the account start date” | Check the password by logging in on eqsl.cc. If it is right, correct the start date in your eQSL profile. |
+| “this account does not have your call sign” | Add your call in the Club Log settings and check your callsign in sTRXdr. |
+| “TQSL not found” | Install TQSL and restart sTRXdr. |
+| “no location in TQSL” | Create a location in TQSL (part C). |
+| “TQSL sent nothing” | The reason is in brackets. *No valid callsign certificates* = there is no certificate for this call. If the contacts are already in LoTW, click **Mark as sent**. |
+| “TQSL is not responding” | The certificate probably has a password. Remove it in TQSL. |
+| “not accepted …” | The service refused single contacts; the reason is in brackets. Correct them in the log and send again. |
+| “no connection” | Check the internet and whether “No internet connections” is on (⚙ → Phone / Internet). |
+
+When the password, token or certificate is wrong, the program stops sending by itself. Correct the data and click **Save**, and it starts again.
+
+### 14.2 Your own locator base (from the next version after 3.7.0)
+
+A **locator** is a short way to write a place on the Earth, e.g. `JO90MT`. From it the program knows the distance, the antenna heading and the station's place on the globe.
+
+**You do not have to turn anything on.** Whenever the program sees a call together with a locator, it remembers it: from FT8 and FT4, PSK Reporter, QRZ, HamQTH, your log, some spots, and from CW, PSK31 and RTTY conversations when the station gives its locator.
+
+- **When does it help?** When the locator is neither in QRZ or HamQTH nor in your log. Instead of the centre of the country you then see the real place.
+- **How many are there?** ⚙ Settings → Station & QRZ, the sentence “Your own locator base: … call signs”. The number is small at first and grows as you use the program.
+- **Where is it?** Only on your computer, in the file `sTRXdr-lokatory.txt` (3.4). Nothing is sent anywhere. To start from zero, close the program and delete this file; the locators from your log come back by themselves.
+- **How many fit?** 100 thousand calls. After that the oldest ones drop out.
+
+**Not working? Check:** the number stays at zero — a log without locators and a new program, turn on FT8 for a while (17.2); a locator is wrong — the station has moved or gave a wrong one, type the right one when editing the QSO, because the log comes before the base; a station with `/P` — the program deliberately does not remember its place, because it is not home.
+
+---
+
 ## 15. Bottom bar
 
 - **RX** — volume, 🔊 mute, **AI NR**, **ANF**, **NB** (quick switches for the program filters).
@@ -1482,7 +1614,7 @@ Fields you have typed but not yet saved stay in place until you click **Save** o
 | **Cluster** | Spot sources: Telnet (a node from the list or **add a node (host:port)**), DX Summit, HamQTH, Spothole; how many minutes of spots to show; save and connect (13.1). A spot is sent only by the **Spot** button next to the log, after you confirm (14). |
 | **Phone / Internet** | access, PIN, transmitting from the phone, economy audio, local network + port, logout; **This computer: server / client**, server address, trusted proxies, session lifetime, “no internet connections”, the list of servers the program connects to. |
 | **Appearance** | Colours, brightness, font colour, VFO size, waterfall background, window scale, tooltips, spectrum options, time format, **Save CPU**, **Hide spectrum and waterfall**, **Reset appearance** — every option is described in 12.5. |
-| **Station & QRZ** | callsign, locator, name; QRZ.com XML (login, password, Test), HamQTH, QRZ Logbook API key, sending new QSOs to QRZ, weather for the CW assistant (typed by hand or “automatically from my locator” from Open-Meteo.com: every hour, without your call sign; with no fresh weather the assistant leaves it out). |
+| **Station & QRZ** | callsign, locator, name; QRZ.com XML (login, password, Test), HamQTH, QRZ Logbook API key, sending new QSOs to QRZ, sending the log to LoTW, eQSL and Club Log (14.1), the number of calls in your own locator base (14.2), weather for the CW assistant (typed by hand or “automatically from my locator” from Open-Meteo.com: every hour, without your call sign; with no fresh weather the assistant leaves it out). |
 | **CW / FT8 / PSK31 / SSTV conf** | What the modules change in the radio (mode, filter, power…), the **CW port** (FTDX101D and FTDX10: 17.1.3), **FT8 operator watchdog (min)** (17.2.4). **Defaults** restores the program values. |
 | **Radio backups** | Dated backups of the radio settings: **Back up now**, **Restore**; below, a backup of the program settings in one file (21). |
 | **Diagnostics** | scope state, version, frame dump, “Copy diagnostics”, **Open log (txt)** (the only program log, `sTRXdr-diag.txt`), **Zip logs to send** (ZIP, chapter 24.3). |
@@ -1670,6 +1802,7 @@ An extended step-by-step description of typical troubles (symptom → cause → 
 | JTDX / WSJT-X does not connect to sTRXdr | 6.3. |
 | The spectrum is gone and tabs are in its place | Turn off **Hide spectrum and waterfall** — 12.5. |
 | A different number of entities than QRZ or Club Log | Load the log again (Import or **Get from QRZ**) — 13.8. |
+| The log is not sent to LoTW, eQSL or Club Log | 14.1, the table of messages. |
 | Something else | Report it (24.2). |
 
 ### 24.2 Reporting problems

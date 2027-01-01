@@ -248,6 +248,7 @@ func parsePSKR(b []byte, me, myGrid string) ([]HeardRep, error) {
 		h := HeardRep{Rx: strings.ToUpper(strings.TrimSpace(r.RxCall)), Grid: strings.ToUpper(strings.TrimSpace(r.RxLoc)),
 			Cty: r.Cty, Band: BandOf(float64(hz) / 1000), Mode: strings.ToUpper(r.Mode), SNR: snr, Freq: uint32(hz),
 			T: r.T * 1000, Src: "pskr"}
+		grids.learn(h.Rx, h.Grid, time.UnixMilli(h.T)) // przed fillRep: tam dochodzi środek kraju
 		fillRep(&h, myGrid)
 		out = append(out, h)
 	}

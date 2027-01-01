@@ -72,6 +72,7 @@ func rttyPush(pcm []int16) {
 	}
 	rttyState.Unlock()
 	if send {
+		talkRTTY.hear(txt)
 		clients.Broadcast(jsonMsg(map[string]any{"type": "rttyRx", "text": txt, "q": q}))
 	}
 }

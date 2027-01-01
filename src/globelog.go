@@ -73,11 +73,15 @@ func handleGlobeLog(w http.ResponseWriter, r *http.Request) {
 		json.NewEncoder(w).Encode(map[string]any{"v": ver, "same": true})
 		return
 	}
-	idx, grids, sts, bad := map[glogSt]int{}, globeGrids(), []glogSt{}, 0
+	idx, known, sts, bad := map[glogSt]int{}, globeGrids(), []glogSt{}, 0
 	qs := logbook.List()
 	out := make([][5]any, 0, len(qs))
 	for _, q := range qs {
-		s, ok := glogPlace(q, grids[q.Call])
+		g := known[q.Call]
+		if g == "" {
+			g = grids.get(q.Call)
+		}
+		s, ok := glogPlace(q, g)
 		if !ok {
 			bad++
 			continue

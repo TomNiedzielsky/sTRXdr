@@ -53,7 +53,14 @@ func TestLookupGapsFromHamQTH(t *testing.T) {
 	if i.Grid != "JO90LS" || i.Name != "Arkadiusz" || i.QTH != "Blachownia" || i.ITU != 28 || i.Source != "qrz" {
 		t.Fatalf("braki z HamQTH, reszta z QRZ: %+v", i)
 	}
-	set("") // bez konta HamQTH – jak dotąd
+	set("") // bez konta HamQTH i bez internetu lokator daje własna baza (gridbase.go)
+	if i := LookupCall("SP9AGB", true); i.Grid != "JO90LS" {
+		t.Fatalf("własna baza: %+v", i)
+	}
+	oldG := grids
+	grids = &gridBase{m: map[string]gridRec{}}
+	defer func() { grids = oldG }()
+	set("") // bez konta HamQTH i pusta baza – jak dotąd
 	if i := LookupCall("SP9AGB", true); i.Grid != "" || i.Name != "Arkadiusz" || i.Err != "" {
 		t.Fatalf("samo QRZ: %+v", i)
 	}

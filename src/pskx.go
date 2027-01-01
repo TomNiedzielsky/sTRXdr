@@ -105,6 +105,7 @@ func pskPush(pcm []int16) {
 	if send {
 		pskState.last = time.Now()
 	}
+	talkPSK.hear(txt)
 	m := map[string]any{"type": "pskRx", "text": txt, "freq": int(fr + 0.5), "lvl": lvl, "snr": snr}
 	if imd, ok := pskState.dec.IMD(); ok { // 2.0.5: ostatni wiarygodny IMD; brak klucza = „--”
 		m["imd"] = imd

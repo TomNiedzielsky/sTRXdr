@@ -108,6 +108,8 @@ func main() {
 	}
 	diagHeader()
 	logbook.Load()
+	grids.load() // własna baza lokatorów
+	go gridLoop()
 	logSendLoop()          // LoTW, eQSL, Club Log (gdy włączone)
 	go qrzAutoLoop()       // 3.6: nowe łączności na QRZ (gdy włączone)
 	go stormLoop()         // ostrzeżenie o burzy z prognozy
@@ -189,6 +191,7 @@ func shutdown(why string) {
 		cat.Disconnect()
 		stopRTL() // 2.0.0: własny rtl_tcp nie zostaje w tle
 		killBrowserWindows()
+		grids.save()
 	})
 }
 

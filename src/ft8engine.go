@@ -252,6 +252,9 @@ func (e *FT8Engine) decode(slot int64, raw []int16, final bool) {
 		}
 		m := FT8Msg{Decode: d, Slot: slot, Odd: e.odd(slot)}
 		parseFT8(&m, me)
+		if m.Grid != "" {
+			grids.learn(m.From, m.Grid, time.Now())
+		}
 		if m.From != "" {
 			if ent, ok := LookupEntity(m.From); ok {
 				m.Cty = ent.Name

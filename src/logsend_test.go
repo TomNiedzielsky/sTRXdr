@@ -250,6 +250,9 @@ func TestSendLotw(t *testing.T) {
 	if _, _, err = s.run(all, quiet); !errors.As(err, &se) || se.Code != "lotwnone" || !strings.Contains(se.Text, "no valid callsign") || outOf("DL1ABC") != 0 {
 		t.Fatal(err)
 	}
+	if e := tqslResult("No records to upload\nFinal Status: No QSOs written(8)\n", nil); e != nil { // same powtórki
+		t.Fatal(e)
+	}
 	say("TQSL Version 2.7.2 [unknown]\nStation Location does not exist\nFinal Status: Command Syntax Error(10)\n")
 	if _, _, err = s.run(all, quiet); !errors.As(err, &se) || se.Code != "tqsl" || !strings.Contains(se.Text, "Station Location") || outOf("DL1ABC") != 0 {
 		t.Fatal(err)

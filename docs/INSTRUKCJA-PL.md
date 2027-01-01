@@ -285,7 +285,7 @@ Folderu programu nie musisz szukać: w oknie, które prosi o bibliotekę, i w �
 ### 3.4 Gdzie co leży
 
 - Program: `C:\Program Files\sTRXdr` (`sTRXdr.exe`, `odinstaluj.exe`, licencje).
-- Dane: `%APPDATA%\sTRXdr` (rozdział 27).
+- Dane: `%APPDATA%\sTRXdr` (rozdział 27), także własna baza lokatorów `sTRXdr-lokatory.txt` (14.2).
 - Profil okna programu (Chrome): `%LOCALAPPDATA%\sTRXdr`; model tłumacza mowy (opcjonalnie): `%LOCALAPPDATA%\sTRXdr\whisper` (13.6).
 
 ### 3.5 Szybki start (kilka minut)
@@ -1079,6 +1079,137 @@ Przycisk **🌍 Kula LOG** (zakładka LOG, obok wyboru pasma i emisji) otwiera o
 
 ---
 
+### 14.1 Wysyłanie logu do LoTW, eQSL i Club Log (od następnej wersji po 3.7.0)
+
+**Co to jest?** To trzy strony, na których krótkofalowcy potwierdzają łączności i liczą kraje. Gdy Ty i Twój korespondent wyślecie tę samą łączność, serwis ją potwierdzi. Nie musisz używać żadnego z nich. Możesz włączyć jeden, dwa albo wszystkie — działają obok siebie i obok QRZ.
+
+| Serwis | Do czego służy | Co trzeba mieć |
+|---|---|---|
+| **LoTW** | potwierdzenia uznawane do dyplomów ARRL, np. DXCC | bezpłatny program **TQSL** i certyfikat ze swoim znakiem (czeka się na niego zwykle kilka dni) |
+| **eQSL** | elektroniczne karty QSL | konto na eqsl.cc |
+| **Club Log** | zestawienie krajów i pasm | konto na clublog.org i klucz |
+
+**Najłatwiej zacząć od Club Log albo eQSL**, bo LoTW wymaga wysłania kopii licencji.
+
+![Pola serwisów w ustawieniach](zrzuty/pl-logsend.png)
+
+#### Zanim zaczniesz
+
+1. Kliknij **⚙ Ustawienia** na górze okna.
+2. Kliknij kartę **Stacja i QRZ**.
+3. Sprawdź, czy w polu **Mój znak** jest Twój znak. Jeśli nie, wpisz go i kliknij **Zapisz**.
+
+#### Club Log, krok po kroku
+
+„Klucz” to długi ciąg liter i cyfr, który wpuszcza program na Twoje konto zamiast hasła.
+
+1. Otwórz w przeglądarce stronę **clublog.org** i zaloguj się. Jeśli nie masz konta, załóż je i dodaj tam swój znak.
+2. Na tej stronie kliknij **Settings** (Ustawienia).
+3. Kliknij **API**.
+4. Kliknij **Create token** (Utwórz klucz).
+5. Klucz pokaże się **tylko jeden raz**. Zaznacz go i skopiuj (Ctrl+C).
+6. Wróć do sTRXdr: **⚙ Ustawienia → Stacja i QRZ**.
+7. Kliknij w pole **Club Log – klucz API** i wklej klucz (Ctrl+V).
+8. Jeśli nowe łączności mają wychodzić same, zaznacz obok **wysyłaj nowe same**.
+9. Kliknij **Zapisz**. Obok pola pojawi się ✓, a samo pole będzie puste — to normalne, program nie pokazuje zapisanego klucza.
+
+Klucz działa jak hasło: nikomu go nie podawaj. Gdy go zgubisz, utwórz nowy w ten sam sposób. Klucz nieużywany przez 6 miesięcy Club Log kasuje.
+
+#### eQSL, krok po kroku
+
+1. Załóż konto na stronie **www.eqsl.cc**. Jeśli już je masz, przejdź dalej.
+2. W sTRXdr otwórz **⚙ Ustawienia → Stacja i QRZ**.
+3. W wierszu **eQSL.cc – login** wpisz w pierwsze pole nazwę użytkownika (zwykle Twój znak), a w drugie hasło do eQSL.
+4. Jeśli nowe łączności mają wychodzić same, zaznacz obok **wysyłaj nowe same**.
+5. Kliknij **Zapisz**.
+
+Konto w eQSL ma **datę początku**. Łączności starszych niż ta data eQSL nie przyjmie. Jeśli masz stary log, popraw tę datę na stronie eQSL, w swoim profilu.
+
+#### LoTW, krok po kroku
+
+LoTW przyjmuje tylko łączności „podpisane” elektronicznie. Podpisuje je bezpłatny program **TQSL**, a potrzebny do tego **certyfikat** to plik od ARRL, który poświadcza, że znak jest Twój. Robi się to raz. **Masz już TQSL z certyfikatem i lokalizacją? Przejdź do kroku D.**
+
+**A. Zainstaluj TQSL i poproś o certyfikat**
+
+1. Wejdź na **lotw.arrl.org/lotw-help/installation**, pobierz TQSL i zainstaluj go.
+2. Uruchom TQSL. Zapyta, czy poprosić o certyfikat — kliknij **Yes** (Tak). Jeśli nie zapyta, wybierz z menu **Callsign Certificate → Request New Callsign Certificate**.
+3. Wpisz swój znak, wybierz kraj (Poland) i podaj datę swojej **pierwszej łączności** z tym znakiem. Datę końcową zostaw pustą.
+4. Podaj imię i nazwisko, adres i e-mail. Gdy pojawi się pytanie o hasło certyfikatu, **zostaw je puste**: z hasłem wysyłanie z sTRXdr może się zatrzymać.
+5. Dokończ i wyślij prośbę. Nie wysyłaj jej drugi raz, bo unieważnisz pierwszą.
+
+**B. Wyślij dokumenty** (gdy Twoja licencja nie jest z USA)
+
+1. Przygotuj skan albo zdjęcie **licencji** oraz **drugiego urzędowego dokumentu z nazwiskiem i adresem** (np. prawa jazdy albo rachunku). Numery dokumentów możesz zakryć.
+2. Wyślij je na adres **LoTW-help@arrl.org**. Ten adres podaje ARRL na swojej stronie.
+3. Poczekaj na e-mail z plikiem **TwójZnak.tq6** oraz loginem i hasłem na stronę LoTW. Zajrzyj też do spamu.
+
+**C. Wczytaj certyfikat i utwórz lokalizację** — na tym samym komputerze, z którego wyszła prośba
+
+1. Zapisz na dysku plik **.tq6** z e-maila.
+2. W TQSL kliknij kartę **Callsign Certificates**, potem **Load a Callsign Certificate** i wskaż ten plik.
+3. Kliknij kartę **Station Locations** i utwórz nową lokalizację. „Lokalizacja” to miejsce, z którego nadajesz: wybierz swój znak i wpisz lokator.
+4. Na końcu nadaj jej nazwę, np. `Dom`.
+
+**D. Włącz LoTW w sTRXdr**
+
+1. Otwórz **⚙ Ustawienia → Stacja i QRZ**. Jeśli TQSL dopiero zainstalowałeś, najpierw zamknij i uruchom sTRXdr ponownie.
+2. W wierszu **LoTW – lokalizacja stacji z TQSL** wybierz z listy swoją lokalizację, np. `Dom · SQ9TN`.
+3. Jeśli nowe łączności mają wychodzić same, zaznacz obok **wysyłaj nowe same**.
+4. Kliknij **Zapisz**.
+
+#### Wysyłanie
+
+**Same:** z zaznaczonym **wysyłaj nowe same** łączność wychodzi mniej więcej minutę po czasie łączności, więc masz chwilę na poprawienie pomyłki. Do LoTW łączności idą paczkami, najwyżej co 10 minut. Gdy nie ma internetu, łączność czeka i wychodzi później.
+
+**Starsze łączności** (sprzed zaznaczenia ptaszka) wysyłasz ręcznie:
+
+1. Kliknij **Eksport** na dole okna, przy logu.
+2. Przy wybranym serwisie kliknij **Wyślij**. Liczba w nawiasie mówi, ile łączności czeka.
+3. Poczekaj na komunikat, np. „Club Log: wysłano 25”. Duży log może iść kilka minut.
+
+![Okno Eksport z serwisami](zrzuty/pl-logexp.png)
+
+**Cały log już tam jest?** Kliknij **Uznaj za wysłane**. Nic wtedy nie wychodzi, program tylko zapamiętuje, że te łączności są już w serwisie. Rób to tylko, gdy masz pewność.
+
+**Dobrze wiedzieć:**
+
+- Serwis dostaje tylko dane łączności: znaki, datę, pasmo i częstotliwość, emisję, raporty. Imiona i notatki zostają u Ciebie.
+- Program tylko dopisuje. Łączność usuniętą w programie usuń też na stronie serwisu. Poprawiona łączność zostanie wysłana jeszcze raz, a starą wersję w serwisie usuń sam.
+- Łączności z pasma CB (11 m) nie są wysyłane.
+- Hasło i klucz są na dysku zaszyfrowane i nie trafiają do kopii ustawień. Na nowym komputerze wpisz je ponownie.
+
+**Nie działa? Sprawdź:**
+
+| Komunikat | Co zrobić |
+|---|---|
+| „włącz w Ustawienia → Stacja i QRZ” | Ten serwis nie jest jeszcze ustawiony. Uzupełnij jego pola i kliknij **Zapisz**. |
+| „złe hasło albo klucz” | Wpisz hasło jeszcze raz. W Club Log utwórz nowy klucz. |
+| „złe hasło do eQSL albo łączności sprzed daty początku konta” | Sprawdź hasło, logując się na eqsl.cc. Jeśli jest dobre, popraw datę początku w profilu eQSL. |
+| „to konto nie ma Twojego znaku” | Dodaj swój znak w ustawieniach Club Log i sprawdź pole **Mój znak**. |
+| „brak programu TQSL” | Zainstaluj TQSL i uruchom sTRXdr ponownie. |
+| „brak lokalizacji w TQSL” | Utwórz lokalizację w TQSL (część C). |
+| „TQSL nic nie wysłał” | W nawiasie jest powód po angielsku. *No valid callsign certificates* = brak certyfikatu dla tego znaku. Jeśli łączności są już w LoTW, kliknij **Uznaj za wysłane**. |
+| „TQSL nie odpowiada” | Certyfikat ma pewnie hasło. Usuń je w TQSL. |
+| „nie przyjęto …” | Serwis odrzucił pojedyncze łączności, powód jest w nawiasie. Popraw je w logu i wyślij ponownie. |
+| „brak połączenia” | Sprawdź internet i czy nie jest włączone „Bez połączeń z internetem” (⚙ → Telefon / Internet). |
+
+Gdy hasło, klucz albo certyfikat są złe, program przestaje wysyłać sam. Popraw dane i kliknij **Zapisz**, a zacznie od nowa.
+
+### 14.2 Własna baza lokatorów (od następnej wersji po 3.7.0)
+
+**Lokator** to krótki zapis miejsca na Ziemi, np. `JO90MT`. Dzięki niemu program zna odległość, kierunek anteny i miejsce stacji na kuli.
+
+**Niczego nie musisz włączać ani klikać.** Gdy program gdzieś zobaczy znak razem z lokatorem, zapamiętuje go: z FT8 i FT4, PSK Reportera, QRZ, HamQTH, Twojego logu, z niektórych spotów i z rozmów CW, PSK31 i RTTY, gdy stacja poda lokator.
+
+- **Kiedy pomaga?** Gdy lokatora nie ma ani w QRZ i HamQTH, ani w Twoim logu. Zamiast środka kraju zobaczysz wtedy prawdziwe miejsce.
+- **Ile już jest?** ⚙ Ustawienia → Stacja i QRZ, zdanie „Własna baza lokatorów: … znaków”. Na początku liczba jest mała i rośnie, gdy używasz programu.
+- **Gdzie to jest?** Tylko na Twoim komputerze, w pliku `sTRXdr-lokatory.txt` (3.4). Nic nie jest nigdzie wysyłane. Żeby zacząć od zera, zamknij program i usuń ten plik; lokatory z logu wrócą same.
+- **Ile się zmieści?** 100 tysięcy znaków. Potem najstarsze znikają.
+
+**Nie działa? Sprawdź:** liczba stoi na zerze — log bez lokatorów i nowy program, włącz na chwilę FT8 (17.2); lokator jest zły — stacja się przeprowadziła albo podała zły, wpisz właściwy w edycji QSO, bo log jest ważniejszy niż baza; stacja z `/P` — jej miejsca program celowo nie zapamiętuje, bo to nie dom.
+
+---
+
 ## 15. Dolny pasek
 
 - **RX** — głośność, 🔊 wycisz, **NR AI**, **ANF**, **NB** (szybkie włączniki filtrów programu).
@@ -1482,7 +1613,7 @@ Wpisane, ale jeszcze niezapisane pola zostają na miejscu, dopóki nie klikniesz
 | **Klaster** | Źródła spotów: Telnet (węzeł z listy albo **Dodaj węzeł (host:port)**), DX Summit, HamQTH, Spothole; z ilu ostatnich minut pokazać spoty; **Zapisz i połącz** (13.1). Spot wysyła tylko przycisk **Spot** przy logu, po potwierdzeniu (14). |
 | **Telefon / Internet** | dostęp, PIN, nadawanie z telefonu, oszczędny dźwięk, sieć lokalna + port, wylogowanie; **Ten komputer: serwer / klient**, adres serwera, zaufane proxy, ważność sesji, „bez połączeń z internetem”, lista serwerów, z którymi program się łączy. |
 | **Wygląd** | Kolory, jasność, kolor czcionki, wielkość VFO, tło wodospadu, skala okna, dymki, opcje widma, format godziny, **Oszczędzaj procesor**, **Ukryj widmo i wodospad**, **Zeruj wygląd** — każda opcja opisana w 12.5. |
-| **Stacja i QRZ** | znak, lokator, imię; QRZ.com XML (login, hasło, Test), HamQTH, klucz API QRZ Logbook, wysyłanie nowych łączności na QRZ, pogoda dla asystenta CW (wpisana ręcznie albo „automatycznie z mojego lokatora” z serwisu Open-Meteo.com: co godzinę, bez podawania znaku; bez świeżej pogody asystent ją pomija). |
+| **Stacja i QRZ** | znak, lokator, imię; QRZ.com XML (login, hasło, Test), HamQTH, klucz API QRZ Logbook, wysyłanie nowych łączności na QRZ, wysyłanie logu do LoTW, eQSL i Club Log (14.1), liczba znaków we własnej bazie lokatorów (14.2), pogoda dla asystenta CW (wpisana ręcznie albo „automatycznie z mojego lokatora” z serwisu Open-Meteo.com: co godzinę, bez podawania znaku; bez świeżej pogody asystent ją pomija). |
 | **CW / FT8 / PSK31 / SSTV conf** | Co moduły zmieniają w radiu (emisja, filtr, moc…), **Port CW** (FTDX101D i FTDX10: 17.1.3), **Watchdog operatora FT8 (min)** (17.2.4). **Domyślne** przywraca ustawienia programu. |
 | **Kopie radia** | Kopie ustawień radia z datami: **Zrób kopię teraz**, **Przywróć**; niżej kopia ustawień programu w jednym pliku (21). |
 | **Diagnostyka** | stan widma, wersja, zrzut ramek, „Kopiuj diagnostykę”, **Otwórz log (txt)** (jedyny dziennik programu `sTRXdr-diag.txt`), **Spakuj dziennik do wysłania** (ZIP, rozdział 24.3). |
@@ -1670,6 +1801,7 @@ Obszerny opis typowych kłopotów krok po kroku (objaw → przyczyna → naprawa
 | JTDX / WSJT-X nie łączy się z sTRXdr | 6.3. |
 | Zniknęło widmo, a są tam zakładki | Wyłącz **Ukryj widmo i wodospad** — 12.5. |
 | Liczba krajów inna niż w QRZ albo Club Log | Wczytaj log jeszcze raz (Import albo **Pobierz z QRZ**) — 13.8. |
+| Log nie wysyła się do LoTW, eQSL albo Club Log | 14.1, tabela komunikatów. |
 | Coś innego | Zgłoś (24.2). |
 
 ### 24.2 Zgłaszanie problemów

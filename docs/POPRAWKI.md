@@ -42,6 +42,9 @@ Nic (wydania jeszcze nie założono).
 - AUTO przy ALC ścisza płynnie, małymi krokami (Tomek 1.01.2027)
 - Dziennik zapisuje powiadomienia z Polowania (1.01.2027: u Tomka nie pokazało się okienko o HF0PAS; przyczyna nieustalona, 3.7.0 nie zapisuje powiadomień w dzienniku)
 - Kula LOG: łączności z logu na kuli ziemskiej, odtwarzanie historii i film MP4 (Tomek 1.01.2027); Kula DX i Kula LOG mają wspólny kod okna, Kula DX bez zmian w działaniu
+- Mały film Kuli LOG zawsze poniżej 25 MB (Tomek 1.01.2027)
+- Wysyłanie logu do LoTW, eQSL i Club Log, ręcznie i samo (Tomek 1.01.2027; sprawdzi Bogdan na prawdziwych kontach)
+- Własna baza lokatorów na komputerze użytkownika (Tomek 1.01.2027; sprawdzi Bogdan)
 
 ## Tabela
 | Numer | Data | Systemy | Dla kogo | Co nowego | Potwierdzone | Weszło do |

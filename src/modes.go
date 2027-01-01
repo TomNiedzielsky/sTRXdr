@@ -1092,6 +1092,7 @@ func cwRxPush(pcm []int16) {
 	}
 	cwRx.Unlock()
 	if send {
+		talkCW.hear(txt)
 		clients.Broadcast(jsonMsg(map[string]any{"type": "cwRx", "text": txt, "wpm": wpm, "tone": int(tone)}))
 	}
 }

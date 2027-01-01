@@ -370,6 +370,14 @@ func fillGaps(to *CallInfo, from CallInfo) {
 
 // LookupCall: cty.dat + historia natychmiast; online (QRZ, potem HamQTH) gdy online=true.
 func LookupCall(call string, online bool) CallInfo {
+	ci := lookupCall(call, online)
+	if ci.Grid == "" { // na końcu własna baza lokatorów (gridbase.go)
+		ci.Grid = grids.get(ci.Call)
+	}
+	return ci
+}
+
+func lookupCall(call string, online bool) CallInfo {
 	call = strings.ToUpper(strings.TrimSpace(call))
 	ci := CallInfo{Call: call, Source: "cty"}
 	if e, ok := LookupEntity(call); ok {
@@ -433,6 +441,7 @@ func LookupCall(call string, online bool) CallInfo {
 		lk.mu.Lock()
 		lk.cache[call], lk.cacheTime[call] = c, time.Now()
 		lk.mu.Unlock()
+		grids.learn(call, c.Grid, time.Now())
 	}
 	if c.Name != "" {
 		ci.Name = c.Name
