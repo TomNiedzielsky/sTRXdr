@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Kula DX: rysowanie w WebGL2 bez bibliotek. Ziemia, atmosfera, zorza, Księżyc i gwiazdy powstają w jednym programie dla każdego punktu ekranu
-// (promień z kamery przecina kulę), łuki to paski 64 odcinków, stacje to punkty. Obliczenia: globe-core.js, okno i obsługa: globe.js.
+// (promień z kamery przecina kulę), łuki to paski 64 odcinków (ostatnia liczba łuku: jaka część już narysowana, 0 = cały), stacje to punkty. Obliczenia: globe-core.js, okno i obsługa: globe.js.
 // Mapy: NASA Blue Marble i Black Marble oraz granice Natural Earth (domena publiczna); zorza: NOAA OVATION (spacewx.go).
 "use strict";
 function globeGL(cv,tex){
@@ -48,11 +48,11 @@ void main(){vec2 u=(gl_FragCoord.xy-.5*res)/foc;vec3 d=normalize(X*u.x+Y*u.y-Z);
  c=1.-exp(-c*1.35);o=vec4(pow(c,vec3(.93)),1.);}`;
 const PROJ=`vec4 pj(vec3 p){vec3 q=p-C;vec3 v=vec3(dot(q,X),dot(q,Y),dot(q,Z));return vec4(v.x*foc*2./res.x,v.y*foc*2./res.y,0.,-v.z);}
 float hid(vec3 p){vec3 d=p-C;float L=length(d);d/=L;float b=-dot(C,d);if(b<0.||b>L)return 1.;return smoothstep(.985,1.004,length(C+d*b));}`;
-const VA=`layout(location=0)in vec3 A;layout(location=1)in vec3 B;layout(location=2)in vec4 K;out vec4 k;out vec3 w;out float br;`+PROJ+`uniform float wd,hg;
+const VA=`layout(location=0)in vec3 A;layout(location=1)in vec3 B;layout(location=2)in vec4 K;out vec4 k;out vec3 w;out vec2 br;`+PROJ+`uniform float wd,hg;
 vec3 at(float t){float g=acos(clamp(dot(A,B),-1.,1.));vec3 n=(sin((1.-t)*g)*A+sin(t*g)*B)/max(sin(g),1e-4);return normalize(n)*(1.003+.62*pow(g/3.1416,1.15)*4.*t*(1.-t)*hg);}
 void main(){float t=float(gl_VertexID/2)/63.,s=float(gl_VertexID%2)*2.-1.;vec3 p=at(t);vec4 a=pj(p),b=pj(at(min(t+.01,1.01)));vec2 e=normalize((b.xy/b.w-a.xy/a.w)*res+1e-5);a.xy+=vec2(-e.y,e.x)*s*wd/res*a.w;gl_Position=a;
- int c=int(K.x);k=vec4(vec3(c>>16&255,c>>8&255,c&255)/255.,K.y);br=K.z;w=vec3(t,s,hid(p));}`;
-const FA=`in vec4 k;in vec3 w;in float br;out vec4 o;uniform float mv;void main(){float h=fract(T*.16*mv+k.a),x=w.x-h*1.35;float tl=x<0.?exp(x*7.):0.,hd=exp(-x*x*3500.);float ed=1.-abs(w.y);float i=(.3+tl*1.25)*smoothstep(0.,.55,ed)*.8+hd*1.5*ed;if(w.z<.01)discard;vec3 c=mix(k.rgb,vec3(1),clamp(hd*.8,0.,1.));o=vec4(c*i*w.z*br,1.);}`;
+ int c=int(K.x);k=vec4(vec3(c>>16&255,c>>8&255,c&255)/255.,K.y);br=K.zw;w=vec3(t,s,hid(p));}`;
+const FA=`in vec4 k;in vec3 w;in vec2 br;out vec4 o;uniform float mv;void main(){float h=fract(T*.16*mv+k.a),x=w.x-h*1.35;float tl=x<0.?exp(x*7.):0.,hd=exp(-x*x*3500.);float ed=1.-abs(w.y);float i=(.3+tl*1.25)*smoothstep(0.,.55,ed)*.8+hd*1.5*ed;if(w.z<.01||br.y>0.&&w.x>br.y)discard;vec3 c=mix(k.rgb,vec3(1),clamp(hd*.8,0.,1.));o=vec4(c*i*w.z*br.x,1.);}`;
 const VP=`layout(location=0)in vec3 A;layout(location=1)in vec4 K;out vec4 k;`+PROJ+`void main(){gl_Position=pj(A*1.004);gl_PointSize=K.y;int c=int(K.x);k=vec4(vec3(c>>16&255,c>>8&255,c&255)/255.,hid(A*1.004));}`;
 const FP=`in vec4 k;out vec4 o;void main(){float r=length(gl_PointCoord-.5)*2.;float a=smoothstep(.36,.26,r)+.45*exp(-r*r*5.)*(1.-r);if(r>1.||k.a<.05)discard;o=vec4(mix(k.rgb,vec3(1),smoothstep(.3,.1,r))*a*k.a,1.);}`;
 const pq=prog(VQ,FQ),pa=prog(VA,FA),pp=prog(VP,FP);

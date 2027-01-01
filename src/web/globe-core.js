@@ -55,4 +55,4 @@ function gForecast(mhz,sfi,kp,elev){if(!(sfi>0)||!(kp>=0)||mhz>=30)return null;c
   return gClamp(s-(kp>=5?2:kp>=4?1:0),0,3)}
 // gTx: na czym nadaje stacja (po jednym wpisie na pasmo i emisję, najnowsze pierwsze) – karta stacji
 const gTx=(l,st)=>{const r=[];for(const s of l)if(s.a===st){const o=r.find(x=>x.b===s.b&&x.m===s.m);if(!o)r.push({b:s.b,m:s.m,f:s.f,t:s.t,z:[s.z]});else{o.z.push(s.z);if(s.t>o.t){o.t=s.t;o.f=s.f}}}return r.sort((a,b)=>b.t-a.t)};
-if(typeof module!=="undefined")module.exports={gTx,gV,gKm,gSun,gMoon,gAz,gParse,gCalc,gBest,gLevels,gPetal,gForecast,gOk,G_BANDS};
+if(typeof module!=="undefined")module.exports={GR,gDot,gNorm,gMod,gClamp,gHash,G_MODES,gTx,gV,gKm,gSun,gMoon,gAz,gParse,gCalc,gBest,gLevels,gPetal,gForecast,gOk,G_BANDS};

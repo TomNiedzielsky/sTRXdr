@@ -166,16 +166,21 @@ func globePlace(call string, pos *[2]float64) (globeSt, bool) {
 	if !ok {
 		return s, false
 	}
+	return s.near(e), true
+}
+
+// near: położenie przybliżone – środek kraju albo okręgu, rozsunięty według znaku.
+func (s globeSt) near(e Entity) globeSt {
 	s.Lat, s.Lon, s.Approx = e.Lat, e.Lon, true
-	if p, ok := globeDistricts[e.Name][globeDigit(call)]; ok {
+	if p, ok := globeDistricts[e.Name][globeDigit(s.Call)]; ok {
 		s.Lat, s.Lon = p[0], p[1]
 	}
 	h := fnv.New32a()
-	h.Write([]byte(call))
+	h.Write([]byte(s.Call))
 	v := h.Sum32()
 	s.Lat = round2(math.Max(-89, math.Min(89, s.Lat+(float64(v&0xffff)/65535-0.5)*1.2)))
 	s.Lon = round2(s.Lon + (float64(v>>16)/65535-0.5)*1.2)
-	return s, true
+	return s
 }
 
 func round2(x float64) float64 { return math.Round(x*100) / 100 }
