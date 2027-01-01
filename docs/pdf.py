@@ -122,6 +122,8 @@ await p.pdf({path:process.argv[2],format:'A4',printBackground:true,displayHeader
 for L, out in (("PL", "sTRXdr-instrukcja-PL.pdf"), ("EN", "sTRXdr-manual-EN.pdf")):
     md = open(f"INSTRUKCJA-{L}.md", encoding="utf-8").read()
     md = re.sub(r"(?m)^(?![-*] |\d+\. |\s|\||<|#|>)(.+)\n(?=- |1\. )", r"\1\n\n", md)  # lista zaraz po akapicie (GitHub ją widzi, markdown nie)
+    # podpunkty z wcięciem 2–3 spacji (GitHub je rozumie) – biblioteka markdown wymaga 4, inaczej zlewa je z listą nadrzędną
+    md = re.sub(r"(?m)^ {2,3}(?=(?:[-*]|\d+\.) )", "    ", md)
     body = markdown.markdown(md, extensions=["tables", "md_in_html", "attr_list", "toc"])
     title_toc = "Spis treści" if L == "PL" else "Contents"
     body = re.sub(r'(<div class="toc">).*?(</div>)', lambda m: m.group(1) + f"<p><strong>{title_toc}</strong></p>" + toc_links(body) + m.group(2), body, count=1, flags=re.S)
