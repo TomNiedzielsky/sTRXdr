@@ -23,6 +23,7 @@ type RigState struct {
 	PO        int               `json:"po"`
 	SWR       int               `json:"swr"`
 	ALC       int               `json:"alc"`
+	ALCN      uint32            `json:"alcN"` // numer odczytu ALC: AUTO (web/diglevel.js) ścisza tylko po świeżych
 	COMP      int               `json:"comp"`
 	VDD       int               `json:"vdd"`
 	IDD       int               `json:"idd"`

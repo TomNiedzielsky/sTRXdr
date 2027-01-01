@@ -12,7 +12,11 @@
 // Test: testdata/diglevel_test.js.
 "use strict";
 // alcWatch: s = {n, quiet}, max = granica w %; true = pokaż komunikat. Trzy odczyty z rzędu (ok. 1,5 s), żeby nie reagować na samo włączenie nadajnika.
-function alcWatch(s,tx,alc,now,max){
+// seq = numer odczytu ALC z radia: ten sam odczyt pokazany w kilku stanach (Hamlib pyta wolniej) liczy się raz, bo AUTO ściszało
+// ponad potrzebę, na starym odczycie (Leszek 1.01.2027, FT-991A: ALC prawie zero, a moc 4–5 W z 20).
+function alcWatch(s,tx,alc,now,max,seq){
+  if(tx&&seq!==undefined&&seq===s.seq)return false;
+  s.seq=seq;
   s.n=tx&&alc>max/100*255?s.n+1:0;
   if(s.n<3||now<s.quiet)return false;
   s.n=0;s.quiet=now+300000;return true;
@@ -44,7 +48,7 @@ Object.assign(T.en,{digLv:"TX level",digLvT:"Level of the signal sent to the rad
   const prev=window.onStatus;
   window.onStatus=s=>{prev&&prev(s);const m=typeof v1!=="undefined"&&v1.active||"",r=s.rig||{},p=s.ptt||{};
     if(m!==last){if(DIG.test(last)){W.quiet=0;setLv(100)}last=m}
-    if(!alcWatch(W,!!host.tx&&DIG.test(m)&&r.tx>0&&p.on&&p.kind==="keyer",r.alc,Date.now(),alcMax()))return;
+    if(!alcWatch(W,!!host.tx&&DIG.test(m)&&r.tx>0&&p.on&&p.kind==="keyer",r.alc,Date.now(),alcMax(),r.alcN))return;
     if(P.digAuto&&P.digLvl>1){W.quiet=0;W.n=1;setLv(digDown(P.digLvl,r.alc),true);return}
     const f={a:Math.round(r.alc/255*100),m:m.toUpperCase(),p:lx("digLv"),e:lx("emTab"),h:lx("halt")};
     const d=document.createElement("div");d.className="err";d.textContent=lx("digAlc").replace(/\{(\w)\}/g,(_,k)=>f[k]);

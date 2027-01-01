@@ -889,6 +889,7 @@ func (c *Cat) handle(s string) {
 			c.st.COMP = v
 		case '4':
 			c.st.ALC = v
+			c.st.ALCN++
 		case '5':
 			c.st.PO = v
 		case '6':

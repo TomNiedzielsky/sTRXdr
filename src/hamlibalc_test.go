@@ -160,3 +160,13 @@ func TestFT8EnterSendsFreqAlways(t *testing.T) {
 	defer ModeExit()
 	hlWait(t, "FA wysłane mimo tej samej częstotliwości", 3*time.Second, func() bool { return m.count("F 14074000") > 0 })
 }
+
+// Każdy odczyt ALC ma swój numer, także gdy wartość jest ta sama – AUTO odróżnia po nim świeży odczyt od powtórzonego stanu.
+func TestALCReadingNumber(t *testing.T) {
+	c := &Cat{}
+	c.handle("RM4100000")
+	c.handle("RM4100000")
+	if s := c.st; s.ALC != 100 || s.ALCN != 2 {
+		t.Fatalf("ALC %d, odczyt nr %d", s.ALC, s.ALCN)
+	}
+}

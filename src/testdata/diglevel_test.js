@@ -60,4 +60,9 @@ c.v1.active = "ft8"; st(0); R[0].i.value = "30"; R[0].i.oninput(); c.v1.active =
 c.v1.active = "ft8"; st(0);
 R[0].a.onclick(); assert.ok(R.every(r => r.a.on === false));
 c.host.tx = null; now += 301000; assert.strictEqual(run(9, 255), 4, "okno bez dźwięku nadawania milczy");
+// Leszek, FT-991A: [suwak, ALC w %] z jego pomiaru; odczyt ALC co 2 s, stan co 0,5 s. AUTO ma stanąć tuż pod granicą, nie przy zerze.
+c.host.tx = {}; c.v1.active = ""; c.window.onStatus({}); c.v1.active = "ft8"; st(0); R[0].m.value = "50"; R[0].m.onchange(); R[0].a.onclick();
+const L = [[0, 0], [10, 0], [11, 7], [13, 55], [20, 85], [33, 100], [100, 100]], alcL = l => { const i = Math.max(1, L.findIndex(p => l <= p[0])), [a, b] = L[i - 1], [x, y] = L[i]; return 2.55 * (b + (y - b) * (l - a) / (x - a)); };
+let rd = 0, sq = 0; for (let i = 0; i < 400; i++) { if (i % 4 === 0) { rd = alcL(c.P.digLvl); sq++; } st(rd, { rig: { alcN: sq } }); }
+assert.strictEqual(c.P.digLvl, 12, "AUTO przy wolnych odczytach: " + c.P.digLvl + "%");
 console.log("diglevel OK");
