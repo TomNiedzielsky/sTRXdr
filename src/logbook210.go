@@ -72,7 +72,10 @@ func (l *Logbook) Update(q QSO) (QSO, error) {
 			q.Power = old.Power
 		}
 		same := q.Call == old.Call && q.T == old.T && q.Freq == old.Freq && q.Mode == old.Mode
-		q.Uploaded, q.Exp = old.Uploaded && same, old.Exp && same
+		q.Uploaded, q.Exp, q.Out = old.Uploaded && same, old.Exp && same, 0
+		if same {
+			q.Out = old.Out
+		}
 		l.qsos[i] = q
 		l.ver.Add(1)
 		return q, l.saveLocked()
@@ -442,7 +445,7 @@ func (l *Logbook) AddMany(qs []QSO) (int, int, error) {
 		for _, p := range []*string{&q.Mode, &q.RstS, &q.RstR, &q.ExS, &q.ExR, &q.Name, &q.Note, &q.Grid, &q.QTH, &q.Country, &q.Contest} {
 			*p = cleanStr(*p, 60)
 		}
-		q.Uploaded, q.Exp = false, false
+		q.Uploaded, q.Exp, q.Out = false, false, 0
 		ready = append(ready, q)
 	}
 	if len(ready) == 0 {

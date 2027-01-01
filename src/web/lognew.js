@@ -11,7 +11,7 @@ $("lgExp").onclick=()=>{
   const n=lnNew(logList),w=document.createElement("div");w.id="lnDlg";w.className="modal on";w.style.zIndex="90";
   w.innerHTML=`<div class="mbox" style="width:min(480px,92vw)"><div class="mhead">${esc(lx("lnT"))}</div><p class="hint">${esc(lx("lnH"))}</p>`+
     `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end"><button class="btn" data-a="">${esc(lx("wtCancel"))}</button><button class="btn" data-a="all">${esc(lx("lnAll").replace("{n}",logList.length))}</button><button class="btn on" data-a="new">${esc(lx("lnNew").replace("{n}",n))}</button></div></div>`;
-  const end=()=>w.remove();bgClick(w,end);
+  lsRows(w.firstElementChild);const end=()=>w.remove();bgClick(w,end);
   w.addEventListener("click",e=>{const a=e.target.dataset.a;if(a===undefined)return;if(a==="new"&&!n){showToast(lx("lnZero"));return}end();if(a)send({cmd:"export",value:a})});
   w.addEventListener("keyup",e=>e.stopPropagation());w.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Escape")end()});
   document.body.appendChild(w);w.querySelector(n?'[data-a="new"]':'[data-a="all"]').focus()};

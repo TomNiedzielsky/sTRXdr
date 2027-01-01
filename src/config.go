@@ -74,8 +74,9 @@ type Config struct {
 		QRZLogKey  string `json:"qrzLogKey,omitempty"`
 		QRZAuto    int64  `json:"qrzAuto,omitempty"` // 3.6: łączności od tej chwili (ms) wysyłaj na QRZ same; 0 = wył. (qrzlog.go)
 	} `json:"lookup"`
-	QMB   [5]QMBSlot `json:"qmb"`
-	Modes struct {
+	LogSend LogSend    `json:"logSend"` // wysyłanie logu do LoTW, eQSL i Club Log (logsend.go)
+	QMB     [5]QMBSlot `json:"qmb"`
+	Modes   struct {
 		CWConf   map[string]string `json:"cwConf,omitempty"`   // ustawienia radia w trybie CW (edytowalne)
 		FT8Conf  map[string]string `json:"ft8Conf,omitempty"`  // ustawienia radia w trybie FT8 (edytowalne)
 		SSTVConf map[string]string `json:"sstvConf,omitempty"` // ustawienia radia w trybie SSTV (edytowalne)
@@ -486,6 +487,8 @@ func PublicConfig(local bool) map[string]any {
 		"modes":    map[string]any{"cwConf": c.Modes.CWConf, "ft8Conf": c.Modes.FT8Conf, "active": c.Modes.Active},
 		"lookup": map[string]any{"qrzUser": c.Lookup.QRZUser, "qrzPassSet": c.Lookup.QRZPass != "", "hamqthUser": c.Lookup.HamQTHUser,
 			"hamqthPassSet": c.Lookup.HamQTHPass != "", "qrzLogKeySet": c.Lookup.QRZLogKey != "", "qrzAuto": c.Lookup.QRZAuto > 0},
+		"logSend": map[string]any{"lotwLoc": c.LogSend.LotwLoc, "lotwAuto": c.LogSend.LotwAuto > 0, "eqslUser": c.LogSend.EqslUser, "eqslPassSet": c.LogSend.EqslPass != "",
+			"eqslAuto": c.LogSend.EqslAuto > 0, "clubKeySet": c.LogSend.ClubKey != "", "clubAuto": c.LogSend.ClubAuto > 0},
 		"radio":        radioPublic(c),
 		"diagPath":     diagPath(),
 		"firstRunDone": c.FirstRunDone,
@@ -495,6 +498,7 @@ func PublicConfig(local bool) map[string]any {
 	}
 	if local {
 		m["cat"] = c.CAT
+		m["lotw"] = lotwInfo()
 		m["autostart"] = autostartGet()
 		if winTopCan {
 			m["winTop"] = true // okno kuli DX może stać zawsze na wierzchu (wintop.go)

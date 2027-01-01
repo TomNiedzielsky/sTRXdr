@@ -44,6 +44,7 @@ type QSO struct {
 	Contest  string `json:"contest,omitempty"` // identyfikator zawodów (CONTEST_ID)
 	Uploaded bool   `json:"up,omitempty"`      // wysłane do QRZ Logbook
 	Exp      bool   `json:"exp,omitempty"`     // 3.6: było już w pliku „tylko nowe”
+	Out      uint8  `json:"out,omitempty"`     // wysłane: 1 LoTW, 2 eQSL, 4 Club Log (logsend.go)
 	DXCC     int    `json:"dxcc,omitempty"`    // numer kraju z pliku ADIF (dxccnum.go); 0 = nieznany
 }
 

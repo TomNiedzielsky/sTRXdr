@@ -253,3 +253,5 @@ a.thxLink,a.thxLink:visited{color:var(--txt);text-decoration:underline}
 [dir=rtl] input[type=range],[dir=rtl] input[type=number],[dir=rtl] .clock,[dir=rtl] #spanSeg,[dir=rtl] #scopeSeg{direction:ltr}
 [dir=rtl] .lcd .lbl{direction:rtl;text-align:right}
 #csSt.bad{color:var(--red)}
+/* wysyłanie logu do serwisów w oknie Eksport (logsend.js) */
+.lsr{display:flex;align-items:center;gap:8px;min-height:30px}.lsr b{flex:1}

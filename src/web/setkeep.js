@@ -4,13 +4,13 @@
 // app.js woła setKeep() przed obsługą wiadomości „config”, a zwróconą funkcję po niej. Test: testdata/setkeep_test.js.
 "use strict";
 {const KEEP={ // przycisk zapisu → pola, które zapisuje
-  lkSave:["stCall","stGrid","stName","stQth","stRig","stAnt","stPwr","stWxA","stStorm","stWx","lkQrzU","lkHqU","lkAuto"],
+  lkSave:["stCall","stGrid","stName","stQth","stRig","stAnt","stPwr","stWxA","stStorm","stWx","lkQrzU","lkHqU","lkAuto","lsLoc","lsLotwA","lsEqU","lsEqA","lsClubA"],
   clSave:["clTelnet","clNode","clSummit","clHamqth","clSpothole","clAge"],
   catConn:["catPort","catBaud","catStop","catRts"],
   txApply:["txEn","txMax","txSwr","txHP","txLP"],
   remApply:["remEn","remTx","remU8","remLan","remLanPort"],
   secApply:["secMode","secUrl","secProxy","secDays","secOff"]};
-const EXTRA={lkKey:"lkSave",lkQrzP:"lkSave",lkHqP:"lkSave"},edited=new Set(),
+const EXTRA={lkKey:"lkSave",lkQrzP:"lkSave",lkHqP:"lkSave",lsEqP:"lkSave",lsClubK:"lkSave"},edited=new Set(),
   groupOf=id=>EXTRA[id]||Object.keys(KEEP).find(k=>KEEP[k].includes(id));
 const touch=e=>{const g=groupOf(e.target.id);if(g)edited.add(g)};
 document.addEventListener("input",touch,true);document.addEventListener("change",touch,true);

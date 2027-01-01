@@ -613,6 +613,10 @@
       <label><span>HamQTH – login</span><span class="ctl"><input id="lkHqU" size="12"><input id="lkHqP" type="password" size="12" autocomplete="new-password"><button class="btn sm" id="lkHqT" data-i="lkTest">Sprawdź</button><span class="mini" id="lkHqS"></span></span></label>
       <label><span data-i="lkKeyL">Klucz API QRZ Logbook</span><span class="ctl"><input id="lkKey" size="24" class="mono" autocomplete="off"><span class="mini" id="lkKeyS"></span></span></label>
       <label><span data-i="lnAuto">Wysyłaj nowe łączności na QRZ same</span><span class="ctl"><input type="checkbox" id="lkAuto"></span></label>
+      <label><span data-i="lsLotw">LoTW – lokalizacja stacji z TQSL</span><span class="ctl"><select id="lsLoc" style="max-width:260px"></select> <span data-ti="lsAutoT"><input type="checkbox" id="lsLotwA"> <span data-i="lsAuto">wysyłaj nowe same</span></span></span></label>
+      <label><span data-i="lsEqsl">eQSL.cc – login</span><span class="ctl"><input id="lsEqU" size="12" autocomplete="off"><input id="lsEqP" type="password" size="12" autocomplete="new-password"> <span data-ti="lsAutoT"><input type="checkbox" id="lsEqA"> <span data-i="lsAuto">wysyłaj nowe same</span></span></span></label>
+      <label><span data-i="lsClub">Club Log – klucz API</span><span class="ctl"><input id="lsClubK" type="password" size="24" class="mono" autocomplete="new-password"><span class="mini" id="lsClubS"></span> <span data-ti="lsAutoT"><input type="checkbox" id="lsClubA"> <span data-i="lsAuto">wysyłaj nowe same</span></span></span></label>
+      <p class="hint" data-i="lsHint"></p>
       <div class="row"><button class="btn warn" id="lkSave" data-i="save">Zapisz</button></div>
       <p class="hint" data-i="lkHint">Dane korespondenta: cty.dat (kraj, strefy) zawsze; QRZ XML / HamQTH (imię, QTH, lokator), gdy podasz login; historia z Twojego logu. Eksport: plik ADIF na Pulpit zawsze, a z kluczem API także wysyłka do QRZ Logbook.</p>
     </div>
@@ -801,6 +805,7 @@
 <script src="huntdx.js"></script>
 <script src="huntwin.js"></script>
 <script src="lognew.js"></script>
+<script src="logsend.js"></script>
 <script src="wxauto.js"></script>
 <script src="watchwin.js"></script>
 <script src="watch.js"></script>

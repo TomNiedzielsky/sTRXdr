@@ -15,7 +15,7 @@ const dpapiPrefix = "dpapi:"
 var dpapiProtect, dpapiUnprotect = sysProtect, sysUnprotect
 
 func secretFields(c *Config) []*string {
-	return []*string{&c.Lookup.QRZPass, &c.Lookup.HamQTHPass, &c.Lookup.QRZLogKey, &c.Winlink.Pass}
+	return []*string{&c.Lookup.QRZPass, &c.Lookup.HamQTHPass, &c.Lookup.QRZLogKey, &c.Winlink.Pass, &c.LogSend.EqslPass, &c.LogSend.ClubKey}
 }
 
 func encryptSecrets(c *Config) {

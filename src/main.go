@@ -108,6 +108,7 @@ func main() {
 	}
 	diagHeader()
 	logbook.Load()
+	logSendLoop()          // LoTW, eQSL, Club Log (gdy włączone)
 	go qrzAutoLoop()       // 3.6: nowe łączności na QRZ (gdy włączone)
 	go stormLoop()         // ostrzeżenie o burzy z prognozy
 	go weatherLoop()       // 3.6: pogoda dla asystenta CW (gdy włączona)

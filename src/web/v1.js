@@ -766,7 +766,7 @@ function fillV1Cfg(c){if(!c)return;const st=c.station||{},lk=c.lookup||{};
 function openRadioSettings(){wz.radioShown=true;$("modal").classList.add("on");const b=document.querySelector('#setTabs [data-v="radio"]');b&&b.click();send({cmd:"openRadioDone"})}
 $("lkSave").onclick=()=>{const lk={Call:$("stCall").value.trim().toUpperCase(),Grid:$("stGrid").value.trim().toUpperCase(),Name:$("stName").value.trim(),QTH:$("stQth").value.trim(),Rig:$("stRig").value.trim().toUpperCase(),Ant:$("stAnt").value.trim().toUpperCase(),Pwr:$("stPwr").value.replace(/\D/g,""),WX:wxKeep($("stWxA").checked,$("stWx").value,(serverCfg&&serverCfg.station)||{}),WXAuto:$("stWxA").checked,StormOff:!$("stStorm").checked,QRZUser:$("lkQrzU").value.trim(),HamQTHUser:$("lkHqU").value.trim(),QRZAuto:$("lkAuto").checked};
   if($("lkQrzP").value)lk.QRZPass=$("lkQrzP").value;if($("lkHqP").value)lk.HamQTHPass=$("lkHqP").value;if($("lkKey").value.trim())lk.QRZLogKey=$("lkKey").value.trim();
-  send({cmd:"lookupCfg",lk});$("lkQrzP").value="";$("lkHqP").value="";$("lkKey").value="";setTimeout(()=>send({cmd:"getConfig"}),300)};
+  send({cmd:"lookupCfg",lk:lsSave(lk)});$("lkQrzP").value="";$("lkHqP").value="";$("lkKey").value="";setTimeout(()=>send({cmd:"getConfig"}),300)};
 $("lkQrzT").onclick=()=>{$("lkSave").click();setTimeout(()=>send({cmd:"lookupTest",value:"qrz"}),500)};
 $("lkHqT").onclick=()=>{$("lkSave").click();setTimeout(()=>send({cmd:"lookupTest",value:"hamqth"}),500)};
 

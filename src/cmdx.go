@@ -32,6 +32,8 @@ type cmdX struct {
 		QRZAuto, WXAuto, StormOff                           *bool
 		Call, Grid, Name, QTH                               *string
 		Rig, Ant, Pwr, WX                                   *string
+		LotwLoc, EqslUser, EqslPass, ClubKey                *string
+		LotwAuto, EqslAuto, ClubAuto                        *bool
 	} `json:"lk"`
 	FT8 *struct {
 		AutoSeq, AutoLog, AutoTX, ReturnCQ *bool
@@ -528,6 +530,22 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 					cc.Lookup.QRZAuto = time.Now().UnixMilli()
 				}
 			}
+			set(&cc.LogSend.LotwLoc, l.LotwLoc, 200)
+			set(&cc.LogSend.EqslUser, l.EqslUser, 40)
+			if l.EqslPass != nil && *l.EqslPass != "" {
+				cc.LogSend.EqslPass = *l.EqslPass
+			}
+			if l.ClubKey != nil {
+				cc.LogSend.ClubKey = strings.TrimSpace(*l.ClubKey)
+			}
+			for i, v := range []*bool{l.LotwAuto, l.EqslAuto, l.ClubAuto} {
+				if t := logSvcs[i].auto(&cc.LogSend); v != nil && *v != (*t > 0) {
+					*t = 0
+					if *v {
+						*t = time.Now().UnixMilli()
+					}
+				}
+			}
 			set(&cc.Station.Call, l.Call, 16)
 			cc.Station.Call = strings.ToUpper(cc.Station.Call)
 			if cc.Station.Call != "" { // 2.0.0: znak tylko w Stacja i QRZ – klaster używa tego samego
@@ -552,6 +570,10 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 			pskr.Apply() // 3.2.0: PSKR pyta o nowy znak
 		}
 		reply(toast("saved", ""))
+	case "logSend": // wysłanie logu: text = lotw/eqsl/club, value = all/mark
+		if local() {
+			go logSendCmd(x.Text, m.Value)
+		}
 	case "lookupTest":
 		if !local() {
 			return true
