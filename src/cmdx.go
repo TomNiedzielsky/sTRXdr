@@ -29,7 +29,7 @@ type cmdX struct {
 	Exch string            `json:"exch"`
 	Lk   *struct {
 		QRZUser, QRZPass, HamQTHUser, HamQTHPass, QRZLogKey *string
-		QRZAuto, WXAuto, StormOff                           *bool
+		QRZAuto, QRZTest, WXAuto, StormOff                  *bool
 		Call, Grid, Name, QTH                               *string
 		Rig, Ant, Pwr, WX                                   *string
 		LotwLoc, EqslUser, EqslPass, ClubKey                *string
@@ -533,6 +533,9 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 				if *l.QRZAuto {
 					cc.Lookup.QRZAuto = time.Now().UnixMilli()
 				}
+			}
+			if l.QRZTest != nil {
+				cc.Lookup.QRZNoTest = !*l.QRZTest
 			}
 			set(&cc.LogSend.LotwLoc, l.LotwLoc, 200)
 			set(&cc.LogSend.EqslUser, l.EqslUser, 40)

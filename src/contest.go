@@ -108,7 +108,19 @@ func NextSerial(contestID string) int {
 	return len(logbook.Find(func(q QSO) bool { return q.Contest == contestID && q.T >= since })) + 1
 }
 
-// Cabrillo: plik 3.0 dla zawodów (QSO z ostatnich 4 dni), zapis na Pulpicie.
+// contestLog: łączności z ostatniej edycji zawodów, po kolei. Liczy się 4 dni wstecz od ostatniej łączności z tych zawodów,
+// nie od dziś: plik można zrobić także tydzień później, a zeszłoroczna edycja do niego nie wejdzie.
+func contestLog(contestID string) []QSO {
+	qs := logbook.Find(func(q QSO) bool { return q.Contest == contestID })
+	if len(qs) == 0 {
+		return nil
+	}
+	sort.Slice(qs, func(i, j int) bool { return qs[i].T < qs[j].T })
+	since := qs[len(qs)-1].T - (96 * time.Hour).Milliseconds()
+	return qs[sort.Search(len(qs), func(i int) bool { return qs[i].T >= since }):]
+}
+
+// Cabrillo: plik 3.0 dla zawodów (ostatnia edycja, contestLog), zapis na Pulpicie.
 func ExportCabrillo(contestID, cabName, category string) (string, error) {
 	def, ok := contestByID(contestID)
 	if !ok || contestID == "" {
@@ -122,9 +134,10 @@ func ExportCabrillo(contestID, cabName, category string) (string, error) {
 	if call == "" {
 		return "", fmt.Errorf("brak znaku stacji – wpisz swój znak w Ustawieniach (Log / stacja)")
 	}
-	since := time.Now().Add(-96 * time.Hour).UnixMilli()
-	qs := logbook.Find(func(q QSO) bool { return q.Contest == contestID && q.T >= since })
-	sort.Slice(qs, func(i, j int) bool { return qs[i].T < qs[j].T })
+	qs := contestLog(contestID)
+	if len(qs) == 0 {
+		return "", fmt.Errorf("w logu nie ma łączności z tych zawodów: %s", def.Name)
+	}
 	var b strings.Builder
 	w := func(k, v string) {
 		if v != "" {

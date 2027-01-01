@@ -167,6 +167,37 @@ func TestQRZAuto(t *testing.T) {
 	}
 }
 
+// Łączności z zawodów: domyślnie idą same, po odznaczeniu czekają na przycisk Eksport.
+func TestQRZAutoContest(t *testing.T) {
+	now := time.Now()
+	qrzSetup(t, now.Add(-time.Hour).UnixMilli())
+	for call, contest := range map[string]string{"SP1ZWY": "", "SP2ZAW": "CQWPX-SSB"} {
+		if _, err := logbook.Add(QSO{Call: call, T: now.Add(-5 * time.Minute).UnixMilli(), Freq: 14200000, Mode: "USB", Contest: contest}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got := fakeQRZ(t, func(map[string]string) string { return "RESULT=OK&LOGID=1&COUNT=1" })
+	sent := func() string {
+		s := ""
+		for _, f := range *got {
+			s += f["ADIF"]
+		}
+		*got = nil
+		return s
+	}
+	setConfig(func(c *Config) { c.Lookup.QRZNoTest = true })
+	var a qrzAuto
+	a.step(now)
+	if s := sent(); !strings.Contains(s, "SP1ZWY") || strings.Contains(s, "SP2ZAW") {
+		t.Error("po odznaczeniu ma iść tylko zwykła:", s)
+	}
+	setConfig(func(c *Config) { c.Lookup.QRZNoTest = false })
+	a.step(now.Add(time.Minute))
+	if s := sent(); !strings.Contains(s, "SP2ZAW") {
+		t.Error("z zawodów ma iść sama:", s)
+	}
+}
+
 // Bez internetu łączność czeka i wychodzi, gdy połączenie wróci.
 func TestQRZAutoOffline(t *testing.T) {
 	now := time.Now()

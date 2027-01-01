@@ -752,7 +752,7 @@ langHooks.push(()=>drawSwr());
 // ---------------- Ustawienia: stacja i QRZ / HamQTH ----------------
 function fillV1Cfg(c){if(!c)return;const st=c.station||{},lk=c.lookup||{};
   $("stCall").value=st.call||"";$("stGrid").value=st.grid||"";$("stName").value=st.name||"";$("stQth").value=st.qth||"";$("stRig").value=st.rig||"";$("stAnt").value=st.ant||"";$("stPwr").value=st.pwr||"";$("lkQrzU").value=lk.qrzUser||"";$("lkHqU").value=lk.hamqthUser||"";
-  $("lkQrzP").placeholder=lk.qrzPassSet?"••••••":"";$("lkHqP").placeholder=lk.hamqthPassSet?"••••••":"";$("lkKeyS").textContent=lk.qrzLogKeySet?"✓":"";$("lkAuto").checked=!!lk.qrzAuto;lnKey(lk);
+  $("lkQrzP").placeholder=lk.qrzPassSet?"••••••":"";$("lkHqP").placeholder=lk.hamqthPassSet?"••••••":"";$("lkKeyS").textContent=lk.qrzLogKeySet?"✓":"";$("lkAuto").checked=!!lk.qrzAuto;$("lkTest").checked=lk.qrzTest!==false;lnKey(lk);
   $("stChip").textContent=(st.call||"—")+(st.grid?" · "+st.grid:"");
   if(c.cw){if(document.activeElement!==$("cwWpm")){$("cwWpm").value=c.cw.wpm||22;$("cwWpmV").textContent=c.cw.wpm||22}
     const el=$("cwLeadIn");if(el&&document.activeElement!==el)el.value=c.cw.leadSpaces==null?1:c.cw.leadSpaces}
@@ -764,7 +764,7 @@ function fillV1Cfg(c){if(!c)return;const st=c.station||{},lk=c.lookup||{};
   else if(c.firstRunDone&&!wz.callAsked&&!(c.station&&c.station.call&&c.station.grid)){wz.callAsked=true;setTimeout(()=>{if($("modal").classList.contains("on"))return;showToast(lx("needCall"),true);$("modal").classList.add("on");const b=document.querySelector('#setTabs [data-v="st"]');b&&b.click()},1500)}}
 // 2.0.0: pierwsze uruchomienie (także po aktualizacji) otwiera Ustawienia → Radio
 function openRadioSettings(){wz.radioShown=true;$("modal").classList.add("on");const b=document.querySelector('#setTabs [data-v="radio"]');b&&b.click();send({cmd:"openRadioDone"})}
-$("lkSave").onclick=()=>{const lk={Call:$("stCall").value.trim().toUpperCase(),Grid:$("stGrid").value.trim().toUpperCase(),Name:$("stName").value.trim(),QTH:$("stQth").value.trim(),Rig:$("stRig").value.trim().toUpperCase(),Ant:$("stAnt").value.trim().toUpperCase(),Pwr:$("stPwr").value.replace(/\D/g,""),WX:wxKeep($("stWxA").checked,$("stWx").value,(serverCfg&&serverCfg.station)||{}),WXAuto:$("stWxA").checked,StormOff:!$("stStorm").checked,QRZUser:$("lkQrzU").value.trim(),HamQTHUser:$("lkHqU").value.trim(),QRZAuto:$("lkAuto").checked};
+$("lkSave").onclick=()=>{const lk={Call:$("stCall").value.trim().toUpperCase(),Grid:$("stGrid").value.trim().toUpperCase(),Name:$("stName").value.trim(),QTH:$("stQth").value.trim(),Rig:$("stRig").value.trim().toUpperCase(),Ant:$("stAnt").value.trim().toUpperCase(),Pwr:$("stPwr").value.replace(/\D/g,""),WX:wxKeep($("stWxA").checked,$("stWx").value,(serverCfg&&serverCfg.station)||{}),WXAuto:$("stWxA").checked,StormOff:!$("stStorm").checked,QRZUser:$("lkQrzU").value.trim(),HamQTHUser:$("lkHqU").value.trim(),QRZAuto:$("lkAuto").checked,QRZTest:$("lkTest").checked};
   if($("lkQrzP").value)lk.QRZPass=$("lkQrzP").value;if($("lkHqP").value)lk.HamQTHPass=$("lkHqP").value;if($("lkKey").value.trim())lk.QRZLogKey=$("lkKey").value.trim();
   send({cmd:"lookupCfg",lk:lsSave(lk)});$("lkQrzP").value="";$("lkHqP").value="";$("lkKey").value="";setTimeout(()=>send({cmd:"getConfig"}),300)};
 $("lkQrzT").onclick=()=>{$("lkSave").click();setTimeout(()=>send({cmd:"lookupTest",value:"qrz"}),500)};

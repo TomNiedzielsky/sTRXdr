@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Pola logu na środku ekranu (P.logMid, Ustawienia → Wygląd, domyślnie wył.; życzenie Jerzego SP7ISV do zawodów).
+// Pola logu na środku ekranu (P.logMid, Ustawienia → Wygląd, domyślnie wł. – decyzja Tomka 1.01.2027; życzenie Jerzego SP7ISV do zawodów).
 // Dwa wiersze: A = to, co potrzebne przy każdej łączności (znak, raporty, numery, Zapisz, Wyczyść), B = reszta; rotor obok
 // duplikatów; lista ostatnich łączności po lewej na całą wysokość paska. Pola są naprawdę przenoszone (nie sam CSS), żeby klawisz Tab szedł w tej samej kolejności, co na ekranie.
 // Spacja w polu ZNAK = od razu „Nr R” (jak w programach do zawodów). Po wyłączeniu wszystko wraca na dawne miejsce.

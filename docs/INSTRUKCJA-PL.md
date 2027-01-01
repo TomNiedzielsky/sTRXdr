@@ -731,7 +731,7 @@ Na widmie:
 - **Wielkość VFO-A ↔ VFO-B** (3.2) — suwak proporcji wyświetlaczy częstotliwości: na środku oba mają pełną wielkość (największą), w lewo maleje VFO-B, w prawo maleje VFO-A. Domyślnie lekko w lewo — jak dotąd. Od wersji 3.6 razem z cyframi zmienia się szerokość okienek: jedno rośnie kosztem drugiego, a na środku są równe. Podwójne kliknięcie suwaka wraca do domyślnego.
 - **Poświata** (na dole zakładki Wygląd, **domyślnie wyłączona**) — miękki blask wokół linii widma. **Uwaga: może obciążać procesor**, zwłaszcza na komputerze bez sprawnej karty graficznej (tam rysowanie wymaga nawet dwa razy więcej pracy). Na słabszym komputerze lepiej jej nie włączać. Gdy była włączona w starszej wersji, program raz ją wyłączy; możesz ją włączyć z powrotem.
 - **Oszczędzaj procesor** (na dole zakładki Wygląd, **domyślnie włączone**) — widmo, wodospad, 3D i S-metr rysują się ok. 30 razy na sekundę, więc program mniej obciąża komputer i zużywa mniej prądu. Dźwięk, sterowanie radiem i nadawanie działają bez zmian. Wyłącz, jeśli masz mocny komputer i chcesz rysowania tak szybkiego, jak odświeża się monitor (60 razy na sekundę i więcej). Po aktualizacji ze starszej wersji opcja włącza się raz sama; potem program pamięta Twój wybór.
-- **Pokaż pola logu na środku** (od następnej wersji po 3.7.2, domyślnie wyłączone) — wygodniejszy dolny pasek do zawodów, opis w 14.3.
+- **Pokaż pola logu na środku** (od następnej wersji po 3.7.2, domyślnie włączone) — wygodniejszy dolny pasek, także do zawodów, opis w 14.3.
 - **Ukryj widmo i wodospad** (od wersji 3.6.1, domyślnie wyłączone) — dla radia bez widma: w miejscu widma i wodospadu układasz zakładki (np. LOG i DX obok siebie), a program pamięta układ. Widmo wraca przyciskiem **Przywróć widmo** albo po wyłączeniu tej opcji.
 - **Zeruj wygląd** — przycisk przywracający **wszystkie** kolory i ustawienia wyglądu do fabrycznych (ciemny motyw, domyślne tło, akcent i Peak Hold). Nie rusza ustawień radia, audio ani logu. Gdy „popsujesz kolory” — to jest pierwszy krok (28.11).
 - Język i **motyw ciemny / jasny** przełączasz w nagłówku okna; wygląd zapamiętuje się na stałe razem z ustawieniami.
@@ -1123,7 +1123,7 @@ Karta powstaje na Twoim komputerze. Program sam nikomu jej nie wysyła; adresu e
    **Log na QRZ bez wpisywania na ich stronie (3.6)** — potrzebny jest abonament XML na QRZ.com i klucz API z ustawień Twojego logu na QRZ:
    - Wpisz klucz w ⚙ Ustawienia → Stacja i QRZ i kliknij **Zapisz**. Klucz działa jak hasło: nikomu go nie podawaj.
    - W zakładce LOG kliknij **Pobierz z QRZ**. Zobaczysz podgląd; powtórki są pomijane, a w logu na QRZ nic się nie zmienia.
-   - Ptaszek **Wysyłaj nowe łączności na QRZ same** wysyła każdą nową łączność ok. minutę po czasie łączności, więc masz chwilę na poprawienie pomyłki. Bez internetu łączność czeka i wyjdzie później. Łączności sprzed włączenia ptaszka wysyła przycisk **Eksport**.
+   - Ptaszek **Wysyłaj nowe łączności na QRZ same** wysyła każdą nową łączność ok. minutę po czasie łączności, więc masz chwilę na poprawienie pomyłki. Bez internetu łączność czeka i wyjdzie później. Łączności sprzed włączenia ptaszka wysyła przycisk **Eksport**. Obok jest ptaszek **także te z zawodów** (od następnej wersji po 3.7.2, 18.2).
    - Program tylko dopisuje: niczego na QRZ nie kasuje ani nie nadpisuje. Gdy poprawisz albo usuniesz w programie łączność już wysłaną, popraw ją też na stronie QRZ.
 7. **Wyczyść (Esc)** — czyści pola; od następnej wersji po 3.7.2 kursor wraca do pola **Znak**, więc od razu wpisujesz następną stację. **QRZ** — otwiera stronę stacji na qrz.com.
 8. **Spot** (3.6) — wysyła do klastra DX znak z pola ZNAK i bieżącą częstotliwość. Program zawsze najpierw pyta i pozwala dopisać krótki komentarz (do 30 znaków, bez polskich liter), bo spot widzą stacje na całym świecie. Potrzebne: połączone radio, Twój znak w ustawieniach klastra i włączone źródło **Telnet**. Niektóre węzły przyjmują spoty dopiero po rejestracji — wtedy zobaczysz ich odpowiedź. Tej samej stacji na tym samym paśmie nie wyślesz ponownie przez 5 minut. Z telefonu i zdalnie spotów się nie wysyła.
@@ -1265,7 +1265,7 @@ Gdy hasło, klucz albo certyfikat są złe, program przestaje wysyłać sam. Pop
 
 ### 14.3 Pola logu na środku ekranu, wygodniej w zawodach (od następnej wersji po 3.7.2)
 
-Włączasz w ⚙ Ustawienia → **Wygląd** → **Pokaż pola logu na środku**. Domyślnie opcja jest wyłączona i pasek wygląda jak dotąd.
+Tak wygląda dolny pasek od razu po instalacji i po aktualizacji. Wolisz dawny układ? Odznacz ⚙ Ustawienia → **Wygląd** → **Pokaż pola logu na środku**.
 
 - **Po lewej:** ostatnie łączności na całą wysokość paska. Godzina jest w UTC; po najechaniu na nią myszą widać też datę.
 - **Na środku, pierwszy wiersz:** Znak, RST S, RST R, Nr S, Nr R, **Zapisz QSO** i **Wyczyść** — wszystko, czego używasz przy każdej łączności.
@@ -1560,9 +1560,36 @@ FT8 i FT4 korzystają z jednego panelu — zakładka, którą wybierzesz, decydu
 
 1. W logu na dole wybierz **ZAWODY** z listy (27 zawodów, m.in. CQ WW SSB/CW/RTTY, CQ WPX, ARRL DX, IARU HF, WAE, SP DX Contest, SP DX RTTY, EU HF Championship, Russian DX, RSGB IOTA, ARRL 10 m, CQ 160 m) albo „Zwykły log”.
 2. Program podpowiada wymianę (raport + numer albo strefa / prowincja), sam numeruje QSO i sprawdza DUPE według zasad zawodów.
-3. Po zawodach: zakładka **LOG** → **Cabrillo** — wpisz kategorię (operator, pasmo, moc, emisja) i zapisz plik **Cabrillo 3.0** (na Pulpit) do wysłania organizatorowi.
+3. Po zawodach: zakładka **LOG** → **Cabrillo** — wpisz kategorię (operator, pasmo, moc, np. `SINGLE-OP ALL LOW`) i zapisz plik **Cabrillo 3.0** na Pulpit (18.1).
 
 **Nie działa? Sprawdź:** numer się nie zwiększa — łączność musi być zapisana (**ZAPISZ**), a zawody wybrane z listy; „DUPE” — masz już tę stację na tym paśmie; organizator odrzuca plik — wpisz swój znak (⚙ Ustawienia → **Stacja i QRZ**) i właściwą kategorię.
+
+### 18.1 Plik dla organizatora, gdy w logu są też zwykłe łączności
+
+Nie musisz niczego usuwać ani zakładać osobnego logu. Przy każdej łączności program zapisuje nazwę zawodów wybraną w polu **ZAWODY** i po niej ją potem rozpoznaje.
+
+1. **Przed pierwszą łącznością** wybierz zawody w polu **ZAWODY** na dole okna. Bez tego łączność zapisze się jako zwykła i nie trafi do pliku.
+2. **Po zawodach** sprawdź, że w polu **ZAWODY** dalej są te same zawody.
+3. Otwórz zakładkę **LOG**, kliknij **Cabrillo** i wpisz kategorię.
+4. Na Pulpicie pojawi się plik `ZNAK-ZAWODY-DATA.cbr`. Program nigdzie go nie wysyła: sam wgrywasz go na stronie organizatora albo wysyłasz mailem, zależnie od regulaminu.
+5. Ustaw **ZAWODY** z powrotem na „Zwykły log”, żeby następne łączności nie dostały nazwy zawodów.
+
+**Do pliku wchodzą** łączności z wybranych zawodów z ostatniej edycji: 4 dni wstecz od ostatniej łączności w tych zawodach. Od następnej wersji po 3.7.2 plik możesz zrobić, kiedy chcesz; **w starszych wersjach zrób go najpóźniej 4 dni po zawodach**, bo liczy się tam od dziś.
+**Nie wchodzą:** zwykłe łączności, łączności pobrane z QRZ, inne zawody i zeszłoroczna edycja.
+
+Uwaga na pozycję „Zawody krajowe — numer + powiat (ogólne)”: dwa różne konkursy w ciągu 4 dni mają tę samą nazwę, więc trafią do jednego pliku. Przycisk **Cabrillo** nic nie wysyła na QRZ i niczego nie zmienia w logu.
+
+### 18.2 Zawody a QRZ
+
+To dwie osobne rzeczy: plik Cabrillo idzie do organizatora, a na QRZ idą zwykłe łączności z logu, także te z zawodów.
+
+| Ustawienia → Stacja i QRZ | Co się dzieje z łącznością z zawodów |
+|---|---|
+| **Wysyłaj nowe łączności na QRZ same** wyłączone | nic nie wychodzi samo; wysyłasz przyciskiem **Eksport** |
+| włączone, **także te z zawodów** zaznaczone (domyślnie) | wychodzi sama ok. minutę po zapisaniu |
+| włączone, **także te z zawodów** odznaczone | zwykłe wychodzą same, te z zawodów czekają |
+
+Ptaszek **także te z zawodów** jest od następnej wersji po 3.7.2; wcześniej łączności z zawodów wychodziły razem z innymi. Czekające łączności wyślesz po zawodach przyciskiem **Eksport** (przy wpisanym kluczu API wysyła na QRZ wszystko, czego tam jeszcze nie ma) albo zaznaczając ptaszek z powrotem. Po każdej zmianie kliknij **Zapisz**. LoTW, eQSL i Club Log mają własne ptaszki (14.1) i wysyłają też łączności z zawodów.
 
 ---
 

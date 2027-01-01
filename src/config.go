@@ -72,7 +72,8 @@ type Config struct {
 		HamQTHUser string `json:"hamqthUser"`
 		HamQTHPass string `json:"hamqthPass,omitempty"`
 		QRZLogKey  string `json:"qrzLogKey,omitempty"`
-		QRZAuto    int64  `json:"qrzAuto,omitempty"` // 3.6: łączności od tej chwili (ms) wysyłaj na QRZ same; 0 = wył. (qrzlog.go)
+		QRZAuto    int64  `json:"qrzAuto,omitempty"`   // 3.6: łączności od tej chwili (ms) wysyłaj na QRZ same; 0 = wył. (qrzlog.go)
+		QRZNoTest  bool   `json:"qrzNoTest,omitempty"` // łączności z zawodów nie wysyłaj na QRZ samych (przycisk Eksport wysyła)
 	} `json:"lookup"`
 	LogSend LogSend    `json:"logSend"` // wysyłanie logu do LoTW, eQSL i Club Log (logsend.go)
 	QMB     [5]QMBSlot `json:"qmb"`
@@ -489,7 +490,7 @@ func PublicConfig(local bool) map[string]any {
 		"contest":  c.Contest,
 		"modes":    map[string]any{"cwConf": c.Modes.CWConf, "ft8Conf": c.Modes.FT8Conf, "active": c.Modes.Active},
 		"lookup": map[string]any{"qrzUser": c.Lookup.QRZUser, "qrzPassSet": c.Lookup.QRZPass != "", "hamqthUser": c.Lookup.HamQTHUser,
-			"hamqthPassSet": c.Lookup.HamQTHPass != "", "qrzLogKeySet": c.Lookup.QRZLogKey != "", "qrzAuto": c.Lookup.QRZAuto > 0},
+			"hamqthPassSet": c.Lookup.HamQTHPass != "", "qrzLogKeySet": c.Lookup.QRZLogKey != "", "qrzAuto": c.Lookup.QRZAuto > 0, "qrzTest": !c.Lookup.QRZNoTest},
 		"logSend": map[string]any{"lotwLoc": c.LogSend.LotwLoc, "lotwAuto": c.LogSend.LotwAuto > 0, "eqslUser": c.LogSend.EqslUser, "eqslPassSet": c.LogSend.EqslPass != "",
 			"eqslAuto": c.LogSend.EqslAuto > 0, "clubKeySet": c.LogSend.ClubKey != "", "clubAuto": c.LogSend.ClubAuto > 0},
 		"radio":        radioPublic(c),

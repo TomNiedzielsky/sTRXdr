@@ -114,7 +114,7 @@ Object.assign(T.en,{clSt:{ok:"connected",off:"off",connecting:"connecting",error
 // ---------------- Ustawienia okna ----------------
 const $=id=>document.getElementById(id);
 const DEF={lang:"pl",theme:"dark",peak:"10",avg:"4",auto:"1",lo:60,hi:200,palette:"sdr",wf:"1",step:"100",dxRange:"view",
-  pkCol:"#38e8ff",pkDecay:8,cropKhz:300,pass:true,plan:true,center:true,glow:false,cpuSave:true,axisOff:0,bandMem:{},
+  pkCol:"#38e8ff",pkDecay:8,cropKhz:300,pass:true,plan:true,center:true,glow:false,cpuSave:true,logMid:true,axisOff:0,bandMem:{},
   fMode:"ALL",fBand:"ALL",fNeeded:false,fAge:30,spotMode:true,side:"dx"};
 // nowy, pusty profil okna: czeka na ustawienia z pliku. Sprawdzane tu, bo moduły (np. psk.js) wołają save() już przy starcie.
 let freshWin=!localStorage.getItem("sTRXdr");

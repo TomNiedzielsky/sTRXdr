@@ -38,4 +38,5 @@ for(let i=0;i<2;i++){
   P.logMid=false;win.applyThemeMix();assert.strictEqual(bar.tree(),before);assert(!box.checked&&!cls.has("logmid"));
 }
 assert.strictEqual(saved,2);
+assert(/[,{]logMid:true,/.test(web("app.js")),"domyślnie włączone"); // decyzja Tomka 1.01.2027
 console.log("logmid OK");

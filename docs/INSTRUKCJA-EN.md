@@ -731,7 +731,7 @@ On the spectrum:
 - **VFO-A ↔ VFO-B size** (3.2) — a slider for the proportions of the frequency displays: in the middle both have full (maximum) size, to the left VFO-B shrinks, to the right VFO-A shrinks. By default slightly to the left — as before. From version 3.6 the boxes change width together with the digits: one grows at the expense of the other, and in the middle they are equal. Double-click the slider to return to the default.
 - **Glow** (at the bottom of the Appearance tab, **off by default**) — a soft glow around the spectrum lines. **Note: it can load the processor**, especially on a computer without a working graphics card (drawing there takes up to twice as much work). Better leave it off on a slower computer. If it was on in an older version, the program turns it off once; you can turn it back on.
 - **Save CPU** (at the bottom of the Appearance tab, **on by default**) — the spectrum, waterfall, 3D and S-meter are drawn about 30 times per second, so the program loads the computer less and uses less power. Audio, radio control and transmitting work unchanged. Turn it off if you have a fast computer and want drawing as fast as your monitor refreshes (60 times per second or more). After updating from an older version the option is turned on once; then the program remembers your choice.
-- **Show log fields in the centre** (from the next version after 3.7.2, off by default) — a handier bottom bar for contests, described in 14.3.
+- **Show log fields in the centre** (from the next version after 3.7.2, on by default) — a handier bottom bar, also for contests, described in 14.3.
 - **Hide spectrum and waterfall** (from version 3.6.1, off by default) — for radios without a spectrum: place tabs (e.g. LOG and DX side by side) where the spectrum and waterfall were; the program remembers the layout. Bring the spectrum back with **Restore the spectrum** or by turning this option off.
 - **Reset appearance** — a button that restores **all** colours and appearance settings to the factory ones (dark theme, default background, accent and Peak Hold). It does not touch the radio, audio or log settings. When you have “spoiled the colours” — this is the first step (28.11).
 - The language and the **dark / light theme** are switched in the window header; the appearance is stored permanently with the settings.
@@ -1123,7 +1123,7 @@ The card is made on your computer. The program does not send it by itself and do
    **Your QRZ log without typing on their site (3.6)** — requires a QRZ.com XML subscription and the API key from your logbook settings on QRZ:
    - Enter the key in ⚙ Settings → Station & QRZ and click **Save**. The key works like a password: do not share it.
    - In the LOG tab click **Get from QRZ**. You will see a preview; duplicates are skipped and nothing changes in your QRZ log.
-   - The **Send new QSOs to QRZ automatically** checkbox sends each new QSO about a minute after the QSO time, so you have a moment to correct a mistake. Without internet the QSO waits and is sent later. QSOs from before you ticked the box are sent by the **Export** button.
+   - The **Send new QSOs to QRZ automatically** checkbox sends each new QSO about a minute after the QSO time, so you have a moment to correct a mistake. Without internet the QSO waits and is sent later. QSOs from before you ticked the box are sent by the **Export** button. Next to it is the tick **contest QSOs too** (from the next version after 3.7.2, 18.2).
    - The program only adds: it never deletes or overwrites anything on QRZ. If you correct or delete a QSO that was already sent, also correct it on the QRZ site.
 7. **Clear (Esc)** — clears the fields; from the next version after 3.7.2 the cursor returns to the **Call** field, so you can type the next station right away. **QRZ** — opens the station's page on qrz.com.
 8. **Spot** (3.6) — sends the call from the CALL field and the current frequency to the DX cluster. The program always asks first and lets you add a short comment (up to 30 characters), because stations all over the world will see the spot. You need a connected radio, your callsign in the cluster settings and the **Telnet** source turned on. Some nodes accept spots only after registration — you will then see their reply. The same station on the same band cannot be sent again for 5 minutes. Spots cannot be sent from the phone or remotely.
@@ -1266,7 +1266,7 @@ A **locator** is a short way to write a place on the Earth, e.g. `JO90MT`. From 
 
 ### 14.3 Log fields in the middle of the screen, handier in contests (from the next version after 3.7.2)
 
-Turn it on in ⚙ Settings → **Appearance** → **Show log fields in the centre**. The option is off by default and the bar then looks as before.
+This is how the bottom bar looks right after installing or updating. Prefer the old layout? Untick ⚙ Settings → **Appearance** → **Show log fields in the centre**.
 
 - **On the left:** recent contacts over the full height of the bar. The time is UTC; point the mouse at it to see the date too.
 - **In the middle, first row:** Call, RST S, RST R, serial sent, serial received, **Log QSO** and **Clear** — everything you use for every contact.
@@ -1561,9 +1561,36 @@ FT8 and FT4 share one panel — the tab you select decides which module the **En
 
 1. In the log at the bottom choose a **CONTEST** from the list (27 contests, including CQ WW SSB/CW/RTTY, CQ WPX, ARRL DX, IARU HF, WAE, SP DX Contest, SP DX RTTY, EU HF Championship, Russian DX, RSGB IOTA, ARRL 10 m, CQ 160 m) or "Plain log".
 2. The program suggests the exchange (report + serial or zone / province), numbers QSOs itself and checks DUPEs per the contest rules.
-3. After the contest: **LOG** tab → **Cabrillo** — enter the category (operator, band, power, mode) and save a **Cabrillo 3.0** file (on the Desktop) to send to the organiser.
+3. After the contest: **LOG** tab → **Cabrillo** — enter the category (operator, band, power, e.g. `SINGLE-OP ALL LOW`) and save a **Cabrillo 3.0** file on the Desktop (18.1).
 
 **Not working? Check:** the number does not increase — the QSO must be saved and the contest selected; “DUPE” — you already have this station on this band; the organiser rejects the file — enter your call (⚙ Settings → **Station & QRZ**) and the right category.
+
+### 18.1 The file for the organiser when the log also holds ordinary QSOs
+
+You do not have to delete anything or start a separate log. With every QSO the program stores the contest selected in the **CONTEST** field and recognises it by that later.
+
+1. **Before the first QSO** choose the contest in the **CONTEST** field at the bottom. Without it the QSO is saved as an ordinary one and will not be in the file.
+2. **After the contest** check that the same contest is still selected.
+3. Open the **LOG** tab, click **Cabrillo** and enter the category.
+4. A file `CALL-CONTEST-DATE.cbr` appears on the Desktop. The program does not send it anywhere: you upload it on the organiser's page or e-mail it, as the rules say.
+5. Set **CONTEST** back to “Plain log”, so that the next QSOs do not get the contest name.
+
+**The file contains** QSOs of the selected contest from its latest edition: 4 days back from the last QSO in that contest. From the next version after 3.7.2 you can make the file whenever you like; **in older versions make it no later than 4 days after the contest**, as they count from today.
+**It does not contain** ordinary QSOs, QSOs downloaded from QRZ, other contests or last year's edition.
+
+Note on the general national contest entry (serial + county): two different contests within 4 days share the same name, so they end up in one file. The **Cabrillo** button sends nothing to QRZ and changes nothing in the log.
+
+### 18.2 Contests and QRZ
+
+These are two separate things: the Cabrillo file goes to the organiser, while QRZ receives ordinary log QSOs, contest ones included.
+
+| Settings → Station & QRZ | What happens to a contest QSO |
+|---|---|
+| **Send new QSOs to QRZ automatically** off | nothing goes by itself; send with the **Export** button |
+| on, **contest QSOs too** ticked (default) | goes by itself about a minute after saving |
+| on, **contest QSOs too** unticked | ordinary ones go by themselves, contest ones wait |
+
+The **contest QSOs too** tick is available from the next version after 3.7.2; before that contest QSOs went together with the others. Send the waiting QSOs after the contest with the **Export** button (with an API key it sends everything QRZ does not have yet) or by ticking the box again. Click **Save** after each change. LoTW, eQSL and Club Log have their own ticks (14.1) and send contest QSOs too.
 
 ---
 

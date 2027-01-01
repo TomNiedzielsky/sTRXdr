@@ -253,3 +253,10 @@ Object.assign(window.TX.it,{"logMid": "Mostra i campi del log al centro", "logMi
 Object.assign(window.TX.fr,{"logMid": "Afficher les champs du log au centre", "logMidD": "(indicatif et enregistrement du QSO au milieu de l'écran, pratique en concours sur un grand moniteur)"});
 Object.assign(window.TX.es,{"logMid": "Mostrar los campos del log en el centro", "logMidD": "(indicativo y guardar QSO en el centro de la pantalla, cómodo en concursos con un monitor grande)"});
 Object.assign(window.TX.pt,{"logMid": "Mostrar os campos do log no centro", "logMidD": "(indicativo e gravar QSO no centro do ecrã, prático em concursos num monitor grande)"});
+Object.assign(window.TX.de,{"lnTest": "auch Contest-QSOs", "lnTestT": "Abwählen: Verbindungen mit gewähltem Contest gehen nicht automatisch an QRZ. Später mit Export senden."});
+Object.assign(window.TX.ar,{"lnTest": "واتصالات المسابقات أيضًا", "lnTestT": "ألغِ التحديد فلا تُرسل اتصالات المسابقات إلى QRZ تلقائيًا. أرسلها لاحقًا بزر التصدير."});
+Object.assign(window.TX.ru,{"lnTest": "и связи из соревнований", "lnTestT": "Снимите галочку, и связи с выбранными соревнованиями не уйдут на QRZ сами. Отправьте их позже кнопкой экспорта."});
+Object.assign(window.TX.it,{"lnTest": "anche quelli dei contest", "lnTestT": "Deseleziona e i QSO registrati con un contest scelto non andranno a QRZ da soli. Inviali più tardi con Esporta."});
+Object.assign(window.TX.fr,{"lnTest": "aussi ceux des concours", "lnTestT": "Décochez et les QSO notés avec un concours choisi n'iront pas seuls vers QRZ. Envoyez-les plus tard avec Exporter."});
+Object.assign(window.TX.es,{"lnTest": "también los de concursos", "lnTestT": "Desmarque y los QSO anotados con un concurso elegido no irán solos a QRZ. Envíelos después con Exportar."});
+Object.assign(window.TX.pt,{"lnTest": "também os de concursos", "lnTestT": "Desmarque e os QSO registados com um concurso escolhido não irão sozinhos para o QRZ. Envie-os depois com Exportar."});

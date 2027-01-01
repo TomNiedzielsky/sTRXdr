@@ -202,7 +202,7 @@ func (a *qrzAuto) step(now time.Time) {
 		return
 	}
 	due := func(q QSO) bool {
-		return q.T >= c.QRZAuto && q.T <= now.Add(-qrzAutoWait).UnixMilli() && !a.bad[q.ID]
+		return q.T >= c.QRZAuto && q.T <= now.Add(-qrzAutoWait).UnixMilli() && !a.bad[q.ID] && !(c.QRZNoTest && q.Contest != "")
 	}
 	if len(logbook.Find(func(q QSO) bool { return !q.Uploaded && due(q) })) == 0 {
 		return
