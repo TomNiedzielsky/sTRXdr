@@ -12,14 +12,18 @@ const alertText=(t,m)=>t.replace("{c}",m.c).replace("{b}",m.b?String(m.b).replac
 if(typeof module!=="undefined")module.exports={spotCol,watchHit,alertText};
 else{
 Object.assign(T.pl,{wtBtn:"🎯 Polowanie",wtBtnT:"Znaki i kraje DXCC, na które polujesz: powiadomienie, gdy pojawią się w Clusterze",
-  wtOff:"wyłączona",wtAl:"🔔 {c} · {b}{f} MHz {m} – kliknij, aby przestroić"});
+  wtOff:"wyłączona",wtAl:"🔔 {c} · {b}{f} MHz {m} – kliknij, aby przestroić",wtX:"Zamknij",wtAll:"Zamknij wszystkie"});
 Object.assign(T.en,{wtBtn:"🎯 Hunting",wtBtnT:"Calls and DXCC entities you are hunting: a notification when they appear in the Cluster",
-  wtOff:"off",wtAl:"🔔 {c} · {b}{f} MHz {m} – click to tune"});
+  wtOff:"off",wtAl:"🔔 {c} · {b}{f} MHz {m} – click to tune",wtX:"Close",wtAll:"Close all"});
 window.WATCH=(()=>{
   const st=document.createElement("style");
-  st.textContent="#wtAlerts{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:6px}.wtalert{cursor:pointer;font-weight:bold;background:var(--panel2);border:1px solid #ff8f7a;color:var(--txt);padding:9px 14px;border-radius:6px;box-shadow:0 6px 20px #0008;max-width:80vw}.wtnote{font-weight:normal;margin-top:3px;color:var(--amber)}";
+  st.textContent="#wtAlerts{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:6px;max-height:142px;overflow-y:auto}body:has(#modal.on) #wtAlerts{z-index:19}.wtalert{cursor:pointer;position:relative;flex:none;font-weight:bold;background:var(--panel2);border:1px solid #ff8f7a;color:var(--txt);padding:9px 44px 9px 14px;border-radius:6px;box-shadow:0 6px 20px #0008;max-width:80vw}.wtx{position:absolute;right:6px;top:5px}#wtAll{position:sticky;top:0;z-index:1;align-self:center;flex:none;display:none;background:var(--panel2)}.wtnote{font-weight:normal;margin-top:3px;color:var(--amber)}";
   document.head.appendChild(st);
   const al=document.createElement("div");al.id="wtAlerts";document.body.appendChild(al); // u góry, z dala od PTT i TUNE (klik przestraja radio)
+  // powiadomienie znika tylko ręcznie (Tomek 1.01.2027): ✕, kliknięcie (przestraja) albo „Zamknij wszystkie”; najnowsze na górze, reszta po przewinięciu; otwarte Ustawienia je przykrywają
+  const all=document.createElement("button");all.id="wtAll";all.className="btn sm warn";al.appendChild(all);
+  const wtCount=()=>{const n=al.querySelectorAll(".wtalert").length;all.style.display=n>1?"block":"";all.textContent=lx("wtAll")+" ("+n+")"};
+  all.onclick=()=>{al.querySelectorAll(".wtalert").forEach(d=>d.remove());wtCount()};
   const watch=()=>typeof serverCfg!=="undefined"&&serverCfg&&serverCfg.watch||[];
   function wtShow(){const n=$("wtN"),l=watch();if(n)n.textContent=l.length?l.slice(0,8).join(", ")+(l.length>8?" … ("+l.length+")":""):window.HUNT&&(HUNT.active()||HUNT.label())?"":lx("wtOff");if(n&&window.HUNT)n.textContent=[n.textContent,HUNT.label()].filter(Boolean).join(" · ")}
   if($("wtBtn"))$("wtBtn").onclick=()=>watchWin(watch(),serverCfg&&serverCfg.watchN,(l,n)=>send({cmd:"watchCfg",watch:l,watchN:n}));
@@ -28,6 +32,9 @@ window.WATCH=(()=>{
     if(m.type!=="alert"||typeof MODV!=="undefined"&&MODV)return; // okna modułów nie powtarzają powiadomienia
     const d=document.createElement("div");d.className="wtalert";d.textContent=m.x?alertText(lx(m.nw?"huAl":"huAl2"),{...m,k:HUNT.name(m.x,m.k)}):alertText(lx("wtAl"),m);
     if(m.n){const n=document.createElement("div");n.className="wtnote";n.textContent=m.n;d.appendChild(n)}
-    d.onclick=()=>{d.remove();if(!canTune()){showToast(L().cat_needed,true);return}spotClick({c:m.c,f:m.f,md:m.md})};al.appendChild(d);while(al.children.length>4)al.firstChild.remove();setTimeout(()=>d.remove(),20000)};
+    const x=document.createElement("button");x.className="btn sm wtx";x.textContent="✕";x.title=lx("wtX");d.appendChild(x);
+    x.onclick=e=>{e.stopPropagation();d.remove();wtCount()};
+    d.onclick=()=>{d.remove();wtCount();if(!canTune()){showToast(L().cat_needed,true);return}spotClick({c:m.c,f:m.f,md:m.md})};
+    all.after(d);al.scrollTop=0;wtCount()};
   return {watch,show:wtShow}})();
 }

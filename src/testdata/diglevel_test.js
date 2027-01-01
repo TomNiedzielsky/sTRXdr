@@ -9,7 +9,7 @@ assert.match(web("panel.js"), /startTX\(\{outDev,micDev,micGain:P\.micGain,digLv
 const html = web("index.html"), rows = {}, sent = [], toasts = []; let saved = 0;
 const c = { T: { pl: {}, en: {} }, P: { digLvl: 40 }, save: () => saved++, host: { tx: {}, setTxParams: p => sent.push(p.digLvl) }, setTimeout() { }, window: {}, v1: { active: "ft8" }, lx: k => c.T.pl[k] || { emTab: "EMISJE", halt: "Stop TX" }[k],
   $: id => { if (id === "toast") return { appendChild: d => toasts.push(d.textContent) }; assert.ok(html.includes(`id="${id}"`), "brak przycisku " + id); return { closest: () => ({ after: d => rows[id] = d }) }; },
-  document: { createElement: () => { const i = {}, b = {}, a = { classList: { toggle: (k, v) => a.on = v } }; return { i, b, a, querySelector: q => ({ input: i, b, button: a })[q] }; } } };
+  document: { createElement: () => { const i = {}, b = {}, m = {}, a = { classList: { toggle: (k, v) => a.on = v } }; return { i, b, a, m, querySelector: q => ({ input: i, b, button: a, "input[type=number]": m })[q] }; } } };
 vm.runInNewContext(web("diglevel.js"), c);
 const R = Object.values(rows);
 assert.strictEqual(R.length, 4, "FT8/FT4, PSK31, RTTY, SSTV");
@@ -44,6 +44,12 @@ run(40, 0); assert.strictEqual(c.P.digLvl, last, "przy niskim ALC nie podgłaśn
 assert.strictEqual(sent[sent.length - 1], last, "poziom idzie do toru TX"); assert.strictEqual(toasts.length, 3, "bez komunikatu");
 run(9, 255, { ptt: { kind: "local" } }); assert.strictEqual(c.P.digLvl, last, "mikrofon nie rusza poziomu");
 run(200, 255); assert.ok(c.P.digLvl === 1 && toasts.length === 4, "gdy niżej się nie da: komunikat");
+// „max ALC”: granica użytkownika zamiast połowy; złe wartości w granicach 10–95
+assert.ok(R.every(r => r.m.value === 50), "domyślnie połowa");
+R[1].m.value = "80"; R[1].m.onchange(); assert.ok(c.P.digAlcMax === 80 && R.every(r => r.m.value === 80), "wspólne dla wszystkich zakładek");
+R[0].i.value = "90"; R[0].i.oninput(); run(40, 200); assert.strictEqual(c.P.digLvl, 90, "ALC 78% przy granicy 80: bez ściszania");
+run(3, 210); assert.ok(c.P.digLvl < 90, "powyżej granicy ścisza");
+for (const [a, b] of [["3", 10], ["200", 95], ["", 50]]) { R[0].m.value = a; R[0].m.onchange(); assert.strictEqual(c.P.digAlcMax, b); }
 // zamknięcie i zmiana modułu: z powrotem 100%, AUTO zostaje
 c.v1.active = ""; c.window.onStatus({}); assert.ok(c.P.digLvl === 100 && sent[sent.length - 1] === 100 && R[3].b.textContent === "100%" && c.P.digAuto, "zamknięty moduł: 100%");
 c.v1.active = "ft8"; st(0); R[0].i.value = "30"; R[0].i.oninput(); st(0); assert.strictEqual(c.P.digLvl, 30, "w trakcie modułu poziom zostaje");

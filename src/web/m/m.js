@@ -26,6 +26,8 @@ function send(o){if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))}
 function sendBin(b){if(ws&&ws.readyState===1&&ws.bufferedAmount<64*1024)ws.send(b)}
 function toast(m,err){const b=$("toast");for(const o of [...b.children])if(o.textContent===m)o.remove(); // ten sam komunikat tylko raz – stos zasłaniał przyciski
   const d=document.createElement("div");d.textContent=m;if(err)d.className="err";b.appendChild(d);setTimeout(()=>d.remove(),3500)}
+// powiadomienie z Polowania: stoi, aż użytkownik je dotknie (Tomek 1.01.2027); najnowsze na górze
+function alertBox(m){const d=document.createElement("div");d.textContent=m+"  ✕";d.onclick=()=>d.remove();$("alerts").prepend(d)}
 const fmtVFO=hz=>{const s=String(Math.round(hz)).padStart(7,"0");return `${s.slice(0,-6)}.${s.slice(-6,-3)}.${s.slice(-3)}`};
 document.documentElement.dataset.theme=S.theme;
 
@@ -56,7 +58,7 @@ function connect(){
       case "spots":spots=m.spots||[];renderSpots();break;
       case "updInfo":window.onUpdInfo&&onUpdInfo(m);break; // 3.0.3: aplikacja Android (mapp.js)
       case "toast":toast(m.code==="tx_swr_err"?(S.lang==="pl"?"Nadawanie przerwane: SWR > "+m.detail+" – sprawdź antenę":"Transmission stopped: SWR > "+m.detail+" – check the antenna"):(m.code||"")+" "+(m.detail||""),/err|lost|only/.test(m.code));if(m.code==="auth_lost")location.href="/login.html?next=/m/";break;
-      case "alert":toast(t("wtAl").replace("{c}",m.c).replace("{f}",(m.f/1e6).toFixed(3)).replace("{m}",m.md||"")+(m.k?" – "+m.k:m.n?" – "+m.n:""));break; // 3.3.0: lista znaków (watch.go)
+      case "alert":alertBox(t("wtAl").replace("{c}",m.c).replace("{f}",(m.f/1e6).toFixed(3)).replace("{m}",m.md||"")+(m.k?" – "+m.k:m.n?" – "+m.n:""));break; // 3.3.0: lista znaków (watch.go)
       case "logAdded":loadLog();break;
     }};
   ws.onclose=ev=>{connected=false;$("dot").className="dot";release("ws");setTimeout(async()=>{try{const r=await fetch("/api/whoami",{cache:"no-store"});const j=await r.json();if(!j.auth){location.href="/login.html?next=/m/";return}}catch(e){}connect()},1500)};

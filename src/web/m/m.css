@@ -72,6 +72,8 @@ body.txon{box-shadow:inset 0 0 0 3px var(--red)}
 .pwr{color:var(--dim);font-size:11px;text-decoration:none;text-align:center}.pwr b{color:var(--amber)}
 #toast{position:fixed;left:10px;right:10px;bottom:110px;display:flex;flex-direction:column;gap:6px;z-index:50;pointer-events:none}
 #toast div{background:var(--panel2);border:1px solid var(--amber);padding:9px 12px;border-radius:9px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#alerts{position:fixed;left:10px;right:10px;top:calc(60px + env(safe-area-inset-top));max-height:40vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;z-index:50}
+#alerts div{flex:none;background:var(--panel2);border:1px solid #ff8f7a;padding:12px;border-radius:9px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 #toast div.err{border-color:var(--red)}
 @media (orientation:landscape) and (max-height:520px){
   body{display:grid;grid-template-columns:1fr 300px;grid-template-rows:auto auto 1fr auto;gap:5px}

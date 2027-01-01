@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Lista znaków (3.3.0): powiadomienie, gdy stacja z listy pojawi się w DX Clusterze – na komputerze, telefonie, zegarku i w aucie.
-// Wpis = znak („SQ9TN”) albo początek z gwiazdką („3Y*”). Ta sama stacja na tym samym paśmie i emisji – najwyżej raz na 30 min.
+// Wpis = znak („SQ9TN”) albo początek z gwiazdką („3Y*”). Ten sam znak raz na uruchomienie programu (decyzja Tomka 1.01.2027).
 // Wiadomość do wszystkich okien: {"type":"alert","c":znak,"f":Hz,"md":emisja,"b":pasmo,"n":komentarz}. UI: web/watch.js, okno listy web/watchwin.js, web/m/m.js, android RadioCore.
 package main
 
@@ -16,14 +16,13 @@ import (
 const (
 	watchMax     = 200 // tyle samo w web/watchwin.js
 	watchNoteMax = 60
-	watchRepeat  = 30 * time.Minute
 	watchFresh   = 10 * time.Minute // starsze spoty (pierwsze pobranie listy po starcie) nie dzwonią
 )
 
 var (
 	watchRe   = regexp.MustCompile(`^[A-Z0-9/]{2,14}\*?$`)
 	watchMu   sync.Mutex
-	watchSeen = map[string]time.Time{}
+	watchSeen = map[string]bool{}                       // znaki, o których już było powiadomienie (też z polowania na kraje)
 	watchSend = func(b []byte) { clients.Broadcast(b) } // podmieniane w testach
 	watchNow  = time.Now
 )
@@ -89,44 +88,40 @@ func watchNote(list []string, notes map[string]string, call string) string {
 // watchSpot: nowy spot z Clustera (cluster.Add).
 func watchSpot(s Spot) {
 	cf := getConfig()
-	list := cf.Watch
-	now := watchNow()
-	if now.UnixMilli()-s.Time > watchFresh.Milliseconds() {
+	if watchNow().UnixMilli()-s.Time > watchFresh.Milliseconds() {
 		return
 	}
-	if !watchMatch(list, s.Call) {
+	if !watchMatch(cf.Watch, s.Call) {
 		huntSpot(s, cf.Hunt) // kraje DXCC (hunt.go)
 		return
 	}
-	watchRing(s, cf, now)
+	watchRing(s, cf)
 }
 
-// watchRing: powiadomienie o znaku z listy, ten sam znak na paśmie i emisji raz na watchRepeat.
-func watchRing(s Spot, cf Config, now time.Time) {
-	list := cf.Watch
-	key := s.Call + "|" + s.Band + "|" + s.Mode
+// watchOnce: pierwsze powiadomienie o tym znaku od uruchomienia programu.
+func watchOnce(call string) bool {
 	watchMu.Lock()
-	for k, t := range watchSeen {
-		if now.Sub(t) >= watchRepeat {
-			delete(watchSeen, k)
-		}
+	defer watchMu.Unlock()
+	if watchSeen[call] {
+		return false
 	}
-	_, had := watchSeen[key]
-	if !had {
-		watchSeen[key] = now
-	}
-	watchMu.Unlock()
-	if !had {
-		watchSend(jsonMsg(map[string]any{"type": "alert", "c": s.Call, "f": s.Freq, "md": s.Mode, "b": s.Band, "n": watchNote(list, cf.WatchN, s.Call)}))
+	watchSeen[call] = true
+	return true
+}
+
+// watchRing: powiadomienie o znaku z listy.
+func watchRing(s Spot, cf Config) {
+	if watchOnce(s.Call) {
+		watchSend(jsonMsg(map[string]any{"type": "alert", "c": s.Call, "f": s.Freq, "md": s.Mode, "b": s.Band, "n": watchNote(cf.Watch, cf.WatchN, s.Call)}))
 	}
 }
 
-const watchNowMax = 4 // tyle powiadomień naraz mieści okno (web/watch.js)
+const watchNowMax = 4 // tyle najnowszych powiadomień od razu po dopisaniu znaków
 
 // watchListed: znaki dopisane do listy (nie ma ich w old), które już są w Clusterze – powiadom od razu,
 // od najnowszego spotu, każdy znak raz.
 func watchListed(old []string, spots []Spot) {
-	cf, now := getConfig(), watchNow()
+	cf := getConfig()
 	var add []string
 	for _, w := range cf.Watch {
 		if !slices.Contains(old, w) {
@@ -139,7 +134,7 @@ func watchListed(old []string, spots []Spot) {
 		}
 		return ""
 	}) {
-		watchRing(s, cf, now)
+		watchRing(s, cf)
 	}
 }
 

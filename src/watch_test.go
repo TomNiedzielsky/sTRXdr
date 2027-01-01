@@ -20,7 +20,7 @@ func TestWatch(t *testing.T) {
 		got = append(got, m.Type+" "+m.C+" "+m.Md)
 	}
 	watchNow = func() time.Time { return now }
-	watchSeen = map[string]time.Time{}
+	watchSeen = map[string]bool{}
 	cfgMu.Lock()
 	cfg.Watch = cleanWatch([]string{" sq9tn", "3Y*", "SQ9TN", "<x>", ""})
 	cfgMu.Unlock()
@@ -46,13 +46,13 @@ func TestWatch(t *testing.T) {
 	if s := strings.Join(got, ";"); s != "alert SQ9TN/P PHONE;alert 3Y0K CW" {
 		t.Errorf("%s", s)
 	}
-	now = now.Add(31 * time.Minute)
-	add("SQ9TN/P", 14205000, 0, "telnet")
+	now = now.Add(5 * time.Hour)
+	add("SQ9TN/P", 7105000, 0, "telnet") // inne pasmo, długo później – ten sam znak już nie dzwoni
 	if n := getConfig().WatchN; watchNote(getConfig().Watch, n, "SQ9TN/P") != "" {
 		t.Errorf("komentarz bez wpisu: %v", n)
 	}
-	if len(got) != 3 {
-		t.Errorf("po 30 min powinno przypomnieć: %v", got)
+	if len(got) != 2 {
+		t.Errorf("ten sam znak ma dzwonić raz na uruchomienie programu: %v", got)
 	}
 }
 
@@ -69,7 +69,7 @@ func TestWatchNotes(t *testing.T) {
 	os, oc := watchSend, getConfig()
 	var msg string
 	watchSend = func(b []byte) { msg = string(b) }
-	watchSeen = map[string]time.Time{}
+	watchSeen = map[string]bool{}
 	cfgMu.Lock()
 	cfg.Watch, cfg.WatchN = l, n
 	cfgMu.Unlock()

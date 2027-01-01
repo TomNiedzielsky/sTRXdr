@@ -30,7 +30,7 @@ type huntWk struct {
 	Bands []string `json:"b"`
 }
 
-const huntRepeat = time.Hour // ten sam kraj najwyżej raz na godzinę
+const huntGap = 10 * time.Minute // przerwa między różnymi stacjami z tego samego kraju (ten sam znak: watchOnce)
 
 // obszary z cty.dat, które w DXCC należą do innego kraju (gwiazdka w pliku)
 var dxccParent = map[string]string{"IG9": "I", "IT9": "I", "4U1V": "OE", "GM/s": "GM", "JW/b": "JW", "TA1": "TA"}
@@ -135,7 +135,7 @@ func huntSpot(s Spot, h HuntConf) {
 	now := watchNow()
 	hunt.mu.Lock()
 	t, had := hunt.seen[p]
-	if had && now.Sub(t) < huntRepeat {
+	if had && now.Sub(t) < huntGap || !watchOnce(s.Call) { // pominięta w przerwie zadzwoni przy następnym spocie
 		hunt.mu.Unlock()
 		return
 	}

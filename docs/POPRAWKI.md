@@ -34,6 +34,10 @@ Nic (wydania jeszcze nie założono).
 **D. Bez zmian w kodzie, czekamy na odpowiedź**
 - Nic (Jeff 31.12: „All good now” – sprzężenie i godzina w logu)
 
+## Po 3.7.0 (w kodzie, w żadnym instalatorze)
+- Powiadomienia 🔔/🎯 stoją do ręcznego zamknięcia; ten sam znak raz na uruchomienie programu; inna stacja z tego samego kraju najwyżej co 10 min (Tomek 1.01.2027)
+- Pole „max ALC” przy AUTO w „Poziom nadawania” (Tomek 1.01.2027)
+
 ## Tabela
 | Numer | Data | Systemy | Dla kogo | Co nowego | Potwierdzone | Weszło do |
 |---|---|---|---|---|---|---|

@@ -38,6 +38,7 @@ func huntSetup(t *testing.T, qs []QSO) *[]string {
 	hunt.mu.Lock()
 	hunt.seen = nil
 	hunt.mu.Unlock()
+	watchSeen = map[string]bool{}
 	t.Cleanup(func() {
 		watchSend, watchNow = os, on
 		logbook.mu.Lock()
@@ -88,10 +89,16 @@ func TestHunt(t *testing.T) {
 	}
 	spot("EA3XYZ") // Hiszpania zrobiona
 	spot("EA8ABC") // Kanary nie
-	spot("EA8XYZ") // ten sam kraj, ta sama godzina
+	spot("EA8XYZ") // ten sam kraj, zaraz potem
 	spot("SQ9TN/MM")
 	if s := take(); s != "EA8ABC EA8 nowy" {
 		t.Errorf("brakujące: %q", s)
+	}
+	now = now.Add(11 * time.Minute)
+	spot("EA8ABC") // ten sam znak: do końca sesji cisza
+	spot("EA8XYZ") // inna stacja z brakującego kraju
+	if s := take(); s != "EA8XYZ EA8 nowy" {
+		t.Errorf("po przerwie: %q", s)
 	}
 	now = now.Add(61 * time.Minute)
 	if _, err := logbook.Add(QSO{Call: "EA8ABC", Freq: 14200000, Mode: "USB", Band: "20m"}); err != nil {
@@ -119,9 +126,9 @@ func TestHunt(t *testing.T) {
 	// ręczne poprawki
 	h := HuntConf{On: true}.set("done", []string{"EA8"}, false).set("done", []string{"JA"}, true)
 	setHunt(h)
-	spot("EA8XYZ")
+	spot("EA8ZZ")
 	spot("JA1ABC")
-	if s := take(); s != "EA8XYZ EA8 nowy" {
+	if s := take(); s != "EA8ZZ EA8 nowy" {
 		t.Errorf("ręczne: %q", s)
 	}
 	if h = h.set("done", []string{"EA8"}, true); len(h.Mark) != 1 {
@@ -131,7 +138,7 @@ func TestHunt(t *testing.T) {
 	cfgMu.Lock()
 	cfg.Watch, cfg.Hunt = []string{"VK9*"}, HuntConf{On: true}
 	cfgMu.Unlock()
-	watchSeen = map[string]time.Time{}
+	watchSeen = map[string]bool{}
 	watchSpot(Spot{Call: "VK9XX", Freq: 14195000, Time: now.UnixMilli()})
 	if len(*got) != 1 {
 		t.Errorf("znak z listy i nowy kraj: %v", *got)
@@ -150,7 +157,7 @@ func TestHunt(t *testing.T) {
 	}
 }
 
-// Wybór emisji (Tomek 29.12): odznaczona milczy i nie zużywa godzinnej przerwy, jedna emisja zawsze zostaje.
+// Wybór emisji (Tomek 29.12): odznaczona milczy i nie zużywa przerwy, jedna emisja zawsze zostaje.
 func TestHuntModes(t *testing.T) {
 	got := huntSetup(t, []QSO{{Call: "EA1ABC", Freq: 14200000, Mode: "USB", Band: "20m"}})
 	spot := func(call, md string) string {

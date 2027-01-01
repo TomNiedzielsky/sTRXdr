@@ -74,7 +74,7 @@ Object.assign(T.en,{phoneF:"Phone",title:"SDR panel",width:"Filter",power:"Power
  none:"(none)",auto:"(auto)",sysDef:"System default device",noMic:"— no PC microphone —",help:"Help"});
 
 // ---------------- Domyślne ustawienia v0.3 ----------------
-const PD={aVol:70,aMute:false,aIn:"",aOut:"",aAuto:true,aMuteTx:true,txMic:"",txOut:"",micGain:0,digLvl:100,digAuto:false,txHP:120,txLP:2900,txComp:false,
+const PD={aVol:70,aMute:false,aIn:"",aOut:"",aAuto:true,aMuteTx:true,txMic:"",txOut:"",micGain:0,digLvl:100,digAuto:false,digAlcMax:50,txHP:120,txLP:2900,txComp:false,
   pttKey:{t:"key",code:"Space",name:"Space"},pttInInput:false,kRepS:6,side:"dx",setTab:"cat",dbg:false,
   dsp:{dsMix:100,rnn:true,rnnMix:85,rnnPasses:1,rnnVad:0,rnnVadAuto:false,rnnVadLv:3,rnnSens:50,rnnHang:300,rnnLA:30,snr:false,snrStr:50,bp:true,lo:200,hi:2900,nb:false,nbThr:6,anf:false,notch:false,notchF:1000,notchQ:8,agc:true,agcSpeed:"med",agcMax:24,inGainDb:0,boostDb:0,eq:false,eqG:[0,0,0,0,0,0,0,0,0,0],haas:false,haasMs:12,xo:false,xoHz:600,phInv:false}};
 for(const k in PD)if(P[k]===undefined)P[k]=JSON.parse(JSON.stringify(PD[k]));

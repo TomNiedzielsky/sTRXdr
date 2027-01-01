@@ -25,7 +25,7 @@ func TestWatchListed(t *testing.T) {
 		cluster.mu.Unlock()
 		hunt.seen = ol
 	}()
-	watchSeen, hunt.seen = map[string]time.Time{}, nil
+	watchSeen, hunt.seen = map[string]bool{}, nil
 	setConfig(func(cc *Config) { cc.Watch, cc.WatchN, cc.Hunt = nil, nil, HuntConf{} })
 	cluster.mu.Lock()
 	cluster.spots = map[string]*Spot{}
