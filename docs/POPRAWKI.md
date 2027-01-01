@@ -10,7 +10,7 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 - Przed wydaniem publicznym przejść tabelę: co niepotwierdzone. Po wydaniu wpisać „weszło do”.
 
 ## Teraz do pobrania w wydaniu `fixes`
-Nic (wydania jeszcze nie założono).
+**3.7.2** (Windows, Linux, macOS; Android i Wear OS bez zmian, 3.7.0). Pierwsza wersja rozdawana przyciskiem w programie.
 
 ## Co mamy teraz (stan 31.12.2026, wszystko od 3.6.1) – aktualizować przy każdej poprawce
 **A. Jest w 3.6.6 i ktoś potwierdził na swoim sprzęcie**
@@ -34,7 +34,7 @@ Nic (wydania jeszcze nie założono).
 **D. Bez zmian w kodzie, czekamy na odpowiedź**
 - Nic (Jeff 31.12: „All good now” – sprzężenie i godzina w logu)
 
-## Po 3.7.0 (w testowej 3.7.1, w żadnej publicznej)
+## Po 3.7.0 (w wersji z poprawkami 3.7.2)
 - Powiadomienia 🔔/🎯 stoją do ręcznego zamknięcia; ten sam znak raz na uruchomienie programu; inna stacja z tego samego kraju najwyżej co 10 min (Tomek 1.01.2027)
 - Ostrzeżenie o możliwej burzy w okolicy lokatora z prognozy Open-Meteo, domyślnie włączone (Tomek 1.01.2027); sprawdzone z prawdziwą prognozą
 - Pole „max ALC” przy AUTO w „Poziom nadawania” (Tomek 1.01.2027)
@@ -46,7 +46,7 @@ Nic (wydania jeszcze nie założono).
 - Mały film Kuli LOG zawsze poniżej 25 MB (Tomek 1.01.2027)
 - Wysyłanie logu do LoTW, eQSL i Club Log, ręcznie i samo (Tomek 1.01.2027; sprawdzi Bogdan na prawdziwych kontach)
 - Własna baza lokatorów na komputerze użytkownika (Tomek 1.01.2027; sprawdzi Bogdan)
-- Port dla Ham Radio Deluxe Logbook: częstotliwość, emisja, klik w spot; bez nadawania, domyślnie wyłączony (prośba Scotta Zimmermana 1.01.2027, zgoda Tomka). NIE MA go w 3.7.1; z prawdziwym HRD niesprawdzone
+- Port dla Ham Radio Deluxe Logbook: częstotliwość, emisja, klik w spot; bez nadawania, domyślnie wyłączony (prośba Scotta Zimmermana 1.01.2027, zgoda Tomka). Od 3.7.2; z prawdziwym HRD niesprawdzone
 - Karta QSL z kulą ziemską z łączności w logu: PDF, zdjęcie, schowek (Tomek 1.01.2027); na karcie sprawdzone dane próbne, na PC Tomka nie
 - Kula DX i Kula LOG: usunięte cztery zbędne poziome kreski na mapie granic (71°, 69° i 65° N, 16° S) i dwie przy biegunie
 
@@ -59,6 +59,7 @@ Nic (wydania jeszcze nie założono).
 | 3.6.5 | 31.12.2026 | Windows, Linux, macOS | Jerzy SP7ISV (IC-7610, Mac), Tomek (FT-710) | płynny znacznik VFO na wodospadzie w FIX i HOLD; większa prośba o kawę w oknie powitalnym; przycisk „Sprawdź wersję z poprawkami” | Tomek 31.12 (FT-710: bez zmian, OK); Jerzy (IC-7610): link dostał 31.12, czekamy (wcześniejsza ocena dotyczyła starej wersji); Bogdan SP7GRV (IC-7300): czekamy | – |
 | 3.6.6 | 31.12.2026 | Windows, Linux, macOS | Tomek (FT-710), Jerzy SP7ISV (IC-7610), Bogdan (IC-7300), Leszek (FT-991A), Jeff (IC-7300) | mierniki PO/ALC/COMP przez Hamlib; suwak „Poziom nadawania” z AUTO; wodospad FT8/FT4 na dużym miejscu; płynniejszy wodospad na Icomach; bez komunikatu o nadawaniu, w FIX obraz stoi przy TX; godzina w edycji logu 24 h UTC | Tomek 31.12 (FT-710: FIX przy TX, suwak, wodospad FT8/FT4); Leszek 31.12 (FT-991A: wskaźniki reagują); reszta czeka | – |
 | 3.7.1 | 1.01.2027 | Windows | Leszek (FT-991A), Bogdan SP7GRV (IC-7300), Tomek (FT-710) | AUTO przy ALC nie ścisza poniżej potrzeby; wszystko z listy „Po 3.7.0” (Kula LOG, karta QSL, LoTW/eQSL/Club Log, baza lokatorów, burza, skróty) | czekamy | – |
+| 3.7.2 | 1.01.2027 | Windows, Linux, macOS | Leszek (FT-991A), Bogdan SP7GRV (IC-7300), Scott Zimmerman (HRD) | wszystko z 3.7.1 + port dla Ham Radio Deluxe Logbook | czekamy | – |
 
-Wszystko powyżej do 3.6.6 i poprawki zrobione po 3.6.6 weszły do 3.7.0 (wydana publicznie 1.01.2027; wydanie `fixes` ma na razie te same pliki).
+Wszystko powyżej do 3.6.6 i poprawki zrobione po 3.6.6 weszły do 3.7.0 (wydana publicznie 1.01.2027).
 3.6.2–3.6.6 rozdane przez Dysk Google, przed przyciskiem w programie.

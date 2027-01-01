@@ -6,7 +6,7 @@ Spectrum and waterfall (from the radio, an SDR or an S-meter sweep) with Peak Ho
 
 Items marked **“to be confirmed”** have to be checked on your radio — see the tester questionnaires (chapter 26). Contact the author: **sq9tn.cq@gmail.com** (also from the program: ⚙ Settings → Contact).
 
-**New after version 3.7.0** (now in the test version, for everyone in the next release; not in 3.7.0 yet):
+**New in version 3.7.2** (version with fixes; get it in ⚙ Settings → Version → **Check for a version with fixes**; not in 3.7.0 yet):
 
 - **Sending the log to LoTW, eQSL and Club Log** — step by step, from creating an account (14.1).
 - **QSL card with the globe** — for printing, e-mail or a messenger (13.11).
@@ -525,7 +525,7 @@ Several programs can be connected at once (e.g. JTDX and Log4OM). The server pas
 
 **IC-7300 and other programs after closing sTRXdr (3.6):** when closing, sTRXdr switches off the spectrum data in the radio, so JTDX and similar programs can connect to the radio’s port at once. In older versions JTDX could report a Hamlib error then; switching the radio off and on helped.
 
-#### Ham Radio Deluxe (HRD) Logbook (from the next version after 3.7.0)
+#### Ham Radio Deluxe (HRD) Logbook (from version 3.7.2)
 
 HRD Logbook does not talk to the radio itself — it asks the HRD Rig Control program. sTRXdr can answer in place of Rig Control, so you log in HRD and keep the spectrum and waterfall in sTRXdr. No virtual COM ports are needed. Off by default.
 
@@ -1044,7 +1044,7 @@ The notification appears on the computer (a click tunes the radio), on the phone
 
 **What a notification looks like:** a box at the top of the screen with the call, frequency, mode and entity. In version 3.7.0 it disappears by itself after 20 seconds.
 
-**From the next version after 3.7.0** a notification waits until you close it: **✕** closes one, **Close all** closes them all, and a click on the text tunes the radio and closes it too. Clicking elsewhere closes nothing. On the phone page a tap closes it. The same call is announced once per program run, also on another band; after restarting the program, once again. Another station from the same entity is announced too, but not more often than every 10 minutes.
+**From version 3.7.2** a notification waits until you close it: **✕** closes one, **Close all** closes them all, and a click on the text tunes the radio and closes it too. Clicking elsewhere closes nothing. On the phone page a tap closes it. The same call is announced once per program run, also on another band; after restarting the program, once again. Another station from the same entity is announced too, but not more often than every 10 minutes.
 
 **Not working? Check:** no notifications — a source is on in the DX tab, 🔔 at the entity or “all missing”, the right mode (Phone / CW / Digital); on Windows the program window just has to be open; a worked entity is not counted — import the log again; silence on the phone — allow the app to show notifications.
 
@@ -1064,7 +1064,7 @@ The **🌍 DX globe** button (top of the DX tab) opens a separate window with th
 - A station position marked **≈** is approximate (centre of the country or call area) when the service gave no exact one. A locator from your log or from QRZ / HamQTH takes priority over the home QTH given by the spot service.
 - **Not working? Check:** the window does not open — Chrome may have blocked the pop-up (allow it at the address bar); the globe is empty — turn on sources in the DX tab and wait a few minutes; no advisor — enter your locator; the picture stutters — **Image quality → economy**; black screen — the graphics card does not support WebGL2.
 
-### 13.10 Log globe – your contacts on the Earth (from the next version after 3.7.0)
+### 13.10 Log globe – your contacts on the Earth (from version 3.7.2)
 
 The **🌍 Log globe** button (LOG tab, next to the band and mode selectors) opens a separate window with the Earth and all contacts from your log.
 
@@ -1076,7 +1076,7 @@ The **🌍 Log globe** button (LOG tab, next to the band and mode selectors) ope
 - **⏺ Save a video:** the same playback saved to an MP4 file in your downloads, for example for your website or social media. You can choose landscape, square or portrait. The program renders the video frame by frame, so it is smooth even on a slow computer; it just takes longer. **Saving puts a heavy load on the computer, sometimes for over ten minutes:** the spectrum and audio may stutter, so do not save a video while operating the radio. Two minutes of video take about 150 MB. Want to send it through Messenger or another chat app? Set **Video size → up to 25 MB**: the picture is a bit smaller and weaker, but the file is light. The video shows only the contacts you selected (bands, period, mode).
 - **Not working? Check:** no arcs and the bottom buttons are grey — enter your locator (Settings → Station and QRZ); a new contact is missing — it appears within 15 seconds after saving; the video is not saved — use Chrome or Edge on the computer at the radio; the picture stutters — **Image quality → economy**.
 
-### 13.11 QSL card with the globe (from the next version after 3.7.0)
+### 13.11 QSL card with the globe (from version 3.7.2)
 
 Any contact in the log can become a ready QSL card: the Earth with the path between you and the other station, and all the details of the contact. Print it or send it.
 
@@ -1130,7 +1130,7 @@ The card is made on your computer. The program does not send it by itself and do
 
 ---
 
-### 14.1 Sending the log to LoTW, eQSL and Club Log (from the next version after 3.7.0)
+### 14.1 Sending the log to LoTW, eQSL and Club Log (from version 3.7.2)
 
 **What is it?** Three websites where radio amateurs confirm contacts and count countries. When you and the other station both send the same contact, the service confirms it. You do not have to use any of them. You can turn on one, two or all — they work side by side, and alongside QRZ.
 
@@ -1247,7 +1247,7 @@ Then wait for an e-mail with the file **YourCall.tq6** and a login and password 
 
 When the password, token or certificate is wrong, the program stops sending by itself. Correct the data and click **Save**, and it starts again.
 
-### 14.2 Your own locator base (from the next version after 3.7.0)
+### 14.2 Your own locator base (from version 3.7.2)
 
 A **locator** is a short way to write a place on the Earth, e.g. `JO90MT`. From it the program knows the distance, the antenna heading and the station's place on the globe.
 
@@ -1456,7 +1456,7 @@ Only when all of these hold at once: transmitting from the program is enabled, *
 - The safeguards of a single transmission do not change: time limit, SWR, consent, **Stop TX**. Switching Auto TX or the module off ends transmitting.
 
 #### 17.2.5 Hints
-- The **ALC** level in FT8 should not exceed half — too strong a signal from the computer may be distorted. **From version 3.7** you lower it with the **TX level** slider below the **Stop TX** button (shared by FT8, FT4, PSK31, RTTY and SSTV; it does not change the microphone). When ALC goes above half, the program shows a message, and with **AUTO** on it lowers the signal by itself while transmitting; it never raises it. The lowered level stays, also between transmissions, until the module is turned off. From the next version after 3.7.0 there is a **max ALC** field next to **AUTO** (10–95%, 50 by default): enter how far ALC may go (if the power drops too much, enter more, e.g. 80, and raise the slider); AUTO and the message act only above that value. With the Hamlib profile this works only if the radio reports ALC through Hamlib: the **ALC** meter in the program must move while transmitting. Keep **PROC LEVEL** low (the program sets it to the lowest level by itself while the module is on). Closing or changing the module returns the level to 100%. In older versions reduce the USB modulation level in the radio (FT-710 USB MOD GAIN, IC-7300 USB MOD Level) or the power.
+- The **ALC** level in FT8 should not exceed half — too strong a signal from the computer may be distorted. **From version 3.7** you lower it with the **TX level** slider below the **Stop TX** button (shared by FT8, FT4, PSK31, RTTY and SSTV; it does not change the microphone). When ALC goes above half, the program shows a message, and with **AUTO** on it lowers the signal by itself while transmitting; it never raises it. The lowered level stays, also between transmissions, until the module is turned off. From version 3.7.2 there is a **max ALC** field next to **AUTO** (10–95%, 50 by default): enter how far ALC may go (if the power drops too much, enter more, e.g. 80, and raise the slider); AUTO and the message act only above that value. With the Hamlib profile this works only if the radio reports ALC through Hamlib: the **ALC** meter in the program must move while transmitting. Keep **PROC LEVEL** low (the program sets it to the lowest level by itself while the module is on). Closing or changing the module returns the level to 100%. In older versions reduce the USB modulation level in the radio (FT-710 USB MOD GAIN, IC-7300 USB MOD Level) or the power.
 - Call stations with a good SNR. Transmit on a free frequency.
 - **Two decoding passes (3.2):** after the first pass the program “subtracts” the decoded stations from the period recording and searches again — weak stations hidden next to strong ones come out. In tests on 77 recordings: about 13% more decodes (about 70% of what WSJT-X decodes), no previously decoded station was lost, and decoding finishes in time before your transmission.
 - **SNR report** (3.2) computed as in WSJT-X — strong stations also get a true report (earlier all strong ones got about −08).
@@ -1711,7 +1711,7 @@ All changes are saved **permanently** (the `sTRXdr.json` file in `%APPDATA%\sTRX
 - **FT8 operator watchdog (min)** — ⚙ Settings → **CW / FT8 / PSK31 / SSTV conf** (17.2.4).
 - **S-meter sweep** — buttons above the spectrum, the settings window, on the phone the SWEEP tab (12.3).
 
-### 20.4 Thunderstorm warning (from the next version after 3.7.0)
+### 20.4 Thunderstorm warning (from version 3.7.2)
 
 When the forecast says a thunderstorm is possible in your area within 2 hours, “⚡ Possible thunderstorm nearby around 16:30” appears at the top of the window (and on the phone page). The time is local, from the computer clock. The box stays until you close it with **✕**. One storm means one notification.
 
@@ -1765,7 +1765,7 @@ The forecast comes from Open-Meteo.com, asked every 15 minutes. It receives the 
 
 Shortcuts do not work while the cursor is in a text field — click an empty place in the window. The PTT key can be changed, and PTT while typing turned on, in ⚙ Settings → **PTT & shortcuts**.
 
-**Your own shortcuts (from the next version after 3.7.0).** ⚙ Settings → **PTT & shortcuts** has a table **Shortcuts you can change**: bands, modes, SPLIT, A⇄B, NB, DNR, AMP, ATT, AGC, WIDTH, radio volume, spectrum, modules, tabs, and the digital TX level, AUTO and **max ALC**.
+**Your own shortcuts (from version 3.7.2).** ⚙ Settings → **PTT & shortcuts** has a table **Shortcuts you can change**: bands, modes, SPLIT, A⇄B, NB, DNR, AMP, ATT, AGC, WIDTH, radio volume, spectrum, modules, tabs, and the digital TX level, AUTO and **max ALC**.
 
 1. Click the field next to a function. It shows “Press a key…”.
 2. Press a key, alone or with **Shift** or **Alt**. **Esc** = cancel.

@@ -6,7 +6,7 @@ Widmo i wodospad (z radia, SDR albo przemiatanie S-metrem) z Peak Hold i paletam
 
 Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radiu — patrz ankiety dla testerów (rozdział 26). Kontakt z autorem: **sq9tn.cq@gmail.com** (także z programu: ⚙ Ustawienia → Kontakt).
 
-**Nowe po wersji 3.7.0** (teraz w wersji testowej, dla wszystkich w następnym wydaniu; w 3.7.0 tego jeszcze nie ma):
+**Nowe w wersji 3.7.2** (wersja z poprawkami; pobierzesz ją w ⚙ Ustawienia → Wersja → **Sprawdź wersję z poprawkami**; w 3.7.0 tego jeszcze nie ma):
 
 - **Wysyłanie logu do LoTW, eQSL i Club Log** — krok po kroku od założenia konta (14.1).
 - **Karta QSL z kulą ziemską** — do druku, maila albo na Messengera (13.11).
@@ -525,7 +525,7 @@ Kilka programów może być połączonych naraz (np. JTDX i Log4OM). Serwer prze
 
 **IC-7300 i inne programy po zamknięciu sTRXdr (3.6):** przy zamykaniu sTRXdr wyłącza wysyłanie widma w radiu, więc JTDX i podobne programy mogą od razu połączyć się z portem radia. W starszych wersjach JTDX potrafił wtedy zgłosić błąd Hamlib; pomagało wyłączenie i włączenie radia.
 
-#### Ham Radio Deluxe (HRD) Logbook (od następnej wersji po 3.7.0)
+#### Ham Radio Deluxe (HRD) Logbook (od wersji 3.7.2)
 
 HRD Logbook nie łączy się z radiem sam — pyta o nie program HRD Rig Control. sTRXdr może odpowiadać zamiast Rig Control, więc logujesz w HRD, a widmo i wodospad masz dalej w sTRXdr. Nie potrzebujesz wirtualnych portów COM. Domyślnie wyłączone.
 
@@ -1044,7 +1044,7 @@ Powiadomienie jest na komputerze (kliknięcie przestraja radio), w telefonie, na
 
 **Wygląd powiadomienia:** okienko u góry ekranu ze znakiem, częstotliwością, emisją i nazwą kraju. W wersji 3.7.0 znika samo po 20 sekundach.
 
-**Od następnej wersji po 3.7.0** powiadomienie czeka, aż je zamkniesz: **✕** zamyka jedno, **Zamknij wszystkie** — wszystkie, a kliknięcie w treść przestraja radio i też zamyka. Kliknięcie obok niczego nie zamyka. W telefonie powiadomienie na stronie zamyka się dotknięciem. O tym samym znaku program powiadamia raz od uruchomienia, także na innym paśmie; po ponownym uruchomieniu programu — znowu raz. Inna stacja z tego samego kraju też da powiadomienie, ale nie częściej niż co 10 minut.
+**Od wersji 3.7.2** powiadomienie czeka, aż je zamkniesz: **✕** zamyka jedno, **Zamknij wszystkie** — wszystkie, a kliknięcie w treść przestraja radio i też zamyka. Kliknięcie obok niczego nie zamyka. W telefonie powiadomienie na stronie zamyka się dotknięciem. O tym samym znaku program powiadamia raz od uruchomienia, także na innym paśmie; po ponownym uruchomieniu programu — znowu raz. Inna stacja z tego samego kraju też da powiadomienie, ale nie częściej niż co 10 minut.
 
 **Nie działa? Sprawdź:** nie ma powiadomień — włączone źródło w zakładce DX, 🔔 przy kraju albo „wszystkie brakujące”, właściwa emisja (Fonia / CW / Cyfrowe); w Windows wystarczy, że okno programu jest otwarte; kraj zrobiony, a program go nie zalicza — wczytaj log jeszcze raz; w telefonie cisza — zezwól aplikacji na powiadomienia.
 
@@ -1064,7 +1064,7 @@ Przycisk **🌍 Kula DX** (góra zakładki DX) otwiera osobne okno z kulą ziems
 - Położenie stacji oznaczone **≈** jest przybliżone (środek kraju albo okręgu wywoławczego), gdy serwis nie podał dokładnego. Lokator z Twojego logu albo z QRZ / HamQTH ma pierwszeństwo przed domowym QTH z serwisu spotów.
 - **Nie działa? Sprawdź:** okno się nie otwiera — Chrome mógł zablokować wyskakujące okno (zezwól przy pasku adresu); kula pusta — włącz źródła w zakładce DX i poczekaj kilka minut; brak doradcy — wpisz lokator; obraz się zacina — **Jakość obrazu → oszczędna**; czarny ekran — karta graficzna nie obsługuje WebGL2.
 
-### 13.10 Kula LOG – Twoje łączności na kuli ziemskiej (od następnej wersji po 3.7.0)
+### 13.10 Kula LOG – Twoje łączności na kuli ziemskiej (od wersji 3.7.2)
 
 Przycisk **🌍 Kula LOG** (zakładka LOG, obok wyboru pasma i emisji) otwiera osobne okno z Ziemią i wszystkimi łącznościami z Twojego logu.
 
@@ -1076,7 +1076,7 @@ Przycisk **🌍 Kula LOG** (zakładka LOG, obok wyboru pasma i emisji) otwiera o
 - **⏺ Zapisz film:** to samo odtwarzanie zapisane do pliku MP4 w pobranych plikach, na przykład na swoją stronę albo do mediów społecznościowych. Możesz wybrać format poziomy, kwadratowy albo pionowy. Program liczy film klatka po klatce, więc jest płynny także wtedy, gdy komputer jest wolny; wtedy po prostu trwa to dłużej. **Zapis mocno obciąża komputer, czasem przez kilkanaście minut:** widmo i dźwięk mogą się wtedy przycinać, więc nie zapisuj filmu w trakcie pracy na radiu. Dwie minuty filmu to około 150 MB. Chcesz wysłać film Messengerem albo innym komunikatorem? Ustaw **Wielkość filmu → do 25 MB**: obraz jest wtedy trochę mniejszy i słabszy, ale plik lekki. Film pokazuje tylko te łączności, które wybrałeś (pasma, okres, emisja).
 - **Nie działa? Sprawdź:** nie ma łuków, a przyciski na dole są szare — wpisz swój lokator (Ustawienia → Stacja i QRZ); brak nowej łączności — pojawia się do 15 sekund po zapisaniu; film się nie zapisuje — użyj Chrome albo Edge na komputerze przy radiu; obraz się zacina — **Jakość obrazu → oszczędna**.
 
-### 13.11 Karta QSL z kulą ziemską (od następnej wersji po 3.7.0)
+### 13.11 Karta QSL z kulą ziemską (od wersji 3.7.2)
 
 Z każdej łączności w logu zrobisz gotową kartę QSL: Ziemia z narysowaną drogą między Tobą a korespondentem i wszystkie dane łączności. Możesz ją wydrukować albo wysłać.
 
@@ -1130,7 +1130,7 @@ Karta powstaje na Twoim komputerze. Program sam nikomu jej nie wysyła; adresu e
 
 ---
 
-### 14.1 Wysyłanie logu do LoTW, eQSL i Club Log (od następnej wersji po 3.7.0)
+### 14.1 Wysyłanie logu do LoTW, eQSL i Club Log (od wersji 3.7.2)
 
 **Co to jest?** To trzy strony, na których krótkofalowcy potwierdzają łączności i liczą kraje. Gdy Ty i Twój korespondent wyślecie tę samą łączność, serwis ją potwierdzi. Nie musisz używać żadnego z nich. Możesz włączyć jeden, dwa albo wszystkie — działają obok siebie i obok QRZ.
 
@@ -1246,7 +1246,7 @@ LoTW przyjmuje tylko łączności „podpisane” elektronicznie. Podpisuje je b
 
 Gdy hasło, klucz albo certyfikat są złe, program przestaje wysyłać sam. Popraw dane i kliknij **Zapisz**, a zacznie od nowa.
 
-### 14.2 Własna baza lokatorów (od następnej wersji po 3.7.0)
+### 14.2 Własna baza lokatorów (od wersji 3.7.2)
 
 **Lokator** to krótki zapis miejsca na Ziemi, np. `JO90MT`. Dzięki niemu program zna odległość, kierunek anteny i miejsce stacji na kuli.
 
@@ -1455,7 +1455,7 @@ Tylko gdy jednocześnie: nadawanie z programu jest włączone, **Auto TX** włą
 - Bezpieczniki pojedynczego nadawania nie zmieniają się: limit czasu, SWR, zgoda, **Stop TX**. Wyłączenie Auto TX albo modułu kończy nadawanie.
 
 #### 17.2.5 Wskazówki
-- Poziom **ALC** przy FT8 nie powinien przekraczać połowy — za mocny sygnał z komputera może się zniekształcać. **Od wersji 3.7** zmniejszasz go suwakiem **Poziom nadawania** pod przyciskiem **Stop TX** (wspólny dla FT8, FT4, PSK31, RTTY i SSTV; mikrofonu nie zmienia). Gdy ALC przekracza połowę, program pokazuje komunikat, a z włączonym **AUTO** sam ścisza sygnał przy nadawaniu; sam nigdy nie podgłaśnia. Ściszony poziom zostaje, także w przerwach między nadawaniami, aż do wyłączenia modułu. Od następnej wersji po 3.7.0 obok **AUTO** jest pole **max ALC** (10–95%, domyślnie 50): wpisz, do ilu procent ALC może dojść (gdy moc spada za bardzo, wpisz więcej, np. 80, i podnieś suwak); AUTO i komunikat działają dopiero powyżej tej wartości. W profilu Hamlib działa to tylko z radiem, które podaje ALC przez Hamlib: przy nadawaniu miernik **ALC** w programie musi się ruszać. **PROC LEVEL** trzymaj nisko (program ustawia go sam na najniższy poziom na czas pracy modułu). Po zamknięciu lub zmianie modułu poziom wraca do 100%. W starszych wersjach zmniejsz poziom modulacji USB w radiu (FT-710 USB MOD GAIN, IC-7300 USB MOD Level) albo moc.
+- Poziom **ALC** przy FT8 nie powinien przekraczać połowy — za mocny sygnał z komputera może się zniekształcać. **Od wersji 3.7** zmniejszasz go suwakiem **Poziom nadawania** pod przyciskiem **Stop TX** (wspólny dla FT8, FT4, PSK31, RTTY i SSTV; mikrofonu nie zmienia). Gdy ALC przekracza połowę, program pokazuje komunikat, a z włączonym **AUTO** sam ścisza sygnał przy nadawaniu; sam nigdy nie podgłaśnia. Ściszony poziom zostaje, także w przerwach między nadawaniami, aż do wyłączenia modułu. Od wersji 3.7.2 obok **AUTO** jest pole **max ALC** (10–95%, domyślnie 50): wpisz, do ilu procent ALC może dojść (gdy moc spada za bardzo, wpisz więcej, np. 80, i podnieś suwak); AUTO i komunikat działają dopiero powyżej tej wartości. W profilu Hamlib działa to tylko z radiem, które podaje ALC przez Hamlib: przy nadawaniu miernik **ALC** w programie musi się ruszać. **PROC LEVEL** trzymaj nisko (program ustawia go sam na najniższy poziom na czas pracy modułu). Po zamknięciu lub zmianie modułu poziom wraca do 100%. W starszych wersjach zmniejsz poziom modulacji USB w radiu (FT-710 USB MOD GAIN, IC-7300 USB MOD Level) albo moc.
 - Wywołuj stacje z dobrym SNR. Nadawaj na wolnej częstotliwości.
 - **Dwie rundy dekodowania (3.2):** po pierwszym przejściu program „odejmuje” odebrane stacje z nagrania okresu i szuka jeszcze raz — wtedy wychodzą słabe stacje schowane obok mocnych. W testach na 77 nagraniach: o ok. 13% więcej dekodów (ok. 70% tego, co dekoduje WSJT-X), żadna wcześniej odbierana stacja nie zginęła, a dekodowanie mieści się w czasie przed Twoim nadawaniem.
 - **Raport SNR** (3.2) liczony jak w WSJT-X — także mocne stacje dostają prawdziwy raport (dawniej wszystkie silne miały ok. −08).
@@ -1710,7 +1710,7 @@ Wszystkie zmiany zapisują się **na stałe** (plik `sTRXdr.json` w `%APPDATA%\s
 - **Watchdog operatora FT8 (min)** — ⚙ Ustawienia → **CW / FT8 / PSK31 / SSTV conf** (17.2.4).
 - **Sweep S-metrem** — przyciski nad widmem, okienko ustawień, w telefonie zakładka SWEEP (12.3).
 
-### 20.4 Ostrzeżenie o burzy (od następnej wersji po 3.7.0)
+### 20.4 Ostrzeżenie o burzy (od wersji 3.7.2)
 
 Gdy prognoza mówi, że w ciągu 2 godzin w Twojej okolicy może być burza, u góry okna (i na stronie w telefonie) pojawia się „⚡ Możliwa burza w okolicy ok. 16:30”. Godzina jest lokalna, z zegara komputera. Okienko stoi, aż zamkniesz je przyciskiem **✕**. Jedna burza to jedno powiadomienie.
 
@@ -1764,7 +1764,7 @@ Prognozę daje serwis Open-Meteo.com, pytany co 15 minut. Dostaje położenie z 
 
 Skróty nie działają, gdy kursor stoi w polu tekstowym — kliknij puste miejsce w oknie. Klawisz PTT możesz zmienić, a działanie PTT podczas pisania włączyć w ⚙ Ustawienia → **PTT i skróty**.
 
-**Własne skróty (od następnej wersji po 3.7.0).** W ⚙ Ustawienia → **PTT i skróty** jest tabela **Skróty do zmiany**: pasma, emisje, SPLIT, A⇄B, NB, DNR, AMP, ATT, AGC, WIDTH, głośność radia, widmo, moduły, zakładki oraz poziom nadawania emisji cyfrowych, AUTO i **max ALC**.
+**Własne skróty (od wersji 3.7.2).** W ⚙ Ustawienia → **PTT i skróty** jest tabela **Skróty do zmiany**: pasma, emisje, SPLIT, A⇄B, NB, DNR, AMP, ATT, AGC, WIDTH, głośność radia, widmo, moduły, zakładki oraz poziom nadawania emisji cyfrowych, AUTO i **max ALC**.
 
 1. Kliknij pole obok funkcji. Pojawi się napis „Naciśnij klawisz…”.
 2. Naciśnij klawisz, sam albo z **Shift** lub **Alt**. **Esc** = rezygnacja.
