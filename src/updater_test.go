@@ -76,6 +76,8 @@ func newUpdFixSum(t *testing.T, ver string, trusted bool, sum string) *updFix {
 			http.NotFound(w, r)
 		}
 	}))
+	oldHit := hitURL
+	hitURL = f.srv.URL + "/hit" // testy nie dobijają do prawdziwego licznika (fixhit.go)
 	oldURL, oldTr, oldSh, oldL, oldE, oldD := updateManifestURL, updTrusted, updShutdown, updLaunch, exitFunc, updExitDelay
 	updateManifestURL = f.srv.URL + "/latest.json"
 	updTrusted = func(u string) bool { return trusted && strings.HasPrefix(u, f.srv.URL) }
@@ -88,6 +90,7 @@ func newUpdFixSum(t *testing.T, ver string, trusted bool, sum string) *updFix {
 	updState.Unlock()
 	t.Cleanup(func() {
 		f.srv.Close()
+		hitURL = oldHit
 		updateManifestURL, updTrusted, updShutdown, updLaunch, exitFunc, updExitDelay = oldURL, oldTr, oldSh, oldL, oldE, oldD
 	})
 	return f

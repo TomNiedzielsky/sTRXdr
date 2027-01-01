@@ -82,3 +82,11 @@ test("powody odinstalowania: liczone osobno, bez wpływu na wejścia i pobrania"
   assert.deepEqual(w.byeVer, [["3.5.0", 2], ["3.4.1", 1]])
   assert.deepEqual([w.visitsDaily.at(-1), w.dlDaily.at(-1), hourly(web, days, new Date("2026-12-27T12:00:00Z")).all.visits[11]], [0, 0, 0])
 })
+
+test("wersja z poprawkami: kroki po kolei, wersje, pobrania ze strony nie wchodzą do „Pobierz”", () => {
+  const k = (f: string, i: number) => `web/2027-01-02/fix/${f}/PL/h10-${i}`
+  const w = summarize([], ["klik~4.0.1", "klik~4.0.1", "jest~4.0.1", "ok~4.0.1", "strona~win"].map(k), ["2027-01-02"]).web
+  assert.deepEqual(w.fixSteps, [["klik", 2], ["jest", 1], ["tak", 0], ["ok", 1]])
+  assert.deepEqual([w.fixVer, w.fixSite, w.dlDaily], [[["4.0.1", 1]], [["win", 1]], [0]])
+  assert.deepEqual(summarize([], [], ["2027-01-02"]).web.fixSteps, [])
+})

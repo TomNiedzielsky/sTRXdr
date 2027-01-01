@@ -1,6 +1,6 @@
 // zestawienie.mts: liczenie statystyk dla prywatnej strony (strona/staty/) z listy kluczy Netlify Blobs.
 // Wejście: klucze „app/…” i „web/…” z ostatnich dni (lib/staty.mts). Wyjście: gotowe liczby do tabel i wykresów.
-import { PDF, parseAppKey, parseHitKey } from "./staty.mts"
+import { FIX, PDF, parseAppKey, parseHitKey } from "./staty.mts"
 
 type Count = [string, number][]
 
@@ -30,6 +30,8 @@ export function summarize(appKeys: string[], webKeys: string[], days: string[]) 
   const pdfs = hits.filter((h) => h.kind === "dl" && h.file === PDF) // instrukcje
   const coffee = hits.filter((h) => h.kind === "coffee")
   const bye = hits.filter((h) => h.kind === "bye").map((h) => h.file.split("~")) // [powód, wersja]
+  const fix = hits.filter((h) => h.kind === "fix").map((h) => h.file.split("~")) // [krok, wersja albo plik]
+  const fixOf = (step: string) => fix.filter((f) => f[0] === step)
 
   return {
     days,
@@ -56,6 +58,9 @@ export function summarize(appKeys: string[], webKeys: string[], days: string[]) 
       coffeeCountry: tally(coffee.map((h) => h.country)),
       byeWhy: tally(bye.map((b) => b[0])),
       byeVer: tally(bye.map((b) => b[1])),
+      fixSteps: fix.length ? FIX.slice(0, 4).map((k) => [k, fixOf(k).length] as [string, number]) : [], // zawsze w kolejności kroków
+      fixVer: tally(fixOf("ok").map((f) => f[1])),
+      fixSite: tally(fixOf("strona").map((f) => f[1])),
     },
   }
 }

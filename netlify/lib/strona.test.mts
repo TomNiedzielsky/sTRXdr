@@ -74,7 +74,8 @@ test("klik w kawę i „Pobierz” wysyła zgłoszenie do licznika", () => {
   const a = (href: string, kawa: boolean) => ({ target: { closest: () => ({ getAttribute: () => href, hasAttribute: () => kawa }) } })
   click(a("https://buymeacoffee.com/strxdr", true))
   click(a("https://x/sTRXdr-3.3.5-setup.exe", false))
-  assert.deepEqual(sent, ["visit:", "coffee:strona", "dl:win"])
+  click(a("https://x/releases/download/fixes/sTRXdr-fixes-macOS.zip", false))
+  assert.deepEqual(sent, ["visit:", "coffee:strona", "dl:win", "fix:strona:mac"])
 })
 
 // Sekcja „Inne narzędzia” (prośba Tomka 22.12.2026): wszystkie krótkofalarskie strony SQ9TN z Netlify + link w menu

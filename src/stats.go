@@ -93,6 +93,7 @@ func statsApply(s StatsSet) {
 func statsLoop() {
 	time.Sleep(3 * time.Minute)
 	for {
+		fixInstalled() // fixhit.go
 		statsTick(time.Now())
 		time.Sleep(time.Hour)
 	}

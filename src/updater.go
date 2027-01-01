@@ -296,16 +296,21 @@ func handleUpdate(w http.ResponseWriter, r *http.Request) {
 		enc.Encode(updStatus())
 	case "check", "install":
 		updMu.Lock()
-		chk := updCheck
-		if r.URL.Query().Get("fix") == "1" {
+		chk, fix := updCheck, r.URL.Query().Get("fix") == "1"
+		if fix {
 			chk = updCheckFix // updfix.go
 		}
 		m, newer, err := chk()
 		updMu.Unlock()
+		if fix && op == "check" {
+			fixChecked(m, newer) // fixhit.go
+		}
 		out := updStatus()
 		out["newer"] = newer
 		if err == nil && newer && op == "install" {
-			err = updInstall(m)
+			if err = updInstall(m); err == nil && fix {
+				fixAgreed(m)
+			}
 			out = updStatus()
 			out["newer"] = true
 		}

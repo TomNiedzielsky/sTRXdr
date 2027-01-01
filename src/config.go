@@ -157,6 +157,7 @@ type StatsConf struct {
 	Err  string `json:"err,omitempty"`  // "crash" = poprzednie uruchomienie skończyło się awarią; czyszczone po wysyłce
 	ErrV string `json:"errv,omitempty"` // wersja programu, która padła (przy wysyłce może już działać nowsza)
 	Seen bool   `json:"seen,omitempty"` // jednorazowa informacja o statystykach została pokazana
+	Fix  string `json:"fix,omitempty"`  // wersja z poprawkami, na której pobranie użytkownik się zgodził (fixhit.go)
 }
 
 // ModeConfs: zestaw konfiguracji modułów jednego radia.

@@ -92,3 +92,11 @@ test("okno odinstalowania podaje adres pomocy po polsku i angielsku", () => {
     assert.match(nsh, new RegExp(`LangString WhyHelp \\$\\{LANG_${lang}\\} ".*\\$\\{WHYMAIL\\}`))
   assert.match(nsh, /NSD_CreateLink\} .*WhyHelp/)
 })
+
+// Wersja z poprawkami (1.01.2027): tylko znane kroki, numer wersji oczyszczony
+test("fix: krok i wersja w kluczu", () => {
+  const now = new Date("2027-01-02T10:00:00Z")
+  assert.equal(hitKey("fix", "ok", "PL", now, "r", "4.0.1"), "web/2027-01-02/fix/ok~4.0.1/PL/h10-r")
+  assert.equal(hitKey("fix", "cokolwiek", "PL", now, "r", "4.0.1"), null)
+  assert.equal(parseHitKey(hitKey("fix", "klik", "PL", now, "r", "../a~b/c")!).country, "PL")
+})

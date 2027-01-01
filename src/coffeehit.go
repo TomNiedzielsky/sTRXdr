@@ -17,16 +17,21 @@ func coffeeHit(place string) bool {
 	default:
 		return false
 	}
+	return sendHit(hitURL, "coffee:"+place)
+}
+
+// sendHit: jedno anonimowe zgłoszenie do licznika strony (kawa, wersja z poprawkami: fixhit.go); wyłącznik statystyk blokuje.
+func sendHit(url, body string) bool {
 	if getConfig().Stats.Off {
 		return false
 	}
-	resp, err := statsCl.Post(hitURL, "text/plain", strings.NewReader("coffee:"+place))
+	resp, err := statsCl.Post(url, "text/plain", strings.NewReader(body))
 	if err != nil {
 		return false
 	}
 	resp.Body.Close()
 	if resp.StatusCode/100 != 2 {
-		log.Printf("licznik kawy: HTTP %d", resp.StatusCode)
+		log.Printf("licznik strony (%s): HTTP %d", body, resp.StatusCode)
 		return false
 	}
 	return true

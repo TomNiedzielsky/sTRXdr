@@ -51,6 +51,10 @@ export const COFFEE = ["strona", "okno", "program", "telefon"]
 // Powód odinstalowania w Windows (26.12.2026): dobrowolny wybór w instalator/powod.nsh, zapis „powód~wersja”.
 export const BYE = ["crash", "radio", "connect", "hard", "slow", "missing", "app", "tried", "reinstall", "other"]
 
+// Wersja z poprawkami (1.01.2027): kroki w programie (src/fixhit.go) – klik, jest, tak, ok – i „strona” = pobranie ze strony.
+// Zapis „krok~wersja”, dla strony „strona~plik”.
+export const FIX = ["klik", "jest", "tak", "ok", "strona"]
+
 // Źródło wejścia (19.12.2026): nazwa strony, z której ktoś przyszedł (document.referrer, sam host) → grupa.
 // „direct” = brak źródła (wpisany adres, zakładka, link z komunikatora/aplikacji, która go ukrywa); „-” = stara strona bez tej funkcji.
 const SRC: [RegExp, string][] = [
@@ -82,6 +86,7 @@ export function hitKey(kind: unknown, file: unknown, cc: unknown, now: Date, rnd
   if (kind === "dl" && FILES.includes(String(file))) return `web/${day(now)}/dl/${file}/${tail}`
   if (kind === "coffee" && COFFEE.includes(String(file))) return `web/${day(now)}/coffee/${file}/${tail}`
   if (kind === "bye" && BYE.includes(String(file))) return `web/${day(now)}/bye/${file}~${clean(ver, 16) || "-"}/${tail}`
+  if (kind === "fix" && FIX.includes(String(file))) return `web/${day(now)}/fix/${file}~${clean(ver, 16) || "-"}/${tail}`
   return null
 }
 
