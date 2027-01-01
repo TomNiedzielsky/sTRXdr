@@ -331,13 +331,17 @@ func (c *Cat) readBackground(cmds []string, timeout time.Duration) map[string]st
 	return c.waitAns(cmds, start, timeout)
 }
 
-// hamlibFresh (pod c.mu): emisja i moc odczytane po start. W Hamlib to prawie wszystko, co czytamy, więc bez tego
+// hlCache: rigctld przez 500 ms podaje częstotliwość z pamięci zamiast z radia, więc po ruchu gałką bierzemy dopiero późniejszą odpowiedź.
+const hlCache = 600 * time.Millisecond
+
+// hamlibFresh (pod c.mu): emisja, częstotliwość i moc odczytane po start. W Hamlib to prawie wszystko, co czytamy, więc bez tego
 // ReadNow wracał od razu ze starym stanem; pozostałe radia mają w liście odczyty z ans, które czekają na swoją kolej.
 func (c *Cat) hamlibFresh(cmds []string, start time.Time) bool {
 	if c.drv == nil || c.drv.ID() != "hamlib" {
 		return true
 	}
 	return !(slices.Contains(cmds, "MD0;") && c.mdAt.Before(start)) &&
+		!(slices.Contains(cmds, "FA;") && c.faAt.Before(start.Add(hlCache))) &&
 		!(slices.Contains(cmds, "PC;") && c.drv.Supports("PC;") && c.pcAt.Before(start))
 }
 

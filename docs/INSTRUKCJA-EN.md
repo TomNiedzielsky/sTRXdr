@@ -1175,7 +1175,7 @@ Non-ASCII letters in the body are replaced with Latin ones (Winlink uses ISO-885
 1. **MODES → FT4 → Enable module**. The program remembers the radio settings, sets the radio up as for FT8 (the same **FT8 settings**: DATA-U, modulation from USB, PROC off, power from the module settings) and **retunes the radio to the FT4 frequency of the current band**: **3.575 · 7.0475 · 10.140 · 14.080 · 18.104 · 21.140 · 24.919 · 28.180 · 50.318 MHz** (on 160 and 60 m the radio stays on its frequency).
 2. The FT4 panel looks and works like FT8 (17.2): decode list, small waterfall, **CQ**, **Auto TX**, **Next**, **Back to CQ**, **Stop TX**, TX Hz, even / odd period, macros. The same safeguards: transmit consent, NTP, DATA mode, the transmission and operator-presence watchdogs.
 3. The QSO is logged with mode **FT4** (in the ADIF file as MFSK / FT4, as the standard requires).
-4. **Disable module** — the radio returns to its settings and frequency from before FT4. If it was within 3 kHz of the FT4 (or FT8) frequency, it stays on that frequency. Switching FT8 (or another module) on while FT4 is on first switches FT4 off.
+4. **Disable module** — the radio returns to its settings and frequency from before FT4. Switching FT8 (or another module) on while FT4 is on first switches FT4 off.
 
 FT8 and FT4 share one panel — the tab you select decides which module the **Enable module** button starts.
 

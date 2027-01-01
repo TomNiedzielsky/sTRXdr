@@ -119,6 +119,32 @@ func TestHamlibMicTXMeters(t *testing.T) {
 	}
 }
 
+// Operator odstroił się o 800 Hz do skrzynki, wrócił gałką i od razu włączył FT8: program widzi jeszcze 14.074.800. Ma zapamiętać
+// to, gdzie radio stoi naprawdę – inaczej wyłączenie modułu przesuwa je o 800 Hz (Leszek 31.12, FT-991A).
+func TestFT8EnterRemembersRealFreq(t *testing.T) {
+	m := newMockRig(14074800)
+	useRadio(t, "hamlib", HamlibConf{Mode: "external", Host: "127.0.0.1", TCPPort: mockListen(t, m)})
+	if err := cat.ConnectHamlib(getConfig().Radio.Hamlib); err != nil {
+		t.Fatal(err)
+	}
+	defer cat.Disconnect()
+	hlWait(t, "odczyt FA", 3*time.Second, func() bool { return cat.State().FA == 14074800 })
+	m.mu.Lock()
+	m.freq = 14074000 // gałka
+	m.mu.Unlock()
+	if err := ModeEnter("ft8"); err != nil {
+		t.Fatal(err)
+	}
+	saved := getConfig().Modes.Saved["FA"]
+	ModeExit()
+	if saved != "FA014074000" {
+		t.Errorf("zapamiętano %q", saved)
+	}
+	if hz, _, _, _ := m.get(); hz != 14074000 {
+		t.Errorf("po wyłączeniu modułu radio na %d", hz)
+	}
+}
+
 // Gałka ruszona tuż przed włączeniem FT8: program widzi jeszcze 14.074.000, a radio stoi na 14.074.800 (Leszek 31.12).
 func TestFT8EnterSendsFreqAlways(t *testing.T) {
 	m := newMockRig(14074000)

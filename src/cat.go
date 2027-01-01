@@ -101,6 +101,7 @@ type Cat struct {
 	setAt    map[string]time.Time // 1.1.0: kiedy program ostatnio USTAWIŁ dany parametr (stary odczyt nie cofa nowej wartości)
 	mdAt     time.Time            // ostatni odczyt MD0 (IF nie nadpisuje innego trybu)
 	pcAt     time.Time            // ostatni odczyt mocy (PC)
+	faAt     time.Time            // ostatnia odpowiedź FA
 	drv      Driver               // sTRXdr: sterownik wybranego radia (radio.go)
 	swrN     int                  // 2.2.0 (E5): liczba odczytów RM6 (świeżość pomiaru w sweepie SWR)
 	userGen  uint64               // 3.0.3: licznik strojeń programu/użytkownika (sweep S-metrem nie nadpisuje nowej częstotliwości)
@@ -855,6 +856,7 @@ func (c *Cat) handle(s string) {
 	c.st.Err = ""
 	switch {
 	case strings.HasPrefix(s, "FA") && len(s) == 11:
+		c.faAt = time.Now()
 		if v, err := strconv.ParseUint(s[2:], 10, 32); err == nil && c.pending == 0 && time.Since(c.tuneAt) > 250*time.Millisecond {
 			if c.st.FA != 0 && c.st.FA != uint32(v) {
 				c.faMoved = time.Now()

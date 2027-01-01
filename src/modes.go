@@ -310,6 +310,9 @@ func ModeEnter(mode string) error {
 		if len(saved) == 0 {
 			return errors.New("radio nie odpowiada – nie zmieniam ustawień")
 		}
+		if curDriver().ID() == "hamlib" { // częstotliwość sprzed ReadNow bywa nieaktualna po ruchu gałką (Leszek: powrót o 800 Hz dalej)
+			at = currentFA()
+		}
 		putFA(saved, at)
 		keepRealPL(saved)
 		setConfig(func(c *Config) { c.Modes.Active, c.Modes.Saved = mode, saved })
@@ -394,22 +397,11 @@ func exitFA(saved map[string]string, now uint32) map[string]string {
 	return out
 }
 
-// nearFA: częstotliwość sprzed FT8/FT4 najwyżej 3 kHz od obecnej = użytkownik już był na FT8, tylko odstrojony (np. do strojenia
-// skrzynki). Powrót tam przy każdym wyłączeniu wyglądał jak samoczynne przesunięcie o 800 Hz (Leszek 31.12, FT-991A).
-func nearFA(fa string, now uint32) bool {
-	was, err := strconv.ParseInt(strings.TrimPrefix(strings.TrimSuffix(fa, ";"), "FA"), 10, 64)
-	d := was - int64(now)
-	return err == nil && d >= -3000 && d <= 3000
-}
-
 // exitSaved: ustawienia do przywrócenia przy wyjściu z modułu. FM 10 m zawsze zmienia QRG (operator ustawia przemiennik),
 // więc FA sprzed modułu wraca zawsze; pozostałe moduły – jak exitFA (QRG wraca tylko po QSY z bandplanu).
 func exitSaved(mode string, saved map[string]string, now uint32) map[string]string {
 	if mode != "fm" {
 		out := exitFA(saved, now)
-		if isFTMode(mode) && nearFA(out["FA"], now) {
-			delete(out, "FA")
-		}
 		if _, back := out["FA"]; !back { // radio zostaje tam, gdzie stoi – wstęga SSB ma pasować do tego pasma
 			out["MD0"] = ssbForBand(out["MD0"], saved["FA"], now)
 			if out["MD0"] == "" {

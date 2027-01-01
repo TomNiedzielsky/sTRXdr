@@ -25,7 +25,7 @@ Nic (wydania jeszcze nie założono).
 - Płynny znacznik VFO w FIX i pasmo filtra na wodospadzie (Jerzy IC-7610, Bogdan IC-7300)
 
 **C. Zrobione po 3.6.6, nie ma w żadnym instalatorze – wejdzie do następnej wersji**
-- FT8/FT4 nie wraca na częstotliwość przesuniętą o kilkaset Hz (Leszek)
+- FT8/FT4 przez Hamlib: po odstrojeniu do skrzynki i powrocie gałką program zapamiętuje prawdziwą częstotliwość i nie przesuwa jej o 800 Hz; przy włączaniu zawsze ją wysyła (Leszek)
 - FT-991A przez Hamlib: AUTO nie ściszało, bo ALC w programie dochodziło tylko do 27% (Leszek)
 - Powiększone okno logu (i innych zakładek) nie wskakuje z powrotem do programu przy przesuwaniu (Jeff)
 - Opcja „Ostry wodospad (bez wygładzania)”, Ustawienia → Wygląd, domyślnie wył. (pomysł Tomka po uwadze Jerzego)
