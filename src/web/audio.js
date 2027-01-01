@@ -223,7 +223,7 @@ class S710Host {
   async stopTX() { if (!this.tx) return; const t = this.tx; this.tx = null; try { t.sink && t.sink.close(); t.micStream && t.micStream.getTracks().forEach(x => x.stop()); await t.ctx.close(); } catch (e) { } this.state.tx = "off"; }
   setTxParams(p) { if (!this.tx) return; const t = this.tx, now = t.ctx.currentTime;
     if (p.micGain != null) t.micGain.gain.setTargetAtTime(Math.pow(10, p.micGain / 20), now, 0.02);
-    if (p.digLvl != null) t.digVol.gain.setTargetAtTime(digGain(p.digLvl), now, 0.02);
+    if (p.digLvl != null) t.digVol.gain.setTargetAtTime(digGain(p.digLvl), now, p.digSoft ? 0.25 : 0.02); // digSoft: AUTO ścisza łagodnie
     if (p.txHP) t.hp.frequency.value = p.txHP; if (p.txLP) t.lp.frequency.value = p.txLP;
     if (p.txComp != null) { t.comp.threshold.value = p.txComp ? -24 : 0; t.comp.ratio.value = p.txComp ? 4 : 1; } }
   micMeter(on) { if (this.tx && this.tx.cap) this.tx.cap.port.postMessage({ t: "on", v: false }); this._micMeter = on; }

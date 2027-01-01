@@ -39,6 +39,7 @@ Nic (wydania jeszcze nie założono).
 - Ostrzeżenie o możliwej burzy w okolicy lokatora z prognozy Open-Meteo, domyślnie włączone (Tomek 1.01.2027); sprawdzone z prawdziwą prognozą
 - Pole „max ALC” przy AUTO w „Poziom nadawania” (Tomek 1.01.2027)
 - Własne skróty klawiszowe w Ustawienia → PTT i skróty, także do „max ALC” (Tomek 1.01.2027)
+- AUTO przy ALC ścisza płynnie, małymi krokami (Tomek 1.01.2027)
 
 ## Tabela
 | Numer | Data | Systemy | Dla kogo | Co nowego | Potwierdzone | Weszło do |

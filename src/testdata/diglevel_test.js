@@ -6,8 +6,8 @@ const assert = require("assert"), fs = require("fs"), path = require("path"), vm
 const web = f => fs.readFileSync(path.join(__dirname, "../web", f), "utf8");
 assert.match(web("panel.js"), /const PD=\{[^\n]*digLvl:100,/, "domyślnie pełny poziom");
 assert.match(web("panel.js"), /startTX\(\{outDev,micDev,micGain:P\.micGain,digLvl:P\.digLvl,/, "poziom przy otwieraniu toru");
-const html = web("index.html"), rows = {}, sent = [], toasts = []; let saved = 0;
-const c = { T: { pl: {}, en: {} }, P: { digLvl: 40 }, save: () => saved++, host: { tx: {}, setTxParams: p => sent.push(p.digLvl) }, setTimeout() { }, window: {}, v1: { active: "ft8" }, lx: k => c.T.pl[k] || { emTab: "EMISJE", halt: "Stop TX" }[k],
+const html = web("index.html"), rows = {}, sent = [], soft = [], toasts = []; let saved = 0;
+const c = { T: { pl: {}, en: {} }, P: { digLvl: 40 }, save: () => saved++, host: { tx: {}, setTxParams: p => { sent.push(p.digLvl); soft.push(!!p.digSoft); } }, setTimeout() { }, window: {}, v1: { active: "ft8" }, lx: k => c.T.pl[k] || { emTab: "EMISJE", halt: "Stop TX" }[k],
   $: id => { if (id === "toast") return { appendChild: d => toasts.push(d.textContent) }; assert.ok(html.includes(`id="${id}"`), "brak przycisku " + id); return { closest: () => ({ after: d => rows[id] = d }) }; },
   document: { createElement: () => { const i = {}, b = {}, m = {}, a = { classList: { toggle: (k, v) => a.on = v } }; return { i, b, a, m, querySelector: q => ({ input: i, b, button: a, "input[type=number]": m })[q] }; } } };
 vm.runInNewContext(web("diglevel.js"), c);
@@ -38,9 +38,11 @@ assert.match(web("panel.js"), /digAuto:false/, "AUTO domyślnie wyłączone");
 R[0].i.value = "100"; R[0].i.oninput(); R[2].a.onclick();
 assert.ok(R.every(r => r.a.on === true), "AUTO świeci wszędzie");
 const alcOf = l => Math.min(255, l * 5); // udawane radio: ALC schodzi do połowy przy ok. 25%
-let last = 100, steps = 0; for (let i = 0; i < 60; i++) { st(alcOf(c.P.digLvl)); assert.ok(c.P.digLvl <= last, "tylko w dół"); if (c.P.digLvl < last) steps++; last = c.P.digLvl; }
-assert.ok(alcOf(last) <= 127 && last >= 18 && steps <= 8, `AUTO: ${last}% po ${steps} krokach`);
+let last = 100, steps = 0; soft.length = 0; for (let i = 0; i < 60; i++) { st(alcOf(c.P.digLvl)); assert.ok(c.P.digLvl <= last, "tylko w dół"); assert.ok(c.P.digLvl >= Math.floor(last * .85), "płynnie, bez skoków"); if (c.P.digLvl < last) steps++; last = c.P.digLvl; }
+assert.ok(alcOf(last) <= 127 && last >= 18 && steps <= 16, `AUTO: ${last}% po ${steps} krokach`);
+assert.ok(soft.length === steps && soft.every(x => x), "AUTO: łagodne przejście dźwięku");
 run(40, 0); assert.strictEqual(c.P.digLvl, last, "przy niskim ALC nie podgłaśnia");
+run(40, 0, { rig: { tx: 0 }, ptt: { on: false } }); run(9, 100); assert.strictEqual(c.P.digLvl, last, "przerwa w nadawaniu (ALC 0) i następne nadawanie: poziom ten sam");
 assert.strictEqual(sent[sent.length - 1], last, "poziom idzie do toru TX"); assert.strictEqual(toasts.length, 3, "bez komunikatu");
 run(9, 255, { ptt: { kind: "local" } }); assert.strictEqual(c.P.digLvl, last, "mikrofon nie rusza poziomu");
 run(200, 255); assert.ok(c.P.digLvl === 1 && toasts.length === 4, "gdy niżej się nie da: komunikat");
