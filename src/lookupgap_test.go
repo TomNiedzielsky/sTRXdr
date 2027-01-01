@@ -2,6 +2,7 @@
 package main
 
 import (
+	"encoding/json"
 	"io"
 	"net/http"
 	"strings"
@@ -33,7 +34,7 @@ func TestLookupGapsFromHamQTH(t *testing.T) {
 		case strings.Contains(r.URL.Host, "qrz") && q.Get("callsign") == "":
 			b = `<QRZDatabase><Session><Key>k</Key></Session></QRZDatabase>`
 		case strings.Contains(r.URL.Host, "qrz"):
-			b = `<QRZDatabase><Callsign><call>SP9AGB</call><fname>Arkadiusz</fname><addr2>Blachownia</addr2><country>Poland</country>` + qrzGrid + `</Callsign><Session><Key>k</Key><Message>A subscription is required to obtain the complete data.</Message></Session></QRZDatabase>`
+			b = `<QRZDatabase><Callsign><call>SP9AGB</call><fname>Arkadiusz</fname><addr2>Blachownia</addr2><country>Poland</country><email> sp9agb@example.org </email>` + qrzGrid + `</Callsign><Session><Key>k</Key><Message>A subscription is required to obtain the complete data.</Message></Session></QRZDatabase>`
 		case q.Get("callsign") == "":
 			b = `<HamQTH><session><session_id>1</session_id></session></HamQTH>`
 		default:
@@ -52,6 +53,12 @@ func TestLookupGapsFromHamQTH(t *testing.T) {
 	i := LookupCall("SP9AGB", true)
 	if i.Grid != "JO90LS" || i.Name != "Arkadiusz" || i.QTH != "Blachownia" || i.ITU != 28 || i.Source != "qrz" {
 		t.Fatalf("braki z HamQTH, reszta z QRZ: %+v", i)
+	}
+	if m := QSLMail("SP9AGB"); m != "sp9agb@example.org" {
+		t.Fatalf("adres do karty QSL: %q", m)
+	}
+	if b, _ := json.Marshal(i); strings.Contains(string(b), "example.org") {
+		t.Fatalf("adres nie może iść z resztą danych: %s", b)
 	}
 	set("") // bez konta HamQTH i bez internetu lokator daje własna baza (gridbase.go)
 	if i := LookupCall("SP9AGB", true); i.Grid != "JO90LS" {

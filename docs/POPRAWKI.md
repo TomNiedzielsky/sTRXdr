@@ -45,6 +45,8 @@ Nic (wydania jeszcze nie założono).
 - Mały film Kuli LOG zawsze poniżej 25 MB (Tomek 1.01.2027)
 - Wysyłanie logu do LoTW, eQSL i Club Log, ręcznie i samo (Tomek 1.01.2027; sprawdzi Bogdan na prawdziwych kontach)
 - Własna baza lokatorów na komputerze użytkownika (Tomek 1.01.2027; sprawdzi Bogdan)
+- Karta QSL z kulą ziemską z łączności w logu: PDF, zdjęcie, schowek (Tomek 1.01.2027); na karcie sprawdzone dane próbne, na PC Tomka nie
+- Kula DX i Kula LOG: usunięte cztery zbędne poziome kreski na mapie granic (71°, 69° i 65° N, 16° S) i dwie przy biegunie
 
 ## Tabela
 | Numer | Data | Systemy | Dla kogo | Co nowego | Potwierdzone | Weszło do |

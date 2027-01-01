@@ -13,6 +13,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/mail"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -164,6 +165,7 @@ type CallInfo struct {
 	Last    int64  `json:"last,omitempty"`   // ostatnie QSO (unix ms)
 	Bands   string `json:"bands,omitempty"`
 	Err     string `json:"err,omitempty"`
+	mail    string // adres e-mail z QRZ; tylko dla karty QSL (QSLMail), nie idzie z resztą danych ani do logu
 }
 
 var httpc = &http.Client{Timeout: 8 * time.Second}
@@ -193,6 +195,7 @@ type qrzXML struct {
 		Grid    string `xml:"grid"`
 		CQ      string `xml:"cqzone"`
 		ITU     string `xml:"ituzone"`
+		Email   string `xml:"email"`
 	} `xml:"Callsign"`
 }
 
@@ -282,7 +285,7 @@ func qrzLookup(call string) (*CallInfo, error) {
 			return nil, errors.New("QRZ: " + x.Session.Error)
 		}
 		ci := &CallInfo{Call: strings.ToUpper(x.Callsign.Call), Name: strings.TrimSpace(x.Callsign.FName + " " + x.Callsign.Name),
-			QTH: x.Callsign.Addr2, Grid: x.Callsign.Grid, Country: x.Callsign.Country, Source: "qrz"}
+			QTH: x.Callsign.Addr2, Grid: x.Callsign.Grid, Country: x.Callsign.Country, Source: "qrz", mail: x.Callsign.Email}
 		ci.CQ, _ = strconv.Atoi(x.Callsign.CQ)
 		ci.ITU, _ = strconv.Atoi(x.Callsign.ITU)
 		qrzDayInc()
@@ -366,6 +369,15 @@ func fillGaps(to *CallInfo, from CallInfo) {
 	if to.ITU == 0 {
 		to.ITU = from.ITU
 	}
+}
+
+// QSLMail: adres e-mail korespondenta z QRZ do wysłania karty QSL; "" gdy QRZ go nie podaje.
+func QSLMail(call string) string {
+	a, err := mail.ParseAddress(strings.TrimSpace(LookupCall(call, true).mail))
+	if err != nil {
+		return ""
+	}
+	return a.Address
 }
 
 // LookupCall: cty.dat + historia natychmiast; online (QRZ, potem HamQTH) gdy online=true.
@@ -461,7 +473,7 @@ func lookupCall(call string, online bool) CallInfo {
 	if c.ITU > 0 {
 		ci.ITU = c.ITU
 	}
-	ci.Source = c.Source
+	ci.Source, ci.mail = c.Source, c.mail
 	ci.Err = ""
 	return ci
 }

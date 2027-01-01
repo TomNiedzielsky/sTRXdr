@@ -1055,6 +1055,36 @@ The **🌍 Log globe** button (LOG tab, next to the band and mode selectors) ope
 - **⏺ Save a video:** the same playback saved to an MP4 file in your downloads, for example for your website or social media. You can choose landscape, square or portrait. The program renders the video frame by frame, so it is smooth even on a slow computer; it just takes longer. **Saving puts a heavy load on the computer, sometimes for over ten minutes:** the spectrum and audio may stutter, so do not save a video while operating the radio. Two minutes of video take about 150 MB. Want to send it through Messenger or another chat app? Set **Video size → up to 25 MB**: the picture is a bit smaller and weaker, but the file is light. The video shows only the contacts you selected (bands, period, mode).
 - **Not working? Check:** no arcs and the bottom buttons are grey — enter your locator (Settings → Station and QRZ); a new contact is missing — it appears within 15 seconds after saving; the video is not saved — use Chrome or Edge on the computer at the radio; the picture stutters — **Image quality → economy**.
 
+### 13.11 QSL card with the globe (from the next version after 3.7.0)
+
+Any contact in the log can become a ready QSL card: the Earth with the path between you and the other station, and all the details of the contact. Print it or send it.
+
+![QSL card](zrzuty/en-qsl.png)
+
+1. Open the **LOG** tab and click **🌍** next to the contact (beside ✎). The same button, **🌍 QSL card**, is in the contact editing window.
+2. The card draws itself within a few seconds. If you like, change the **Text on the card**; the program remembers it.
+3. Choose:
+   - **Save PDF** – a file for printing, in the size of a QSL card (14 × 9 cm);
+   - **Save picture** – a JPG file, for example for an e-mail;
+   - **Copy picture** – then press **Ctrl+V** in a messenger, an e-mail or on Facebook and the card is pasted;
+   - **✉ Send by e-mail** – a ready message to the other operator opens, with the address from QRZ. The card is already copied: click in the message text, press **Ctrl+V** and send.
+
+Files go to your **Downloads** folder, named for example `QSL-DL1ABC-2026-12-30-2140.pdf`.
+
+**What is on the card:** both callsigns, names, towns and locators, date and UTC time, band, frequency, mode, the report sent, distance and antenna heading. At the bottom your radio, antenna and power from **Settings → Station & QRZ** (empty fields are left out). Day and night on the globe are as they were at the time of the contact.
+
+**Something wrong? Check:**
+
+- **No path on the globe** – the program does not know one of the places. Enter your locator in **Settings → Station & QRZ**, and the other station's locator when editing the contact (**✎**).
+- **“~” next to the distance** – the other station has no locator, so the place is approximate, taken from the country. Enter the locator and open the card again.
+- **Wrong name, report or time** – correct the contact (**✎**, **Save**) and open the card again.
+- **The printer changes the size** – choose “Actual size” or “100%” in the print window.
+- **“The card could not be drawn: WebGL2”** – the graphics card or browser does not support 3D graphics; the same applies to the DX globe.
+- **There is no “Send by e-mail” button** – QRZ does not give the address of this station (many operators hide it), or your QRZ account is not entered in **Settings → Station & QRZ**. A free QRZ account may not receive addresses.
+- **Nothing opens after “Send by e-mail”** – no mail program is set in the system. Use **Copy picture** and paste the card in your web mail. If your mail does not accept Ctrl+V, save the PDF or picture and drag the file into the message.
+
+The card is made on your computer. The program does not send it by itself and does not store the e-mail address in the log.
+
 ---
 
 ## 14. Log at the bottom, station data, export

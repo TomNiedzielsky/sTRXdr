@@ -187,12 +187,12 @@ input.dupe{border-color:var(--red)!important;color:var(--red)}
 .lrow .ldt{display:flex;flex-direction:column;line-height:1.1;white-space:nowrap}.lrow .ldt small{font-size:9.5px;opacity:.7}
 .lgdupw{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:20px}.lgdupw .seg button{font-size:10.5px}.dupInfo{color:var(--dim)}
 #logList{display:flex;flex-direction:column;font-size:11.5px}
-.lrow{display:grid;grid-template-columns:62px minmax(48px,1fr) 46px 32px 44px 20px 20px;font-size:12px;gap:4px;padding:3px 0;border-top:1px solid rgba(128,128,128,.12);align-items:center}
+.lrow{display:grid;grid-template-columns:62px minmax(48px,1fr) 42px 26px 44px 18px 18px 18px;font-size:12px;gap:3px;padding:3px 0;border-top:1px solid rgba(128,128,128,.12);align-items:center}
 .lrow .c{color:var(--txt);font-weight:800;text-decoration:none;overflow-wrap:anywhere;line-height:1.1}.lrow .c:hover{color:var(--amber)}
 .lrow .lrst{font-size:11px;line-height:1.1;white-space:nowrap;min-width:0}.lrow .lrst small{display:block;font-size:9.5px;opacity:.7;overflow:hidden;text-overflow:ellipsis}
-.lrow .btn{padding:0 4px}
+.lrow .btn{padding:0 2px}
 /* 2.1.0: log – komentarz, 12 h, edycja, import */
-body.t12 .lrow{grid-template-columns:66px minmax(44px,1fr) 46px 32px 44px 20px 20px}
+body.t12 .lrow{grid-template-columns:65px minmax(44px,1fr) 42px 26px 44px 18px 18px 18px}
 .lrow .lnote{grid-column:1/-1;font-size:11px;opacity:.75;padding-left:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #logFind{flex:1;min-width:60px}
 .qeform input{max-width:100%;min-width:0}.qeform .ctl{flex:1}.qeform label{display:flex;gap:8px;align-items:center;margin:3px 0}.qeform label>span:first-child{min-width:110px}
@@ -256,3 +256,4 @@ a.thxLink,a.thxLink:visited{color:var(--txt);text-decoration:underline}
 /* wysyłanie logu do serwisów w oknie Eksport (logsend.js) */
 #lsBox{margin-top:12px}
 .lsr{display:flex;align-items:center;gap:8px;min-height:30px}.lsr b{flex:1}
+#qslWin .mbox{width:min(820px,94vw)}#qslCv{display:block;width:100%;max-height:60vh;object-fit:contain;margin:8px 0;border-radius:8px}#qslNote:empty{display:none}

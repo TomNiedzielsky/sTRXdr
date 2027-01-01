@@ -710,7 +710,12 @@
     <label><span data-i="myGrid">Lokator</span><span class="ctl"><input id="qeGrid" class="mono" size="6"></span></label>
     <label><span data-i="lgNoteL">Komentarz</span><span class="ctl"><input id="qeNote" size="30" maxlength="60"></span></label>
   </div>
-  <div class="row"><button class="btn warn" id="qeSave" data-i="save">Zapisz</button><button class="btn" id="qeDel" data-i="qeDel">Usuń QSO</button><button class="btn" id="qeCancel" data-i="cancel">Anuluj</button></div></div></div>
+  <div class="row"><button class="btn warn" id="qeSave" data-i="save">Zapisz</button><button class="btn" id="qeDel" data-i="qeDel">Usuń QSO</button><button class="btn" id="qeQsl">🌍 <span data-i="qslT">Karta QSL</span></button><button class="btn" id="qeCancel" data-i="cancel">Anuluj</button></div></div></div>
+<div id="qslWin" class="modal"><div class="mbox"><div class="mhead"><b data-i="qslT">Karta QSL</b><span class="sp"></span><button class="btn sm" id="qslX">✕</button></div>
+  <canvas id="qslCv"></canvas><p class="hint" id="qslNote"></p>
+  <div class="row"><label><span data-i="qslMsg">Tekst na karcie</span> <input id="qslMsg" size="34" maxlength="60"></label></div>
+  <div class="row"><button class="btn warn" id="qslPdfB" data-i="qslPdfB">Zapisz PDF</button><button class="btn" id="qslJpg" data-i="qslJpg">Zapisz zdjęcie</button><button class="btn" id="qslCopy" data-i="qslCopy">Kopiuj obraz</button><button class="btn" id="qslMail" style="display:none">✉ <span data-i="qslMail">Wyślij mailem</span></button></div>
+  <p class="hint" data-i="qslH"></p></div></div>
 <div id="logImp" class="modal"><div class="mbox"><div class="mhead"><b data-i="liT">Import logu</b><span class="sp"></span><button class="btn sm" id="liX">✕</button></div>
   <p id="liSum"></p><div class="row mini"><button class="btn sm" id="liAll" data-i="liAll">zaznacz wszystkie</button><button class="btn sm" id="liNone" data-i="liNone">odznacz wszystkie</button></div>
   <div id="liList" class="lilist mono"></div>
@@ -807,6 +812,7 @@
 <script src="huntwin.js"></script>
 <script src="lognew.js"></script>
 <script src="logsend.js"></script>
+<script src="qslcard.js"></script>
 <script src="wxauto.js"></script>
 <script src="watchwin.js"></script>
 <script src="watch.js"></script>

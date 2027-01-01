@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"strconv"
 	"strings"
 	"sync"
 )
@@ -62,6 +63,45 @@ func glogPlace(q QSO, grid string) (glogSt, bool) {
 	return s, true
 }
 
+// glogGrid: lokator stacji spoza samej łączności: z innych wpisów i pobranych danych, na końcu z własnej bazy.
+func glogGrid(q QSO, known map[string]string) string {
+	if g := known[q.Call]; g != "" {
+		return g
+	}
+	return grids.get(q.Call)
+}
+
+// handleGlobeQSO: GET /api/globe/qso?id=… – miejsca obu stacji do karty QSL (web/qslcard.js), z &mail=1 adres e-mail z QRZ; bez „me” albo „dx”, gdy nieznane.
+func handleGlobeQSO(w http.ResponseWriter, r *http.Request) {
+	id, _ := strconv.ParseInt(r.URL.Query().Get("id"), 10, 64)
+	qs := logbook.Find(func(q QSO) bool { return q.ID == id })
+	if len(qs) == 0 {
+		http.Error(w, "nie ma takiej łączności", http.StatusNotFound)
+		return
+	}
+	q, m := qs[0], map[string]any{}
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Cache-Control", "no-store")
+	if r.URL.Query().Has("mail") { // osobno, bo QRZ odpowiada z opóźnieniem
+		json.NewEncoder(w).Encode(map[string]string{"mail": QSLMail(q.Call)})
+		return
+	}
+	g := glogGrid(q, globeGrids())
+	if la, lo, ok := gridToLatLon(getConfig().Station.Grid); ok {
+		m["me"] = globeSt{Call: myCall(), Lat: la, Lon: lo}
+	}
+	if s, ok := glogPlace(q, g); ok {
+		m["dx"], m["name"] = s, s.Name
+		for _, x := range []string{q.Grid, g} { // na karcie tylko lokator, z którego wzięte jest miejsce
+			if la, lo, ok := gridToLatLon(x); ok && round2(la) == s.Lat && round2(lo) == s.Lon {
+				m["grid"] = strings.ToUpper(strings.TrimSpace(x))
+				break
+			}
+		}
+	}
+	json.NewEncoder(w).Encode(m)
+}
+
 // handleGlobeLog: GET /api/globe/log; ?v=<wersja z poprzedniej odpowiedzi> = sama wersja, gdy nic się nie zmieniło.
 // Stacje w tablicy, łączności jako [stacja, pasmo, rodzaj emisji, emisja, sekundy]; bad = łączności bez znanego położenia.
 func handleGlobeLog(w http.ResponseWriter, r *http.Request) {
@@ -77,11 +117,7 @@ func handleGlobeLog(w http.ResponseWriter, r *http.Request) {
 	qs := logbook.List()
 	out := make([][5]any, 0, len(qs))
 	for _, q := range qs {
-		g := known[q.Call]
-		if g == "" {
-			g = grids.get(q.Call)
-		}
-		s, ok := glogPlace(q, g)
+		s, ok := glogPlace(q, glogGrid(q, known))
 		if !ok {
 			bad++
 			continue

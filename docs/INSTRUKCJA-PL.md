@@ -1055,6 +1055,36 @@ Przycisk **🌍 Kula LOG** (zakładka LOG, obok wyboru pasma i emisji) otwiera o
 - **⏺ Zapisz film:** to samo odtwarzanie zapisane do pliku MP4 w pobranych plikach, na przykład na swoją stronę albo do mediów społecznościowych. Możesz wybrać format poziomy, kwadratowy albo pionowy. Program liczy film klatka po klatce, więc jest płynny także wtedy, gdy komputer jest wolny; wtedy po prostu trwa to dłużej. **Zapis mocno obciąża komputer, czasem przez kilkanaście minut:** widmo i dźwięk mogą się wtedy przycinać, więc nie zapisuj filmu w trakcie pracy na radiu. Dwie minuty filmu to około 150 MB. Chcesz wysłać film Messengerem albo innym komunikatorem? Ustaw **Wielkość filmu → do 25 MB**: obraz jest wtedy trochę mniejszy i słabszy, ale plik lekki. Film pokazuje tylko te łączności, które wybrałeś (pasma, okres, emisja).
 - **Nie działa? Sprawdź:** nie ma łuków, a przyciski na dole są szare — wpisz swój lokator (Ustawienia → Stacja i QRZ); brak nowej łączności — pojawia się do 15 sekund po zapisaniu; film się nie zapisuje — użyj Chrome albo Edge na komputerze przy radiu; obraz się zacina — **Jakość obrazu → oszczędna**.
 
+### 13.11 Karta QSL z kulą ziemską (od następnej wersji po 3.7.0)
+
+Z każdej łączności w logu zrobisz gotową kartę QSL: Ziemia z narysowaną drogą między Tobą a korespondentem i wszystkie dane łączności. Możesz ją wydrukować albo wysłać.
+
+![Karta QSL](zrzuty/pl-qsl.png)
+
+1. Otwórz zakładkę **LOG** i przy wybranej łączności kliknij **🌍** (obok ✎). Ten sam przycisk, **🌍 Karta QSL**, jest w oknie edycji łączności.
+2. Karta rysuje się sama, po kilku sekundach. Jeśli chcesz, zmień **Tekst na karcie**; program go zapamięta.
+3. Wybierz:
+   - **Zapisz PDF** – plik do druku, w wymiarze karty QSL (14 × 9 cm);
+   - **Zapisz zdjęcie** – plik JPG, na przykład do maila;
+   - **Kopiuj obraz** – potem w Messengerze, mailu albo na Facebooku naciśnij **Ctrl+V** i karta jest wklejona;
+   - **✉ Wyślij mailem** – otwiera się gotowa wiadomość do korespondenta, z adresem z QRZ. Karta jest już skopiowana: kliknij w treść wiadomości, naciśnij **Ctrl+V** i wyślij.
+
+Pliki trafiają do folderu **Pobrane**, nazwa to na przykład `QSL-DL1ABC-2026-12-30-2140.pdf`.
+
+**Co jest na karcie:** oba znaki, imiona, miejscowości i lokatory, data i godzina UTC, pasmo, częstotliwość, emisja, wysłany raport, odległość i kierunek anteny. Na dole Twoje radio, antena i moc z **Ustawienia → Stacja i QRZ** (puste pola są pomijane). Dzień i noc na kuli są takie jak w chwili łączności. Podpisy są po angielsku, jak na zwykłych kartach QSL.
+
+**Coś nie tak? Sprawdź:**
+
+- **Nie ma drogi na kuli** – program nie zna jednego z miejsc. Swój lokator wpisz w **Ustawienia → Stacja i QRZ**, lokator korespondenta w edycji łączności (**✎**).
+- **Przy odległości stoi „~”** – korespondent nie ma lokatora, więc miejsce jest przybliżone, według kraju. Wpisz lokator i otwórz kartę jeszcze raz.
+- **Błąd w imieniu, raporcie albo godzinie** – popraw łączność (**✎**, **Zapisz**) i otwórz kartę jeszcze raz.
+- **Drukarka zmienia rozmiar** – w oknie drukowania wybierz „Rozmiar rzeczywisty” albo „100%”.
+- **„Nie udało się narysować karty: WebGL2”** – karta graficzna albo przeglądarka nie obsługuje grafiki 3D; to samo dotyczy Kuli DX.
+- **Nie ma przycisku „Wyślij mailem”** – QRZ nie podaje adresu tej stacji (wielu operatorów go ukrywa) albo nie masz wpisanego konta QRZ w **Ustawienia → Stacja i QRZ**. Darmowe konto QRZ może nie dostawać adresów.
+- **Po „Wyślij mailem” nic się nie otwiera** – w systemie nie ma ustawionego programu pocztowego. Użyj **Kopiuj obraz** i wklej kartę w swojej poczcie w przeglądarce. Jeśli poczta nie przyjmuje Ctrl+V, zapisz PDF albo zdjęcie i przeciągnij plik do wiadomości.
+
+Karta powstaje na Twoim komputerze. Program sam nikomu jej nie wysyła; adresu e-mail nie zapisuje w logu.
+
 ---
 
 ## 14. Log na dole okna, dane korespondenta, eksport

@@ -6,6 +6,7 @@ import (
 	"math"
 	"net/http/httptest"
 	"os/exec"
+	"strings"
 	"testing"
 	"time"
 )
@@ -82,6 +83,19 @@ func TestGlobeLogHandler(t *testing.T) {
 	if len(j.St) != 2 || len(j.Q) != 3 || j.Bad != 1 || j.Q[0][0] != j.Q[1][0] || j.Q[1][1] != "40m" || j.Q[1][2] != "DIGI" || j.Q[1][3] != "FT8" || j.St[0].D != "K" {
 		t.Fatalf("odpowiedź: %+v", j)
 	}
+	// karta QSL: miejsce i lokator jednej łączności
+	for id, want := range map[string]string{"3": `"grid":"EM12"`, "1": `"grid":"FN42"`, "4": "{"} {
+		w := httptest.NewRecorder()
+		handleGlobeQSO(w, httptest.NewRequest("GET", "/api/globe/qso?id="+id, nil))
+		if b := w.Body.String(); w.Code != 200 || !strings.Contains(b, want) || (id == "4") == strings.Contains(b, `"dx"`) {
+			t.Errorf("karta %s: %d %s", id, w.Code, b)
+		}
+	}
+	w := httptest.NewRecorder()
+	handleGlobeQSO(w, httptest.NewRequest("GET", "/api/globe/qso?id=99", nil))
+	if w.Code != 404 {
+		t.Error("nieznana łączność:", w.Code)
+	}
 	if s := get("?v=" + j.V); !s.Same || len(s.Q) != 0 {
 		t.Errorf("bez zmian w logu ma iść sama wersja: %+v", s)
 	}
@@ -92,7 +106,9 @@ func TestGlobeLogJS(t *testing.T) {
 	if err != nil {
 		t.Skip("brak node")
 	}
-	if out, err := exec.Command(node, "testdata/globelog_test.js").CombinedOutput(); err != nil {
-		t.Fatalf("%v\n%s", err, out)
+	for _, f := range []string{"globelog", "qslcard"} {
+		if out, err := exec.Command(node, "testdata/"+f+"_test.js").CombinedOutput(); err != nil {
+			t.Fatalf("%v\n%s", err, out)
+		}
 	}
 }
