@@ -126,8 +126,9 @@ func main() {
 	}
 	go statLoop(5 * time.Minute)
 	rotorApply(getConfig().Rotor)
-	catSrvApply(getConfig().CatSrv) // 3.2.0: serwer CAT (udawany rigctld)
-	go statsLoop()                  // 3.0.5: anonimowe statystyki raz na dobę (stats.go)
+	catSrv.apply(getConfig().CatSrv) // 3.2.0: serwer CAT (udawany rigctld)
+	hrdSrv.apply(getConfig().HRD)    // HRD Logbook (hrdsrv.go)
+	go statsLoop()                   // 3.0.5: anonimowe statystyki raz na dobę (stats.go)
 	go hangLoop(2 * time.Second)
 	h.st.OS = runtime.GOOS
 	setupRuntime(h)

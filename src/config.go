@@ -86,6 +86,7 @@ type Config struct {
 	} `json:"modes"`
 	Rotor   RotorConf   `json:"rotor"`   // rotor przez rotctld (rotor.go)
 	CatSrv  CatSrvConf  `json:"catSrv"`  // 3.2.0: serwer CAT (catsrv.go)
+	HRD     CatSrvConf  `json:"hrd"`     // port dla HRD Logbook (hrdsrv.go)
 	Winlink WinlinkConf `json:"winlink"` // 2.2.0: Winlink (Pat + ardopcf, pobierane na żądanie)
 	SSTV    struct {
 		LastMode string `json:"lastMode,omitempty"` // tryb ostatnio odebranego obrazu (domyślny do nadawania)
@@ -472,6 +473,7 @@ func PublicConfig(local bool) map[string]any {
 		"stats":    map[string]any{"off": c.Stats.Off, "seen": c.Stats.Seen},
 		"rotor":    c.Rotor.norm(),
 		"catSrv":   map[string]any{"on": c.CatSrv.On, "port": c.CatSrv.port()},
+		"hrd":      map[string]any{"on": c.HRD.On, "port": c.HRD.portOr(hrdPort)},
 		"pskr":     c.Pskr,
 		"watch":    c.Watch,
 		"watchN":   c.WatchN,

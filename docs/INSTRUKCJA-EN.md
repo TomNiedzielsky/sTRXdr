@@ -516,6 +516,18 @@ Several programs can be connected at once (e.g. JTDX and Log4OM). The server pas
 
 **IC-7300 and other programs after closing sTRXdr (3.6):** when closing, sTRXdr switches off the spectrum data in the radio, so JTDX and similar programs can connect to the radio’s port at once. In older versions JTDX could report a Hamlib error then; switching the radio off and on helped.
 
+#### Ham Radio Deluxe (HRD) Logbook (from the next version after 3.7.0)
+
+HRD Logbook does not talk to the radio itself — it asks the HRD Rig Control program. sTRXdr can answer in place of Rig Control, so you log in HRD and keep the spectrum and waterfall in sTRXdr. No virtual COM ports are needed. Off by default.
+
+1. Close **HRD Rig Control** (sTRXdr replaces it; two programs cannot use one port).
+2. sTRXdr: connect the radio, then ⚙ Settings → **CAT** → at the bottom **Ham Radio Deluxe Logbook** → tick **Enable the port for HRD Logbook**. Below it you will see “Running: 127.0.0.1:7809”.
+3. Start **HRD Logbook**. It should connect by itself. If not: in its Radio pane settings, **Connection** tab, enter Address `localhost`, Port `7809` and tick **Automatically connect**.
+
+**What works:** HRD Logbook shows the frequency of both VFOs and the mode, and a spot clicked in its DX Cluster pane tunes the radio and sets the mode. **What is not there:** transmitting, antenna tuning or any other buttons — HRD cannot key the radio through this port. Works with HRD version 5 and 6, on the same computer only.
+
+**Not working? Check:** (1) “Cannot open port 7809” — HRD Rig Control is still running; close it and tick the switch again; (2) “connected programs: 0” — check the address and port from step 3 in HRD Logbook; (3) frequency 0 — sTRXdr is not connected to the radio; (4) something else is missing — send the log (⚙ → Diagnostics); it lists the HRD requests sTRXdr does not know yet.
+
 ### 6.4 Antenna rotator (rotctld)
 
 sTRXdr controls a rotator through **rotctld**, a program from the Hamlib package that knows most rotator controllers. Off by default.

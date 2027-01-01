@@ -44,6 +44,7 @@ type Status struct {
 	Keyer      [4]bool      `json:"keyer"`
 	LogVer     uint64       `json:"logVer"`
 	CatSrv     *CatSrvState `json:"catSrv,omitempty"` // 3.2.0: serwer CAT (tylko gdy włączony)
+	HRD        *CatSrvState `json:"hrd,omitempty"`    // port dla HRD Logbook (tylko gdy włączony)
 	Sweep      *SweepState  `json:"sweep,omitempty"`  // 3.0.3: sweep S-metrem (tylko gdy jest źródłem widma)
 	Rotor      *RotorState  `json:"rotor,omitempty"`  // rotor (rotor.go; tylko gdy włączony)
 	AutoRF     *AutoRFState `json:"autoRF,omitempty"` // Auto RF Gain (autorf.go; tylko gdy włączone)
@@ -94,7 +95,7 @@ func (h *Hub) Snapshot() Status {
 	s.Keyer = keyerHasCached()
 	s.LogVer = logbook.Ver()
 	s.Sweep = sweep.State()
-	s.CatSrv = catSrvState()
+	s.CatSrv, s.HRD = catSrv.state(getConfig().CatSrv), hrdSrv.state(getConfig().HRD)
 	s.AutoRF = autoRFc.State()
 	s.Rotor = rotorState()
 	h.mu.Lock()

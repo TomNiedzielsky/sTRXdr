@@ -471,6 +471,11 @@
       <label><span data-i="csPort">Port TCP</span><span class="ctl"><input id="csPort" class="mono" size="6" value="4532"></span></label>
       <p class="mini mono" id="csSt"></p>
       <p class="hint" data-i="csHint">JTDX, WSJT-X, Log4OM i inne: radio „Hamlib NET rigctl”, adres 127.0.0.1:4532, PTT: CAT. Program steruje radiem przez sTRXdr – widmo zostaje. Nadawanie musi być włączone w Ustawienia → Nadawanie. Tylko ten komputer.</p>
+      <h4 data-i="hrdH">Ham Radio Deluxe Logbook</h4>
+      <label class="chk"><input type="checkbox" id="hrdOn"> <span data-i="hrdOn">Włącz port dla HRD Logbook</span></label>
+      <label><span data-i="csPort">Port TCP</span><span class="ctl"><input id="hrdPort" class="mono" size="6" value="7809"></span></label>
+      <p class="mini mono" id="hrdSt"></p>
+      <p class="hint" data-i="hrdHint">Zamknij HRD Rig Control i uruchom HRD Logbook (adres localhost, port 7809). Logbook pokaże częstotliwość i emisję, a klik w spot przestroi radio. Przez ten port nie da się nadawać. Tylko ten komputer.</p>
       <h4 data-i="rotH">Rotor antenowy (Hamlib rotctld)</h4>
       <label class="chk"><input type="checkbox" id="rotOn"> <span data-i="rotOn">Pokaż rotor w dolnym pasku i połącz</span></label>
       <label><span data-i="rotAddr">Adres rotctld</span><span class="ctl"><input id="rotAddr" class="mono" size="18" value="127.0.0.1:4533"></span></label>

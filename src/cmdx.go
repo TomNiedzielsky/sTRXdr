@@ -277,14 +277,18 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		huntCfg(m.Value, x.Ps, m.On)
 	case "rotorTurn", "rotorStop", "rotorCfg":
 		rotorCmd(c, m, x.Rotor)
-	case "catSrvCfg": // 3.2.0: serwer CAT – włącznik i port, tylko z komputera przy radiu
+	case "catSrvCfg", "hrdCfg": // serwer CAT i port dla HRD Logbook – włącznik i port, tylko z komputera przy radiu
 		if !c.Local || x.CatSrv == nil {
 			reply(toast("local_only", m.Cmd))
 			return true
 		}
-		v := *x.CatSrv
-		setConfig(func(cc *Config) { cc.CatSrv = CatSrvConf{On: v.On, Port: v.port()} })
-		catSrvApply(getConfig().CatSrv)
+		if v := *x.CatSrv; m.Cmd == "hrdCfg" {
+			setConfig(func(cc *Config) { cc.HRD = CatSrvConf{On: v.On, Port: v.portOr(hrdPort)} })
+			hrdSrv.apply(getConfig().HRD)
+		} else {
+			setConfig(func(cc *Config) { cc.CatSrv = CatSrvConf{On: v.On, Port: v.port()} })
+			catSrv.apply(getConfig().CatSrv)
+		}
 		reply(jsonMsg(map[string]any{"type": "config", "config": PublicConfig(c.Local)}))
 	case "packLogs":
 		p, err := packLogs()

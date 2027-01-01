@@ -38,14 +38,16 @@ type CatSrvConf struct {
 	Port int  `json:"port,omitempty"` // 0 = 4532
 }
 
-func (c CatSrvConf) port() int {
+func (c CatSrvConf) port() int { return c.portOr(catSrvDefaultPort) }
+
+func (c CatSrvConf) portOr(def int) int {
 	if c.Port <= 0 || c.Port > 65535 {
-		return catSrvDefaultPort
+		return def
 	}
 	return c.Port
 }
 
-// CatSrvState: stan serwera dla okna (Status.CatSrv).
+// CatSrvState: stan serwera dla okna (Status.CatSrv, Status.HRD).
 type CatSrvState struct {
 	On      bool   `json:"on"`
 	Port    int    `json:"port"`
@@ -55,6 +57,7 @@ type CatSrvState struct {
 
 type catServer struct {
 	ln      net.Listener
+	talk    func(s *catServer, c net.Conn, id int) // rozmowa z jednym klientem
 	stop    chan struct{}
 	wg      sync.WaitGroup
 	mu      sync.Mutex
@@ -64,45 +67,51 @@ type catServer struct {
 	nextID  int
 }
 
-var catSrv struct {
+// srvSlot: jeden serwer dla innych programów, włączany w Ustawieniach (rigctld w tym pliku, HRD w hrdsrv.go).
+type srvSlot struct {
 	sync.Mutex
+	name string // do dziennika
+	def  int    // domyślny port
+	talk func(s *catServer, c net.Conn, id int)
 	s    *catServer
 	port int
 	err  string
 }
 
-// catSrvApply: włącz/wyłącz serwer zgodnie z ustawieniami (start programu i zmiana w Ustawieniach).
-func catSrvApply(c CatSrvConf) {
-	catSrv.Lock()
-	defer catSrv.Unlock()
-	if s := catSrv.s; s != nil && (!c.On || catSrv.port != c.port()) {
-		s.close()
-		catSrv.s = nil
+var catSrv = srvSlot{name: "serwer CAT", def: catSrvDefaultPort, talk: talkRigctl}
+
+// apply: włącz/wyłącz serwer zgodnie z ustawieniami (start programu i zmiana w Ustawieniach).
+func (v *srvSlot) apply(c CatSrvConf) {
+	v.Lock()
+	defer v.Unlock()
+	port := c.portOr(v.def)
+	if v.s != nil && (!c.On || v.port != port) {
+		v.s.close()
+		v.s = nil
 	}
-	catSrv.err = ""
-	if !c.On || catSrv.s != nil {
+	v.err = ""
+	if !c.On || v.s != nil {
 		return
 	}
-	s, err := startCatServer(fmt.Sprintf("127.0.0.1:%d", c.port()))
+	s, err := startSrv(fmt.Sprintf("127.0.0.1:%d", port), v.talk)
 	if err != nil {
-		catSrv.err = err.Error()
-		log.Printf("serwer CAT: nie mogę otworzyć portu %d: %v", c.port(), err)
+		v.err = err.Error()
+		log.Printf("%s: nie mogę otworzyć portu %d: %v", v.name, port, err)
 		return
 	}
-	catSrv.s, catSrv.port = s, c.port()
-	log.Printf("serwer CAT: nasłuch 127.0.0.1:%d (Hamlib NET rigctl)", catSrv.port)
+	v.s, v.port = s, port
+	log.Printf("%s: nasłuch 127.0.0.1:%d", v.name, port)
 }
 
-// catSrvState: nil, gdy serwer wyłączony w Ustawieniach.
-func catSrvState() *CatSrvState {
-	conf := getConfig().CatSrv
+// state: nil, gdy serwer wyłączony w Ustawieniach.
+func (v *srvSlot) state(conf CatSrvConf) *CatSrvState {
 	if !conf.On {
 		return nil
 	}
-	catSrv.Lock()
-	defer catSrv.Unlock()
-	st := &CatSrvState{On: catSrv.s != nil, Port: conf.port(), Err: catSrv.err}
-	if s := catSrv.s; s != nil {
+	v.Lock()
+	defer v.Unlock()
+	st := &CatSrvState{On: v.s != nil, Port: conf.portOr(v.def), Err: v.err}
+	if s := v.s; s != nil {
 		s.mu.Lock()
 		st.Clients = s.clients
 		s.mu.Unlock()
@@ -125,12 +134,14 @@ func catSrvIsSelf(host string, port int) bool {
 	return ip != nil && (ip.IsLoopback() || ip.IsUnspecified())
 }
 
-func startCatServer(addr string) (*catServer, error) {
+func startCatServer(addr string) (*catServer, error) { return startSrv(addr, talkRigctl) }
+
+func startSrv(addr string, talk func(*catServer, net.Conn, int)) (*catServer, error) {
 	ln, err := net.Listen("tcp", addr)
 	if err != nil {
 		return nil, err
 	}
-	s := &catServer{ln: ln, stop: make(chan struct{})}
+	s := &catServer{ln: ln, talk: talk, stop: make(chan struct{})}
 	s.wg.Add(1)
 	go func() {
 		defer s.wg.Done()
@@ -182,6 +193,11 @@ func (s *catServer) serve(c net.Conn, id int) {
 		case <-done:
 		}
 	}()
+	s.talk(s, c, id)
+}
+
+// talkRigctl: polecenia rigctld, po jednym w linii (catsrvcmd.go).
+func talkRigctl(s *catServer, c net.Conn, id int) {
 	sc := bufio.NewScanner(c)
 	for sc.Scan() {
 		resp, quit := s.exec(sc.Text(), id)

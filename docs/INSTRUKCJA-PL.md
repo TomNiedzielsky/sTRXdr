@@ -516,6 +516,18 @@ Kilka programów może być połączonych naraz (np. JTDX i Log4OM). Serwer prze
 
 **IC-7300 i inne programy po zamknięciu sTRXdr (3.6):** przy zamykaniu sTRXdr wyłącza wysyłanie widma w radiu, więc JTDX i podobne programy mogą od razu połączyć się z portem radia. W starszych wersjach JTDX potrafił wtedy zgłosić błąd Hamlib; pomagało wyłączenie i włączenie radia.
 
+#### Ham Radio Deluxe (HRD) Logbook (od następnej wersji po 3.7.0)
+
+HRD Logbook nie łączy się z radiem sam — pyta o nie program HRD Rig Control. sTRXdr może odpowiadać zamiast Rig Control, więc logujesz w HRD, a widmo i wodospad masz dalej w sTRXdr. Nie potrzebujesz wirtualnych portów COM. Domyślnie wyłączone.
+
+1. Zamknij **HRD Rig Control** (sTRXdr go zastępuje; dwa programy nie mogą używać jednego portu).
+2. sTRXdr: połącz radio, potem ⚙ Ustawienia → **CAT** → na dole **Ham Radio Deluxe Logbook** → zaznacz **Włącz port dla HRD Logbook**. Pod spodem pojawi się „Działa: 127.0.0.1:7809”.
+3. Uruchom **HRD Logbook**. Powinien połączyć się sam. Jeśli nie: w ustawieniach okienka radia (Radio pane), zakładka **Connection**, wpisz Address `localhost`, Port `7809` i zaznacz **Automatically connect**.
+
+**Co działa:** HRD Logbook pokazuje częstotliwość obu VFO i emisję radia, a klik w spot w jego oknie DX Cluster przestraja radio i ustawia emisję. **Czego nie ma:** nadawania, strojenia anteny ani innych przycisków — HRD przez ten port nie włączy nadawania. Działa z HRD w wersji 5 i 6, tylko na tym samym komputerze.
+
+**Nie działa? Sprawdź:** (1) „Nie mogę otworzyć portu 7809” — HRD Rig Control jest wciąż włączony, zamknij go i zaznacz włącznik jeszcze raz; (2) „połączone programy: 0” — sprawdź w HRD Logbook adres i port z punktu 3; (3) częstotliwość 0 — sTRXdr nie jest połączony z radiem; (4) brakuje czegoś innego — wyślij dziennik (⚙ → Diagnostyka), są w nim pytania HRD, których sTRXdr jeszcze nie zna.
+
 ### 6.4 Rotor antenowy (rotctld)
 
 sTRXdr steruje rotorem przez **rotctld**, program z pakietu Hamlib, który zna większość sterowników rotorów. Domyślnie wyłączone.

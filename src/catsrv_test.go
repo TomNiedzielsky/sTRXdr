@@ -230,11 +230,11 @@ func TestCatSrvApplyPortBusy(t *testing.T) {
 	}
 	defer ln.Close()
 	p := ln.Addr().(*net.TCPAddr).Port
-	catSrvApply(CatSrvConf{On: true, Port: p})
+	catSrv.apply(CatSrvConf{On: true, Port: p})
 	catSrv.Lock()
 	e, on := catSrv.err, catSrv.s != nil
 	catSrv.Unlock()
-	catSrvApply(CatSrvConf{})
+	catSrv.apply(CatSrvConf{})
 	if e == "" || on {
 		t.Fatalf("zajęty port: err %q, działa %v", e, on)
 	}
@@ -251,8 +251,8 @@ func TestCatSrvHamlibSelf(t *testing.T) {
 	}
 	p := ln.Addr().(*net.TCPAddr).Port
 	ln.Close()
-	catSrvApply(CatSrvConf{On: true, Port: p})
-	defer catSrvApply(CatSrvConf{})
+	catSrv.apply(CatSrvConf{On: true, Port: p})
+	defer catSrv.apply(CatSrvConf{})
 	if !catSrvIsSelf("127.0.0.1", p) || !catSrvIsSelf("localhost", p) || catSrvIsSelf("127.0.0.1", p+1) || catSrvIsSelf("192.168.1.5", p) {
 		t.Fatal("catSrvIsSelf: złe rozpoznanie")
 	}
