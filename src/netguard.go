@@ -34,6 +34,7 @@ func NetServers() []map[string]string {
 		{"host": "www.dxsummit.fi", "what": "DX Summit spots (HTTPS)"},
 		{"host": "www.hamqth.com", "what": "HamQTH spots / lookup (HTTPS)"},
 		{"host": "spothole.app", "what": "Spothole spots (HTTPS)"},
+		{"host": "api.open-meteo.com", "what": "thunderstorm warning, weather (HTTPS)"},
 		{"host": "xmldata.qrz.com", "what": "QRZ XML lookup (HTTPS)"},
 		{"host": "logbook.qrz.com", "what": "QRZ Logbook upload (HTTPS)"},
 		{"host": "pool.ntp.org, tempus1.gum.gov.pl, time.google.com, time.windows.com", "what": "NTP (UDP 123)"},

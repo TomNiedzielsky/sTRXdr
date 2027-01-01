@@ -1516,6 +1516,20 @@ Wszystkie zmiany zapisują się **na stałe** (plik `sTRXdr.json` w `%APPDATA%\s
 - **Watchdog operatora FT8 (min)** — ⚙ Ustawienia → **CW / FT8 / PSK31 / SSTV conf** (17.2.4).
 - **Sweep S-metrem** — przyciski nad widmem, okienko ustawień, w telefonie zakładka SWEEP (12.3).
 
+### 20.4 Ostrzeżenie o burzy (od następnej wersji po 3.7.0)
+
+Gdy prognoza mówi, że w ciągu 2 godzin w Twojej okolicy może być burza, u góry okna (i na stronie w telefonie) pojawia się „⚡ Możliwa burza w okolicy ok. 16:30”. Godzina jest lokalna, z zegara komputera. Okienko stoi, aż zamkniesz je przyciskiem **✕**. Jedna burza to jedno powiadomienie.
+
+1. Wpisz lokator: ⚙ Ustawienia → **Stacja i QRZ** → **Lokator**.
+2. Tam też jest ptaszek **ostrzegaj, gdy zbliża się burza**. Jest włączony od początku; żeby wyłączyć, odznacz go.
+3. Kliknij **Zapisz**.
+
+**Ważne:** to tylko prognoza, nie wykrywanie piorunów. Burza może przyjść bez ostrzeżenia, a zapowiedziana może nie przyjść. Program nie chroni sprzętu: gdy słyszysz grzmoty albo wyjeżdżasz, odłącz antenę sam.
+
+Prognozę daje serwis Open-Meteo.com, pytany co 15 minut. Dostaje położenie z lokatora zaokrąglone do ok. 10 km i cztery punkty wokół, bez znaku.
+
+**Nie działa? Sprawdź:** lokator jest wpisany i zapisany; ptaszek jest zaznaczony; **Bez połączeń z internetem** jest wyłączone (19.5); program jest uruchomiony — zamknięty nie ostrzega. W aplikacji na Androida ostrzeżenie widać tylko przy otwartym ekranie programu, a na zegarku i w Android Auto go nie ma.
+
 ---
 
 ## 21. Kopie ustawień radia i przywracanie

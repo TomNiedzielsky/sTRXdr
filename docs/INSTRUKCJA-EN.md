@@ -1516,6 +1516,20 @@ All changes are saved **permanently** (the `sTRXdr.json` file in `%APPDATA%\sTRX
 - **FT8 operator watchdog (min)** — ⚙ Settings → **CW / FT8 / PSK31 / SSTV conf** (17.2.4).
 - **S-meter sweep** — buttons above the spectrum, the settings window, on the phone the SWEEP tab (12.3).
 
+### 20.4 Thunderstorm warning (from the next version after 3.7.0)
+
+When the forecast says a thunderstorm is possible in your area within 2 hours, “⚡ Possible thunderstorm nearby around 16:30” appears at the top of the window (and on the phone page). The time is local, from the computer clock. The box stays until you close it with **✕**. One storm means one notification.
+
+1. Enter your locator: ⚙ Settings → **Station & QRZ** → **Locator**.
+2. The **warn me when a thunderstorm is coming** box is there too. It is on from the start; untick it to turn the warning off.
+3. Click **Save**.
+
+**Important:** this is only a forecast, not lightning detection. A storm may come without a warning, and a forecast one may not come. The program does not protect your equipment: when you hear thunder or leave home, disconnect the antenna yourself.
+
+The forecast comes from Open-Meteo.com, asked every 15 minutes. It receives the position from your locator rounded to about 10 km and four points around it, without your call sign.
+
+**Not working? Check:** the locator is entered and saved; the box is ticked; **No internet connections** is off (19.5); the program is running — it does not warn when closed. In the Android app the warning is visible only while the program screen is open, and it is not on the watch or in Android Auto.
+
 ---
 
 ## 21. Radio settings backups and restore

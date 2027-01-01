@@ -29,7 +29,7 @@ type cmdX struct {
 	Exch string            `json:"exch"`
 	Lk   *struct {
 		QRZUser, QRZPass, HamQTHUser, HamQTHPass, QRZLogKey *string
-		QRZAuto, WXAuto                                     *bool
+		QRZAuto, WXAuto, StormOff                           *bool
 		Call, Grid, Name, QTH                               *string
 		Rig, Ant, Pwr, WX                                   *string
 	} `json:"lk"`
@@ -543,6 +543,9 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 			set(&cc.Station.WX, l.WX, 24)
 			if l.WXAuto != nil {
 				cc.Station.WXAuto = *l.WXAuto
+			}
+			if l.StormOff != nil {
+				cc.Station.StormOff = *l.StormOff
 			}
 		})
 		if l.Call != nil && getConfig().Pskr.On && pskr.call() != myCall() {

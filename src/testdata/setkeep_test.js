@@ -4,7 +4,7 @@ const assert = require("assert"), fs = require("fs"), path = require("path"), W 
 const L = {}, els = {}, el = (id, type = "text") => els[id] = els[id] || { id, type, value: "", checked: false, options: [], tagName: "INPUT", closest() { return this } };
 let open = true;
 global.window = global; global.setTimeout = f => f();
-global.$ = id => id === "modal" ? { classList: { contains: () => open } } : el(id, /^(stWxA|lkAuto|clTelnet|clSummit|clHamqth|clSpothole|catRts|txEn|remEn|remTx|remU8|remLan|secOff)$/.test(id) ? "checkbox" : "text");
+global.$ = id => id === "modal" ? { classList: { contains: () => open } } : el(id, /^(stWxA|stStorm|lkAuto|clTelnet|clSummit|clHamqth|clSpothole|catRts|txEn|remEn|remTx|remU8|remLan|secOff)$/.test(id) ? "checkbox" : "text");
 global.document = { addEventListener: (t, f) => L[t] = f, createElement: () => ({}) };
 new Function(fs.readFileSync(path.join(W, "setkeep.js"), "utf8"))();
 const type = (id, v) => { $(id).value = v; L.input({ target: $(id) }) }, click = id => L.click({ target: el(id) });

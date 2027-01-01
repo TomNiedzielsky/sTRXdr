@@ -4,7 +4,7 @@
 // app.js woła setKeep() przed obsługą wiadomości „config”, a zwróconą funkcję po niej. Test: testdata/setkeep_test.js.
 "use strict";
 {const KEEP={ // przycisk zapisu → pola, które zapisuje
-  lkSave:["stCall","stGrid","stName","stQth","stRig","stAnt","stPwr","stWxA","stWx","lkQrzU","lkHqU","lkAuto"],
+  lkSave:["stCall","stGrid","stName","stQth","stRig","stAnt","stPwr","stWxA","stStorm","stWx","lkQrzU","lkHqU","lkAuto"],
   clSave:["clTelnet","clNode","clSummit","clHamqth","clSpothole","clAge"],
   catConn:["catPort","catBaud","catStop","catRts"],
   txApply:["txEn","txMax","txSwr","txHP","txLP"],

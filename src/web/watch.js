@@ -17,7 +17,7 @@ Object.assign(T.en,{wtBtn:"🎯 Hunting",wtBtnT:"Calls and DXCC entities you are
   wtOff:"off",wtAl:"🔔 {c} · {b}{f} MHz {m} – click to tune",wtX:"Close",wtAll:"Close all"});
 window.WATCH=(()=>{
   const st=document.createElement("style");
-  st.textContent="#wtAlerts{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:6px;max-height:142px;overflow-y:auto}body:has(#modal.on) #wtAlerts{z-index:19}.wtalert{cursor:pointer;position:relative;flex:none;font-weight:bold;background:var(--panel2);border:1px solid #ff8f7a;color:var(--txt);padding:9px 44px 9px 14px;border-radius:6px;box-shadow:0 6px 20px #0008;max-width:80vw}.wtx{position:absolute;right:6px;top:5px}#wtAll{position:sticky;top:0;z-index:1;align-self:center;flex:none;display:none;background:var(--panel2)}.wtnote{font-weight:normal;margin-top:3px;color:var(--amber)}";
+  st.textContent="#wtAlerts{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:6px;max-height:142px;overflow-y:auto}body:has(#modal.on) #wtAlerts{z-index:19}.wtalert{cursor:pointer;position:relative;flex:none;font-weight:bold;background:var(--panel2);border:1px solid #ff8f7a;color:var(--txt);padding:9px 44px 9px 14px;border-radius:6px;box-shadow:0 6px 20px #0008;max-width:80vw}.wtx{position:absolute;right:6px;top:5px}.wtalert.storm{order:-1;cursor:default;border-color:var(--amber)}#wtAll{order:-2;position:sticky;top:0;z-index:1;align-self:center;flex:none;display:none;background:var(--panel2)}.wtnote{font-weight:normal;margin-top:3px;color:var(--amber)}";
   document.head.appendChild(st);
   const al=document.createElement("div");al.id="wtAlerts";document.body.appendChild(al); // u góry, z dala od PTT i TUNE (klik przestraja radio)
   // powiadomienie znika tylko ręcznie (Tomek 1.01.2027): ✕, kliknięcie (przestraja) albo „Zamknij wszystkie”; najnowsze na górze, reszta po przewinięciu; otwarte Ustawienia je przykrywają
@@ -30,11 +30,13 @@ window.WATCH=(()=>{
   langHooks.push(wtShow);
   const om=window.onMsg;window.onMsg=m=>{om&&om(m);if(m.type==="config")setTimeout(wtShow,0);
     if(m.type!=="alert"||typeof MODV!=="undefined"&&MODV)return; // okna modułów nie powtarzają powiadomienia
-    const d=document.createElement("div");d.className="wtalert";d.textContent=m.x?alertText(lx(m.nw?"huAl":"huAl2"),{...m,k:HUNT.name(m.x,m.k)}):alertText(lx("wtAl"),m);
-    if(m.n){const n=document.createElement("div");n.className="wtnote";n.textContent=m.n;d.appendChild(n)}
+    box(m.x?alertText(lx(m.nw?"huAl":"huAl2"),{...m,k:HUNT.name(m.x,m.k)}):alertText(lx("wtAl"),m),m.n,()=>{if(!canTune()){showToast(L().cat_needed,true);return}spotClick({c:m.c,f:m.f,md:m.md})})};
+  // box: okienko z ✕; click = co zrobić po kliknięciu w treść (też zamyka), bez click zamyka tylko ✕
+  function box(txt,note,click){const d=document.createElement("div");d.className="wtalert";d.textContent=txt;
+    if(note){const n=document.createElement("div");n.className="wtnote";n.textContent=note;d.appendChild(n)}
     const x=document.createElement("button");x.className="btn sm wtx";x.textContent="✕";x.title=lx("wtX");d.appendChild(x);
     x.onclick=e=>{e.stopPropagation();d.remove();wtCount()};
-    d.onclick=()=>{d.remove();wtCount();if(!canTune()){showToast(L().cat_needed,true);return}spotClick({c:m.c,f:m.f,md:m.md})};
-    all.after(d);al.scrollTop=0;wtCount()};
-  return {watch,show:wtShow}})();
+    if(click)d.onclick=()=>{d.remove();wtCount();click()};
+    all.after(d);al.scrollTop=0;wtCount();return d}
+  return {box,watch,show:wtShow}})();
 }

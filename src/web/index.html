@@ -604,6 +604,7 @@
       <label><span data-i="myRig">Radio / antena / moc (CW QSO)</span><span class="ctl"><input id="stRig" size="9" placeholder="TRX"> <input id="stAnt" size="9" placeholder="DIPOLE"> <input id="stPwr" size="3" placeholder="100"> W</span></label>
       <label><span data-i="myWx">Pogoda (CW QSO)</span><span class="ctl"><input id="stWx" size="16" placeholder="SUNNY 5C"></span></label>
       <label><span></span><span class="ctl" data-ti="waOnT"><input type="checkbox" id="stWxA"> <span data-i="waOn">automatycznie z mojego lokatora</span> <a class="mini" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></span></label>
+      <label><span></span><span class="ctl" data-ti="stOnT"><input type="checkbox" id="stStorm" checked> <span data-i="stOn">ostrzegaj, gdy zbliża się burza</span> <a class="mini" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></span></label>
       <label><span>QRZ.com XML – login</span><span class="ctl"><input id="lkQrzU" size="12"><input id="lkQrzP" type="password" size="12" autocomplete="new-password"><button class="btn sm" id="lkQrzT" data-i="lkTest">Sprawdź</button><span class="mini" id="lkQrzS"></span></span></label>
       <label><span>HamQTH – login</span><span class="ctl"><input id="lkHqU" size="12"><input id="lkHqP" type="password" size="12" autocomplete="new-password"><button class="btn sm" id="lkHqT" data-i="lkTest">Sprawdź</button><span class="mini" id="lkHqS"></span></span></label>
       <label><span data-i="lkKeyL">Klucz API QRZ Logbook</span><span class="ctl"><input id="lkKey" size="24" class="mono" autocomplete="off"><span class="mini" id="lkKeyS"></span></span></label>
@@ -799,6 +800,7 @@
 <script src="wxauto.js"></script>
 <script src="watchwin.js"></script>
 <script src="watch.js"></script>
+<script src="storm.js"></script>
 <script src="wlcard.js"></script>
 <script src="winlink.js"></script>
 <script src="updask.js"></script>

@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // sTRXdr – aplikacja na telefon (PWA). Łączy się z sTRXdr.exe na komputerze (Tailscale / LAN), PIN wymagany.
 const $=id=>document.getElementById(id);
-const TT={pl:{wtAl:"🔔 {c} · {f} MHz {m}",aOn:"🔊 Wyłącz odbiór audio",aOff:"🔊 Włącz odbiór audio",u8:"oszczędny dźwięk – słabe łącze (ADPCM 8 kHz, 32 kb/s)",aHint:"Dźwięk po filtrach DSP z komputera (NR AI, ANF…). Na iPhonie dotknij przycisk, żeby włączyć dźwięk.",
+const TT={pl:{stormT:"⚡ Możliwa burza w okolicy ok. {t} (prognoza). Pomyśl o odłączeniu anteny.",stormN:"⚡ Możliwa burza w okolicy teraz (prognoza). Pomyśl o odłączeniu anteny.",wtAl:"🔔 {c} · {f} MHz {m}",aOn:"🔊 Wyłącz odbiór audio",aOff:"🔊 Włącz odbiór audio",u8:"oszczędny dźwięk – słabe łącze (ADPCM 8 kHz, 32 kb/s)",aHint:"Dźwięk po filtrach DSP z komputera (NR AI, ANF…). Na iPhonie dotknij przycisk, żeby włączyć dźwięk.",
   keepOn:"nie wygaszaj ekranu",micPerm:"Zezwól na mikrofon (do PTT)",noHostTx:"Na komputerze nie wybrano wyjścia do radia (Ustawienia → Nadawanie) – mikrofon telefonu nie trafi do radia.",atuL:"TUNER",atuOn:"WŁ",atuOff:"WYŁ",atuTune:"STROJENIE",atuQ:"Strojenie anteny nadaje nośną przez kilka sekund. Kontynuować?",logout:"Wyloguj",noTx:"Nadawanie z telefonu wyłączone (ustaw na komputerze).",txOff:"Nadawanie z programu wyłączone na komputerze.",
   noHost:"Okno sTRXdr na komputerze musi być otwarte (audio).",ready:"Trzymaj PTT, żeby nadawać. Puść = odbiór.",https:"Mikrofon wymaga HTTPS (tailscale serve).",onair:"NADAJESZ",tMeters:"MIERNIKI",fAll:"WSZ.",fPh:"FON.",inView:"w widoku",inBand:"pasmo",allF:"wszystko",volL:"GŁOŚN.",bufL:"BUFOR",callPh:"ZNAK",exPh:"nr",mdPHONE:"FONIA",conn:"Łączenie…",
   noCat:"Brak radia (CAT) na komputerze.",dupe:"DUPE",logged:"Zapisano",tuneNeed:"Strojenie wymaga CAT na komputerze.",hold:"trzymaj",smo:"wygładzanie widma",supL:"Wspierający projekt",supJoin:"Chcesz być na tej liście? Kliknij",supBuy:"kup kawę",lvl:"poziom widma",rng:"zakres (kontrast)",specRst:"widmo domyślnie"},
- en:{wtAl:"🔔 {c} · {f} MHz {m}",aOn:"🔊 Stop RX audio",aOff:"🔊 Start RX audio",u8:"low-bandwidth audio – weak link (ADPCM 8 kHz, 32 kb/s)",aHint:"Audio after the PC's DSP (AI NR, ANF…). On iPhone tap the button to enable sound.",
+ en:{stormT:"⚡ Possible thunderstorm nearby around {t} (forecast). Consider disconnecting the antenna.",stormN:"⚡ Possible thunderstorm nearby now (forecast). Consider disconnecting the antenna.",wtAl:"🔔 {c} · {f} MHz {m}",aOn:"🔊 Stop RX audio",aOff:"🔊 Start RX audio",u8:"low-bandwidth audio – weak link (ADPCM 8 kHz, 32 kb/s)",aHint:"Audio after the PC's DSP (AI NR, ANF…). On iPhone tap the button to enable sound.",
   keepOn:"keep screen on",micPerm:"Allow microphone (for PTT)",noHostTx:"No radio output selected on the PC (Settings → Transmit) – the phone microphone will not reach the radio.",atuL:"TUNER",atuOn:"ON",atuOff:"OFF",atuTune:"TUNE",atuQ:"Antenna tuning transmits a carrier for a few seconds. Continue?",logout:"Log out",noTx:"Phone TX is disabled (set it on the PC).",txOff:"Program TX is disabled on the PC.",
   noHost:"The sTRXdr window on the PC must be open (audio).",ready:"Hold PTT to transmit. Release = receive.",https:"Microphone needs HTTPS (tailscale serve).",onair:"ON AIR",tMeters:"METERS",fAll:"ALL",fPh:"PH",inView:"in view",inBand:"band",allF:"all",volL:"VOL",bufL:"BUF",callPh:"CALL",exPh:"no.",mdPHONE:"PHONE",conn:"Connecting…",
   noCat:"No radio (CAT) on the PC.",dupe:"DUPE",logged:"Logged",tuneNeed:"Tuning needs CAT on the PC.",hold:"hold",smo:"spectrum smoothing",supL:"Project supporters",supJoin:"Want to be on this list? Click",supBuy:"buy coffee",lvl:"spectrum level",rng:"range (contrast)",specRst:"spectrum defaults"}};Object.assign(TT,window.MTT||{}); // 2.2.2: 7 nowych języków (m/i18n.js)
@@ -28,6 +28,9 @@ function toast(m,err){const b=$("toast");for(const o of [...b.children])if(o.tex
   const d=document.createElement("div");d.textContent=m;if(err)d.className="err";b.appendChild(d);setTimeout(()=>d.remove(),3500)}
 // powiadomienie z Polowania: stoi, aż użytkownik je dotknie (Tomek 1.01.2027); najnowsze na górze
 function alertBox(m){const d=document.createElement("div");d.textContent=m+"  ✕";d.onclick=()=>d.remove();$("alerts").prepend(d)}
+let stormSeen=0; // jedna burza = jedno okienko; burza trwająca albo za mniej niż 10 minut = „teraz” (jak web/storm.js)
+function stormBox(at){if(!at||at===stormSeen)return;stormSeen=at;const d=new Date(at),p=n=>String(n).padStart(2,"0");
+  alertBox(at-Date.now()<600000?t("stormN"):t("stormT").replace("{t}",p(d.getHours())+":"+p(d.getMinutes())))}
 const fmtVFO=hz=>{const s=String(Math.round(hz)).padStart(7,"0");return `${s.slice(0,-6)}.${s.slice(-6,-3)}.${s.slice(-3)}`};
 document.documentElement.dataset.theme=S.theme;
 
@@ -54,7 +57,8 @@ function connect(){
       case "status":status=m;rig=m.rig||{};SMV.feed(rig.sm,rig.po,rig.tx>0||rig.radioTx);onStatus();break;
       case "m":SMV.feed(m.sm,m.po,m.tx);break; // 3.0.3: S-metr co 100 ms (smval.js)
       case "ptt":onPTT(m.ptt);break;
-      case "config":cfg=m.config;renderTx();renderSpan();break;
+      case "storm":stormBox(m.at);break; // ostrzeżenie o burzy z prognozy (storm.go)
+      case "config":cfg=m.config;stormBox(cfg.stormAt);renderTx();renderSpan();break;
       case "spots":spots=m.spots||[];renderSpots();break;
       case "updInfo":window.onUpdInfo&&onUpdInfo(m);break; // 3.0.3: aplikacja Android (mapp.js)
       case "toast":toast(m.code==="tx_swr_err"?(S.lang==="pl"?"Nadawanie przerwane: SWR > "+m.detail+" – sprawdź antenę":"Transmission stopped: SWR > "+m.detail+" – check the antenna"):(m.code||"")+" "+(m.detail||""),/err|lost|only/.test(m.code));if(m.code==="auth_lost")location.href="/login.html?next=/m/";break;
