@@ -1,14 +1,14 @@
 {
   "version": "3.7.0",
   "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.7.0-setup.exe",
-  "sha256": "79db1f59bc55395489c716051267b19417afb5b13958ba81e333d350bd6765aa",
+  "sha256": "8aaedcba8cb18548dbef53404dfd50141fbb8fdbf3b3ce7c11d820b462ed4393",
   "linux": {
     "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.7.0-x86_64.AppImage",
-    "sha256": "46940b5f232c0c63a53c0e6135c6cd832082bd377c763960e1e49fcfbfbe1661"
+    "sha256": "356af2accbeb14d2aa8b26a9f24a813a21672768d034a593c5d1c335ba45015b"
   },
   "mac": {
     "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.7.0-macOS.zip",
-    "sha256": "ca04b337573a87fd7b331d92350676b9a1c481b0692b33d2b2b61666a4895dad"
+    "sha256": "f5c3dc353c6f72b7c22d646e62e79ebd05359bb2d92a2ec9bfb4307fa6484b76"
   },
   "android": {
     "version": "3.7.0",
