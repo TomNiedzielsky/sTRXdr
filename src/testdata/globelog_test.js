@@ -33,6 +33,7 @@ assert.ok(g0.includes("ease(x.u/lgFrac(p.steps[x.k],p.steps[x.k].f))")&&g0.inclu
 {const size=[900,40,50,800],h=Buffer.from(require("../web/vidfile.js").mp4Head({w:1920,h:1080,fps:30,type:"avc1",desc:[1,2,3],key:[1,0,0,1],size}));let i=0;const top=[];while(i<h.length){top.push(h.toString("latin1",i+4,i+8));const n=h.readUInt32BE(i);if(top.at(-1)==="mdat"){assert.strictEqual(n,8+1790);break}i+=n}
   assert.deepStrictEqual(top,["ftyp","moov","mdat"]);assert.strictEqual(i+8,h.length);assert.strictEqual(h.readUInt32BE(h.indexOf("stco")+12),h.length,"początek klatek")}
 // mały film: koder, który stale daje więcej, niż się go prosi, i tak kończy poniżej 25 MB; zwykły ma stałe 10 Mb/s
+{const {vidSmall:z}=require("../web/vidfile.js");assert.deepStrictEqual([z(1920,60),z(1080,60),z(1920,240)%2,z(1920,240)<1120],[1280,720,0,true])}
 {const {vidRate}=require("../web/vidfile.js");assert.strictEqual(vidRate(Infinity,5e8,10,60),1e7);for(const over of [.8,1,1.25,1.8])for(const sec of [15,100,240]){const fps=30,n=sec*fps;let used=0,r=vidRate(24e6,0,n,fps),got=0;
   for(let i=0;i<n;i+=60){if(i)r=vidRate(24e6,used,n-i,fps,r,got);got=r*over*(i>n*.9?1.3:1);used+=got/8*Math.min(60,n-i)/fps}assert.ok(used<25e6,`${over} ${sec}: ${used}`);if(sec>30)assert.ok(used>20e6,`miejsce wykorzystane ${over} ${sec}: ${used}`)}}
 // okna

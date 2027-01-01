@@ -18,6 +18,8 @@ function mp4Head(s){const u32=(...a)=>a.flatMap(x=>[x>>>24&255,x>>>16&255,x>>>8&
 // vidRate: ile bitów na sekundę dać dalej, żeby plik zmieścił się w max bajtach: reszta miejsca na resztę klatek, poprawiona o to, o ile koder
 // ostatnio przekroczył zamówienie (asked → got). Najwyżej 10 Mb/s = ok. 150 MB za 2 minuty (Tomek 1.01.2027: dobra jakość, ale nie przesadnie duży plik)
 const vidRate=(max,used,left,fps,asked,got)=>Math.round(Math.max(1e5,Math.min(1e7,(max-used)*8*fps/Math.max(1,left)*(asked&&got?Math.max(.4,Math.min(1.5,asked/got)):1))));
+// vidSmall: bok obrazu w małym filmie – 720p, a powyżej 3 minut trochę mniej, bo koder ma najniższą jakość, poniżej której już nie zejdzie (3,5 min w 720p = 25,7 MB)
+const vidSmall=(x,sec)=>Math.round(x/3*Math.min(1,Math.sqrt(180/sec)))*2;
 // max: bajty albo Infinity, n: liczba klatek filmu
 // → null, gdy przeglądarka nie umie; add(płótno) dokłada klatkę, end() daje gotowy plik, stop() porzuca
 async function vidFile(w,h,fps,max,n){if(!window.VideoEncoder)return null;let cfg=null;
@@ -30,4 +32,4 @@ async function vidFile(w,h,fps,max,n){if(!window.VideoEncoder)return null;let cf
   const trim=()=>{const k=s.size.length;if(max===Infinity||k-seen<fps)return;const r=vidRate(max,used,n-k,fps,cfg.bitrate,(used-was)*8*fps/(k-seen));was=used;seen=k;if(Math.abs(r/cfg.bitrate-1)>.03)e.configure(cfg={...cfg,bitrate:r})};
   return {async add(cv){if(i%(fps*2)===0)trim();const f=new VideoFrame(cv,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps)});e.encode(f,{keyFrame:i++%(fps*(max===Infinity?2:10))===0});f.close();do{await pause();if(err)throw err}while(e.encodeQueueSize>3)},
     async end(){await e.flush();if(err)throw err;e.close();return new Blob([mp4Head(s),...data],{type:"video/mp4"})},stop(){if(e.state!=="closed")e.close()}}}
-if(typeof module!=="undefined")module.exports={mp4Head,vidRate};
+if(typeof module!=="undefined")module.exports={mp4Head,vidRate,vidSmall};
