@@ -402,8 +402,8 @@ $("ctSel").onchange=e=>{send({cmd:"contestSet",value:e.target.value,exch:""});ct
 $("cabBtn").onclick=()=>askText(lx("cabCat"),P.cabCat||"",c=>{if(c==null)return;P.cabCat=c;save();send({cmd:"contestSet",value:$("ctSel").value,exch:"",cat:c});setTimeout(()=>send({cmd:"cabrillo",cab:""}),200)});
 
 // ---------------- Mini-log pod polem znaku (ostatnie QSO) ----------------
-function renderMiniLog(){const l=(typeof logList!=="undefined"?logList:[]).slice(0,3);
-  $("logMini").innerHTML=l.map(q=>{const d=new Date(q.t);return `<span title="UTC">${fmtDHM(d)}</span><b>${esc(q.call)}</b><span>${(q.f/1e6).toFixed(3)}</span><span>${esc(q.mode)}</span><span>${esc(q.rsts)}/${esc(q.rstr)}</span><span>${esc(q.exs||"")}/${esc(q.exr||"")}</span><span>${esc([q.name,q.qth,q.country].filter(Boolean).join(" · "))}</span>`}).join("")}
+function renderMiniLog(){const l=(typeof logList!=="undefined"?logList:[]).slice(0,P.logMid?12:3); // „pola logu na środku” (logmid.js): lista na całą wysokość paska, sama godzina
+  $("logMini").innerHTML=l.map(q=>{const d=new Date(q.t);return `<span title="${P.logMid?fmtDHM(d)+" ":""}UTC">${P.logMid?fmtDHM(d).split(" ").slice(1).join(" "):fmtDHM(d)}</span><b>${esc(q.call)}</b><span>${(q.f/1e6).toFixed(3)}</span><span>${esc(q.mode)}</span><span>${esc(q.rsts)}/${esc(q.rstr)}</span><span>${esc(q.exs||"")}/${esc(q.exr||"")}</span><span>${esc([q.name,q.qth,q.country].filter(Boolean).join(" · "))}</span>`}).join("")}
 setInterval(renderMiniLog,1500);
 
 // Czarna skrzynka: web/blackbox.js

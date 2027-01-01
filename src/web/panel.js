@@ -568,7 +568,7 @@ function logQSO(call,rs,rr,es,er,note,mode){ // mode: emisja z modułu (np. RTTY
     contest:window.v1Contest?v1Contest():""},window.v1LkFields?v1LkFields(call):{})});
   setTimeout(loadLog,300);return true}
 $("lgAdd").onclick=()=>{if(logQSO($("lgCall").value,$("lgRs").value,$("lgRr").value,$("lgEs").value,$("lgEr").value,$("lgNote").value.trim())){$("lgNote").value="";$("lgCall").value="";$("lgEr").value="";$("lgEs").dataset.auto="1";$("lgEs").value="";$("lgCall").focus();$("lgName").value="";$("lgQth").value="";$("lgName").dataset.auto="";$("lgQth").dataset.auto=""}};
-$("lgClr").onclick=()=>{$("lgCall").value="";$("lgNote").value="";$("lgEr").value="";$("lgName").value="";$("lgQth").value="";dupeCheck()};
+$("lgClr").onclick=()=>{$("lgCall").value="";$("lgNote").value="";$("lgEr").value="";$("lgName").value="";$("lgQth").value="";dupeCheck();$("lgCall").focus()}; // kursor wraca do pola ZNAK (Jerzy SP7ISV: zawody)
 $("lgEs").addEventListener("input",()=>$("lgEs").dataset.auto="0");
 for(const id of ["lgCall","lgRs","lgRr","lgEs","lgEr","lgNote"])$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("lgAdd").click()}else if(e.key==="Escape")$("lgClr").click()});
 $("lgCall").addEventListener("input",dupeCheck);

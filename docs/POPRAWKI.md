@@ -38,6 +38,8 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 
 - Polskie i inne litery w logu z QRZ Logbook („Chynów” pokazany jako „ChynÃ�”, zgłoszenie Tomka 1.01.2027): odczyt, naprawa logu przy starcie i uzupełnienie uciętych nazw z QRZ. Na prawdziwym koncie QRZ niesprawdzone
 - Statystyki: ile razy sprawdzono i zainstalowano wersję z poprawkami
+- Log: po „Wyczyść” kursor wraca do pola Znak (Jerzy SP7ISV 1.01.2027)
+- Opcja „Pokaż pola logu na środku” do zawodów, Ustawienia → Wygląd, domyślnie wył. (Jerzy i Tomek 1.01.2027)
 
 ## Po 3.7.0 (w wersji z poprawkami 3.7.2)
 - Powiadomienia 🔔/🎯 stoją do ręcznego zamknięcia; ten sam znak raz na uruchomienie programu; inna stacja z tego samego kraju najwyżej co 10 min (Tomek 1.01.2027)

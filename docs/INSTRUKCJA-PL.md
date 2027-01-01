@@ -731,6 +731,7 @@ Na widmie:
 - **Wielkość VFO-A ↔ VFO-B** (3.2) — suwak proporcji wyświetlaczy częstotliwości: na środku oba mają pełną wielkość (największą), w lewo maleje VFO-B, w prawo maleje VFO-A. Domyślnie lekko w lewo — jak dotąd. Od wersji 3.6 razem z cyframi zmienia się szerokość okienek: jedno rośnie kosztem drugiego, a na środku są równe. Podwójne kliknięcie suwaka wraca do domyślnego.
 - **Poświata** (na dole zakładki Wygląd, **domyślnie wyłączona**) — miękki blask wokół linii widma. **Uwaga: może obciążać procesor**, zwłaszcza na komputerze bez sprawnej karty graficznej (tam rysowanie wymaga nawet dwa razy więcej pracy). Na słabszym komputerze lepiej jej nie włączać. Gdy była włączona w starszej wersji, program raz ją wyłączy; możesz ją włączyć z powrotem.
 - **Oszczędzaj procesor** (na dole zakładki Wygląd, **domyślnie włączone**) — widmo, wodospad, 3D i S-metr rysują się ok. 30 razy na sekundę, więc program mniej obciąża komputer i zużywa mniej prądu. Dźwięk, sterowanie radiem i nadawanie działają bez zmian. Wyłącz, jeśli masz mocny komputer i chcesz rysowania tak szybkiego, jak odświeża się monitor (60 razy na sekundę i więcej). Po aktualizacji ze starszej wersji opcja włącza się raz sama; potem program pamięta Twój wybór.
+- **Pokaż pola logu na środku** (od następnej wersji po 3.7.2, domyślnie wyłączone) — wygodniejszy dolny pasek do zawodów, opis w 14.3.
 - **Ukryj widmo i wodospad** (od wersji 3.6.1, domyślnie wyłączone) — dla radia bez widma: w miejscu widma i wodospadu układasz zakładki (np. LOG i DX obok siebie), a program pamięta układ. Widmo wraca przyciskiem **Przywróć widmo** albo po wyłączeniu tej opcji.
 - **Zeruj wygląd** — przycisk przywracający **wszystkie** kolory i ustawienia wyglądu do fabrycznych (ciemny motyw, domyślne tło, akcent i Peak Hold). Nie rusza ustawień radia, audio ani logu. Gdy „popsujesz kolory” — to jest pierwszy krok (28.11).
 - Język i **motyw ciemny / jasny** przełączasz w nagłówku okna; wygląd zapamiętuje się na stałe razem z ustawieniami.
@@ -746,6 +747,7 @@ Na widmie:
 | **Opada** | jak szybko opadają szczyty Peak |
 | **Pokaż pasmo filtra** / **także na wodospadzie** | jaśniejsze pole, którego słuchasz |
 | **Ostry wodospad** | bez wygładzania obrazu |
+| **Pokaż pola logu na środku** | pola logu razem na środku, ostatnie łączności po lewej |
 | **Pokaż plan pasma IARU R1** | pasek CW / cyfrowe / fonia nad widmem |
 | **Kliknięcie ustawia środek filtra (SSB)** | klik w środek stacji trafia od razu w jej głos |
 | **Kliknięcie spotu ustawia też emisję** | wyłącz, gdy chcesz zmieniać samą częstotliwość |
@@ -1123,7 +1125,7 @@ Karta powstaje na Twoim komputerze. Program sam nikomu jej nie wysyła; adresu e
    - W zakładce LOG kliknij **Pobierz z QRZ**. Zobaczysz podgląd; powtórki są pomijane, a w logu na QRZ nic się nie zmienia.
    - Ptaszek **Wysyłaj nowe łączności na QRZ same** wysyła każdą nową łączność ok. minutę po czasie łączności, więc masz chwilę na poprawienie pomyłki. Bez internetu łączność czeka i wyjdzie później. Łączności sprzed włączenia ptaszka wysyła przycisk **Eksport**.
    - Program tylko dopisuje: niczego na QRZ nie kasuje ani nie nadpisuje. Gdy poprawisz albo usuniesz w programie łączność już wysłaną, popraw ją też na stronie QRZ.
-7. **Wyczyść (Esc)**, **QRZ** — otwiera stronę stacji na qrz.com.
+7. **Wyczyść (Esc)** — czyści pola; od następnej wersji po 3.7.2 kursor wraca do pola **Znak**, więc od razu wpisujesz następną stację. **QRZ** — otwiera stronę stacji na qrz.com.
 8. **Spot** (3.6) — wysyła do klastra DX znak z pola ZNAK i bieżącą częstotliwość. Program zawsze najpierw pyta i pozwala dopisać krótki komentarz (do 30 znaków, bez polskich liter), bo spot widzą stacje na całym świecie. Potrzebne: połączone radio, Twój znak w ustawieniach klastra i włączone źródło **Telnet**. Niektóre węzły przyjmują spoty dopiero po rejestracji — wtedy zobaczysz ich odpowiedź. Tej samej stacji na tym samym paśmie nie wyślesz ponownie przez 5 minut. Z telefonu i zdalnie spotów się nie wysyła.
 
 **Nie działa? Sprawdź:** QSO się nie zapisuje — pole **ZNAK** nie może być puste; zła częstotliwość w logu — połącz CAT, bo log bierze ją z radia; brak imienia i QTH — login QRZ albo HamQTH w ⚙ → Stacja i QRZ i internet; QRZ odrzuca — klucz API i ważny abonament; **Spot** nie wychodzi — CAT, źródło **Telnet** i Twój znak.
@@ -1258,6 +1260,21 @@ Gdy hasło, klucz albo certyfikat są złe, program przestaje wysyłać sam. Pop
 - **Ile się zmieści?** 100 tysięcy znaków. Potem najstarsze znikają.
 
 **Nie działa? Sprawdź:** liczba stoi na zerze — log bez lokatorów i nowy program, włącz na chwilę FT8 (17.2); lokator jest zły — stacja się przeprowadziła albo podała zły, wpisz właściwy w edycji QSO, bo log jest ważniejszy niż baza; stacja z `/P` — jej miejsca program celowo nie zapamiętuje, bo to nie dom.
+
+---
+
+### 14.3 Pola logu na środku ekranu, wygodniej w zawodach (od następnej wersji po 3.7.2)
+
+Włączasz w ⚙ Ustawienia → **Wygląd** → **Pokaż pola logu na środku**. Domyślnie opcja jest wyłączona i pasek wygląda jak dotąd.
+
+- **Po lewej:** ostatnie łączności na całą wysokość paska. Godzina jest w UTC; po najechaniu na nią myszą widać też datę.
+- **Na środku, pierwszy wiersz:** Znak, RST S, RST R, Nr S, Nr R, **Zapisz QSO** i **Wyczyść** — wszystko, czego używasz przy każdej łączności.
+- **Drugi wiersz:** imię, QTH, komentarz, zawody, **QRZ**, **Spot** i **Eksport**.
+- Głośność RX, czarna skrzynka i PTT zostają po prawej.
+
+**Zawody bez myszy:** wpisz znak → **spacja** (kursor przechodzi do **Nr R**) → wpisz odebrany numer → **Enter** zapisuje łączność, a kursor wraca do pola Znak. Klawisz **Esc** czyści pola. **Tab** przechodzi po polach w tej samej kolejności, co na ekranie.
+
+**Nie działa? Sprawdź:** spacja nie przenosi kursora — opcja musi być włączona, a kursor stać w polu Znak; lista łączności jest ucięta — na małym ekranie mieści się mniej, całość jest w zakładce **LOG**.
 
 ---
 

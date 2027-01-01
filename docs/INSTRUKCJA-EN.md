@@ -731,6 +731,7 @@ On the spectrum:
 - **VFO-A ↔ VFO-B size** (3.2) — a slider for the proportions of the frequency displays: in the middle both have full (maximum) size, to the left VFO-B shrinks, to the right VFO-A shrinks. By default slightly to the left — as before. From version 3.6 the boxes change width together with the digits: one grows at the expense of the other, and in the middle they are equal. Double-click the slider to return to the default.
 - **Glow** (at the bottom of the Appearance tab, **off by default**) — a soft glow around the spectrum lines. **Note: it can load the processor**, especially on a computer without a working graphics card (drawing there takes up to twice as much work). Better leave it off on a slower computer. If it was on in an older version, the program turns it off once; you can turn it back on.
 - **Save CPU** (at the bottom of the Appearance tab, **on by default**) — the spectrum, waterfall, 3D and S-meter are drawn about 30 times per second, so the program loads the computer less and uses less power. Audio, radio control and transmitting work unchanged. Turn it off if you have a fast computer and want drawing as fast as your monitor refreshes (60 times per second or more). After updating from an older version the option is turned on once; then the program remembers your choice.
+- **Show log fields in the centre** (from the next version after 3.7.2, off by default) — a handier bottom bar for contests, described in 14.3.
 - **Hide spectrum and waterfall** (from version 3.6.1, off by default) — for radios without a spectrum: place tabs (e.g. LOG and DX side by side) where the spectrum and waterfall were; the program remembers the layout. Bring the spectrum back with **Restore the spectrum** or by turning this option off.
 - **Reset appearance** — a button that restores **all** colours and appearance settings to the factory ones (dark theme, default background, accent and Peak Hold). It does not touch the radio, audio or log settings. When you have “spoiled the colours” — this is the first step (28.11).
 - The language and the **dark / light theme** are switched in the window header; the appearance is stored permanently with the settings.
@@ -746,6 +747,7 @@ On the spectrum:
 | **Decay** | how fast the peaks fall |
 | **Show filter passband** / **also on the waterfall** | the lighter area you are listening to |
 | **Sharp waterfall** | no picture smoothing |
+| **Show log fields in the centre** | log fields together in the middle, recent contacts on the left |
 | **Show IARU R1 band plan** | the CW / digital / phone strip above the spectrum |
 | **Click sets filter centre (SSB)** | a click in the middle of a station lands on its voice |
 | **Clicking a spot also sets the mode** | turn off to change only the frequency |
@@ -1123,7 +1125,7 @@ The card is made on your computer. The program does not send it by itself and do
    - In the LOG tab click **Get from QRZ**. You will see a preview; duplicates are skipped and nothing changes in your QRZ log.
    - The **Send new QSOs to QRZ automatically** checkbox sends each new QSO about a minute after the QSO time, so you have a moment to correct a mistake. Without internet the QSO waits and is sent later. QSOs from before you ticked the box are sent by the **Export** button.
    - The program only adds: it never deletes or overwrites anything on QRZ. If you correct or delete a QSO that was already sent, also correct it on the QRZ site.
-7. **Clear (Esc)**, **QRZ** — opens the station's page on qrz.com.
+7. **Clear (Esc)** — clears the fields; from the next version after 3.7.2 the cursor returns to the **Call** field, so you can type the next station right away. **QRZ** — opens the station's page on qrz.com.
 8. **Spot** (3.6) — sends the call from the CALL field and the current frequency to the DX cluster. The program always asks first and lets you add a short comment (up to 30 characters), because stations all over the world will see the spot. You need a connected radio, your callsign in the cluster settings and the **Telnet** source turned on. Some nodes accept spots only after registration — you will then see their reply. The same station on the same band cannot be sent again for 5 minutes. Spots cannot be sent from the phone or remotely.
 
 **Not working? Check:** the QSO is not saved — the **CALL** field must not be empty; wrong frequency in the log — connect CAT, the log takes it from the radio; no name and QTH — a QRZ or HamQTH login in ⚙ → Station & QRZ and the internet; QRZ refuses — the API key and a valid subscription; the **Spot** does not go out — CAT, the **Telnet** source and your call.
@@ -1259,6 +1261,21 @@ A **locator** is a short way to write a place on the Earth, e.g. `JO90MT`. From 
 - **How many fit?** 100 thousand calls. After that the oldest ones drop out.
 
 **Not working? Check:** the number stays at zero — a log without locators and a new program, turn on FT8 for a while (17.2); a locator is wrong — the station has moved or gave a wrong one, type the right one when editing the QSO, because the log comes before the base; a station with `/P` — the program deliberately does not remember its place, because it is not home.
+
+---
+
+### 14.3 Log fields in the middle of the screen, handier in contests (from the next version after 3.7.2)
+
+Turn it on in ⚙ Settings → **Appearance** → **Show log fields in the centre**. The option is off by default and the bar then looks as before.
+
+- **On the left:** recent contacts over the full height of the bar. The time is UTC; point the mouse at it to see the date too.
+- **In the middle, first row:** Call, RST S, RST R, serial sent, serial received, **Log QSO** and **Clear** — everything you use for every contact.
+- **Second row:** name, QTH, note, contest, **QRZ**, **Spot** and **Export**.
+- RX volume, the black box and PTT stay on the right.
+
+**Contesting without the mouse:** type the call → **space** (the cursor moves to the **received serial**) → type the number you received → **Enter** logs the contact and the cursor returns to the Call field. **Esc** clears the fields. **Tab** moves through the fields in the same order as on the screen.
+
+**Not working? Check:** space does not move the cursor — the option must be on and the cursor must be in the Call field; the contact list is cut off — a small screen shows less, the full list is in the **LOG** tab.
 
 ---
 
