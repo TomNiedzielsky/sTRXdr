@@ -2338,7 +2338,7 @@ Wersja na macOS (od 3.2.0 bez oznaczenia beta) jest budowana tak samo jak pozost
 Aplikacja nie ma płatnego podpisu Apple (Developer ID), dlatego macOS przy pierwszym uruchomieniu ostrzeże, że nie może sprawdzić twórcy.
 
 1. **macOS 13–14:** kliknij aplikację **prawym przyciskiem → Otwórz → Otwórz**.
-2. **macOS 15 i nowszy** (prawy klik już nie wystarcza): spróbuj otworzyć aplikację, zamknij komunikat, potem **Ustawienia systemowe → Prywatność i ochrona → Bezpieczeństwo → „Otwórz mimo to”** przy sTRXdr i potwierdź hasłem.
+2. **macOS 15 i nowszy** (prawy klik już nie wystarcza): spróbuj otworzyć aplikację, zamknij komunikat przyciskiem **Gotowe** (nie „Przenieś do Kosza”), potem **Ustawienia systemowe → Prywatność i ochrona → Bezpieczeństwo → „Otwórz mimo to”** przy sTRXdr i potwierdź hasłem.
 3. Albo w Terminalu: `xattr -dr com.apple.quarantine /Applications/sTRXdr.app` i otwórz normalnie.
 
 Wystarczy raz; kolejne wersje pobrane przez wbudowaną aktualizację nie pytają ponownie. Dalej tak samo jak w rozdziale 4: wybór transceivera, ⚙ Ustawienia → CAT i Audio.

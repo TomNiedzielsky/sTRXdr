@@ -2339,7 +2339,7 @@ The macOS version (no beta label since 3.2.0) is built the same way as the other
 The app is not signed with a paid Apple Developer ID, so macOS warns on first launch that it cannot verify the developer.
 
 1. **macOS 13–14:** right-click the app → **Open → Open**.
-2. **macOS 15 and newer** (right-click is no longer enough): try to open the app, dismiss the dialog, then **System Settings → Privacy & Security → “Open Anyway”** next to sTRXdr and confirm with your password.
+2. **macOS 15 and newer** (right-click is no longer enough): try to open the app, close the dialog with **Done** (not “Move to Trash”), then **System Settings → Privacy & Security → “Open Anyway”** next to sTRXdr and confirm with your password.
 3. Or in Terminal: `xattr -dr com.apple.quarantine /Applications/sTRXdr.app` and open it normally.
 
 Only needed once; updates installed by the built-in updater do not ask again. Then continue as in chapter 4: choose the transceiver, ⚙ Settings → CAT and Audio.
