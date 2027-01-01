@@ -219,10 +219,7 @@ func ParseADIF(s string) []QSO {
 			continue
 		}
 		n, _ := strconv.Atoi(s[pos+m[4] : pos+m[5]])
-		if n < 0 || end+n > len(s) {
-			n = len(s) - end
-		}
-		rec[name] = s[end : end+n]
+		rec[name], n = adifValue(s[end:], n) // logtext.go
 		pos = end + n
 	}
 	return out

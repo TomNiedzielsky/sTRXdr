@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -52,6 +53,8 @@ type Logbook struct {
 	mu   sync.Mutex
 	qsos []QSO
 	ver  atomic.Uint64 // atomowo: Ver() jest w migawce okna i nie może czekać na zapis pliku pod l.mu
+
+	textFixed bool // przy starcie naprawiono zapis liter (logtext.go); tylko Load
 }
 
 var logbook = &Logbook{}
@@ -63,8 +66,15 @@ func (l *Logbook) Load() {
 	defer l.mu.Unlock()
 	if b, err := os.ReadFile(logPath()); err == nil {
 		json.Unmarshal(b, &l.qsos)
+		if n := l.textRepairLocked(); n > 0 { // logtext.go
+			if err := textBackup(b); err != nil {
+				log.Printf("log: kopia przed naprawą liter: %v", err)
+			}
+			log.Printf("log: naprawiono zapis liter w polach: %d", n)
+			l.textFixed = true
+		}
 	}
-	if l.fixIDsLocked() {
+	if l.fixIDsLocked() || l.textFixed {
 		l.saveLocked()
 	}
 }

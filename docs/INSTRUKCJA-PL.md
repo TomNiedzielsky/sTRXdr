@@ -1851,6 +1851,7 @@ Obszerny opis typowych kłopotów krok po kroku (objaw → przyczyna → naprawa
 | PSKR nic nie pokazuje | 13.7 — do wersji 3.6.1 przycisk **Włącz** nie działał. |
 | JTDX / WSJT-X nie łączy się z sTRXdr | 6.3. |
 | Zniknęło widmo, a są tam zakładki | Wyłącz **Ukryj widmo i wodospad** — 12.5. |
+| Dziwne znaki zamiast polskich liter w logu lub na karcie QSL (np. „ChynÃ” zamiast „Chynów”) | Od następnej wersji po 3.7.2 program sam to naprawia przy starcie, a ucięte nazwy uzupełnia z QRZ (potrzebny klucz API, 14). Bez klucza wczytaj log z QRZ jeszcze raz przez Import. Kopia logu sprzed naprawy zostaje w folderze kopii. |
 | Liczba krajów inna niż w QRZ albo Club Log | Wczytaj log jeszcze raz (Import albo **Pobierz z QRZ**) — 13.8. |
 | Log nie wysyła się do LoTW, eQSL albo Club Log | 14.1, tabela komunikatów. |
 | Coś innego | Zgłoś (24.2). |

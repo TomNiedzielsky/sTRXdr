@@ -34,6 +34,11 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 **D. Bez zmian w kodzie, czekamy na odpowiedź**
 - Nic (Jeff 31.12: „All good now” – sprzężenie i godzina w logu)
 
+## Po 3.7.2 (w kodzie, niewydane)
+
+- Polskie i inne litery w logu z QRZ Logbook („Chynów” pokazany jako „ChynÃ�”, zgłoszenie Tomka 1.01.2027): odczyt, naprawa logu przy starcie i uzupełnienie uciętych nazw z QRZ. Na prawdziwym koncie QRZ niesprawdzone
+- Statystyki: ile razy sprawdzono i zainstalowano wersję z poprawkami
+
 ## Po 3.7.0 (w wersji z poprawkami 3.7.2)
 - Powiadomienia 🔔/🎯 stoją do ręcznego zamknięcia; ten sam znak raz na uruchomienie programu; inna stacja z tego samego kraju najwyżej co 10 min (Tomek 1.01.2027)
 - Ostrzeżenie o możliwej burzy w okolicy lokatora z prognozy Open-Meteo, domyślnie włączone (Tomek 1.01.2027); sprawdzone z prawdziwą prognozą

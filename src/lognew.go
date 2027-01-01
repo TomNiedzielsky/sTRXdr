@@ -83,6 +83,9 @@ func handleLogImportQRZ(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	n, err := logbook.fillDXCC(qs)
+	if err == nil {
+		_, err = logbook.fillText(qs) // nazwy ucięte dawnym błędem (logtext.go)
+	}
 	if err == nil && r.URL.Query().Get("mark") != "0" {
 		err = logbook.markOnQRZ(qs)
 	}

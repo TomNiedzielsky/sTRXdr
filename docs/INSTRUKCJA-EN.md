@@ -1852,6 +1852,7 @@ An extended step-by-step description of typical troubles (symptom → cause → 
 | PSKR shows nothing | 13.7 — up to version 3.6.1 the **Enable** button did not work. |
 | JTDX / WSJT-X does not connect to sTRXdr | 6.3. |
 | The spectrum is gone and tabs are in its place | Turn off **Hide spectrum and waterfall** — 12.5. |
+| Strange characters instead of accented letters in the log or on the QSL card (e.g. “ChynÃ” instead of “Chynów”) | From the next version after 3.7.2 the program repairs this by itself at startup and completes cut names from QRZ (API key needed, 14). Without a key, load your QRZ log again with Import. A copy of the log from before the repair stays in the backup folder. |
 | A different number of entities than QRZ or Club Log | Load the log again (Import or **Get from QRZ**) — 13.8. |
 | The log is not sent to LoTW, eQSL or Club Log | 14.1, the table of messages. |
 | Something else | Report it (24.2). |
