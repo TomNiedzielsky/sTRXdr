@@ -40,6 +40,8 @@ Nic (wydania jeszcze nie założono).
 - Pole „max ALC” przy AUTO w „Poziom nadawania” (Tomek 1.01.2027)
 - Własne skróty klawiszowe w Ustawienia → PTT i skróty, także do „max ALC” (Tomek 1.01.2027)
 - AUTO przy ALC ścisza płynnie, małymi krokami (Tomek 1.01.2027)
+- Dziennik zapisuje powiadomienia z Polowania (1.01.2027: u Tomka nie pokazało się okienko o HF0PAS; przyczyna nieustalona, 3.7.0 nie zapisuje powiadomień w dzienniku)
+- Kula LOG: łączności z logu na kuli ziemskiej, odtwarzanie historii i film MP4 (Tomek 1.01.2027); Kula DX i Kula LOG mają wspólny kod okna, Kula DX bez zmian w działaniu
 
 ## Tabela
 | Numer | Data | Systemy | Dla kogo | Co nowego | Potwierdzone | Weszło do |

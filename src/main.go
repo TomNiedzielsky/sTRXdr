@@ -302,6 +302,7 @@ func buildMux(h *Hub) http.Handler {
 	mux.HandleFunc("/api/zestawy/", handleZestawy)       // 3.2.0: zestawy audio *.sTRXdr (zestawy.go)
 	mux.HandleFunc("/api/cfgcopy/", handleCfgCopy)       // 3.6: kopia ustawień programu (cfgcopy.go)
 	mux.HandleFunc("/api/globe", handleGlobe)            // 3.6: kula DX (globe.go)
+	mux.HandleFunc("/api/globe/log", handleGlobeLog)     // kula LOG (globelog.go)
 	mux.HandleFunc("/api/globe/aurora", handleAurora)    // zorza z NOAA (spacewx.go)
 	mux.HandleFunc("/api/bb/", handleBB)                 // czarna skrzynka: pasek czasu i zabezpieczone nagrania (blackbox.go)
 	mux.HandleFunc("/api/winlink/", handleWinlink)       // 2.2.0: Winlink (Pat + ardopcf, pobierane na żądanie)

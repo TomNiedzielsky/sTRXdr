@@ -6,6 +6,7 @@ package main
 
 import (
 	"cmp"
+	"log"
 	"regexp"
 	"slices"
 	"strings"
@@ -113,6 +114,7 @@ func watchOnce(call string) bool {
 func watchRing(s Spot, cf Config) {
 	if watchOnce(s.Call) {
 		watchSend(jsonMsg(map[string]any{"type": "alert", "c": s.Call, "f": s.Freq, "md": s.Mode, "b": s.Band, "n": watchNote(cf.Watch, cf.WatchN, s.Call)}))
+		log.Printf("polowanie: powiadomienie %s %d Hz (lista znaków)", s.Call, s.Freq)
 	}
 }
 

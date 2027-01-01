@@ -1043,6 +1043,18 @@ Przycisk **🌍 Kula DX** (góra zakładki DX) otwiera osobne okno z kulą ziems
 - Położenie stacji oznaczone **≈** jest przybliżone (środek kraju albo okręgu wywoławczego), gdy serwis nie podał dokładnego. Lokator z Twojego logu albo z QRZ / HamQTH ma pierwszeństwo przed domowym QTH z serwisu spotów.
 - **Nie działa? Sprawdź:** okno się nie otwiera — Chrome mógł zablokować wyskakujące okno (zezwól przy pasku adresu); kula pusta — włącz źródła w zakładce DX i poczekaj kilka minut; brak doradcy — wpisz lokator; obraz się zacina — **Jakość obrazu → oszczędna**; czarny ekran — karta graficzna nie obsługuje WebGL2.
 
+### 13.10 Kula LOG – Twoje łączności na kuli ziemskiej (od następnej wersji po 3.7.0)
+
+Przycisk **🌍 Kula LOG** (zakładka LOG, obok wyboru pasma i emisji) otwiera osobne okno z Ziemią i wszystkimi łącznościami z Twojego logu.
+
+- **Co widać:** każda stacja to punkt w kolorze pasma, a od Twojego domu biegną do stacji animowane łuki. Kliknij stację: zobaczysz kraj, odległość, azymut i listę łączności z datą i godziną UTC.
+- **Skąd program zna miejsce:** najpierw bierze lokator zapisany przy łączności. Gdy go nie ma, bierze lokator tej stacji z innych łączności albo z QRZ / HamQTH, a na końcu miejsce przybliżone po znaku albo kraju (na karcie stacji oznaczone **≈**).
+- **Pasma na dole:** **Wszystkie** albo wybrane. Kliknięcie dodaje i zdejmuje pasmo, podwójne zostawia tylko jedno. Liczby pod słupkami to łączności na paśmie.
+- **Panel po prawej:** okres (cały log, ostatnie dni, wybrany rok albo własny **zakres od – do** z datą i godziną UTC, np. `2026-12-30 18:30`; bez godziny liczy się cały dzień), emisja, liczba, kolor, wysokość i grubość łuków. Niżej włączniki: **Znaki stacji**, **Łuki**, obracanie, Słońce, Księżyc, światła miast, granice. Przy dużym logu łuki rysują się dla wybranej liczby stacji, a punkty dla wszystkich.
+- **▶ Odtwórz historię:** łączności wskakują na kulę po kolei, od najstarszej, razem ze znakiem i łukiem. W rogu są data i godzina UTC, a Ziemia jest oświetlona przez Słońce tak jak w chwili tej łączności. Pierwsza łączność z logu jest na obrazie dłużej niż inne. Długość dobiera się sama: krótki log pokazuje każdą łączność osobno, w dużym kamera zatrzymuje się przy nowych krajach i najdalszych stacjach, a im więcej łączności, tym dłuższy film: 50 to około minuty, 2000 około 2,5 minuty, najwyżej 4 minuty. Inną długość wybierzesz w części **Historia i film**. **Esc** przerywa.
+- **⏺ Zapisz film:** to samo odtwarzanie zapisane do pliku MP4 w pobranych plikach, na przykład na swoją stronę albo do mediów społecznościowych. Możesz wybrać format poziomy, kwadratowy albo pionowy. Program liczy film klatka po klatce, więc jest płynny także wtedy, gdy komputer jest wolny; wtedy po prostu trwa to dłużej. **Zapis mocno obciąża komputer, czasem przez kilkanaście minut:** widmo i dźwięk mogą się wtedy przycinać, więc nie zapisuj filmu w trakcie pracy na radiu. Dwie minuty filmu to około 150 MB. Chcesz wysłać film Messengerem albo innym komunikatorem? Ustaw **Wielkość filmu → do 25 MB**: obraz jest wtedy trochę mniejszy i słabszy, ale plik lekki. Film pokazuje tylko te łączności, które wybrałeś (pasma, okres, emisja).
+- **Nie działa? Sprawdź:** nie ma łuków, a przyciski na dole są szare — wpisz swój lokator (Ustawienia → Stacja i QRZ); brak nowej łączności — pojawia się do 15 sekund po zapisaniu; film się nie zapisuje — użyj Chrome albo Edge na komputerze przy radiu; obraz się zacina — **Jakość obrazu → oszczędna**.
+
 ---
 
 ## 14. Log na dole okna, dane korespondenta, eksport

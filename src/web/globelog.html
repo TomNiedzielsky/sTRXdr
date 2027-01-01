@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-only – okno „Kula LOG”; teksty i obsługa: globelog.js, wspólna kula: globe-view.js -->
+<html><head><meta charset="utf-8"><title>sTRXdr</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="globe.css"></head><body>
+<canvas id="gl"></canvas><canvas id="lab" aria-hidden="true"></canvas>
+<header><h1 id="h"></h1><p id="s"></p><small id="wx"></small></header>
+<div id="opt"></div>
+<footer><div id="bands"></div><div id="hist"><button id="play"></button><button id="rec"></button></div></footer>
+<button id="stop" hidden></button>
+<div id="card" hidden></div><div id="msg" role="status"></div>
+<script>window.GLOBE=1;const T={pl:{},en:{}};</script>
+<script src="i18n.js"></script><script src="modwin.js"></script><script src="globe-core.js"></script><script src="globelog-core.js"></script><script src="vidfile.js"></script><script src="globe-gl.js"></script><script src="globe-view.js"></script><script src="globelog.js"></script>
+</body></html>

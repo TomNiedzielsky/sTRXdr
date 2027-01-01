@@ -1043,6 +1043,18 @@ The **🌍 DX globe** button (top of the DX tab) opens a separate window with th
 - A station position marked **≈** is approximate (centre of the country or call area) when the service gave no exact one. A locator from your log or from QRZ / HamQTH takes priority over the home QTH given by the spot service.
 - **Not working? Check:** the window does not open — Chrome may have blocked the pop-up (allow it at the address bar); the globe is empty — turn on sources in the DX tab and wait a few minutes; no advisor — enter your locator; the picture stutters — **Image quality → economy**; black screen — the graphics card does not support WebGL2.
 
+### 13.10 Log globe – your contacts on the Earth (from the next version after 3.7.0)
+
+The **🌍 Log globe** button (LOG tab, next to the band and mode selectors) opens a separate window with the Earth and all contacts from your log.
+
+- **What you see:** each station is a dot in the colour of its band, and animated arcs run from your home to the stations. Click a station to see its country, distance, azimuth and the list of contacts with UTC date and time.
+- **How the program knows the place:** first it uses the locator saved with the contact. If there is none, it uses that station's locator from other contacts or from QRZ / HamQTH, and finally an approximate place from the callsign or the country (marked **≈** on the station card).
+- **Bands at the bottom:** **All** or the selected ones. A click adds or removes a band, a double click leaves only one. The numbers under the bars are contacts on the band.
+- **Panel on the right:** period (whole log, last days, a chosen year or your own **range from – to** with UTC date and time, e.g. `2026-12-30 18:30`; without the time the whole day counts), mode, number, colour, height and thickness of the arcs. Below are the switches: **Callsigns**, **Arcs**, rotation, Sun, Moon, city lights, borders. With a large log, arcs are drawn for the chosen number of stations and dots for all of them.
+- **▶ Play the history:** contacts pop up on the globe one after another, oldest first, with the callsign and the arc. The corner shows the UTC date and time, and the Sun lights the Earth as it did at the moment of that contact. The first contact of the log stays on the screen longer than the others. The length is set automatically: a short log shows every contact separately, in a large one the camera stops at new countries and the farthest stations, and the more contacts, the longer it is: 50 take about a minute, 2000 about 2.5 minutes, 4 minutes at most. Another length can be chosen under **History and video**. **Esc** stops it.
+- **⏺ Save a video:** the same playback saved to an MP4 file in your downloads, for example for your website or social media. You can choose landscape, square or portrait. The program renders the video frame by frame, so it is smooth even on a slow computer; it just takes longer. **Saving puts a heavy load on the computer, sometimes for over ten minutes:** the spectrum and audio may stutter, so do not save a video while operating the radio. Two minutes of video take about 150 MB. Want to send it through Messenger or another chat app? Set **Video size → up to 25 MB**: the picture is a bit smaller and weaker, but the file is light. The video shows only the contacts you selected (bands, period, mode).
+- **Not working? Check:** no arcs and the bottom buttons are grey — enter your locator (Settings → Station and QRZ); a new contact is missing — it appears within 15 seconds after saving; the video is not saved — use Chrome or Edge on the computer at the radio; the picture stutters — **Image quality → economy**.
+
 ---
 
 ## 14. Log at the bottom, station data, export

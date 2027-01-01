@@ -7,6 +7,7 @@ package main
 
 import (
 	"encoding/json"
+	"log"
 	"maps"
 	"net/http"
 	"slices"
@@ -145,6 +146,7 @@ func huntSpot(s Spot, h HuntConf) {
 	hunt.seen[p] = now
 	hunt.mu.Unlock()
 	watchSend(jsonMsg(map[string]any{"type": "alert", "c": s.Call, "f": s.Freq, "md": s.Mode, "b": s.Band, "x": p, "k": name, "nw": nw}))
+	log.Printf("polowanie: powiadomienie %s %d Hz (%s)", s.Call, s.Freq, name)
 }
 
 // set: jedna zmiana z okna; zwraca nowe ustawienia (mapy zawsze kopiowane – inni czytają stare bez blokady).
