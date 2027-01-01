@@ -6,6 +6,15 @@ Widmo i wodospad (z radia, SDR albo przemiatanie S-metrem) z Peak Hold i paletam
 
 Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radiu — patrz ankiety dla testerów (rozdział 26). Kontakt z autorem: **sq9tn.cq@gmail.com** (także z programu: ⚙ Ustawienia → Kontakt).
 
+**Nowe po wersji 3.7.0** (teraz w wersji testowej, dla wszystkich w następnym wydaniu; w 3.7.0 tego jeszcze nie ma):
+
+- **Wysyłanie logu do LoTW, eQSL i Club Log** — krok po kroku od założenia konta (14.1).
+- **Karta QSL z kulą ziemską** — do druku, maila albo na Messengera (13.11).
+- **Kula LOG** — Twoje łączności na Ziemi, odtwarzanie historii i film (13.10).
+- **Ham Radio Deluxe Logbook** — może brać częstotliwość i emisję z sTRXdr (6.3).
+- **AUTO i max ALC** — łagodniejsze ściszanie i własna granica ALC (17.2).
+- **Własne skróty klawiszowe** (22), **ostrzeżenie o burzy** (20.4), **własna baza lokatorów** (14.2); powiadomienia Polowania czekają, aż je zamkniesz (13.8).
+
 **Nowości w wersji 3.7.0** (szczegóły w rozdziałach w nawiasach):
 
 - **Inne radio (Hamlib)** — działają przyciski, które Twoje radio zna: NB, DNR, DNF, AMP, ATT, AGC, WIDTH, SPLIT, VFO-B i pasma; pozostałe są wyszarzone. Doszły mierniki PO, ALC i COMP, a SWR widać także przy nadawaniu z mikrofonu radia (4.6).

@@ -11,7 +11,8 @@ import base64, html as H, os, re, subprocess, sys
 import markdown
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-VER = re.search(r'const Version = "([0-9.]+)"', open("../src/main.go", encoding="utf-8").read()).group(1)
+# numer z nagłówka instrukcji (w src/main.go bywa już numer wersji testowej)
+VER = re.search(r"^# sTRXdr ([0-9.]+)", open("INSTRUKCJA-PL.md", encoding="utf-8").read()).group(1)
 ICO = base64.b64encode(open("../src/winres/icon-256.png", "rb").read()).decode()
 CSS = """
 @page{size:A4;margin:16mm 14mm 18mm 14mm}

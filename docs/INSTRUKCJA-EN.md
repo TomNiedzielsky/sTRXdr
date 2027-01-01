@@ -6,6 +6,15 @@ Spectrum and waterfall (from the radio, an SDR or an S-meter sweep) with Peak Ho
 
 Items marked **“to be confirmed”** have to be checked on your radio — see the tester questionnaires (chapter 26). Contact the author: **sq9tn.cq@gmail.com** (also from the program: ⚙ Settings → Contact).
 
+**New after version 3.7.0** (now in the test version, for everyone in the next release; not in 3.7.0 yet):
+
+- **Sending the log to LoTW, eQSL and Club Log** — step by step, from creating an account (14.1).
+- **QSL card with the globe** — for printing, e-mail or a messenger (13.11).
+- **Log globe** — your contacts on the Earth, history playback and a video (13.10).
+- **Ham Radio Deluxe Logbook** — can take the frequency and mode from sTRXdr (6.3).
+- **AUTO and max ALC** — gentler level reduction and your own ALC limit (17.2).
+- **Your own keyboard shortcuts** (22), **thunderstorm warning** (20.4), **your own locator base** (14.2); Hunt notifications wait until you close them (13.8).
+
 **What is new in version 3.7.0** (details in the chapters in brackets):
 
 - **Other radio (Hamlib)** — the buttons your radio knows now work: NB, DNR, DNF, AMP, ATT, AGC, WIDTH, SPLIT, VFO-B and bands; the others are greyed out. PO, ALC and COMP meters were added, and SWR also shows when you transmit with the radio's own microphone (4.6).
