@@ -1,4 +1,4 @@
-# sTRXdr 3.6.1 — user manual
+# sTRXdr 3.7.0 — user manual
 
 **Console for Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 and Icom IC-7300, IC-7300MK2, IC-7610 transceivers (and others via Hamlib) · a program by SQ9TN**
 
@@ -6,7 +6,17 @@ Spectrum and waterfall (from the radio, an SDR or an S-meter sweep) with Peak Ho
 
 Items marked **“to be confirmed”** have to be checked on your radio — see the tester questionnaires (chapter 26). Contact the author: **sq9tn.cq@gmail.com** (also from the program: ⚙ Settings → Contact).
 
-**What is new in version 3.6.1** (details in the chapters in brackets):
+**What is new in version 3.7.0** (details in the chapters in brackets):
+
+- **Other radio (Hamlib)** — the buttons your radio knows now work: NB, DNR, DNF, AMP, ATT, AGC, WIDTH, SPLIT, VFO-B and bands; the others are greyed out. PO, ALC and COMP meters were added, and SWR also shows when you transmit with the radio's own microphone (4.6).
+- **TX level** — a slider for FT8, FT4, PSK31, RTTY and SSTV. With **AUTO** on, the program lowers the sound by itself when ALC is too high (17.2).
+- **FT8/FT4 waterfall in the large area** — the ⇤ button in the list header (17.2).
+- **Waterfall** — smoother on Icom radios, and the VFO marker in FIX follows the knob smoothly. In FIX the picture stays still while transmitting. New options: the filter band on the waterfall and “Sharp waterfall” (12.5).
+- **Hunting 🎯** — past expeditions also count when the log has no DXCC numbers. Load your log again after updating (13.8).
+- **Version with fixes** — a button in Settings → Version for getting a fix before the public release (20).
+- **Fixes** — the “Enable” button in PSKR works; an enlarged separate log window no longer returns to the program by itself; tabs shown in place of the hidden spectrum no longer cover Settings; the time in the QSO editor is always UTC in 24-hour format.
+
+**What was new in version 3.6.1:**
 
 - **FT8 and FT4** — a long DX spot list could freeze the window for a few seconds, and the program then cut the transmission. The list is now much lighter (24).
 - **Other radio (Hamlib)** — the CAT connection no longer drops every few seconds when the radio does not know one of the readings (volume, RF, squelch) (4.6).
@@ -227,7 +237,7 @@ The two newer radios (FTDX101D, IC-7300) were programmed solely from the officia
 
 ## 3. Installation
 
-The program is installed **only with the installer** `sTRXdr-3.6.1-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
+The program is installed **only with the installer** `sTRXdr-3.7.0-setup.exe`. Download it from the program website **https://strxdr.netlify.app** (download button). Later versions can be installed with **Check for updates** in the **Version** tab (20.1).
 
 ### 3.1 Step by step
 
@@ -374,7 +384,7 @@ Element size: ⚙ Settings → Appearance → **Interface scale** and **Side pan
 
 Via Hamlib you always get: VFO-A frequency, mode, PTT (with watchdog and TX time limit), power and S-meter, plus the repeater shift and tone in the FM 10 m module (17.5) if the radio supports them.
 
-**From the next version after 3.6.1** the program asks Hamlib what the selected radio can do and enables: **NB**, **DNR** and **DNF** (with levels), **preamp (AMP)**, **ATT**, **AGC**, **WIDTH**, **SHIFT**, **MIC GAIN**, **PROC LEVEL**, **ATU** and **TUNE**, **SPLIT**, **VFO-B**, **A⇄B**, **A→B**, the band buttons and the PO / ALC / COMP meters while transmitting. Anything the radio lacks is greyed out or hidden — the FT-991A has almost everything, the IC-725 nothing from this list. Hamlib has no NAR button and no radio equaliser. CW text is not sent through Hamlib, because on many radios it cannot be stopped. You can also tune on **2 m and 70 cm** (e.g. FT-991A): click a frequency digit or change the band on the radio; there are no separate buttons for these bands. Tested with the real Hamlib and a simulated radio, not yet on a real one.
+**From version 3.7** the program asks Hamlib what the selected radio can do and enables: **NB**, **DNR** and **DNF** (with levels), **preamp (AMP)**, **ATT**, **AGC**, **WIDTH**, **SHIFT**, **MIC GAIN**, **PROC LEVEL**, **ATU** and **TUNE**, **SPLIT**, **VFO-B**, **A⇄B**, **A→B**, the band buttons and the PO / ALC / COMP meters while transmitting. Anything the radio lacks is greyed out or hidden — the FT-991A has almost everything, the IC-725 nothing from this list. Hamlib has no NAR button and no radio equaliser. CW text is not sent through Hamlib, because on many radios it cannot be stopped. You can also tune on **2 m and 70 cm** (e.g. FT-991A): click a frequency digit or change the band on the radio; there are no separate buttons for these bands. Tested with the real Hamlib and a simulated radio, not yet on a real one.
 
  Hamlib **provides no radio spectrum** — choose an external SDR, the S-meter sweep or no spectrum. `rigctld` runs only with this profile and is closed together with the connection; FT-710, FTDX101D and IC-7300 work unchanged.
 
@@ -636,7 +646,7 @@ The bar above the spectrum (from the left):
 - **PEAK** (OFF / 10 s / Decay / ∞) — the maxima trace (Peak Hold), **Reset**.
 - **Averaging** (OFF, 2, 4, 8, 16, 32) — smooths the chart.
 - **Levels** AUTO / Manual + low/high sliders; **Intensity** — waterfall brightness.
-- **Chart: line / bars** and chart **colour**, waterfall **Palette**, **Waterfall** ×1 / ×2 / ×3 (speed). **From the next version after 3.6.1:** when the radio sends its picture slowly (Icom over USB: about 4 times a second), the waterfall scrolls smoothly instead of jumping, and in ⚙ Settings → Appearance you can turn on **Filter passband also on the waterfall** and **Sharp waterfall (no smoothing)**: the noise looks crisper and grainier, best at ×1 speed.
+- **Chart: line / bars** and chart **colour**, waterfall **Palette**, **Waterfall** ×1 / ×2 / ×3 (speed). **From version 3.7:** when the radio sends its picture slowly (Icom over USB: about 4 times a second), the waterfall scrolls smoothly instead of jumping, and in ⚙ Settings → Appearance you can turn on **Filter passband also on the waterfall** and **Sharp waterfall (no smoothing)**: the noise looks crisper and grainier, best at ×1 speed.
 
 On the spectrum: the **red cursor** = the VFO frequency; the **lighter area at the cursor** = the band you are listening to (USB to the right of the cursor, LSB to the left, CW on both sides). **Cluster spots** — callsigns at the top; clicking a spot tunes and puts the callsign in the log. **Holding the left button and moving the mouse sideways** (3.6) = fast tuning: the farther from where you clicked, the faster; right goes up in frequency, left goes down, and releasing the button or returning to the starting point stops it. **Dragging the spectrum with the mouse** = tuning together with the picture (enable in ⚙ Settings → Appearance; it then replaces hold-to-tune). **Hovering** shows the frequency and level.
 
@@ -773,7 +783,7 @@ Shorter: after copying the file, go back to the program — the new file selects
 
 - **Spectrum:** the **⧉** button on the spectrum bar. Click it, or grab it and drag it out of the program window: the spectrum opens in a separate window you can move to another monitor. In the spectrum window: **⛶** full screen (Esc exits), **⤓** dock back.
 - **Right-panel tabs:** DX, AUDIO, QMB and LOG have the same **⧉** button on the tab bar. After a click the window opens next to the panel. The **TX and MODES** tabs stay in the main window: they contain transmit buttons, and mode modules always run one at a time (to start another, turn the previous one off).
-- **Magnet:** drag the window over its place in the program (the spectrum over the spectrum area, a tab over the right panel). The place lights up green. Hold the window still for half a second and the module returns to its place. Closing the window with its X button also brings it back. **From the next version after 3.6.1** a much enlarged tab window (the log, for example) no longer jumps back into the panel by itself — use **⤓** or the X button.
+- **Magnet:** drag the window over its place in the program (the spectrum over the spectrum area, a tab over the right panel). The place lights up green. Hold the window still for half a second and the module returns to its place. Closing the window with its X button also brings it back. **From version 3.7** a much enlarged tab window (the log, for example) no longer jumps back into the panel by itself — use **⤓** or the X button.
 - **Tab board:** while the spectrum is in a separate window, its place shows "Place tabs here" buttons. Tabs you click are laid out side by side in equal columns; **✕** returns a tab to the right panel. Nothing is placed automatically. All tabs can be chosen: AUDIO, DX, **PSKR**, **TX**, **MODES**, QMB, LOG. Columns follow the order of your clicks, but **AUDIO is always first** (3.2). The board is in the main window, so transmitting works as in the panel; at the top of the MODES column you pick the module (CW, FT8, FT4, PSK31…) — still only one module runs at a time.
 - **Second monitor:** when Chrome asks for permission to manage windows on all your displays, choose **Allow**. Without it, windows return to the main screen after a restart. After allowing it, move the window to the second monitor once more. **Firefox** does not let the program open a window on the second monitor, or open windows at startup without permission for pop-ups — use Chrome when working with several monitors.
 - **S-meter:** the **⧉** button next to the S-meter opens a large S-meter with the S bar and the PO, SWR, ALC and COMP meters in a separate window — for example on a second monitor, **⛶** = full screen. The window always keeps the proportions of the meter: when you change its width or height, the other one follows. The S-meter in the program stays in place. Clicking the dial changes its style, clicking ⧉ again closes the window.
@@ -887,7 +897,7 @@ The **🎯 Hunting** button (bottom of the DX tab) opens a window with two tabs.
 
 **Calls** — each call has its own row and a comment shown in the notification. Asterisk = start of a call, e.g. `3Y*`. Into **Paste a whole list** you can paste many calls at once: separated by commas, spaces or one per line; put a comment after the call (`SP9AGB Arek`). **Split into rows** adds them to the list in alphabetical order; a repeated call is kept once. The list holds up to 200 calls. The same station on the same band and mode — at most once every 30 minutes. When you add a call (or turn on 🔔 for an entity) that is already in the Cluster, the notification appears right away.
 
-**DXCC entities** — the 340 entities of the DXCC list. **✓** means worked; the program marks it from your log (a QSO is enough, no QSL confirmation needed) and shows the number of QSOs and the bands. Click ✓ to correct it, e.g. when the program guessed the entity wrongly from an unusual call; the log itself is not changed, and a second click undoes the mark. From version 3.6.1 the program takes the entity from the DXCC number stored in the ADIF file (files from QRZ and most programs have it) then the name of the island or territory in the log, and the call only when there is neither; expeditions such as 3Y0J (Bouvet) or K1N (Navassa) then count for the right entity. If your log was loaded earlier, load the same file again (or click “Get from QRZ”) and click **Import** without ticking the duplicates: no QSO is doubled, the program only fills in the entity numbers. From the next version after 3.6.1 the program also knows over 3000 past expeditions and special event stations with their dates, so many of them count without loading the log again, and after an import it tells you how many QSOs were given an entity number and how many have none. With **missing only** on, entities worked in your log are hidden; one you marked by hand stays on the list with ✓. A country with several entities is a group: type “Spain” and you see Spain, the Balearic Islands, the Canary Islands, and Ceuta & Melilla.
+**DXCC entities** — the 340 entities of the DXCC list. **✓** means worked; the program marks it from your log (a QSO is enough, no QSL confirmation needed) and shows the number of QSOs and the bands. Click ✓ to correct it, e.g. when the program guessed the entity wrongly from an unusual call; the log itself is not changed, and a second click undoes the mark. From version 3.6.1 the program takes the entity from the DXCC number stored in the ADIF file (files from QRZ and most programs have it) then the name of the island or territory in the log, and the call only when there is neither; expeditions such as 3Y0J (Bouvet) or K1N (Navassa) then count for the right entity. If your log was loaded earlier, load the same file again (or click “Get from QRZ”) and click **Import** without ticking the duplicates: no QSO is doubled, the program only fills in the entity numbers. From version 3.7 the program also knows over 3000 past expeditions and special event stations with their dates, so many of them count without loading the log again, and after an import it tells you how many QSOs were given an entity number and how many have none. With **missing only** on, entities worked in your log are hidden; one you marked by hand stays on the list with ✓. A country with several entities is a group: type “Spain” and you see Spain, the Balearic Islands, the Canary Islands, and Ceuta & Melilla.
 
 - **🔔** next to an entity or a whole group — notify when it appears in the Cluster. It switches off by itself after a QSO with that entity.
 - **Notify about all missing entities** — works when the log contains QSOs or entities are marked by hand. Load your log first (LOG tab → Import). The 🔔 bells next to all missing entities then light up; when you untick it, only the ones you switched on yourself remain.
@@ -1091,7 +1101,7 @@ FT8 is a digital mode: stations transmit in turns in 15-second periods, and a QS
 6. **Auto TX** — when on, the program transmits by itself in its periods (only when the conditions in 17.2.3 are met). **Stop TX** interrupts at once.
 7. **Back to CQ** — returns to the last CQ call.
 8. **Auto-log** — after RR73 / 73 the QSO is saved by itself (mode FT8, reports, locator).
-9. The small **0–3 kHz waterfall** at the top shows the channels; **clicking** sets your transmit frequency (**TX Hz**, preferably a free spot). **even / odd** — the transmit period. **From the next version after 3.6.1:** the **⇤** button in the list header moves it to the place of the big waterfall (FT8 and FT4): you see a longer time and the free spots, the top graph stays, and the message list is longer. The 3D spectrum is off for that time and returns with the big waterfall. Change the height by dragging the bar between the graph and the waterfall. The big waterfall returns when you click again or switch the module off; the program remembers your choice for the next time FT8/FT4 is switched on.
+9. The small **0–3 kHz waterfall** at the top shows the channels; **clicking** sets your transmit frequency (**TX Hz**, preferably a free spot). **even / odd** — the transmit period. **From version 3.7:** the **⇤** button in the list header moves it to the place of the big waterfall (FT8 and FT4): you see a longer time and the free spots, the top graph stays, and the message list is longer. The 3D spectrum is off for that time and returns with the big waterfall. Change the height by dragging the bar between the graph and the waterfall. The big waterfall returns when you click again or switch the module off; the program remembers your choice for the next time FT8/FT4 is switched on.
 10. **Macros**: CQ DX, CQ POTA, 73, RR73.
 11. **Switch module off** — the radio returns to its phone settings.
 
@@ -1106,7 +1116,7 @@ Only when all of these hold at once: transmitting from the program is enabled, *
 - The safeguards of a single transmission do not change: time limit, SWR, consent, **Stop TX**. Switching Auto TX or the module off ends transmitting.
 
 #### 17.2.5 Hints
-- The **ALC** level in FT8 should not exceed half — too strong a signal from the computer may be distorted. **From the next version after 3.6.1** you lower it with the **TX level** slider below the **Stop TX** button (shared by FT8, FT4, PSK31, RTTY and SSTV; it does not change the microphone). When ALC goes above half, the program shows a message, and with **AUTO** on it lowers the signal by itself while transmitting; it never raises it. With the Hamlib profile this works only if the radio reports ALC through Hamlib: the **ALC** meter in the program must move while transmitting. Keep **PROC LEVEL** low (the program sets it to the lowest level by itself while the module is on). Closing or changing the module returns the level to 100%. In older versions reduce the USB modulation level in the radio (FT-710 USB MOD GAIN, IC-7300 USB MOD Level) or the power.
+- The **ALC** level in FT8 should not exceed half — too strong a signal from the computer may be distorted. **From version 3.7** you lower it with the **TX level** slider below the **Stop TX** button (shared by FT8, FT4, PSK31, RTTY and SSTV; it does not change the microphone). When ALC goes above half, the program shows a message, and with **AUTO** on it lowers the signal by itself while transmitting; it never raises it. With the Hamlib profile this works only if the radio reports ALC through Hamlib: the **ALC** meter in the program must move while transmitting. Keep **PROC LEVEL** low (the program sets it to the lowest level by itself while the module is on). Closing or changing the module returns the level to 100%. In older versions reduce the USB modulation level in the radio (FT-710 USB MOD GAIN, IC-7300 USB MOD Level) or the power.
 - Call stations with a good SNR. Transmit on a free frequency.
 - **Two decoding passes (3.2):** after the first pass the program “subtracts” the decoded stations from the period recording and searches again — weak stations hidden next to strong ones come out. In tests on 77 recordings: about 13% more decodes (about 70% of what WSJT-X decodes), no previously decoded station was lost, and decoding finishes in time before your transmission.
 - **SNR report** (3.2) computed as in WSJT-X — strong stations also get a true report (earlier all strong ones got about −08).
@@ -1318,7 +1328,7 @@ All changes are saved **permanently** (the `sTRXdr.json` file in `%APPDATA%\sTRX
 - **Interface language** — list in the window header: Polski, English, Deutsch, العربية (right-to-left layout), русский, italiano, français, español, português. The phone has the same choice in the ☰ menu.
 - **Font colour** — ⚙ Settings → **Appearance** → *Font colour*: a colour palette (white, cream, amber, green, blue, pink, violet, grey; first field = default). In the light theme the colour is darkened automatically for readability. **Reset appearance** restores the default.
 - **Update** — **Version** tab → **Check for updates**: the program checks strxdr.netlify.app; when a newer version exists it downloads the installer, starts it and closes itself. Not available while transmitting, and only on the computer running the program (not from the phone).
-- **Version with fixes** (from the next version after 3.6.1) — **Version** tab → **Check for a version with fixes**: the latest fixes before they reach the public version. The program does not offer it by itself; after the click it shows the number and changes and asks for your consent. The **Public version** button opens the program website with the regular version; you can install it at any time (your settings stay). On the phone and watch the APK is installed by hand.
+- **Version with fixes** (from version 3.7) — **Version** tab → **Check for a version with fixes**: the latest fixes before they reach the public version. The program does not offer it by itself; after the click it shows the number and changes and asks for your consent. The **Public version** button opens the program website with the regular version; you can install it at any time (your settings stay). On the phone and watch the APK is installed by hand.
 - **In-band SWR sweep** — transmitter panel, *In-band SWR sweep* box: **hold** the button until the plot reaches the band edge (FM carrier 5 W, one transmission, 41 points, about 7–10 s, hard 30 s limit). Releasing the button aborts; mode, frequency and power are restored. **Save PNG** saves the plot.
 - **Problems and solutions** — a tab with the most common troubles (expandable items); full description in chapter 28.
 
@@ -1813,9 +1823,9 @@ The Linux version has the same features as the Windows version (no beta label si
 
 ### 29.2 Running it
 
-1. Download `sTRXdr-3.6.1-x86_64.AppImage` from the program website (strxdr.netlify.app).
-2. Make the file executable: `chmod +x sTRXdr-3.6.1-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
-3. Run it: `./sTRXdr-3.6.1-x86_64.AppImage`. FUSE is not needed.
+1. Download `sTRXdr-3.7.0-x86_64.AppImage` from the program website (strxdr.netlify.app).
+2. Make the file executable: `chmod +x sTRXdr-3.7.0-x86_64.AppImage` (or in the file manager: Properties → Allow executing file).
+3. Run it: `./sTRXdr-3.7.0-x86_64.AppImage`. FUSE is not needed.
 4. Then as in chapter 4: choose the transceiver, ⚙ Settings → CAT (the port, e.g. `/dev/ttyUSB0`) and Audio.
 
 The program exits when you close its window.
@@ -1856,7 +1866,7 @@ The apps **do not control the transceiver directly**. They connect to the sTRXdr
 ### 30.1 Preparation and installation
 
 1. On the computer: ⚙ Settings → **Phone / Internet** — enable phone access and set a PIN; set up Tailscale as in 19.3. Transmitting from the phone needs the consents from 19.2.
-2. Download `sTRXdr-android-3.6.1.apk` from the program website (Android 8.0 or newer).
+2. Download `sTRXdr-android-3.7.0.apk` from the program website (Android 8.0 or newer).
 3. Allow installation from outside the store: Settings → Apps → Special access → **Install unknown apps** → pick your browser or the Files app → **Allow** (menu names depend on the phone maker).
 4. Open the downloaded file and install the app.
 
@@ -1895,7 +1905,7 @@ Because the app does not come from Google Play, you have to enable unknown sourc
 ### 30.5 Wear OS
 
 1. First install the phone app (30.1) and connect it to the program.
-2. Install `sTRXdr-wear-3.6.1.apk` on the watch through **ADB** (on the watch enable Developer options and ADB debugging, then on the computer `adb connect watch-address:port` and `adb install sTRXdr-wear-3.6.1.apk`) or with the **Wear Installer** app. Wear OS 3 or newer is required.
+2. Install `sTRXdr-wear-3.7.0.apk` on the watch through **ADB** (on the watch enable Developer options and ADB debugging, then on the computer `adb connect watch-address:port` and `adb install sTRXdr-wear-3.7.0.apk`) or with the **Wear Installer** app. Wear OS 3 or newer is required.
 3. The watch reaches the transceiver **through the phone** — it needs no internet of its own, but the phone must have the app running with an active connection. Without the phone the watch shows “No phone with sTRXdr”.
 4. The screen: frequency, mode and S-meter (moves smoothly since 3.6). The **crown or bezel** changes the frequency by the chosen step (with a vibration). **MENU:** step, band, mode, receive audio. **PTT:** hold the button — you transmit only while you hold it.
 
@@ -1926,7 +1936,7 @@ The macOS version (no beta label since 3.2.0) is built the same way as the other
 
 ### 31.2 Installation
 
-1. Download `sTRXdr-3.6.1-macOS.zip` from the program website (strxdr.netlify.app).
+1. Download `sTRXdr-3.7.0-macOS.zip` from the program website (strxdr.netlify.app).
 2. Unzip it and drag **sTRXdr** to the **Applications** folder. The app has to be in Applications, not in Downloads — otherwise the built-in updater will not work.
 
 ### 31.3 First launch

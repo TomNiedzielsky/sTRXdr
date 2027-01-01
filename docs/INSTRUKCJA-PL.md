@@ -1,4 +1,4 @@
-# sTRXdr 3.6.1 — instrukcja obsługi
+# sTRXdr 3.7.0 — instrukcja obsługi
 
 **Konsola do transceiverów Yaesu FT-710, FTDX101D, FTDX10, FTDX3000, FT-891 i Icom IC-7300, IC-7300MK2, IC-7610 (oraz innych przez Hamlib) · program SQ9TN**
 
@@ -6,7 +6,17 @@ Widmo i wodospad (z radia, SDR albo przemiatanie S-metrem) z Peak Hold i paletam
 
 Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radiu — patrz ankiety dla testerów (rozdział 26). Kontakt z autorem: **sq9tn.cq@gmail.com** (także z programu: ⚙ Ustawienia → Kontakt).
 
-**Nowości w wersji 3.6.1** (szczegóły w rozdziałach w nawiasach):
+**Nowości w wersji 3.7.0** (szczegóły w rozdziałach w nawiasach):
+
+- **Inne radio (Hamlib)** — działają przyciski, które Twoje radio zna: NB, DNR, DNF, AMP, ATT, AGC, WIDTH, SPLIT, VFO-B i pasma; pozostałe są wyszarzone. Doszły mierniki PO, ALC i COMP, a SWR widać także przy nadawaniu z mikrofonu radia (4.6).
+- **Poziom nadawania** — suwak dla FT8, FT4, PSK31, RTTY i SSTV. Z włączonym **AUTO** program sam ścisza dźwięk, gdy ALC jest za wysokie (17.2).
+- **Wodospad FT8/FT4 na dużym miejscu** — przycisk ⇤ w nagłówku listy (17.2).
+- **Wodospad** — na Icomach opada płynniej, a znacznik VFO w FIX idzie płynnie za gałką. W FIX obraz stoi przy nadawaniu. Nowe opcje: pasmo filtra na wodospadzie i „Ostry wodospad” (12.5).
+- **Polowanie 🎯** — dawne wyprawy zaliczają się także wtedy, gdy log nie ma numerów DXCC. Po aktualizacji wczytaj log jeszcze raz (13.8).
+- **Wersja z poprawkami** — przycisk w Ustawienia → Wersja, gdy chcesz dostać poprawkę przed wydaniem publicznym (20).
+- **Poprawki** — działa guzik „Włącz” w PSKR; powiększone osobne okno logu nie wraca samo do programu; zakładki w miejscu ukrytego widma nie zasłaniają Ustawień; godzina w edycji łączności jest zawsze w UTC i w zapisie 24 h.
+
+**Nowości w wersji 3.6.1:**
 
 - **FT8 i FT4** — długa lista spotów DX potrafiła zatrzymać okno na kilka sekund i program przerywał wtedy nadawanie. Lista jest teraz dużo lżejsza (24).
 - **Inne radio (Hamlib)** — połączenie CAT nie znika już co kilka sekund, gdy radio nie zna któregoś odczytu (głośność, RF, squelch) (4.6).
@@ -157,7 +167,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 
 **Spis treści**
 
-1. Co to jest sTRXdr 3.6.1
+1. Co to jest sTRXdr 3.7.0
 2. Wymagania
 3. Instalacja
 4. Kolejność uruchamiania, wybór radia i pierwsze uruchomienie
@@ -194,7 +204,7 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 ---
 
 
-## 1. Co to jest sTRXdr 3.6.1
+## 1. Co to jest sTRXdr 3.7.0
 
 **sTRXdr** to konsola do transceiverów krótkofalowych w przeglądarce Chrome (okno programu). Obsługuje **trzy radia**:
 
@@ -227,7 +237,7 @@ Dwa radia (FTDX101D, IC-7300) zostały oprogramowane wyłącznie na podstawie of
 
 ## 3. Instalacja
 
-Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.6.1-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
+Program instaluje się **wyłącznie instalatorem** `sTRXdr-3.7.0-setup.exe`. Plik pobierz ze strony programu **https://strxdr.netlify.app** (przycisk pobierania). Kolejne wersje możesz instalować przyciskiem **Sprawdź aktualizacje** w zakładce **Wersja** (20.1).
 
 ### 3.1 Krok po kroku
 
@@ -374,7 +384,7 @@ Modele **FTDX10, FTDX3000, FT-891, IC-7300MK2 i IC-7610** są od wersji 3.2.0 pe
 
 Przez Hamlib zawsze działa: częstotliwość VFO-A, emisja, PTT (z watchdogiem i limitem czasu TX), moc i S-metr, a w module FM 10 m także przesunięcie i ton (17.5), jeśli radio je zna.
 
-**Od następnej wersji po 3.6.1** program po połączeniu sprawdza w Hamlib, co umie wybrane radio, i włącza dla niego: **NB**, **DNR** i **DNF** (z poziomami), **przedwzmacniacz (AMP)**, **ATT**, **AGC**, **WIDTH**, **SHIFT**, **MIC GAIN**, **PROC LEVEL**, **ATU** i **TUNE**, **SPLIT**, **VFO-B**, **A⇄B**, **A→B**, przyciski pasm i mierniki PO / ALC / COMP przy nadawaniu. Czego radio nie ma, jest wyszarzone albo ukryte — np. FT-991A ma prawie wszystko, a IC-725 nic z tej listy. Hamlib nie zna przycisku NAR i korektora radia. Tekstu CW przez Hamlib program nie nadaje, bo w wielu radiach nie da się go przerwać. Można też stroić na **2 m i 70 cm** (np. FT-991A): kliknij cyfrę częstotliwości albo zmień pasmo w radiu; osobnych przycisków tych pasm nie ma. Sprawdzone z prawdziwym Hamlib i udawanym radiem, na prawdziwym radiu jeszcze nie.
+**Od wersji 3.7** program po połączeniu sprawdza w Hamlib, co umie wybrane radio, i włącza dla niego: **NB**, **DNR** i **DNF** (z poziomami), **przedwzmacniacz (AMP)**, **ATT**, **AGC**, **WIDTH**, **SHIFT**, **MIC GAIN**, **PROC LEVEL**, **ATU** i **TUNE**, **SPLIT**, **VFO-B**, **A⇄B**, **A→B**, przyciski pasm i mierniki PO / ALC / COMP przy nadawaniu. Czego radio nie ma, jest wyszarzone albo ukryte — np. FT-991A ma prawie wszystko, a IC-725 nic z tej listy. Hamlib nie zna przycisku NAR i korektora radia. Tekstu CW przez Hamlib program nie nadaje, bo w wielu radiach nie da się go przerwać. Można też stroić na **2 m i 70 cm** (np. FT-991A): kliknij cyfrę częstotliwości albo zmień pasmo w radiu; osobnych przycisków tych pasm nie ma. Sprawdzone z prawdziwym Hamlib i udawanym radiem, na prawdziwym radiu jeszcze nie.
 
  Hamlib **nie daje widma radia** — wybierz zewnętrzny SDR, przemiatanie S-metrem albo brak widma. `rigctld` działa tylko przy tym profilu i jest zamykany razem z połączeniem; FT-710, FTDX101D i IC-7300 działają bez zmian.
 
@@ -636,7 +646,7 @@ Pasek nad widmem (od lewej):
 - **PEAK** (WYŁ / 10 s / Opada / ∞) — ślad szczytów (Peak Hold), **Reset**.
 - **Uśrednianie** (WYŁ, 2, 4, 8, 16, 32) — wygładzenie wykresu.
 - **Poziomy** AUTO / Ręcznie + suwaki dół/góra; **Natężenie** — jasność wodospadu.
-- **Wykres: linia / słupki** i **kolor** wykresu, **Paleta** wodospadu, **Wodospad** ×1 / ×2 / ×3 (prędkość). **Od następnej wersji po 3.6.1:** gdy radio wysyła obraz rzadko (Icom przez USB: ok. 4 razy na sekundę), wodospad opada płynnie zamiast skokami, a w ⚙ Ustawienia → Wygląd możesz włączyć **Pasmo filtra także na wodospadzie** oraz **Ostry wodospad (bez wygładzania)**: szum jest ostrzejszy i bardziej ziarnisty, najlepiej przy prędkości ×1.
+- **Wykres: linia / słupki** i **kolor** wykresu, **Paleta** wodospadu, **Wodospad** ×1 / ×2 / ×3 (prędkość). **Od wersji 3.7:** gdy radio wysyła obraz rzadko (Icom przez USB: ok. 4 razy na sekundę), wodospad opada płynnie zamiast skokami, a w ⚙ Ustawienia → Wygląd możesz włączyć **Pasmo filtra także na wodospadzie** oraz **Ostry wodospad (bez wygładzania)**: szum jest ostrzejszy i bardziej ziarnisty, najlepiej przy prędkości ×1.
 
 Na widmie: **czerwony kursor** = częstotliwość VFO; **jaśniejsze pole przy kursorze** = pasmo, którego słuchasz (USB w prawo od kursora, LSB w lewo, CW po obu stronach). **Spoty z klastra** — znaki u góry; kliknięcie spotu stroi i wpisuje znak do logu. **Przytrzymanie lewego przycisku i odsunięcie myszy w bok** (3.6) = szybkie strojenie: im dalej od miejsca kliknięcia, tym szybciej; w prawo częstotliwość rośnie, w lewo maleje, a puszczenie przycisku albo powrót w miejsce kliknięcia zatrzymuje strojenie. **Przeciąganie widma myszą** = strojenie razem z obrazem (włącz w ⚙ Ustawienia → Wygląd; zastępuje wtedy strojenie przytrzymaniem). **Najechanie myszą** pokazuje częstotliwość i poziom.
 
@@ -773,7 +783,7 @@ Krócej: po wrzuceniu pliku wróć do programu — nowy plik zaznaczy się sam n
 
 - **Widmo:** przycisk **⧉** na pasku widma. Kliknij go albo chwyć i wyciągnij poza okno programu: widmo otworzy się w osobnym oknie, które przeniesiesz na inny monitor. W oknie widma: **⛶** pełny ekran (Esc wychodzi), **⤓** przypięcie z powrotem.
 - **Zakładki prawego panelu:** DX, AUDIO, QMB i LOG mają ten sam przycisk **⧉** na pasku zakładek. Po kliknięciu okno otwiera się obok panelu. Zakładki **TX i EMISJE** zostają w głównym oknie: są w nich przyciski nadawania, a moduły emisji działają zawsze pojedynczo (żeby włączyć inny, trzeba wyłączyć poprzedni).
-- **Magnes:** przeciągnij okno nad jego miejsce w programie (widmo nad pole widma, zakładkę nad prawy panel). Miejsce podświetli się na zielono. Zatrzymaj okno na pół sekundy, a moduł wróci na swoje miejsce. Zamknięcie okna krzyżykiem też go przywraca. **Od następnej wersji po 3.6.1** mocno powiększone okno zakładki (na przykład log) nie wskakuje już samo do panelu — wraca przyciskiem **⤓** albo krzyżykiem.
+- **Magnes:** przeciągnij okno nad jego miejsce w programie (widmo nad pole widma, zakładkę nad prawy panel). Miejsce podświetli się na zielono. Zatrzymaj okno na pół sekundy, a moduł wróci na swoje miejsce. Zamknięcie okna krzyżykiem też go przywraca. **Od wersji 3.7** mocno powiększone okno zakładki (na przykład log) nie wskakuje już samo do panelu — wraca przyciskiem **⤓** albo krzyżykiem.
 - **Tablica zakładek:** gdy widmo jest w osobnym oknie, w jego miejscu pojawiają się przyciski „Ułóż tutaj zakładki”. Kliknięte zakładki układają się obok siebie w równych kolumnach, **✕** odkłada zakładkę do prawego panelu. Nic nie układa się samo. Do wyboru są wszystkie zakładki: AUDIO, DX, **PSKR**, **TX**, **EMISJE**, QMB, LOG. Kolumny stoją w kolejności klikania, ale **AUDIO jest zawsze pierwsza** (3.2). Tablica jest w głównym oknie, więc nadawanie działa jak w panelu; w kolumnie EMISJE u góry wybierasz moduł (CW, FT8, FT4, PSK31…) — nadal działa tylko jeden moduł naraz.
 - **Drugi monitor:** gdy Chrome zapyta o zgodę na zarządzanie oknami na wszystkich ekranach, wybierz **Zezwól**. Bez tej zgody okna po ponownym uruchomieniu wracają na główny ekran. Po jej udzieleniu przenieś okno na drugi monitor jeszcze raz. **Firefox** nie pozwala programowi otworzyć okna na drugim monitorze ani otwierać okien przy starcie bez zgody na wyskakujące okna — do pracy na kilku monitorach używaj Chrome.
 - **S-metr:** przycisk **⧉** obok S-metra otwiera duży S-metr z linijką S i wskaźnikami PO, SWR, ALC i COMP w osobnym oknie — na przykład na drugim monitorze, **⛶** = pełny ekran. Okno zawsze trzyma proporcje miernika: gdy zmienisz jego szerokość albo wysokość, drugi wymiar dopasuje się sam. S-metr w programie zostaje na swoim miejscu. Kliknięcie w tarczę zmienia jej styl, ponowne kliknięcie ⧉ zamyka okno.
@@ -887,7 +897,7 @@ Przycisk **🎯 Polowanie** (dół zakładki DX) otwiera okno z dwiema zakładka
 
 **Znaki** — każdy znak ma swój wiersz i komentarz, który pokaże się w powiadomieniu. Gwiazdka = początek znaku, np. `3Y*`. W pole **Wklej całą listę** możesz wkleić wiele znaków naraz: po przecinku, po spacji albo każdy w osobnym wierszu; komentarz wpisz za znakiem (`SP9AGB Arek`). **Rozłóż na wiersze** dopisuje je do listy i układa alfabetycznie; powtórzony znak zostaje raz. Lista mieści do 200 znaków. Ta sama stacja na tym samym paśmie i emisji — najwyżej raz na 30 minut. Gdy dodasz znak (albo włączysz 🔔 przy kraju), który już jest w Clusterze, powiadomienie pokaże się od razu.
 
-**Kraje DXCC** — 340 pozycji z listy DXCC. **✓** oznacza kraj zrobiony; program zaznacza go sam z Twojego logu (liczy się sama łączność, bez potwierdzenia QSL) i pokazuje liczbę łączności oraz pasma. Kliknięciem w ✓ możesz to poprawić, np. gdy program źle odgadł kraj z nietypowego znaku; log się od tego nie zmienia, a drugie kliknięcie cofa zaznaczenie. Od wersji 3.6.1 program bierze kraj z numeru DXCC zapisanego w pliku ADIF (mają go pliki z QRZ i większości programów), a gdy go nie ma — z nazwy wyspy lub terytorium w logu, na końcu ze znaku; dzięki temu wyprawy takie jak 3Y0J (Bouvet) czy K1N (Navassa) trafiają do właściwego kraju. Gdy log był wczytany wcześniej, wczytaj ten sam plik jeszcze raz (albo kliknij „Pobierz z QRZ”) i kliknij **Importuj** bez zaznaczania duplikatów: łączności się nie podwoją, program tylko uzupełni numery krajów. Od następnej wersji po 3.6.1 program zna też ponad 3000 dawnych wypraw i stacji okolicznościowych z datami, więc wiele z nich zaliczy się bez ponownego wczytywania logu, a po imporcie napisze, ile łączności dostało numer kraju i ile go nie ma. Przy włączonym **tylko brakujące** chowają się kraje zrobione w logu; kraj zaznaczony ręcznie zostaje na liście z ✓. Kraj złożony z kilku pozycji jest grupą: wpisz „Hiszpania”, a zobaczysz Hiszpanię, Baleary, Wyspy Kanaryjskie oraz Ceutę i Melillę.
+**Kraje DXCC** — 340 pozycji z listy DXCC. **✓** oznacza kraj zrobiony; program zaznacza go sam z Twojego logu (liczy się sama łączność, bez potwierdzenia QSL) i pokazuje liczbę łączności oraz pasma. Kliknięciem w ✓ możesz to poprawić, np. gdy program źle odgadł kraj z nietypowego znaku; log się od tego nie zmienia, a drugie kliknięcie cofa zaznaczenie. Od wersji 3.6.1 program bierze kraj z numeru DXCC zapisanego w pliku ADIF (mają go pliki z QRZ i większości programów), a gdy go nie ma — z nazwy wyspy lub terytorium w logu, na końcu ze znaku; dzięki temu wyprawy takie jak 3Y0J (Bouvet) czy K1N (Navassa) trafiają do właściwego kraju. Gdy log był wczytany wcześniej, wczytaj ten sam plik jeszcze raz (albo kliknij „Pobierz z QRZ”) i kliknij **Importuj** bez zaznaczania duplikatów: łączności się nie podwoją, program tylko uzupełni numery krajów. Od wersji 3.7 program zna też ponad 3000 dawnych wypraw i stacji okolicznościowych z datami, więc wiele z nich zaliczy się bez ponownego wczytywania logu, a po imporcie napisze, ile łączności dostało numer kraju i ile go nie ma. Przy włączonym **tylko brakujące** chowają się kraje zrobione w logu; kraj zaznaczony ręcznie zostaje na liście z ✓. Kraj złożony z kilku pozycji jest grupą: wpisz „Hiszpania”, a zobaczysz Hiszpanię, Baleary, Wyspy Kanaryjskie oraz Ceutę i Melillę.
 
 - **🔔** przy kraju albo przy całej grupie — powiadom, gdy pojawi się w Clusterze. Wyłącza się samo, gdy zrobisz łączność z tym krajem.
 - **Powiadamiaj o wszystkich brakujących krajach** — działa, gdy w logu są łączności albo ręcznie zaznaczone kraje. Najpierw wczytaj swój log (zakładka LOG → Import). Przy wszystkich brakujących krajach zapalają się wtedy dzwonki 🔔; po odznaczeniu zostają tylko te, które włączysz sam.
@@ -1091,7 +1101,7 @@ FT8 to emisja cyfrowa: stacje nadają na zmianę w 15-sekundowych okresach, a ł
 6. **Auto TX** — gdy włączone, program nadaje sam w swoich okresach (tylko gdy spełnione są warunki z 17.2.3). **Stop TX** natychmiast przerywa.
 7. **Wróć do CQ** — wraca do ostatniego wywołania CQ.
 8. **Auto-log** — po RR73 / 73 QSO zapisuje się samo (emisja FT8, raporty, lokator).
-9. Mały **wodospad 0–3 kHz** u góry pokazuje kanały; **kliknięcie** ustawia Twoją częstotliwość nadawania (**TX Hz**, najlepiej wolne miejsce). **parz. / nieparz.** — okres nadawania. **Od następnej wersji po 3.6.1:** przycisk **⇤** w nagłówku listy przenosi go na miejsce dużego wodospadu (FT8 i FT4): widać dłuższy czas i wolne miejsca, górny wykres zostaje, a lista łączności jest dłuższa. Widmo 3D jest na ten czas wyłączone i wraca razem z dużym wodospadem. Wysokość zmieniasz, przeciągając pasek między wykresem a wodospadem. Duży wodospad wraca po ponownym kliknięciu albo po wyłączeniu modułu; program pamięta wybór do następnego włączenia FT8/FT4.
+9. Mały **wodospad 0–3 kHz** u góry pokazuje kanały; **kliknięcie** ustawia Twoją częstotliwość nadawania (**TX Hz**, najlepiej wolne miejsce). **parz. / nieparz.** — okres nadawania. **Od wersji 3.7:** przycisk **⇤** w nagłówku listy przenosi go na miejsce dużego wodospadu (FT8 i FT4): widać dłuższy czas i wolne miejsca, górny wykres zostaje, a lista łączności jest dłuższa. Widmo 3D jest na ten czas wyłączone i wraca razem z dużym wodospadem. Wysokość zmieniasz, przeciągając pasek między wykresem a wodospadem. Duży wodospad wraca po ponownym kliknięciu albo po wyłączeniu modułu; program pamięta wybór do następnego włączenia FT8/FT4.
 10. **Makra**: CQ DX, CQ POTA, 73, RR73.
 11. **Wyłącz moduł** — radio wraca do ustawień fonii.
 
@@ -1106,7 +1116,7 @@ Tylko gdy jednocześnie: nadawanie z programu jest włączone, **Auto TX** włą
 - Bezpieczniki pojedynczego nadawania nie zmieniają się: limit czasu, SWR, zgoda, **Stop TX**. Wyłączenie Auto TX albo modułu kończy nadawanie.
 
 #### 17.2.5 Wskazówki
-- Poziom **ALC** przy FT8 nie powinien przekraczać połowy — za mocny sygnał z komputera może się zniekształcać. **Od następnej wersji po 3.6.1** zmniejszasz go suwakiem **Poziom nadawania** pod przyciskiem **Stop TX** (wspólny dla FT8, FT4, PSK31, RTTY i SSTV; mikrofonu nie zmienia). Gdy ALC przekracza połowę, program pokazuje komunikat, a z włączonym **AUTO** sam ścisza sygnał przy nadawaniu; sam nigdy nie podgłaśnia. W profilu Hamlib działa to tylko z radiem, które podaje ALC przez Hamlib: przy nadawaniu miernik **ALC** w programie musi się ruszać. **PROC LEVEL** trzymaj nisko (program ustawia go sam na najniższy poziom na czas pracy modułu). Po zamknięciu lub zmianie modułu poziom wraca do 100%. W starszych wersjach zmniejsz poziom modulacji USB w radiu (FT-710 USB MOD GAIN, IC-7300 USB MOD Level) albo moc.
+- Poziom **ALC** przy FT8 nie powinien przekraczać połowy — za mocny sygnał z komputera może się zniekształcać. **Od wersji 3.7** zmniejszasz go suwakiem **Poziom nadawania** pod przyciskiem **Stop TX** (wspólny dla FT8, FT4, PSK31, RTTY i SSTV; mikrofonu nie zmienia). Gdy ALC przekracza połowę, program pokazuje komunikat, a z włączonym **AUTO** sam ścisza sygnał przy nadawaniu; sam nigdy nie podgłaśnia. W profilu Hamlib działa to tylko z radiem, które podaje ALC przez Hamlib: przy nadawaniu miernik **ALC** w programie musi się ruszać. **PROC LEVEL** trzymaj nisko (program ustawia go sam na najniższy poziom na czas pracy modułu). Po zamknięciu lub zmianie modułu poziom wraca do 100%. W starszych wersjach zmniejsz poziom modulacji USB w radiu (FT-710 USB MOD GAIN, IC-7300 USB MOD Level) albo moc.
 - Wywołuj stacje z dobrym SNR. Nadawaj na wolnej częstotliwości.
 - **Dwie rundy dekodowania (3.2):** po pierwszym przejściu program „odejmuje” odebrane stacje z nagrania okresu i szuka jeszcze raz — wtedy wychodzą słabe stacje schowane obok mocnych. W testach na 77 nagraniach: o ok. 13% więcej dekodów (ok. 70% tego, co dekoduje WSJT-X), żadna wcześniej odbierana stacja nie zginęła, a dekodowanie mieści się w czasie przed Twoim nadawaniem.
 - **Raport SNR** (3.2) liczony jak w WSJT-X — także mocne stacje dostają prawdziwy raport (dawniej wszystkie silne miały ok. −08).
@@ -1318,7 +1328,7 @@ Wszystkie zmiany zapisują się **na stałe** (plik `sTRXdr.json` w `%APPDATA%\s
 - **Język interfejsu** — lista w nagłówku okna: polski, English, Deutsch, العربية (układ od prawej do lewej), русский, italiano, français, español, português. Telefon ma ten sam wybór w menu ☰.
 - **Kolor czcionki** — ⚙ Ustawienia → **Wygląd** → *Kolor czcionki*: paleta kolorów (biały, kremowy, bursztynowy, zielony, niebieski, różowy, fioletowy, szary; pierwsze pole = domyślny). W jasnym motywie kolor jest automatycznie przyciemniany dla czytelności. **Zeruj wygląd** przywraca domyślny.
 - **Aktualizacja** — zakładka **Wersja** → **Sprawdź aktualizacje**: program sprawdza stronę strxdr.netlify.app; gdy jest nowsza wersja, pobiera instalator, uruchamia go i zamyka się. Nie działa w trakcie nadawania i tylko na komputerze z programem (nie z telefonu).
-- **Wersja z poprawkami** (od następnej wersji po 3.6.1) — zakładka **Wersja** → **Sprawdź wersję z poprawkami**: najnowsze poprawki, zanim trafią do wersji publicznej. Program sam jej nie proponuje; po kliknięciu pokazuje numer i zmiany i pyta o zgodę. Przycisk **Wersja publiczna** otwiera stronę programu ze zwykłą wersją; możesz ją zainstalować w każdej chwili (ustawienia zostają). Na telefonie i zegarku plik APK instaluje się ręcznie.
+- **Wersja z poprawkami** (od wersji 3.7) — zakładka **Wersja** → **Sprawdź wersję z poprawkami**: najnowsze poprawki, zanim trafią do wersji publicznej. Program sam jej nie proponuje; po kliknięciu pokazuje numer i zmiany i pyta o zgodę. Przycisk **Wersja publiczna** otwiera stronę programu ze zwykłą wersją; możesz ją zainstalować w każdej chwili (ustawienia zostają). Na telefonie i zegarku plik APK instaluje się ręcznie.
 - **Pomiar SWR w paśmie** — panel nadajnika, ramka *Pomiar SWR w paśmie*: **przytrzymaj** przycisk, aż wykres dojdzie do końca pasma (nośna FM 5 W, jedno nadawanie, 41 punktów, ok. 7–10 s, twardy limit 30 s). Puszczenie przycisku przerywa pomiar; emisja, częstotliwość i moc wracają do poprzednich. **Zapisz PNG** zapisuje wykres.
 - **Problemy i rozwiązania** — zakładka z najczęstszymi kłopotami (rozwijane pozycje); pełny opis w rozdziale 28.
 
@@ -1813,9 +1823,9 @@ Wersja na Linuksa ma te same funkcje co wersja na Windows (od 3.2.0 bez oznaczen
 
 ### 29.2 Uruchomienie
 
-1. Pobierz `sTRXdr-3.6.1-x86_64.AppImage` ze strony programu (strxdr.netlify.app).
-2. Nadaj plikowi prawo uruchamiania: `chmod +x sTRXdr-3.6.1-x86_64.AppImage` (albo w menedżerze plików: Właściwości → Zezwól na wykonywanie pliku).
-3. Uruchom: `./sTRXdr-3.6.1-x86_64.AppImage`. FUSE nie jest potrzebny.
+1. Pobierz `sTRXdr-3.7.0-x86_64.AppImage` ze strony programu (strxdr.netlify.app).
+2. Nadaj plikowi prawo uruchamiania: `chmod +x sTRXdr-3.7.0-x86_64.AppImage` (albo w menedżerze plików: Właściwości → Zezwól na wykonywanie pliku).
+3. Uruchom: `./sTRXdr-3.7.0-x86_64.AppImage`. FUSE nie jest potrzebny.
 4. Dalej tak samo jak w rozdziale 4: wybór transceivera, ⚙ Ustawienia → CAT (port, np. `/dev/ttyUSB0`) i Audio.
 
 Program kończy pracę razem z zamknięciem swojego okna.
@@ -1856,7 +1866,7 @@ Aplikacje **nie sterują transceiverem bezpośrednio**. Łączą się z programe
 ### 30.1 Przygotowanie i instalacja
 
 1. Na komputerze: ⚙ Ustawienia → **Telefon / Internet** — włącz dostęp z telefonu i ustaw PIN; Tailscale skonfiguruj według 19.3. Nadawanie z telefonu wymaga zgód z 19.2.
-2. Pobierz `sTRXdr-android-3.6.1.apk` ze strony programu (Android 8.0 lub nowszy).
+2. Pobierz `sTRXdr-android-3.7.0.apk` ze strony programu (Android 8.0 lub nowszy).
 3. Zezwól na instalację spoza sklepu: Ustawienia → Aplikacje → Specjalny dostęp → **Instalowanie nieznanych aplikacji** → wybierz przeglądarkę albo aplikację Pliki → **Zezwól** (nazwy menu zależą od producenta telefonu).
 4. Otwórz pobrany plik i zainstaluj aplikację.
 
@@ -1895,7 +1905,7 @@ Ponieważ aplikacja nie pochodzi ze sklepu Google Play, trzeba włączyć niezna
 ### 30.5 Wear OS
 
 1. Najpierw zainstaluj aplikację na telefonie (30.1) i połącz ją z programem.
-2. Plik `sTRXdr-wear-3.6.1.apk` zainstaluj na zegarku przez **ADB** (na zegarku włącz Opcje programisty i debugowanie ADB, potem na komputerze `adb connect adres-zegarka:port` i `adb install sTRXdr-wear-3.6.1.apk`) albo aplikacją **Wear Installer**. Wymagany jest Wear OS 3 lub nowszy.
+2. Plik `sTRXdr-wear-3.7.0.apk` zainstaluj na zegarku przez **ADB** (na zegarku włącz Opcje programisty i debugowanie ADB, potem na komputerze `adb connect adres-zegarka:port` i `adb install sTRXdr-wear-3.7.0.apk`) albo aplikacją **Wear Installer**. Wymagany jest Wear OS 3 lub nowszy.
 3. Zegarek łączy się z transceiverem **przez telefon** — nie potrzebuje własnego internetu, ale telefon musi mieć uruchomioną aplikację z aktywnym połączeniem. Bez telefonu zegarek pokazuje „Brak telefonu z sTRXdr”.
 4. Ekran: częstotliwość, emisja i S-metr (od 3.6 porusza się płynnie). **Koronka lub bezel** zmienia częstotliwość o wybrany krok (z wibracją). **MENU:** krok, pasmo, emisja, odbiór audio. **PTT:** przytrzymaj przycisk — nadajesz tylko, dopóki trzymasz.
 
@@ -1926,7 +1936,7 @@ Wersja na macOS (od 3.2.0 bez oznaczenia beta) jest budowana tak samo jak pozost
 
 ### 31.2 Instalacja
 
-1. Pobierz `sTRXdr-3.6.1-macOS.zip` ze strony programu (strxdr.netlify.app).
+1. Pobierz `sTRXdr-3.7.0-macOS.zip` ze strony programu (strxdr.netlify.app).
 2. Rozpakuj zip i przeciągnij **sTRXdr** do folderu **Programy** (Applications). Aplikacja musi leżeć w Programach, a nie w Pobranych — inaczej nie zadziała wbudowana aktualizacja.
 
 ### 31.3 Pierwsze uruchomienie

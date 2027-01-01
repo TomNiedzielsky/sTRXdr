@@ -2,7 +2,7 @@
 
 **Panel sterowania transceiverami krótkofalarskimi: CAT / CI-V po USB, audio z karty USB, duże widmo z wodospadem i Peak Hold, wirtualne pokrętło VFO, emisje cyfrowe i praca zdalna z telefonu.**
 
-Wersja 3.6.1 · autor: Tomasz Niedzielski, SQ9TN · licencja GPL-3.0-only
+Wersja 3.7.0 · autor: Tomasz Niedzielski, SQ9TN · licencja GPL-3.0-only
 
 **Gotowe programy i instrukcje (PL / EN) do pobrania: <https://strxdr.netlify.app>**
 
@@ -26,7 +26,7 @@ sTRXdr to jeden program uruchamiany na komputerze przy transceiverze. Otwiera si
 | Yaesu FTDX101D (MAIN/SUB, VC Tune) | obsługiwany; widmo przez małą płytkę w gnieździe ACC albo z SDR |
 | Icom IC-7300 | obsługiwany |
 | Yaesu FTDX10, Yaesu FTDX3000, Yaesu FT-891, Icom IC-7300MK2, Icom IC-7610 | obsługiwane (oficjalne instrukcje CAT / CI-V); FTDX10: widmo przez małą płytkę w gnieździe ACC albo z SDR |
-| Inne transceivery przez Hamlib (`rigctld`) | podstawowo: częstotliwość, emisja, PTT, moc, S-metr; bez widma z radia |
+| Inne transceivery przez Hamlib (`rigctld`) | częstotliwość, emisja, PTT, moc, S-metr i mierniki nadawania oraz przyciski, które dane radio zna (NB, DNR, AMP, ATT, AGC, SPLIT); bez widma z radia |
 
 Używamy wyłącznie komend z oficjalnych instrukcji CAT / CI-V producentów.
 

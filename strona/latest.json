@@ -1,19 +1,19 @@
 {
-  "version": "3.6.1",
-  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.6.1-setup.exe",
+  "version": "3.7.0",
+  "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.7.0-setup.exe",
   "sha256": "79db1f59bc55395489c716051267b19417afb5b13958ba81e333d350bd6765aa",
   "linux": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.6.1-x86_64.AppImage",
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.7.0-x86_64.AppImage",
     "sha256": "46940b5f232c0c63a53c0e6135c6cd832082bd377c763960e1e49fcfbfbe1661"
   },
   "mac": {
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.6.1-macOS.zip",
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-3.7.0-macOS.zip",
     "sha256": "ca04b337573a87fd7b331d92350676b9a1c481b0692b33d2b2b61666a4895dad"
   },
   "android": {
-    "version": "3.6.1",
-    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.6.1.apk"
+    "version": "3.7.0",
+    "url": "https://github.com/TomNiedzielsky/sTRXdr/releases/latest/download/sTRXdr-android-3.7.0.apk"
   },
-  "date": "2026-12-30",
-  "notes": "Poprawki: FT8 i FT4 nie urywają się przy długiej liście DX; połączenie przez Hamlib nie znika co kilka sekund; Polowanie liczy kraje także z numeru DXCC w logu (wczytaj log jeszcze raz). Nowość: „Ukryj widmo i wodospad” dla radia bez widma. / Fixes: FT8 and FT4 no longer cut out with a long DX list; the Hamlib connection no longer drops every few seconds; Hunting also uses the DXCC number from the log (load your log again). New: “Hide spectrum and waterfall” for radios without a spectrum."
+  "date": "2027-01-01",
+  "notes": "Nowości: przyciski i mierniki nadawania w innych radiach przez Hamlib; suwak „Poziom nadawania” z AUTO dla emisji cyfrowych; duży wodospad FT8/FT4; płynniejszy wodospad na Icomach; dawne wyprawy w Polowaniu (wczytaj log jeszcze raz). Poprawki: PSKR, osobne okno logu, godzina w logu 24 h UTC. / New: buttons and TX meters for other radios via Hamlib; TX level slider with AUTO for digital modes; large FT8/FT4 waterfall; smoother waterfall on Icom radios; past expeditions in Hunting (load your log again). Fixes: PSKR, separate log window, 24-hour UTC time in the log."
 }
