@@ -154,7 +154,7 @@ Items marked **“to be confirmed”** have to be checked on your radio — see 
 
 **What is new in version 2.2.0** (details in the chapters in brackets):
 
-- **Warning about a wrong “Output to the radio”** — the field is now also visible in the Audio tab, and the program will not transmit FT8 / PSK31 to a sound card other than the radio’s (3.5, 28.2).
+- **Warning about a wrong “Output to the radio”** — the field is now also visible in the Audio tab, and the program will not transmit FT8 / PSK31 to a sound card other than the radio’s (chapters 3.5 and 28.2).
 - **Appearance and colour palettes** — waterfall background, accent colour, dark ↔ light slider, a “Reset appearance” button, coloured Peak Hold and peak dots above the spectrum (12.5).
 - **CW** — retuning by the band plan is off by default; improved decoder with pre-roll and a weak-signal mode (17.1.6).
 - **The radio returns to its own settings** (PROC etc.) after leaving a digital mode, even if you leave during transmission (28.9).
@@ -211,10 +211,10 @@ Items marked **“to be confirmed”** have to be checked on your radio — see 
 | Radio | Control | Spectrum and waterfall |
 |---|---|---|
 | **Yaesu FT-710** | CAT over USB (38400, 2 stop bits) | from the radio (FT4222H chip, FTDI driver) or SDR / sweep |
-| **Yaesu FTDX101D** | CAT over USB (38400, 2 stop bits) | **no spectrum over USB** — board on the ACC socket (12.8), external SDR (IF OUT / RX OUT) or S-meter sweep |
+| **Yaesu FTDX101D** | CAT over USB (38400, 1 stop bit) | **no spectrum over USB** — board on the ACC socket (12.8), external SDR (IF OUT / RX OUT) or S-meter sweep |
 | **Icom IC-7300** | CI-V over USB (115200, address 94h) | from the radio over CI-V (command 27) or SDR / sweep |
 | **Icom IC-7300MK2, IC-7610** | CI-V over USB (4.6) | from the radio over CI-V (command 27) or SDR / sweep |
-| **Yaesu FTDX10** | CAT over USB (38400) | no spectrum over USB — board on the ACC socket (12.8), external SDR or S-meter sweep |
+| **Yaesu FTDX10** | CAT over USB (38400, 1 stop bit) | no spectrum over USB — board on the ACC socket (12.8), external SDR or S-meter sweep |
 | **Yaesu FTDX3000, FT-891** | CAT over USB (4.6) | external SDR or S-meter sweep |
 | **Other radio (Hamlib)** | through `rigctld` (4.6) | external SDR or S-meter sweep |
 
@@ -232,8 +232,8 @@ The author only has the FT-710 at hand. The other radios were programmed from th
 
 - **Computer:** Windows 10 or 11, 64-bit, **or Linux x86_64** (chapter 29), **or macOS 13 or newer** on a Mac with an Intel or Apple M processor (chapter 31). **Chrome** (recommended), Chromium or Edge — the program opens in its own window without browser bars.
 - **Radio** with a USB cable (ordinary USB A–B) connected to the computer. Radio USB driver: **Silicon Labs CP210x** (from the Yaesu / Icom website; chapter 6).
-- **For the FT-710 spectrum:** the FTDI D2XX driver and the LibFT4222-64.dll library (chapter 3.3). The IC-7300 and FTDX101D need nothing extra for CAT and audio.
-- **Internet** (optional): NTP time for FT8, DX cluster, QRZ / HamQTH, and above all remote operation (Tailscale — chapter 19). The “No internet connections” switch (⚙ Settings → Phone / Internet) turns off all outgoing connections of the program.
+- **For the FT-710 spectrum:** the FTDI D2XX driver and the LibFT4222-64.dll library (chapter 3.3). Other radios need nothing extra for CAT and audio.
+- **Internet** (optional): NTP time for FT8, DX cluster, PSK Reporter, the DX globe, QRZ / HamQTH, translation in the speech translator (13.6), and above all remote operation (Tailscale — chapter 19). The “No internet connections” switch (⚙ Settings → Phone / Internet) turns off all outgoing connections of the program.
 - **Phone / tablet** (optional): Chrome (Android) or Safari (iPhone) or the **Android app** for Android 8.0 or newer (chapter 30); a Wear OS 3+ watch; the Tailscale app.
 - The full radio manual (Operation Manual / CAT Manual / user manual) — for setting the radio menu.
 
@@ -290,7 +290,7 @@ No need to look for the program folder: the window asking for the library and �
 
 ### 3.5 Quick start (a few minutes)
 
-1. **Install** the program with the installer (3.1). During installation confirm that you will set the TOT in the radio and check the antenna.
+1. **Install** the program with the installer (chapter 3.1). During installation confirm that you will set the TOT in the radio and check the antenna.
 2. **Set the radio menu** (chapter 5) and **switch the radio on**, only then start the program (4.1).
 3. Start **sTRXdr** with its shortcut. The program opens in a **separate Chrome window** (“--app” mode, no browser bars) with its **own isolated profile** in `%LOCALAPPDATA%\sTRXdr` — it does not mix with your bookmarks and passwords. On the first start the wizard guides you (4.2).
 4. ⚙ **Settings → CAT**: choose the **COM port** (Yaesu: *Enhanced COM Port*; IC-7300: CP210x) → **Connect CAT** (6.2).
@@ -322,14 +322,16 @@ Since version 3.6 the audio moves by itself: when you switch the radio on while 
 ![First-start wizard](zrzuty/en-kreator.png)
 
 On first start a **wizard** opens (you can close it with ✕ and return to the settings later):
-1. **Language** — Polski / English.
+1. **Language** — Polski / English. The other languages (nine in total) can be chosen later from the list in the window header.
 2. **Your station** — callsign, locator (e.g. JO90MT), name. Used in CW, FT8, the log and export.
-3. **Radio audio** — input: *Microphone (USB Audio CODEC)* (this is receive from the radio), output: your speakers or headphones. (The wizard text names the FT-710 as an example; the USB sound card has the same name in all three radios.)
+3. **Radio audio** — input: *Microphone (USB Audio CODEC)* (this is receive from the radio), output: your speakers or headphones. The USB sound card has the same name in Yaesu and Icom radios (the FT-891 has none: 4.6).
 4. **PC microphone** — the microphone for transmitting and the output to the radio, *Speakers (USB Audio CODEC)*. Transmitting itself is enabled separately (chapter 16) — it is off by default.
 5. **Phone and remote access** — short information (chapter 19).
 6. **Done** — tooltips appear when you hover over an element for 2 s.
 
 The wizard **does not choose the radio**. When you close it, ⚙ Settings → **Radio** opens: choose your radio and click **Save and apply** (4.3). You see “Choose your radio” above the spectrum until then, and the program does not look for the FT-710 spectrum libraries. When you connect CAT to an FT-710, the program takes that radio as chosen.
+
+**Not working? Check:** the wizard did not appear — it opens only on the first start; set the same things in ⚙ Settings → **Station & QRZ**, **Audio** and **Radio**.
 
 **Program window:** sTRXdr opens in its own Chrome (or Edge) window without browser bars. **Closing the window or the “Quit” button ends the program**, including the browser processes and audio. Starting the shortcut again only shows the existing window.
 
@@ -342,12 +344,12 @@ The wizard **does not choose the radio**. When you close it, ⚙ Settings → **
 ⚙ Settings → **Radio**:
 
 1. **Radio:** Yaesu FT-710 / FTDX101D / FTDX10 / FTDX3000 / FT-891, Icom IC-7300 / IC-7300MK2 / IC-7610 or **Other radio (Hamlib)** (4.6).
-2. *(IC-7300 only)* **CI-V address (hex):** default 94h (in the radio: MENU → SET → Connectors → CI-V → CI-V Address). It must be the same in the radio and in the program.
+2. *(Icom radios)* **CI-V address (hex):** IC-7300 = 94h, IC-7300MK2 = B6h, IC-7610 = 98h; the program fills it in when you change the radio (on the IC-7300: MENU → SET → Connectors → CI-V → CI-V Address). It must be the same in the radio and in the program.
 3. *(FTDX101D only)* **VC TUNE:** the “Set VC TUNE on connect” field (VT command — experimental, **to be confirmed on the radio**) and separately MAIN / SUB. It works only if you have the VC-Tune installed.
 4. **Spectrum and waterfall:** the spectrum source (chapter 12).
 5. **Save and apply.** Changing the radio does not need a reinstall; the program switches. Module settings (FT8, PSK31, SSTV, CW) are remembered **separately for each radio**.
 
-Functions the selected radio lacks are **hidden in the interface** (e.g. CONTOUR/APF on the IC-7300, the span control where the span is set on the radio). The differences are in chapter 23. Changing the radio sets the default port speed (38400 / 2 stop bits for Yaesu, 115200 / 1 stop bit for the IC-7300), restores the **automatic COM port choice** (a different USB cable) and — for the FTDX101D, which has no spectrum over USB — switches a “built-in” source to the S-meter sweep. Check it in ⚙ Settings → CAT.
+Functions the selected radio lacks are **hidden in the interface** (e.g. CONTOUR/APF on the IC-7300, the span control where the span is set on the radio). The differences are in chapter 23. Changing the radio sets the default port speed (table in 6.2), restores the **automatic COM port choice** (a different USB cable) and picks the spectrum source: built-in for a radio that sends its spectrum over USB, “no spectrum” for the others — then choose an SDR, the ACC board or the sweep (chapter 12).
 
 ![Settings — Radio (IC-7300)](zrzuty/en-ust-radio-ic7300.png)
 
@@ -358,6 +360,8 @@ Functions the selected radio lacks are **hidden in the interface** (e.g. CONTOUR
 - Switching is blocked while transmitting and while a module (FT8, CW…) is on — turn the module off first.
 - The S-meter sweep must be turned on again after switching (it retunes the VFO, so it always needs consent).
 - 🗑 deletes a profile; the current radio settings stay as they are. At most 20 profiles.
+
+**Not working? Check:** switching is blocked — release PTT and turn the module off (FT8, CW…); no connection after switching — the second radio must be on and plugged in, and the profile must hold its port (⚙ → CAT, correct the port, **Connect CAT**).
 
 ### 4.4 Importing s710dr settings and running both programs
 
@@ -426,7 +430,7 @@ Menu: **FUNC** → choose the item. Paths from the FTDX101D Operation Manual (me
 |---|---|---|---|
 | FUNC → OPERATION SETTING → GENERAL | **CAT RATE** | **38400** bps | Must match the program (choices 4800 / 9600 / 19200 / 38400). |
 | FUNC → OPERATION SETTING → GENERAL | **CAT TIME OUT TIMER** | leave the factory value (to be confirmed) | The time after which the radio decides the computer is not answering. Values: 10 / 100 / 1000 / 3000 ms. |
-| FUNC → OPERATION SETTING → GENERAL | **CAT RTS** | **OFF** (to be confirmed) | RTS flow control of the CAT port. The program uses no hardware flow control — with ON the radio might wait for the RTS line. |
+| FUNC → OPERATION SETTING → GENERAL | **CAT RTS** | **ON** (factory setting) | With ON the radio answers only while the program holds the RTS line — for the FTDX101D the program does this by itself (the **RTS on** box in Settings → CAT). If the radio stays silent, set OFF here. |
 | FUNC → OPERATION SETTING → GENERAL | **TX TIME OUT TIMER** | e.g. 3 min recommended | A hardware transmit limit (OFF / 1–30 min), independent of the program. Manual: FUNC → OPERATION SETTING → GENERAL → TX TIME OUT TIMER. |
 | RADIO SETTING → MODE SSB | **SSB MOD SOURCE** | **REAR** (to be confirmed) | SSB transmit audio from the rear jack (USB), from the computer. With REAR **the front-panel microphone is disabled**. The FTDX101D has no AUTO setting like the FT-710. |
 | RADIO SETTING → MODE SSB | **REAR SELECT** | **USB** | Selects the USB jack instead of RTTY/DATA (values: DATA / USB). |
@@ -434,7 +438,7 @@ Menu: **FUNC** → choose the item. Paths from the FTDX101D Operation Manual (me
 | RADIO SETTING → MODE PSK/DATA | **DATA MOD SOURCE** / **REAR SELECT** | REAR / USB — set by the program for FT8, PSK31, SSTV | Restored when the module is switched off. Manual values: MIC/REAR and DATA/USB. |
 
 - **COM ports:** like the FT-710, the FTDX101D shows **two** ports in Windows (Enhanced and Standard). In the program choose **Enhanced** (to be confirmed which of the two has the lower number — it depends on the computer; check in Device Manager).
-- **Stop bits:** the program uses **2** (per the FTDX101D CAT Manual). There is no stop-bit item in the FTDX101D menu.
+- **Stop bits:** the program uses **1**. There is no stop-bit item in the FTDX101D menu.
 - **Spectrum:** the FTDX101D does **not** send spectrum data over USB — chapter 12.3.
 - **VC-Tune:** if you have the VC-Tune module installed, in the program ⚙ Settings → Radio you can set VC TUNE MAIN / SUB (VT command — experimental, to be confirmed).
 
@@ -467,25 +471,33 @@ Menu: **MENU → SET → Connectors**. All items and values from the IC-7300 Ful
 
 ### 6.1 Radio USB driver (CP210x)
 
-All three radios contain a **Silicon Labs CP210x** bridge (USB ↔ UART) and a “USB Audio CODEC” sound card. Audio (UAC) works without a driver, but the **COM ports need the CP210x driver**:
+The Yaesu radios and the IC-7300 / IC-7610 contain a **Silicon Labs CP210x** bridge (USB ↔ UART), and all except the FT-891 also a “USB Audio CODEC” sound card. Audio (UAC) works without a driver, but the **COM ports need the CP210x driver**:
 
-- FT-710 and FTDX101D: from the Yaesu website (the download section of the radio) — “Virtual COM Port Driver”.
-- IC-7300: from the Icom website (Downloads → IC-7300 → “CP210x USB driver”).
+- Yaesu radios: from the Yaesu website (the download section of the radio) — “Virtual COM Port Driver”.
+- Icom radios: from the Icom website (Downloads → your radio → USB driver).
 - Install the driver **with USB unplugged** (manufacturer's instruction), then connect the radio and switch it on.
-- Check: Windows Device Manager → **Ports (COM & LPT)**. FT-710 / FTDX101D: “Silicon Labs Dual CP210x USB to UART Bridge: **Enhanced** COM Port” and “…: **Standard** COM Port”. IC-7300: “Silicon Labs CP210x USB to UART Bridge”. A yellow exclamation mark = missing / wrong driver.
+- Check: Windows Device Manager → **Ports (COM & LPT)**. Yaesu: “Silicon Labs Dual CP210x USB to UART Bridge: **Enhanced** COM Port” and “…: **Standard** COM Port”. IC-7300: “Silicon Labs CP210x USB to UART Bridge”. A yellow exclamation mark = missing / wrong driver.
 - Do not change the speed by hand in Device Manager — the program sets it when connecting.
 
 ### 6.2 CAT connection in the program
 
-⚙ Settings → **CAT**: choose the port (*Enhanced COM Port* for Yaesu, CP210x for the IC-7300) or leave automatic, set the speed and stop bits from the table below, tick **connect automatically on start** → **Connect CAT**.
+⚙ Settings → **CAT**: choose the port (*Enhanced COM Port* for Yaesu, the CI-V port for Icom) or leave automatic, set the speed and stop bits from the table below, tick **connect automatically on start** → **Connect CAT**. The **↻** arrow refreshes the port list, and **Disconnect** frees the port for another program. The same **Connect CAT** button is also in the window header while the radio is not connected.
 
 | Radio | Speed | Stop bits | Port |
 |---|---|---|---|
 | FT-710 | 38400 | 2 | Enhanced COM Port |
-| FTDX101D | 38400 | 2 | Enhanced COM Port (to be confirmed) |
-| IC-7300 | 115200 | 1 | CP210x (the only one) |
+| FTDX101D | 38400 | 1 | Enhanced COM Port, RTS on |
+| FTDX10, FTDX3000 | 38400 | 1 | Enhanced COM Port; CAT RTS = ENABLE in the radio |
+| FT-891 | 38400 (menu 05-06) | 1 | Enhanced COM Port; 05-08 CAT RTS = ENABLE in the radio |
+| IC-7300, IC-7610 | 115200 | 1 | CP210x |
+| IC-7300MK2 | 115200 (not set in the radio) | 1 | the radio CI-V port (USB A) |
+| Other radio (Hamlib) | per model | — | port and speed are set in Settings → Radio (4.6) |
 
 After connecting, the program **saves a backup of the radio settings** (with a date) at every start (chapter 21). The program sends the radio only commands from the official manual of that radio (a whitelist). The DTR line is always off.
+
+**Set radio clock** — a button in the same tab (shown when the radio supports it) copies the exact time from the computer to the radio.
+
+**Not working? Check:** (1) the radio is on and the USB cable is plugged in; (2) press ↻ and pick the right port: Yaesu = **Enhanced**, not Standard; (3) the speed in the radio equals the one in the program; (4) the port is not taken by WSJT-X, a logger, OmniRig or wfview — close them; (5) the right radio is selected (⚙ → Radio); (6) Yaesu other than the FT-710: CAT RTS as in the table. More: chapter 28.
 
 ![Settings — CAT](zrzuty/en-ust-cat.png)
 
@@ -499,6 +511,8 @@ Only one program can open the radio's COM port. The CAT server lets you work in 
 4. Log4OM v2: CAT settings → **Hamlib**, radio *Hamlib NET rigctl*, address 127.0.0.1, port 4532.
 
 Several programs can be connected at once (e.g. JTDX and Log4OM). The server passes only frequency, mode, split and PTT – it does not change other radio settings. The other program takes FT8 audio from the radio's sound card as before (USB Audio CODEC). The server works on this computer only (127.0.0.1). If you see “Cannot open port”, another program (e.g. rigctld) uses the port – close it or enter another port in both programs.
+
+**Not working? Check:** the line under the switch must say it is running; sTRXdr must be started and connected to the radio; in the other program choose **Hamlib NET rigctl**, not your radio, and give it no COM port; Test PTT does not transmit — allow it in ⚙ → Transmit.
 
 **IC-7300 and other programs after closing sTRXdr (3.6):** when closing, sTRXdr switches off the spectrum data in the radio, so JTDX and similar programs can connect to the radio’s port at once. In older versions JTDX could report a Hamlib error then; switching the radio off and on helped.
 
@@ -514,6 +528,8 @@ sTRXdr controls a rotator through **rotctld**, a program from the Hamlib package
 
 **Safety:** the antenna moves only after a click and only within the set limits. The program does not turn it while transmitting, and PTT during rotation stops the rotator. A rotator that stands still for 30 s short of its target is stopped. If the connection is lost, the program warns you – then stop the antenna with the controller. Over the internet, from another computer, turning works only when remote transmitting is allowed. **If you allow it, remember that the antenna must be supervised:** make sure nobody is near the mast and that someone on site can stop the rotator if something fails. The phone version has no rotator control. Make the first test with the antenna in sight.
 
+**Not working? Check:** no connection — `rotctld` must be running first, and the address and port must match; the button does not turn the antenna — the bearing is outside the limits, you are transmitting, or the connection is lost; no **SP / LP** — enter your locator.
+
 ---
 
 ## 7. Audio (from and to the radio)
@@ -527,6 +543,8 @@ sTRXdr controls a rotator through **rotctld**, a program from the Hamlib package
 - **Digital modes (FT8, PSK31, SSTV) — the radio sound card (USB Audio CODEC):** Windows: *Control Panel → Sound*, for the radio card input and output: *Properties → Enhancements* — **disable all sound enhancements**; *Advanced* — **16 bit, 48000 Hz**; **Communications** tab — **“Do nothing”**. In the program pick **the radio sound card device itself** as the TX output, not a “Communications – …” entry. Linux: disable PulseAudio/PipeWire effects for the radio card (e.g. EasyEffects, noise reduction, echo-cancel) and set 48000 Hz without resampling (PipeWire: `default.clock.rate = 48000`). macOS: *Audio MIDI Setup* → USB Audio CODEC (input and output) **48000 Hz**, 16 bit. Enhancements and resampling distort the digital signal (e.g. PSK31 received as garbage). The same information is in the installer.
 - **Mute while transmitting** and receive start on launch — in the same tab.
 
+**Not working? Check:** no receive audio — click **Enable audio** in the header or **▶ Start RX** in the AUDIO tab; check that **Mute** is off, the input is the radio card and the output is your speakers; the **IN** bar does not move — raise the USB output level in the radio and check the Windows microphone permission (16.1); **IN** moves but you hear nothing — change the output and the volume.
+
 ---
 
 ## 8. Main window — overview
@@ -534,10 +552,10 @@ sTRXdr controls a rotator through **rotctld**, a program from the Hamlib package
 ![Main window](zrzuty/en-glowne.png)
 
 From the top:
-1. **Header** — name, state, CAT, DX cluster, audio, UTC and local clock, RADIO, PL/ENG, Dark/Light, your call, ⚙ Settings, ? help, Quit.
+1. **Header** — name and radio model, spectrum state, **CAT**, **DX**, **AUDIO**, 📱 number of connected phones, the active module (e.g. FT8), UTC and local clock, **Enable audio**, RADIO, the **language list** (nine), Dark/Light, your call, ⚙ Settings, **?** help with shortcuts, Quit. When CAT is not connected there is a **Connect CAT** button next to it, and with two or more profiles also a list of radios (4.3).
 2. **Radio strip** — VFO-A, VFO-B, S-meter with meters, mode/filter/step and FINE/STD/FAST, radio receiver, transmitter.
 3. **Spectrum and waterfall** with the spectrum control bar.
-4. **Side panel** (right) — tabs DX, AUDIO, TX, MODES (CW, FT8, PSK31, SSTV, FM 10 m), QMB, LOG.
+4. **Side panel** (right) — tabs DX, PSKR, AUDIO, TX, MODES (CW, FT8, FT4, PSK31, RTTY, SSTV, Winlink, FM 10 m), QMB, LOG.
 5. **Log** (bottom, always visible) and the **bottom bar** with volume, black box, keyer, ATU, TUNE and PTT.
 
 ![Radio strip](zrzuty/en-gora.png)
@@ -551,12 +569,13 @@ From the top:
 - **VFO-A** (orange) and **VFO-B** (blue) — each has its own **band buttons** 160…6 m and **11 m**. The band of each VFO is highlighted. Clicking a band under VFO-B tunes VFO-B. **Coloured bars on the band buttons** (3.6) show propagation from your locator: **green** – very good, **light green** – good, **yellow** – fair, **red** – poor. The estimate works like the one on the SQ9TN Super Cluster page: SFI and Kp from NOAA and day or night at your location. Station reports do not change it; the tooltip shows the number of phone reports from within 1500 km in the last 30 minutes. 6 m has no rating, because SFI and Kp are not enough there. 11 m uses the 10 m rating. Point at a band and wait a moment to see the details. Without a locator (Settings → Station) or without data there is no bar. It is a hint, not a guarantee. The selected band is then only highlighted. Turn the bars off in ⚙ Settings → Appearance → **Propagation on the band buttons**; the orange line under the selected band then returns.
 - **11 m** — sets VFO-A to 27.555 MHz (the band is not in the radio from the factory, so the program sets the frequency directly). The program **does not block transmitting** on 11 m. If the radio refuses to transmit (TX outside its bands), a message appears: "The radio does not transmit on this frequency (TX refused by the radio)". Follow your country's regulations.
 - **CB ▾** (below the VFO-A bands) — a list of the **40 CB channels** and the neighbouring ranges; the **★ standard CB band** is labelled and framed. The list ends below 28.000 MHz so it does not enter the 10 m band. Choose **Fives – worldwide** (channel 19 = 27.185 MHz) or **Zeros – Poland** (channel 19 = 27.180 MHz); the program remembers your choice. Clicking a channel tunes VFO-A and does not change the mode (AM/FM/SSB). Ranges are labelled by frequency because the letters A, B, C… mean different things on different CB radios. Follow your country's regulations.
-- Under VFO-A: **IPO / AMP1 / AMP2** (preamp) and **ATT** (OFF / 6 / 12 / 18 dB).
+- Under VFO-A: **IPO / AMP1 / AMP2** (preamp) and **ATT** (OFF / 6 / 12 / 18 dB; IC-7300: OFF / 20 dB; FT-891: OFF / ON).
 - Under VFO-B: **A⇄B** (swap), **A→B** (copy), **SPLIT** (transmit on VFO-B).
 - **Mouse tuning:** wheel over the spectrum, waterfall or VFO digits; dragging the VFO digits sideways tunes with **inertia** (a fast flick goes further, then smoothly slows down). Over VFO-A the wheel moves 10 steps at a time with **Shift** and 100 steps with **Ctrl**.
 - **Tune by digit** (since 3.6): click a digit of the VFO-A or VFO-B frequency. The digit blinks, and the mouse wheel and the ↑ ↓ keys change just that digit (e.g. hundreds of kHz); ← → move to the neighbouring digit. The program does not leave the radio's range. To finish: Esc, a click elsewhere, a second click on the same digit, or 15 seconds without a change.
 - **Click on the spectrum/waterfall** tunes to the clicked station (in SSB to the filter centre).
 - **Split / pile-up helper:** **Ctrl+click** (or Alt+click) on the spectrum/waterfall where the DX listens / where a station answers → the program sets **VFO-B** to that frequency and turns **SPLIT** on, VFO-A stays on the DX frequency. A blue **"B"** line shows where you transmit.
+- **Not working? Check:** the frequency does not change — **CAT** in the header must be green; the radio dial is locked (LOCK) or the radio is transmitting; a band button is greyed out — the radio does not know that band (Hamlib); jumps are too big — check **Step**.
 
 ---
 
@@ -570,16 +589,20 @@ From the top:
 
 The S-meter scale is approximate (radio RM reading: S9 ≈ 130, S9+60 ≈ 255). Compare with the radio — see chapter 24.
 
+**Not working? Check:** the needle does not move — no CAT connection; the PO / SWR / ALC meters do not move — they work only while transmitting, and with Hamlib only on radios that report them; an empty SWR bar with “1.0” is correct (good antenna).
+
 ---
 
 ## 11. Mode, filter, radio receiver and transmitter
 
 - **Mode:** LSB, USB, CW, AM, FM, DATA, RTTY. **Filter:** radio receiver bandwidth. **Step:** 10, 50, 100, 500 Hz, 1 kHz, 5 kHz (wheel and arrow keys; 5 kHz suits the CB channels on 11 m; a click on the spectrum is also rounded to this step). Directly under the step: **FINE / STD / FAST** (radio dial speed).
-- **Receiver (radio)** — radio functions over CAT only: **AGC** (AUTO / FAST / MID / SLOW / OFF), **NB** with level, **DNR** (radio noise reduction) with level, **DNF** (radio auto notch), **NAR** (narrow filter). Since 3.2.0 the row order is: AGC, NB | DNR, **AF**, **RF/SQL**, and DNF | NAR at the bottom — buttons, sliders and values in even columns. **AF** is the radio volume (AF GAIN): the **AF** button mutes the receiver (volume 0, lit like an active NB), a second click restores the previous volume; on the FTDX101D there are two sliders side by side: **AF M** (MAIN) and **AF S** (SUB), independent of the MAIN/SUB button. **RF/SQL** is one slider for the radio RF/SQL knob: it follows what you turn on the radio (RF Gain or SQL — depending on the knob setting in the radio menu) and sets the same. **Auto RF Gain:** clicking the **RF/SQL** button on a clear frequency (noise only) lowers RF Gain until the resting S-meter starts to rise — it takes up to about 20 s, the button shows **AUTO…** and then lights as **AUTO**. A second click restores the previous setting. Turning the RF knob on the radio switches AUTO off and keeps your value; a band change, a digital mode, a mode module or a sweep switches it off and restores the previous one. It works in SSB, CW and AM on the MAIN receiver with SQL set to 0. The S-meter then does not show signals weaker than the set threshold. Every slider shows its value (%, level or dB). Turning the radio knob moves the slider (with a delay of about 2 s), the slider sets the radio. Volume is not part of the radio settings backup or the restore after FT8/CW. The slider appears when the radio reports its volume over CAT (Yaesu, Icom, Hamlib).
+- **Receiver (radio)** — radio functions over CAT only: **AGC** (AUTO / FAST / MID / SLOW / OFF), **NB** with level, **DNR** (radio noise reduction) with level, **DNF** (radio auto notch), **NAR** (narrow filter). Since 3.2.0 the row order is: AGC, NB | DNR, **AF**, **RF/SQL**, and DNF | NAR at the bottom — buttons, sliders and values in even columns. **AF** is the radio volume (AF GAIN): the **AF** button mutes the receiver (volume 0, lit like an active NB), a second click restores the previous volume; on the FTDX101D there are two sliders side by side: **AF M** (MAIN) and **AF S** (SUB), independent of the MAIN/SUB button. **RF/SQL** is one slider for the radio RF/SQL knob: it follows what you turn on the radio (RF Gain or SQL — depending on the knob setting in the radio menu) and sets the same. **Auto RF Gain:** clicking the **RF/SQL** button on a clear frequency (noise only) lowers RF Gain until the resting S-meter starts to rise — it takes up to about 20 s, the button shows **AUTO…** and then lights as **AUTO**. A second click restores the previous setting. Turning the RF knob on the radio switches AUTO off and keeps your value; a band change, a digital mode, a mode module or a sweep switches it off and restores the previous one. It works in SSB, CW and AM on the MAIN receiver with SQL set to 0. The S-meter then does not show signals weaker than the set threshold. Every slider shows its value (%, level or dB). Turning the radio knob moves the slider (with a delay of about 2 s), the slider sets the radio. Volume is not part of the radio settings backup or the restore after FT8/CW. The slider appears when the radio reports its volume over CAT (Yaesu, Icom, Hamlib). Next to the filter width there are also **SHIFT** (moves the filter centre, −1200…+1200 Hz; not on Icom radios) and the **Translator** button (speech translator, 13.6).
 - **SUB receiver (FTDX101D, IC-7610)** — next to the **VFO-A** label there is a **MAIN | SUB** switch. After clicking **SUB** the same controls (IPO/AMP, ATT, AGC, NB, DNR, mode, width, SHIFT, RF/SQL, S-meter) work on the SUB receiver — like the MAIN/SUB button on the radio. The SUB button then lights blue, the panel title reads **“Receiver (radio) · SUB”**, and IPO and ATT get a blue frame. On the FTDX101D AF gain has separate MAIN and SUB sliders; on the IC-7610 the single AF slider controls the selected receiver. The TX VFO does not change; the scope is always MAIN. On the IC-7610 the FM repeater shift is not available with SUB (MAIN only).
 - **Transmitter:** **Power** (W) and the **MIC GAIN**, **PROC LEVEL** and **AMC LEVEL** sliders (0–100, as on the radio). ATU and TUNE are on the bottom bar.
 
-The program's filters (AI NR, BPF, ANF…) are in the **AUDIO** tab — they do not duplicate the radio functions. **The availability of items depends on the radio** (e.g. no SHIFT, CONTOUR, APF, NAR and FAST/FINE on the IC-7300; CONTOUR / APF hidden on the FTDX101D) — table in chapter 23.
+The program's filters (AI NR, BPF, ANF…) are in the **AUDIO** tab — they do not duplicate the radio functions. **The availability of items depends on the radio** (e.g. no SHIFT, CONTOUR, APF, NAR and FAST/FINE on Icom radios) — table in chapter 23.
+
+**Not working? Check:** a button is missing or grey — your radio lacks the function or cannot control it over CAT (chapter 23); a setting changes back by itself — a digital module is on and sets the radio its own way; on the FTDX101D and IC-7610 check that you control the right receiver (MAIN / SUB).
 
 ---
 
@@ -589,9 +612,9 @@ Choose the spectrum source in ⚙ Settings → **Radio → Spectrum and waterfal
 
 | Source | What it is | For whom |
 |---|---|---|
-| **Built into the radio** | the spectrum from the radio itself | FT-710 (FT4222 chip, USB) and IC-7300 (CI-V, command 27) |
+| **Built into the radio** | the spectrum from the radio itself | FT-710 (FT4222 chip, USB) and the IC-7300, IC-7300MK2 and IC-7610 (CI-V, command 27) |
 | **Board on the ACC socket** | the spectrum from the radio itself through a small ESP32 / STM32 / RP2040 board on USB (12.8) | FTDX10, FTDX101D |
-| **External SDR (rtl_tcp)** | an SDR receiver connected to the computer; the program connects to an *rtl_tcp* server | any radio |
+| **External SDR (rtl_tcp)** | an SDR receiver connected to the computer; the program starts the needed server by itself (12.3) | any radio |
 | **S-meter sweep** | the program retunes the radio step by step and reads the S-meter | any radio; always works, but **interrupts listening during a pass** |
 | **No spectrum** | switched off | any radio |
 
@@ -599,9 +622,11 @@ Choose the spectrum source in ⚙ Settings → **Radio → Spectrum and waterfal
 
 In the radio: SCU-LAN10 = ON, restart the radio, USB (chapter 5.1). In the computer: the FTDI libraries (chapter 3.3). The spectrum over USB needs firmware of at least MAIN 01-11, DISPLAY 01-08, DSP 01-01, SDR 01-04. If the program says “cannot see FT4222”: SCU-LAN10 = ON, restart the radio, replug USB, close wfview / 710 Console; a yellow exclamation mark at FT4222 in Device Manager → the D2XX driver.
 
-### 12.2 IC-7300 (CI-V)
+### 12.2 IC-7300, IC-7300MK2 and IC-7610 (CI-V)
 
-In the radio: **CI-V USB Port = Unlink from [REMOTE]** and **CI-V USB Baud Rate = 115200** (chapter 5.3); in the program: CAT 115200, Radio = IC-7300, spectrum source “Built into the radio”. The spectrum and waterfall come from the radio — **you set the SPAN and CENTER / FIXED mode on the radio** (the span control is hidden in the program). With “Link to [REMOTE]” the spectrum does not work and the program shows a warning. **To be confirmed on the radio:** smoothness of the spectrum and agreement of the range with the radio screen (IC-7300 questionnaire, D20–D21, F7).
+On the IC-7300 and IC-7610: **CI-V USB Port = Unlink from [REMOTE]** and **CI-V USB Baud Rate = 115200** (chapter 5.3); the IC-7300MK2 has no speed setting for USB. In the program: CAT 115200, your radio selected, spectrum source “Built into the radio”. Set **SPAN and CENTER / FIX** on the radio or with the buttons above the spectrum. The radio sends its picture over USB about 4 times a second, so the spectrum changes more slowly than on the radio screen — this is normal.
+
+**Not working? Check:** no spectrum — (1) 115200 in the radio **and** in the program; (2) “Unlink from [REMOTE]”; (3) the right model in ⚙ → Radio; (4) wfview is not running at the same time; (5) switch the radio off and on, then **Connect CAT**.
 
 ### 12.3 FTDX101D — no spectrum over USB
 
@@ -614,12 +639,12 @@ The FTDX101D **does not send spectrum data over USB or CAT**. It provides them o
    - **RX OUT (MAIN)** / **RX OUT (SUB)** — the RF signal from the antenna for an external receiver (“RF”);
    - **IF OUT (MAIN)** **9.005 MHz** / **IF OUT (SUB)** **8.900 MHz** — the first IF, per the manual **without the roofing filter** (wide band).
    **The levels and impedances of these outputs are not given in the manual — to be confirmed.** Start with the lowest SDR gain, check that it does not overload, and add an attenuator if needed. Do not connect the radio antenna socket to an SDR without protection against transmitting. An SDR connected to RX OUT must not receive transmitter power.
-3. **SDR driver** (Windows):
-   - RTL-SDR: download the package from the RTL-SDR Blog site (Quick Start) and install the **WinUSB** driver with **Zadig** (Options → List All Devices → choose “Bulk-In, Interface (Interface 0)” → WinUSB → Replace Driver). For the V4 use the RTL-SDR Blog V4 drivers (to be confirmed per the manufacturer's page).
-   - SDRplay RSP1B: install the **SDRplay API** and the **rsp_tcp** server (rtl_tcp compatible).
-4. **Start the rtl_tcp server** on this computer (command prompt in the folder with rtl_tcp): `rtl_tcp -a 127.0.0.1` (default port 1234). Leave the window open.
+3. **SDR driver** (Windows) — the easiest way: pick the **SDR model** from the list in ⚙ Settings → Radio and the program shows the steps for exactly that model. In short:
+   - RTL-SDR: install the **WinUSB** driver with **Zadig** (bundled; with a wrong driver the program opens the wizard by itself): Options → List All Devices → “Bulk-In, Interface (Interface 0)” → WinUSB → Replace Driver. Do not pick any other device.
+   - SDRplay RSP: install **SDRplay API 3.15** from the maker’s website; Zadig is not needed.
+4. **You do not start the server yourself.** sTRXdr includes it and starts it when you choose the SDR source; if something goes wrong it says what, and tries again every 10 s. Just close other programs that use the receiver (SDR#, SDR++, HDSDR, SDRuno).
 5. **In the program:** ⚙ Settings → Radio → Spectrum → **External SDR (rtl_tcp)** and set:
-   - **rtl_tcp server:** `127.0.0.1` port `1234`;
+   - **External rtl_tcp server** and **rtl_tcp server** (`127.0.0.1`, port `1234`) — leave as they are; tick and fill them in only to use your own server, e.g. on another computer;
    - **SDR input:** *RF (antenna / RX OUT) – SDR follows the VFO* (the SDR follows the radio frequency by itself) **or** *radio IF output* (the SDR stays on a fixed IF, by default **9 005 000 Hz** for MAIN; for SUB enter 8 900 000) — the **IF frequency** field;
    - **inverted spectrum** — tick if the spectrum is mirrored (with an IF it depends on the hardware; **to be confirmed on the radio**);
    - **Correction (Hz) / ppm** — SDR frequency calibration;
@@ -628,6 +653,8 @@ The FTDX101D **does not send spectrum data over USB or CAT**. It provides them o
    - **Sample rate / spectrum width:** e.g. 2 048 000 and 100 kHz (available 20 / 50 / 100 / 200 / 500 kHz).
    → **Save and apply.**
 6. Check: the frequency on the spectrum must agree with the radio frequency, and a station's signal must sit exactly under the red cursor. If it is offset by a constant — **Correction (Hz)**; if mirrored — **inverted spectrum**.
+
+**Not working? Check:** **Scan servers** and the restart button are under the model list. “Wrong driver” → Zadig; “receiver not found” → plug it straight into the computer, without a hub; “busy” → close other SDR programs; flat noise without stations → the cable and **Signal to SDR**; “SDRplay API missing” → install it and wait 10 s.
 
 ![Settings — Radio (FTDX101D, external SDR)](zrzuty/en-ust-radio-sdr.png)
 
@@ -644,15 +671,33 @@ The FTDX101D **does not send spectrum data over USB or CAT**. It provides them o
 ### 12.4 The spectrum control bar
 
 The bar above the spectrum (from the left):
-- **CENTER / FIX** — the radio spectrum mode (FT-710; CURSOR is not supported — the program switches the radio to CENTER). CENTER: VFO in the middle; FIX: a fixed range. IC-7300: set on the radio.
+- **CENTER / FIX** — the radio spectrum mode. CENTER: VFO in the middle, the picture moves as you tune; FIX: a fixed piece of the band with the VFO line moving over it. CURSOR mode is not supported; the program switches the radio to CENTER.
 - **HOLD** (next to CENTER/FIX) — the band slice stays still and the VFO line moves across it, like the radio's CURSOR mode; when it reaches the edge, the slice jumps (VFO back in the middle). The program sets a 2× wider span in the radio (e.g. you pick 50k → the radio gets 100k) and shows the selected span on screen; turning HOLD off returns the radio to the previous span. The radio stays in CENTER all the time (its screen shows the wider view with the VFO in the middle); clicking FIX turns HOLD off. Works with every spectrum source.
-- **Span** 10 k … 1 M (FT-710). For an SDR — the width from the Radio settings. For the IC-7300 — on the radio.
-- **PEAK** (OFF / 10 s / Decay / ∞) — the maxima trace (Peak Hold), **Reset**.
+- **Span** — the width of the band piece on the screen, from 10 kHz to 1 MHz (less = bigger stations, more = wider view). It works for the FT-710 and Icom radios; on the FTDX101D and FTDX10 with an SDR or the ACC board it sets the radio span. The **SPAN** label shows how much you really see. **crop** (FT-710) — any width of 50–500 kHz typed in the field next to it.
+- **− ×1 ×2 ×4 ×8 +** — zooms the picture in the program; the radio span does not change. **×1** returns to the full view.
+- **Peak** (OFF / 2 s / 5 s / 10 s / ∞) — a trace of the highest signals; the time says how long they stay before falling (∞ = they never fall). **Reset** starts again. Trace colour and shape (line / dots): **peak** on the right; falling speed: ⚙ Settings → Appearance → **Decay**.
 - **Averaging** (OFF, 2, 4, 8, 16, 32) — smooths the chart.
-- **Levels** AUTO / Manual + low/high sliders; **Intensity** — waterfall brightness.
+- **Levels** — **AUTO**: the program sets the brightness. The **Floor** slider (lower limit, noise) and the **Range** slider (upper limit, graph height) switch to **Manual**. Too much “snow” on the waterfall → **Floor** to the right; weak stations invisible → to the left.
 - **Chart: line / bars** and chart **colour**, waterfall **Palette**, **Waterfall** ×1 / ×2 / ×3 (speed). **From version 3.7:** when the radio sends its picture slowly (Icom over USB: about 4 times a second), the waterfall scrolls smoothly instead of jumping, and in ⚙ Settings → Appearance you can turn on **Filter passband also on the waterfall** and **Sharp waterfall (no smoothing)**: the noise looks crisper and grainier, best at ×1 speed.
 
-On the spectrum: the **red cursor** = the VFO frequency; the **lighter area at the cursor** = the band you are listening to (USB to the right of the cursor, LSB to the left, CW on both sides). **Cluster spots** — callsigns at the top; clicking a spot tunes and puts the callsign in the log. **Holding the left button and moving the mouse sideways** (3.6) = fast tuning: the farther from where you clicked, the faster; right goes up in frequency, left goes down, and releasing the button or returning to the starting point stops it. **Dragging the spectrum with the mouse** = tuning together with the picture (enable in ⚙ Settings → Appearance; it then replaces hold-to-tune). **Hovering** shows the frequency and level.
+On the spectrum:
+
+- **Red cursor** = the VFO frequency; the **lighter area at the cursor** = the band you are listening to (USB to the right, LSB to the left, CW on both sides). The coloured strip with labels = the IARU band plan (switch in ⚙ → Appearance).
+- **A click** tunes the radio. **Hovering** shows the frequency and level.
+- **Holding the left button and moving the mouse sideways** (3.6) = fast tuning: the farther, the faster; releasing the button stops it.
+- **Dragging the spectrum with the mouse** = tuning together with the picture (turn on in ⚙ → Appearance; it then replaces hold-to-tune).
+
+**Callsign colours on the graph** (cluster spots; clicking a call tunes the radio and puts it in the log):
+
+| Call colour | Meaning |
+|---|---|
+| **amber** | an ordinary spot |
+| **green** | a station from an **entity** you are hunting: with a bell 🔔 or missing from your log (13.8) |
+| **red** | a station from **your list of calls** in Hunting (13.8); when both the call and the entity match, red wins |
+| **dimmed** | an older spot — the older, the fainter; then it disappears (age: DX tab) |
+| **highlighted** | the spot you are pointing at in the DX list |
+
+**Not working? Check:** no spectrum at all — ⚙ → Radio → **Spectrum and waterfall** (the right source) and the section for your radio (12.1–12.3, 12.8); the picture is frozen — **RADIO** in the header and the CAT connection; all black or all white — **Levels → AUTO**; no callsigns — turn on a source in the DX tab and check “Age”; too many or too few colours — DX tab → 🎯 Hunting.
 
 ### 12.5 Appearance and colour palettes
 
@@ -661,13 +706,32 @@ On the spectrum: the **red cursor** = the VFO frequency; the **lighter area at t
 - **Spectrum and waterfall background** — pick a background palette (darker, neutral, old-transceiver style). Dark is recommended for evening work, light for a bright room.
 - **Accent colour** — the colour of buttons, indicators and highlights.
 - **Dark ↔ light slider + base colour** — one slider sets the brightness of the whole interface from dark to light; the base colour gives it a tint. The slider range is limited so that text **stays readable**. It also applies to the S-meter dial.
-- **Peak Hold with colours** — the maxima trace (PEAK, 12.4) has its own colour (⚙ Appearance → *Peak Hold colour*). You can also enable **peak dots**: small dots above the spectrum mark the highest peaks and fall slowly — short, weak signals are easy to notice.
+- **Font colour** — the colour of the text in the whole window. The colour and shape of the peaks are set on the bar above the spectrum (12.4).
 - **VFO-A ↔ VFO-B size** (3.2) — a slider for the proportions of the frequency displays: in the middle both have full (maximum) size, to the left VFO-B shrinks, to the right VFO-A shrinks. By default slightly to the left — as before. From version 3.6 the boxes change width together with the digits: one grows at the expense of the other, and in the middle they are equal. Double-click the slider to return to the default.
 - **Glow** (at the bottom of the Appearance tab, **off by default**) — a soft glow around the spectrum lines. **Note: it can load the processor**, especially on a computer without a working graphics card (drawing there takes up to twice as much work). Better leave it off on a slower computer. If it was on in an older version, the program turns it off once; you can turn it back on.
 - **Save CPU** (at the bottom of the Appearance tab, **on by default**) — the spectrum, waterfall, 3D and S-meter are drawn about 30 times per second, so the program loads the computer less and uses less power. Audio, radio control and transmitting work unchanged. Turn it off if you have a fast computer and want drawing as fast as your monitor refreshes (60 times per second or more). After updating from an older version the option is turned on once; then the program remembers your choice.
 - **Hide spectrum and waterfall** (from version 3.6.1, off by default) — for radios without a spectrum: place tabs (e.g. LOG and DX side by side) where the spectrum and waterfall were; the program remembers the layout. Bring the spectrum back with **Restore the spectrum** or by turning this option off.
 - **Reset appearance** — a button that restores **all** colours and appearance settings to the factory ones (dark theme, default background, accent and Peak Hold). It does not touch the radio, audio or log settings. When you have “spoiled the colours” — this is the first step (28.11).
-- The **PL / ENG** and **dark / light theme** switches are in the main window; the appearance is stored permanently with the settings.
+- The language and the **dark / light theme** are switched in the window header; the appearance is stored permanently with the settings.
+
+**Other switches in the Appearance tab:**
+
+| Option | What it does |
+|---|---|
+| **Interface scale** | makes everything bigger or smaller (70–160%) |
+| **Side panel width** | room for the tabs; the spectrum takes the rest |
+| **Tooltips after 2 s** | a description when the mouse rests on an element |
+| **Drag the spectrum with the mouse** | dragging the picture tunes the radio (12.4) |
+| **Decay** | how fast the peaks fall |
+| **Show filter passband** / **also on the waterfall** | the lighter area you are listening to |
+| **Sharp waterfall** | no picture smoothing |
+| **Show IARU R1 band plan** | the CW / digital / phone strip above the spectrum |
+| **Click sets filter centre (SSB)** | a click in the middle of a station lands on its voice |
+| **Clicking a spot also sets the mode** | turn off to change only the frequency |
+| **Time format** | 24 h or AM/PM on the screen; the log is always UTC, 24 h |
+| **Propagation on the band buttons** | coloured bars under the bands (9) |
+
+**Not working? Check:** the picture stutters — turn **Glow** off, **Save CPU** on and 3D off; the window is too big or too small — **Interface scale** 100%; unreadable colours — **Reset appearance**; the spectrum disappeared — turn off **Hide spectrum and waterfall**.
 
 ### 12.6 3D spectrum
 
@@ -822,9 +886,16 @@ When there is no spectrum, the program says what to check: “the board sends no
 ### 13.1 DX (cluster)
 ![DX panel](zrzuty/en-bok-dx.png)
 
-Spot sources: Telnet, DX Summit, HamQTH, Spothole (POTA/SOTA). Filters: mode, band, "in view / band / all", **new only (not in log)**, spot age. **Clicking a spot** tunes the radio, sets the mode and **puts the call into the log** with a station data lookup.
+1. **Sources** — Telnet, DX Summit, HamQTH, Spothole (POTA/SOTA). Clicking a name turns the source on or off; green = working, the number = how many spots it gave.
+2. **Mode** and **Band** — what to show; **in view** = only what the spectrum shows, **band** = the whole current band, **all** = all bands.
+3. **needed only (not in log)** — hides stations you have already worked. **Age** — spots older than the chosen time disappear.
+4. **The list:** frequency, call, UTC time, below it mode, comment and who spotted it. **Green call** = an entity you are hunting; **✓** = the station is already in your log; a faint row = an older spot.
+5. **Clicking a spot** tunes the radio, sets the mode and **puts the call into the log** with a station data lookup.
+6. **Map** — a world map with day and night and the line and distance to the selected station. **🌍 DX Globe** — 13.9. **🎯 Hunting** — 13.8.
 
 The colour of a source shows its current state: green = working. If Telnet does not connect, choose another node in ⚙ Settings → **Cluster** (some networks block port 23). Since 3.6 the list also works without a spectrum: “in view” then means the whole band the radio is on. Clicking a spot sets the frequency first and the mode second, so a band button no longer recalls the wrong sideband.
+
+**Not working? Check:** the list is empty — turn on at least one source, set **All** and **all**, untick “needed only”, raise **Age**; check the internet and that “No internet connections” is off (⚙ → Phone / Internet); Telnet does not work — enter your call in ⚙ → Station & QRZ.
 
 ### 13.2 AUDIO (receive + program DSP)
 ![AUDIO panel](zrzuty/en-bok-audio.png)
@@ -852,33 +923,68 @@ The colour of a source shows its current state: green = working. If Telnet does 
 
 - **When to switch off:** for **CW and digital modes** (FT8, PSK31, SSTV) switch AI NR and the VAD gate off — they are made for speech and can “clip” tones. On SSB start with a 50/50 mix (the **Mixer** slider), then increase the strength.
 
+**Not working? Check:** word beginnings or ends are cut — set **VAD gate** to 0 or a longer **hangover**; the voice sounds metallic — lower the **AI NR** strength and the **mixer**; a filter changes nothing — **mixer** at 100%, and check you are listening to the program, not the radio speaker; no sound — chapter 7.
+
 ### 13.3 TX (transmit)
 ![TX panel](zrzuty/en-bok-tx.png)
 
-- Transmit state (whether enabled in Settings), **Microphone** (level), **Gain**, program **TX compressor**, large **PTT — hold** button, PO/SWR/ALC/COMP meters.
-- **TX modulation (depends on the radio)** — radio functions (P-EQ only on the FT-710 and FTDX101D; on the IC-7300 there is no equaliser and it is hidden): **MIC** (radio mic gain), **PROC** + level, **P-EQ** (radio parametric EQ) with two sets: *without PROC* and *with PROC*. The graph shows the 3-band curve (EQ1 100–700 Hz, EQ2 700–1500 Hz, EQ3 1500–3200 Hz); **drag the points** (frequency and level −20…+10 dB) or use the lists; **Q** = bandwidth. **Read from radio** loads the current settings, **Save to radio** sends them (menu EX03 03 02–19).
+- At the top the **transmit state**: whether it is on and what is missing. **Microphone** — which one is used, **Level** — the bar must move when you speak, **Gain** (−20…+20 dB) — how loud your voice goes to the radio.
+- **TX compressor (software)** — evens out your voice so it sounds stronger. Do not combine it with strong PROC in the radio.
+- **PTT — hold** — transmits only while you hold it. Below: PO / SWR / ALC / COMP meters.
+- **Voice keyer F1–F4** — four recordings, e.g. “CQ CQ”, that the program transmits for you:
+  1. Click **⏺** at a number and speak into the computer microphone; **■** ends the recording. Recording transmits nothing.
+  2. **F1 ▶** (or the **F1** key, or the button on the bottom bar) **transmits** the message. 🗑 deletes the recording.
+  3. **Repeat F1 every … s** — calls CQ again and again, with a pause for listening (6 s by default, 2 s minimum).
+  4. To stop: **STOP ■**, **Esc** or clicking F1–F4 again.
+  Not working? Check: the recording exists, transmitting is allowed (16.2), the computer microphone is selected and the cursor is not in a text field.
+- **TX modulation (depends on the radio)** — radio functions (P-EQ only on the FT-710 and FTDX101D; on the IC-7300 there is no equaliser and it is hidden): **MIC** (radio mic gain), **PROC** + level, **P-EQ** (radio parametric EQ) with two sets: *without PROC* and *with PROC*. The graph shows the 3-band curve (EQ1 100–700 Hz, EQ2 700–1500 Hz, EQ3 1500–3200 Hz); **drag the points** (frequency and level −20…+10 dB) or use the lists; **Q** = bandwidth. **Read from radio** loads the current settings, **Write to radio** sends them (menu EX03 03 02–19).
 - **Band SWR sweep** — SWR chart for the whole current band. The first click asks for confirmation; then **hold** the button until the chart reaches the end of the band: the program sets **5 W** and FM mode (an unmodulated carrier), transmits once and tunes the radio through 41 points, reading the SWR at each (about 7–10 s in total, 30 s at most). A point without RF is marked "no RF" (no false 1.00), a point above the SWR limit is cut off at once and marked red, and the sweep continues. Below the chart: progress (e.g. 7/41) and the lowest SWR with its frequency; **Save PNG** saves the chart. Releasing the button stops transmitting at once and restores power, mode and frequency. Requires transmitting to be enabled (chapter 16). Use on an antenna/load.
+
+**Not working? Check:** “no RF” over the whole band — the radio is not transmitting: transmit permission, antenna, a band the radio may transmit on; the whole graph is red — the antenna is not for this band or the cable is disconnected.
 
 ### 13.4 QMB (quick memories)
 ![QMB panel](zrzuty/en-bok-qmb.png)
 
-5 banks Q1–Q5: **STO** stores the current frequency and mode, clicking the row recalls it. The description field (e.g. "SP DX net") is saved permanently. Below: radio memories (M01…) with **MR**.
+**QMB** is five quick slots for frequencies (Q1–Q5) in the program:
+
+1. Set the radio and click **STO** in a free row — the frequency and mode are stored.
+2. Click the row to go back there.
+3. Type a name in the description field (e.g. “SP DX net”); it stays permanently.
+
+**Radio memory** (M01–M99): choose a number and click **MR** — the radio recalls its stored channel. **Not working? Check:** the CAT connection; an empty number changes nothing; the Hamlib profile and the FTDX3000 / FT-891 have no radio memory here.
 
 ### 13.5 LOG
 ![LOG panel](zrzuty/en-bok-log.png)
 
-QSO list with the count, link to the ADIF file, **Cabrillo** button (contests), a QRZ.com link at each call.
+All QSOs, newest first (up to 500 in the list; the file holds all). Clicking a call opens QRZ.com.
+
+- **Search…** — call, name, QTH, country, locator or comment; next to it the lists of **bands** and **modes**.
+- **✎** at a QSO — editing: call, date and time in **UTC (always 24 h, e.g. 18:30)**, frequency, mode, reports, numbers, name, QTH, locator, comment. Then **Save**. You can also delete the QSO in this window (the program asks first).
+- **ADIF** — downloads the whole log as a file. **Cabrillo** — the file for a contest organiser (18).
+- **Import** — adds QSOs from an ADIF or Cabrillo file. You see a preview first; duplicates are skipped unless you tick them.
+- **Get from QRZ** — QSOs from your QRZ.com log (14, item 6).
+- **Backup** — a copy of the log in the data folder, `sTRXdr-log-kopie`. The program also makes copies by itself.
+- **Clear log** — deletes everything, after asking; an ADIF copy is saved to the Desktop first.
+
+**Not working? Check:** a QSO is not visible — clear the **Search** field and choose “all bands / modes”; import says “0” — these QSOs are already in the log; wrong time — the log is in UTC, not local time; deleted by mistake — load a copy with **Import**.
 
 ### 13.6 Speech translator (optional)
 
-The speech translator recognises speech in the received audio (e.g. an SSB conversation in a foreign language) and shows it as text with a translation. It works **locally on your computer** — the audio is not sent anywhere. It uses the open-source **whisper.cpp** program (MIT licence).
+The speech translator recognises speech in the received audio (e.g. an SSB conversation in a foreign language) and shows it as text with a translation. **Speech recognition works on your computer** — the audio is not sent anywhere. **Translation needs the internet:** only the recognised text goes to Google Translate (translate.googleapis.com). Without the internet you see the original text. The program uses the open-source **whisper.cpp** (MIT licence).
 
 - It is **off by default** — it downloads nothing and does not load the computer.
-- **First start (internet needed):** choose a model — **smaller (about 75 MB)**: faster, less accurate; **larger (about 140 MB)**: more accurate, slower — and click the download button. With **one click** the program downloads the model from the authors’ official server (**Hugging Face**) and the whisper.cpp executable (**CLI**, from the official GitHub releases) into `%LOCALAPPDATA%\sTRXdr\whisper\`.
-- **Afterwards it works offline.** The download happens once.
+- **First start, step by step (internet needed):**
+  1. Click **Translator** next to WIDTH / SHIFT in the top strip. A window opens that you can move.
+  2. Click ⚙ in that window and **Download** the whisper.cpp program (about 4 MB).
+  3. Choose a **model** and download it: **tiny** (about 75 MB) — fastest, least accurate; **base** (about 140 MB) — more accurate; **small** (about 190 MB) — best for SSB, needs a faster computer.
+  4. **Speech language**: “detect” or a specific one (more reliable). **Translate to**: one of 12 languages or **Transcription only** (no translation, no internet).
+  5. **Turn translator on**. The text appears a few seconds late. **Clear** removes the bubbles.
+- The program and models are downloaded only once (Hugging Face and GitHub) into `%LOCALAPPDATA%\sTRXdr\whisper\`.
 - The audio source is the **radio audio input** chosen in ⚙ Settings → Audio — without it the translator has nothing to listen to.
 - To remove the translator: close the program and delete the folder `%LOCALAPPDATA%\sTRXdr\whisper`.
 - Speech recognition loads the processor — on a weaker computer choose the smaller model. It works best on clean, loud speech; in noise and QSB it makes more mistakes.
+
+**Not working? Check:** nothing appears — receive audio must work (the **IN** bar moves) and the model must say “ready”; there is text but no translation — the internet and “No internet connections”; the text makes no sense — choose the speech language, use **small**, widen the radio filter; the computer slows down — use **tiny**.
 
 ### 13.7 PSKR — who hears me (3.2)
 
@@ -897,6 +1003,8 @@ How to use it:
 
 Reports older than 60 minutes disappear. The PSKR tab can also be detached to a separate window or placed on the tab board (12.7).
 
+**Not working? Check:** the table is empty — transmit something and wait 5 minutes (RBN only for CW with “CQ” or “TEST”); your call is entered and the switch is on; ✓ at the service name; choose **all** bands. In versions older than 3.7 the **Enable** button did not work — update the program.
+
 ### 13.8 Hunting 🎯 – calls and DXCC entities (3.6; formerly “Call list”)
 
 The **🎯 Hunting** button (bottom of the DX tab) opens a window with two tabs. The program checks Cluster spots on all bands, no matter where your radio is tuned. At least one Cluster source must be on.
@@ -908,9 +1016,16 @@ The **🎯 Hunting** button (bottom of the DX tab) opens a window with two tabs.
 - **🔔** next to an entity or a whole group — notify when it appears in the Cluster. It switches off by itself after a QSO with that entity.
 - **Notify about all missing entities** — works when the log contains QSOs or entities are marked by hand. Load your log first (LOG tab → Import). The 🔔 bells next to all missing entities then light up; when you untick it, only the ones you switched on yourself remain.
 - **Notify about modes** — **Phone**, **CW**, **Digital**; applies to all entities, including those with 🔔. A mode that is off gives no notification and no green label. All are on by default, and one always has to stay on. The **Calls** list is not affected.
-- The same entity is announced at most once an hour.
+- The same entity is announced at most once an hour. Spots older than 10 minutes are not announced.
+- **A whole group** — the bell at the group name turns on all its entities at once.
 
-The notification appears on the computer (a click tunes the radio), on the phone, on the watch and in Android Auto; the entity name and the comment are for now shown only on the computer and on the open page on the phone. On the graph and in the 3D spectrum, calls from the list have a red label and stations from hunted entities a green one (also in the spot list).
+The notification appears on the computer (a click tunes the radio), on the phone, on the watch and in Android Auto; the entity name and the comment are for now shown only on the computer and on the open page on the phone. On the graph and in the 3D spectrum, calls from the list have a red label and stations from hunted entities a green one (also in the spot list). A green label without a notification is correct: the colour stays as long as the spot is on the list, while the notification appears only once.
+
+**What a notification looks like:** a box at the top of the screen with the call, frequency, mode and entity. In version 3.7.0 it disappears by itself after 20 seconds.
+
+**From the next version after 3.7.0** a notification waits until you close it: **✕** closes one, **Close all** closes them all, and a click on the text tunes the radio and closes it too. Clicking elsewhere closes nothing. On the phone page a tap closes it. The same call is announced once per program run, also on another band; after restarting the program, once again. Another station from the same entity is announced too, but not more often than every 10 minutes.
+
+**Not working? Check:** no notifications — a source is on in the DX tab, 🔔 at the entity or “all missing”, the right mode (Phone / CW / Digital); on Windows the program window just has to be open; a worked entity is not counted — import the log again; silence on the phone — allow the app to show notifications.
 
 ### 13.9 DX globe with the band advisor (3.6)
 
@@ -926,6 +1041,7 @@ The **🌍 DX globe** button (top of the DX tab) opens a separate window with th
 - **The Sun, the Moon, day and night** are real for this moment. The Moon has its natural size and distance, so you usually do not see it; **Show the Moon** sets the view so that it appears next to the Earth, and **Show the Sun** does the same with the Sun. The **Sun** switch hides only its disc and glow; day, night and the band rating stay. The **aurora** is the current map from the US service NOAA; it is not shown without the Internet.
 - **▶** plays the last 3 hours (since the program started collecting reports). The **H** key hides and restores all panels.
 - A station position marked **≈** is approximate (centre of the country or call area) when the service gave no exact one. A locator from your log or from QRZ / HamQTH takes priority over the home QTH given by the spot service.
+- **Not working? Check:** the window does not open — Chrome may have blocked the pop-up (allow it at the address bar); the globe is empty — turn on sources in the DX tab and wait a few minutes; no advisor — enter your locator; the picture stutters — **Image quality → economy**; black screen — the graphics card does not support WebGL2.
 
 ---
 
@@ -937,7 +1053,7 @@ The **🌍 DX globe** button (top of the DX tab) opens a separate window with th
 2. The program looks up **station data**: country, CQ/ITU zones, continent (cty.dat — always, offline), name and QTH from **your history**, **HamQTH** and **QRZ XML** (when you enter a login in Settings → Station and QRZ), distance and bearing (beam heading) from the locator. When the station has no known locator and is outside your own country, the program shows an approximate heading to the centre of its country, marked **~**; hover over it to see the long path (LP) too. Your own locator is needed in Settings → Station and QRZ. **A free QRZ.com account does not give programs the locator** (only name and QTH; the rest needs a paid XML subscription), so it is worth entering a login for the free HamQTH too: the program takes from there what QRZ did not give. You can also type the locator by hand when editing a QSO. You also see how many times you have worked the station and on which bands.
 3. **RST S / RST R**, **NR S / NR R** (the serial number in contests is filled in automatically).
 4. **CONTEST** — "Plain log (no contest)" or the contest name (chapter 18).
-5. **Save QSO (Enter)**. A **DUPE** warning appears if the station was already worked on this band (in contests — according to the contest rules).
+5. **Log QSO (Enter)**. A **DUPE** warning appears if the station was already worked on this band (in contests — according to the contest rules).
 6. **Export** — always saves an **ADIF file on the Desktop** (`sTRXdr-log-YYYY-MM-DD_HHMM.adi`), and when you enter a **QRZ Logbook API key** in Settings, it also uploads new QSOs to QRZ Logbook (the message shows how many). Since 3.6 the program asks: **New only** (QSOs not yet on QRZ or in the previous file of this kind; upload the `…-log-nowe-…adi` file to QRZ) or **Whole log** (e.g. as a backup). When importing a file downloaded from QRZ, leave **This is a QRZ log** ticked — the program remembers that these QSOs are already there.
    **Your QRZ log without typing on their site (3.6)** — requires a QRZ.com XML subscription and the API key from your logbook settings on QRZ:
    - Enter the key in ⚙ Settings → Station & QRZ and click **Save**. The key works like a password: do not share it.
@@ -946,6 +1062,8 @@ The **🌍 DX globe** button (top of the DX tab) opens a separate window with th
    - The program only adds: it never deletes or overwrites anything on QRZ. If you correct or delete a QSO that was already sent, also correct it on the QRZ site.
 7. **Clear (Esc)**, **QRZ** — opens the station's page on qrz.com.
 8. **Spot** (3.6) — sends the call from the CALL field and the current frequency to the DX cluster. The program always asks first and lets you add a short comment (up to 30 characters), because stations all over the world will see the spot. You need a connected radio, your callsign in the cluster settings and the **Telnet** source turned on. Some nodes accept spots only after registration — you will then see their reply. The same station on the same band cannot be sent again for 5 minutes. Spots cannot be sent from the phone or remotely.
+
+**Not working? Check:** the QSO is not saved — the **CALL** field must not be empty; wrong frequency in the log — connect CAT, the log takes it from the radio; no name and QTH — a QRZ or HamQTH login in ⚙ → Station & QRZ and the internet; QRZ refuses — the API key and a valid subscription; the **Spot** does not go out — CAT, the **Telnet** source and your call.
 
 ---
 
@@ -957,8 +1075,10 @@ The **🌍 DX globe** button (top of the DX tab) opens a separate window with th
   - **Part:** two handles below the graph select a part. **🔁** repeats it in a loop, **🔒 Keep** stores it on a permanent list, **💾 WAV** saves it to a file.
   - **Kept recordings** (the list below the graph): the description automatically gets the **UTC** date and time, frequency and mode — add the rest (e.g. the callsign) and press Enter. ▶ opens the recording on the same graph, 💾 downloads the WAV file, 🗑 deletes it. Files: the `nagrania/skrzynka` folder.
   - During playback **live receive is muted** while the black box keeps recording. On pause and at the end the radio sound returns by itself; **■ LIVE** also returns to the current graph. Transmitting (PTT) or switching audio off stops playback immediately. Playback goes only to the computer speakers, never to the radio.
-- **CQ / F1–F4** — voice keyer (recorded messages, recorded in the TX tab).
+- **CQ / F1–F4** — voice keyer: transmits the messages recorded in the TX tab (13.3). A lit button = there is a recording.
 - **ATU** (tuner on/off), **TUNE** (tune the tuner, with confirmation), **PTT** (hold; Space).
+
+**Not working? Check:** the black box is empty — receive audio must be on; **ATU / TUNE** grey — the radio lacks this over CAT; **PTT** does not transmit — 16.4 and 28.
 
 ---
 
@@ -973,10 +1093,11 @@ The **🌍 DX globe** button (top of the DX tab) opens a separate window with th
 4. A headset is recommended — the loudspeaker then does not feed back into the microphone.
 
 ### 16.2 In the program
-1. ⚙ **Settings → Transmit**: **PC microphone**, **Output to the radio** = *Speakers (USB Audio CODEC)*, **🎙 Microphone test** (level without transmitting).
-2. **Single transmission limit** (default 180 s).
+1. ⚙ **Settings → Transmit**: **PC microphone**, **Output to the radio** = *Speakers (USB Audio CODEC)*, **🎙 Mic test** (level without transmitting).
+2. **Max single transmission (s)** (default 180 s).
 3. Tick **Allow transmitting from the program** and confirm. The setting stays permanently; the same box turns it off.
 4. ⚙ **PTT & shortcuts**: the PTT key (default **Space**) — you can assign a mouse side button or a USB pedal.
+5. **TX audio band (Hz)** — from–to, which tones of your voice go to the radio. **Allow FT8/PSK through another output** — leave it unticked; it is only for a separate audio interface (e.g. FT-891). **Apply** confirms the changes.
 
 ### 16.3 Test on a dummy load (before the first transmission into an antenna)
 1. A dummy load or a matched antenna, low power (5–10 W).
@@ -989,11 +1110,13 @@ The **🌍 DX globe** button (top of the DX tab) opens a separate window with th
 - PTT only **while held** (no latching). The window confirms “holding” about every 150 ms; **no confirmation for 0.7 s = receive** (watchdog). In remote operation the tolerance is larger (1.5 s) because the link may be slower.
 - A **time limit** for one transmission (default 180 s, range 10–900 s) and **one transmit source** at a time (computer, phone, keyer, CW, FT8, PSK31, SSTV).
 - **Consent to transmit** in the settings (off by default) and a **separate consent for the phone / remote client**.
-- **SWR:** when the radio reports high SWR the program stops transmitting and will not start digital modules transmitting.
+- **SWR protection:** the program stops transmitting when the radio reports high SWR or when the meter shows more than the set limit twice in a row (⚙ → Transmit, **4.0** by default, range 1.5–9.9). Digital modules will not transmit then.
 - Disconnecting CAT, closing the program or the window always switches transmit off first.
 - A red **ON AIR** bar with time and source, a red window frame. **Stop TX** interrupts any transmission.
 - **The radio protects itself too** — set the TOT (chapter 5): FT-710 / FTDX101D: TX TIME OUT TIMER; IC-7300: Time-Out Timer (CI-V). The installer requires you to confirm that you will do it.
 - The program sends the radio only commands from the official manual of that radio (a whitelist).
+
+**Not working? Check:** PTT does nothing — (1) transmit permission in ⚙ → Transmit; (2) CAT connected; (3) audio on; (4) the cursor is not in a text field (Space then types a space); (5) click the program window. **The radio transmits but with 0 W** — “Output to the radio” is not the radio card, or the radio has the wrong modulation source (chapter 5). **Transmitting stops by itself** — time limit, SWR, a stuttering window (chapter 24) or a weak link in remote work. **Distorted voice** — lower Gain, watch ALC.
 
 ---
 
@@ -1004,11 +1127,14 @@ The **MODES** tab in the side panel contains the modules: **CW**, **FT8**, **FT4
 ![MODES — FT8](zrzuty/en-bok-ft8.png)
 
 Rules common to the modules:
-- **Switch module on** — the program **remembers the present radio settings** and applies the “Module settings” (an editable list: ⚙ Settings → *CW / FT8 / PSK31 / SSTV conf*, or the **FT8 / PSK31 / SSTV settings** button in the module — **Save** permanently, **Defaults**). The list is for the current radio; each radio has its own.
-- **Switch module off** — the radio returns to the remembered settings (phone mode, frequency, power, PROC / COMP). If the program were interrupted midway (e.g. a power cut), it restores them on the next connection.
+- **Enable module** — the program **remembers the present radio settings** and applies the “Module settings” (an editable list: ⚙ Settings → *CW / FT8 / PSK31 / SSTV conf*, or the **FT8 / PSK31 / SSTV settings** button in the module — **Save** permanently, **Defaults**). The list is for the current radio; each radio has its own.
+- **Disable module** — the radio returns to the remembered settings (phone mode, frequency, power, PROC / COMP). If the program were interrupted midway (e.g. a power cut), it restores them on the next connection.
 - The digital modules (FT8, FT4, PSK31, RTTY, SSTV) transmit through the same PTT mechanism as the microphone: transmit consent, time limit, SWR protection, **Stop TX**. They transmit only when the radio is in **DATA** mode and the DATA modulation source is **USB** — if not, the reason is shown under the panel.
 - The radio's **PROC / COMP** is set to **0** (off) for the whole time a digital module works and is restored only when the module is switched off — also after Auto TX, “Transmit”, Stop TX, a power change and QSY.
-- **Power:** only with the program's top **POWER** slider (a module has no separate power slider). Entering FT8 sets **40 W**, PSK31 — 30 W, SSTV — 25 W (values from the “Module settings”; after the module is switched off the previous power returns). **To be confirmed on the radio:** that the radio really sets these values and restores the previous ones (questionnaire, F8–F12).
+- **Power:** only with the program's top **POWER** slider (a module has no separate power slider). Entering FT8 sets **40 W**, PSK31 — 30 W, SSTV — 25 W (values from the “Module settings”; after the module is switched off the previous power returns).
+- **The radio settings for the modules** are changed in ⚙ Settings → **CW / FT8 / PSK31 / SSTV conf**.
+
+**Not working? Check:** no module transmits — transmit permission (16.2), CAT (6.2), audio and **Output to the radio** (7); the radio transmits with 0 W — chapter 28.2; a module does not switch on — release PTT and switch the previous module off.
 
 ### 17.1 CW — Morse chat
 
@@ -1017,7 +1143,7 @@ Rules common to the modules:
 The CW module works like a messenger: **what you receive appears as bubbles on the left**, what you send — on the right. Decoding runs all the time; it pauses while you transmit and resumes automatically afterwards.
 
 #### 17.1.1 Preparation (once)
-1. Enable transmitting from the program (13.2). CW is sent by the **radio's keyer** (the text goes into a keyer memory and the radio sends it), so you need no key or interface.
+1. Enable transmitting from the program (16.2). CW is sent by the **radio's keyer** (the text goes into a keyer memory and the radio sends it), so you need no key or interface.
 2. Connect an antenna / load, set the power.
 
 #### 17.1.2 Step by step — CW console
@@ -1034,6 +1160,8 @@ The CW module works like a messenger: **what you receive appears as bubbles on t
 11. **Macros**: CQ, QRZ?, 5NN, TU, AGN, ?, QTH, 73 — click to send. **Shift+click** edits a macro. Variables: `{MY}` your call, `{CALL}` the other call, `{RST}`, `{GRID}`.
 12. **Disable module** (or close the program) — the radio **returns to the settings from before CW** (phone).
 
+**Not working? Check:** the radio does not transmit after **SEND** — transmit permission (16.2), **BK-IN** in the radio, and on the FTDX101D and FTDX10 also the CW port (17.1.3); the text makes no sense — click exactly in the middle of the signal, narrow the filter, use weak-signal mode only for a weak station; nothing is decoded — receive audio must work (7); more in chapter 28.8. **The FTDX3000, FT-891 and the Hamlib profile** do not send CW text from the program — reception and the decoder work.
+
 #### 17.1.3 CW on FTDX101D and FTDX10 — the second USB port (CW port)
 
 On FTDX101D and FTDX10 the CW module transmits differently than on FT-710: the program itself keys the **DTR** line of the radio's second USB port. The radio shows two COM ports on the computer: the **Enhanced COM Port** (used for CAT) and the **Standard COM Port** (used for keying). The sending speed is the **WPM** setting.
@@ -1042,7 +1170,7 @@ On FTDX101D and FTDX10 the CW module transmits differently than on FT-710: the p
 
 1. Connect the radio with the USB cable and check that both radio ports are present in the system (Windows: Device Manager → Ports (COM & LPT); Linux: `/dev/ttyUSB0`, `/dev/ttyUSB1`; macOS: two `/dev/cu.…` ports).
 2. In sTRXdr connect CAT to the **Enhanced COM Port**, as before.
-3. Open ⚙ **Settings** → **CW / FT8 conf** tab. Only when FTDX101D or FTDX10 is selected, the **Port CW** (CW port) field is shown there.
+3. Open ⚙ **Settings** → **CW / FT8 / PSK31 / SSTV conf** tab. Only when FTDX101D or FTDX10 is selected, the **Port CW** (CW port) field is shown there.
 4. In **Port CW** select the **second** port of the radio — the **Standard COM Port** (not the one used for CAT). The choice is remembered.
 5. Switch on **BK-IN** (break-in) in the radio, so that the radio switches to transmit when keyed.
 6. In the radio set **PC KEYING = DTR**: press **[FUNC]**, select **CW SETTING → MODE CW → PC KEYING → DTR** and save with the **[FUNC]** key. The program does not change this setting itself.
@@ -1064,7 +1192,7 @@ On FTDX101D and FTDX10 the CW module transmits differently than on FT-710: the p
 | **PC KEYING: DTR Set PC KEYING = DTR in the radio menu: [FUNC] → CW SETTING → MODE CW → PC KEYING → DTR. If the radio is also used with other programs, turn PC KEYING off (OFF) when you finish working in sTRXdr. If you use only sTRXdr, it can stay on.** | PC KEYING in the radio is not set to DTR, or the radio did not answer the read. Set PC KEYING = DTR in the radio menu, check the CAT connection and switch the CW module on again. |
 
 #### 17.1.4 CW conf
-The **CW conf** button (or ⚙ Settings → CW / FT8 conf) shows the list of radio settings that the module changes. You can add/change an item, **Save** (permanent) or **Defaults**.
+The **CW conf** button (or ⚙ Settings → **CW / FT8 / PSK31 / SSTV conf**) shows the list of radio settings that the module changes. You can add/change an item, **Save** (permanent) or **Defaults**.
 
 #### 17.1.5 Chatting with a friend
 The module is good for a free conversation: type sentences and press Enter — longer text is split into parts of up to 50 characters (the radio's keyer memory) and sent one after another. Polish letters are converted to Latin (Ą→A, Ł→L etc.).
@@ -1073,7 +1201,7 @@ The module is good for a free conversation: type sentences and press Enter — l
 
 #### 17.1.6 Band plan, decoder and weak signals
 
-- **Retuning by the band plan is off by default.** Entering and leaving the CW module **does not change** your frequency — you tune yourself and stay where you are after switching the module off. If you want the module to set the start of the CW sub-band, enable that option in **CW settings**.
+- **Retuning by the band plan is off by default.** Entering and leaving the CW module **does not change** your frequency — you tune yourself and stay where you are after switching the module off. If you want the module to set the start of the CW sub-band, enable that option in **CW conf**.
 - **Pre-roll:** the decoder keeps the last **about 1.5 s** of audio. When it locks onto a tone it **decodes backwards**, so it does not lose the first characters of a call.
 - **Fast tone change:** after retuning (a click on the spectrum, a frequency change) the decoder looks for the new tone immediately.
 - **Weak-signal mode:** detection thresholds relative to the noise (SNR) and a wider tone range. Enable it when a station is barely audible; leave it off for strong signals.
@@ -1099,30 +1227,41 @@ FT8 is a digital mode: stations transmit in turns in 15-second periods, and a QS
 4. In the radio: the menu as in chapter 5 (the module sets DATA MOD SOURCE itself).
 
 #### 17.2.2 The first QSO step by step
-1. **MODES → FT8 → Switch module on.** The program remembers the radio settings and applies the **FT8 settings**: DATA-U, DATA modulation source = USB, no NB / DNR / DNF / NAR, PROC / COMP = 0, power **40 W** (the top POWER slider).
+1. **MODES → FT8 → Enable module.** The program remembers the radio settings and applies the **FT8 conf**: DATA-U, DATA modulation source = USB, no NB / DNR / DNF / NAR, PROC / COMP = 0, power **40 W** (the top POWER slider).
 2. Set the FT8 band and frequency (USB dial): **1.840 · 3.573 · 7.074 · 10.136 · 14.074 · 18.100 · 21.074 · 24.915 · 28.074 · 50.313 MHz**.
-3. After 15–30 s the **decode list** appears: UTC time, dB (SNR), DT, Hz, message and country. **Green** = CQ, **red background** = someone is calling you, struck through = already in the log (dupe).
-4. **Answering a CQ:** click a CQ row. The program sets the correspondent, picks the right period and starts the sequence: your callsign + locator → report → RR73 / 73. The callsign goes to the log with the correspondent's data.
-5. **Your own CQ:** the **CQ** button. When someone answers, the program runs the QSO.
+3. After 15–30 s the **decode list** appears: UTC time, dB (SNR), DT, Hz, message and country. **Green** = CQ, **red background** = someone is calling you, dimmed = the station is already in the log.
+4. **Answering a CQ:** turn **Auto TX** on and click a CQ row. The program sets the correspondent, picks the right period and starts the sequence: your callsign + locator → report → RR73 / 73. The callsign goes to the log with the correspondent's data.
+5. **Your own CQ:** turn **Auto TX** on and click **CQ**. CQ alone, without Auto TX, transmits nothing. When someone answers, the program runs the QSO.
 6. **Auto TX** — when on, the program transmits by itself in its periods (only when the conditions in 17.2.3 are met). **Stop TX** interrupts at once.
 7. **Back to CQ** — returns to the last CQ call.
 8. **Auto-log** — after RR73 / 73 the QSO is saved by itself (mode FT8, reports, locator).
 9. The small **0–3 kHz waterfall** at the top shows the channels; **clicking** sets your transmit frequency (**TX Hz**, preferably a free spot). **even / odd** — the transmit period. **From version 3.7:** the **⇤** button in the list header moves it to the place of the big waterfall (FT8 and FT4): you see a longer time and the free spots, the top graph stays, and the message list is longer. The 3D spectrum is off for that time and returns with the big waterfall. Change the height by dragging the bar between the graph and the waterfall. The big waterfall returns when you click again or switch the module off; the program remembers your choice for the next time FT8/FT4 is switched on.
-10. **Macros**: CQ DX, CQ POTA, 73, RR73.
-11. **Switch module off** — the radio returns to its phone settings.
+10. **Macros**: CQ DX, CQ POTA, 73, RR73. A click inserts the message, **Shift+click** edits it. **Map** shows the received stations on a world map.
+11. **Disable module** — the radio returns to its phone settings.
 
 #### 17.2.3 When the program transmits automatically
 Only when all of these hold at once: transmitting from the program is enabled, **Auto TX** is on, the program window is open (audio), NTP time is synchronised, the radio is connected, the radio is in DATA mode, the DATA modulation source = USB, the radio does not report high SWR. If any condition is not met, **the reason is shown under the decode list**.
 
+| What you see | What to do |
+|---|---|
+| nothing is sent after clicking **CQ** | turn **Auto TX** on |
+| it transmitted a few times and stopped | the QSO is finished or there were 5 tries without an answer — click **Next** |
+| “transmitting is off” | permission in ⚙ Settings → **Transmit** |
+| no NTP time | the internet; untick “No internet connections” in ⚙ Settings → **Phone / Internet** |
+| the radio is not in DATA / wrong modulation source | switch the module off and on again; check the radio menu (chapter 5) |
+| TX is lit but the power is 0 W | wrong **Output to the radio** — 28.2 |
+| an empty list although signals are on the waterfall | 28.7 |
+| transmission breaks off half-way | the program window stutters — close unneeded programs, use Chrome, update the program (chapter 24) |
+
 #### 17.2.4 Watchdog and Auto TX — how it works
 - **“Next” button.** After every finished QSO (RR73 / 73) the automation **stops** and the **Next** button next to Auto TX lights up. The program sends the next CQ or answer **only after you press Next** (the highlight goes off). The same after **5 transmissions without an answer** — the sequence stops (under the list: “brak odpowiedzi po 5 emisjach – sekwencja zatrzymana” = no answer after 5 transmissions) and waits for Next. This is a regulatory requirement: QSOs may not be fully unattended.
-- **Operator presence watchdog.** When there is no action of yours in the FT8 module (click, key, mouse wheel) for the set time, transmitting is switched off (under the list: “brak akcji operatora przez N min – nadawanie wyłączone” = no operator action for N min – TX off). Time: ⚙ Settings → Modes → **FT8 operator watchdog (min)**, 1–30, default 6.
+- **Operator presence watchdog.** When there is no action of yours in the FT8 module (click, key, mouse wheel) for the set time, transmitting is switched off (under the list: “brak akcji operatora przez N min – nadawanie wyłączone” = no operator action for N min – TX off). Time: ⚙ Settings → **CW / FT8 / PSK31 / SSTV conf** → **FT8 operator watchdog (min)**, 1–30, default 6.
 - **Do not leave the station transmitting automatically (FT8 and other digital modes) without operator supervision.**
 - **Every action of yours** (clicking a decode, CQ, Back to CQ, changing the correspondent) **resets the watchdog counter**.
 - The safeguards of a single transmission do not change: time limit, SWR, consent, **Stop TX**. Switching Auto TX or the module off ends transmitting.
 
 #### 17.2.5 Hints
-- The **ALC** level in FT8 should not exceed half — too strong a signal from the computer may be distorted. **From version 3.7** you lower it with the **TX level** slider below the **Stop TX** button (shared by FT8, FT4, PSK31, RTTY and SSTV; it does not change the microphone). When ALC goes above half, the program shows a message, and with **AUTO** on it lowers the signal by itself while transmitting; it never raises it. With the Hamlib profile this works only if the radio reports ALC through Hamlib: the **ALC** meter in the program must move while transmitting. Keep **PROC LEVEL** low (the program sets it to the lowest level by itself while the module is on). Closing or changing the module returns the level to 100%. In older versions reduce the USB modulation level in the radio (FT-710 USB MOD GAIN, IC-7300 USB MOD Level) or the power.
+- The **ALC** level in FT8 should not exceed half — too strong a signal from the computer may be distorted. **From version 3.7** you lower it with the **TX level** slider below the **Stop TX** button (shared by FT8, FT4, PSK31, RTTY and SSTV; it does not change the microphone). When ALC goes above half, the program shows a message, and with **AUTO** on it lowers the signal by itself while transmitting; it never raises it. From the next version after 3.7.0 there is a **max ALC** field next to **AUTO** (10–95%, 50 by default): enter how far ALC may go; AUTO and the message act only above that value. With the Hamlib profile this works only if the radio reports ALC through Hamlib: the **ALC** meter in the program must move while transmitting. Keep **PROC LEVEL** low (the program sets it to the lowest level by itself while the module is on). Closing or changing the module returns the level to 100%. In older versions reduce the USB modulation level in the radio (FT-710 USB MOD GAIN, IC-7300 USB MOD Level) or the power.
 - Call stations with a good SNR. Transmit on a free frequency.
 - **Two decoding passes (3.2):** after the first pass the program “subtracts” the decoded stations from the period recording and searches again — weak stations hidden next to strong ones come out. In tests on 77 recordings: about 13% more decodes (about 70% of what WSJT-X decodes), no previously decoded station was lost, and decoding finishes in time before your transmission.
 - **SNR report** (3.2) computed as in WSJT-X — strong stations also get a true report (earlier all strong ones got about −08).
@@ -1131,11 +1270,12 @@ Only when all of these hold at once: transmitting from the program is enabled, *
 
 ![MODES — PSK31](zrzuty/en-bok-psk31.png)
 
-- **Mode:** BPSK31 (default) or **BPSK63**. **Switch module on** — as in the other modules (DATA-U, DATA source = USB, no NB/DNR/DNF/NAR, PROC/COMP = 0, power 30 W).
-- **Receive:** a decoder with automatic tuning (AFC). Set the **audio frequency** (default 1000 Hz) in the field / by clicking the waterfall; the **Signal** indicator shows the SNR. **Squelch SNR** (default 4 dB) hides text weaker than the threshold; **show all** disables hiding.
-- **Transmit:** type text (1–500 characters) and **SEND ⏎** (Enter); the **Callsign** field and the **CQ, ANS, RST, 73** macros insert ready-made texts; **Stop TX** interrupts. The program computes the text duration — if it exceeds the transmit limit (default 180 s) it refuses. It also refuses at a power above **50 W** (PSK31 is a continuous mode) and at high SWR.
+- **Mode:** BPSK31 (default) or **BPSK63**. **Enable module** — as in the other modules (DATA-U, DATA source = USB, no NB/DNR/DNF/NAR, PROC/COMP = 0, power 30 W).
+- **Receive:** a decoder with automatic tuning (AFC). Set the **audio frequency** (default 1000 Hz) in the field / by clicking the waterfall; the **Signal** indicator shows the SNR. **Squelch SNR** (default 6 dB) hides text weaker than the threshold; **show all** disables hiding.
+- **Transmit:** type text (1–500 characters) and **SEND ⏎** (Enter); the **Callsign** field and the **CQ, ANS, RST, 73** macros insert ready-made texts; **Stop TX** interrupts. The program computes the text duration — if it exceeds the transmit limit (default 180 s) it refuses. It also refuses at a power above **50 W** (PSK31 is a continuous mode) and at high SWR. Macros only put text into the field — **SEND** transmits it. **UR IMD** inserts the quality of the other station’s signal.
 - Conditions as in FT8: transmit consent, DATA mode, DATA source = USB, the audio window open.
-- On the IC-7300 PSK31 is not a separate radio mode, but the program uses the DATA mode (USB-D) and the signal from the computer, so it works the same way (**to be confirmed** — questionnaire, E5).
+- Icom radios have no separate PSK31 mode; the program uses USB-D and the signal from the computer, so you work the same way.
+- **Not working? Check:** no text — click exactly on the signal on the waterfall, lower **Squelch SNR** or turn **show all** on, check the speed (BPSK31 / BPSK63); it does not transmit — the reason is below the panel, and power must be 50 W or less; 0 W — 28.2.
 
 ### 17.4 SSTV
 
@@ -1144,21 +1284,24 @@ Only when all of these hold at once: transmitting from the program is enabled, *
 - **Modes:** Martin M1/M2, Scottie S1/S2/DX, Robot 36/72, PD50/90/120/160/180/240/290. The mode is detected from the image header (VIS) or, when there was no header (switched on mid-image, fading), from the line rhythm after a few seconds. The screen is then cleared and the image is drawn from that point. An unsupported mode is shown with its name and code.
 - **Mode** below the image: normally **Auto**. If detection fails, choose the mode by hand; switching the module on again returns to Auto.
 - **Radio:** the module sets a 3000 Hz filter (Yaesu) and, on 160, 80 and 40 m, the lower sideband (DATA-L), as SSTV is sent there; DATA-U on higher bands. Frequencies: 3.735, 7.165, 14.230 MHz. After changing the band by hand, switch the module off and on so that the sideband matches.
-- **Receive:** *Switch module on* → the picture appears live. **Stop receive**, **Clear screen**. Finished pictures go to the **Gallery** (stored in `%APPDATA%\sTRXdr\sstv`); **Select all**, **Export PNG**, **Delete selected**.
-- **Transmit:** **Choose image…** → choose the **mode** → the **callsign on image** option (adds your callsign) → **Transmit**; **Stop TX** interrupts. The picture is scaled to the mode size. The transmit time must fit within the **single transmission limit** (Settings → Transmit) — the default 180 s is enough for all four modes; if you lower the limit the program refuses.
+- **Receive:** *Enable module* → the picture appears live. **Abort receive**, **Clear screen**. Finished pictures go to the **Gallery** (stored in `%APPDATA%\sTRXdr\sstv`); **Select all**, **Export PNG**, **Delete selected**.
+- **Transmit:** **Choose image…** → choose the **mode** → the **callsign on image** option (adds your callsign) → **Transmit**; **Stop TX** interrupts. The picture is scaled to the mode size. The transmit time must fit within the **single transmission limit** (Settings → Transmit) — 180 s by default. When a picture takes longer the program refuses and shows the time. Longer than 180 s are **Scottie DX (270 s), PD180 (188 s), PD240 (248 s) and PD290 (289 s)** — raise the limit for them. Other times: Martin M1 115 s, M2 59 s, Scottie S1 110 s, S2 72 s, Robot 36 and 72 — 37 and 73 s, PD50 51 s, PD90 91 s, PD120 127 s, PD160 161 s.
 - Transmit conditions as in FT8 (DATA, source USB, SWR, consent). Default power 25 W (SSTV transmits continuously for about 2 minutes).
+- **Not working? Check:** no picture — frequency and sideband (14.230 USB, 3.735 and 7.165 LSB), receive audio (7), choose the **Mode** by hand; the picture is slanted — the sound stutters, close other programs; it does not transmit — choose a picture and check the limit in ⚙ Settings → **Transmit**.
 
 ### 17.5 FM 10 m
 
 ![MODES — FM 10 m](zrzuty/en-bok-fm.png)
 
-A tuning module for 10 m repeaters (IARU R1): **Channel** (the repeater list) or manually **Frequency (MHz)**, **Shift** (direction) and **Spacing (kHz)**, **CTCSS tone (transmit)** (ENC). **Set radio** writes the parameters into the radio, **Read** reads them from the radio. The module does not transmit by itself — you transmit with the microphone (chapter 16).
+A tuning module for 10 m repeaters (IARU R1): **Channel** (the repeater list) or manually **Frequency (MHz)**, **Shift** (direction) and **Offset (kHz)**, **CTCSS tone (TX)** (ENC). **Set radio** writes the parameters into the radio, **Read** reads them from the radio. The module does not transmit by itself — you transmit with the microphone (chapter 16).
 
 - FT-710 and FTDX101D: the shift through the radio's FM settings (FTDX101D: RPT SHIFT(28 MHz) — **to be confirmed** which value the radio stores — questionnaire F5).
 - IC-7300, IC-7300MK2, IC-7610: the shift through **SPLIT** — the radio transmits on the other VFO; the program sets its frequency and FM mode and restores them when you leave — **to be confirmed** (questionnaire F6).
 - **Other radio (Hamlib)**: the shift through **SPLIT** (receive on VFO-A, transmit on VFO-B) and the CTCSS tone, if the radio and Hamlib support them (e.g. the IC-725 has no tone via CAT). If the radio refuses, the program tells you what to set by hand. Select VFO-A on the radio before switching the module on. When you leave, the program switches SPLIT off and restores VFO-A, but VFO-B stays on the transmit frequency. A new feature, not yet tested on a real radio.
 
 **How it works on the transceiver side:** when you switch the module on, the program remembers the current frequency and settings. **Set radio** writes the channel frequency (VFO-A), the shift and the tone into the transceiver; if the CAT command queue is full, the program shows an error instead of silently dropping the command. When you leave the module the transceiver **returns to the frequency and settings from before the module**. If the frequency does not get set on your transceiver, send the author the `sTRXdr-diag.txt` file (24.3) — the “UI cat FA…” lines show what the program sent.
+
+**Not working? Check:** the repeater does not open — the **CTCSS tone**, direction and spacing must match the repeater; the radio transmits on the receive frequency — click **Set radio** again while receiving; nothing is heard — the 10 m band may be closed (9).
 
 ### 17.6 RTTY
 
@@ -1168,19 +1311,24 @@ MODES → **RTTY** (45.45 Bd, 170 Hz shift, ITA2 code). RTTY uses the same radio
 2. Received text appears in the window; **Quality** shows the tone energy share. **Squelch** rejects garbage on weak signals (0 = off).
 3. **REV** — reversed polarity (Mark ↔ Space) when text is garbled. **USOS** — unshift on space (standard).
 4. Transmit: type text or click a **macro** (right click = edit; `{MY}` = my call, `{DX}` = the other station). PTT watchdog and TX time limit apply.
-5. **To log** — saves the QSO with mode RTTY (RST 599).
+5. **Log it** — saves the QSO with mode RTTY (RST 599).
 6. **Tone fading (3.2):** when one of the tones (Mark or Space) briefly weakens or disappears (fading on long paths), the decoder adapts by itself (ATC) — fewer wrong letters.
+7. **Self-test** checks the decoder alone, without the radio and without transmitting. **Clear** removes the text. **Radio settings** — what the module changes in the radio.
+
+**Not working? Check:** random letters — click exactly between the two traces, try **REV**, raise **Squelch**; the station uses another speed or shift than 45.45 Bd / 170 Hz — the program will not receive it; it does not transmit — as in FT8 (17.2.3), but without NTP and Auto TX.
 
 ### 17.7 Winlink
 
-MODES → **WINLINK** — radio e-mail via **Pat** (client) and **ardopcf** (ARDOP modem), downloaded on demand with the **Download** button into `%LOCALAPPDATA%\sTRXdr\winlink` (not part of the installer). These programs never touch the COM port — tuning and PTT go through sTRXdr (watchdog, 30 s TX limit per burst).
+**Windows and Linux only.** MODES → **WINLINK** — radio e-mail via **Pat** (client) and **ardopcf** (ARDOP modem), downloaded on demand with the **Download** button into `%LOCALAPPDATA%\sTRXdr\winlink` (not part of the installer). These programs never touch the COM port — tuning and PTT go through sTRXdr (watchdog, 30 s TX limit per burst).
 
 1. **Winlink account** is created on the first connection — most reliably once with the free **Winlink Express** (callsign, password, password-recovery e-mail, locator) and one **Telnet** session. Then enter the same password in sTRXdr (**Winlink password**).
-2. **Winlink settings:** callsign, locator, RMS gateway, **Gateway frequency (kHz)** — enter the dial frequency (DATA-U), i.e. channel centre minus 1.5 kHz.
+2. **Winlink settings:** callsign, locator, RMS gateway, **Gateway frequency (kHz)** — enter the dial frequency (DATA-U), i.e. channel centre minus 1.5 kHz. You can name and store a gateway (**Add / Save gateway**) and later pick it from **Saved gateways**. **ARDOP bandwidth** — the signal width; narrower is more reliable with a weak signal. Finish with **Save**.
 3. **Radio sound card** — pick it from the list of sound cards in the computer. The card set in AUDIO as "Output to the radio" is first on the list, marked **★ radio**, and is selected automatically if you have not changed this field. Depending on the radio and Windows it is e.g. **USB Audio CODEC** or **USB Audio Device**. If the card is not on the list, choose **✎ Other…** and type part of its name (Linux: also e.g. `plughw:1,0`; the session log shows the device list printed by ardopcf).
-4. **Connect:** *Telnet* (internet, no radio — a good first test) or *ARDOP* (over the air). Messages: **Outbox**, **Sent**, inbox; **Full Pat ↗** opens the full Pat interface.
+4. **Connect:** *Telnet* (internet, no radio — a good first test) or *ARDOP* (over the air). Write a new message with **Compose**; it waits in the Outbox and goes out at the next connection. Messages: **Outbox**, **Sent**, inbox; **Full Pat ↗** opens the full Pat interface.
 
 Non-ASCII letters in the body are replaced with Latin ones (Winlink uses ISO-8859-1). Another module, disabling the module or closing the program stops Pat and ardopcf.
+
+**Not working? Check:** connect over **Telnet** first — if that works, the account and password are right; ARDOP gets no answer — try another gateway and time of day, check the dial frequency (minus 1.5 kHz), the radio card, transmit permission; card and account errors — 28.17; details are in the **Session log**.
 
 ---
 
@@ -1188,18 +1336,22 @@ Non-ASCII letters in the body are replaced with Latin ones (Winlink uses ISO-885
 
 **FT4** is FT8's faster sibling: the same messages (call, locator, report, RR73), but periods last **7.5 s** instead of 15 s, so a QSO is twice as fast. It is used in contests and in good conditions; the signal is wider (about 90 Hz) and needs somewhat stronger reception than FT8.
 
-1. **MODES → FT4 → Enable module**. The program remembers the radio settings, sets the radio up as for FT8 (the same **FT8 settings**: DATA-U, modulation from USB, PROC off, power from the module settings) and **retunes the radio to the FT4 frequency of the current band**: **3.575 · 7.0475 · 10.140 · 14.080 · 18.104 · 21.140 · 24.919 · 28.180 · 50.318 MHz** (on 160 and 60 m the radio stays on its frequency).
+1. **MODES → FT4 → Enable module**. The program remembers the radio settings, sets the radio up as for FT8 (the same **FT8 conf**: DATA-U, modulation from USB, PROC off, power from the module settings) and **retunes the radio to the FT4 frequency of the current band**: **3.575 · 7.0475 · 10.140 · 14.080 · 18.104 · 21.140 · 24.919 · 28.180 · 50.318 MHz** (on 160 and 60 m the radio stays on its frequency).
 2. The FT4 panel looks and works like FT8 (17.2): decode list, small waterfall, **CQ**, **Auto TX**, **Next**, **Back to CQ**, **Stop TX**, TX Hz, even / odd period, macros. The same safeguards: transmit consent, NTP, DATA mode, the transmission and operator-presence watchdogs.
 3. The QSO is logged with mode **FT4** (in the ADIF file as MFSK / FT4, as the standard requires).
 4. **Disable module** — the radio returns to its settings and frequency from before FT4. Switching FT8 (or another module) on while FT4 is on first switches FT4 off.
 
 FT8 and FT4 share one panel — the tab you select decides which module the **Enable module** button starts.
 
+**Not working? Check:** the same as FT8 (17.2.3). An empty list although there are signals: the radio must be on the FT4 frequency, not the FT8 one.
+
 ## 18. Contests and Cabrillo
 
 1. In the log at the bottom choose a **CONTEST** from the list (27 contests, including CQ WW SSB/CW/RTTY, CQ WPX, ARRL DX, IARU HF, WAE, SP DX Contest, SP DX RTTY, EU HF Championship, Russian DX, RSGB IOTA, ARRL 10 m, CQ 160 m) or "Plain log".
 2. The program suggests the exchange (report + serial or zone / province), numbers QSOs itself and checks DUPEs per the contest rules.
 3. After the contest: **LOG** tab → **Cabrillo** — enter the category (operator, band, power, mode) and save a **Cabrillo 3.0** file (on the Desktop) to send to the organiser.
+
+**Not working? Check:** the number does not increase — the QSO must be saved and the contest selected; “DUPE” — you already have this station on this band; the organiser rejects the file — enter your call (⚙ Settings → **Station & QRZ**) and the right category.
 
 ---
 
@@ -1261,7 +1413,7 @@ Every connection from outside this computer requires the **PIN** (a session cook
 2. Android (Chrome): ⋮ → **Add to Home screen**. iPhone (Safari): Share → **Add to Home Screen**.
 3. Screen: frequency (**tap it to type a new one** — `14.250` is MHz, `14250` is kHz — then **OK**), S-meter, spectrum and waterfall (drag or tap = tune; tapping a spot = tune + mode), tuning knob, step, modes, bands, tabs DX / AUDIO / METERS / LOG / LEVEL, **PTT** (hold). The spectrum takes the upper and the waterfall the lower half of the display.
    - **LEVEL** tab: two large full-width sliders — **spectrum level** (moves the picture up and down) and **range** (contrast: the smaller it is, the clearer weak signals become). The spectrum and waterfall stay visible above the sliders, so you see the change at once. The settings are remembered.
-4. **Menu ☰**: interface language (9 languages), light/dark, spectrum smoothing, “default spectrum”, keep the screen on, microphone consent, log out.
+4. **Menu ☰**: interface language (9 languages), light/dark, the supporters list, spectrum smoothing, “default spectrum”, keep the screen on, microphone consent, log out.
 5. **PTT** works from the first press: on the first touch the phone asks for the microphone — allow it. **Transmitting from the phone needs the consents from 19.2.** When you release the button (or lose the link) transmitting ends by itself (watchdog, 16.4). During your own transmission the phone's receive audio is muted (without delaying PTT) and comes back about 0.1 s after you release the button.
 6. **Weak link** (LTE): AUDIO → tick **economy audio**. The spectrum lowers its frame rate by itself on a slow link.
 7. **SPAN under the spectrum:** a bar `− [10k 20k 50k 100k 200k … 1M] +` — SPAN buttons as on the PC (shown by the same rules as on the PC, e.g. "slice" on the FT-710). **−** narrows, **+** widens by one step; below the narrowest SPAN (or with SDR spectrum) **−** / **+** change the program zoom ×2 / ×4 / ×8 (×N shown next to kHz).
@@ -1288,7 +1440,7 @@ There are two ways; both show the **full server window** (spectrum, controls, lo
 
 ![Settings — client mode](zrzuty/en-ust-rem-klient.png)
 
-**Trusted proxies (X-Forwarded-For)** — for advanced users only (your own reverse proxy); off by default, do not enable without need. **No internet connections** — turns off the cluster, QRZ, HamQTH and NTP (FT8 stops transmitting without NTP).
+**Trusted proxies (X-Forwarded-For)** — for advanced users only (your own reverse proxy); off by default, do not enable without need. **No internet connections** — turns off the cluster, PSKR, the DX globe, QRZ, HamQTH, the weather, translation, updates and NTP (FT8 stops transmitting without NTP).
 
 ### 19.6 Common remote-operation problems
 
@@ -1310,53 +1462,58 @@ Fields you have typed but not yet saved stay in place until you click **Save** o
 
 | Tab | What it contains |
 |---|---|
-| **Radio** | radio choice (the models in chapter 1 and the “Other radio (Hamlib)” profile), radio profiles, CI-V address (Icom), VC TUNE (FTDX101D), spectrum source: built-in / SDR rtl_tcp (server, RF or IF input, IF, inverted spectrum, correction, gain, direct sampling, sample rate, width) / S-meter sweep (range, step) / no spectrum, links to SDR drivers. |
-| **CAT** | port, speed, stop bits, RTS, connect automatically on start (saved at once), Connect / Disconnect. |
-| **Audio** | receive input (USB Audio CODEC), output (speakers), start receive on launch, mute while transmitting., **Output to the radio** (the same field as in the Transmit tab) |
-| **Transmit** | consent to transmit, time limit, PC microphone, output to the radio, microphone test, TX audio band. |
-| **PTT & shortcuts** | the PTT key (keyboard, mouse, pedal), the shortcut table. |
-| **Cluster** | Telnet (node, callsign), DX Summit, HamQTH, Spothole, spot age. A spot is sent only by the **Spot** button next to the log, after you confirm. |
+| **Radio** | Radio choice and **Save and apply** (4.3), the Hamlib profile with model, port and PTT (4.6), **radio profiles** (4.3), CI-V address (Icom), spectrum source and its settings (12), the folder with the FTDI libraries (FT-710: 3.3). |
+| **CAT** | Port and **↻**, speed, stop bits, RTS, connect automatically on start, **Connect CAT / Disconnect** (6.2), **Set radio clock** (20.3); below: **CAT server** for JTDX and other programs (6.3) and **Rotator** (6.4). |
+| **Audio** | Receive input (the radio card), output (your speakers), **Output to the radio** (the same field as in the Transmit tab), start receive on launch, mute while transmitting (7). |
+| **Transmit** | Permission to transmit, time limit (10–900 s), SWR protection and its limit, computer microphone, output to the radio, microphone test, TX audio band (16.2). |
+| **PTT & shortcuts** | the PTT key (keyboard, mouse, pedal), the shortcut table, PTT while typing in fields (16.2, 22). |
+| **Cluster** | Spot sources: Telnet (a node from the list or **add a node (host:port)**), DX Summit, HamQTH, Spothole; how many minutes of spots to show; save and connect (13.1). A spot is sent only by the **Spot** button next to the log, after you confirm (14). |
 | **Phone / Internet** | access, PIN, transmitting from the phone, economy audio, local network + port, logout; **This computer: server / client**, server address, trusted proxies, session lifetime, “no internet connections”, the list of servers the program connects to. |
-| **Appearance** (with the Display section) | interface scale, panel width, tooltips after 2 s, dragging the spectrum with the mouse, Peak Hold colour, decay, filter band, IARU R1 band plan, click sets the filter centre, glow., appearance and colour palettes: waterfall background, accent colour, dark ↔ light slider + base colour, peak dots, **Reset appearance** (12.5) |
+| **Appearance** | Colours, brightness, font colour, VFO size, waterfall background, window scale, tooltips, spectrum options, time format, **Save CPU**, **Hide spectrum and waterfall**, **Reset appearance** — every option is described in 12.5. |
 | **Station & QRZ** | callsign, locator, name; QRZ.com XML (login, password, Test), HamQTH, QRZ Logbook API key, sending new QSOs to QRZ, weather for the CW assistant (typed by hand or “automatically from my locator” from Open-Meteo.com: every hour, without your call sign; with no fresh weather the assistant leaves it out). |
-| **CW / FT8 / PSK31 / SSTV conf** | editing the radio settings for the CW, FT8, SSTV and PSK31 modules. |
-| **Radio backups** | the list of radio-settings backups with dates, Make a backup now, Restore. |
+| **CW / FT8 / PSK31 / SSTV conf** | What the modules change in the radio (mode, filter, power…), the **CW port** (FTDX101D and FTDX10: 17.1.3), **FT8 operator watchdog (min)** (17.2.4). **Defaults** restores the program values. |
+| **Radio backups** | Dated backups of the radio settings: **Back up now**, **Restore**; below, a backup of the program settings in one file (21). |
 | **Diagnostics** | scope state, version, frame dump, “Copy diagnostics”, **Open log (txt)** (the only program log, `sTRXdr-diag.txt`), **Zip logs to send** (ZIP, chapter 24.3). |
 | **Useful tools** (3.6) | four free SQ9TN web pages, each with a short description and an **Open** button: Road to QSO (learning Morse code), Super Cluster (DX spots), Feeder Trace (antenna line losses), Antenna line of sight (terrain profile). |
-| **Contact / Buy a coffee / Version** | the author's e-mail sq9tn.cq@gmail.com and **Write**; the coffee request (link in the browser); version number, update and the **Project supporters** list (20.2). |
+| **Contact / report a bug** | The author’s address sq9tn.cq@gmail.com, **Copy diagnostics** and **Write** (24.2). |
+| **Troubleshooting** | The most common problems; full description in chapter 28. |
+| **Buy me a coffee** | A thank-you to the author (the page opens in the browser). |
+| **Version** | Version number, **Check for updates**, **Check for a version with fixes**, check at startup, start with the system, anonymous statistics (section 3.2, 20.1), the **Project supporters** list and testers (20.2). |
 
 ![Settings — Station & QRZ](zrzuty/en-ust-st.png)
 
 All changes are saved **permanently** (the `sTRXdr.json` file in `%APPDATA%\sTRXdr`).
 
-### 20.1 New settings in 2.2.x
+**Not working? Check:** a setting is not remembered — click **Save** or **Apply** in that tab; the Settings window does not fit — lower **Interface scale** (12.5) or drag the window by its top bar; a field is missing — it appears only for a radio that has the function.
+
+### 20.1 Language, update, version with fixes, SWR sweep
 
 - **Interface language** — list in the window header: Polski, English, Deutsch, العربية (right-to-left layout), русский, italiano, français, español, português. The phone has the same choice in the ☰ menu.
 - **Font colour** — ⚙ Settings → **Appearance** → *Font colour*: a colour palette (white, cream, amber, green, blue, pink, violet, grey; first field = default). In the light theme the colour is darkened automatically for readability. **Reset appearance** restores the default.
 - **Update** — **Version** tab → **Check for updates**: the program checks strxdr.netlify.app; when a newer version exists it downloads the installer, starts it and closes itself. Not available while transmitting, and only on the computer running the program (not from the phone).
 - **Version with fixes** (from version 3.7) — **Version** tab → **Check for a version with fixes**: the latest fixes before they reach the public version. The program does not offer it by itself; after the click it shows the number and changes and asks for your consent. The **Public version** button opens the program website with the regular version; you can install it at any time (your settings stay). On the phone and watch the APK is installed by hand.
-- **In-band SWR sweep** — transmitter panel, *In-band SWR sweep* box: **hold** the button until the plot reaches the band edge (FM carrier 5 W, one transmission, 41 points, about 7–10 s, hard 30 s limit). Releasing the button aborts; mode, frequency and power are restored. **Save PNG** saves the plot.
-- **Problems and solutions** — a tab with the most common troubles (expandable items); full description in chapter 28.
+- **SWR sweep** — transmitter panel, *SWR sweep* box: **hold** the button until the plot reaches the band edge (FM carrier 5 W, one transmission, 41 points, about 7–10 s, hard 30 s limit). Releasing the button aborts; mode, frequency and power are restored. **Save PNG** saves the plot.
+- **Troubleshooting** — a tab with the most common troubles (expandable items); full description in chapter 28.
 
 ---
 
-### 20.2 New settings in 3.0.2
+### 20.2 Volume, supporters, log
 
 - **Volume boost** — the AUDIO panel, a slider under the volume (13.2). Stored in the panel settings; default 0 dB.
-- **Project supporters** — ⚙ Settings → **Version**: a scrollable list of the callsigns of people who bought the author a coffee (callsigns only). Under the list there is the line “Want to be on this list? Click” with a cup icon — it opens the coffee page (buymeacoffee.com – card; in the Polish interface buycoffee.to with BLIK). The same list is in the ☰ menu of the phone app.
+- **Project supporters** — ⚙ Settings → **Version**: a scrollable list of the callsigns of people who bought the author a coffee (callsign or name, as each person prefers). Under the list there is the line “Want to be on this list? Click” with a cup icon — it opens the coffee page (buymeacoffee.com – card; in the Polish interface buycoffee.to with BLIK). The same list is in the ☰ menu of the phone app.
 
 ![Settings — Version](zrzuty/en-ust-ver.png)
 
 - **Diagnostic log** — ⚙ Settings → **Diagnostics**: a single file `sTRXdr-diag.txt` (24.3).
-- **Problems and solutions** — new entries: Yaesu power reset (28.20) and Linux permissions (29.4).
+- **Troubleshooting** — new entries: Yaesu power reset (28.20) and Linux permissions (29.4).
 
 ---
 
-### 20.3 New in 3.0.3
+### 20.3 Radio clock, check at startup, watchdog, sweep
 
 - **Set radio clock** — ⚙ Settings → **CAT**, a button shown only for radios that have the DT command in their official CAT manual (FT-710, FTDX101D, FTDX10). A click sets the radio to the **computer's UTC date and time** (commands `DT0` and `DT1`). It works only with CAT connected and while the radio is not transmitting; a message shows the result. The program does **not** set the clock by itself. Keep the computer clock synchronised (NTP).
-- **Check at startup** — ⚙ Settings → **Version** (3.2).
-- **FT8 operator watchdog (min)** — ⚙ Settings → **Modes** (17.2.4).
+- **Check at startup** — ⚙ Settings → **Version** (chapter 3.2).
+- **FT8 operator watchdog (min)** — ⚙ Settings → **CW / FT8 / PSK31 / SSTV conf** (17.2.4).
 - **S-meter sweep** — buttons above the spectrum, the settings window, on the phone the SWEEP tab (12.3).
 
 ---
@@ -1374,6 +1531,8 @@ All changes are saved **permanently** (the `sTRXdr.json` file in `%APPDATA%\sTRX
 - **Save to Desktop** creates one file `sTRXdr-ustawienia-….json`: radio, profiles, appearance, audio, memories and station data. Useful for a new computer or before bigger changes.
 - **Load from file** accepts such a backup; the new settings work **after you close and restart the program**. The previous ones stay in `sTRXdr-przed-wczytaniem.json` in the data folder (chapter 27).
 - The backup does **not** contain passwords, the QRZ key, the PIN code or the transmit permission — these stay as they are on the given computer. Copy the QSO log separately (ADIF export).
+
+**Not working? Check:** the backup list is empty — connect CAT and wait a moment, the backup is made in the background; **Restore** changes nothing — the radio must be receiving; loaded settings do not work — close the program and start it again. There are no radio-settings backups in the Hamlib profile.
 
 ---
 
@@ -1395,7 +1554,7 @@ All changes are saved **permanently** (the `sTRXdr.json` file in `%APPDATA%\sTRX
 | P | Peak Hold |
 | ? | help |
 
-Single-letter shortcuts do not work while typing in a text field.
+Shortcuts do not work while the cursor is in a text field — click an empty place in the window. The PTT key can be changed, and PTT while typing turned on, in ⚙ Settings → **PTT & shortcuts**.
 
 ---
 
@@ -1405,12 +1564,12 @@ The program hides in the interface the functions that a radio lacks or that cann
 
 | Area | FT-710 | FTDX101D | IC-7300 |
 |---|---|---|---|
-| Connection | CAT, 38400, 2 stop bits, Enhanced COM | CAT, 38400, 2 stop bits, Enhanced COM (to be confirmed) | CI-V, 115200, 1 stop bit, address 94h |
-| Built-in spectrum | yes (FT4222, D2XX) | **no** (no spectrum over USB; board on the ACC socket: 12.8) | yes (CI-V, command 27), **span and CENTER/FIXED on the radio** |
+| Connection | CAT, 38400, 2 stop bits, Enhanced COM | CAT, 38400, 1 stop bit, Enhanced COM | CI-V, 115200, 1 stop bit, address 94h |
+| Built-in spectrum | yes (FT4222, D2XX) | **no** (no spectrum over USB; board on the ACC socket: 12.8) | yes (CI-V, command 27), SPAN and CENTER / FIX from the program |
 | External SDR | yes (a separate antenna or a splitter with TX protection) | yes — **IF OUT 9.005 / 8.900 MHz** or **RX OUT** | yes, but the radio **has no IF output or RX OUT** — an SDR needs a separate antenna or a splitter with protection against transmitting |
 | S-meter sweep | yes | yes | yes |
 | Modulation source from the computer (SSB) | MOD SOURCE = AUTO | SSB MOD SOURCE = REAR + REAR SELECT = USB (the radio microphone is disabled; to be confirmed) | DATA OFF MOD (to be confirmed) |
-| Filters / receiver | SHIFT, WIDTH, CONTOUR, APF, NAR, DNF, NB, DNR | SHIFT, WIDTH, NAR, DNF, NB, DNR, AGC with OFF/AUTO; CONTOUR and APF **hidden** (different command format — to be confirmed whether needed) | **no** SHIFT / Twin PBT, CONTOUR, APF, NAR; has DNF (auto notch), NB, NR; AGC only FAST/MID/SLOW |
+| Filters / receiver | SHIFT, WIDTH, CONTOUR, APF, NAR, DNF, NB, DNR | SHIFT, WIDTH, CONTOUR, APF, NAR, DNF, NB, DNR, AGC with OFF/AUTO | **no** SHIFT / Twin PBT, CONTOUR, APF, NAR; has DNF (auto notch), NB, NR; AGC only FAST/MID/SLOW |
 | ATT / preamp | per radio | ATT 6/12/18 dB, IPO / AMP1 / AMP2 | ATT 20 dB, P.AMP1 / P.AMP2 |
 | FINE / FAST (step) | yes | FINE yes, FAST no | no |
 | PROC | PROC + P-EQ | PROC, AMC, EQ, TX BPF | PROC = COMP (level 0–10) |
@@ -1424,9 +1583,11 @@ The program hides in the interface the functions that a radio lacks or that cann
 
 | Area | FTDX10 | FTDX3000 | IC-7300MK2 | IC-7610 | Hamlib |
 |---|---|---|---|---|---|
-| Connection | CAT, 38400, Enhanced COM | CAT, Enhanced COM | CI-V, address B6h | CI-V, address 98h | rigctld (own or host:port) |
+| Connection | CAT, 38400, 1 stop bit, Enhanced COM | CAT, 38400, 1 stop bit | CI-V, address B6h | CI-V, 115200, address 98h | rigctld (own or host:port) |
 | Spectrum | **none over USB** — board on the ACC socket (12.8) / external SDR (e.g. hardware IF output) / sweep | external SDR (IF / RX OUT) / sweep | from the radio (CI-V 27) | from the radio (CI-V 27) | none — SDR / sweep |
-| Notes | test radio | no BS02 / SS / EX commands | — | ATT 6/12/18 dB | basics always; other buttons depend on the radio (4.6) |
+| Notes | CW from the keyboard through the second USB port (17.1.3) | no WIDTH, SHIFT, NAR, DNF, SPLIT or CW text from the program | ATT 20 dB | ATT 6/12/18 dB; MAIN / SUB | basics always; other buttons depend on the radio (4.6) |
+
+**Yaesu FT-891:** CAT 38400, 1 stop bit; spectrum only from an SDR or sweep; no WIDTH, SHIFT or CW text from the program; ATT only OFF / ON; digital modes need a separate audio interface (4.6).
 
 Common limitations:
 - The program sends only commands from the official manuals (a whitelist) — what is not in the command table is not available.
@@ -1447,7 +1608,7 @@ An extended step-by-step description of typical troubles (symptom → cause → 
 | IC-7300: CAT connects but no spectrum | CI-V USB Port = **Unlink from [REMOTE]**, CI-V USB Baud Rate = 115200 (chapter 5.3). The program warns with “Link”. |
 | FT-710: no spectrum, “cannot see FT4222” | SCU-LAN10 = ON, restart the radio, replug USB, close wfview / 710 Console. Missing ftd2xx.dll / LibFT4222-64.dll: download the LibFT4222-v1.4.8 zip, unpack it, copy `LibFT4222-64.dll` from `imports\LibFT4222\dll\amd64` into `C:\Program Files\sTRXdr` (chapter 3.3). |
 | FTDX101D: no spectrum | Expected — the FTDX101D has no spectrum over USB. Use a board on the ACC socket (chapter 12.8), an SDR (chapter 12.3) or the sweep. |
-| SDR: “connection refused” | Start `rtl_tcp -a 127.0.0.1` (window open); check the host and port 1234; only one program at a time uses the SDR. |
+| SDR: “connection refused” | The program starts the server itself and retries every 10 s. Close other SDR programs, replug the receiver and click **Restart server** (12.3, 28.13). |
 | SDR: spectrum offset / mirrored | Change **Correction (Hz)** or tick **inverted spectrum**; check that the RF/IF mode matches the cable (RX OUT = RF, IF OUT = IF 9.005 / 8.900 MHz). |
 | SDR: overload | Reduce the gain, add an attenuator. |
 | No audio | Settings → Audio: input USB Audio CODEC; AUDIO → Start; the USB output level in the radio; not muted (M). |
@@ -1468,11 +1629,16 @@ An extended step-by-step description of typical troubles (symptom → cause → 
 | macOS: no microphone / sound | macOS microphone permission for the browser — chapter 31.5. |
 | macOS: no FT-710 scope | FTDI libraries (.dylib) — chapter 31.5. |
 | The Android app does not connect | Chapter 30.6. |
+| A green call on the spectrum but no notification | Normal: the colour lasts as long as the spot, the notification comes once — 12.4 and 13.8. |
+| PSKR shows nothing | 13.7 — up to version 3.6.1 the **Enable** button did not work. |
+| JTDX / WSJT-X does not connect to sTRXdr | 6.3. |
+| The spectrum is gone and tabs are in its place | Turn off **Hide spectrum and waterfall** — 12.5. |
+| A different number of entities than QRZ or Club Log | Load the log again (Import or **Get from QRZ**) — 13.8. |
 | Something else | Report it (24.2). |
 
 ### 24.2 Reporting problems
 
-⚙ Settings → **Contact** → **Copy diagnostics** → **Write** (opens the mail program with a prepared message; paste the diagnostics) to **sq9tn.cq@gmail.com**. Describe step by step what you clicked and what happened.
+⚙ Settings → **Contact / report a bug** → **Copy diagnostics** → **Write** (opens the mail program with a prepared message; paste the diagnostics) to **sq9tn.cq@gmail.com**. Describe step by step what you clicked and what happened.
 
 ### 24.3 Logs to send
 
@@ -1531,7 +1697,7 @@ Open the file in **Notepad**, type the answers after the arrow `->` (if you do n
 
 ## 28. Troubleshooting
 
-The most common troubles are also in the program: ⚙ Settings → **Problems and solutions**.
+The most common troubles are also in the program: ⚙ Settings → **Troubleshooting**.
 
 Every problem is described the same way: **Symptom** (what you see) → **Cause** (why) → **How to fix** (step by step). Start with the short check in 28.1 — it solves most troubles. A short symptom table (SDR, FT-710 spectrum, S-meter…) and reporting problems are in chapter 24.
 
@@ -1586,7 +1752,7 @@ This is the **most common mistake** of beginners.
 **Symptom:** “Connect CAT” ends with an error, a message about a busy or unavailable port, the frequency does not respond.
 {: .sym }
 
-**Cause:** (a) **another program holds the port** — s710dr, WSJT-X, FLDigi, HRD, wfview, N1MM; (b) the **Standard** port was chosen instead of **Enhanced** (Yaesu); (c) the **Silicon Labs CP210x** driver is missing (a yellow exclamation mark in Device Manager); (d) **wrong baud rate** or stop bits, or (IC-7300) a wrong **CI-V address** (default **0x94**).
+**Cause:** (a) **another program holds the port** — s710dr, WSJT-X, FLDigi, HRD, wfview, N1MM; (b) the **Standard** port was chosen instead of **Enhanced** (Yaesu); (c) the **Silicon Labs CP210x** driver is missing (a yellow exclamation mark in Device Manager); (d) **wrong baud rate**, stop bits or CAT RTS, or (IC-7300) a wrong **CI-V address** (default **0x94**).
 {: .cause }
 
 **How to fix:**
@@ -1594,7 +1760,7 @@ This is the **most common mistake** of beginners.
 
 1. Close **all** other programs that use the radio (also in the tray and in Task Manager). Only one program can hold the port.
 2. Device Manager → **Ports (COM & LPT)**: there should be “Silicon Labs … CP210x” entries. Missing or with an exclamation mark → install the driver (6.1) with USB unplugged.
-3. ⚙ Settings → CAT: **Enhanced COM Port** (FT-710, FTDX101D) or the only CP210x (IC-7300). Baud rate and stop bits per the table in 6.2: Yaesu 38400 / 2 bits, IC-7300 115200 / 1 bit — matching the radio menu (5.1–5.3).
+3. ⚙ Settings → CAT: **Enhanced COM Port** (FT-710, FTDX101D) or the only CP210x (IC-7300). Baud rate and stop bits per the table in 6.2: FT-710 38400 / 2 bits, other Yaesu 38400 / 1 bit, Icom 115200 / 1 bit — matching the radio menu (5.1–5.3).
 4. **IC-7300:** ⚙ Settings → Radio → **CI-V address = 94h** (as in the radio: MENU → SET → Connectors → CI-V Address); CI-V USB Port = *Unlink from [REMOTE]*.
 5. Switch the radio off and on, unplug and replug USB, click **Connect CAT**. The program retries by itself a few times — give it a moment.
 
@@ -1688,7 +1854,7 @@ This is the **most common mistake** of beginners.
 **Symptom:** the phone does not open the program page, “cannot connect”, no PIN window.
 {: .sym }
 
-**Cause:** (a) **Tailscale is not running on both devices** (the computer at the radio and the phone) or they are on different accounts; (b) the **Windows firewall** blocks port **8712** (for the IP address / local network — port 8713); (c) **127.0.0.1** was typed (the “this very computer” address — it will not work on the phone) instead of the **100.x.y.z** address or the `…ts.net` name from Tailscale.
+**Cause:** (a) **Tailscale is not running on both devices** (the computer at the radio and the phone) or they are on different accounts; (b) the **Windows firewall** blocks port **8713** (home network and the 100.x.y.z address); the `…ts.net` address does not use it; (c) **127.0.0.1** was typed (the “this very computer” address — it will not work on the phone) instead of the **100.x.y.z** address or the `…ts.net` name from Tailscale.
 {: .cause }
 
 **How to fix:**
@@ -1697,7 +1863,7 @@ This is the **most common mistake** of beginners.
 1. Open Tailscale on both devices and check that they are **logged in with the same account** and connected (https://login.tailscale.com/admin/machines).
 2. In ⚙ Settings → **Phone / Internet** click **Copy** next to the Tailscale address and paste it on the phone (do not retype). Use `https://…ts.net/` (with the microphone) or `http://100.x.y.z:8713/m/`.
 3. On the computer at the radio in cmd: `tailscale serve --bg 8712`, then `tailscale serve status` (19.3).
-4. Firewall: when Windows asks for access, allow **sTRXdr** on the private network; or *Windows Security → Firewall → Allow an app* → add sTRXdr.exe; optionally a rule for ports 8712 / 8713.
+4. Firewall: when Windows asks for access, allow **sTRXdr** on the private network; or *Windows Security → Firewall → Allow an app* → add sTRXdr.exe; optionally a rule for port 8713.
 5. The computer at the radio **must be on** with the program window open; in the settings tick “Allow access” and set a PIN (19.2).
 6. The phone keeps asking for the PIN → the session expired; enter the PIN again.
 
@@ -1729,7 +1895,7 @@ This is the **most common mistake** of beginners.
 **How to fix:**
 {: .fix }
 
-1. Check the internet (open https://huggingface.co in a browser). In ⚙ Settings → Phone / Internet **turn off** “No internet connections” for the time of the download (afterwards you can turn it on — the translator works offline).
+1. Check the internet (open https://huggingface.co in a browser). In ⚙ Settings → Phone / Internet **turn off** “No internet connections” for the time of the download (without the internet you will later see only the original text, without a translation).
 2. Windows Security → Protection history: if a file from `%LOCALAPPDATA%\sTRXdr\whisper\` was deleted, choose **Allow** and add that folder to the exclusions (as in chapter 25), then download again.
 3. Settings → Audio → **input = USB Audio CODEC** and **Start** in AUDIO — the translator listens to that audio.
 4. A damaged download: close the program, delete the folder `%LOCALAPPDATA%\sTRXdr\whisper` and download again.
@@ -1740,7 +1906,7 @@ This is the **most common mistake** of beginners.
 **Symptom:** the SDR spectrum does not appear; the message “connection refused” (*actively refused*) or the SDR server does not start.
 {: .sym }
 
-**Cause:** (a) for **RTL-SDR** the **WinUSB** driver is missing (installed with **Zadig**); (b) **another SDR program** (SDR#, SDRuno, HDSDR…) holds the device or port 1234; (c) the SDR server (*rtl_tcp* / *rsp_tcp*) is not running; (d) SDRplay: the SDRplay API is missing. **Bias-T antenna power is OFF for safety** — the program will not power an active antenna by itself.
+**Cause:** (a) for **RTL-SDR** the **WinUSB** driver is missing (installed with **Zadig**); (b) **another SDR program** (SDR#, SDRuno, HDSDR…) holds the device or port 1234; (c) the SDR server (*rtl_tcp* / *rsp_tcp*) is not running; (d) SDRplay: the SDRplay API is missing.
 {: .cause }
 
 **How to fix:**
@@ -1748,9 +1914,9 @@ This is the **most common mistake** of beginners.
 
 1. Close **all other SDR programs** — the device serves one program at a time.
 2. **RTL-SDR:** run **Zadig** → *Options → List All Devices* → “Bulk-In, Interface (Interface 0)” → driver **WinUSB** → *Replace Driver* (12.3). Unplug and replug the SDR.
-3. ⚙ Settings → Radio → spectrum source **External SDR (rtl_tcp)**, server **127.0.0.1**, port **1234**. The program starts the bundled server itself; if the port is busy it picks another one.
+3. ⚙ Settings → Radio → spectrum source **External SDR (rtl_tcp)** and the **SDR model** from the list. The program starts the bundled server itself; if the port is busy it picks another one. **Restart server** starts again.
 4. **SDRplay:** install the **SDRplay API** (from the manufacturer’s site) and try again.
-5. An active antenna needs Bias-T: turn it on deliberately, **only** if the antenna needs it; otherwise leave it off.
+5. Bias-T (antenna power over the cable) is **always switched off** by the program because it could damage the radio output. Power an active antenna separately.
 6. Mirrored or shifted spectrum → *inverted spectrum* / correction (12.3, 24.1).
 
 ### 28.14 The window does not open or the audio settings “went back to defaults”
@@ -1808,7 +1974,7 @@ A false positive — how to restore the file and add an exception: chapter 25.
 
 <div class="sym" markdown="1">**Symptom:** a Yaesu transceiver is connected by USB, the computer has run for a long time without the transceiver being switched on, and after you switch it on the program does not connect to CAT or there is no sound from the USB card.</div>
 <div class="cause" markdown="1">**Cause:** this is a Yaesu hardware issue, not a program fault. When the transceiver is connected over USB and the computer runs for a long time without the transceiver being switched on, the transceiver may need a power reset.</div>
-<div class="fix" markdown="1">**Fix:** switch the transceiver's power off for a moment (power switch or unplugging the power supply) and on again. Then refresh the program window and connect CAT (6.2). If that does not help, unplug and replug the USB cable. The same entry is in ⚙ Settings → Problems and solutions.</div>
+<div class="fix" markdown="1">**Fix:** switch the transceiver's power off for a moment (power switch or unplugging the power supply) and on again. Then refresh the program window and connect CAT (6.2). If that does not help, unplug and replug the USB cable. The same entry is in ⚙ Settings → Troubleshooting.</div>
 
 ### 28.21 Did not find your problem?
 
@@ -1824,7 +1990,7 @@ The Linux version has the same features as the Windows version (no beta label si
 
 - An **x86_64** computer (no Raspberry Pi) running a system with **glibc 2.34 or newer**: Ubuntu 22.04+, Debian 12+, Fedora 35+ or newer.
 - **Chrome, Chromium, Edge or Brave** — the program opens its window in “--app” mode; if it finds none of them, it opens the default browser.
-- **Install Chrome or Chromium** (e.g. Arch: `sudo pacman -S chromium`, Ubuntu/Debian: `sudo apt install chromium`, or Google Chrome from Google). Without them the program opens in Firefox, and up to version 3.2.0 Firefox sends all audio only to the system's **default sound card**: the modulation does not reach the radio (it transmits without audio) and the computer speakers may howl with feedback. From the next update the sound card choice also works in Firefox, but Chrome/Chromium remains recommended.
+- **Install Chrome or Chromium** (e.g. Arch: `sudo pacman -S chromium`, Ubuntu/Debian: `sudo apt install chromium`, or Google Chrome from Google). Without them the program opens in Firefox, and in sTRXdr 3.2.0 and older Firefox sends all audio only to the system's **default sound card**: the modulation does not reach the radio (it transmits without audio) and the computer speakers may howl with feedback. From version 3.3.0 the sound card choice also works in Firefox, but Chrome/Chromium remains recommended.
 - A transceiver with a USB cable. CAT is the `/dev/ttyUSB*` or `/dev/ttyACM*` port (the program detects it by VID/PID); sound is the transceiver's USB card visible in the system.
 
 ### 29.2 Running it
@@ -1854,7 +2020,7 @@ The program exits when you close its window.
 3. **The `libft4222.so` library:** it may not be distributed with the program (FTDI licence). Download “LibFT4222 Linux” from the FTDI website, unpack it and pick the folder in ⚙ Settings → Radio.
 4. **Port busy although other programs are closed:** ModemManager sometimes grabs `/dev/ttyACM*` — disable it: `sudo systemctl disable --now ModemManager`.
 
-The same hints are in ⚙ Settings → Problems and solutions.
+The same hints are in ⚙ Settings → Troubleshooting.
 
 ### 29.5 Updating and differences from Windows
 
@@ -1862,6 +2028,8 @@ The same hints are in ⚙ Settings → Problems and solutions.
 - The CP210x drivers are part of the Linux kernel; the installer and the drivers from chapter 6 are not needed. The FT-710 scope only needs the library from 29.4.
 - A virtual port (pty, socat, bridges) also connects without the RTS/DTR modem lines.
 - Winlink: Pat and ardopcf are downloaded in their Linux versions with one click.
+
+**Not working? Check:** the program does not start — the execute permission (29.2, step 2) and glibc 2.34; CAT does not connect — the `dialout` group and logging in again (29.4); sound does not reach the radio — Chrome or Chromium (29.1).
 
 ---
 
@@ -1930,7 +2098,7 @@ The Wear OS app is new. If something does not work on your watch, report it to t
 
 ## 31. The macOS version
 
-The macOS version works just like Windows: the same interface, CAT / CI-V, sound from the USB card, spectrum and waterfall (including the FT-710), the CW, FT8, PSK31, SSTV and FM 10 m modules, log, remote operation and updating. It is one app for Macs with **Intel** and **Apple M** processors.
+The macOS version works just like Windows: the same interface, CAT / CI-V, sound from the USB card, spectrum and waterfall (including the FT-710), the CW, FT8, FT4, PSK31, RTTY, SSTV and FM 10 m modules (no Winlink), log, remote operation and updating. It is one app for Macs with **Intel** and **Apple M** processors.
 
 The macOS version (no beta label since 3.2.0) is built the same way as the others; the author has no Mac, so feedback on how it works for you is especially welcome. Please report problems to the author (24.2) with the `sTRXdr-diag.txt` log (31.4), your Mac model and macOS version.
 
@@ -1971,8 +2139,10 @@ Only needed once; updates installed by the built-in updater do not ask again. Th
 
 - **Check for updates** (⚙ Settings → Version) downloads the new version and replaces the app in Applications.
 - The Windows installer and drivers from chapters 3 and 6 are not needed.
-- Winlink and the speech translator (downloaded from the program) are not available in the macOS version.
+- Winlink is not available in the macOS version. The speech translator works only if you install the `whisper-cli` program (whisper.cpp) yourself — sTRXdr then downloads the model; nobody has confirmed this yet.
 - The program window is a browser window; sTRXdr does not show its own icon in the Dock.
+
+**Not working? Check:** the app does not open — 31.3; no port or sound — 31.5; updating does not work — the app must be in the Applications folder (31.2).
 
 ---
 

@@ -19,6 +19,9 @@ Dla Claude: kolejne kroki wydania nowej wersji (od 3.0.5). Budowa tylko na „bu
 - [ ] Okno powitalne: `src/web/news.js` – `v` i krótkie punkty „co nowego” w 9 językach (pilnuje `testdata/thanks_test.js`); zrzut pokazać Tomkowi.
 - [ ] `README.md` i `README-PL.md` (numer wersji publicznej i opis nowości) oraz tytuły instrukcji PL/EN. Pilnuje `src/dokumenty_test.go`
       (numery = `strona/latest.json`, w README nie ma funkcji „od” późniejszej wersji).
+- [ ] **Pełny przegląd instrukcji PL i EN przed budową PDF (Tomek 1.01.2027, przy KAŻDYM wydaniu):** każda funkcja i nazwa przycisku zgodna z programem, nowe rzeczy opisane,
+      tekst „od następnej wersji po X” zamieniony na numer, zrzuty z nowej wersji; prosto, krok po kroku, przy funkcjach „Nie działa? Sprawdź:” z numerem rozdziału
+      (`pdf.py` sam robi z niego odnośnik). Ludzi z pytaniami Tomek odsyła do instrukcji. Obejrzeć strony PDF (zlane listy, obrazki).
 - [ ] Instrukcje PDF: `python3 docs/pdf.py` (zrzuty w `docs/zrzuty`). Android przy błędzie 429 z Maven Central: skrypt init Gradle
       z lustrem `https://maven-central.storage-download.googleapis.com/maven2/`. macOS: `ZIG=<site-packages>/ziglang/zig`.
 - [ ] Instrukcje PDF PL/EN na końcu (`sTRXdr-instrukcja-PL.pdf`, `sTRXdr-manual-EN.pdf` – nazwy BEZ numeru wersji).
@@ -37,6 +40,8 @@ Dla Claude: kolejne kroki wydania nowej wersji (od 3.0.5). Budowa tylko na „bu
       (ustawienia zostają)”.
 
 ## 3. Strona (`strona/`) – zanim cokolwiek wgrasz
+- [ ] **Rozmiary plików przy przyciskach „Pobierz” (Tomek 1.01.2027: „pilnuj żeby to się zgadzało”):** porównać z prawdziwymi plikami wydania
+      (`ls -l`, 1 MB = 1 000 000 B) dla Windows, Linux, macOS, Android i Wear OS, po polsku i angielsku, w `strona/index.html`.
 - [ ] 3.3.0: razem z wydaniem idzie nowa sekcja „Inne narzędzia” (gotowa w `strona/index.html`; decyzja Tomka 22.12.2026). Razem z nią idzie licznik kliknięć w kawę: po wgraniu kliknąć kubek na stronie i sprawdzić kartę ☕ w `/staty/`.
 - [ ] Każde nowe zdjęcie lub zrzut (strona, opis wydania, posty) najpierw pokaż Tomkowi – bez jego zgody nie wrzucać. Instrukcje: bez pytania, byle obrazek dobrze tłumaczył opis.
 - [ ] Zapytaj Tomka, czy zrzut ekranu na stronie (`assets/hero-*.webp`, plansza udostępniania `og-3.0.4.png` zostaje – decyzja Tomka 20.12) jest aktualny.
