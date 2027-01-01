@@ -68,6 +68,7 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 - **3.7.0 OPUBLIKOWANA 1.01.2027** (Tomek po próbie u siebie: „OK, wydajemy”): `main` = tag v3.7.0 = 1c1115d, Release 9 plików, strona wgrana i sprawdzona. Nowych kaw nie było; SP7ISV jest od 3.7.0. Zakres: wszystko z listy „DO NASTĘPNEGO WYDANIA” (1)–(16). Pliki: `paczka/release-3.7.0` (+ `opis.md`), Dysk `sTRXdr/Wersje testowe/3.7.0` (Windows w częściach, APK). Lista wypraw bez zmian.
   Stałe wydanie `fixes` na GitHubie założone (pre-release, 6 plików + `fixes.json`), na razie te same pliki co 3.7.0. Po kilku dniach zmierzyć transfer Netlify (nowa miniatura z GitHuba).
+- **Przegląd instrukcji po 3.7.0 (pytanie Tomka 1.01.2027):** poprawione w repo PL/EN (rozdz. 1, 4.6, 13.2, 13.3, 20), **wydane PDF 3.7.0 mają jeszcze stary tekst**; nowe PDF wejdą z następną wersją, chyba że Tomek zechce wcześniej.
 - **3.6.1 OPUBLIKOWANA 30.12.2026 (wieczór)** (Tomek: „wydajemy 3.6.1 na wszystkie platformy. Strona itd. nie ma co czekać”; wyjątek w numeracji, poprawki): `main` = tag v3.6.1 = 6bc4521, Release 9 plików, strona wgrana (sekcja „Media”, nowi wspierający) i sprawdzona.
   Zakres: punkty (1)–(6) z listy niżej. Instalator dla testerów (z popołudnia) ma ten sam numer, różni się tylko tekstem nowości. **Hamlib potwierdzony przez Łukasza SP7LK 30.12 (FT-450D): „połączenie z radiem się nie resetuje”.**
   Netlify od tego wgrania dokleja na stronie znaczek „Powered by Netlify” (prawy dolny róg, nie nasz kod; `/.netlify/scripts/hud`). Tomek poinformowany, nic nie zmieniać bez jego słowa.

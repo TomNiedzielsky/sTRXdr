@@ -206,21 +206,25 @@ Items marked **“to be confirmed”** have to be checked on your radio — see 
 
 ## 1. What sTRXdr is
 
-**sTRXdr** is a console for amateur transceivers that runs in a Chrome window. It supports **three radios**:
+**sTRXdr** is a console for amateur transceivers that runs in a Chrome window. It supports **eight radios** directly, and other models through Hamlib:
 
 | Radio | Control | Spectrum and waterfall |
 |---|---|---|
 | **Yaesu FT-710** | CAT over USB (38400, 2 stop bits) | from the radio (FT4222H chip, FTDI driver) or SDR / sweep |
 | **Yaesu FTDX101D** | CAT over USB (38400, 2 stop bits) | **no spectrum over USB** — board on the ACC socket (12.8), external SDR (IF OUT / RX OUT) or S-meter sweep |
 | **Icom IC-7300** | CI-V over USB (115200, address 94h) | from the radio over CI-V (command 27) or SDR / sweep |
+| **Icom IC-7300MK2, IC-7610** | CI-V over USB (4.6) | from the radio over CI-V (command 27) or SDR / sweep |
+| **Yaesu FTDX10** | CAT over USB (38400) | no spectrum over USB — board on the ACC socket (12.8), external SDR or S-meter sweep |
+| **Yaesu FTDX3000, FT-891** | CAT over USB (4.6) | external SDR or S-meter sweep |
+| **Other radio (Hamlib)** | through `rigctld` (4.6) | external SDR or S-meter sweep |
 
-Common features: a large spectrum and waterfall with Peak Hold, a virtual VFO knob, receive with the program's DSP filters, transmitting from the computer microphone (PTT only by holding), the **CW (chat), FT8, PSK31, SSTV, FM 10 m** modules, a log with ADIF/Cabrillo export and QRZ, DX cluster, and **operation over the internet** (server at the radio, client: a second computer or a phone).
+Common features: a large spectrum and waterfall with Peak Hold, a virtual VFO knob, receive with the program's DSP filters, transmitting from the computer microphone (PTT only by holding), the **CW (chat), FT8, FT4, PSK31, RTTY, SSTV, Winlink and FM 10 m** modules, a log with ADIF/Cabrillo export and QRZ, DX cluster with the DX globe and Hunting, “who hears me” reports (PSKR), and **operation over the internet** (server at the radio, client: a second computer or a phone).
 
-The two newer radios (FTDX101D, IC-7300) were programmed solely from the official Yaesu and Icom manuals — the author does not have them at hand, so **some things have to be confirmed on your radio**. They are marked **“to be confirmed”** in this manual and have separate items in the tester questionnaire (chapter 26). The program runs on Windows 10 / 11 (64-bit) and also on Linux x86_64 (chapter 29) and on macOS (chapter 31); for remote operation there are apps for Android, Android Auto and Wear OS (chapter 30).
+The author only has the FT-710 at hand. The other radios were programmed from the official Yaesu and Icom manuals and user reports, so **some things have to be confirmed on your radio**. They are marked **“to be confirmed”** in this manual and have separate items in the tester questionnaire (chapter 26). The program runs on Windows 10 / 11 (64-bit) and also on Linux x86_64 (chapter 29) and on macOS (chapter 31); for remote operation there are apps for Android, Android Auto and Wear OS (chapter 30).
 
-**What the program does not do:** no JS8, no control through the ACC cable / SCU-LAN10 (from ACC only the FTDX10 and FTDX101D spectrum is received: 12.8), it sends nothing to the DX cluster, and it transmits nothing without your consent in the settings.
+**What the program does not do:** no JS8, no control through the ACC cable / SCU-LAN10 (from ACC only the FTDX10 and FTDX101D spectrum is received: 12.8), it sends nothing to the DX cluster by itself (a spot goes out only after you click **Spot** and confirm: 14), and it transmits nothing without your consent in the settings.
 
-**Differences from s710dr:** s710dr was an earlier program for the FT-710 only. sTRXdr adds radio selection, FT8 with the new Auto TX and watchdog behaviour, new modules (PSK31, SSTV, FM 10 m), SDR spectrum sources and sweep, and the **client / server** mode. Importing s710dr settings: chapter 4.4.
+**Differences from s710dr:** s710dr was an earlier program for the FT-710 only. sTRXdr adds radio selection, FT8 with the new Auto TX and watchdog behaviour, new modules (FT4, PSK31, RTTY, SSTV, Winlink, FM 10 m), SDR spectrum sources and sweep, and the **client / server** mode. Importing s710dr settings: chapter 4.4.
 
 ---
 
@@ -384,7 +388,7 @@ Element size: ⚙ Settings → Appearance → **Interface scale** and **Side pan
 
 Via Hamlib you always get: VFO-A frequency, mode, PTT (with watchdog and TX time limit), power and S-meter, plus the repeater shift and tone in the FM 10 m module (17.5) if the radio supports them.
 
-**From version 3.7** the program asks Hamlib what the selected radio can do and enables: **NB**, **DNR** and **DNF** (with levels), **preamp (AMP)**, **ATT**, **AGC**, **WIDTH**, **SHIFT**, **MIC GAIN**, **PROC LEVEL**, **ATU** and **TUNE**, **SPLIT**, **VFO-B**, **A⇄B**, **A→B**, the band buttons and the PO / ALC / COMP meters while transmitting. Anything the radio lacks is greyed out or hidden — the FT-991A has almost everything, the IC-725 nothing from this list. Hamlib has no NAR button and no radio equaliser. CW text is not sent through Hamlib, because on many radios it cannot be stopped. You can also tune on **2 m and 70 cm** (e.g. FT-991A): click a frequency digit or change the band on the radio; there are no separate buttons for these bands. Tested with the real Hamlib and a simulated radio, not yet on a real one.
+**From version 3.7** the program asks Hamlib what the selected radio can do and enables: **NB**, **DNR** and **DNF** (with levels), **preamp (AMP)**, **ATT**, **AGC**, **WIDTH**, **SHIFT**, **MIC GAIN**, **PROC LEVEL**, **ATU** and **TUNE**, **SPLIT**, **VFO-B**, **A⇄B**, **A→B**, the band buttons and the PO / ALC / COMP meters while transmitting. Anything the radio lacks is greyed out or hidden — the FT-991A has almost everything, the IC-725 nothing from this list. Hamlib has no NAR button and no radio equaliser. CW text is not sent through Hamlib, because on many radios it cannot be stopped. You can also tune on **2 m and 70 cm** (e.g. FT-991A): click a frequency digit or change the band on the radio; there are no separate buttons for these bands. Users have confirmed it works with the FT-991A and FT-450D; on other models the buttons may behave differently — please report it (24.2).
 
  Hamlib **provides no radio spectrum** — choose an external SDR, the S-meter sweep or no spectrum. `rigctld` runs only with this profile and is closed together with the connection; FT-710, FTDX101D and IC-7300 work unchanged.
 
@@ -834,6 +838,8 @@ The colour of a source shows its current state: green = working. If Telnet does 
 - **Radio DNR** with level (a radio function, also available here).
 - **Audio preset** (since 3.2.0) — buttons at the bottom of the AUDIO tab (the “Audio preset” row): **⤒ Export** saves the current program filter settings to a **.sTRXdr** file (the file gets the name you type, e.g. “SSB 80 m evening”; an empty field = UTC date and time); **⤓ Import** lists the presets and loads the one you pick; at the top there are 4 built-in ones (★) with a description: **Clean phone**, **Weak DX**, **Natural sound**, **Narrow CW** (a built-in preset does not change input gain, boost or mix); **📁** opens the presets folder (`zestawy-audio` in the program data folder). To use a .sTRXdr file from a friend, just put it into that folder. A preset holds only the program filters — no radio settings (RF, SQL, DNR) — so it fits any radio.
 - **Spectral NR**, **BPF** (presets SSB, SSB-N, CW, AM, DATA and Low/High sliders), **NB**, **ANF**, manual **NOTCH**, **Equaliser**, **AGC**.
+- **Spatial sound (mono → stereo)** — for headphones, off by default: **Haas effect** delays the right channel (1–50 ms), **Crossover** sends low tones to the left ear and high tones to the right (split 300–1200 Hz), **Invert right phase** makes the sound feel wider. It only affects what you hear.
+- **Record RX** — records the receive audio to a WAV file in the `nagrania` folder until you click again. The last 60 s are always available in the **Black box** (15).
 - **Input gain** (in the AGC box) — signal level before the filters. Always active, also with AGC off; with AGC on the loudness is levelled automatically, so the change is hardly audible.
 
 #### 13.2.1 DSP filters and the VAD gate — in brief
@@ -851,7 +857,7 @@ The colour of a source shows its current state: green = working. If Telnet does 
 
 - Transmit state (whether enabled in Settings), **Microphone** (level), **Gain**, program **TX compressor**, large **PTT — hold** button, PO/SWR/ALC/COMP meters.
 - **TX modulation (depends on the radio)** — radio functions (P-EQ only on the FT-710 and FTDX101D; on the IC-7300 there is no equaliser and it is hidden): **MIC** (radio mic gain), **PROC** + level, **P-EQ** (radio parametric EQ) with two sets: *without PROC* and *with PROC*. The graph shows the 3-band curve (EQ1 100–700 Hz, EQ2 700–1500 Hz, EQ3 1500–3200 Hz); **drag the points** (frequency and level −20…+10 dB) or use the lists; **Q** = bandwidth. **Read from radio** loads the current settings, **Save to radio** sends them (menu EX03 03 02–19).
-- **Band SWR sweep** — SWR chart for the whole current band. The first click asks for confirmation; then **hold** the button until the chart reaches the end of the band: the program sets **5 W** and CW mode (on the IC-7300 the program uses FM — **to be confirmed**), sends a short carrier at 21 points, waits for output power (PO) and only then reads SWR. A point without RF is marked "no RF" (no false 1.00), a point above the SWR limit is cut off at once and marked red, and the sweep continues. Below the chart: progress (e.g. 7/21) and the lowest SWR with its frequency; **Save PNG** saves the chart. Releasing the button stops transmitting at once and restores power, mode and frequency. Requires transmitting to be enabled (chapter 16). Use on an antenna/load.
+- **Band SWR sweep** — SWR chart for the whole current band. The first click asks for confirmation; then **hold** the button until the chart reaches the end of the band: the program sets **5 W** and FM mode (an unmodulated carrier), transmits once and tunes the radio through 41 points, reading the SWR at each (about 7–10 s in total, 30 s at most). A point without RF is marked "no RF" (no false 1.00), a point above the SWR limit is cut off at once and marked red, and the sweep continues. Below the chart: progress (e.g. 7/41) and the lowest SWR with its frequency; **Save PNG** saves the chart. Releasing the button stops transmitting at once and restores power, mode and frequency. Requires transmitting to be enabled (chapter 16). Use on an antenna/load.
 
 ### 13.4 QMB (quick memories)
 ![QMB panel](zrzuty/en-bok-qmb.png)
@@ -1304,7 +1310,7 @@ Fields you have typed but not yet saved stay in place until you click **Save** o
 
 | Tab | What it contains |
 |---|---|
-| **Radio** | radio choice (FT-710 / FTDX101D / IC-7300), CI-V address (IC-7300), VC TUNE (FTDX101D), spectrum source: built-in / SDR rtl_tcp (server, RF or IF input, IF, inverted spectrum, correction, gain, direct sampling, sample rate, width) / S-meter sweep (range, step) / no spectrum, links to SDR drivers. |
+| **Radio** | radio choice (the models in chapter 1 and the “Other radio (Hamlib)” profile), radio profiles, CI-V address (Icom), VC TUNE (FTDX101D), spectrum source: built-in / SDR rtl_tcp (server, RF or IF input, IF, inverted spectrum, correction, gain, direct sampling, sample rate, width) / S-meter sweep (range, step) / no spectrum, links to SDR drivers. |
 | **CAT** | port, speed, stop bits, RTS, connect automatically on start (saved at once), Connect / Disconnect. |
 | **Audio** | receive input (USB Audio CODEC), output (speakers), start receive on launch, mute while transmitting., **Output to the radio** (the same field as in the Transmit tab) |
 | **Transmit** | consent to transmit, time limit, PC microphone, output to the radio, microphone test, TX audio band. |

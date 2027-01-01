@@ -206,21 +206,25 @@ Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radi
 
 ## 1. Co to jest sTRXdr 3.7.0
 
-**sTRXdr** to konsola do transceiverów krótkofalowych w przeglądarce Chrome (okno programu). Obsługuje **trzy radia**:
+**sTRXdr** to konsola do transceiverów krótkofalowych w przeglądarce Chrome (okno programu). Obsługuje wprost **osiem radiów**, a inne modele przez Hamlib:
 
 | Radio | Sterowanie | Widmo i wodospad |
 |---|---|---|
 | **Yaesu FT-710** | CAT po USB (38400, 2 bity stopu) | z radia (układ FT4222H, sterownik FTDI) albo SDR / przemiatanie |
 | **Yaesu FTDX101D** | CAT po USB (38400, 2 bity stopu) | **brak widma po USB** — płytka na gnieździe ACC (12.8), zewnętrzny SDR (IF OUT / RX OUT) albo przemiatanie S-metrem |
 | **Icom IC-7300** | CI-V po USB (115200, adres 94h) | z radia przez CI-V (komenda 27) albo SDR / przemiatanie |
+| **Icom IC-7300MK2, IC-7610** | CI-V po USB (4.6) | z radia przez CI-V (komenda 27) albo SDR / przemiatanie |
+| **Yaesu FTDX10** | CAT po USB (38400) | brak widma po USB — płytka na gnieździe ACC (12.8), zewnętrzny SDR albo przemiatanie S-metrem |
+| **Yaesu FTDX3000, FT-891** | CAT po USB (4.6) | zewnętrzny SDR albo przemiatanie S-metrem |
+| **Inne radio (Hamlib)** | przez `rigctld` (4.6) | zewnętrzny SDR albo przemiatanie S-metrem |
 
-Wspólne funkcje: duże widmo i wodospad z Peak Hold, wirtualne pokrętło VFO, odbiór z filtrami DSP programu, nadawanie z mikrofonu komputera (PTT tylko przez przytrzymanie), moduły **CW (czat), FT8, PSK31, SSTV, FM 10 m**, log z eksportem ADIF/Cabrillo i QRZ, klaster DX, oraz **praca przez internet** (serwer przy radiu, klient: drugi komputer albo telefon).
+Wspólne funkcje: duże widmo i wodospad z Peak Hold, wirtualne pokrętło VFO, odbiór z filtrami DSP programu, nadawanie z mikrofonu komputera (PTT tylko przez przytrzymanie), moduły **CW (czat), FT8, FT4, PSK31, RTTY, SSTV, Winlink i FM 10 m**, log z eksportem ADIF/Cabrillo i QRZ, klaster DX z kulą DX i Polowaniem, raporty „kto mnie słyszy” (PSKR), oraz **praca przez internet** (serwer przy radiu, klient: drugi komputer albo telefon).
 
-Dwa radia (FTDX101D, IC-7300) zostały oprogramowane wyłącznie na podstawie oficjalnych instrukcji Yaesu i Icom — autor nie ma ich do dyspozycji, więc **pewne rzeczy trzeba potwierdzić na Twoim radiu**. Są one w tej instrukcji oznaczone **„do potwierdzenia”**, a w pliku z pytaniami dla testera (rozdział 26) mają osobne pozycje. Program działa na Windows 10 / 11 (64-bit), a także na Linuksie x86_64 (rozdział 29) i na macOS (rozdział 31); do pracy zdalnej są aplikacje na Androida, Android Auto i Wear OS (rozdział 30).
+Autor ma do dyspozycji tylko FT-710. Pozostałe radia zostały oprogramowane na podstawie oficjalnych instrukcji Yaesu i Icom i zgłoszeń użytkowników, więc **pewne rzeczy trzeba potwierdzić na Twoim radiu**. Są one w tej instrukcji oznaczone **„do potwierdzenia”**, a w pliku z pytaniami dla testera (rozdział 26) mają osobne pozycje. Program działa na Windows 10 / 11 (64-bit), a także na Linuksie x86_64 (rozdział 29) i na macOS (rozdział 31); do pracy zdalnej są aplikacje na Androida, Android Auto i Wear OS (rozdział 30).
 
-**Czego program nie robi:** nie ma JS8, nie ma sterowania przez kabel ACC / SCU-LAN10 (z ACC tylko odbiór widma w FTDX10 i FTDX101D: 12.8), nie wysyła niczego do klastra DX, nie nadaje nic bez Twojej zgody w ustawieniach.
+**Czego program nie robi:** nie ma JS8, nie ma sterowania przez kabel ACC / SCU-LAN10 (z ACC tylko odbiór widma w FTDX10 i FTDX101D: 12.8), nie wysyła niczego do klastra DX sam (spot wychodzi tylko po kliknięciu **Spot** i potwierdzeniu: 14), nie nadaje nic bez Twojej zgody w ustawieniach.
 
-**Różnice względem s710dr:** s710dr to wcześniejszy program tylko dla FT-710. sTRXdr ma wybór radia, FT8 z nową obsługą Auto TX i watchdoga, nowe moduły (PSK31, SSTV, FM 10 m), źródła widma SDR i przemiatanie oraz tryb **klient / serwer**. Szczegóły importu ustawień z s710dr: rozdział 4.4.
+**Różnice względem s710dr:** s710dr to wcześniejszy program tylko dla FT-710. sTRXdr ma wybór radia, FT8 z nową obsługą Auto TX i watchdoga, nowe moduły (FT4, PSK31, RTTY, SSTV, Winlink, FM 10 m), źródła widma SDR i przemiatanie oraz tryb **klient / serwer**. Szczegóły importu ustawień z s710dr: rozdział 4.4.
 
 ---
 
@@ -384,7 +388,7 @@ Modele **FTDX10, FTDX3000, FT-891, IC-7300MK2 i IC-7610** są od wersji 3.2.0 pe
 
 Przez Hamlib zawsze działa: częstotliwość VFO-A, emisja, PTT (z watchdogiem i limitem czasu TX), moc i S-metr, a w module FM 10 m także przesunięcie i ton (17.5), jeśli radio je zna.
 
-**Od wersji 3.7** program po połączeniu sprawdza w Hamlib, co umie wybrane radio, i włącza dla niego: **NB**, **DNR** i **DNF** (z poziomami), **przedwzmacniacz (AMP)**, **ATT**, **AGC**, **WIDTH**, **SHIFT**, **MIC GAIN**, **PROC LEVEL**, **ATU** i **TUNE**, **SPLIT**, **VFO-B**, **A⇄B**, **A→B**, przyciski pasm i mierniki PO / ALC / COMP przy nadawaniu. Czego radio nie ma, jest wyszarzone albo ukryte — np. FT-991A ma prawie wszystko, a IC-725 nic z tej listy. Hamlib nie zna przycisku NAR i korektora radia. Tekstu CW przez Hamlib program nie nadaje, bo w wielu radiach nie da się go przerwać. Można też stroić na **2 m i 70 cm** (np. FT-991A): kliknij cyfrę częstotliwości albo zmień pasmo w radiu; osobnych przycisków tych pasm nie ma. Sprawdzone z prawdziwym Hamlib i udawanym radiem, na prawdziwym radiu jeszcze nie.
+**Od wersji 3.7** program po połączeniu sprawdza w Hamlib, co umie wybrane radio, i włącza dla niego: **NB**, **DNR** i **DNF** (z poziomami), **przedwzmacniacz (AMP)**, **ATT**, **AGC**, **WIDTH**, **SHIFT**, **MIC GAIN**, **PROC LEVEL**, **ATU** i **TUNE**, **SPLIT**, **VFO-B**, **A⇄B**, **A→B**, przyciski pasm i mierniki PO / ALC / COMP przy nadawaniu. Czego radio nie ma, jest wyszarzone albo ukryte — np. FT-991A ma prawie wszystko, a IC-725 nic z tej listy. Hamlib nie zna przycisku NAR i korektora radia. Tekstu CW przez Hamlib program nie nadaje, bo w wielu radiach nie da się go przerwać. Można też stroić na **2 m i 70 cm** (np. FT-991A): kliknij cyfrę częstotliwości albo zmień pasmo w radiu; osobnych przycisków tych pasm nie ma. Działanie z FT-991A i FT-450D potwierdzili użytkownicy; na innych modelach przyciski mogą działać inaczej — zgłoś to (24.2).
 
  Hamlib **nie daje widma radia** — wybierz zewnętrzny SDR, przemiatanie S-metrem albo brak widma. `rigctld` działa tylko przy tym profilu i jest zamykany razem z połączeniem; FT-710, FTDX101D i IC-7300 działają bez zmian.
 
@@ -834,6 +838,8 @@ Kolor źródła pokazuje jego bieżący stan: zielony = działa. Gdy Telnet się
 - **DNR radia** z regulacją poziomu (funkcja radia, dostępna też tutaj).
 - **Zestaw audio** (od 3.2.0) — przyciski na dole zakładki AUDIO (wiersz „Zestaw audio”): **⤒ Eksport** zapisuje bieżące ustawienia filtrów programu do pliku **.sTRXdr** (plik nazywa się tak, jak wpiszesz, np. „SSB 80 m wieczorem”; puste pole = data i godzina UTC); **⤓ Import** pokazuje listę zestawów i wczytuje wybrany; na górze listy są 4 gotowe (★) z opisem działania: **Czysta fonia**, **DX w szumie**, **Naturalny dźwięk**, **CW wąsko** (gotowy zestaw nie zmienia wzmocnienia wejścia, podbicia ani miksu); **📁** otwiera folder zestawów (`zestawy-audio` w folderze danych programu). Plik .sTRXdr od kolegi wystarczy wrzucić do tego folderu. Zestaw zawiera tylko filtry programu — bez ustawień radia (RF, SQL, DNR), więc pasuje do każdego radia.
 - **NR spektralny**, **BPF** (z presetami SSB, SSB-N, CW, AM, DATA i suwakami Dół/Góra), **NB**, **ANF**, **NOTCH** ręczny, **Korektor**, **AGC**.
+- **Dźwięk przestrzenny (mono → stereo)** — do słuchawek, domyślnie wyłączony: **Efekt Haasa** opóźnia prawy kanał (1–50 ms), **Crossover** kieruje niskie tony do lewego ucha, a wysokie do prawego (podział 300–1200 Hz), **Odwrócenie fazy P** daje wrażenie szerszego dźwięku. Dotyczy tylko tego, co słyszysz.
+- **Nagraj odbiór** — nagrywa odbiór do pliku WAV w folderze `nagrania`, dopóki nie klikniesz ponownie. Ostatnie 60 s wstecz ma zawsze **Czarna skrzynka** (15).
 - **Wzmocnienie wejścia** (w ramce AGC) — głośność sygnału przed filtrami. Działa zawsze, także przy wyłączonym AGC; gdy AGC jest włączone, samo wyrównuje głośność, więc zmianę słabo słychać.
 
 #### 13.2.1 Filtry DSP i bramka VAD — w skrócie
@@ -851,7 +857,7 @@ Kolor źródła pokazuje jego bieżący stan: zielony = działa. Gdy Telnet się
 
 - Stan nadawania (czy jest włączone w Ustawieniach), **Mikrofon** (poziom), **Wzmocnienie**, **Kompresor TX** programu, duży przycisk **PTT — przytrzymaj**, mierniki PO/SWR/ALC/COMP.
 - **Modulacja TX (zależnie od radia)** — funkcje radia (P-EQ tylko FT-710 i FTDX101D; na IC-7300 korektora nie ma i jest ukryty): **MIC** (wzmocnienie mikrofonu radia), **PROC** + poziom, **P-EQ** (parametryczny korektor radia) z dwoma zestawami: *bez PROC* i *z PROC*. Wykres pokazuje krzywą 3 pasm (EQ1 100–700 Hz, EQ2 700–1500 Hz, EQ3 1500–3200 Hz); **przeciągaj punkty** myszą (częstotliwość i poziom −20…+10 dB) albo wybierz z list; **Q** = szerokość pasma. **Odczytaj z radia** wczytuje bieżące ustawienia, **Zapisz w radiu** wysyła je do radia (menu EX03 03 02–19).
-- **Pomiar SWR w paśmie** — wykres SWR całego bieżącego pasma. Pierwsze kliknięcie prosi o potwierdzenie; potem **przytrzymaj** przycisk, aż wykres dojdzie do końca pasma: program ustawia moc **5 W** i emisję CW (na IC-7300 program używa FM — **do potwierdzenia**), w 21 punktach nadaje krótką nośną, czeka na moc (PO) i dopiero wtedy odczytuje SWR. Punkt bez mocy jest oznaczony „brak RF” (bez fałszywego 1,00), punkt z SWR powyżej limitu jest od razu przerywany i oznaczony na czerwono, pomiar idzie dalej. Pod wykresem: postęp (np. 7/21) i najmniejsze SWR z częstotliwością; **Zapisz PNG** zapisuje wykres. Puszczenie przycisku natychmiast kończy nadawanie i przywraca moc, emisję i częstotliwość. Wymaga włączonego nadawania (rozdział 16). Używaj na antenie/obciążeniu.
+- **Pomiar SWR w paśmie** — wykres SWR całego bieżącego pasma. Pierwsze kliknięcie prosi o potwierdzenie; potem **przytrzymaj** przycisk, aż wykres dojdzie do końca pasma: program ustawia moc **5 W** i emisję FM (nośna bez modulacji), nadaje raz i przestraja radio przez 41 punktów, odczytując SWR w każdym (razem ok. 7–10 s, najwyżej 30 s). Punkt bez mocy jest oznaczony „brak RF” (bez fałszywego 1,00), punkt z SWR powyżej limitu jest od razu przerywany i oznaczony na czerwono, pomiar idzie dalej. Pod wykresem: postęp (np. 7/41) i najmniejsze SWR z częstotliwością; **Zapisz PNG** zapisuje wykres. Puszczenie przycisku natychmiast kończy nadawanie i przywraca moc, emisję i częstotliwość. Wymaga włączonego nadawania (rozdział 16). Używaj na antenie/obciążeniu.
 
 ### 13.4 QMB (szybkie pamięci)
 ![Panel QMB](zrzuty/pl-bok-qmb.png)
@@ -1304,7 +1310,7 @@ Wpisane, ale jeszcze niezapisane pola zostają na miejscu, dopóki nie klikniesz
 
 | Karta | Co zawiera |
 |---|---|
-| **Radio** | wybór radia (FT-710 / FTDX101D / IC-7300), adres CI-V (IC-7300), VC TUNE (FTDX101D), źródło widma: wbudowane / SDR rtl_tcp (serwer, sygnał RF lub IF, IF, widmo odwrócone, korekta, wzmocnienie, direct sampling, próbkowanie, szerokość) / sweep S-metrem (zakres, krok) / bez widma, linki do sterowników SDR. |
+| **Radio** | wybór radia (modele z rozdziału 1 i profil „Inne radio (Hamlib)”), profile radiostacji, adres CI-V (Icom), VC TUNE (FTDX101D), źródło widma: wbudowane / SDR rtl_tcp (serwer, sygnał RF lub IF, IF, widmo odwrócone, korekta, wzmocnienie, direct sampling, próbkowanie, szerokość) / sweep S-metrem (zakres, krok) / bez widma, linki do sterowników SDR. |
 | **CAT** | port, prędkość, bity stopu, RTS, łącz automatycznie przy starcie (zapisuje się od razu), Połącz / Rozłącz. |
 | **Audio** | wejście odbioru (USB Audio CODEC), wyjście (głośniki), start odbioru przy uruchomieniu, wycisz przy nadawaniu., **Wyjście do radia** (to samo pole co w karcie Nadawanie) |
 | **Nadawanie** | zezwolenie na nadawanie, limit czasu, mikrofon PC, wyjście do radia, test mikrofonu, pasmo audio TX. |
