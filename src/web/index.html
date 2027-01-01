@@ -512,6 +512,10 @@
       <label><span data-i="pttKey">Klawisz PTT</span><span class="ctl"><button class="btn warn" id="pttAssign" data-i="assign">Naciśnij, aby przypisać…</button> <b id="pttKeyCur" class="mono"></b> <button class="btn sm" id="pttKeyDef" data-i="default">Spacja</button></span></label>
       <label class="chk"><input type="checkbox" id="pttInInput"> <span data-i="pttInInput">PTT działa także podczas pisania w polach (tylko dla klawiszy niedrukowalnych, np. F12, pedał)</span></label>
       <p class="hint" data-i="keysHint">Przypisać można klawisz, boczny przycisk myszy albo pedał USB (pedały działają jako klawisz, przycisk myszy albo gamepad). PTT działa tylko przy trzymaniu; puszczenie lub utrata fokusu okna = TX0.</p>
+      <div class="row"><b data-i="kmT">Skróty do zmiany</b> <button class="btn sm" id="kmDef" data-i="kmDef">Przywróć domyślne</button></div>
+      <p class="hint" data-i="kmHint">Kliknij pole przy funkcji i naciśnij klawisz.</p>
+      <table class="keys" id="kmBox"></table>
+      <b data-i="kmFixed">Skróty stałe</b>
       <table class="keys mono" id="keysTable"></table>
     </div>
   </div>
@@ -818,6 +822,7 @@
 <script src="news.js"></script>
 <script src="logmail.js"></script>
 <script src="diglevel.js"></script>
+<script src="keymap.js"></script>
 <script src="ftbig.js"></script>
 <script src="cwspot.js"></script>
 <script src="thanks.js"></script>

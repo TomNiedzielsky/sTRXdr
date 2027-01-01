@@ -1570,6 +1570,16 @@ The forecast comes from Open-Meteo.com, asked every 15 minutes. It receives the 
 
 Shortcuts do not work while the cursor is in a text field — click an empty place in the window. The PTT key can be changed, and PTT while typing turned on, in ⚙ Settings → **PTT & shortcuts**.
 
+**Your own shortcuts (from the next version after 3.7.0).** ⚙ Settings → **PTT & shortcuts** has a table **Shortcuts you can change**: bands, modes, SPLIT, A⇄B, NB, DNR, AMP, ATT, AGC, WIDTH, radio volume, spectrum, modules, tabs, and the digital TX level, AUTO and **max ALC**.
+
+1. Click the field next to a function. It shows “Press a key…”.
+2. Press a key, alone or with **Shift** or **Alt**. **Esc** = cancel.
+3. Done, the shortcut works at once. **✕** removes the key, **Restore defaults** returns to the table above.
+
+If the key is taken, the program says by which function. Arrows, Esc, Enter, Space, F1–F4, **?** and Ctrl combinations cannot be assigned. Transmitting cannot be assigned here: only the PTT key and F1–F4 start it. A module shortcut opens its tab and turns the module on; pressing it again turns it off.
+
+*Not working?* Check that the sTRXdr window is in front and the cursor is not in a field. “Not available now” means the radio is not connected or does not have this function; the TX level changes only while a module is on.
+
 ---
 
 ## 23. Limitations of each radio

@@ -35,6 +35,11 @@ Object.assign(T.en,{digLv:"TX level",digLvT:"Level of the signal sent to the rad
     r.a.onclick=()=>{P.digAuto=!P.digAuto;W.quiet=0;W.n=0;show();save()};
   }
   show();
+  // digKey: to samo skrótami klawiszowymi (web/keymap.js); poziom tylko przy włączonym module, bo bez niego i tak jest 100%
+  window.digKey=(k,d)=>{
+    if(k==="lv"){if(!DIG.test(v1.active||""))return false;W.quiet=Date.now()+(P.digAuto?0:10000);W.n=0;setLv(Math.max(1,Math.min(100,P.digLvl+d)));showToast(lx("digLv")+": "+P.digLvl+"%");return}
+    if(k==="auto"){rows[0].a.onclick();showToast(lx("kmAuto")+": "+lx(P.digAuto?"kmOn":"kmOff"));return}
+    rows[0].m.value=alcMax()+d;rows[0].m.onchange();showToast(lx("digMax")+": "+P.digAlcMax+"%")};
   const prev=window.onStatus;
   window.onStatus=s=>{prev&&prev(s);const m=typeof v1!=="undefined"&&v1.active||"",r=s.rig||{},p=s.ptt||{};
     if(m!==last){if(DIG.test(last)){W.quiet=0;setLv(100)}last=m}

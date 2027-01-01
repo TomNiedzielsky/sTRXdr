@@ -1570,6 +1570,16 @@ Prognozę daje serwis Open-Meteo.com, pytany co 15 minut. Dostaje położenie z 
 
 Skróty nie działają, gdy kursor stoi w polu tekstowym — kliknij puste miejsce w oknie. Klawisz PTT możesz zmienić, a działanie PTT podczas pisania włączyć w ⚙ Ustawienia → **PTT i skróty**.
 
+**Własne skróty (od następnej wersji po 3.7.0).** W ⚙ Ustawienia → **PTT i skróty** jest tabela **Skróty do zmiany**: pasma, emisje, SPLIT, A⇄B, NB, DNR, AMP, ATT, AGC, WIDTH, głośność radia, widmo, moduły, zakładki oraz poziom nadawania emisji cyfrowych, AUTO i **max ALC**.
+
+1. Kliknij pole obok funkcji. Pojawi się napis „Naciśnij klawisz…”.
+2. Naciśnij klawisz, sam albo z **Shift** lub **Alt**. **Esc** = rezygnacja.
+3. Gotowe, skrót działa od razu. **✕** usuwa klawisz, **Przywróć domyślne** wraca do tabeli powyżej.
+
+Gdy klawisz jest zajęty, program powie, przez którą funkcję. Strzałek, Esc, Enter, Spacji, F1–F4, **?** i skrótów z Ctrl nie można przypisać. Nadawania nie da się tu przypisać do żadnego klawisza: włącza je tylko klawisz PTT i F1–F4. Skrót modułu otwiera jego zakładkę i włącza moduł, a drugie naciśnięcie go wyłącza.
+
+*Nie działa?* Sprawdź, czy okno sTRXdr jest na wierzchu i czy kursor nie stoi w polu. Napis „teraz niedostępne” oznacza, że radio nie jest połączone albo nie ma tej funkcji; poziom nadawania zmienia się tylko przy włączonym module.
+
 ---
 
 ## 23. Ograniczenia poszczególnych transceiverów

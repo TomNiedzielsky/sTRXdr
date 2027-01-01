@@ -223,6 +223,7 @@ select.ell{flex:1 1 220px;min-width:0;max-width:100%;width:100%;text-overflow:el
 .mbox.small{width:min(520px,92vw)}
 .mbox h3{margin:4px 0 10px;color:var(--amber)}
 table.keys{border-collapse:collapse;font-size:12px}table.keys td{padding:3px 10px;border-top:1px solid var(--line)}
+table.keys th{text-align:left;padding:10px 10px 3px;color:var(--dim,inherit)}#kmBox button[data-a]{min-width:110px}
 kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px;background:var(--panel2);font-family:inherit}
 body.w1250 .meters{min-width:0;grid-template-columns:repeat(3,minmax(70px,1fr))}body.w1250 aside{width:300px}
 /* v0.3: nagłówek w jednej linii (bez zawijania przy 1366–1600 px) */

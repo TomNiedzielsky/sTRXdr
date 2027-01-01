@@ -38,6 +38,7 @@ Nic (wydania jeszcze nie założono).
 - Powiadomienia 🔔/🎯 stoją do ręcznego zamknięcia; ten sam znak raz na uruchomienie programu; inna stacja z tego samego kraju najwyżej co 10 min (Tomek 1.01.2027)
 - Ostrzeżenie o możliwej burzy w okolicy lokatora z prognozy Open-Meteo, domyślnie włączone (Tomek 1.01.2027); sprawdzone z prawdziwą prognozą
 - Pole „max ALC” przy AUTO w „Poziom nadawania” (Tomek 1.01.2027)
+- Własne skróty klawiszowe w Ustawienia → PTT i skróty, także do „max ALC” (Tomek 1.01.2027)
 
 ## Tabela
 | Numer | Data | Systemy | Dla kogo | Co nowego | Potwierdzone | Weszło do |

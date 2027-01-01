@@ -439,10 +439,11 @@ let assigning=false;
 $("pttAssign").onclick=()=>{assigning=true;$("assignOv").classList.add("on");padBase=padSnapshot()};
 $("pttKeyDef").onclick=()=>{P.pttKey={t:"key",code:"Space",name:"Space"};save();showKey()};
 $("pttInInput").checked=!!P.pttInInput;$("pttInInput").onchange=e=>{P.pttInInput=e.target.checked;save()};
-function endAssign(k){assigning=false;$("assignOv").classList.remove("on");if(k){P.pttKey=k;save();showKey();showToast(lx("pttKey")+": "+keyName(k))}}
+function endAssign(k){assigning=false;$("assignOv").classList.remove("on");if(k){P.pttKey=k;save();window.kmFree&&kmFree(k);showKey();showToast(lx("pttKey")+": "+keyName(k))}}
 const isTyping=()=>{const a=document.activeElement;return a&&(a.tagName==="INPUT"&&!["checkbox","range","button","radio"].includes(a.type)||a.tagName==="TEXTAREA"||a.tagName==="SELECT"||a.isContentEditable)};
 const printable=e=>e.key&&e.key.length===1;
 window.addEventListener("keydown",e=>{
+  if(window.kmGrab&&kmGrab(e))return; // przypisywanie skrótu (keymap.js)
   if(assigning){e.preventDefault();e.stopPropagation();if(e.code==="Escape")return endAssign(null);
     return endAssign({t:"key",code:e.code,name:e.code==="Space"?"Space":(e.key&&e.key.length===1?e.key.toUpperCase():e.code)})}
   const k=P.pttKey;
@@ -452,18 +453,13 @@ window.addEventListener("keydown",e=>{
   if(e.code==="Escape"){host.stopKeyer();send({cmd:"keyerStop"});cancelRepeat();window.vfoDigKey&&vfoDigKey(e)}
   if(isTyping())return;
   if(/^F[1-4]$/.test(e.key)&&!e.ctrlKey&&!e.altKey){e.preventDefault();keyerPlay(+e.key.slice(1));return}
-  if(e.ctrlKey||e.altKey||e.metaKey)return;
-  if(window.vfoDigKey&&vfoDigKey(e))return; // wybrana cyfra VFO
+  if(e.ctrlKey||e.metaKey)return;
+  if(!e.altKey&&window.vfoDigKey&&vfoDigKey(e))return; // wybrana cyfra VFO
+  if(window.kmRun&&kmRun(e))return; // skróty użytkownika (keymap.js)
+  if(e.altKey)return;
   switch(e.key){
     case "ArrowLeft":case "ArrowRight":{e.preventDefault();if(!canTune())return;const st=(+P.step||100)*(e.shiftKey?10:1);tuneTo(stepFrom(st,e.key==="ArrowRight"?1:-1));break}
     case "ArrowUp":case "ArrowDown":{e.preventDefault();const steps=[...document.querySelectorAll("#stepSeg button")].map(b=>b.dataset.v);let i=steps.indexOf(String(P.step));i=Math.max(0,Math.min(steps.length-1,i+(e.key==="ArrowUp"?1:-1)));P.step=steps[i];save();document.querySelectorAll("#stepSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===P.step));break}
-    case "m":case "M":$("dMute").click();break;
-    case "n":case "N":toggleDsp("rnn");break;
-    case "a":case "A":toggleDsp("anf");break;
-    case "b":case "B":toggleDsp("nb");break;
-    case "r":case "R":$("recBtn").click();break;
-    case "l":case "L":e.preventDefault();$("lgCall").focus();break;
-    case "p":case "P":$("peakSeg").querySelector('[data-v="'+(P.peak==="off"?"10":"off")+'"]').click();break;
     case "?":kbHelp();break;
   }
 },true);
@@ -634,11 +630,11 @@ function renderDiag(s){
 
 // ---------------- Skróty – pomoc ----------------
 const KEYS=()=>[[keyName(P.pttKey),P.lang==="pl"?"PTT (trzymaj)":"PTT (hold)"],["F1–F4",lx("vKeyer")],["Esc",P.lang==="pl"?"stop keyera / wyczyść":"stop keyer / clear"],["← →",P.lang==="pl"?"strojenie o krok (Shift ×10)":"tune by step (Shift ×10)"],
-  ["↑ ↓",P.lang==="pl"?"zmiana kroku":"change step"],[P.lang==="pl"?"kółko myszy":"mouse wheel",P.lang==="pl"?"strojenie (widmo, wodospad, VFO)":"tuning (scope, waterfall, VFO)"],["L",P.lang==="pl"?"szybki log (pole znaku)":"quick log (call field)"],["Enter",P.lang==="pl"?"zapisz QSO":"log QSO"],
-  ["M",P.lang==="pl"?"wycisz":"mute"],["N","NR AI"],["A","ANF"],["B","NB"],["R",P.lang==="pl"?"nagrywanie odbioru":"record RX"],["P",P.lang==="pl"?"wskazanie szczytów":"Peak Hold"],["?",P.lang==="pl"?"ta pomoc":"this help"]];
-function kbHelp(){const h=KEYS().map(([k,v])=>`<tr><td><kbd>${esc(k)}</kbd></td><td>${esc(v)}</td></tr>`).join("");$("kbTable").innerHTML=h;$("kbHelp").classList.add("on")}
+  ["↑ ↓",P.lang==="pl"?"zmiana kroku":"change step"],[P.lang==="pl"?"kółko myszy":"mouse wheel",P.lang==="pl"?"strojenie (widmo, wodospad, VFO)":"tuning (scope, waterfall, VFO)"],["Enter",P.lang==="pl"?"zapisz QSO":"log QSO"],
+  ["?",P.lang==="pl"?"ta pomoc":"this help"]];
+function kbHelp(){const h=[...KEYS(),...(window.kmList?kmList():[])].map(([k,v])=>`<tr><td><kbd>${esc(k)}</kbd></td><td>${esc(v)}</td></tr>`).join("");$("kbTable").innerHTML=h;$("kbHelp").classList.add("on")}
 $("helpBtn").onclick=kbHelp;
-function fillKeysTable(){$("keysTable").innerHTML=KEYS().map(([k,v])=>`<tr><td><kbd>${esc(k)}</kbd></td><td>${esc(v)}</td></tr>`).join("")}
+function fillKeysTable(){$("keysTable").innerHTML=KEYS().map(([k,v])=>`<tr><td><kbd>${esc(k)}</kbd></td><td>${esc(v)}</td></tr>`).join("");window.kmDraw&&kmDraw()}
 $("setBtn").addEventListener("click",()=>{fillKeysTable();fillServerCfg(serverCfg);if(P.setTab==="aud"||P.setTab==="tx")refreshDevices(true)});
 bgClick($("assignOv"),()=>endAssign(null));
 
