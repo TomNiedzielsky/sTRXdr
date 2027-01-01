@@ -66,6 +66,8 @@ Historia sprzed 18.12.2026 (szczegóły etapów A/B, wydanie 3.0.5, przegląd re
 
 ## Bieżąca praca (aktualizuj po każdym etapie)
 
+- **3.7.0 ZBUDOWANA 1.01.2027 na wszystkie platformy, NIEOPUBLIKOWANA** (Tomek: „Budujemy 3.7.0 na wszystkie platformy, nowych kaw nie ma. Sprawdzę przed wydaniem do ludzi”). Zakres: wszystko z listy „DO NASTĘPNEGO WYDANIA” (1)–(16). Pliki: `paczka/release-3.7.0` (+ `opis.md`), Dysk `sTRXdr/Wersje testowe/3.7.0` (Windows w częściach, APK). Lista wypraw bez zmian.
+  Czeka na próbę Tomka na FT-710 i jego „OK”. Przy publikacji: najpierw założyć wydanie `fixes` na GitHubie (przycisk w programie i na stronie już go szuka), potem strona. Nie zmieniać nic w `src/` bez nowej budowy.
 - **3.6.1 OPUBLIKOWANA 30.12.2026 (wieczór)** (Tomek: „wydajemy 3.6.1 na wszystkie platformy. Strona itd. nie ma co czekać”; wyjątek w numeracji, poprawki): `main` = tag v3.6.1 = 6bc4521, Release 9 plików, strona wgrana (sekcja „Media”, nowi wspierający) i sprawdzona.
   Zakres: punkty (1)–(6) z listy niżej. Instalator dla testerów (z popołudnia) ma ten sam numer, różni się tylko tekstem nowości. **Hamlib potwierdzony przez Łukasza SP7LK 30.12 (FT-450D): „połączenie z radiem się nie resetuje”.**
   Netlify od tego wgrania dokleja na stronie znaczek „Powered by Netlify” (prawy dolny róg, nie nasz kod; `/.netlify/scripts/hud`). Tomek poinformowany, nic nie zmieniać bez jego słowa.
