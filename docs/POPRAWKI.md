@@ -43,5 +43,5 @@ Nic (wydania jeszcze nie założono).
 | 3.6.5 | 31.12.2026 | Windows, Linux, macOS | Jerzy SP7ISV (IC-7610, Mac), Tomek (FT-710) | płynny znacznik VFO na wodospadzie w FIX i HOLD; większa prośba o kawę w oknie powitalnym; przycisk „Sprawdź wersję z poprawkami” | Tomek 31.12 (FT-710: bez zmian, OK); Jerzy (IC-7610): link dostał 31.12, czekamy (wcześniejsza ocena dotyczyła starej wersji); Bogdan SP7GRV (IC-7300): czekamy | – |
 | 3.6.6 | 31.12.2026 | Windows, Linux, macOS | Tomek (FT-710), Jerzy SP7ISV (IC-7610), Bogdan (IC-7300), Leszek (FT-991A), Jeff (IC-7300) | mierniki PO/ALC/COMP przez Hamlib; suwak „Poziom nadawania” z AUTO; wodospad FT8/FT4 na dużym miejscu; płynniejszy wodospad na Icomach; bez komunikatu o nadawaniu, w FIX obraz stoi przy TX; godzina w edycji logu 24 h UTC | Tomek 31.12 (FT-710: FIX przy TX, suwak, wodospad FT8/FT4); Leszek 31.12 (FT-991A: wskaźniki reagują); reszta czeka | – |
 
-Wszystko powyżej i poprawki zrobione po 3.6.6 weszły do 3.7.0 (zbudowana 1.01.2027, czeka na „OK” Tomka).
+Wszystko powyżej i poprawki zrobione po 3.6.6 weszły do 3.7.0 (wydana publicznie 1.01.2027; wydanie `fixes` ma na razie te same pliki).
 3.6.2–3.6.6 rozdane przez Dysk Google, przed przyciskiem w programie.
