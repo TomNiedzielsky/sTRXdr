@@ -43,7 +43,7 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 
 ## Po 3.7.2 (w testowych 3.7.3 i 3.7.4, dla wszystkich od 3.7.5)
 
-- HRD Logbook: gdy Logbook się zgłasza, a radio nie jest połączone, program łączy je sam (nie po „Rozłącz”); pod włącznikiem widać „radio NIE jest połączone”. Scott 2.01.2027 (FTDX10, HRD 6.10.0.677): „Logbook did not connect”; z jego dziennika: HRD łączył się i przysłał klik w spot, ale nie kliknięto „Connect CAT”, więc HRD dostawał częstotliwość 0. Niepotwierdzone u Scotta
+- HRD Logbook: gdy Logbook się zgłasza, a radio nie jest połączone, program łączy je sam (nie po „Rozłącz”); pod włącznikiem widać „radio NIE jest połączone”. Scott 2.01.2027 (FTDX10, HRD 6.10.0.677): „Logbook did not connect”; z jego dziennika: HRD łączył się i przysłał klik w spot, ale nie kliknięto „Connect CAT”, więc HRD dostawał częstotliwość 0. Niepotwierdzone u Scotta **Potwierdzone przez Scotta na 3.7.5 (2.01.2027)**
 - Zakładka EMISJE → METEO: mapy pogody (radiofaks) i dalekopis pogodowy DWD, stacje z częstotliwościami do wyboru, tylko odbiór, mapy zapisują się same (Tomek 2.01.2027). Dekodery sprawdzone na nagraniu z FT-710 Tomka, zakładka na udawanym radiu; na żywo niesprawdzone
 - METEO: przycisk „i” z rozkładem godzin wszystkich stacji, w UTC i w czasie komputera (Tomek 2.01.2027; `web/meteoplan.js`); dalekopis z Hamburga według nowszego planu nadaje całą dobę na wszystkich 6 częstotliwościach. od 3.7.5
 - METEO włączone od razu kliknięciem częstotliwości poniżej 10 MHz wpadało w LSB zamiast DATA-U (Tomek 2.01.2027, 7880 kHz; po włączeniu modułu osobno jest dobrze); ciemny pasek przewijania listy logu. od 3.7.5
