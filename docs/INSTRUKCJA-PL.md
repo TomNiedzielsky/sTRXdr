@@ -1567,10 +1567,10 @@ Na falach krótkich służby pogodowe nadają **mapy pogody zamienione na dźwi�
 4. Włączyłeś w środku mapy i jest przesunięta? Kliknij **Lewy brzeg**, a potem miejsce na mapie, gdzie powinna się zaczynać. Pionowe linie są skośne? Popraw suwakiem **Pochylenie** (ustawienie jest pamiętane).
 5. **Zapisz teraz** zapisuje także fragment mapy.
 6. **Dalekopis pogodowy:** tekst pojawia się na bieżąco, na przykład prognoza wiatru i fal dla żeglugi. **Wyczyść** kasuje tekst.
-7. Przyciemniona częstotliwość = według rozkładu stacja teraz na niej nie nadaje (godziny UTC w dymku).
+7. Przyciemniona częstotliwość = według rozkładu stacja teraz na niej nie nadaje (godziny UTC w dymku). Przycisk **i** obok napisu „Mapy pogody” otwiera **rozkład godzin**: co i kiedy nadaje każda stacja, w UTC i w Twoim czasie, z zaznaczeniem, co leci teraz i co będzie następne.
 8. **Wyłącz moduł** — radio wraca na poprzednią częstotliwość i emisję.
 
-Niektóre mapy są nadawane bokiem — to nie błąd.
+Niektóre mapy są nadawane bokiem, a czasem stacja wysyła pustą, białą mapę — to nie błąd.
 
 **Nie działa? Sprawdź:** nic się nie rysuje albo sam szum — stacja ma przerwę albo nie dociera, wybierz inną częstotliwość (rano i wieczorem niższą, w dzień wyższą); na małym wodospadzie mapa leży między kreskami 1500 a 2300 Hz; w tekście przypadkowe litery — sygnał za słaby.
 

@@ -1568,10 +1568,10 @@ On shortwave, weather services send **weather maps turned into sound** (radiofax
 4. Joined in the middle and the map is shifted? Click **Left edge**, then the place on the map where it should begin. Vertical lines lean? Correct them with the **Slant** slider (the setting is remembered).
 5. **Save now** also saves a fragment of a map.
 6. **Weather teletype:** text appears as it arrives, for example wind and wave forecasts for shipping. **Clear** removes the text.
-7. A dimmed frequency = by its schedule the station is not using it now (UTC hours in the tooltip).
+7. A dimmed frequency = by its schedule the station is not using it now (UTC hours in the tooltip). The **i** button next to “Weather maps” opens the **broadcast times**: what each station sends and when, in UTC and in your time, with the current and the next item marked.
 8. **Disable module** — the radio returns to its previous frequency and mode.
 
-Some maps are sent sideways — that is not an error.
+Some maps are sent sideways, and sometimes a station sends a blank white map — that is not an error.
 
 **Not working? Check:** nothing is drawn or only noise — the station has a break or does not reach you, choose another frequency (lower in the morning and evening, higher by day); on the small waterfall a map lies between the 1500 and 2300 Hz marks; random letters in the text — the signal is too weak.
 

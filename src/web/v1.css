@@ -208,6 +208,18 @@ body.w1100 .logbar{grid-template-columns:1fr}body.w1100 .logbar .dock,body.w1100
 #mtSl{width:90px}
 #mtTxt{flex:1 0 320px;min-height:0;box-sizing:border-box;overflow:auto;margin:4px 8px;padding:6px;font-size:11px;background:#05080c;border:1px solid var(--line);border-radius:4px;white-space:pre;user-select:text}
 #mtTxt[hidden],#mtFaxBox[hidden]{display:none}
+#mtInfo{width:20px;height:20px;padding:0;border-radius:50%;font:italic bold 13px Georgia,serif;margin-left:6px}
+#mpWin{position:fixed;left:50%;top:70px;margin-left:-320px;width:640px;max-width:96vw;height:min(620px,80vh);z-index:30;display:flex;flex-direction:column;gap:6px;box-sizing:border-box;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#mpWin .hd{display:flex;align-items:center;cursor:move;touch-action:none;user-select:none}
+#mpWin .mpB{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 4px}
+#mpFr{color:var(--amber)}
+#mpTab{position:relative;flex:1;min-height:0;overflow:auto;scrollbar-width:thin;border:1px solid var(--line);border-radius:4px}
+#mpTab table{width:100%;border-collapse:collapse;font-size:12.5px}
+#mpTab th{position:sticky;top:0;background:var(--panel);text-align:left;color:var(--dim);font-weight:600}
+#mpTab th,#mpTab td{padding:3px 8px;white-space:nowrap}
+#mpTab td:nth-child(3){white-space:normal;width:100%}
+#mpTab .now{background:var(--amber);color:#000;font-weight:600}
+#mpTab .nx{color:var(--amber)}
 #mtFaxBox.mtBig{position:fixed;inset:0;z-index:9000;background:var(--panel);padding:6px}
 /* SSTV (1.0.3) */
 #pane-sstv{overflow:auto}

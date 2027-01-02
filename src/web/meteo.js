@@ -3,7 +3,7 @@
 // i wybiera dekoder. Tylko odbiór. Test: testdata/meteo_test.js.
 "use strict";
 // Częstotliwości przydzielone w kHz; radio w USB stoi niżej (mapy 1,9 kHz, dalekopis 1,5 kHz). [kHz, od, do] = godziny UTC, bez nich cała doba.
-// Źródła: plan DWD; lista NWS (Boston, New Orleans, Point Reyes, Tokio); Northwood ze spisów nasłuchowców (04.2026).
+// Źródła: plan DWD (09.2023: dalekopis całą dobę); lista NWS (Boston, New Orleans, Point Reyes, Tokio); Northwood ze spisów nasłuchowców (04.2026).
 const MT_ST=[
   {id:"dwdf",k:"fax",n:"Hamburg",c:"DE",f:[[3855],[7880],[13882.5]]},
   {id:"gya",k:"fax",n:"Northwood",c:"GB",f:[[2618.5,22,5],[4610],[8040],[11086.5,6,20]]},
@@ -11,7 +11,7 @@ const MT_ST=[
   {id:"nmg",k:"fax",n:"New Orleans",c:"US",f:[[4317.9],[8503.9],[12789.9],[17146.4,12,20.75]]},
   {id:"nmc",k:"fax",n:"Point Reyes",c:"US",f:[[4346,1.67,16.13],[8682],[12786],[17151.2],[22527,18.67,23.93]]},
   {id:"jmh",k:"fax",n:"Tokyo",c:"JP",f:[[3622.5],[7795],[13988.5]]},
-  {id:"dwdt",k:"rtty",n:"Hamburg",c:"DE",f:[[147.3,5,22],[4583],[7646],[10100.8],[11039,5,22],[14467.3,5,22]]}];
+  {id:"dwdt",k:"rtty",n:"Hamburg",c:"DE",f:[[147.3],[4583],[7646],[10100.8],[11039],[14467.3]]}];
 const mtDial=(k,khz)=>Math.round(khz*1000)-(k==="rtty"?1500:1900);
 const mtOnAir=(f,h)=>f.length<3||(f[1]<f[2]?h>=f[1]&&h<f[2]:h>=f[1]||h<f[2]);
 const mtHM=h=>String(Math.floor(h)).padStart(2,"0")+":"+String(Math.round(h%1*60)).padStart(2,"0");
@@ -42,11 +42,12 @@ else if(!MODV)(()=>{
   function st(){tgl("mtOn",on());$("mtOn").textContent=lx(on()?"modOff":"modOn");const cur=mtFind(curVfo()),now=new Date(),h=now.getUTCHours()+now.getUTCMinutes()/60;
     $("mtSt").textContent=!on()?lx("sstvOff"):!cur?lx("mtPick"):kind==="rtty"?(q>.2?lx("mtTx").replace("{q}",Math.round(q*100)):lx("mtWait")):rows?lx("mtRx").replace("{n}",rows):lx("mtWait");
     tgl("mtEdge",edge);cv.style.cursor=edge?"crosshair":"";
-    $("mtList").querySelectorAll("button").forEach(b=>{const s=MT_ST[+b.dataset.s],f=s.f[+b.dataset.f],air=mtOnAir(f,h);b.classList.toggle("on",!!cur&&cur[1]===f);b.style.opacity=air?"":.5;
+    $("mtList").querySelectorAll("button[data-f]").forEach(b=>{const s=MT_ST[+b.dataset.s],f=s.f[+b.dataset.f],air=mtOnAir(f,h);b.classList.toggle("on",!!cur&&cur[1]===f);b.style.opacity=air?"":.5;
       b.title=(f.length<3?"":lx("mtAir").replace("{h}",mtHM(f[1])+"–"+mtHM(f[2]))+(air?"":" · "+lx("mtOff")))})}
   function list(){const num=k=>P.lang==="en"?String(k):String(k).replace(".",",");
-    $("mtList").innerHTML=["fax","rtty"].map(k=>`<div class="lbl">${esc(lx(k==="fax"?"mtFax":"mtTty"))}</div>`+MT_ST.map((s,i)=>s.k!==k?"":`<div class="mtS"><span>${s.n} <small>${s.c}</small></span>${s.f.map((f,j)=>`<button class="btn sm tog mono" data-s="${i}" data-f="${j}">${num(f[0])}</button>`).join("")}</div>`).join("")).join("");st()}
-  $("mtList").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(!canTune()){showToast(L().cat_needed,true);return}
+    $("mtList").innerHTML=["fax","rtty"].map(k=>`<div class="lbl">${esc(lx(k==="fax"?"mtFax":"mtTty"))}${k==="fax"?` <button class="btn sm" id="mtInfo" title="${esc(lx("mpBtn"))}">i</button>`:""}</div>`+MT_ST.map((s,i)=>s.k!==k?"":`<div class="mtS"><span>${s.n} <small>${s.c}</small></span>${s.f.map((f,j)=>`<button class="btn sm tog mono" data-s="${i}" data-f="${j}">${num(f[0])}</button>`).join("")}</div>`).join("")).join("");st()}
+  $("mtList").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="mtInfo"){mtPlan();return} // meteoplan.js
+    if(!canTune()){showToast(L().cat_needed,true);return}
     const s=MT_ST[+b.dataset.s],f=s.f[+b.dataset.f];if(on())go(s,f);else{want=[s,f];send({cmd:"modeEnter",value:"wx"})}};
   $("mtOn").onclick=()=>{if(!canTune()){showToast(L().cat_needed,true);return}want=null;send({cmd:on()?"modeExit":"modeEnter",value:"wx"})};
   $("mtEdge").onclick=()=>{edge=!edge;st()};
