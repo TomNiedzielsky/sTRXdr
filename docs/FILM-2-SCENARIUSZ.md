@@ -1,7 +1,12 @@
-# Film 2: „Secret signals” – scenariusz (czeka na zgodę Tomka)
+# Film 2: „Secret signals” – scenariusz (zatwierdzony)
 
 Pomysł Tomka 2.01.2027: ciekawe stacje spoza pasm amatorskich. 2–3 minuty, kwadrat 1080×1080, napisy po angielsku,
 prawdziwy odbiór z FT-710 Tomka. Tylko odbiór. Publikacja po zgodzie Tomka.
+
+**Zmiana Tomka 2.01.2027: jeden film zamiast dwóch.** Zaczyna się od METEO w programie (mapa 7880 rysuje się w przyspieszeniu,
+potem dalekopis 10100,8), dalej reszta stacji. Nagrania po instalacji 3.7.4, na znak Tomka. Plan (czas polski):
+sobota 2.01 do ok. 17:00: mapy (do 12:55 i 13:36–16:51), dalekopis, VOLMET, RWM, latarnie; ok. 17:30–20:00: Buzzer 4625;
+niedziela 3.01, 20:00–20:30: E11 o 20:10 na 10487. Czego nie słychać, wypada.
 
 Próba 2.01.2027, 09:54–09:56 UTC, po 7 s na częstotliwość, NR AI wyłączone (ocena z wykresu dźwięku, nie ze słuchu):
 
