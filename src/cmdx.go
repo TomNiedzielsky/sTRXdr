@@ -164,10 +164,12 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 				return true
 			}
 			if r := rig(); r != nil {
-				if q.MD != "" {
-					r.SetMode(q.MD)
+				bandSeq.Add(1)
+				err := r.Tune(q.F) // najpierw częstotliwość: odwrotnie radio zapisuje emisję pamięci na poprzednim paśmie
+				if err == nil && q.MD != "" {
+					err = r.SetMode(q.MD)
 				}
-				errT("tune_err", r.Tune(q.F))
+				errT("tune_err", err)
 			}
 		}
 	case "cwSend":

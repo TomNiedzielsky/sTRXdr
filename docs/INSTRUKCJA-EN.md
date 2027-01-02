@@ -750,7 +750,7 @@ On the spectrum:
 | **Show log fields in the centre** | log fields together in the middle, recent contacts on the left |
 | **Show IARU R1 band plan** | the CW / digital / phone strip above the spectrum |
 | **Click sets filter centre (SSB)** | a click in the middle of a station lands on its voice |
-| **Clicking a spot also sets the mode** | turn off to change only the frequency |
+| **Clicking a spot also sets the mode** | turn off to change only the frequency; on a change of band LSB/USB still follows the band (from the next version after 3.7.2) |
 | **Time format** | 24 h or AM/PM on the screen; the log is always UTC, 24 h |
 | **Propagation on the band buttons** | coloured bars under the bands (9) |
 

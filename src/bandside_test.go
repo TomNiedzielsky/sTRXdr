@@ -40,13 +40,15 @@ func TestExitSidebandFollowsBand(t *testing.T) {
 	}
 }
 
-// Częstotliwość, a zaraz po niej emisja (tak wysyła je teraz spotClick): do radia idzie najpierw FA, potem MD.
-func TestTuneThenModeOrder(t *testing.T) {
+// bandRig: program połączony z udawanym FT-710 stojącym na 14,074 MHz.
+func bandRig(t *testing.T) *fakeYaesu {
+	t.Helper()
 	fmTestDir(t)
 	loadConfig()
 	setConfig(func(c *Config) { c.Radio.Model = "ft710" })
 	resetDriver()
 	f := newFakeYaesu("ft710")
+	f.bands = map[string]string{}
 	if err := cat.attach(f, "FAKE", 38400, 2, false, false); err != nil {
 		t.Fatal(err)
 	}
@@ -57,6 +59,12 @@ func TestTuneThenModeOrder(t *testing.T) {
 	if !waitUntil(10*time.Second, func() bool { return cat.State().FA == 14074000 }) {
 		t.Fatal("brak odczytu FA")
 	}
+	return f
+}
+
+// Częstotliwość, a zaraz po niej emisja (tak wysyła je teraz spotClick): do radia idzie najpierw FA, potem MD.
+func TestTuneThenModeOrder(t *testing.T) {
+	f := bandRig(t)
 	for i, x := range []struct {
 		hz uint32
 		md string
@@ -90,5 +98,107 @@ func TestSpotOrderJS(t *testing.T) {
 	}
 	if out, err := exec.Command("node", "testdata/spotorder_test.js").CombinedOutput(); err != nil {
 		t.Fatalf("%v\n%s", err, out)
+	}
+}
+
+func (f *fakeYaesu) put(fa uint32, md string) {
+	f.mu.Lock()
+	f.fa, f.md = fa, md
+	f.mu.Unlock()
+}
+
+// wantRig: radio ma stanąć na hz z emisją md i tak zostać.
+func wantRig(t *testing.T, f *fakeYaesu, name string, hz uint32, md string) {
+	t.Helper()
+	ok := func() bool { fa, m, _, _, _, _ := f.state(); return fa == hz && m == md }
+	if !waitUntil(5*time.Second, ok) {
+		fa, m, _, _, _, _ := f.state()
+		t.Fatalf("%s: radio %d emisja %s, chcę %d emisja %s", name, fa, m, hz, md)
+	}
+}
+
+// waitSeen: program odczytał z radia ten stan.
+func waitSeen(t *testing.T, hz uint32, md string) {
+	t.Helper()
+	if !waitUntil(8*time.Second, func() bool { s := cat.State(); return s.FA == hz && s.MD == md }) {
+		t.Fatalf("program nie widzi %d %s: %+v", hz, md, cat.State())
+	}
+}
+
+// Zgłoszenie Tomka 2.01.2027 (z jego dziennika: spot bez emisji z 80 m na 20 m zostawił LSB, rano 20 m wróciło na LSB).
+func TestJumpSetsSideband(t *testing.T) {
+	f := bandRig(t)
+	for _, x := range []struct {
+		name   string
+		fa     uint32
+		md     string
+		to     uint32
+		wantMD string
+	}{
+		{"80 → 20 m", 3781000, "1", 14201500, "2"},
+		{"20 → 40 m", 14250000, "2", 7145000, "1"},
+		{"CW zostaje", 14020000, "3", 7020000, "3"},
+		{"DATA-U zostaje", 14074000, "C", 7074000, "C"},
+		{"USB wybrane na 40 m zostaje na 40 m", 7074000, "2", 7100000, "2"},
+	} {
+		f.put(x.fa, x.md)
+		waitSeen(t, x.fa, x.md)
+		if err := tuneUser(cat, x.to); err != nil {
+			t.Fatal(err)
+		}
+		wantRig(t, f, x.name, x.to, x.wantMD)
+		time.Sleep(300 * time.Millisecond)
+		wantRig(t, f, x.name+" (po chwili)", x.to, x.wantMD)
+	}
+}
+
+func TestBandButtonFixesSideband(t *testing.T) {
+	f := bandRig(t)
+	for _, x := range []struct{ name, code, mem, want string }{
+		{"20 m z LSB", "05", "14263000 1", "2"},
+		{"40 m z USB", "03", "7143000 2", "1"},
+		{"20 m z CW", "05", "14020000 3", "3"},
+		{"40 m z DATA-U", "03", "7074000 C", "C"},
+	} {
+		f.mu.Lock()
+		f.fa, f.md = 3700000, "1"
+		f.bands = map[string]string{"20": x.mem, "40": x.mem}
+		f.mu.Unlock()
+		if err := bandUser(cat, x.code); err != nil {
+			t.Fatal(err)
+		}
+		time.Sleep(2 * time.Second)
+		if _, md, _, _, _, _ := f.state(); md != x.want {
+			t.Errorf("%s: emisja %s, chcę %s", x.name, md, x.want)
+		}
+	}
+	// emisja wybrana zaraz po przycisku pasma ma pierwszeństwo
+	f.mu.Lock()
+	f.bands = map[string]string{"40": "7143000 1"}
+	f.mu.Unlock()
+	bandUser(cat, "03")
+	time.Sleep(200 * time.Millisecond)
+	bandSeq.Add(1)
+	cat.SetMode("2")
+	time.Sleep(2 * time.Second)
+	if _, md, _, _, _, _ := f.state(); md != "2" {
+		t.Errorf("wybór użytkownika nadpisany: %s", md)
+	}
+}
+
+// Powrót z modułu na inne pasmo nie może zostawić jego emisji w pamięci pasma, na którym moduł pracował.
+func TestRestoreKeepsBandMemory(t *testing.T) {
+	f := bandRig(t)
+	for i := range 25 { // kilka prób: kolejność zależała od tego, czy radio zdążyło dostać emisję przed częstotliwością
+		cat.WaitIdle(2 * time.Second)
+		f.put(7074000, "C")
+		cat.Restore(map[string]string{"FA": "FA014250000", "MD0": "MD02", "AO": "AO075", "BC0": "BC00", "PC": "PC050"})
+		wantRig(t, f, "powrót", 14250000, "2")
+		f.mu.Lock()
+		mem := f.bands["40"]
+		f.mu.Unlock()
+		if mem != "7074000 C" {
+			t.Fatalf("próba %d: pamięć 40 m: %q", i, mem)
+		}
 	}
 }

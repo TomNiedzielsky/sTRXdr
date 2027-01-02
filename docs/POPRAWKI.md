@@ -36,6 +36,7 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 
 ## Po 3.7.2 (w kodzie, niewydane)
 
+- LSB na 20 m i USB na 40 m po kliknięciu pasma (Tomek 2.01.2027, FT-710): wstęga idzie za pasmem przy przeskoku częstotliwością, pamięci QMB i wyjście z modułów nie psują pamięci pasma w radiu, przycisk pasma prostuje stary zły zapis. Sprawdzone na udawanym radiu, na prawdziwym nie
 - Polskie i inne litery w logu z QRZ Logbook („Chynów” pokazany jako „ChynÃ�”, zgłoszenie Tomka 1.01.2027): odczyt, naprawa logu przy starcie i uzupełnienie uciętych nazw z QRZ. Na prawdziwym koncie QRZ niesprawdzone
 - Statystyki: ile razy sprawdzono i zainstalowano wersję z poprawkami
 - Log: po „Wyczyść” kursor wraca do pola Znak (Jerzy SP7ISV 1.01.2027)

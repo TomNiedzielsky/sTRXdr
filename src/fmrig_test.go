@@ -30,6 +30,7 @@ type fakeYaesu struct {
 	exShift  string
 	idAns    string
 	mem      map[string]string
+	bands    map[string]string // pamięć pasm radia: pasmo → „częstotliwość emisja” (nil = bez przycisków pasm)
 	Rejected []string
 	Got      []string
 }
@@ -90,7 +91,13 @@ func (f *fakeYaesu) frame(b string) {
 	case b == "FA":
 		f.reply(fmt.Sprintf("FA%0*d", f.faDigits, f.fa))
 	case strings.HasPrefix(b, "FA") && len(b) == 2+f.faDigits:
+		f.saveBand()
 		f.fa = num(b[2:])
+	case strings.HasPrefix(b, "BS") && f.bands != nil:
+		f.saveBand()
+		if x := strings.Fields(f.bands[map[string]string{"BS03": "40", "BS05": "20"}[b]]); len(x) == 2 {
+			f.fa, f.md = num(x[0]), x[1]
+		}
 	case b == "MD0":
 		f.reply("MD0" + f.md)
 	case strings.HasPrefix(b, "MD0") && len(b) == 4:
@@ -122,6 +129,13 @@ func (f *fakeYaesu) frame(b string) {
 				f.reply(v)
 			}
 		}
+	}
+}
+
+// saveBand: radio zapisuje częstotliwość i emisję w pamięci pasma, z którego schodzi.
+func (f *fakeYaesu) saveBand() {
+	if f.bands != nil {
+		f.bands[BandOfR1(f.fa)] = fmt.Sprintf("%d %s", f.fa, f.md)
 	}
 }
 

@@ -750,7 +750,7 @@ Na widmie:
 | **Pokaż pola logu na środku** | pola logu razem na środku, ostatnie łączności po lewej |
 | **Pokaż plan pasma IARU R1** | pasek CW / cyfrowe / fonia nad widmem |
 | **Kliknięcie ustawia środek filtra (SSB)** | klik w środek stacji trafia od razu w jej głos |
-| **Kliknięcie spotu ustawia też emisję** | wyłącz, gdy chcesz zmieniać samą częstotliwość |
+| **Kliknięcie spotu ustawia też emisję** | wyłącz, gdy chcesz zmieniać samą częstotliwość; przy przejściu na inne pasmo LSB/USB i tak dopasuje się do pasma (od następnej wersji po 3.7.2) |
 | **Format godziny** | 24 h albo AM/PM na ekranie; log zawsze w UTC i 24 h |
 | **Propagacja na przyciskach pasm** | kolorowe kreski pod pasmami (9) |
 

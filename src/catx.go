@@ -423,6 +423,10 @@ func (c *Cat) Restore(snap map[string]string) int {
 				return 0
 			case "MD0":
 				return 1
+			case "FA": // poza FM: częstotliwość przed emisją, inaczej radio zapisze emisję w pamięci pasma, z którego wraca
+				if _, fm := snap["OS0"]; !fm {
+					return 0
+				}
 			}
 			return 2
 		}

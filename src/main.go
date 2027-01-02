@@ -731,10 +731,11 @@ func handleCmd(h *Hub, c *Client, m *cmdMsg) {
 	case "tune":
 		if r := rig(); r != nil {
 			diagf("UI tune hz=%d lokalny=%v klient=%s src=%s", m.Hz, c.Local, c.ID, m.Src)
-			errT("tune_err", r.Tune(m.Hz))
+			errT("tune_err", tuneUser(r, m.Hz))
 		}
 	case "mode":
 		if r := rig(); r != nil {
+			bandSeq.Add(1)
 			errT("cat_err", r.SetMode(m.Value))
 		}
 	case "width":
@@ -751,7 +752,7 @@ func handleCmd(h *Hub, c *Client, m *cmdMsg) {
 		}
 	case "band":
 		if r := rig(); r != nil {
-			errT("cat_err", r.Band(m.Value))
+			errT("cat_err", bandUser(r, m.Value))
 		}
 	case "mem":
 		if r := rig(); r != nil {
