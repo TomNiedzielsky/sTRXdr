@@ -42,3 +42,19 @@ Pominięte celowo: rozmowy prywatne, lotnicze i wojskowe (np. 8992/11175).
 
 Zostało: 15:13 prognoza dalekopisem po angielsku (10100,8), po zmroku Buzzer 4625 i The Pip 3756 kHz, niedziela 3.01 o 20:10 E11 na 10487 kHz.
 Do wyjaśnienia: 2714 kHz USB z filmiku Tomka – lektor czyta po angielsku prognozę dla żeglugi, stacja nieustalona (w dzień cisza).
+
+## Dograne i złożone 2.01.2027 po południu
+
+| Co | Częstotliwość i emisja | Plik |
+|---|---|---|
+| Prognoza dalekopisem dla Morza Śródziemnego | 10100,8 kHz RTTY 50 Bd | `u/prognoza.mkv`, `u/prognoza-01…27.wav` |
+| Buzzer, po zmroku | 4625 kHz USB | `u/buzzer1545` |
+| The Pip, po zmroku | 3756 kHz USB | `u/pip` |
+| M01, Morse; odczytane 85467 ×2, 89321 ×2, 46783 ×2, 89432 ×2 | 5810 kHz CW | `u/m01cw` |
+| Polskie Radio Program 1 | 225 kHz AM | `u/jedynka` |
+| Stacja po chińsku (nadawca nieustalony) | 7300 kHz AM, też 7230 | `u/chiny7300`, `u/chiny7230` |
+
+Pominięte: 6255 kHz (możliwy pirat) – za słaby; 8851 kHz (radar) – sam szum. E11 dziś o 17:10 na 4505 kHz, XPA2 o 17:00 na 9317 kHz.
+Montaż na PC Tomka: `sceny.sh` (pojedyncze sceny, napisy), `zloz.sh` (sklejanie). **W napisach zawsze częstotliwość i emisja,
+po angielsku; Morse z M01 odczytany w napisach (Tomek).** Post na FB dopiero po zatwierdzeniu filmu, na początku: w eterze
+coś się dzieje cały czas i można słuchać nie tylko pasm amatorskich.
