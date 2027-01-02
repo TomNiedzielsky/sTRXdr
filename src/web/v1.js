@@ -403,9 +403,12 @@ $("cabBtn").onclick=()=>askText(lx("cabCat"),P.cabCat||"",c=>{if(c==null)return;
 
 // ---------------- Mini-log pod polem znaku (ostatnie QSO) ----------------
 let lmN=40,lmHtml="";
+// data na tej liście: 02.01.27, w USA 01/02/27 (Tomek 2.01.2027). Sam język en-US nie wystarcza, bo tak ma ustawione wiele komputerów poza USA – musi pasować też strefa czasowa.
+const lmUS=()=>P.lang==="en"&&/^en-US$/i.test(navigator.language)&&/^(America|US)\/|^Pacific\/Honolulu/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||"");
+function lmDate(d,short){const [y,m,a]=d.toISOString().slice(0,10).split("-"),s=lmUS()?"/":".";return (s==="/"?[m,a]:[a,m]).concat(short?[]:y.slice(2)).join(s)}
 function renderMiniLog(){const el=$("logMini"),l=(typeof logList!=="undefined"?logList:[]).slice(0,P.logMid?lmN:3); // „pola logu na środku” (logmid.js): lista na całą wysokość paska, przewijana
   const short=el.clientWidth<350; // mały ekran: data bez roku, żeby zmieściły się raporty
-  const h=l.map(q=>{const d=new Date(q.t);return `<span title="${fmtDHM(d)} UTC">${fmtDHM(d).slice(short?5:0)}</span><b>${esc(q.call)}</b><span>${(q.f/1e6).toFixed(3)}</span><span>${esc(q.mode)}</span><span>${esc(q.rsts)}/${esc(q.rstr)}</span><span>${esc(q.exs||"")}/${esc(q.exr||"")}</span><span>${esc([q.name,q.qth,q.country].filter(Boolean).join(" · "))}</span>`}).join("");if(h!==lmHtml)el.innerHTML=lmHtml=h}
+  const h=l.map(q=>{const d=new Date(q.t);return `<span title="${fmtDHM(d)} UTC">${lmDate(d,short)} ${fmtHM(d)}</span><b>${esc(q.call)}</b><span>${(q.f/1e6).toFixed(3)}</span><span>${esc(q.mode)}</span><span>${esc(q.rsts)}/${esc(q.rstr)}</span><span>${esc(q.exs||"")}/${esc(q.exr||"")}</span><span>${esc([q.name,q.qth,q.country].filter(Boolean).join(" · "))}</span>`}).join("");if(h!==lmHtml)el.innerHTML=lmHtml=h}
 // przewijanie kółkiem: kolejne łączności dochodzą przy dole listy, od góry lista znów krótka (log bywa na kilkanaście tysięcy wpisów)
 $("logMini").addEventListener("scroll",e=>{const el=e.target;if(el.scrollTop===0)lmN=40;else if(el.scrollTop+el.clientHeight>el.scrollHeight-100&&lmN<logList.length){lmN+=100;renderMiniLog()}});
 setInterval(renderMiniLog,1500);

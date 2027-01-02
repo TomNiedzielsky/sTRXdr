@@ -37,7 +37,7 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 ## Po 3.7.5 (w kodzie, publicznie niewydane)
 
 - Makra CW: Shift+klik zmienia także nazwę przycisku, nie tylko tekst (życzenie Jerzego SP7ISV, Tomek 2.01.2027). 12 pól czeka na odpowiedź Jerzego
-- Lista łączności na dole okna: przed godziną także data, szerokość listy bez zmian (Tomek 2.01.2027)
+- Lista łączności na dole okna: przed godziną także data (02.01.27, w USA 01/02/27, na małym ekranie bez roku), szerokość listy bez zmian (Tomek 2.01.2027)
 
 ## Po 3.7.2 (w testowych 3.7.3 i 3.7.4, dla wszystkich od 3.7.5)
 
