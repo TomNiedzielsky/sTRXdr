@@ -584,11 +584,6 @@ $("cwLeadIn").onchange=()=>{let n=+$("cwLeadIn").value;if(Number.isNaN(n)||n<0)n
  const oa=applyConfig;window.applyConfig=function(c){oa(c);tgl("cwWeak",wk());if(cp)cp.checked=!!(c&&c.cw&&c.cw.planQRG)}}
 tgl("cwRaw",P.cwRaw!==false);$("cwRaw").onclick=()=>{P.cwRaw=P.cwRaw===false;save();tgl("cwRaw",P.cwRaw!==false)};
 for(const [id,k,f] of [["cwMatch","cwMatchOn","Match"],["cwAbbr","cwAbbrOn","Abbr"],["cwHints","cwHintsOn","Hints"]]){tgl(id,P[k]!==false);$(id).onclick=()=>{P[k]=P[k]===false;save();tgl(id,P[k]!==false);send({cmd:"cwCfg",cw:{[f]:P[k]!==false}});cwHintsRender(cwLive&&cwLive._t)}}
-const CWM_DEF=[["CQ","CQ CQ DE {MY} {MY} K"],["QRZ?","QRZ? DE {MY} K"],["5NN","{CALL} 5NN 5NN BK"],["TU","TU {CALL} 73 DE {MY} SK"],["AGN","AGN AGN"],["?","?"],["QTH","QTH {GRID} {GRID}"],["73","73 TU SK"]];
-function renderMacros(){const m=P.cwMacros||CWM_DEF;$("cwMacros").innerHTML=m.map((x,i)=>`<button class="btn" data-m="${i}" data-tip="${esc(x[1])} (${esc(lx("macroEd"))})">${esc(x[0])}</button>`).join("")}
-$("cwMacros").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=(P.cwMacros||CWM_DEF).slice(),i=+b.dataset.m;
-  if(e.shiftKey){askText(m[i][0],m[i][1],v=>{if(v!=null){m[i]=[m[i][0],v.toUpperCase()];P.cwMacros=m;save();renderMacros()}});return}cwSend(m[i][1])});
-renderMacros();
 function cwSent(m){cwQDone(m.ms);if(cwLive)cwLive.classList.remove("live");cwLive=null;cwTxUntil=Date.now()+(m.ms||0)+600;
   const pend=[...document.querySelectorAll("#cwChat .cwmsg.tx.pending")];const want=(m.text||"").toUpperCase();
   const hit=pend.find(d=>(d._t||"").toUpperCase()===want)||pend[0];if(hit){hit.classList.remove("pending");if(cwPending===hit)cwPending=null}}

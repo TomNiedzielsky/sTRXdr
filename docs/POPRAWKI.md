@@ -34,6 +34,10 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 **D. Bez zmian w kodzie, czekamy na odpowiedź**
 - Nic (Jeff 31.12: „All good now” – sprzężenie i godzina w logu)
 
+## Po 3.7.5 (w kodzie, publicznie niewydane)
+
+- Makra CW: Shift+klik zmienia także nazwę przycisku, nie tylko tekst (życzenie Jerzego SP7ISV, Tomek 2.01.2027). 12 pól czeka na odpowiedź Jerzego
+
 ## Po 3.7.2 (w testowych 3.7.3 i 3.7.4, dla wszystkich od 3.7.5)
 
 - HRD Logbook: gdy Logbook się zgłasza, a radio nie jest połączone, program łączy je sam (nie po „Rozłącz”); pod włącznikiem widać „radio NIE jest połączone”. Scott 2.01.2027 (FTDX10, HRD 6.10.0.677): „Logbook did not connect”; z jego dziennika: HRD łączył się i przysłał klik w spot, ale nie kliknięto „Connect CAT”, więc HRD dostawał częstotliwość 0. Niepotwierdzone u Scotta
