@@ -6,6 +6,13 @@ Spectrum and waterfall (from the radio, an SDR or an S-meter sweep) with Peak Ho
 
 Items marked **“to be confirmed”** have to be checked on your radio — see the tester questionnaires (chapter 26). Contact the author: **sq9tn.cq@gmail.com** (also from the program: ⚙ Settings → Contact).
 
+**New in version 3.7.5** (version with fixes; get it in ⚙ Settings → Version → **Check for a version with fixes**):
+
+- **METEO** — weather maps and weather teletype from shortwave, with a timetable under the “i” button (17.8).
+- **Log fields in the middle** — a handier bottom bar, good for contests; bring the old layout back in Settings → Appearance (14.3).
+- **Ham Radio Deluxe Logbook** — when Logbook calls, the program connects the radio by itself (6.3).
+- **Fixes** — LSB and USB match the band after a band click, non-English letters in the log from QRZ, the SWR sweep no longer leaves the radio at 5 W.
+
 **New in version 3.7.2** (version with fixes; get it in ⚙ Settings → Version → **Check for a version with fixes**; not in 3.7.0 yet):
 
 - **Sending the log to LoTW, eQSL and Club Log** — step by step, from creating an account (14.1).
@@ -270,7 +277,7 @@ The installer does not ask about the radio or the FTDI drivers. You choose the r
 - **Check at startup:** a few seconds after start the program quietly checks for a newer version (nothing happens without internet). If there is one it asks “Version X.Y.Z is available – install?”: **Yes** = download and install as with “Check for updates”, **Later** = ask at the next start, **Skip this version** = do not ask about it again. The **Check at startup** switch is in ⚙ Settings → **Version** (on by default). Updating is blocked while transmitting. The Android app asks the same way; **Yes** opens the download of the new APK.
 - **Start with the system:** a switch in ⚙ Settings → **Version** (Windows, Linux and macOS; off by default). When on, sTRXdr opens by itself after you sign in to the computer. On Windows, uninstalling the program removes this setting. On a Mac, move sTRXdr to the Applications folder first, and turn the switch off before you delete the program. If you move the program elsewhere, turn it on again.
 - **Remote station after a power cut:** for the station to come back by itself you need: the computer starting when power returns (BIOS), automatic sign-in to the system, *Start with the system*, **connect automatically on start** (⚙ Settings → CAT) and the radio switched on. The program keeps trying to connect CAT until it succeeds. Test this at home before you leave.
-- **Anonymous statistics (since 3.0.5):** once a day the program sends to strxdr.netlify.app: a random installation number (not derived from anything on the computer), the program version, the system, the radio model and whether the previous run ended with a crash (and of which version). The country (e.g. PL) is determined by the website from the connection; **the IP address is not stored**. The program **does not send** the call sign, locator, log, passwords or any other personal data. This shows which radios and systems the program runs on and whether a new version crashes. Statistics are on by default; after an update the program tells you about them once (**Turn off** button). You can also turn them off in ⚙ Settings → **Version** → *Anonymous usage statistics*. Since 3.3.0 the program also reports a click on the coffee link: just the click and its place (window, button, phone), without the installation number; the same switch turns it off. From the next version after 3.7.2 it also reports the use of the **Check for a version with fixes** button: the click, the consent to install, a successful installation and the number of that version, also without the installation number. In offline mode nothing is sent.
+- **Anonymous statistics (since 3.0.5):** once a day the program sends to strxdr.netlify.app: a random installation number (not derived from anything on the computer), the program version, the system, the radio model and whether the previous run ended with a crash (and of which version). The country (e.g. PL) is determined by the website from the connection; **the IP address is not stored**. The program **does not send** the call sign, locator, log, passwords or any other personal data. This shows which radios and systems the program runs on and whether a new version crashes. Statistics are on by default; after an update the program tells you about them once (**Turn off** button). You can also turn them off in ⚙ Settings → **Version** → *Anonymous usage statistics*. Since 3.3.0 the program also reports a click on the coffee link: just the click and its place (window, button, phone), without the installation number; the same switch turns it off. From version 3.7.5 it also reports the use of the **Check for a version with fixes** button: the click, the consent to install, a successful installation and the number of that version, also without the installation number. In offline mode nothing is sent.
 - **Update:** run the new installer. It detects the older version, **keeps your settings** and saves a copy of them in `%APPDATA%\sTRXdr\backup`.
 - **Uninstall:** Windows Settings → Apps → sTRXdr, or the “Uninstall sTRXdr” shortcut in the Start menu (`odinstaluj.exe`). At the end it asks whether to remove the settings, QSO log and recordings too (`%APPDATA%\sTRXdr`). **No** = keep (recommended). Since 3.5.0 it starts with a voluntary question about the reason. Above it is the address sq9tn.cq@gmail.com (from version 3.6.1): if something does not work, just write and we will fix it. “I prefer not to say” is selected by default and then nothing is sent. If you pick a reason, only the reason and the program version go to strxdr.netlify.app, and the website adds the date and country; no installation number, no call sign, and the IP address is not stored. This choice is independent of the statistics switch.
 - The program data live outside the installation folder, so uninstalling without removing data loses nothing.
@@ -535,7 +542,7 @@ HRD Logbook does not talk to the radio itself — it asks the HRD Rig Control pr
 
 **What works:** HRD Logbook shows the frequency of both VFOs and the mode, and a spot clicked in its DX Cluster pane tunes the radio and sets the mode. **What is not there:** transmitting, antenna tuning or any other buttons — HRD cannot key the radio through this port. Works with HRD version 5 and 6, on the same computer only.
 
-**Not working? Check:** (1) “Cannot open port 7809” — HRD Rig Control is still running; close it and tick the switch again; (2) “connected programs: 0” — check the address and port from step 3 in HRD Logbook; (3) frequency 0 — sTRXdr is not connected to the radio; (4) something else is missing — send the log (⚙ → Diagnostics); it lists the HRD requests sTRXdr does not know yet.
+**Not working? Check:** (1) “Cannot open port 7809” — HRD Rig Control is still running; close it and tick the switch again; (2) “connected programs: 0” — check the address and port from step 3 in HRD Logbook; (3) frequency 0, or HRD looks as if it were not connected — sTRXdr is not connected to the radio. From version 3.7.5 it connects by itself when Logbook calls; if that fails, click **Connect CAT** at the top and read the message; to connect by itself every time, tick **Connect automatically on start** in ⚙ → CAT; (4) something else is missing — send the log (⚙ → Diagnostics); it lists the HRD requests sTRXdr does not know yet.
 
 ### 6.4 Antenna rotator (rotctld)
 
@@ -731,7 +738,7 @@ On the spectrum:
 - **VFO-A ↔ VFO-B size** (3.2) — a slider for the proportions of the frequency displays: in the middle both have full (maximum) size, to the left VFO-B shrinks, to the right VFO-A shrinks. By default slightly to the left — as before. From version 3.6 the boxes change width together with the digits: one grows at the expense of the other, and in the middle they are equal. Double-click the slider to return to the default.
 - **Glow** (at the bottom of the Appearance tab, **off by default**) — a soft glow around the spectrum lines. **Note: it can load the processor**, especially on a computer without a working graphics card (drawing there takes up to twice as much work). Better leave it off on a slower computer. If it was on in an older version, the program turns it off once; you can turn it back on.
 - **Save CPU** (at the bottom of the Appearance tab, **on by default**) — the spectrum, waterfall, 3D and S-meter are drawn about 30 times per second, so the program loads the computer less and uses less power. Audio, radio control and transmitting work unchanged. Turn it off if you have a fast computer and want drawing as fast as your monitor refreshes (60 times per second or more). After updating from an older version the option is turned on once; then the program remembers your choice.
-- **Show log fields in the centre** (from the next version after 3.7.2, on by default) — a handier bottom bar, also for contests, described in 14.3.
+- **Show log fields in the centre** (from version 3.7.5, on by default) — a handier bottom bar, also for contests, described in 14.3.
 - **Hide spectrum and waterfall** (from version 3.6.1, off by default) — for radios without a spectrum: place tabs (e.g. LOG and DX side by side) where the spectrum and waterfall were; the program remembers the layout. Bring the spectrum back with **Restore the spectrum** or by turning this option off.
 - **Reset appearance** — a button that restores **all** colours and appearance settings to the factory ones (dark theme, default background, accent and Peak Hold). It does not touch the radio, audio or log settings. When you have “spoiled the colours” — this is the first step (28.11).
 - The language and the **dark / light theme** are switched in the window header; the appearance is stored permanently with the settings.
@@ -750,7 +757,7 @@ On the spectrum:
 | **Show log fields in the centre** | log fields together in the middle, recent contacts on the left |
 | **Show IARU R1 band plan** | the CW / digital / phone strip above the spectrum |
 | **Click sets filter centre (SSB)** | a click in the middle of a station lands on its voice |
-| **Clicking a spot also sets the mode** | turn off to change only the frequency; on a change of band LSB/USB still follows the band (from the next version after 3.7.2) |
+| **Clicking a spot also sets the mode** | turn off to change only the frequency; on a change of band LSB/USB still follows the band (from version 3.7.5) |
 | **Time format** | 24 h or AM/PM on the screen; the log is always UTC, 24 h |
 | **Propagation on the band buttons** | coloured bars under the bands (9) |
 
@@ -1124,9 +1131,9 @@ The card is made on your computer. The program does not send it by itself and do
    **Your QRZ log without typing on their site (3.6)** — requires a QRZ.com XML subscription and the API key from your logbook settings on QRZ:
    - Enter the key in ⚙ Settings → Station & QRZ and click **Save**. The key works like a password: do not share it.
    - In the LOG tab click **Get from QRZ**. You will see a preview; duplicates are skipped and nothing changes in your QRZ log.
-   - The **Send new QSOs to QRZ automatically** checkbox sends each new QSO about a minute after the QSO time, so you have a moment to correct a mistake. Without internet the QSO waits and is sent later. QSOs from before you ticked the box are sent by the **Export** button. Next to it is the tick **contest QSOs too** (from the next version after 3.7.2, 18.2).
+   - The **Send new QSOs to QRZ automatically** checkbox sends each new QSO about a minute after the QSO time, so you have a moment to correct a mistake. Without internet the QSO waits and is sent later. QSOs from before you ticked the box are sent by the **Export** button. Next to it is the tick **contest QSOs too** (from version 3.7.5, 18.2).
    - The program only adds: it never deletes or overwrites anything on QRZ. If you correct or delete a QSO that was already sent, also correct it on the QRZ site.
-7. **Clear (Esc)** — clears the fields; from the next version after 3.7.2 the cursor returns to the **Call** field, so you can type the next station right away. **QRZ** — opens the station's page on qrz.com.
+7. **Clear (Esc)** — clears the fields; from version 3.7.5 the cursor returns to the **Call** field, so you can type the next station right away. **QRZ** — opens the station's page on qrz.com.
 8. **Spot** (3.6) — sends the call from the CALL field and the current frequency to the DX cluster. The program always asks first and lets you add a short comment (up to 30 characters), because stations all over the world will see the spot. You need a connected radio, your callsign in the cluster settings and the **Telnet** source turned on. Some nodes accept spots only after registration — you will then see their reply. The same station on the same band cannot be sent again for 5 minutes. Spots cannot be sent from the phone or remotely.
 
 **Not working? Check:** the QSO is not saved — the **CALL** field must not be empty; wrong frequency in the log — connect CAT, the log takes it from the radio; no name and QTH — a QRZ or HamQTH login in ⚙ → Station & QRZ and the internet; QRZ refuses — the API key and a valid subscription; the **Spot** does not go out — CAT, the **Telnet** source and your call.
@@ -1265,7 +1272,7 @@ A **locator** is a short way to write a place on the Earth, e.g. `JO90MT`. From 
 
 ---
 
-### 14.3 Log fields in the middle of the screen, handier in contests (from the next version after 3.7.2)
+### 14.3 Log fields in the middle of the screen, handier in contests (from version 3.7.5)
 
 This is how the bottom bar looks right after installing or updating. Prefer the old layout? Untick ⚙ Settings → **Appearance** → **Show log fields in the centre**.
 
@@ -1558,7 +1565,7 @@ FT8 and FT4 share one panel — the tab you select decides which module the **En
 
 **Not working? Check:** the same as FT8 (17.2.3). An empty list although there are signals: the radio must be on the FT4 frequency, not the FT8 one.
 
-### 17.8 METEO — weather maps and weather teletype (from the next version after 3.7.2)
+### 17.8 METEO — weather maps and weather teletype (from version 3.7.5)
 
 On shortwave, weather services send **weather maps turned into sound** (radiofax) and **forecasts by teletype**. The program turns them back into pictures and text. The module **only receives**, it never transmits. You need CAT (6.2) and audio switched on (7).
 
@@ -1593,7 +1600,7 @@ You do not have to delete anything or start a separate log. With every QSO the p
 4. A file `CALL-CONTEST-DATE.cbr` appears on the Desktop. The program does not send it anywhere: you upload it on the organiser's page or e-mail it, as the rules say.
 5. Set **CONTEST** back to “Plain log”, so that the next QSOs do not get the contest name.
 
-**The file contains** QSOs of the selected contest from its latest edition: 4 days back from the last QSO in that contest. From the next version after 3.7.2 you can make the file whenever you like; **in older versions make it no later than 4 days after the contest**, as they count from today.
+**The file contains** QSOs of the selected contest from its latest edition: 4 days back from the last QSO in that contest. From version 3.7.5 you can make the file whenever you like; **in older versions make it no later than 4 days after the contest**, as they count from today.
 **It does not contain** ordinary QSOs, QSOs downloaded from QRZ, other contests or last year's edition.
 
 Note on the general national contest entry (serial + county): two different contests within 4 days share the same name, so they end up in one file. The **Cabrillo** button sends nothing to QRZ and changes nothing in the log.
@@ -1608,7 +1615,7 @@ These are two separate things: the Cabrillo file goes to the organiser, while QR
 | on, **contest QSOs too** ticked (default) | goes by itself about a minute after saving |
 | on, **contest QSOs too** unticked | ordinary ones go by themselves, contest ones wait |
 
-The **contest QSOs too** tick is available from the next version after 3.7.2; before that contest QSOs went together with the others. Send the waiting QSOs after the contest with the **Export** button (with an API key it sends everything QRZ does not have yet) or by ticking the box again. Click **Save** after each change. LoTW, eQSL and Club Log have their own ticks (14.1) and send contest QSOs too.
+The **contest QSOs too** tick is available from version 3.7.5; before that contest QSOs went together with the others. Send the waiting QSOs after the contest with the **Export** button (with an API key it sends everything QRZ does not have yet) or by ticking the box again. Click **Save** after each change. LoTW, eQSL and Club Log have their own ticks (14.1) and send contest QSOs too.
 
 ---
 
@@ -1914,7 +1921,7 @@ An extended step-by-step description of typical troubles (symptom → cause → 
 | PSKR shows nothing | 13.7 — up to version 3.6.1 the **Enable** button did not work. |
 | JTDX / WSJT-X does not connect to sTRXdr | 6.3. |
 | The spectrum is gone and tabs are in its place | Turn off **Hide spectrum and waterfall** — 12.5. |
-| Strange characters instead of accented letters in the log or on the QSL card (e.g. “ChynÃ” instead of “Chynów”) | From the next version after 3.7.2 the program repairs this by itself at startup and completes cut names from QRZ (API key needed, 14). Without a key, load your QRZ log again with Import. A copy of the log from before the repair stays in the backup folder. |
+| Strange characters instead of accented letters in the log or on the QSL card (e.g. “ChynÃ” instead of “Chynów”) | From version 3.7.5 the program repairs this by itself at startup and completes cut names from QRZ (API key needed, 14). Without a key, load your QRZ log again with Import. A copy of the log from before the repair stays in the backup folder. |
 | A different number of entities than QRZ or Club Log | Load the log again (Import or **Get from QRZ**) — 13.8. |
 | The log is not sent to LoTW, eQSL or Club Log | 14.1, the table of messages. |
 | Something else | Report it (24.2). |

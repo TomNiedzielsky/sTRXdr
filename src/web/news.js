@@ -3,9 +3,10 @@
 // v = wersja publiczna (X.Y albo X.Y.Z), której dotyczą punkty; n = krótkie punkty (tyle samo w każdym języku); h = nagłówek ({v} = numer), c = zachęta do napisania.
 // Pilnuje tego testdata/thanks_test.js (wersja z main.go, komplet języków).
 "use strict";
-window.NEWS={v:"3.7.4",mail:"sq9tn.cq@gmail.com",t:{
+window.NEWS={v:"3.7.5",mail:"sq9tn.cq@gmail.com",t:{
 pl:{h:"Co nowego w sTRXdr {v}",c:"Chcesz, żeby pojawiła się jakaś funkcja, albo masz problem z konfiguracją programu? Napisz do mnie:",n:[
 "Mapy pogody i dalekopis: EMISJE → METEO",
+"Pola logu na środku (wyłączysz w Ustawienia → Wygląd)",
 "Kula LOG: Twoje łączności na Ziemi i film",
 "Karta QSL z kulą: PDF, zdjęcie, mail",
 "Wysyłanie logu do LoTW, eQSL i Club Log",
@@ -16,6 +17,7 @@ pl:{h:"Co nowego w sTRXdr {v}",c:"Chcesz, żeby pojawiła się jakaś funkcja, a
 "Port dla Ham Radio Deluxe Logbook"]},
 en:{h:"What's new in sTRXdr {v}",c:"Would you like to see a new feature, or do you have trouble setting up the program? Write to me:",n:[
 "Weather maps and teletype: MODES → METEO",
+"Log fields in the middle (turn off in Settings → Appearance)",
 "Log globe: your contacts on the Earth, with a film",
 "QSL card with the globe: PDF, picture, e-mail",
 "Sending the log to LoTW, eQSL and Club Log",
@@ -26,6 +28,7 @@ en:{h:"What's new in sTRXdr {v}",c:"Would you like to see a new feature, or do y
 "Port for Ham Radio Deluxe Logbook"]},
 de:{h:"Neu in sTRXdr {v}",c:"Wünschst du dir eine Funktion oder hast du Probleme beim Einrichten des Programms? Schreib mir:",n:[
 "Wetterkarten und Fernschreiben: METEO",
+"Logfelder in der Mitte (abschaltbar in den Einstellungen)",
 "Log-Globus: deine QSOs auf der Erde, mit Film",
 "QSL-Karte mit Globus: PDF, Bild, E-Mail",
 "Log an LoTW, eQSL und Club Log senden",
@@ -36,6 +39,7 @@ de:{h:"Neu in sTRXdr {v}",c:"Wünschst du dir eine Funktion oder hast du Problem
 "Port für Ham Radio Deluxe Logbook"]},
 ar:{h:"الجديد في sTRXdr {v}",c:"هل ترغب في إضافة ميزة ما، أو تواجه مشكلة في إعداد البرنامج؟ اكتب إليّ:",n:[
 "خرائط الطقس والمبرقة: METEO",
+"حقول السجل في الوسط (يمكن إيقافها من الإعدادات)",
 "كرة السجل: اتصالاتك على الأرض مع فيلم",
 "بطاقة QSL مع الكرة: PDF وصورة وبريد",
 "إرسال السجل إلى LoTW وeQSL وClub Log",
@@ -46,6 +50,7 @@ ar:{h:"الجديد في sTRXdr {v}",c:"هل ترغب في إضافة ميزة �
 "منفذ لبرنامج Ham Radio Deluxe Logbook"]},
 ru:{h:"Что нового в sTRXdr {v}",c:"Хотите новую функцию или не получается настроить программу? Напишите мне:",n:[
 "Карты погоды и телетайп: METEO",
+"Поля журнала по центру (отключается в настройках)",
 "Глобус журнала: ваши связи на Земле и фильм",
 "QSL-карточка с глобусом: PDF, картинка, почта",
 "Отправка журнала в LoTW, eQSL и Club Log",
@@ -56,6 +61,7 @@ ru:{h:"Что нового в sTRXdr {v}",c:"Хотите новую функц�
 "Порт для Ham Radio Deluxe Logbook"]},
 it:{h:"Novità di sTRXdr {v}",c:"Vorresti una nuova funzione o hai problemi con la configurazione del programma? Scrivimi:",n:[
 "Carte meteo e telescrivente: METEO",
+"Campi del log al centro (disattivabile nelle impostazioni)",
 "Globo LOG: i tuoi QSO sulla Terra, con filmato",
 "Cartolina QSL con il globo: PDF, immagine, e-mail",
 "Invio del log a LoTW, eQSL e Club Log",
@@ -66,6 +72,7 @@ it:{h:"Novità di sTRXdr {v}",c:"Vorresti una nuova funzione o hai problemi con 
 "Porta per Ham Radio Deluxe Logbook"]},
 fr:{h:"Nouveautés de sTRXdr {v}",c:"Vous souhaitez une nouvelle fonction ou vous avez du mal à configurer le programme ? Écrivez-moi :",n:[
 "Cartes météo et téléscripteur : METEO",
+"Champs du log au centre (désactivable dans les réglages)",
 "Globe LOG : vos contacts sur la Terre, avec film",
 "Carte QSL avec le globe : PDF, image, e-mail",
 "Envoi du log vers LoTW, eQSL et Club Log",
@@ -76,6 +83,7 @@ fr:{h:"Nouveautés de sTRXdr {v}",c:"Vous souhaitez une nouvelle fonction ou vou
 "Port pour Ham Radio Deluxe Logbook"]},
 es:{h:"Novedades de sTRXdr {v}",c:"¿Quieres que añada alguna función o tienes problemas para configurar el programa? Escríbeme:",n:[
 "Mapas del tiempo y teletipo: METEO",
+"Campos del log en el centro (se desactiva en los ajustes)",
 "Globo LOG: tus contactos en la Tierra, con vídeo",
 "Tarjeta QSL con el globo: PDF, imagen, correo",
 "Envío del log a LoTW, eQSL y Club Log",
@@ -86,6 +94,7 @@ es:{h:"Novedades de sTRXdr {v}",c:"¿Quieres que añada alguna función o tienes
 "Puerto para Ham Radio Deluxe Logbook"]},
 pt:{h:"Novidades do sTRXdr {v}",c:"Gostaria de ver uma nova função ou tem problemas a configurar o programa? Escreva-me:",n:[
 "Mapas do tempo e teletipo: METEO",
+"Campos do log ao centro (desativável nas definições)",
 "Globo LOG: os seus contactos na Terra, com filme",
 "Cartão QSL com o globo: PDF, imagem, e-mail",
 "Envio do log para LoTW, eQSL e Club Log",

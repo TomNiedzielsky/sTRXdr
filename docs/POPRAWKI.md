@@ -34,11 +34,12 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 **D. Bez zmian w kodzie, czekamy na odpowiedź**
 - Nic (Jeff 31.12: „All good now” – sprzężenie i godzina w logu)
 
-## Po 3.7.2 (w kodzie i w testowych 3.7.3 i 3.7.4, publicznie niewydane)
+## Po 3.7.2 (w testowych 3.7.3 i 3.7.4, dla wszystkich od 3.7.5)
 
+- HRD Logbook: gdy Logbook się zgłasza, a radio nie jest połączone, program łączy je sam (nie po „Rozłącz”); pod włącznikiem widać „radio NIE jest połączone”. Scott 2.01.2027 (FTDX10, HRD 6.10.0.677): „Logbook did not connect”; z jego dziennika: HRD łączył się i przysłał klik w spot, ale nie kliknięto „Connect CAT”, więc HRD dostawał częstotliwość 0. Niepotwierdzone u Scotta
 - Zakładka EMISJE → METEO: mapy pogody (radiofaks) i dalekopis pogodowy DWD, stacje z częstotliwościami do wyboru, tylko odbiór, mapy zapisują się same (Tomek 2.01.2027). Dekodery sprawdzone na nagraniu z FT-710 Tomka, zakładka na udawanym radiu; na żywo niesprawdzone
-- METEO: przycisk „i” z rozkładem godzin wszystkich stacji, w UTC i w czasie komputera (Tomek 2.01.2027; `web/meteoplan.js`); dalekopis z Hamburga według nowszego planu nadaje całą dobę na wszystkich 6 częstotliwościach. NIE ma tego w testowej 3.7.4
-- METEO włączone od razu kliknięciem częstotliwości poniżej 10 MHz wpadało w LSB zamiast DATA-U (Tomek 2.01.2027, 7880 kHz; po włączeniu modułu osobno jest dobrze); ciemny pasek przewijania listy logu. NIE ma tego w testowej 3.7.4
+- METEO: przycisk „i” z rozkładem godzin wszystkich stacji, w UTC i w czasie komputera (Tomek 2.01.2027; `web/meteoplan.js`); dalekopis z Hamburga według nowszego planu nadaje całą dobę na wszystkich 6 częstotliwościach. od 3.7.5
+- METEO włączone od razu kliknięciem częstotliwości poniżej 10 MHz wpadało w LSB zamiast DATA-U (Tomek 2.01.2027, 7880 kHz; po włączeniu modułu osobno jest dobrze); ciemny pasek przewijania listy logu. od 3.7.5
 - SWR sweep: zjechanie kursorem z przycisku już nie przerywa, szybkie ponowne naciśnięcie rusza zamiast być odrzucone, powód końca jest w dzienniku (Tomek 2.01.2027; możliwa też uszkodzona myszka). od testowej 3.7.4
 - SWR sweep przerwany i od razu powtórzony zostawiał radio na 5 W (dziennik Tomka 1.01.2027, 23:30:42, wcześniejsze wersje też); METEO nie rusza już mocy. od testowej 3.7.4
 - Pola logu: Znak przy lewej krawędzi nad Imieniem, pola zajmują tylko tyle, ile trzeba, reszta szerokości dla listy łączności, dane stacji obok duplikatów (Tomek 2.01.2027); od testowej 3.7.4
@@ -79,6 +80,7 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 | 3.7.2 | 1.01.2027 | Windows, Linux, macOS | Leszek (FT-991A), Bogdan SP7GRV (IC-7300), Scott Zimmerman (HRD) | wszystko z 3.7.1 + port dla Ham Radio Deluxe Logbook | czekamy | – |
 | 3.7.3 | 2.01.2027 | Windows | Tomek (FT-710) | zakładka METEO + wszystko z listy „Po 3.7.2” | czekamy | – |
 | 3.7.4 | 2.01.2027 | Windows | Tomek (FT-710) | 3.7.3 + szerszy, przewijany log i Znak nad Imieniem, SWR sweep (przerywanie, 5 W), METEO bez zmiany mocy | czekamy | – |
+| 3.7.5 | 2.01.2027 | Windows, Linux, macOS | Scott (FTDX10, HRD), Jerzy SP7ISV (IC-7610, Mac), wszyscy przez „Sprawdź wersję z poprawkami” | wszystko z listy „Po 3.7.2”: METEO, log na środku, HRD sam łączy radio, LSB/USB zgodne z pasmem | czekamy | – |
 
 Wszystko powyżej do 3.6.6 i poprawki zrobione po 3.6.6 weszły do 3.7.0 (wydana publicznie 1.01.2027).
 3.6.2–3.6.6 rozdane przez Dysk Google, przed przyciskiem w programie.

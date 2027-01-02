@@ -8,6 +8,7 @@ import (
 	"net"
 	"slices"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -118,5 +119,40 @@ func TestHRDSpotOrder(t *testing.T) {
 	}
 	if fmt.Sprint(got) != "[FA007155000; MD01; FA007155000;]" {
 		t.Fatalf("do radia poszło %v", got)
+	}
+}
+
+// Scott 2.01.2027 (FTDX10): HRD Logbook się zgłosił, a radio nie było połączone – dostał częstotliwość 0 i „nie działa”.
+// Teraz program łączy radio sam i już pierwsza odpowiedź jest dobra; po „Rozłącz” niczego nie otwiera.
+func TestHRDConnectsRadio(t *testing.T) {
+	dataDirOverride = t.TempDir()
+	oldC, auto := hrdConnect, getConfig().CAT.AutoConnect
+	setRigOverride(nil)
+	catManualOff.Store(false)
+	setConfig(func(c *Config) { c.CAT.AutoConnect = false })
+	var tries atomic.Int32
+	rig := newCsRig()
+	hrdConnect = func() (string, error) { tries.Add(1); setRigOverride(rig); return "COM4", nil }
+	t.Cleanup(func() {
+		hrdConnect = oldC
+		setRigOverride(nil)
+		catManualOff.Store(false)
+		setConfig(func(c *Config) { c.CAT.AutoConnect = auto })
+		dataDirOverride = ""
+	})
+	c, ask := hrdDial(t)
+	if got := ask("get frequency"); got != "14074000" || tries.Load() != 1 {
+		t.Fatalf("częstotliwość %q, prób %d", got, tries.Load())
+	}
+	c.Close()
+	_, ask = hrdDial(t) // radio już jest – bez ponownego łączenia
+	if ask("get frequency"); tries.Load() != 1 {
+		t.Fatal("łączy połączone radio")
+	}
+	setRigOverride(nil)
+	catManualOff.Store(true)
+	_, ask = hrdDial(t)
+	if got := ask("get frequency"); got != "0" || tries.Load() != 1 {
+		t.Fatalf("po „Rozłącz”: %q, prób %d", got, tries.Load())
 	}
 }

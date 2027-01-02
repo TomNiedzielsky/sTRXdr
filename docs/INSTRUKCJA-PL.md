@@ -6,6 +6,13 @@ Widmo i wodospad (z radia, SDR albo przemiatanie S-metrem) z Peak Hold i paletam
 
 Pozycje oznaczone **„do potwierdzenia”** wymagają sprawdzenia na Twoim radiu — patrz ankiety dla testerów (rozdział 26). Kontakt z autorem: **sq9tn.cq@gmail.com** (także z programu: ⚙ Ustawienia → Kontakt).
 
+**Nowe w wersji 3.7.5** (wersja z poprawkami; pobierzesz ją w ⚙ Ustawienia → Wersja → **Sprawdź wersję z poprawkami**):
+
+- **METEO** — mapy pogody i dalekopis pogodowy z krótkich fal, z rozkładem godzin pod przyciskiem „i” (17.8).
+- **Pola logu na środku** — wygodniejszy dolny pasek, dobry do zawodów; stary układ przywrócisz w Ustawienia → Wygląd (14.3).
+- **Ham Radio Deluxe Logbook** — gdy Logbook się zgłosi, program sam łączy radio (6.3).
+- **Poprawki** — LSB i USB zgodne z pasmem po kliknięciu pasma, polskie litery w logu z QRZ, SWR sweep nie zostawia radia na 5 W.
+
 **Nowe w wersji 3.7.2** (wersja z poprawkami; pobierzesz ją w ⚙ Ustawienia → Wersja → **Sprawdź wersję z poprawkami**; w 3.7.0 tego jeszcze nie ma):
 
 - **Wysyłanie logu do LoTW, eQSL i Club Log** — krok po kroku od założenia konta (14.1).
@@ -270,7 +277,7 @@ Instalator nie pyta o radio ani o sterowniki FTDI. Radio wybierasz w programie (
 - **Sprawdzanie przy starcie:** kilka sekund po uruchomieniu program po cichu sprawdza, czy jest nowsza wersja (bez internetu nic się nie dzieje). Gdy jest, pyta „Jest wersja X.Y.Z – zainstalować?”: **Tak** = pobranie i instalacja jak przyciskiem „Sprawdź aktualizacje”, **Później** = zapytam przy następnym uruchomieniu, **Pomiń tę wersję** = nie pytaj o nią więcej. Przełącznik **Sprawdzaj przy starcie** jest w ⚙ Ustawienia → **Wersja** (domyślnie włączony). Podczas nadawania aktualizacja jest zablokowana. Aplikacja na Androida pyta tak samo; **Tak** otwiera pobieranie nowego APK.
 - **Uruchamiaj razem z systemem:** przełącznik w ⚙ Ustawienia → **Wersja** (Windows, Linux i macOS; domyślnie wyłączony). Po włączeniu sTRXdr otwiera się sam po zalogowaniu do komputera. Na Windows odinstalowanie programu usuwa to ustawienie. Na Macu najpierw przenieś sTRXdr do folderu Programy, a przed usunięciem programu wyłącz przełącznik. Po przeniesieniu programu w inne miejsce włącz go ponownie.
 - **Radio zdalne po zaniku prądu:** żeby stacja wróciła sama, potrzebne są: start komputera po powrocie zasilania (BIOS), automatyczne logowanie do systemu, *Uruchamiaj razem z systemem*, **łącz automatycznie przy starcie** (⚙ Ustawienia → CAT) oraz włączone radio. Program próbuje połączyć CAT aż do skutku. Sprawdź to w domu, zanim wyjedziesz.
-- **Anonimowe statystyki (od 3.0.5):** raz na dobę program wysyła na stronę strxdr.netlify.app: losowy numer instalacji (nie wynika z niczego na komputerze), wersję programu, system, model radia i informację, czy poprzednie uruchomienie skończyło się awarią (i której wersji). Kraj (np. PL) ustala strona z połączenia; **adres IP nie jest zapisywany**. Program **nie wysyła** znaku, lokatora, logu, haseł ani innych danych osobowych. Dzięki temu wiadomo, na jakich radiach i systemach program działa i czy nowa wersja się nie wysypuje. Statystyki są włączone domyślnie; po aktualizacji program raz o nich informuje (przycisk **Wyłącz**). Wyłączysz je też w ⚙ Ustawienia → **Wersja** → *Anonimowe statystyki użycia*. Od 3.3.0 program zgłasza też kliknięcie w link z kawą: samo kliknięcie i miejsce (okno, przycisk, telefon), bez numeru instalacji; ten sam wyłącznik. Od następnej wersji po 3.7.2 zgłasza też użycie przycisku **Sprawdź wersję z poprawkami**: kliknięcie, zgodę na instalację, udaną instalację i numer tej wersji, także bez numeru instalacji. W trybie „bez internetu” nic nie jest wysyłane.
+- **Anonimowe statystyki (od 3.0.5):** raz na dobę program wysyła na stronę strxdr.netlify.app: losowy numer instalacji (nie wynika z niczego na komputerze), wersję programu, system, model radia i informację, czy poprzednie uruchomienie skończyło się awarią (i której wersji). Kraj (np. PL) ustala strona z połączenia; **adres IP nie jest zapisywany**. Program **nie wysyła** znaku, lokatora, logu, haseł ani innych danych osobowych. Dzięki temu wiadomo, na jakich radiach i systemach program działa i czy nowa wersja się nie wysypuje. Statystyki są włączone domyślnie; po aktualizacji program raz o nich informuje (przycisk **Wyłącz**). Wyłączysz je też w ⚙ Ustawienia → **Wersja** → *Anonimowe statystyki użycia*. Od 3.3.0 program zgłasza też kliknięcie w link z kawą: samo kliknięcie i miejsce (okno, przycisk, telefon), bez numeru instalacji; ten sam wyłącznik. Od wersji 3.7.5 zgłasza też użycie przycisku **Sprawdź wersję z poprawkami**: kliknięcie, zgodę na instalację, udaną instalację i numer tej wersji, także bez numeru instalacji. W trybie „bez internetu” nic nie jest wysyłane.
 - **Aktualizacja:** uruchom nowy instalator. Instalator wykrywa starszą wersję, **zachowuje ustawienia** i zapisuje ich kopię w `%APPDATA%\sTRXdr\backup`.
 - **Odinstalowanie:** Ustawienia Windows → Aplikacje → sTRXdr, albo skrót „Odinstaluj sTRXdr” w menu Start (`odinstaluj.exe`). Na końcu program pyta, czy usunąć też ustawienia, log łączności i nagrania (`%APPDATA%\sTRXdr`). **Nie** = zostaw (zalecane). Od 3.5.0 na początku jest dobrowolne pytanie o powód. Nad nim jest adres sq9tn.cq@gmail.com (od wersji 3.6.1): gdy coś nie działa, wystarczy napisać, a usterkę naprawimy. Domyślnie zaznaczone jest „Nie chcę podawać powodu” i wtedy nic nie jest wysyłane. Po wybraniu powodu na stronę strxdr.netlify.app trafia tylko powód i wersja programu, a strona dopisuje datę i kraj; bez numeru instalacji, znaku i zapisywania adresu IP. Ten wybór działa niezależnie od przełącznika statystyk.
 - Dane programu leżą poza folderem instalacji, więc odinstalowanie bez usuwania danych niczego nie gubi.
@@ -535,7 +542,7 @@ HRD Logbook nie łączy się z radiem sam — pyta o nie program HRD Rig Control
 
 **Co działa:** HRD Logbook pokazuje częstotliwość obu VFO i emisję radia, a klik w spot w jego oknie DX Cluster przestraja radio i ustawia emisję. **Czego nie ma:** nadawania, strojenia anteny ani innych przycisków — HRD przez ten port nie włączy nadawania. Działa z HRD w wersji 5 i 6, tylko na tym samym komputerze.
 
-**Nie działa? Sprawdź:** (1) „Nie mogę otworzyć portu 7809” — HRD Rig Control jest wciąż włączony, zamknij go i zaznacz włącznik jeszcze raz; (2) „połączone programy: 0” — sprawdź w HRD Logbook adres i port z punktu 3; (3) częstotliwość 0 — sTRXdr nie jest połączony z radiem; (4) brakuje czegoś innego — wyślij dziennik (⚙ → Diagnostyka), są w nim pytania HRD, których sTRXdr jeszcze nie zna.
+**Nie działa? Sprawdź:** (1) „Nie mogę otworzyć portu 7809” — HRD Rig Control jest wciąż włączony, zamknij go i zaznacz włącznik jeszcze raz; (2) „połączone programy: 0” — sprawdź w HRD Logbook adres i port z punktu 3; (3) częstotliwość 0 albo HRD wygląda na niepołączony — sTRXdr nie jest połączony z radiem. Od wersji 3.7.5 łączy je sam, gdy Logbook się zgłosi; jeśli to się nie uda, kliknij **Połącz CAT** u góry i przeczytaj komunikat; żeby łączył się sam, zaznacz **Łącz automatycznie przy starcie** w ⚙ → CAT; (4) brakuje czegoś innego — wyślij dziennik (⚙ → Diagnostyka), są w nim pytania HRD, których sTRXdr jeszcze nie zna.
 
 ### 6.4 Rotor antenowy (rotctld)
 
@@ -731,7 +738,7 @@ Na widmie:
 - **Wielkość VFO-A ↔ VFO-B** (3.2) — suwak proporcji wyświetlaczy częstotliwości: na środku oba mają pełną wielkość (największą), w lewo maleje VFO-B, w prawo maleje VFO-A. Domyślnie lekko w lewo — jak dotąd. Od wersji 3.6 razem z cyframi zmienia się szerokość okienek: jedno rośnie kosztem drugiego, a na środku są równe. Podwójne kliknięcie suwaka wraca do domyślnego.
 - **Poświata** (na dole zakładki Wygląd, **domyślnie wyłączona**) — miękki blask wokół linii widma. **Uwaga: może obciążać procesor**, zwłaszcza na komputerze bez sprawnej karty graficznej (tam rysowanie wymaga nawet dwa razy więcej pracy). Na słabszym komputerze lepiej jej nie włączać. Gdy była włączona w starszej wersji, program raz ją wyłączy; możesz ją włączyć z powrotem.
 - **Oszczędzaj procesor** (na dole zakładki Wygląd, **domyślnie włączone**) — widmo, wodospad, 3D i S-metr rysują się ok. 30 razy na sekundę, więc program mniej obciąża komputer i zużywa mniej prądu. Dźwięk, sterowanie radiem i nadawanie działają bez zmian. Wyłącz, jeśli masz mocny komputer i chcesz rysowania tak szybkiego, jak odświeża się monitor (60 razy na sekundę i więcej). Po aktualizacji ze starszej wersji opcja włącza się raz sama; potem program pamięta Twój wybór.
-- **Pokaż pola logu na środku** (od następnej wersji po 3.7.2, domyślnie włączone) — wygodniejszy dolny pasek, także do zawodów, opis w 14.3.
+- **Pokaż pola logu na środku** (od wersji 3.7.5, domyślnie włączone) — wygodniejszy dolny pasek, także do zawodów, opis w 14.3.
 - **Ukryj widmo i wodospad** (od wersji 3.6.1, domyślnie wyłączone) — dla radia bez widma: w miejscu widma i wodospadu układasz zakładki (np. LOG i DX obok siebie), a program pamięta układ. Widmo wraca przyciskiem **Przywróć widmo** albo po wyłączeniu tej opcji.
 - **Zeruj wygląd** — przycisk przywracający **wszystkie** kolory i ustawienia wyglądu do fabrycznych (ciemny motyw, domyślne tło, akcent i Peak Hold). Nie rusza ustawień radia, audio ani logu. Gdy „popsujesz kolory” — to jest pierwszy krok (28.11).
 - Język i **motyw ciemny / jasny** przełączasz w nagłówku okna; wygląd zapamiętuje się na stałe razem z ustawieniami.
@@ -750,7 +757,7 @@ Na widmie:
 | **Pokaż pola logu na środku** | pola logu razem na środku, ostatnie łączności po lewej |
 | **Pokaż plan pasma IARU R1** | pasek CW / cyfrowe / fonia nad widmem |
 | **Kliknięcie ustawia środek filtra (SSB)** | klik w środek stacji trafia od razu w jej głos |
-| **Kliknięcie spotu ustawia też emisję** | wyłącz, gdy chcesz zmieniać samą częstotliwość; przy przejściu na inne pasmo LSB/USB i tak dopasuje się do pasma (od następnej wersji po 3.7.2) |
+| **Kliknięcie spotu ustawia też emisję** | wyłącz, gdy chcesz zmieniać samą częstotliwość; przy przejściu na inne pasmo LSB/USB i tak dopasuje się do pasma (od wersji 3.7.5) |
 | **Format godziny** | 24 h albo AM/PM na ekranie; log zawsze w UTC i 24 h |
 | **Propagacja na przyciskach pasm** | kolorowe kreski pod pasmami (9) |
 
@@ -1124,9 +1131,9 @@ Karta powstaje na Twoim komputerze. Program sam nikomu jej nie wysyła; adresu e
    **Log na QRZ bez wpisywania na ich stronie (3.6)** — potrzebny jest abonament XML na QRZ.com i klucz API z ustawień Twojego logu na QRZ:
    - Wpisz klucz w ⚙ Ustawienia → Stacja i QRZ i kliknij **Zapisz**. Klucz działa jak hasło: nikomu go nie podawaj.
    - W zakładce LOG kliknij **Pobierz z QRZ**. Zobaczysz podgląd; powtórki są pomijane, a w logu na QRZ nic się nie zmienia.
-   - Ptaszek **Wysyłaj nowe łączności na QRZ same** wysyła każdą nową łączność ok. minutę po czasie łączności, więc masz chwilę na poprawienie pomyłki. Bez internetu łączność czeka i wyjdzie później. Łączności sprzed włączenia ptaszka wysyła przycisk **Eksport**. Obok jest ptaszek **także te z zawodów** (od następnej wersji po 3.7.2, 18.2).
+   - Ptaszek **Wysyłaj nowe łączności na QRZ same** wysyła każdą nową łączność ok. minutę po czasie łączności, więc masz chwilę na poprawienie pomyłki. Bez internetu łączność czeka i wyjdzie później. Łączności sprzed włączenia ptaszka wysyła przycisk **Eksport**. Obok jest ptaszek **także te z zawodów** (od wersji 3.7.5, 18.2).
    - Program tylko dopisuje: niczego na QRZ nie kasuje ani nie nadpisuje. Gdy poprawisz albo usuniesz w programie łączność już wysłaną, popraw ją też na stronie QRZ.
-7. **Wyczyść (Esc)** — czyści pola; od następnej wersji po 3.7.2 kursor wraca do pola **Znak**, więc od razu wpisujesz następną stację. **QRZ** — otwiera stronę stacji na qrz.com.
+7. **Wyczyść (Esc)** — czyści pola; od wersji 3.7.5 kursor wraca do pola **Znak**, więc od razu wpisujesz następną stację. **QRZ** — otwiera stronę stacji na qrz.com.
 8. **Spot** (3.6) — wysyła do klastra DX znak z pola ZNAK i bieżącą częstotliwość. Program zawsze najpierw pyta i pozwala dopisać krótki komentarz (do 30 znaków, bez polskich liter), bo spot widzą stacje na całym świecie. Potrzebne: połączone radio, Twój znak w ustawieniach klastra i włączone źródło **Telnet**. Niektóre węzły przyjmują spoty dopiero po rejestracji — wtedy zobaczysz ich odpowiedź. Tej samej stacji na tym samym paśmie nie wyślesz ponownie przez 5 minut. Z telefonu i zdalnie spotów się nie wysyła.
 
 **Nie działa? Sprawdź:** QSO się nie zapisuje — pole **ZNAK** nie może być puste; zła częstotliwość w logu — połącz CAT, bo log bierze ją z radia; brak imienia i QTH — login QRZ albo HamQTH w ⚙ → Stacja i QRZ i internet; QRZ odrzuca — klucz API i ważny abonament; **Spot** nie wychodzi — CAT, źródło **Telnet** i Twój znak.
@@ -1264,7 +1271,7 @@ Gdy hasło, klucz albo certyfikat są złe, program przestaje wysyłać sam. Pop
 
 ---
 
-### 14.3 Pola logu na środku ekranu, wygodniej w zawodach (od następnej wersji po 3.7.2)
+### 14.3 Pola logu na środku ekranu, wygodniej w zawodach (od wersji 3.7.5)
 
 Tak wygląda dolny pasek od razu po instalacji i po aktualizacji. Wolisz dawny układ? Odznacz ⚙ Ustawienia → **Wygląd** → **Pokaż pola logu na środku**.
 
@@ -1557,7 +1564,7 @@ FT8 i FT4 korzystają z jednego panelu — zakładka, którą wybierzesz, decydu
 
 **Nie działa? Sprawdź:** tak samo jak w FT8 (17.2.3). Pusta lista mimo sygnałów: radio musi stać na częstotliwości FT4, a nie FT8.
 
-### 17.8 METEO — mapy pogody i dalekopis pogodowy (od następnej wersji po 3.7.2)
+### 17.8 METEO — mapy pogody i dalekopis pogodowy (od wersji 3.7.5)
 
 Na falach krótkich służby pogodowe nadają **mapy pogody zamienione na dźwięk** (radiofaks) i **prognozy dalekopisem**. Program sam zamienia je z powrotem na obraz i tekst. Moduł **tylko odbiera**, niczego nie nadaje. Potrzebny jest CAT (6.2) i włączone audio (7).
 
@@ -1592,7 +1599,7 @@ Nie musisz niczego usuwać ani zakładać osobnego logu. Przy każdej łącznoś
 4. Na Pulpicie pojawi się plik `ZNAK-ZAWODY-DATA.cbr`. Program nigdzie go nie wysyła: sam wgrywasz go na stronie organizatora albo wysyłasz mailem, zależnie od regulaminu.
 5. Ustaw **ZAWODY** z powrotem na „Zwykły log”, żeby następne łączności nie dostały nazwy zawodów.
 
-**Do pliku wchodzą** łączności z wybranych zawodów z ostatniej edycji: 4 dni wstecz od ostatniej łączności w tych zawodach. Od następnej wersji po 3.7.2 plik możesz zrobić, kiedy chcesz; **w starszych wersjach zrób go najpóźniej 4 dni po zawodach**, bo liczy się tam od dziś.
+**Do pliku wchodzą** łączności z wybranych zawodów z ostatniej edycji: 4 dni wstecz od ostatniej łączności w tych zawodach. Od wersji 3.7.5 plik możesz zrobić, kiedy chcesz; **w starszych wersjach zrób go najpóźniej 4 dni po zawodach**, bo liczy się tam od dziś.
 **Nie wchodzą:** zwykłe łączności, łączności pobrane z QRZ, inne zawody i zeszłoroczna edycja.
 
 Uwaga na pozycję „Zawody krajowe — numer + powiat (ogólne)”: dwa różne konkursy w ciągu 4 dni mają tę samą nazwę, więc trafią do jednego pliku. Przycisk **Cabrillo** nic nie wysyła na QRZ i niczego nie zmienia w logu.
@@ -1607,7 +1614,7 @@ To dwie osobne rzeczy: plik Cabrillo idzie do organizatora, a na QRZ idą zwykł
 | włączone, **także te z zawodów** zaznaczone (domyślnie) | wychodzi sama ok. minutę po zapisaniu |
 | włączone, **także te z zawodów** odznaczone | zwykłe wychodzą same, te z zawodów czekają |
 
-Ptaszek **także te z zawodów** jest od następnej wersji po 3.7.2; wcześniej łączności z zawodów wychodziły razem z innymi. Czekające łączności wyślesz po zawodach przyciskiem **Eksport** (przy wpisanym kluczu API wysyła na QRZ wszystko, czego tam jeszcze nie ma) albo zaznaczając ptaszek z powrotem. Po każdej zmianie kliknij **Zapisz**. LoTW, eQSL i Club Log mają własne ptaszki (14.1) i wysyłają też łączności z zawodów.
+Ptaszek **także te z zawodów** jest od wersji 3.7.5; wcześniej łączności z zawodów wychodziły razem z innymi. Czekające łączności wyślesz po zawodach przyciskiem **Eksport** (przy wpisanym kluczu API wysyła na QRZ wszystko, czego tam jeszcze nie ma) albo zaznaczając ptaszek z powrotem. Po każdej zmianie kliknij **Zapisz**. LoTW, eQSL i Club Log mają własne ptaszki (14.1) i wysyłają też łączności z zawodów.
 
 ---
 
@@ -1913,7 +1920,7 @@ Obszerny opis typowych kłopotów krok po kroku (objaw → przyczyna → naprawa
 | PSKR nic nie pokazuje | 13.7 — do wersji 3.6.1 przycisk **Włącz** nie działał. |
 | JTDX / WSJT-X nie łączy się z sTRXdr | 6.3. |
 | Zniknęło widmo, a są tam zakładki | Wyłącz **Ukryj widmo i wodospad** — 12.5. |
-| Dziwne znaki zamiast polskich liter w logu lub na karcie QSL (np. „ChynÃ” zamiast „Chynów”) | Od następnej wersji po 3.7.2 program sam to naprawia przy starcie, a ucięte nazwy uzupełnia z QRZ (potrzebny klucz API, 14). Bez klucza wczytaj log z QRZ jeszcze raz przez Import. Kopia logu sprzed naprawy zostaje w folderze kopii. |
+| Dziwne znaki zamiast polskich liter w logu lub na karcie QSL (np. „ChynÃ” zamiast „Chynów”) | Od wersji 3.7.5 program sam to naprawia przy starcie, a ucięte nazwy uzupełnia z QRZ (potrzebny klucz API, 14). Bez klucza wczytaj log z QRZ jeszcze raz przez Import. Kopia logu sprzed naprawy zostaje w folderze kopii. |
 | Liczba krajów inna niż w QRZ albo Club Log | Wczytaj log jeszcze raz (Import albo **Pobierz z QRZ**) — 13.8. |
 | Log nie wysyła się do LoTW, eQSL albo Club Log | 14.1, tabela komunikatów. |
 | Coś innego | Zgłoś (24.2). |

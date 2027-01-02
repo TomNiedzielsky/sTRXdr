@@ -18,6 +18,7 @@ import (
 	"math"
 	"net"
 	"strings"
+	"sync/atomic"
 	"time"
 	"unicode/utf16"
 )
@@ -110,9 +111,43 @@ func hrdRead(r io.Reader) (string, error) {
 	return strings.TrimRight(string(utf16.Decode(u)), "\x00"), nil
 }
 
+// hrdConnect: połączenie z radiem, gdy zgłasza się HRD Logbook (w testach podmieniane).
+var (
+	hrdConnect = func() (string, error) { return catConnectSaved("HRD Logbook") }
+	hrdJoining atomic.Bool
+	hrdJoinMax = 2 * time.Second // tyle HRD czeka na pierwszą odpowiedź; łączenie trwa dalej w tle
+)
+
+// hrdJoin: bez radia HRD dostaje częstotliwość 0 i wygląda na niepołączony (zgłoszenie Scotta 2.01.2027), więc radio
+// łączymy sami, raz na zgłoszenie HRD. Nie, gdy użytkownik kliknął „Rozłącz” albo radio łączy już co innego.
+func hrdJoin() {
+	cf := getConfig()
+	if cat.isOpen() || curRig() != nil || catManualOff.Load() || catProbing.Load() || cf.CAT.AutoConnect || cf.Remote.Mode == "client" || !hrdJoining.CompareAndSwap(false, true) {
+		return
+	}
+	done := make(chan struct{})
+	go func() {
+		defer hrdJoining.Store(false)
+		defer close(done)
+		log.Printf("HRD Logbook: radio niepołączone – łączę")
+		if p, err := hrdConnect(); err != nil {
+			log.Printf("HRD Logbook: radio (%s) nie połączyło się: %v", p, err)
+			return
+		}
+		for end := time.Now().Add(hrdJoinMax); rigState().FA == 0 && time.Now().Before(end); { // pierwsza częstotliwość z radia
+			time.Sleep(20 * time.Millisecond)
+		}
+	}()
+	select {
+	case <-done:
+	case <-time.After(hrdJoinMax):
+	}
+}
+
 // talkHRD: rozmowa z jednym programem. Nieznane pytania zapisujemy w dzienniku po razie (co jeszcze HRD chce wiedzieć).
 func talkHRD(_ *catServer, c net.Conn, _ int) {
 	log.Printf("HRD Logbook: program połączony")
+	hrdJoin()
 	seen := map[string]bool{}
 	note := func(what, cmd string) {
 		if k := what + cmd; len(seen) < 200 && !seen[k] {
