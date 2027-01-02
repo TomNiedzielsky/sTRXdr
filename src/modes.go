@@ -111,6 +111,9 @@ func modeConf(mode string) map[string]string {
 	for k, v := range m {
 		out[k] = v
 	}
+	if mode == "wx" { // METEO tylko odbiera: mocy nadawania nie rusza
+		delete(out, "PC")
+	}
 	if digitalMode(mode) {
 		// 2.0.1 dodało PL, gdy go nie było; 2.0.3: PL000 radio odrzuca – zawsze PL001
 		if pl, ok := out["PL"]; !ok || pl == "PL000" || pl == "PL000;" {

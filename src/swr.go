@@ -48,6 +48,28 @@ var swrMu sync.Mutex
 var swrBeat time.Time
 var swrRun bool
 
+// swrPrev: moc i emisja sprzed ostatniego sweepu. Ponowny sweep zaraz po przerwanym widziałby jeszcze sweepowe 5 W i FM
+// (moc czytamy z radia co ok. 1 s) i „przywróciłby” je na stałe (Tomek 1.01.2027: radio zostało na 5 W).
+var swrPrev struct {
+	end time.Time
+	p   int
+	md  string
+}
+
+// swrOrig: prawdziwa moc i emisja do przywrócenia po sweepie zaczynanym teraz.
+func swrOrig(p int, md string, now time.Time) (int, string) {
+	if now.Sub(swrPrev.end) < 5*time.Second {
+		if p == swrSweepW {
+			p = swrPrev.p
+		}
+		if md == swrSweepMD {
+			md = swrPrev.md
+		}
+	}
+	swrPrev.p, swrPrev.md = p, md
+	return p, md
+}
+
 // bandEdges: zakresy pasm (IARU R1) do sweepu.
 var bandEdges = map[string][2]uint32{
 	"160m": {1810000, 2000000}, "80m": {3500000, 3800000}, "60m": {5351500, 5366500}, "40m": {7000000, 7200000},
@@ -236,8 +258,9 @@ func SWRSweep(band string, points int, progress func(SWRPoint)) ([]SWRPoint, err
 		return nil, errors.New("sweep już trwa")
 	}
 	swrRun, swrBeat = true, time.Now()
+	oldP, oldMD := swrOrig(st.Power, st.MD, time.Now())
 	swrMu.Unlock()
-	defer func() { swrMu.Lock(); swrRun = false; swrMu.Unlock() }()
+	defer func() { swrMu.Lock(); swrRun, swrPrev.end = false, time.Now(); swrMu.Unlock() }()
 	defer ptt.ForceOff("koniec SWR sweep") // TX0 zawsze, także po panice
-	return sweepCore(catSweepIO{}, edges, points, st.FA, st.Power, st.MD, swrLimit(), progress)
+	return sweepCore(catSweepIO{}, edges, points, st.FA, oldP, oldMD, swrLimit(), progress)
 }

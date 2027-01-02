@@ -4,6 +4,7 @@ package main
 import (
 	"errors"
 	"testing"
+	"time"
 )
 
 // atrapa radia do sweepu (2.2.0 E5): zegar z Sleep, odczyt RM6 co 165 ms (jak pollTX), moc po ~100 ms TX.
@@ -198,5 +199,38 @@ func TestSWRGuardExceptionScope(t *testing.T) {
 		if swrSweepGuardException(c.sweep, c.w) {
 			t.Fatalf("wyjątek nie może działać: sweep=%v moc=%d", c.sweep, c.w)
 		}
+	}
+}
+
+// Sweep przerwany i zaczęty od nowa po niecałej sekundzie (dziennik Tomka 1.01.2027, 23:30:42): program widzi jeszcze 5 W i FM
+// z poprzedniego sweepu, a ma przywrócić moc i emisję użytkownika.
+func TestSweepAgainKeepsUserPower(t *testing.T) {
+	old := swrPrev
+	defer func() { swrPrev = old }()
+	now := time.Now()
+	swrPrev.end = time.Time{}
+	if p, md := swrOrig(100, "1", now); p != 100 || md != "1" {
+		t.Fatal(p, md)
+	}
+	for i := 0; i < 3; i++ { // kilka razy pod rząd
+		swrPrev.end = now
+		now = now.Add(600 * time.Millisecond)
+		if p, md := swrOrig(swrSweepW, swrSweepMD, now); p != 100 || md != "1" {
+			t.Fatalf("po ponownym sweepie wróciłoby %d W, emisja %s", p, md)
+		}
+	}
+	swrPrev.end = now
+	if p, md := swrOrig(swrSweepW, swrSweepMD, now.Add(time.Minute)); p != swrSweepW || md != swrSweepMD { // ktoś naprawdę pracuje 5 W w FM
+		t.Fatal(p, md)
+	}
+}
+
+// METEO tylko odbiera, więc nie zmienia mocy nadawania.
+func TestWXKeepsPower(t *testing.T) {
+	if v, ok := modeConf("wx")["PC"]; ok {
+		t.Fatal("METEO ustawia moc:", v)
+	}
+	if _, ok := modeConf("psk31")["PC"]; !ok {
+		t.Fatal("PSK31 powinno mieć swoją moc")
 	}
 }
