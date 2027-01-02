@@ -202,3 +202,24 @@ func TestRestoreKeepsBandMemory(t *testing.T) {
 		}
 	}
 }
+
+// METEO włączone kliknięciem częstotliwości (Tomek 2.01.2027, 14,217 USB → 7880): program zna jeszcze dawne USB, a moduł wysłał już DATA-U.
+// Strojenie nie może przestawić radia na LSB.
+func TestTuneInModuleKeepsMode(t *testing.T) {
+	f := bandRig(t)
+	if err := cat.SetMode("2"); err != nil {
+		t.Fatal(err)
+	}
+	if !waitUntil(5*time.Second, func() bool { return cat.State().MD == "2" }) {
+		t.Fatal("brak USB")
+	}
+	setConfig(func(c *Config) { c.Modes.Active = "wx" })
+	defer setConfig(func(c *Config) { c.Modes.Active = "" })
+	if err := tuneUser(cat, 7878100); err != nil {
+		t.Fatal(err)
+	}
+	time.Sleep(700 * time.Millisecond)
+	if fa, md, _, _, _, _ := f.state(); fa != 7878100 || md != "2" {
+		t.Fatalf("radio: %d Hz, emisja %s", fa, md)
+	}
+}

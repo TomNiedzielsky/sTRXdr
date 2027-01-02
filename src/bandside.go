@@ -30,7 +30,8 @@ func tuneUser(r Rig, hz uint32) error {
 	if err := r.Tune(hz); err != nil {
 		return err
 	}
-	if was.FA == 0 || ssbMD(was.FA) == ssbMD(hz) {
+	// moduł emisji sam ustawił emisję; zaraz po jego włączeniu stan radia pokazuje jeszcze dawne USB (METEO 7880 kHz wpadało w LSB)
+	if was.FA == 0 || ssbMD(was.FA) == ssbMD(hz) || getConfig().Modes.Active != "" {
 		return nil
 	}
 	if md := sideFor(was.MD, hz); md != "" {

@@ -37,6 +37,7 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 ## Po 3.7.2 (w kodzie i w testowych 3.7.3 i 3.7.4, publicznie niewydane)
 
 - Zakładka EMISJE → METEO: mapy pogody (radiofaks) i dalekopis pogodowy DWD, stacje z częstotliwościami do wyboru, tylko odbiór, mapy zapisują się same (Tomek 2.01.2027). Dekodery sprawdzone na nagraniu z FT-710 Tomka, zakładka na udawanym radiu; na żywo niesprawdzone
+- METEO włączone od razu kliknięciem częstotliwości poniżej 10 MHz wpadało w LSB zamiast DATA-U (Tomek 2.01.2027, 7880 kHz; po włączeniu modułu osobno jest dobrze); ciemny pasek przewijania listy logu. NIE ma tego w testowej 3.7.4
 - SWR sweep: zjechanie kursorem z przycisku już nie przerywa, szybkie ponowne naciśnięcie rusza zamiast być odrzucone, powód końca jest w dzienniku (Tomek 2.01.2027; możliwa też uszkodzona myszka). od testowej 3.7.4
 - SWR sweep przerwany i od razu powtórzony zostawiał radio na 5 W (dziennik Tomka 1.01.2027, 23:30:42, wcześniejsze wersje też); METEO nie rusza już mocy. od testowej 3.7.4
 - Pola logu: Znak przy lewej krawędzi nad Imieniem, pola zajmują tylko tyle, ile trzeba, reszta szerokości dla listy łączności, dane stacji obok duplikatów (Tomek 2.01.2027); od testowej 3.7.4
