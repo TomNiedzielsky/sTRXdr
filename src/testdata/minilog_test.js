@@ -9,9 +9,9 @@ const n=()=>(html.match(/<b>/g)||[]).length,go=y=>{el.scrollTop=y;scroll({target
 c.renderMiniLog();c.renderMiniLog();a.equal(n(),40);a.equal(draws,1);
 for(let i=0;i<9;i++)go(el.scrollHeight-190);
 a.equal(n(),500);a(html.includes("SP499<"));
-a(html.includes(">02.01.27 12:00</span>"),"data przed godziną (Tomek 2.01.2027)");
-el.clientWidth=260;c.renderMiniLog();a(html.includes(">02.01 12:00</span>"),"mały ekran: bez roku");
-el.clientWidth=580;P.lang="en";c.renderMiniLog();a(html.includes(">02.01.27 "),"angielski poza USA: najpierw dzień");
+a(html.includes(">02/01/27 12:00</span>"),"data przed godziną (Tomek 2.01.2027)");
+el.clientWidth=260;c.renderMiniLog();a(html.includes(">02/01 12:00</span>"),"mały ekran: bez roku");
+el.clientWidth=580;P.lang="en";c.renderMiniLog();a(html.includes(">02/01/27 "),"angielski poza USA: najpierw dzień");
 zone="America/Chicago";c.renderMiniLog();a(html.includes(">01/02/27 12:00</span>"),"USA: najpierw miesiąc");P.lang="pl";
 go(0);c.renderMiniLog();a.equal(n(),40);
 P.logMid=false;c.renderMiniLog();a.equal(n(),3);
