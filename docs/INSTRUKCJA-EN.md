@@ -1335,7 +1335,7 @@ This is how the bottom bar looks right after installing or updating. Prefer the 
 
 ## 17. Modules — the MODES tab
 
-The **MODES** tab in the side panel contains the modules: **CW**, **FT8**, **FT4**, **PSK31**, **RTTY**, **SSTV**, **FM 10 m**, **WINLINK**. **One module is active at a time** — switching another one on first switches the previous one off (the radio returns to its settings).
+The **MODES** tab in the side panel contains the modules: **CW**, **FT8**, **FT4**, **PSK31**, **RTTY**, **SSTV**, **FM 10 m**, **METEO**, **WINLINK**. **One module is active at a time** — switching another one on first switches the previous one off (the radio returns to its settings).
 
 ![MODES — FT8](zrzuty/en-bok-ft8.png)
 
@@ -1557,6 +1557,23 @@ Non-ASCII letters in the body are replaced with Latin ones (Winlink uses ISO-885
 FT8 and FT4 share one panel — the tab you select decides which module the **Enable module** button starts.
 
 **Not working? Check:** the same as FT8 (17.2.3). An empty list although there are signals: the radio must be on the FT4 frequency, not the FT8 one.
+
+### 17.8 METEO — weather maps and weather teletype (from the next version after 3.7.2)
+
+On shortwave, weather services send **weather maps turned into sound** (radiofax) and **forecasts by teletype**. The program turns them back into pictures and text. The module **only receives**, it never transmits. You need CAT (6.2) and audio switched on (7).
+
+1. MODES → **METEO** → click a frequency next to a station. The module starts and the radio tunes itself (it sits 1.9 kHz below the listed map frequency and 1.5 kHz below for teletype, which is correct).
+2. **Weather maps:** the picture is drawn line by line, 2 lines per second; a whole map usually takes several minutes or more. There are breaks between maps. A map received from the beginning aligns itself and **is saved automatically** as PNG; 📁 opens the maps folder.
+3. **⛶** shows the map in the whole window, Esc goes back.
+4. Joined in the middle and the map is shifted? Click **Left edge**, then the place on the map where it should begin. Vertical lines lean? Correct them with the **Slant** slider (the setting is remembered).
+5. **Save now** also saves a fragment of a map.
+6. **Weather teletype:** text appears as it arrives, for example wind and wave forecasts for shipping. **Clear** removes the text.
+7. A dimmed frequency = by its schedule the station is not using it now (UTC hours in the tooltip).
+8. **Disable module** — the radio returns to its previous frequency and mode.
+
+Some maps are sent sideways — that is not an error.
+
+**Not working? Check:** nothing is drawn or only noise — the station has a break or does not reach you, choose another frequency (lower in the morning and evening, higher by day); on the small waterfall a map lies between the 1500 and 2300 Hz marks; random letters in the text — the signal is too weak.
 
 ## 18. Contests and Cabrillo
 

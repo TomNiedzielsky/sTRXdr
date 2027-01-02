@@ -301,6 +301,7 @@ func (a *AudioRelay) FromHost(from *Client, b []byte, clients []*Client) {
 	sstvPush(pcm)
 	pskPush(pcm)
 	rttyPush(pcm)
+	wxPush(pcm)
 	for _, c := range clients {
 		if c == from || !c.WantAudio() {
 			continue

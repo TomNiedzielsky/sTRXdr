@@ -352,8 +352,8 @@ document.querySelectorAll("[title]").forEach(e=>{e.dataset.tip=e.title;e.removeA
  chat.addEventListener("click",e=>{const a=e.target.closest("abbr");if(!a)return;mx=e.clientX;my=e.clientY;cur=a.textContent;clearTimeout(tm);show(a)});}
 
 // ---------------- Panel boczny: CW/FT8 szerszy ----------------
-function sideWide(){document.body.classList.toggle("wide-side",["cw","ft8","ft4","sstv","psk31","rtty","js8"].includes(P.side))}
-const EMS=["cw","ft8","ft4","psk31","rtty","js8","sstv","fm","winlink"];
+function sideWide(){document.body.classList.toggle("wide-side",["cw","ft8","ft4","sstv","psk31","rtty","js8","wx"].includes(P.side))}
+const EMS=["cw","ft8","ft4","psk31","rtty","js8","sstv","fm","wx","winlink"];
 function emUI(){const em=EMS.includes(P.side);$("sideTabs").classList.toggle("em",em);if(em){P.emLast=P.side;$("emTab").dataset.v=P.side}else if(P.emLast)$("emTab").dataset.v=P.emLast;
   $("emTab").classList.toggle("on",em)}
 emUI();
@@ -868,7 +868,7 @@ const onMsg0=window.onMsg;
 window.onMsg=m=>{onMsg0&&onMsg0(m);
   switch(m.type){
     case "config":fillV1Cfg(m.config);fillSec(m.config);break;
-    case "mode":{const was=v1.active;setActive(m.active);if(m.active&&m.active!==was)showToast(lx(m.active==="cw"?"modeOnCw":m.active==="sstv"?"modeOnSstv":m.active==="fm"?"modeOnFm":"modeOnFt8").replace(m.active==="ft4"?/FT8(?!\s*conf)/:/^$/,"FT4"));else if(!m.active&&was)showToast(lx("modeOff"));if(isFT(m.active))send({cmd:"ft8State"});if(m.active==="fm"&&was!=="fm"&&window.fmWant&&window.fmApply){window.fmWant=false;setTimeout(window.fmApply,300)}break}
+    case "mode":{const was=v1.active;setActive(m.active);if(m.active&&m.active!==was)showToast(lx(m.active==="cw"?"modeOnCw":m.active==="sstv"?"modeOnSstv":m.active==="fm"?"modeOnFm":m.active==="wx"?"modeOnWx":"modeOnFt8").replace(m.active==="ft4"?/FT8(?!\s*conf)/:/^$/,"FT4"));else if(!m.active&&was)showToast(lx("modeOff"));if(isFT(m.active))send({cmd:"ft8State"});if(m.active==="fm"&&was!=="fm"&&window.fmWant&&window.fmApply){window.fmWant=false;setTimeout(window.fmApply,300)}break}
     case "cwRx":cwRx(m);break;
     case "cwSent":cwSent(m);break;
     case "toast":if(m.code==="ptt_err"||m.code==="cw_err")cwQStop();break;

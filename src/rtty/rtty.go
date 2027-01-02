@@ -119,6 +119,7 @@ func Modulate(text string, lowHz float64, fs int, usos, reverse bool) []float32 
 type Decoder struct {
 	fs       float64
 	lowHz    float64
+	shift    float64 // odstęp tonów (Hz)
 	Reverse  bool
 	USOS     bool
 	Squelch  float64 // próg jakości 0–1 (udział energii tonów w całym sygnale); 0 = wyłączony
@@ -137,10 +138,14 @@ type Decoder struct {
 	mpk, spk float64 // ATC: obwiednie tonów Mark i Space (zanik selektywny)
 }
 
-// NewDecoder: fs = częstotliwość próbkowania, lowHz = niższy ton (np. 2125 Hz).
-func NewDecoder(fs int, lowHz float64) *Decoder {
-	d := &Decoder{fs: float64(fs), spb: float64(fs) / Baud, USOS: true}
-	d.n = int(math.Round(3 * float64(fs) / Shift))
+// NewDecoder: krótkofalarskie RTTY; fs = częstotliwość próbkowania, lowHz = niższy ton (np. 2125 Hz).
+func NewDecoder(fs int, lowHz float64) *Decoder { return NewDecoderAs(fs, lowHz, Baud, Shift) }
+
+// NewDecoderAs: inna szybkość i odstęp tonów (dalekopis pogodowy DWD: 50 Bd, 450 Hz). Okno filtra = pełne okresy
+// różnicy tonów, ok. 0,8 bitu (dla 45,45 Bd / 170 Hz wychodzą 3 okresy).
+func NewDecoderAs(fs int, lowHz, baud, shift float64) *Decoder {
+	d := &Decoder{fs: float64(fs), spb: float64(fs) / baud, shift: shift, USOS: true}
+	d.n = int(math.Round(math.Max(1, math.Round(0.8*shift/baud)) * float64(fs) / shift))
 	d.ring = make([][5]float64, d.n)
 	d.SetFreq(lowHz)
 	return d
@@ -149,7 +154,7 @@ func NewDecoder(fs int, lowHz float64) *Decoder {
 // SetFreq: zmiana niższego tonu (klik na wodospadzie).
 func (d *Decoder) SetFreq(lowHz float64) {
 	d.lowHz = lowHz
-	d.w[0] = 2 * math.Pi * (lowHz + Shift) / d.fs
+	d.w[0] = 2 * math.Pi * (lowHz + d.shift) / d.fs
 	d.w[1] = 2 * math.Pi * lowHz / d.fs
 }
 

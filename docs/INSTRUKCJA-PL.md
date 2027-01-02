@@ -1334,7 +1334,7 @@ Tak wygląda dolny pasek od razu po instalacji i po aktualizacji. Wolisz dawny u
 
 ## 17. Moduły — zakładka EMISJE
 
-Zakładka **EMISJE** w panelu bocznym zawiera moduły: **CW**, **FT8**, **FT4**, **PSK31**, **RTTY**, **SSTV**, **FM 10 m**, **WINLINK**. Aktywny jest **jeden moduł naraz** — włączenie innego najpierw wyłącza poprzedni (radio wraca do swoich ustawień).
+Zakładka **EMISJE** w panelu bocznym zawiera moduły: **CW**, **FT8**, **FT4**, **PSK31**, **RTTY**, **SSTV**, **FM 10 m**, **METEO**, **WINLINK**. Aktywny jest **jeden moduł naraz** — włączenie innego najpierw wyłącza poprzedni (radio wraca do swoich ustawień).
 
 ![EMISJE — FT8](zrzuty/pl-bok-ft8.png)
 
@@ -1556,6 +1556,23 @@ Polskie litery w treści są zamieniane na łacińskie (Winlink używa ISO-8859-
 FT8 i FT4 korzystają z jednego panelu — zakładka, którą wybierzesz, decyduje, który moduł włącza przycisk **Włącz moduł**.
 
 **Nie działa? Sprawdź:** tak samo jak w FT8 (17.2.3). Pusta lista mimo sygnałów: radio musi stać na częstotliwości FT4, a nie FT8.
+
+### 17.8 METEO — mapy pogody i dalekopis pogodowy (od następnej wersji po 3.7.2)
+
+Na falach krótkich służby pogodowe nadają **mapy pogody zamienione na dźwięk** (radiofaks) i **prognozy dalekopisem**. Program sam zamienia je z powrotem na obraz i tekst. Moduł **tylko odbiera**, niczego nie nadaje. Potrzebny jest CAT (6.2) i włączone audio (7).
+
+1. EMISJE → **METEO** → kliknij częstotliwość przy stacji. Moduł się włączy, radio przestroi się samo (stoi 1,9 kHz niżej niż podana częstotliwość mapy, a 1,5 kHz niżej przy dalekopisie, tak ma być).
+2. **Mapy pogody:** obraz rysuje się linia po linii, 2 linie na sekundę, cała mapa trwa zwykle kilka–kilkanaście minut. Między mapami są przerwy. Mapa odbierana od początku ustawia się sama i **zapisuje się sama** jako PNG; 📁 otwiera folder z mapami.
+3. **⛶** pokazuje mapę na całym oknie, Esc wraca.
+4. Włączyłeś w środku mapy i jest przesunięta? Kliknij **Lewy brzeg**, a potem miejsce na mapie, gdzie powinna się zaczynać. Pionowe linie są skośne? Popraw suwakiem **Pochylenie** (ustawienie jest pamiętane).
+5. **Zapisz teraz** zapisuje także fragment mapy.
+6. **Dalekopis pogodowy:** tekst pojawia się na bieżąco, na przykład prognoza wiatru i fal dla żeglugi. **Wyczyść** kasuje tekst.
+7. Przyciemniona częstotliwość = według rozkładu stacja teraz na niej nie nadaje (godziny UTC w dymku).
+8. **Wyłącz moduł** — radio wraca na poprzednią częstotliwość i emisję.
+
+Niektóre mapy są nadawane bokiem — to nie błąd.
+
+**Nie działa? Sprawdź:** nic się nie rysuje albo sam szum — stacja ma przerwę albo nie dociera, wybierz inną częstotliwość (rano i wieczorem niższą, w dzień wyższą); na małym wodospadzie mapa leży między kreskami 1500 a 2300 Hz; w tekście przypadkowe litery — sygnał za słaby.
 
 ## 18. Zawody i Cabrillo
 

@@ -59,7 +59,7 @@ else{
     ["kmGA",[["mute",()=>f1("kmPgm",lx("mute")),click("#dMute")],["rnn",()=>f1("kmPgm","NR AI"),()=>toggleDsp("rnn")],["anf",()=>f1("kmPgm","ANF"),()=>toggleDsp("anf")],["nb",()=>f1("kmPgm","NB"),()=>toggleDsp("nb")],
       ["rec",()=>lx("kmRec"),click("#recBtn")],["trans",()=>lx("kmTR"),click("#trOpen")],["log",()=>lx("kmLog"),()=>$("lgCall").focus()]]],
     ["kmGE",[["lv+",()=>f1("kmMore",lx("digLv")),dig("lv",5),1],["lv-",()=>f1("kmLess",lx("digLv")),dig("lv",-5),1],["alcA",()=>lx("kmAuto"),dig("auto")],["alc+",()=>f1("kmMore",lx("digMax")),dig("max",5),1],["alc-",()=>f1("kmLess",lx("digMax")),dig("max",-5),1]]],
-    ["kmGO",[["cw","cwOn"],["ft8","ft8On"],["ft4","ft8On"],["psk31","pskOn"],["rtty","rttyOn"],["sstv","sstvOn"],["fm","fmOn"]].map(([m,b])=>["o"+m,()=>f1("kmMod",m==="fm"?"FM 10 m":m.toUpperCase()),mod(m,b)])],
+    ["kmGO",[["cw","cwOn"],["ft8","ft8On"],["ft4","ft8On"],["psk31","pskOn"],["rtty","rttyOn"],["sstv","sstvOn"],["fm","fmOn"],["wx","mtOn"]].map(([m,b])=>["o"+m,()=>f1("kmMod",m==="fm"?"FM 10 m":m==="wx"?"METEO":m.toUpperCase()),mod(m,b)])],
     ["kmGT",["dx","pskr","audio","tx","qmb","log"].map(t=>["t"+t,()=>f1("kmTab",t.toUpperCase()),click(`#sideTabs>[data-v="${t}"]`)])]];
   if(MODV)GROUPS.splice(5); // odczepione okno: bez zakładek, modułów i poziomu emisji cyfrowych (są w głównym)
   const ALL=GROUPS.flatMap(g=>g[1]),IDS=ALL.map(a=>a[0]),act=id=>ALL.find(a=>a[0]===id);let want="";

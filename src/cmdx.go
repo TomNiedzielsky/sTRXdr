@@ -96,6 +96,9 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 	if strings.HasPrefix(m.Cmd, "rtty") {
 		return handleRTTY(c, m.Cmd, raw)
 	}
+	if strings.HasPrefix(m.Cmd, "wx") {
+		return handleWX(c, m.Cmd, raw)
+	}
 	if strings.HasPrefix(m.Cmd, "cwChat") {
 		return handleCwChat(c, m.Cmd, raw)
 	}
@@ -331,7 +334,7 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 		_ = os.MkdirAll(logiDir(), 0o755)
 		openFolder(logiDir())
 	case "modeEnter":
-		if m.Value != "cw" && !isFTMode(m.Value) && m.Value != "sstv" && m.Value != "psk31" && m.Value != "rtty" && m.Value != "fm" {
+		if m.Value != "cw" && !isFTMode(m.Value) && m.Value != "sstv" && m.Value != "psk31" && m.Value != "rtty" && m.Value != "fm" && m.Value != "wx" {
 			return true
 		}
 		go func() {
@@ -878,6 +881,7 @@ func registerHTTPX(mux *http.ServeMux) {
 		w.Write(body)
 	})
 	mux.HandleFunc("/api/sstv/", handleSSTVFile)
+	mux.HandleFunc("/api/wx/now.png", handleWXNow)
 	mux.HandleFunc("/api/cw-abbr", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		b, _ := webFS.ReadFile("web/cw-skroty.json")

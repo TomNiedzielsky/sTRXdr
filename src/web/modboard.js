@@ -7,7 +7,7 @@
 // przechodzi przez allowLeaveModule (jeden moduł emisji naraz). Decyzja Tomka 18.12: nic samo – zakładka trafia na
 // tablicę tylko po kliknięciu jej przycisku (bez zapamiętywania układu).
 const BOARD_TABS=["audio","dx","pskr","tx","em","qmb","log"]; // 3.2.0: AUDIO zawsze pierwsza (prośba Tomka 19.12), PSK Reporter obok DX
-const BOARD_EMS=["cw","ft8","ft4","psk31","rtty","sstv","fm","winlink"]; // moduły emisji z własnym panelem (jak #emTabs)
+const BOARD_EMS=["cw","ft8","ft4","psk31","rtty","sstv","fm","wx","winlink"]; // moduły emisji z własnym panelem (jak #emTabs)
 function boardNext(list,m){const l=list.includes(m)?list.filter(x=>x!==m):list.concat(m);return l.includes("audio")?["audio"].concat(l.filter(x=>x!=="audio")):l} // dodaj / zabierz (kolejność kolumn = kolejność kliknięć, AUDIO zawsze pierwsza)
 function boardPane(m,emLast){return m==="em"?(BOARD_EMS.includes(emLast)?emLast:"cw"):m} // „em” = panel bieżącego modułu emisji
 // czy panel zakładki jest widoczny: wybrany w prawym panelu albo leży na tablicy (odświeżanie co sekundę itp.)

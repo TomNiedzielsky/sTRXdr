@@ -64,7 +64,7 @@ func holdDigitalPL0() bool {
 // digitalMode: moduły cyfrowe (DATA-U, PROC LEVEL 1 = PL001 przez cały czas pracy modułu).
 func digitalMode(mode string) bool {
 	switch mode {
-	case "ft8", "ft4", "sstv", "psk31", "rtty", "winlink":
+	case "ft8", "ft4", "sstv", "psk31", "rtty", "winlink", "wx":
 		return true
 	}
 	return false
@@ -99,7 +99,7 @@ func modeConf(mode string) map[string]string {
 		if len(m) == 0 {
 			m = defaultSSTVConf()
 		}
-	case "psk31", "rtty": // 2.2.0: RTTY (AFSK) – te same ustawienia radia co PSK31 (DATA-U, modulacja z USB, 3000 Hz)
+	case "psk31", "rtty", "wx": // 2.2.0: RTTY (AFSK) – te same ustawienia radia co PSK31 (DATA-U, modulacja z USB, 3000 Hz)
 		m = c.Modes.PSKConf
 		if len(m) == 0 {
 			m = defaultPSKConf()
@@ -117,7 +117,7 @@ func modeConf(mode string) map[string]string {
 			out["PL"] = digitalPL
 		}
 	}
-	if (mode == "psk31" || mode == "rtty" || mode == "sstv") && !isCIV(curDriver()) { // 2.2.0: także FTDX101D (SH0018 = 3000 Hz PSK, DATA SHIFT = EX010405) // 2.0.4 (tylko FT-710 – numery EX/SH z instrukcji FT-710): pełne pasmo DATA-U (3000 Hz) wokół DATA SHIFT 1500 Hz – sygnał PSK z całego wodospadu dochodzi do dekodera
+	if (mode == "psk31" || mode == "rtty" || mode == "sstv" || mode == "wx") && !isCIV(curDriver()) { // 2.2.0: także FTDX101D (SH0018 = 3000 Hz PSK, DATA SHIFT = EX010405) // 2.0.4 (tylko FT-710 – numery EX/SH z instrukcji FT-710): pełne pasmo DATA-U (3000 Hz) wokół DATA SHIFT 1500 Hz – sygnał PSK z całego wodospadu dochodzi do dekodera
 		for k, v := range pskPassband() {
 			if _, ok := out[k]; !ok {
 				out[k] = v
@@ -222,7 +222,7 @@ func planOnEnter(mode string) bool {
 	switch mode {
 	case "cw":
 		return getConfig().CW.PlanQRG
-	case "fm", "winlink", "rtty": // RTTY: bez QSY (aktywność RTTY rozrzucona – stroi operator); Winlink: częstotliwość ustawia Pat (bramka RMS) przez most rigctld
+	case "fm", "winlink", "rtty", "wx": // wx: stroi lista stacji w zakładce; RTTY: bez QSY (aktywność RTTY rozrzucona – stroi operator); Winlink: częstotliwość ustawia Pat (bramka RMS) przez most rigctld
 		return false
 	}
 	return true
@@ -368,6 +368,9 @@ func ModeEnter(mode string) error {
 	if mode == "rtty" {
 		rttyRxStart()
 	}
+	if mode == "wx" {
+		wxStart()
+	}
 	return nil
 }
 
@@ -400,7 +403,7 @@ func exitFA(saved map[string]string, now uint32) map[string]string {
 // exitSaved: ustawienia do przywrócenia przy wyjściu z modułu. FM 10 m zawsze zmienia QRG (operator ustawia przemiennik),
 // więc FA sprzed modułu wraca zawsze; pozostałe moduły – jak exitFA (QRG wraca tylko po QSY z bandplanu).
 func exitSaved(mode string, saved map[string]string, now uint32) map[string]string {
-	if mode != "fm" {
+	if mode != "fm" && mode != "wx" { // wx: stacje pogodowe leżą poza pasmami amatorskimi – zawsze powrót
 		out := exitFA(saved, now)
 		if _, back := out["FA"]; !back { // radio zostaje tam, gdzie stoi – wstęga SSB ma pasować do tego pasma
 			out["MD0"] = ssbForBand(out["MD0"], saved["FA"], now)
@@ -490,6 +493,9 @@ func modeExitLocked() {
 	if c.Modes.Active == "rtty" {
 		rttyTxStop("wyjście z trybu RTTY")
 		rttyRxStop()
+	}
+	if c.Modes.Active == "wx" {
+		wxStop()
 	}
 	if c.Modes.Active == "winlink" {
 		wlHalt("wyjście z trybu Winlink") // Pat i ardopcf zatrzymane, PTT puszczone – przed przywróceniem radia

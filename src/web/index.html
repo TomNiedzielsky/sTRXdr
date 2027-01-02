@@ -116,7 +116,7 @@
 </main>
 <div id="sideH" class="sideH"></div>
 <aside id="side">
-  <div class="tabs" id="sideTabs"><button data-v="dx">DX</button><button data-v="pskr" data-ti="pkrTab">PSKR</button><button data-v="audio">AUDIO</button><button data-v="tx">TX</button><button data-v="cw" id="emTab" data-i="emTab">EMISJE</button><button data-v="qmb">QMB</button><button data-v="log">LOG</button><div class="subtabs" id="emTabs"><button data-v="cw">CW</button><button data-v="ft8">FT8</button><button data-v="ft4">FT4</button><button data-v="psk31">PSK31</button><button data-v="rtty">RTTY</button><button data-v="sstv">SSTV</button><button data-v="fm">FM 10 m</button><button data-v="winlink">WINLINK</button></div></div>
+  <div class="tabs" id="sideTabs"><button data-v="dx">DX</button><button data-v="pskr" data-ti="pkrTab">PSKR</button><button data-v="audio">AUDIO</button><button data-v="tx">TX</button><button data-v="cw" id="emTab" data-i="emTab">EMISJE</button><button data-v="qmb">QMB</button><button data-v="log">LOG</button><div class="subtabs" id="emTabs"><button data-v="cw">CW</button><button data-v="ft8">FT8</button><button data-v="ft4">FT4</button><button data-v="psk31">PSK31</button><button data-v="rtty">RTTY</button><button data-v="sstv">SSTV</button><button data-v="fm">FM 10 m</button><button data-v="wx">METEO</button><button data-v="winlink">WINLINK</button></div></div>
   <!-- 3.2.0: PSK Reporter / RBN – kto mnie słyszy (pskr.js) -->
   <div class="pane" id="pane-pskr">
     <div class="mhd"><b>PSK Reporter · RBN</b><span class="sp"></span><button class="btn sm tog" id="pkrOn" data-i="pkrOn">Włącz</button><button class="btn sm" id="pkrMap" data-ti="pkrMapT">🗺 <span data-i="dxMapB">Mapa</span> <b class="mono" id="pkrMapN"></b></button></div>
@@ -300,6 +300,18 @@
     <div class="cwchat mono" id="rttyChat"></div>
     <div class="arow"><input id="rttyDx" class="mono cwdx" size="8" placeholder="Znak" data-ph="dxCallPh" autocomplete="off" spellcheck="false"><span class="macros" id="rttyMacros"></span><span class="sp"></span><button class="btn sm" id="rttyLog" data-i="rttyLog" data-ti="rttyLogT">Do logu</button></div>
     <div class="arow"><input id="rttyIn" class="mono cwin" autocomplete="off" spellcheck="false" placeholder="tekst → Enter = nadaj" data-ph="cwSendHint"><button class="btn warn" id="rttySend" data-i="cwSendL">NADAJ ⏎</button><button class="btn" id="rttyStop" data-i="halt">Stop TX</button></div>
+  </div>
+  <!-- METEO: mapy pogody i dalekopis pogodowy, tylko odbiór (meteo.js, wxx.go) -->
+  <div class="pane" id="pane-wx">
+    <div class="mhd"><b>METEO</b><span class="mini mono" id="mtSt"></span><span class="sp"></span><button class="btn sm tog" id="mtOn" data-i="modOn">Włącz moduł</button></div>
+    <div id="mtList"></div>
+    <canvas id="mtWf" height="60"></canvas>
+    <div id="mtFaxBox">
+      <div class="arow mini"><button class="btn sm tog" id="mtEdge" data-i="mtEdge" data-ti="mtEdgeT">Lewy brzeg</button><span data-i="mtSl" data-ti="mtSlT">Pochylenie</span><input id="mtSl" type="range" min="-1" max="1" step="0.01" data-ti="mtSlT"><b class="mono" id="mtSlV"></b><span class="sp"></span><button class="btn sm" id="mtSave" data-i="mtSave" data-ti="mtSaveT">Zapisz teraz</button><button class="btn sm" id="mtFold" data-ti="mtFold">📁</button><button class="btn sm tog" id="mtBig" data-ti="mtBig">⛶</button></div>
+      <div id="mtView"><div id="mtMap"><canvas id="mtCv"></canvas></div></div>
+    </div>
+    <pre class="mono" id="mtTxt" hidden></pre>
+    <div class="arow mini"><span data-i="mtHint">Na falach krótkich</span><span class="sp"></span><button class="btn sm" id="mtClr" data-i="mtClr">Wyczyść</button></div>
   </div>
   <!-- Winlink (2.2.0): Pat + ardopcf pobierane na żądanie -->
   <div class="pane" id="pane-winlink">
@@ -787,6 +799,7 @@
 <script src="lkfill.js"></script>
 <script src="psk.js"></script>
 <script src="rtty.js"></script>
+<script src="meteo.js"></script>
 <script src="prob.js"></script>
 <script src="v210.js"></script>
 <script src="look.js"></script>
