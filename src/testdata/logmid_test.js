@@ -32,7 +32,7 @@ assert.strictEqual(bar.tree(),before);assert(!box.checked&&!cls.has("logmid"));a
 for(let i=0;i<2;i++){
   box.checked=true;box.onchange();assert(P.logMid&&cls.has("logmid"));
   assert.strictEqual(bar.tree(),"logbar(logMini,main(row(btns),lgA(label(lgCall),label(lgRs),label(lgRr),label(lgEs),label(lgEr),lgAdd,lgClr),"+
-    "lgB(label(lgName),label(lgQth),label(lgNote),label(ctSel),lgQrz,lgSpot,lgExp),dup(lgDupSeg,lgDupe,lkInfo,rotBox)),dock)");
+    "lgB(label(lgName),label(lgQth),label(lgNote),label(ctSel),lgQrz,lgSpot),dup(lgDupSeg,lgDupe,lkInfo,rotBox,lgExp)),dock)");
   assert.strictEqual(space(),"true|lgEr");
   win.applyThemeMix(); // ponowne wczytanie ustawień nic nie przestawia
   P.logMid=false;win.applyThemeMix();assert.strictEqual(bar.tree(),before);assert(!box.checked&&!cls.has("logmid"));

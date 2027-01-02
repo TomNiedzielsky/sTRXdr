@@ -92,7 +92,7 @@ aside{width:var(--sidew,340px)}
 /* „Pokaż pola logu na środku” (logmid.js): lista łączności (cała wolna szerokość) | pola (tyle, ile potrzebują) | głośność RX | PTT */
 body.logmid .logbar{grid-template-columns:minmax(0,1fr) max-content auto auto}body.logmid.w1100 .logbar{grid-template-columns:1fr}
 body.logmid .lgrow{display:none}.lgA,.lgB,body.logmid .lgdupw{display:flex;gap:6px;align-items:flex-end}body.logmid .lgdupw{align-items:center}
-.lgA label,.lgB label{display:flex;flex-direction:column;gap:1px}.lgB #ctSel{width:200px}body.logmid .lgdupw .lkinfo{flex:1 1 0;width:0;min-width:110px;max-height:2.6em;overflow:hidden}
+.lgA label,.lgB label{display:flex;flex-direction:column;gap:1px}.lgB #ctSel{width:200px}body.logmid #lgExp{margin-left:auto}body.logmid .lgdupw .lkinfo{flex:1 1 0;width:0;min-width:110px;max-height:2.6em;overflow:hidden}
 body.logmid .logbar{position:relative}body.logmid .logmini{scrollbar-width:thin;scrollbar-color:var(--line) transparent;max-height:none;height:0;min-height:100%;overflow:hidden auto;align-content:start;grid-template-columns:repeat(6,max-content) minmax(0,1fr);border-right:1px solid var(--line);padding-right:6px}
 body.logmid.w1600 .logmini{gap:0 4px;letter-spacing:-.4px;padding-right:2px}
 body.logmid .logmini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
