@@ -1268,14 +1268,14 @@ Gdy hasło, klucz albo certyfikat są złe, program przestaje wysyłać sam. Pop
 
 Tak wygląda dolny pasek od razu po instalacji i po aktualizacji. Wolisz dawny układ? Odznacz ⚙ Ustawienia → **Wygląd** → **Pokaż pola logu na środku**.
 
-- **Po lewej:** ostatnie łączności na całą wysokość paska. Godzina jest w UTC; po najechaniu na nią myszą widać też datę.
+- **Po lewej:** ostatnie łączności na całą wysokość paska. Godzina jest w UTC; po najechaniu na nią myszą widać też datę. Kółkiem myszy przewiniesz listę przez cały log.
 - **Na środku, pierwszy wiersz:** Znak, RST S, RST R, Nr S, Nr R, **Zapisz QSO** i **Wyczyść** — wszystko, czego używasz przy każdej łączności.
 - **Drugi wiersz:** imię, QTH, komentarz, zawody, **QRZ**, **Spot** i **Eksport**.
 - Głośność RX, czarna skrzynka i PTT zostają po prawej.
 
 **Zawody bez myszy:** wpisz znak → **spacja** (kursor przechodzi do **Nr R**) → wpisz odebrany numer → **Enter** zapisuje łączność, a kursor wraca do pola Znak. Klawisz **Esc** czyści pola. **Tab** przechodzi po polach w tej samej kolejności, co na ekranie.
 
-**Nie działa? Sprawdź:** spacja nie przenosi kursora — opcja musi być włączona, a kursor stać w polu Znak; lista łączności jest ucięta — na małym ekranie mieści się mniej, całość jest w zakładce **LOG**.
+**Nie działa? Sprawdź:** spacja nie przenosi kursora — opcja musi być włączona, a kursor stać w polu Znak; lista łączności jest ucięta — na małym ekranie mieści się mniej, przewiń ją kółkiem; całość jest też w zakładce **LOG**.
 
 ---
 

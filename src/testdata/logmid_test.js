@@ -31,8 +31,8 @@ const key=find(bar,"lgCall").on.keydown,space=()=>{let stop=false;focus="";key({
 assert.strictEqual(bar.tree(),before);assert(!box.checked&&!cls.has("logmid"));assert.strictEqual(space(),"false|");
 for(let i=0;i<2;i++){
   box.checked=true;box.onchange();assert(P.logMid&&cls.has("logmid"));
-  assert.strictEqual(bar.tree(),"logbar(logMini,main(row(btns),lgA(lkInfo,label(lgCall),label(lgRs),label(lgRr),label(lgEs),label(lgEr),lgAdd,lgClr),"+
-    "lgB(label(lgName),label(lgQth),label(lgNote),label(ctSel),lgQrz,lgSpot,lgExp),dup(lgDupSeg,lgDupe,rotBox)),dock)");
+  assert.strictEqual(bar.tree(),"logbar(logMini,main(row(btns),lgA(label(lgCall),label(lgRs),label(lgRr),label(lgEs),label(lgEr),lgAdd,lgClr),"+
+    "lgB(label(lgName),label(lgQth),label(lgNote),label(ctSel),lgQrz,lgSpot,lgExp),dup(lgDupSeg,lgDupe,lkInfo,rotBox)),dock)");
   assert.strictEqual(space(),"true|lgEr");
   win.applyThemeMix(); // ponowne wczytanie ustawień nic nie przestawia
   P.logMid=false;win.applyThemeMix();assert.strictEqual(bar.tree(),before);assert(!box.checked&&!cls.has("logmid"));

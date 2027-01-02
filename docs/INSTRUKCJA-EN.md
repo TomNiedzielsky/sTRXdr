@@ -1269,14 +1269,14 @@ A **locator** is a short way to write a place on the Earth, e.g. `JO90MT`. From 
 
 This is how the bottom bar looks right after installing or updating. Prefer the old layout? Untick ⚙ Settings → **Appearance** → **Show log fields in the centre**.
 
-- **On the left:** recent contacts over the full height of the bar. The time is UTC; point the mouse at it to see the date too.
+- **On the left:** recent contacts over the full height of the bar. The time is UTC; point the mouse at it to see the date too. Scroll the list with the mouse wheel through the whole log.
 - **In the middle, first row:** Call, RST S, RST R, serial sent, serial received, **Log QSO** and **Clear** — everything you use for every contact.
 - **Second row:** name, QTH, note, contest, **QRZ**, **Spot** and **Export**.
 - RX volume, the black box and PTT stay on the right.
 
 **Contesting without the mouse:** type the call → **space** (the cursor moves to the **received serial**) → type the number you received → **Enter** logs the contact and the cursor returns to the Call field. **Esc** clears the fields. **Tab** moves through the fields in the same order as on the screen.
 
-**Not working? Check:** space does not move the cursor — the option must be on and the cursor must be in the Call field; the contact list is cut off — a small screen shows less, the full list is in the **LOG** tab.
+**Not working? Check:** space does not move the cursor — the option must be on and the cursor must be in the Call field; the contact list is cut off — a small screen shows less, scroll it with the wheel; the full list is also in the **LOG** tab.
 
 ---
 

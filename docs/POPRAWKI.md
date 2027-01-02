@@ -37,6 +37,8 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 ## Po 3.7.2 (w kodzie i w testowej 3.7.3, publicznie niewydane)
 
 - Zakładka EMISJE → METEO: mapy pogody (radiofaks) i dalekopis pogodowy DWD, stacje z częstotliwościami do wyboru, tylko odbiór, mapy zapisują się same (Tomek 2.01.2027). Dekodery sprawdzone na nagraniu z FT-710 Tomka, zakładka na udawanym radiu; na żywo niesprawdzone
+- Pola logu: Znak przy lewej krawędzi nad Imieniem, pola zajmują tylko tyle, ile trzeba, reszta szerokości dla listy łączności, dane stacji obok duplikatów (Tomek 2.01.2027); NIE ma tego w testowej 3.7.3
+- Lista łączności przy polach logu przewija się kółkiem przez cały log (Tomek 2.01.2027); NIE ma tego w testowej 3.7.3
 - LSB na 20 m i USB na 40 m po kliknięciu pasma (Tomek 2.01.2027, FT-710): wstęga idzie za pasmem przy przeskoku częstotliwością, pamięci QMB i wyjście z modułów nie psują pamięci pasma w radiu, przycisk pasma prostuje stary zły zapis. Sprawdzone na udawanym radiu, na prawdziwym nie
 - Polskie i inne litery w logu z QRZ Logbook („Chynów” pokazany jako „ChynÃ�”, zgłoszenie Tomka 1.01.2027): odczyt, naprawa logu przy starcie i uzupełnienie uciętych nazw z QRZ. Na prawdziwym koncie QRZ niesprawdzone
 - Statystyki: ile razy sprawdzono i zainstalowano wersję z poprawkami
