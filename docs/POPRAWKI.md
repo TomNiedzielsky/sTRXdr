@@ -34,13 +34,13 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 **D. Bez zmian w kodzie, czekamy na odpowiedź**
 - Nic (Jeff 31.12: „All good now” – sprzężenie i godzina w logu)
 
-## Po 3.7.2 (w kodzie i w testowej 3.7.3, publicznie niewydane)
+## Po 3.7.2 (w kodzie i w testowych 3.7.3 i 3.7.4, publicznie niewydane)
 
 - Zakładka EMISJE → METEO: mapy pogody (radiofaks) i dalekopis pogodowy DWD, stacje z częstotliwościami do wyboru, tylko odbiór, mapy zapisują się same (Tomek 2.01.2027). Dekodery sprawdzone na nagraniu z FT-710 Tomka, zakładka na udawanym radiu; na żywo niesprawdzone
-- SWR sweep: zjechanie kursorem z przycisku już nie przerywa, szybkie ponowne naciśnięcie rusza zamiast być odrzucone, powód końca jest w dzienniku (Tomek 2.01.2027; możliwa też uszkodzona myszka). NIE ma tego w testowej 3.7.3
-- SWR sweep przerwany i od razu powtórzony zostawiał radio na 5 W (dziennik Tomka 1.01.2027, 23:30:42, wcześniejsze wersje też); METEO nie rusza już mocy. NIE ma tego w testowej 3.7.3
-- Pola logu: Znak przy lewej krawędzi nad Imieniem, pola zajmują tylko tyle, ile trzeba, reszta szerokości dla listy łączności, dane stacji obok duplikatów (Tomek 2.01.2027); NIE ma tego w testowej 3.7.3
-- Lista łączności przy polach logu przewija się kółkiem przez cały log (Tomek 2.01.2027); NIE ma tego w testowej 3.7.3
+- SWR sweep: zjechanie kursorem z przycisku już nie przerywa, szybkie ponowne naciśnięcie rusza zamiast być odrzucone, powód końca jest w dzienniku (Tomek 2.01.2027; możliwa też uszkodzona myszka). od testowej 3.7.4
+- SWR sweep przerwany i od razu powtórzony zostawiał radio na 5 W (dziennik Tomka 1.01.2027, 23:30:42, wcześniejsze wersje też); METEO nie rusza już mocy. od testowej 3.7.4
+- Pola logu: Znak przy lewej krawędzi nad Imieniem, pola zajmują tylko tyle, ile trzeba, reszta szerokości dla listy łączności, dane stacji obok duplikatów (Tomek 2.01.2027); od testowej 3.7.4
+- Lista łączności przy polach logu przewija się kółkiem przez cały log (Tomek 2.01.2027); od testowej 3.7.4
 - LSB na 20 m i USB na 40 m po kliknięciu pasma (Tomek 2.01.2027, FT-710): wstęga idzie za pasmem przy przeskoku częstotliwością, pamięci QMB i wyjście z modułów nie psują pamięci pasma w radiu, przycisk pasma prostuje stary zły zapis. Sprawdzone na udawanym radiu, na prawdziwym nie
 - Polskie i inne litery w logu z QRZ Logbook („Chynów” pokazany jako „ChynÃ�”, zgłoszenie Tomka 1.01.2027): odczyt, naprawa logu przy starcie i uzupełnienie uciętych nazw z QRZ. Na prawdziwym koncie QRZ niesprawdzone
 - Statystyki: ile razy sprawdzono i zainstalowano wersję z poprawkami
@@ -76,6 +76,7 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 | 3.7.1 | 1.01.2027 | Windows | Leszek (FT-991A), Bogdan SP7GRV (IC-7300), Tomek (FT-710) | AUTO przy ALC nie ścisza poniżej potrzeby; wszystko z listy „Po 3.7.0” (Kula LOG, karta QSL, LoTW/eQSL/Club Log, baza lokatorów, burza, skróty) | czekamy | – |
 | 3.7.2 | 1.01.2027 | Windows, Linux, macOS | Leszek (FT-991A), Bogdan SP7GRV (IC-7300), Scott Zimmerman (HRD) | wszystko z 3.7.1 + port dla Ham Radio Deluxe Logbook | czekamy | – |
 | 3.7.3 | 2.01.2027 | Windows | Tomek (FT-710) | zakładka METEO + wszystko z listy „Po 3.7.2” | czekamy | – |
+| 3.7.4 | 2.01.2027 | Windows | Tomek (FT-710) | 3.7.3 + szerszy, przewijany log i Znak nad Imieniem, SWR sweep (przerywanie, 5 W), METEO bez zmiany mocy | czekamy | – |
 
 Wszystko powyżej do 3.6.6 i poprawki zrobione po 3.6.6 weszły do 3.7.0 (wydana publicznie 1.01.2027).
 3.6.2–3.6.6 rozdane przez Dysk Google, przed przyciskiem w programie.

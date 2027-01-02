@@ -3,7 +3,7 @@
 // v = wersja publiczna (X.Y albo X.Y.Z), której dotyczą punkty; n = krótkie punkty (tyle samo w każdym języku); h = nagłówek ({v} = numer), c = zachęta do napisania.
 // Pilnuje tego testdata/thanks_test.js (wersja z main.go, komplet języków).
 "use strict";
-window.NEWS={v:"3.7.3",mail:"sq9tn.cq@gmail.com",t:{
+window.NEWS={v:"3.7.4",mail:"sq9tn.cq@gmail.com",t:{
 pl:{h:"Co nowego w sTRXdr {v}",c:"Chcesz, żeby pojawiła się jakaś funkcja, albo masz problem z konfiguracją programu? Napisz do mnie:",n:[
 "Mapy pogody i dalekopis: EMISJE → METEO",
 "Kula LOG: Twoje łączności na Ziemi i film",
