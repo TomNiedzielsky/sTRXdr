@@ -72,6 +72,7 @@ const X=()=>(rig&&rig.x)||{};
 const digitalPL0=()=>/^(ft8|ft4|psk31|rtty|sstv|winlink)$/.test((window.v1&&v1.active)||(serverCfg&&serverCfg.modes&&serverCfg.modes.active)||"");
 const catSet=v=>{if(!canTune()){showToast(L().cat_needed,true);return false}
   if(digitalPL0()&&/^PL/i.test(String(v))&&!/^PL;/.test(String(v))&&!/^PL001;/i.test(String(v)))v="PL001;";
+  if(/^SS0[56]\d/.test(v))fixFree(fixSt,performance.now()); // txfix.js: własna zmiana widoku nie czeka
   send({cmd:"cat",value:v});return true};
 const tgl=(id,on)=>{const e=$(id);if(e)e.classList.toggle("on",!!on)};
 const segOn=(id,v)=>{const e=$(id);if(e)e.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===String(v)))};

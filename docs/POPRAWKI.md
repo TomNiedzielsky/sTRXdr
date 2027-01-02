@@ -10,7 +10,7 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 - Przed wydaniem publicznym przejść tabelę: co niepotwierdzone. Po wydaniu wpisać „weszło do”.
 
 ## Teraz do pobrania w wydaniu `fixes`
-**3.7.2** (Windows, Linux, macOS; Android i Wear OS bez zmian, 3.7.0). Pierwsza wersja rozdawana przyciskiem w programie.
+**3.7.5** (Windows, Linux, macOS; Android i Wear OS bez zmian, 3.7.0). Pierwsza wersja rozdawana przyciskiem w programie.
 
 ## Co mamy teraz (stan 31.12.2026, wszystko od 3.6.1) – aktualizować przy każdej poprawce
 **A. Jest w 3.6.6 i ktoś potwierdził na swoim sprzęcie**
@@ -37,6 +37,7 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 ## Po 3.7.5 (w kodzie, publicznie niewydane)
 
 - Makra CW: Shift+klik zmienia także nazwę przycisku, nie tylko tekst (życzenie Jerzego SP7ISV, Tomek 2.01.2027). 12 pól czeka na odpowiedź Jerzego
+- Widmo w FIX spóźniało się o sekundę po zmianie SPAN, kliknięciu spotu i przełączeniu CENTER/FIX (Tomek 2.01.2027, FT-710; błąd od 3.7.0, `txfix.js`). Zmierzone na radiu Tomka: dane przychodzą po ok. 0,09 s, czekało okno
 - Lista łączności na dole okna: przed godziną także data (02/01/27, w USA 01/02/27), lista szersza, bo „Eksport” przeszedł pod QRZ i Spot (Tomek 2.01.2027)
 
 ## Po 3.7.2 (w testowych 3.7.3 i 3.7.4, dla wszystkich od 3.7.5)
