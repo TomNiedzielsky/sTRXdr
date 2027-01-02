@@ -209,19 +209,41 @@ func TestSweepAgainKeepsUserPower(t *testing.T) {
 	defer func() { swrPrev = old }()
 	now := time.Now()
 	swrPrev.end = time.Time{}
-	if p, md := swrOrig(100, "1", now); p != 100 || md != "1" {
-		t.Fatal(p, md)
+	if f, p, md := swrOrig(3716000, 100, "1", now); f != 3716000 || p != 100 || md != "1" {
+		t.Fatal(f, p, md)
 	}
 	for i := 0; i < 3; i++ { // kilka razy pod rząd
 		swrPrev.end = now
 		now = now.Add(600 * time.Millisecond)
-		if p, md := swrOrig(swrSweepW, swrSweepMD, now); p != 100 || md != "1" {
-			t.Fatalf("po ponownym sweepie wróciłoby %d W, emisja %s", p, md)
+		if f, p, md := swrOrig(3530000, swrSweepW, swrSweepMD, now); f != 3716000 || p != 100 || md != "1" {
+			t.Fatalf("po ponownym sweepie wróciłoby %d Hz, %d W, emisja %s", f, p, md)
 		}
 	}
 	swrPrev.end = now
-	if p, md := swrOrig(swrSweepW, swrSweepMD, now.Add(time.Minute)); p != swrSweepW || md != swrSweepMD { // ktoś naprawdę pracuje 5 W w FM
-		t.Fatal(p, md)
+	if f, p, md := swrOrig(29600000, swrSweepW, swrSweepMD, now.Add(time.Minute)); f != 29600000 || p != swrSweepW || md != swrSweepMD { // ktoś naprawdę pracuje 5 W w FM
+		t.Fatal(f, p, md)
+	}
+}
+
+// Szybkie ponowne naciśnięcie: poprzedni sweep kończy się na pewno, a nowy czeka, aż radio wróci, i rusza; puszczenie w trakcie czekania = nic.
+func TestSweepQuickPress(t *testing.T) {
+	defer func() { swrRun, swrEnd, swrBeat = false, false, time.Time{} }()
+	SWRBeat()
+	if !swrBegin(time.Second) || !swrHeld() {
+		t.Fatal("pierwszy sweep nie ruszył")
+	}
+	SWRStop()
+	SWRBeat() // nowe naciśnięcie, zanim stary sweep zauważył puszczenie
+	if swrHeld() {
+		t.Fatal("stary sweep trwa dalej po puszczeniu przycisku")
+	}
+	go func() { time.Sleep(150 * time.Millisecond); swrMu.Lock(); swrRun = false; swrMu.Unlock() }() // stary przywrócił radio
+	if !swrBegin(time.Second) || !swrHeld() {
+		t.Fatal("ponowne naciśnięcie odrzucone")
+	}
+	go func() { time.Sleep(60 * time.Millisecond); SWRStop() }()
+	if swrBegin(time.Second) {
+		t.Fatal("sweep ruszył po puszczeniu przycisku")
 	}
 }
 

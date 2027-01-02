@@ -721,11 +721,12 @@ $("sideTabs").addEventListener("click",()=>setTimeout(()=>{if(P.side==="tx"){ren
 
 // ---------------- SWR sweep (1.1.0: cały zakres pasma, tylko przy trzymaniu, z potwierdzeniem; 2.2.0 E5: 5 W FM, jedno TX, 41 punktów) ----------------
 let swrPts=[],swrBeatT=0,swrOk=false,swrBand=null,swrN=0;
-async function swrDown(e){e.preventDefault();if(!(serverCfg&&serverCfg.tx&&serverCfg.tx.enabled)){showToast(lx("noTx"),true);return}
+async function swrDown(e){e.preventDefault();try{$("swrBtn").setPointerCapture(e.pointerId)}catch(_){} // zjechanie kursorem z przycisku nie przerywa – kończy dopiero puszczenie (Tomek 2.01.2027)
+  if(!(serverCfg&&serverCfg.tx&&serverCfg.tx.enabled)){showToast(lx("noTx"),true);return}
   if(!swrOk){if(!await confirmBox(lx("cfSwrT"),lx("cfSwrD")))return;swrOk=true;return}
   swrPts=[];swrBand=null;swrN=0;drawSwr();send({cmd:"swrStart",confirm:true,band:curBand(),n:41});clearInterval(swrBeatT);swrBeatT=setInterval(()=>send({cmd:"swrBeat"}),250);$("swrBtn").classList.add("on")}
-function swrUp(){if(swrBeatT)send({cmd:"swrStop"});clearInterval(swrBeatT);swrBeatT=0;$("swrBtn").classList.remove("on")}
-$("swrBtn").addEventListener("pointerdown",swrDown);for(const ev of ["pointerup","pointerleave","pointercancel"])$("swrBtn").addEventListener(ev,swrUp);
+function swrUp(e){if(swrBeatT)send({cmd:"swrStop",value:(e&&e.type)||""});clearInterval(swrBeatT);swrBeatT=0;$("swrBtn").classList.remove("on")}
+$("swrBtn").addEventListener("pointerdown",swrDown);for(const ev of ["pointerup","lostpointercapture","pointercancel"])$("swrBtn").addEventListener(ev,swrUp);
 const swrLim=()=>(serverCfg&&serverCfg.tx&&serverCfg.tx.swrLimit)||4;
 function drawSwr(forPng){const cv=$("swrCv"),c=cv.getContext("2d"),dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
   if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);

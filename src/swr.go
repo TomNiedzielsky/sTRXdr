@@ -47,17 +47,22 @@ var errSweepTXLost = errors.New("nadawanie przerwane (ochrona / watchdog / limit
 var swrMu sync.Mutex
 var swrBeat time.Time
 var swrRun bool
+var swrEnd bool // przycisk puszczony: trwający sweep ma się skończyć, nawet gdy zaraz przyjdzie nowe naciśnięcie
 
-// swrPrev: moc i emisja sprzed ostatniego sweepu. Ponowny sweep zaraz po przerwanym widziałby jeszcze sweepowe 5 W i FM
+// swrPrev: częstotliwość, moc i emisja sprzed ostatniego sweepu. Ponowny sweep zaraz po przerwanym widziałby jeszcze sweepowe 5 W i FM
 // (moc czytamy z radia co ok. 1 s) i „przywróciłby” je na stałe (Tomek 1.01.2027: radio zostało na 5 W).
 var swrPrev struct {
 	end time.Time
+	f   uint32
 	p   int
 	md  string
 }
 
-// swrOrig: prawdziwa moc i emisja do przywrócenia po sweepie zaczynanym teraz.
-func swrOrig(p int, md string, now time.Time) (int, string) {
+// swrOrig: prawdziwa częstotliwość, moc i emisja do przywrócenia po sweepie zaczynanym teraz.
+func swrOrig(f uint32, p int, md string, now time.Time) (uint32, int, string) {
+	if now.Sub(swrPrev.end) < time.Second && swrPrev.f > 0 {
+		f = swrPrev.f
+	}
 	if now.Sub(swrPrev.end) < 5*time.Second {
 		if p == swrSweepW {
 			p = swrPrev.p
@@ -66,8 +71,8 @@ func swrOrig(p int, md string, now time.Time) (int, string) {
 			md = swrPrev.md
 		}
 	}
-	swrPrev.p, swrPrev.md = p, md
-	return p, md
+	swrPrev.f, swrPrev.p, swrPrev.md = f, p, md
+	return f, p, md
 }
 
 // bandEdges: zakresy pasm (IARU R1) do sweepu.
@@ -85,12 +90,12 @@ func swrFromRaw(raw int) float64 { return interp(float64(raw), swrScale) }
 func SWRBeat() { swrMu.Lock(); swrBeat = time.Now(); swrMu.Unlock() }
 
 // SWRStop: przycisk puszczony – natychmiast koniec (bez czekania na brak beatów).
-func SWRStop() { swrMu.Lock(); swrBeat = time.Time{}; swrMu.Unlock() }
+func SWRStop() { swrMu.Lock(); swrBeat, swrEnd = time.Time{}, true; swrMu.Unlock() }
 
 func swrHeld() bool {
 	swrMu.Lock()
 	defer swrMu.Unlock()
-	return swrRun && time.Since(swrBeat) < 700*time.Millisecond
+	return swrRun && !swrEnd && time.Since(swrBeat) < 700*time.Millisecond
 }
 
 // swrSweepGuardException: ochrona SWR nie przerywa CAŁEGO sweepu (tylko punkt) – wyłącznie gdy sweep trwa
@@ -239,6 +244,25 @@ func (catSweepIO) Meter() (int, int, bool, int) {
 func (catSweepIO) Held() bool   { return swrHeld() }
 func (catSweepIO) Sleep(ms int) { time.Sleep(time.Duration(ms) * time.Millisecond) }
 
+// swrBegin: zajmuje sweep. Poprzedni po puszczeniu przycisku jeszcze ok. 0,2 s przywraca radio – wtedy chwilę czekamy,
+// zamiast odrzucać szybkie ponowne naciśnięcie; puszczenie przycisku w tym czasie rezygnuje.
+func swrBegin(max time.Duration) bool {
+	for t0 := time.Now(); ; time.Sleep(20 * time.Millisecond) {
+		swrMu.Lock()
+		held := time.Since(swrBeat) < 700*time.Millisecond
+		if !swrRun && held {
+			swrRun, swrEnd = true, false
+		} else if held && time.Since(t0) < max {
+			swrMu.Unlock()
+			continue
+		} else {
+			held = false
+		}
+		swrMu.Unlock()
+		return held
+	}
+}
+
 // SWRSweep: blokuje do końca; progress wywoływane po każdym punkcie.
 func SWRSweep(band string, points int, progress func(SWRPoint)) ([]SWRPoint, error) {
 	edges, ok := bandEdges[band]
@@ -248,19 +272,17 @@ func SWRSweep(band string, points int, progress func(SWRPoint)) ([]SWRPoint, err
 	if !getConfig().TX.Enabled {
 		return nil, errTXDisabled
 	}
-	st := cat.State()
-	if !st.Connected {
+	if !cat.State().Connected {
 		return nil, errNoRig
 	}
-	swrMu.Lock()
-	if swrRun {
-		swrMu.Unlock()
+	if !swrBegin(1500 * time.Millisecond) {
 		return nil, errors.New("sweep już trwa")
 	}
-	swrRun, swrBeat = true, time.Now()
-	oldP, oldMD := swrOrig(st.Power, st.MD, time.Now())
+	st := cat.State() // dopiero teraz: w trakcie poprzedniego sweepu radio stoi na jego częstotliwości
+	swrMu.Lock()
+	oldF, oldP, oldMD := swrOrig(st.FA, st.Power, st.MD, time.Now())
 	swrMu.Unlock()
 	defer func() { swrMu.Lock(); swrRun, swrPrev.end = false, time.Now(); swrMu.Unlock() }()
 	defer ptt.ForceOff("koniec SWR sweep") // TX0 zawsze, także po panice
-	return sweepCore(catSweepIO{}, edges, points, st.FA, oldP, oldMD, swrLimit(), progress)
+	return sweepCore(catSweepIO{}, edges, points, oldF, oldP, oldMD, swrLimit(), progress)
 }

@@ -712,11 +712,13 @@ func handleCmdX(h *Hub, c *Client, m *cmdMsg, raw []byte) bool {
 			pts, err := SWRSweep(x.Band, m.N, func(p SWRPoint) {
 				reply(jsonMsg(map[string]any{"type": "swrPoint", "p": p}))
 			})
+			diagf("SWR sweep %s: punktów %d, powód końca: %v", x.Band, len(pts), err)
 			reply(jsonMsg(map[string]any{"type": "swrDone", "points": pts, "err": errStr(err)}))
 		}()
 	case "swrBeat":
 		SWRBeat()
 	case "swrStop":
+		diagf("SWR sweep: przycisk puszczony (%.20q)", m.Value)
 		SWRStop()
 	case "codec":
 		if m.Codec == CodecPCM16k || m.Codec == CodecULaw8k || m.Codec == CodecADPCM8k {
