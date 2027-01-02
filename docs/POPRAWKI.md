@@ -36,6 +36,7 @@ Dla Claude: przeczytaj przed budową każdej takiej wersji i dopisz ją **w tym 
 
 ## Po 3.7.5 (w kodzie, publicznie niewydane)
 
+- Serwer CAT nie przyjmuje połączeń z przeglądarki: strona WWW otwarta na tym samym komputerze mogła przestroić radio, a przy zgodzie na TX nawet włączyć nadawanie (od 3.2.0, tylko przy włączonym serwerze CAT; odtworzone testem, nikt nie zgłaszał). JTDX, WSJT-X, Log4OM, okno programu, telefon i tryb klient/serwer bez zmian
 - Makra CW: Shift+klik zmienia także nazwę przycisku, nie tylko tekst (życzenie Jerzego SP7ISV, Tomek 2.01.2027). 12 pól czeka na odpowiedź Jerzego
 - Widmo w FIX spóźniało się o sekundę po zmianie SPAN, kliknięciu spotu i przełączeniu CENTER/FIX (Tomek 2.01.2027, FT-710; błąd od 3.7.0, `txfix.js`). Zmierzone na radiu Tomka: dane przychodzą po ok. 0,09 s, czekało okno
 - Lista łączności na dole okna: przed godziną także data (02/01/27, w USA 01/02/27), lista szersza, bo „Eksport” przeszedł pod QRZ i Spot (Tomek 2.01.2027)

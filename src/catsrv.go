@@ -20,6 +20,7 @@ import (
 	"io"
 	"log"
 	"net"
+	"strings"
 	"sync"
 	"time"
 )
@@ -199,7 +200,11 @@ func (s *catServer) serve(c net.Conn, id int) {
 // talkRigctl: polecenia rigctld, po jednym w linii (catsrvcmd.go).
 func talkRigctl(s *catServer, c net.Conn, id int) {
 	sc := bufio.NewScanner(c)
-	for sc.Scan() {
+	for first := true; sc.Scan(); first = false {
+		if first && fromBrowser(sc.Text()) {
+			log.Printf("serwer CAT: odrzucone połączenie z przeglądarki (strona WWW)")
+			return
+		}
 		resp, quit := s.exec(sc.Text(), id)
 		if quit {
 			return
@@ -208,6 +213,12 @@ func talkRigctl(s *catServer, c net.Conn, id int) {
 			return
 		}
 	}
+}
+
+// fromBrowser: pierwsza linia od przeglądarki – „GET / HTTP/1.1” albo dane binarne (https, WebRTC). Strona WWW otwarta na tym
+// komputerze mogłaby tak przysłać polecenia dla radia, także PTT. Okno sTRXdr i telefon używają innego portu.
+func fromBrowser(line string) bool {
+	return strings.Contains(line, " HTTP/") || line != "" && line[0] < ' ' && line[0] != '\t' && line[0] != '\r'
 }
 
 func (s *catServer) keyed(id int) bool {
